@@ -269,7 +269,8 @@ class SourceDirectionFlags {
     }
     // A source C callee's ABI requires clear DF at entry and return. Do not
     // assume it repairs an invalid caller's incoming set/unknown state.
-    return state==DirectionFlag::Clear && call->getCallingConv()==callee->getCallingConv() && ordinaryDirectionABI(callee)
+    return state==DirectionFlag::Clear && call->getCallingConv()==callee->getCallingConv() &&
+        (ordinaryDirectionABI(callee) || summaries.count(callee->getName().str()))
         ?DirectionFlag::Clear:DirectionFlag::Unknown;
   }
 public:

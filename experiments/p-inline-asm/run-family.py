@@ -96,7 +96,7 @@ try:
         if args.family in ('machine-queries','fences') and not args.kop_bindings_plugin:
             raise ValueError('--kop-bindings-plugin is required for '+args.family)
         fixture='asm_calls.S' if args.family=='calls' else 'asm_fences.S' if args.family=='fences' else 'asm_queries.S'
-        names=('saved_call','saved_stack_call') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
+        names=('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
         command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
             ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
         (build/'catalog.json').write_text(json.dumps(dict(functions=[dict(function=name,size=1,

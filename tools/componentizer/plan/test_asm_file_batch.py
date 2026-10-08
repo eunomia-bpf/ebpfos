@@ -21,6 +21,12 @@ class AssemblyBatch(unittest.TestCase):
 .type call_effect,@function
 call_effect: retq
 .size call_effect,.-call_effect
+.globl call_scalar64
+call_scalar64: retq
+.globl call_scalar32
+call_scalar32: retq
+.globl call_scalar_pointer
+call_scalar_pointer: retq
 '''
             (work/'fixture.S').write_text(assembly)
             subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)

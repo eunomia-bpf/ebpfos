@@ -11,6 +11,48 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_calls_bind_declared_scalar_c_arguments_and_results(self):
+        for result in ('i32','i64','ptr'):
+            body=f'''declare {result} @scalar(i32,ptr)
+define {result} @invoke(i32 %x,ptr %p) {{
+%v = call {result} asm sideeffect "call scalar", "={{ax}},{{di}},{{si}},~{{memory}},~{{flags}}"(i32 %x,ptr %p)
+ret {result} %v
+}}'''
+            lifted,_=self.lower(body)
+            self.assertNotIn('asm sideeffect "call scalar"',lifted)
+            self.assertIn(f'call {result} @scalar(i32 %x, ptr %p)',lifted)
+        source=body.replace('%v =','call void @bound_save()\n%v =')+'''
+declare void @bound_save() "ebpfos.asm.register-abi" "ebpfos.asm.requires-clear-df"
+'''
+        lifted,_=self.lower(source)
+        self.assertNotIn('asm sideeffect "call scalar"',lifted)
+        for control in (source.replace(' "ebpfos.asm.requires-clear-df"',''),
+                        source.replace('call void @bound_save()',
+                            'call void asm sideeffect "std", "~{flags}"()\ncall void @bound_save()')):
+            retained,_=self.lower(control)
+            self.assertIn('asm sideeffect "call scalar"',retained)
+        body='''declare i32 @scalar(i32,ptr)
+define i64 @invoke(i32 %x,ptr %p) {
+%v = call i64 asm sideeffect "call scalar", "={ax},{di},{si},~{memory},~{flags}"(i32 %x,ptr %p)
+ret i64 %v
+}'''
+        retained,_=self.lower(body)
+        self.assertIn('asm sideeffect "call scalar"',retained)
+        extended,_=self.lower(body.replace('call scalar"','call scalar; movl %eax,%eax"'))
+        self.assertNotIn('asm sideeffect "call scalar',extended)
+        for source in (
+            body.replace('declare i32 @scalar(i32,ptr)','declare void @scalar(i32,ptr)'),
+            body.replace('declare i32 @scalar(i32,ptr)','declare i64 @scalar(i32,ptr,...)'),
+            body.replace('declare i32 @scalar(i32,ptr)','declare i64 @scalar(i32,ptr,i64,i64,i64,i64,i64)'),
+            body.replace('declare i32 @scalar(i32,ptr)','declare i64 @scalar(i32,ptr,i64)'),
+            body.replace('declare i32 @scalar(i32,ptr)','declare fastcc i64 @scalar(i32,ptr)'),
+            body.replace('declare i32 @scalar(i32,ptr)','declare i64 @scalar(i32,ptr nest)'),
+            body.replace('declare i32 @scalar(i32,ptr)',''),
+            body.replace('call scalar"','std; call scalar; cld"'),
+        ):
+            retained,_=self.lower(source)
+            self.assertIn('asm sideeffect "',retained)
+
     def test_direction_fact_survives_bound_asm_goto_and_local_branches(self):
         transfer='''
 %copied = call {ptr,ptr,i64} asm sideeffect "rep movsb", "={di},={si},={cx},0,1,2,~{memory}"(ptr %d,ptr %s,i64 %n)

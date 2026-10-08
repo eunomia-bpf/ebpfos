@@ -88,4 +88,43 @@ saved_stack_call:
  popq %rbp
  retq
 .size saved_stack_call,.-saved_stack_call
+
+/* Standard register arguments and scalar C results, including a narrow
+ * return whose high half is explicitly defined by the source instruction. */
+.globl scalar_call64
+.type scalar_call64,@function
+scalar_call64:
+ pushq %rbp
+ call call_scalar64
+ popq %rbp
+ retq
+.size scalar_call64,.-scalar_call64
+
+.globl scalar_call32
+.type scalar_call32,@function
+scalar_call32:
+ pushq %rbp
+ call call_scalar32
+ popq %rbp
+ retq
+.size scalar_call32,.-scalar_call32
+
+.globl scalar_call32_extend
+.type scalar_call32_extend,@function
+scalar_call32_extend:
+ pushq %rbp
+ call call_scalar32
+ popq %rbp
+ movl %eax,%eax
+ retq
+.size scalar_call32_extend,.-scalar_call32_extend
+
+.globl scalar_call_pointer
+.type scalar_call_pointer,@function
+scalar_call_pointer:
+ pushq %rbp
+ call call_scalar_pointer
+ popq %rbp
+ retq
+.size scalar_call_pointer,.-scalar_call_pointer
 .section .note.GNU-stack,"",@progbits

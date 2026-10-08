@@ -82,16 +82,14 @@ def main():
         ('call_flags', 'declare i64 @call_flags()\n', 'incoming state'),
         ('call_vector', 'declare i64 @call_vector(ptr)\n', 'incoming state'),
         ('call_direction', 'declare i64 @call_direction(i64)\n', 'direction flag'),
-        ('call_offset', 'declare void @call_offset()\n', 'linked nullary void C ABI'),
-        ('call_indirect', 'declare void @call_indirect(ptr)\n', 'linked nullary void C ABI'),
+        ('call_offset', 'declare void @call_offset()\n', 'linked scalar C register ABI'),
+        ('call_indirect', 'declare void @call_indirect(ptr)\n', 'linked scalar C register ABI'),
     ):
         record = lift(name, signature, [name], 3)[0]
         assert not record['lifted'] and diagnostic in record['failure'], record
         failures[name] = record['failure']
     for label, prototype in (
         ('missing-prototype', ''),
-        ('argument-abi', 'declare void @call_effect(i64)\n'),
-        ('result-abi', 'declare i64 @call_effect()\n'),
         ('vararg-abi', 'declare void @call_effect(...)\n'),
         ('custom-abi', 'declare fastcc void @call_effect()\n'),
         ('register-abi', 'declare void @call_effect() "ebpfos.asm.register-abi"\n'),
@@ -99,8 +97,15 @@ def main():
     ):
         record = lift(label, 'declare i64 @saved_call(i64)\n' + prototype,
             ['saved_call'], 3, effect=False)[0]
-        assert not record['lifted'] and 'linked nullary void C ABI' in record['failure'], record
+        assert not record['lifted'] and 'linked scalar C register ABI' in record['failure'], record
         failures[label] = record['failure']
+    for label,prototype in (
+        ('argument-abi','declare void @call_effect(i64)\n'),
+        ('result-abi','declare i64 @call_effect()\n'),
+    ):
+        record=lift(label,'declare i64 @saved_call(i64)\n'+prototype,
+            ['saved_call'],effect=False)[0]
+        assert record['lifted'],record
     summary = {'host_cases': len(seeds), 'differences': differences,
         'callee_effects_per_arm': len(seeds)*2, 'negative_controls': failures,
         'stock_admission_attempted': False, 'kvm_execution_attempted': False}

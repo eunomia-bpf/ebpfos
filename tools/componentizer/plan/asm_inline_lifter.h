@@ -78,6 +78,11 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
       if (!assembly->hasSideEffects()) return fail("machine instruction requires a side-effecting source");
       continue; // FunctionEmitter binds each opcode to its own descriptor.
     }
+    if (desc.isCall()) {
+      if (!assembly->hasSideEffects() || !directionFlagClear)
+        return fail("C call requires side effects and a proved clear direction flag");
+      continue; // Shared emitter checks relocation, prototype and live state.
+    }
     bool scalarStore=false;
     for (unsigned bits:{8U,16U,32U,64U}) {
       std::string width=std::to_string(bits);

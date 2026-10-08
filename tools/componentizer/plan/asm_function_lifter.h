@@ -383,19 +383,33 @@ public:
         boundaries.insert(instructions[i+1].offset);
       if (desc.isCall()) {
         auto *callee=function.getParent()->getFunction(item.externalFunction);
-        // Start with the register-free C argument/result ABI. A prototype
-        // supplied by the source is required; ELF names do not specify one.
-        // Calls with arguments, results or custom conventions still require
-        // their own register bindings, not a guessed declaration.
+        // Bind the register portion of the scalar C ABI from a source
+        // prototype. ELF names alone do not specify a calling convention.
         if (item.branch || decoder.opcodes->getName(item.inst.getOpcode())!="CALL64pcrel32" ||
             item.externalFunction.empty() || !callee ||
             callee->getCallingConv()!=CallingConv::C || callee->isVarArg() ||
-            callee->arg_size() || !callee->getReturnType()->isVoidTy() ||
+            callee->arg_size()>6 ||
             callee->getAddressSpace() || callee->isIntrinsic() ||
             callee->hasFnAttribute("ebpfos.asm.register-abi") ||
             callee->hasFnAttribute(Attribute::Naked) ||
             callee->hasFnAttribute(Attribute::NoReturn))
-          return fail("call requires a linked nullary void C ABI");
+          return fail("call requires a linked scalar C register ABI");
+        auto scalar=[](Type *type) {
+          return (type->isPointerTy() && !type->getPointerAddressSpace()) ||
+              type->isIntegerTy(32) || type->isIntegerTy(64);
+        };
+        if ((!callee->getReturnType()->isVoidTy() && !scalar(callee->getReturnType())) ||
+            llvm::any_of(callee->args(),[&](Argument &arg) {
+              return !scalar(arg.getType()) || callee->hasParamAttribute(arg.getArgNo(),Attribute::ByVal) ||
+                  callee->hasParamAttribute(arg.getArgNo(),Attribute::StructRet) ||
+                  callee->hasParamAttribute(arg.getArgNo(),Attribute::InAlloca) ||
+                  callee->hasParamAttribute(arg.getArgNo(),Attribute::ByRef) ||
+                  callee->hasParamAttribute(arg.getArgNo(),Attribute::Preallocated) ||
+                  callee->hasParamAttribute(arg.getArgNo(),Attribute::Nest) ||
+                  callee->hasParamAttribute(arg.getArgNo(),Attribute::SwiftSelf) ||
+                  callee->hasParamAttribute(arg.getArgNo(),Attribute::SwiftError) ||
+                  callee->hasParamAttribute(arg.getArgNo(),Attribute::InReg);
+            })) return fail("call requires scalar register arguments and result");
       }
       if (desc.isBranch() && !item.branch &&
           (desc.isConditionalBranch() || item.externalFunction.empty() || !abi.directionFlagClear))
@@ -561,23 +575,35 @@ public:
           continue;
         }
         if (opcode=="RET64") {
-          auto outputValue=[&](unsigned index)->Value * {
+          auto outputValue=[&](unsigned index,Type *type)->Value * {
             if (auto found=abi.conditionOutputs.find(index);found!=abi.conditionOutputs.end()) return condition(found->second);
-            return read(registerNumber(abi.outputs[index]));
+            unsigned number=registerNumber(abi.outputs[index]);
+            // Read only the result bits promised by the declared type. A
+            // narrow C return need not define the rest of its register.
+            if (type->isIntegerTy() && type->getIntegerBitWidth()<=32) {
+              auto base=machineRegister(decoder.registers->getName(number));
+              unsigned bits=type->getIntegerBitWidth()<=8?8:type->getIntegerBitWidth()<=16?16:32;
+              for (unsigned alias=1;alias<decoder.registers->getNumRegs();++alias) {
+                auto info=machineRegister(decoder.registers->getName(alias));
+                if (info && base && base->bits>bits && info->index==base->index &&
+                    info->bits==bits && !info->shift) {number=alias;break;}
+              }
+            }
+            return read(number);
           };
           if (abi.directionFlagClear) returnDirections.emplace_back(flag(5));
           Type *ret=function.getReturnType();
           if (ret->isVoidTy()) builder.CreateRetVoid();
           else if ((ret->isIntegerTy() || ret->isPointerTy()) && abi.outputs.size()==1) {
-            Value *value=outputValue(0);
+            Value *value=outputValue(0,ret);
             if (!value) return fail(error);
             builder.CreateRet(ret->isPointerTy()?builder.CreateIntToPtr(value,ret):builder.CreateZExtOrTrunc(value,ret));
           } else if (auto *structure=dyn_cast<StructType>(ret)) {
             if (abi.outputs.size()!=structure->getNumElements()) return fail("result ABI mismatch");
             Value *result=PoisonValue::get(ret);
             for (unsigned j=0;j<abi.outputs.size();++j) {
-              Value *value=outputValue(j);
               Type *element=structure->getElementType(j);
+              Value *value=outputValue(j,element);
               if (!value || (!element->isIntegerTy() && !element->isPointerTy())) return fail("unsupported result ABI type");
               result=builder.CreateInsertValue(result,element->isPointerTy()?builder.CreateIntToPtr(value,element):builder.CreateZExtOrTrunc(value,element),j);
             }
@@ -589,13 +615,42 @@ public:
           // The callee's body is a normal closure dependency. Its memory,
           // scheduling and other effects remain an ordinary LLVM call.
           returnDirections.emplace_back(flag(5)); // SysV C requires DF=0.
-          builder.CreateCall(function.getParent()->getFunction(item.externalFunction));
+          auto *callee=function.getParent()->getFunction(item.externalFunction);
+          static const char *wide[]={"RDI","RSI","RDX","RCX","R8","R9"};
+          static const char *narrow[]={"EDI","ESI","EDX","ECX","R8D","R9D"};
+          SmallVector<Value *> arguments;
+          for (auto &arg:callee->args()) {
+            Value *value=read(registerNumber(arg.getType()->isIntegerTy(32)?
+                narrow[arg.getArgNo()]:wide[arg.getArgNo()]));
+            if (!value) return fail(error);
+            arguments.push_back(arg.getType()->isPointerTy()?
+                builder.CreateIntToPtr(value,arg.getType()):value);
+          }
+          auto *result=builder.CreateCall(callee,arguments);
+          result->setAttributes(callee->getAttributes());
           // A C call does not define caller-saved registers or arithmetic
           // flags for this ABI. Freeze them until a later instruction or
           // saved-stack restore defines them; any live unknown is rejected.
           for (StringRef name:{"RAX","RCX","RDX","RSI","RDI","R8","R9","R10","R11"})
             write(registerNumber(name),builder.CreateFreeze(
                 PoisonValue::get(builder.getInt64Ty()),"unbound.call.register"));
+          if (!callee->getReturnType()->isVoidTy()) {
+            Value *value=result;
+            if (value->getType()->isPointerTy()) value=builder.CreatePtrToInt(value,builder.getInt64Ty());
+            if (value->getType()->isIntegerTy(32)) {
+              // A C i32 result specifies EAX, not RAX's upper half. Do not
+              // infer a zero extension merely from the source prototype.
+              Value *high=builder.CreateFreeze(PoisonValue::get(builder.getInt32Ty()),"unbound.call.return.high");
+              if (!write(registerNumber("EAX"),value)) return fail(error);
+              value=builder.CreateOr(builder.CreateZExt(value,builder.getInt64Ty()),
+                  builder.CreateShl(builder.CreateZExt(high,builder.getInt64Ty()),32));
+              // Keep the independently known low aliases. Their values do
+              // not depend on the unspecified high half of the C result.
+              builder.CreateStore(value,registers[0]);
+            } else {
+              if (!write(registerNumber("RAX"),value)) return fail(error);
+            }
+          }
           for (unsigned n=0;n<5;++n)
             flag(n,builder.CreateFreeze(PoisonValue::get(builder.getInt1Ty()),"unbound.call.flag"));
           vectors.clobberCABI();
