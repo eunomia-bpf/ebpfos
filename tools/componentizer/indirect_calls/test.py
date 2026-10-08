@@ -187,6 +187,65 @@ def main():
             assert '@llvm.'+intrinsic+'.p0.p0.i64(ptr @destination, ptr @source_xor, i64 8, i1 false)' in text
         else:
             assert any(r['reason']=='memory_intrinsic' for r in copied['unattributed_writes'])
+    # Zero initialization is another actual field producer. A complete clear
+    # is NULL in both source-pointer and encoded-identity representations.
+    for kind,length,value in [('clear',8,0),('clear-observed',8,0),
+                              ('clear-partial',4,0),('clear-overrun',9,0),('clear-bits',8,1)]:
+        (out/(kind+'-callback.ll')).write_text(
+            'target triple = "x86_64-pc-linux-gnu"\n'
+            '@destination = external global {ptr}\n'
+            'declare void @llvm.memset.p0.i64(ptr, i8, i64, i1 immarg)\n'
+            'define void @bulk_clear() {\n'
+            '  call void @llvm.memset.p0.i64(ptr @destination, i8 '+str(value)+', i64 '+str(length)+', i1 false)\n'
+            '  ret void\n}\n'+
+            ('define ptr @observe_clear() { %value = load ptr, ptr @destination\n ret ptr %value\n}\n' if kind=='clear-observed' else ''))
+        run(['llvm-link',out/'object_copy_fixture.bc',out/(kind+'-callback.ll'),'-o',out/(kind+'-callback.bc')])
+        env={**os.environ,'EBPFOS_STATIC_CALL_BTF':str(out/'object_copy_fixture.o'),
+             'EBPFOS_INDIRECT_OUT':str(out/(kind+'-callback-discovery.json'))}
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-indirect-discovery,verify',out/(kind+'-callback.bc'),'-disable-output'],env=env)
+        cleared=json.loads((out/(kind+'-callback-discovery.json')).read_text())
+        entry=next(r for r in cleared['fields'] if r['name']=='struct destination_methods.invoke')
+        complete=length==8 and value==0
+        assert entry['closed']==complete
+        if complete:
+            produced=next(r for r in entry['sources'] if r['kind']=='memory_clear')
+            assert produced['value']['allows_null'] and not produced['value']['unknown']
+            assert entry['nullable'] and 'bulk_clear' in entry['writers']
+        else:
+            assert not any(r['kind']=='memory_clear' for r in entry['sources'])
+            assert any(r['reason']=='memory_intrinsic' for r in cleared['unattributed_writes'])
+        env['EBPFOS_FIELD_BINDINGS_OUT']=str(out/(kind+'-callback-bindings.json'))
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-indirect-lower,verify',out/(kind+'-callback.bc'),'-S','-o',out/(kind+'-callback-lowered.ll')],env=env)
+        lowered=json.loads((out/(kind+'-callback-bindings.json')).read_text())
+        entry=next(r for r in lowered['fields'] if r['field']=='struct destination_methods.invoke')
+        assert entry['closed']==complete and entry['encoded']==(kind=='clear')
+        assert lowered['write_effects']['callback_memory_clears']==int(complete)
+        text=(out/(kind+'-callback-lowered.ll')).read_text()
+        assert '@llvm.memset.p0.i64(ptr @destination, i8 '+str(value)+', i64 '+str(length)+', i1 false)' in text
+    # Clearing one object must not add NULL to a copy of another object with
+    # the same nominal field. This also exercises the source load hook used
+    # by static-call update and registration summaries.
+    for name,nullable in [('source_add',True),('source_xor',False)]:
+        stem='clear-'+name
+        (out/(stem+'.ll')).write_text(
+            'target triple = "x86_64-pc-linux-gnu"\n'
+            '@'+name+' = external global {ptr}\n'
+            'declare void @llvm.memset.p0.i64(ptr, i8, i64, i1 immarg)\n'
+            'define void @clear_source() {\n'
+            '  call void @llvm.memset.p0.i64(ptr @'+name+', i8 0, i64 8, i1 false)\n  ret void\n}\n')
+        run(['llvm-link',out/'object_copy_fixture.bc',out/(stem+'.ll'),'-o',out/(stem+'.bc')])
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-indirect-discovery,verify',out/(stem+'.bc'),'-disable-output'],
+            env={**os.environ,'EBPFOS_STATIC_CALL_BTF':str(out/'object_copy_fixture.o'),
+                 'EBPFOS_INDIRECT_OUT':str(out/(stem+'.json'))})
+        scoped=json.loads((out/(stem+'.json')).read_text())
+        destination=next(r for r in scoped['fields'] if r['name']=='struct destination_methods.invoke')
+        assert destination['closed'] and destination['nullable']==nullable
+        objects={r['source_object']:r for r in scoped['object_effects'] if r['name']=='struct source_methods.run'}
+        assert objects[name]['nullable']
+        assert not objects['source_xor' if name=='source_add' else 'source_add']['nullable']
     object_open=discover('object_copy_open_fixture')
     assert all(not r['closed'] and 'parameter_flow' in r['unknown'] for r in object_open['fields'])
     object_prototype=discover('object_copy_prototype_fixture')

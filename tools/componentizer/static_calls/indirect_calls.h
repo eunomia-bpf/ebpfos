@@ -36,6 +36,7 @@ struct IndirectAnalysis {
   std::map<Residence,Effects> effects;
   std::vector<Site> sites;
   std::map<MemTransferInst *,std::vector<std::pair<Field,Field>>> transfers;
+  std::map<MemSetInst *,std::set<Field>> clears;
   json::Array unattributedWrites,registrations;
   bool opaqueWrites=false,opaqueReads=false;
   std::map<GlobalVariable *,bool> privateData;
@@ -55,7 +56,7 @@ struct IndirectAnalysis {
       auto *length=dyn_cast<ConstantInt>(copy->getLength());
       if(length && length->getValue().getActiveBits()<=64) {
         uint64_t bytes=length->getZExtValue();
-        if(!bytes)return {false,false};
+        if(!bytes)return {false,false,{}};
         auto *transfer=dyn_cast<MemTransferInst>(copy);
         return {transfer && !nonCodeSpan(transfer->getRawSource(),bytes),
                 !nonCodeSpan(copy->getRawDest(),bytes),{}};
@@ -387,6 +388,32 @@ struct IndirectAnalysis {
     }
     transfers.emplace(copy,std::move(pairs));return true;
   }
+  bool clearEffects(MemSetInst *clear) {
+    // A full zeroed function-pointer slot produces NULL, including inside
+    // an aggregate initialization. Partial slots and unknown byte patterns
+    // still have unknown callback effects. Validate the entire span before
+    // adding any producer, as for native record transfers.
+    auto *value=dyn_cast<ConstantInt>(clear->getValue());
+    auto *length=dyn_cast<ConstantInt>(clear->getLength());
+    if(!value || !value->isZero() || !length || length->getValue().getActiveBits()>64)return false;
+    uint64_t bytes=length->getZExtValue();if(!bytes)return false;
+    int64_t offset=0;
+    auto *base=GetPointerBaseWithConstantOffset(clear->getRawDest(),offset,a.m.getDataLayout());
+    unsigned root=a.objectType(base);auto size=root ? btf__resolve_size(a.btf.data,root) : -1;
+    std::map<uint64_t,Field> slots;
+    if(offset<0 || size<=0 || uint64_t(offset)>uint64_t(size) ||
+       bytes>uint64_t(size)-uint64_t(offset) ||
+       !copiedSlots(root,0,offset,uint64_t(offset)+bytes,slots) || slots.empty())return false;
+    std::set<Field> written;
+    auto *null=ConstantPointerNull::get(PointerType::getUnqual(a.m.getContext()));
+    for(auto [at,field]:slots) {
+      if(!written.insert(field).second)continue;
+      auto &output=info(field);
+      output.sources.push_back({null,clear,nullptr,0,{0,0},nullptr,clear->getRawDest()});
+      output.writers.insert(clear->getFunction());
+    }
+    clears.emplace(clear,std::move(written));return true;
+  }
   std::string name(Field field) {
     auto *t=a.btf.type(field.first);
     return "struct "+a.btf.name(field.first)+"."+
@@ -606,6 +633,9 @@ struct IndirectAnalysis {
         else if(auto *transfer=dyn_cast<MemTransferInst>(copy);transfer && transferEffects(transfer)) {
           // Full source callback slots are producers, not unknown byte writes.
         }
+        else if(auto *clear=dyn_cast<MemSetInst>(copy);clear && clearEffects(clear)) {
+          // A complete zeroed code slot is a NULL producer of that field.
+        }
         else {
           auto r=a.site(copy);r["address"]=a.operand(copy->getRawDest());r["reason"]="memory_intrinsic";
           unattributedWrites.push_back(std::move(r));opaqueWrites=true;
@@ -614,7 +644,8 @@ struct IndirectAnalysis {
       if(auto *c=dyn_cast<CallBase>(&i)) {
         // Unavailable code and assembly can write callback storage too. A
         // lifetime/debug intrinsic does not change the stored source value.
-        bool opaque=opaqueCall(c) && !transfers.count(dyn_cast<MemTransferInst>(c));
+        bool opaque=opaqueCall(c) && !transfers.count(dyn_cast<MemTransferInst>(c)) &&
+          !clears.count(dyn_cast<MemSetInst>(c));
         auto memory=callEffects(c);
         if(c->isInlineAsm() && ebpfos::assemblyMemoryEffectsEligible(*c))
           if(auto &summary=assemblyEffects.at(c);summary) {
@@ -715,7 +746,8 @@ struct IndirectAnalysis {
       json::Array sources,dependencies;std::set<std::string> writers;
       for(auto &s:r.sources) {
         auto row=s.instruction ? a.site(s.instruction) : json::Object{{"global",s.global->getName()},{"byte_offset",s.offset}};
-        row["kind"]=s.copied.first ? "memory_transfer" : s.instruction ? "store" : "initializer";
+        row["kind"]=s.copied.first ? "memory_transfer" :
+          isa_and_nonnull<MemSetInst>(s.instruction) ? "memory_clear" : s.instruction ? "store" : "initializer";
         row["value"]=a.flowJSON(s.value ? s.value : s.copyAddress,sourceEffects(s));sources.push_back(std::move(row));
       }
       for(auto *writer:r.writers)writers.insert(writer->getName().str());

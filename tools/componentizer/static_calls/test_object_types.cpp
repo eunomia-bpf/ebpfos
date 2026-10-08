@@ -260,6 +260,25 @@ int main(int argc,char **argv) {
   if(cpuEffect.writes || cpuEffect.reads || !cpuRegister.writes || !cpuOverrun.writes ||
      !spans.nonCodeSpan(scalar,8) || spans.nonCodeSpan(scalar,8,1) ||
      spans.nonCodeSpan(scalar,1,-1))return 1;
+  auto *clearRecords=cast<MemSetInst>(builder.CreateMemSet(recordArray,builder.getInt8(0),168,MaybeAlign()));
+  auto *clearSlot=cast<MemSetInst>(builder.CreateMemSet(codeAddress,builder.getInt8(0),8,MaybeAlign()));
+  auto *clearPartial=cast<MemSetInst>(builder.CreateMemSet(codeAddress,builder.getInt8(0),4,MaybeAlign()));
+  auto *clearOverrun=cast<MemSetInst>(builder.CreateMemSet(recordArray,builder.getInt8(0),169,MaybeAlign()));
+  auto *clearBits=cast<MemSetInst>(builder.CreateMemSet(codeAddress,builder.getInt8(1),8,MaybeAlign()));
+  auto *clearUnknown=cast<MemSetInst>(builder.CreateMemSet(codeAddress,builder.getInt8(0),unknownIndex,MaybeAlign()));
+  auto *clearErased=cast<MemSetInst>(builder.CreateMemSet(UndefValue::get(codeAddress->getType()),
+    builder.getInt8(0),8,MaybeAlign()));
+  auto *clearMixed=cast<MemSetInst>(builder.CreateMemSet(recordArray,builder.getInt8(0),98,MaybeAlign()));
+  auto before=spans.fields.at({unsigned(container),1}).sources.size();
+  if(spans.clearEffects(clearPartial) || spans.clearEffects(clearOverrun) ||
+     spans.clearEffects(clearBits) || spans.clearEffects(clearUnknown) ||
+     spans.clearEffects(clearErased) || spans.clearEffects(clearMixed) ||
+     spans.fields.at({unsigned(container),1}).sources.size()!=before)return 1;
+  if(!spans.clearEffects(clearRecords) || !spans.clearEffects(clearSlot) ||
+     spans.clears.at(clearRecords)!=std::set<IndirectAnalysis::Field>{{unsigned(container),1}})return 1;
+  auto &cleared=spans.fields.at({unsigned(container),1}).sources.back();
+  if(!isa<ConstantPointerNull>(cleared.value) || cleared.destinationAddress!=codeAddress ||
+     !spans.sourceValues(cleared,nullptr,nullptr).null)return 1;
   if(verifyModule(*module,&errs()))return 1;
   outs()<<"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass\n";
   outs()<<"Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass\n";
@@ -268,4 +287,5 @@ int main(int argc,char **argv) {
   outs()<<"Bounded variable GEP spans avoid callback slots; crossing, partial code, negative, overrun, unbounded and erased-root accesses refused: pass\n";
   outs()<<"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass\n";
   outs()<<"MC memory operands retain callback reads/writes, actual widths and source identities; native data/per-CPU spans excluded without changing assembly: pass\n";
+  outs()<<"Complete zeroed callback slots produce NULL; arrays/nested records resolved, partial/nonzero/unknown/erased/overrun clears leave no partial producer: pass\n";
 }

@@ -273,6 +273,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       if(auto *call=dyn_cast<CallBase>(&i)) {
         auto memory=analysis.callEffects(call);
         if(IndirectAnalysis::opaqueCall(call) && !analysis.transfers.count(dyn_cast<MemTransferInst>(call)) &&
+           !analysis.clears.count(dyn_cast<MemSetInst>(call)) &&
            (memory.reads || memory.writes))selected.clear();
       }
       if(auto *load=dyn_cast<LoadInst>(&i))if(!analysis.residence(load->getPointerOperand()).first) {
@@ -322,6 +323,9 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         if(output==field || input==field)okay &= selected.count(output) && selected.count(input);
       for(auto &source:r.sources) {
         if(source.copied.first)okay &= selected.count(source.copied);
+        // Both raw NULL and an encoded NULL identity have all-zero bytes.
+        // Keep the memset intact; other slots need not share a representation.
+        else if(auto *clear=dyn_cast_or_null<MemSetInst>(source.instruction))okay &= analysis.clears.count(clear);
         else if(source.instruction)okay &= isa<StoreInst>(source.instruction) && scalarFlow(source.value);
         else okay &= isa<Constant>(source.value) &&
           (function(source.value) || isa<ConstantPointerNull>(source.value));
@@ -595,11 +599,20 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       for(auto &[function,count]:analysis.assemblyDataOwners)
         assemblyDataOwners.push_back(json::Object{{"function",function->getName()},
           {"reads",count[0]},{"writes",count[1]}});
+      json::Array clearOwners;
+      for(auto &[clear,fields]:analysis.clears) {
+        auto row=a.site(clear);json::Array written;
+        for(auto field:fields)written.push_back(json::Object{{"record",field.first},{"member",field.second},
+          {"field",analysis.name(field)}});
+        row["fields"]=std::move(written);clearOwners.push_back(std::move(row));
+      }
       json::Object writeEffects{{"private_data_writes",analysis.privateDataWrites},
         {"private_data_reads",analysis.privateDataReads},
         {"non_code_writes",analysis.nonCodeWrites},{"non_code_reads",analysis.nonCodeReads},
         {"data_intrinsic_writes",analysis.dataIntrinsicWrites},
         {"callback_memory_transfers",analysis.transfers.size()},
+        {"callback_memory_clears",analysis.clears.size()},
+        {"callback_memory_clear_sites",std::move(clearOwners)},
         {"source_data_owners",std::move(dataOwners)},
         {"mc_assembly_no_memory",analysis.assemblyNoMemory},
         {"mc_assembly_read_only",analysis.assemblyReadOnly},
