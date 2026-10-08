@@ -2,9 +2,10 @@
 
 Complete integer and enum output pointees can retain their source BTF type
 with a stock writable-memory `arg:nonnull` contract. The compiler requires
-only constant-offset ordinary integer accesses within that pointee, and at
-least one store. Stores may be conditional; their branches remain. NULL tests,
-escapes, atomic accesses, const pointees and source tags prevent this rule. This is a
+only constant-offset integer accesses within that pointee, and at
+least one write operation. Writes may be conditional; their branches remain. NULL tests,
+escapes, const pointees and source tags prevent this rule. Atomic operations
+keep their width, alignment, volatility, synchronization scope and ordering. This is a
 caller requirement, not an LLVM nonnull inference: every incoming compiled
 call must statically supply a non-null object; the stock verifier checks its
 actual extent, writability and initialization. Instructions, access widths,

@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Describe bounded integer atomic writers as complete writable objects; keep atomic operations and ordering | Pending WK's next full run; both original global-lock routines emit BPF with four-byte contracts and unchanged code | Generic scalar-output control: 8,192 paired KVM cases, zero differences across six words; 4,096 atomic cases include 2,048 successful and 2,048 failed compare-exchanges and 1,065 wrapping additions. Previous compiler rejects nullable atomic memory |
 | Describe conditional integer/enum outputs as complete writable objects; require non-null incoming objects even on nonwriting paths | Pending WK's next full run; canonical LLVM verification adds 207 parameter descriptions, not admissions | Generic scalar-output control: 4,096 paired KVM cases, zero differences across six result/state words; 2,048 writes and 2,048 unchanged-output returns. Three globals independently accepted; previous compiler rejects nullable output memory |
 | Follow closed read graphs through encoded integer fields, low-tag masks and source address discriminators | Pending WK's next full run; whole-image LLVM verification outlines 4,123 reads versus 4,093, not admissions | Generic encoded-word/offset control: 4,096 paired KVM cases, zero stored-result differences; all seven readers independently accepted. Covers all eight tags, live bases, NULL sentinels and tagged/untagged tail addresses; previous compiler rejects nullable memory |
 | Describe always-written integer/enum output pointees as complete writable memory; check non-null objects at incoming calls | Pending WK's next full run; whole-image LLVM verification adds 91 argument descriptions, not admissions | Generic 32/64-bit output and volatile update control: 4,096 paired cases in separate native/eBPF KVM boots, zero stored-result differences; both globals independently accepted. Previous compiler rejects nullable output memory |
@@ -32,6 +33,15 @@
 | Check read-only enclosing-record views beyond the declared member through ordinary global readers; retain source address choices and linking types | Pending WK's next full run | Original core `ns_cmp`: 4,096 cases in separate native/eBPF KVM boots, zero differences; all three results exercised; root and reader independently accepted. Previous compiler rejects the negative member access |
 | Read pointer fields used only as boxed integers through checked integer readers; retain source casts, masks and volatility | Pending WK's next full run | Original core `mp_irqdomain_ioapic_idx`: 4,096 cases in separate native/eBPF KVM boots, zero differences, 60 results; root and reader independently accepted. Previous compiler reproduces WK's non-scalar return rejection |
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
+
+Scalar-atomic raw: `results/v-scalar-atomics-20261008.tar.gz`
+(`host/`, `differential/`, `baseline/`, `differential-coverage.json`,
+`whole-image*.log`, `rule-checks.json`, `wk-observation.json`, `1843-*`,
+`1844-*`, `source-abi*`, compiler snapshots/patch and `program.o`).
+Original `__acpi_acquire_global_lock` / `__acpi_release_global_lock` retain
+source linking types, volatile reads, compare-exchanges and loops; their
+execution/admission is unmeasured. Raw canonical argument counts stay unchanged:
+these atomics become LLVM operations in WK's assembly stage. Stock limits stay.
 
 Conditional-output raw: `results/v-conditional-outputs-20261008.tar.gz`
 (`host-final/`, `differential/`, `baseline/`, `differential-coverage.json`,

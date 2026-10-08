@@ -60,12 +60,20 @@ inline bool writableScalarArgument(llvm::Argument &argument, llvm::DIType *sourc
       }
       Type *type=nullptr;
       if(auto *load=dyn_cast<LoadInst>(user)) {
-        if(load->getPointerOperand()!=value || load->isAtomic())return false;
+        if(load->getPointerOperand()!=value)return false;
         type=load->getType();
       } else if(auto *store=dyn_cast<StoreInst>(user)) {
-        if(store->getPointerOperand()!=value || store->isAtomic())return false;
+        if(store->getPointerOperand()!=value)return false;
         type=store->getValueOperand()->getType();written=true;
+      } else if(auto *rmw=dyn_cast<AtomicRMWInst>(user)) {
+        if(rmw->getPointerOperand()!=value)return false;
+        type=rmw->getValOperand()->getType();written=true;
+      } else if(auto *compare=dyn_cast<AtomicCmpXchgInst>(user)) {
+        if(compare->getPointerOperand()!=value)return false;
+        type=compare->getNewValOperand()->getType();written=true;
       } else return false; // Includes NULL guards, joins, escapes and unknown calls.
+      // Atomic accesses require the same complete caller object. Retain their
+      // operation, width, alignment, volatility, sync scope and ordering.
       if(!type->isIntegerTy() || offset<0 || uint64_t(offset)>=bits/8 ||
           layout.getTypeStoreSize(type).getFixedValue()>bits/8-uint64_t(offset))return false;
     }

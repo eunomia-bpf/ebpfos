@@ -41,6 +41,14 @@ void conditional_output(word *p, word n) { if(n)*p=n; }
 void oversized(unsigned int *p, word n) { *(word *)p=n; }
 void const_write(const word *p, word n) { *(word *)p=n; }
 void atomic_write(word *p, word n) { __atomic_fetch_add(p,n,__ATOMIC_RELAXED); }
+unsigned int atomic_compare(unsigned int *p, unsigned int expected, unsigned int n) {
+    __atomic_compare_exchange_n(p,&expected,n,0,__ATOMIC_SEQ_CST,__ATOMIC_SEQ_CST);
+    return expected;
+}
+void atomic_null_sensitive(word *p, word n) { if(p)__atomic_fetch_add(p,n,__ATOMIC_RELAXED); }
+void atomic_oversized(unsigned int *p, word n) { __atomic_fetch_add((word *)p,n,__ATOMIC_RELAXED); }
+void atomic_const(const word *p, word n) { __atomic_fetch_add((word *)p,n,__ATOMIC_RELAXED); }
+void atomic_tagged(word __attribute__((btf_type_tag("user"))) *p, word n) { __atomic_fetch_add(p,n,__ATOMIC_RELAXED); }
 void tagged_write(word __attribute__((btf_type_tag("user"))) *p, word n) { *p=n; }
 void declared_write(word *p __attribute__((btf_decl_tag("arg:ctx"))), word n) { *p=n; }
 extern void unknown_write(word *);
@@ -79,7 +87,7 @@ def main():
              '-passes=ebpfos-btf-call-types,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'typed.bc'], env))
     second = json.loads(run('repeat', [*lower, a.out / 'typed.bc', '-o', a.out / 'twice.bc'], env))
-    assert first['call_parameters'] == 15, first  # Six primitive inputs, native record, eight scalar outputs.
+    assert first['call_parameters'] == 17, first  # Six primitive inputs, native record, ten scalar outputs.
     assert first['unused_pointer_operands'] == 0, first
     assert second['call_parameters'] == 0 and second['unused_pointer_operands'] == 0, second
     assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
@@ -95,7 +103,7 @@ def main():
     for name in ('write_void', 'escape_void', 'returned_void', 'unknown_capture', 'tagged', 'explicit_contract', 'other_contract'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
     outputs=('write_word','write_half','write_enum','write_volatile','read_write_word',
-             'write_byte_view','write_bool','conditional_output')
+             'write_byte_view','write_bool','conditional_output','atomic_write','atomic_compare')
     for name in outputs:
         assert (functions[name][0], 'arg:nonnull', 0) in tags, name
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
@@ -105,9 +113,10 @@ def main():
         while pointee['kind'] in (8, 9, 10, 11):
             pointee = types[pointee['target']]
         assert pointee['target'] == dict(write_half=2, write_enum=4,
-            write_byte_view=4, write_bool=1).get(name, 8), name
+            write_byte_view=4, write_bool=1, atomic_compare=4).get(name, 8), name
     for name in ('null_sensitive','oversized','const_write',
-                 'atomic_write','tagged_write','declared_write','forwarded_write'):
+                 'atomic_null_sensitive','atomic_oversized','atomic_const','atomic_tagged',
+                 'tagged_write','declared_write','forwarded_write'):
         assert (functions[name][0], 'arg:nonnull', 0) not in tags, name
     assert not any(t['name']=='arg:trusted' for t in types.values() if t['kind'] == 17)
     ir=run('typed-ir', ['llvm-dis-18',a.out/'typed.bc','-o','-'])
@@ -121,6 +130,7 @@ def main():
         # The inactive case is source-valid but outside this compiled ABI.
         for variant, body, value in (
                 ('always', '*p=n;', 'n'),
+                ('atomic', '__atomic_fetch_add(p,n,__ATOMIC_RELAXED);', 'n'),
                 ('inactive', 'if(n)*p=n;', '0')):
             control=a.out / variant
             control.mkdir(exist_ok=True)
@@ -143,7 +153,8 @@ def main():
                 control / 'null-typed.bc'], rejection='caller must statically prove a non-null object')
     summary = dict(readonly_primitive_inputs=6, executable_bytes_unchanged=True,
         addresses_and_null_calls_preserved=True, writes_escapes_and_tags_excluded=True,
-        writable_scalar_outputs=8, conditional_stores_preserved=True,
+        writable_scalar_outputs=10, conditional_stores_preserved=True,
+        atomic_operations_and_ordering_preserved=True,
         null_sensitive_outputs_excluded=True, no_IR_nonnull_inference=True,
         source_pointees_and_widths_retained=True, idempotent=True, stock_admission_claim=False)
     summary['active_and_inactive_null_calls_refused'] = bool(a.component_plugin)

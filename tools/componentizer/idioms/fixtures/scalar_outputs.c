@@ -24,8 +24,25 @@ __attribute__((noinline)) word v_scalar_conditional(volatile word *p, word n, wo
     return 1;
 }
 
+__attribute__((noinline)) word v_scalar_atomic(unsigned int *p, unsigned int add,
+                                             unsigned int expected, unsigned int replacement)
+{
+    unsigned int old=__atomic_fetch_add(p,add,__ATOMIC_SEQ_CST);
+    __atomic_compare_exchange_n(p,&expected,replacement,0,__ATOMIC_SEQ_CST,__ATOMIC_SEQ_CST);
+    return ((word)old<<32) | expected;
+}
+
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+    if (input[0]&64) {
+        narrow=(unsigned int)input[1];
+        unsigned int sum=narrow+(unsigned int)input[2];
+        unsigned int expected=(input[0]&1) ? sum : ~sum;
+        word result=v_scalar_atomic(&narrow,(unsigned int)input[2],expected,(unsigned int)input[4]);
+        input[1]=result>>32;input[2]=(unsigned int)result;
+        input[3]=narrow;input[4]=expected;input[5]=(unsigned int)result==expected;
+        return 0;
+    }
     narrow=input[3];wide=input[4];update=input[1];conditional=input[2];
     v_scalar_outputs(&narrow,&wide,input[1],input[2]);
     word old=v_scalar_update(&update,input[0]);
