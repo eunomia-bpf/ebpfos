@@ -646,6 +646,15 @@ public:
           break;
         }
         if (opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW" || opcode=="ENDBR64") continue;
+        if (opcode=="LFENCE") {
+          if (inst.getNumOperands() || inst.getFlags()) return fail("invalid fence instruction");
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),"lfence");
+          if (!descriptor) return fail("missing KOperation descriptor: LFENCE");
+          koperation_data::emitKoperation(builder,descriptor,descriptor,{},64);
+          // Native return-register bookkeeping is internal to the KOperation
+          // ABI. The source instruction changes no register or flag value.
+          continue;
+        }
         if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID") {
           if (inst.getNumOperands() || inst.getFlags()) return fail("invalid implicit-register instruction");
           StringRef operation=opcode=="RDTSC"?"rdtsc":opcode=="RDTSCP"?"rdtscp":"cpuid";

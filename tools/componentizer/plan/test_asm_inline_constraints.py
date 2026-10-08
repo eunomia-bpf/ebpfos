@@ -388,10 +388,11 @@ ret {{i{bits},i8}} %v
             self.assertIn('load '+('volatile ' if effect else '')+'i64',lifted)
             self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
     def test_mc_implicit_register_queries_and_configured_timestamp_alternatives(self):
-        bindings='''!ebpfos.koperation.bindings = !{!0,!1,!2}
+        bindings='''!ebpfos.koperation.bindings = !{!0,!1,!2,!3}
 !0 = !{!"rdtsc",i32 101}
 !1 = !{!"rdtscp",i32 102}
 !2 = !{!"cpuid",i32 103}
+!3 = !{!"lfence",i32 104}
 '''
         direct='''define {i64,i64,i64,i8} @serial(i32 %x) {
 %v = call {i64,i64,i64,i8} asm sideeffect "testl $4,$4; rdtscp", "={ax},={dx},={cx},={@cce},r,~{memory}"(i32 %x)
@@ -419,7 +420,7 @@ ret {i64,i64,i64,i64} %v
             self.assertEqual(inventory['bound_koperations'],2)
             self.assertEqual(inventory['functions_with_nonempty_inline_asm'],0)
         # The Linux alternative entries are ordered. The last enabled entry
-        # wins; LFENCE remains unsupported, rather than losing its ordering.
+        # wins; the selected LFENCE binds its own ordering operation.
         text='''771: rdtsc
 772:
 .skip -(((781f-780f)-(772b-771b)) > 0) * ((781f-780f)-(772b-771b)),0x90
@@ -445,11 +446,14 @@ ret {i64,i64,i64,i64} %v
 783:
 .popsection'''.replace('"','\\22').replace('\n','\\0A')
         body=f'define {{i64,i64}} @ordered() {{\n%v = call {{i64,i64}} asm sideeffect "{text}", "={{ax}},={{dx}},~{{ecx}}"()\nret {{i64,i64}} %v\n}}'
-        for features in ({59:1,642:0},{59:1,642:1},{59:0,642:0}):
+        for features in ({59:1,642:0},{59:1,642:1},{59:0,642:0},{59:0,642:1}):
             lowered,_=self.lower(body+bindings,features)
             self.assertNotIn('.altinstructions',lowered)
             self.assertIn('!ebpfos.koperation.func',lowered)
-        for source,features in ((body,{59:0,642:1}),(body,None),(direct,None),
+            self.assertEqual('= !{i32 104}' in lowered,not features[59] and bool(features[642]))
+        missing,_=self.lower(body+bindings.replace('!3 = !{!\"lfence\",i32 104}', '!3 = !{!\"absent\",i32 104}'),{59:0,642:1})
+        self.assertIn(' asm ',missing)
+        for source,features in ((body,None),(direct,None),
                                 (direct.replace('sideeffect ',''),None)):
             control,_=self.lower(source+('' if source==direct else bindings),features)
             self.assertIn(' asm ',control)

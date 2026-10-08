@@ -21,8 +21,11 @@ parser.add_argument('--build',type=Path,required=True)
 parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
 parser.add_argument('--test-image',type=Path,required=True)
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
-parser.add_argument('--family',choices=('arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','population','calls','branches','memory-writes','strings'),default='arithmetic')
+parser.add_argument('--admission-kernel-build',type=Path,help='alternate L1 build: use its vmlinux BTF and bzImage together for stock admission')
+parser.add_argument('--family',choices=('arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','population','calls','branches','memory-writes','strings'),default='arithmetic')
 args=parser.parse_args()
+admission_btf=args.admission_kernel_build.resolve()/'vmlinux' if args.admission_kernel_build else args.canonical/'vmlinux.btf'
+admission_image=args.admission_kernel_build.resolve()/'arch/x86/boot/bzImage' if args.admission_kernel_build else args.canonical/'image.bzImage'
 out=args.out.resolve();build=args.build.resolve()
 out.mkdir(parents=True,exist_ok=True);build.mkdir(parents=True,exist_ok=True)
 commands=[]
@@ -84,16 +87,16 @@ while true; do /bin/busybox sleep 60; done
     return [line for line in (out/(mode+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
 
 try:
-    source=HERE/('string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family=='atomics' else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
+    source=HERE/('fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family=='atomics' else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else []
     command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',*defines,'-emit-llvm','-c',source,'-o',build/'driver.bc'])
     native_objects=[]
-    if args.family in ('calls','machine-queries'):
+    if args.family in ('calls','machine-queries','fences'):
         if not args.asm_file_plugin:raise ValueError('--asm-file-plugin is required for '+args.family)
-        if args.family=='machine-queries' and not args.kop_bindings_plugin:
-            raise ValueError('--kop-bindings-plugin is required for machine queries')
-        fixture='asm_calls.S' if args.family=='calls' else 'asm_queries.S'
-        names=('saved_call','saved_stack_call') if args.family=='calls' else ('query_cpuid_pair',)
+        if args.family in ('machine-queries','fences') and not args.kop_bindings_plugin:
+            raise ValueError('--kop-bindings-plugin is required for '+args.family)
+        fixture='asm_calls.S' if args.family=='calls' else 'asm_fences.S' if args.family=='fences' else 'asm_queries.S'
+        names=('saved_call','saved_stack_call') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
         command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
             ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
         (build/'catalog.json').write_text(json.dumps(dict(functions=[dict(function=name,size=1,
@@ -104,7 +107,7 @@ try:
         command('lift-functions',['opt-18',*file_bindings,'-load-pass-plugin='+str(args.asm_file_plugin.resolve()),
             '-passes='+file_pass+'ebpfos-asm-file-batch,verify',build/'driver.bc','-o',build/'functions.bc'],
             env=dict(__import__('os').environ,EBPFOS_ASM_FILES_CATALOG=str(build/'catalog.json'),
-                EBPFOS_TYPE_BTF=str(args.canonical/'vmlinux.btf'),
+                EBPFOS_TYPE_BTF=str(admission_btf),
                 EBPFOS_ASM_FILES_FEATURES=str(args.canonical/'feature-bits.tsv'),EBPFOS_ASM_FILES_IMAGE='none',
                 EBPFOS_ASM_FILES_REPORT=str(out/'assembly-report.json')))
         shutil.copy2(build/'functions.bc',out/'functions.bc')
@@ -114,7 +117,7 @@ try:
     binding_pass='ebpfos-koperation-bindings,' if args.kop_bindings_plugin else ''
     command('lift',['opt-18',*binding_plugins,'-load-pass-plugin='+str(args.plugin.resolve()),'-passes='+binding_pass+'p-x86-lower,default<O2>,verify',
         source_input,'-o',build/'lifted.bc'],env=dict(__import__('os').environ,P_X86_TABLE=str(args.canonical/'p-source-table.tsv'),
-            EBPFOS_TYPE_BTF=str(args.canonical/'vmlinux.btf'),
+            EBPFOS_TYPE_BTF=str(admission_btf),
             EBPFOS_ASM_FILES_FEATURES=str(args.canonical/'feature-bits.tsv')))
     command('codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'lifted.bc','-o',build/'closure.o'])
     if args.test_btf:
@@ -139,7 +142,7 @@ try:
         ROOT/'experiments/u-imports/write_closure_runner.c',args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
     native=guest('native',args.canonical/'image.bzImage')
     bpf=guest('bpf',args.test_image)
-    guest('admission',args.canonical/'image.bzImage')
+    guest('admission',admission_image)
     if len(native)!=1024 or native!=bpf:raise RuntimeError('instruction-family mismatch; raw cases retained')
     (out/'summary.json').write_text(json.dumps(dict(paired_cases=1024,differences=0,
         family=args.family,
@@ -148,15 +151,21 @@ try:
             'locked-bits':['BTS32mr','BTS64mr','BTR32mr','BTR64mr','BTC32mr','BTC64mr','BTS32mi8','BTS64mi8'],
             'carry':[operation+str(width)+form for operation in ('ADD','SUB','ADC','SBB') for width in (8,16,32,64) for form in ('rm',)] + ['CLC','STC','CMC','ADC8ri','SBB8ri'] + [operation+str(width)+'ri8' for operation in ('ADC','SBB') for width in (16,32,64)],
             'machine-queries':['CPUID','RDTSC','RDTSCP'],
+            'fences':['LFENCE','RDTSC'],
             'population':['POPCNT32rr','POPCNT64rr'],
             'branches':['TEST32rr','TEST64rr','BT32rr','BT64rr','JCC_1','JCC_4','MOVSB'],
             'memory-writes':['MOV'+str(width)+form for width in (8,16,32,64) for form in (('mr',) if width==64 else ('mr','mi'))]+['MOV64mi32'],
             'strings':['MOVSB','MOVSW','MOVSL','MOVSQ','STOSB','STOSW','STOSL','STOSQ','TEST8ri','TEST64rr','JCC_1'],
             'calls':['CALL64pcrel32','PUSH64r','POP64r']}[args.family],
-        canonical_stock_load=True),indent=2)+'\n')
+        canonical_stock_load=not bool(args.admission_kernel_build),stock_load=True,
+        admission_btf=str(admission_btf),admission_image=str(admission_image)),indent=2)+'\n')
     if args.family=='machine-queries':
         summary=json.loads((out/'summary.json').read_text())
         summary['observables']='CPUID register words and preserved flags; timestamp upper halves and flags, not time values (independent clocks)'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.family=='fences':
+        summary=json.loads((out/'summary.json').read_text())
+        summary['observables']='preserved scalar registers and arithmetic flags; ordered timestamp upper halves, not time values; no timing or concurrency proof'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     for name in ('driver.bc','lifted.bc','closure.o'):shutil.copy2(build/name,out/name)
     if args.test_btf:
