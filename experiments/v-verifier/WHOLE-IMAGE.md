@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Follow closed read graphs through encoded integer fields, low-tag masks and source address discriminators | Pending WK's next full run; whole-image LLVM verification outlines 4,123 reads versus 4,093, not admissions | Generic encoded-word/offset control: 4,096 paired KVM cases, zero stored-result differences; all seven readers independently accepted. Covers all eight tags, live bases, NULL sentinels and tagged/untagged tail addresses; previous compiler rejects nullable memory |
 | Describe always-written integer/enum output pointees as complete writable memory; check non-null objects at incoming calls | Pending WK's next full run; whole-image LLVM verification adds 91 argument descriptions, not admissions | Generic 32/64-bit output and volatile update control: 4,096 paired cases in separate native/eBPF KVM boots, zero stored-result differences; both globals independently accepted. Previous compiler rejects nullable output memory |
 | Full x86 barriers to system SC fences; late BPF exchange uses initialized stack storage | Not isolated in the mixed WK delta | Original `rcu_segcblist_init` / `rcu_segcblist_add_len`: 2,048 paired KVM cases, zero return or state differences |
 | Default ELF visibility for global BPF exports preserves independent prototype checking | Not isolated in the mixed WK delta; `siginfo_layout` and `__printk_cpu_sync_put` independently admitted | Original core `siginfo_layout`: 4,096 paired cases, zero differences, eleven results |
@@ -30,6 +31,18 @@
 | Check read-only enclosing-record views beyond the declared member through ordinary global readers; retain source address choices and linking types | Pending WK's next full run | Original core `ns_cmp`: 4,096 cases in separate native/eBPF KVM boots, zero differences; all three results exercised; root and reader independently accepted. Previous compiler rejects the negative member access |
 | Read pointer fields used only as boxed integers through checked integer readers; retain source casts, masks and volatility | Pending WK's next full run | Original core `mp_irqdomain_ioapic_idx`: 4,096 cases in separate native/eBPF KVM boots, zero differences, 60 results; root and reader independently accepted. Previous compiler reproduces WK's non-scalar return rejection |
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
+
+Tagged-read raw: `results/v-tagged-reads-20261008.tar.gz`
+(`host/`, `differential/`, `baseline/`, `diagnostics/`, `whole-image*.log`,
+`differential-coverage.json`, `rule-checks.json`, `wk-observation.json`,
+`page-*.log`, `page-*.ll.gz`, `page.o`, `source-abi*`, compiler snapshots/patch,
+extraction commands and `program.o`). Original core `page_address_in_vma`
+now has ten checked reads versus seven, with its source linking types retained;
+BPF codegen passes, original execution and admission remain unmeasured. Of
+4,096 paired inputs, 2,048 exercise the tagged branch; all stored results are
+compared individually. The initial pointer-OR producer rejection and default
+input-range coverage gap are retained. The control constructs equal tag bytes
+through bounded offsets into aligned live storage in both separate guests.
 
 Read-address raw: `results/v-read-addresses-20261008.tar.gz`
 (`host/`, `differential/`, `baseline/`, `diagnostics/`, `whole-image*.log`,

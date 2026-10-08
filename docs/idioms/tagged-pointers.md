@@ -25,6 +25,17 @@ Its stock untrusted-memory argument grants no pointee authority; source types
 remain available for linking. This handles numeric payloads, not decoding a
 tagged word for later dereference.
 
+Closed read graphs also follow full-width integer storage, source offsets,
+low-bit clearing masks and address selections. Keep the encoded bytes, masks,
+NULL/sentinel discriminators and casts; outline each reached load through the
+ordinary untrusted-memory reader. A `select` condition controls an address
+choice without carrying its bits into the address; its value operands still
+receive the complete use check. Reads retain width, alignment and volatility.
+This creates no pointer capability, reference or write permission. Truncating
+or high-bit masks, encoded-word escapes, writes, atomics and unknown calls
+remain outside this rule. General protected-pointer decoding still needs its
+source lifetime and publication contract.
+
 `ptrtoint` does not permit arbitrary bitwise operations on a verifier
 pointer. A later cast cannot repair an illegal mask. KOperations prove
 individual machine bit instructions, not arbitrary scalar-to-object

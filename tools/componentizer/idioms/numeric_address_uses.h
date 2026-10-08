@@ -34,8 +34,14 @@ inline bool numericAddressUses(llvm::Value &root) {
   SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
   while (!pending.empty()) {
     auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
-    for (User *user:value->users()) {
+    for (Use &use:value->uses()) {
+      User *user=use.getUser();
       if (isa<DbgVariableIntrinsic>(user))continue;
+      // A discriminator controls an address choice without carrying its bits
+      // into that address. Inspect value operands separately, even when the
+      // same SSA value is both the condition and a selected Boolean value.
+      if(auto *choice=dyn_cast<SelectInst>(user);choice &&
+          &use==&choice->getOperandUse(0))continue;
       if (auto *ret=dyn_cast<ReturnInst>(user)) {
         if (ret->getReturnValue()!=value || !ret->getFunction()->getReturnType()->isIntegerTy())return false;
         continue;

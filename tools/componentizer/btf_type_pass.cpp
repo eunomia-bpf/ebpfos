@@ -1284,6 +1284,33 @@ struct CallTypes : PassInfoMixin<CallTypes> {
 // Explicit numeric conversions are leaves only when their entire use graph
 // stays numeric. Full-width add/subtract, joins and casts may carry an address
 // to further checked reads. Integer results do not supply pointer authority.
+// Follow an encoded integer field only when its integer users reconstruct an
+// address. Ordinary counter/value loads remain leaves of the memory-use graph.
+static bool integerAddressUse(Value &root) {
+  SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
+  while(!pending.empty()) {
+    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    for(User *user:value->users()) {
+      if(isa<IntToPtrInst>(user))return true;
+      auto *instruction=dyn_cast<Instruction>(user);
+      if(instruction && ebpfos::numericAddressOperation(*instruction))pending.push_back(instruction);
+    }
+  }
+  return false;
+}
+static bool readAddressWordStep(Instruction &instruction,Value &address) {
+  if(!instruction.getType()->isIntegerTy(64))return false;
+  if(isa<PHINode>(instruction) || isa<SelectInst>(instruction))return true;
+  auto *binary=dyn_cast<BinaryOperator>(&instruction);
+  if(!binary)return false;
+  if(binary->getOpcode()==Instruction::Add ||
+      (binary->getOpcode()==Instruction::Sub && binary->getOperand(0)==&address))return true;
+  if(binary->getOpcode()!=Instruction::And)return false;
+  auto *mask=dyn_cast<ConstantInt>(binary->getOperand(binary->getOperand(0)==&address ? 1 : 0));
+  // Keep the source mask itself. Clearing low tag bits supplies no allocation,
+  // alignment, lifetime or pointer authority; each read is checked separately.
+  return mask && mask->getValue().isNegatedPowerOf2();
+}
 static bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &reads,
                        bool scalarView=false) {
   SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
@@ -1297,20 +1324,15 @@ static bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
         // Integral 64-bit round trips retain the original address bits. Do
         // not reconstruct a capability: every downstream load is separately
         // checked through the ordinary untrusted-memory reader. Restrict the
-        // address path to full-width offsets/joins; masks, truncations, writes
-        // and escapes keep their existing obligations.
+        // address path to full-width offsets/joins and source low-tag masks;
+        // truncations, writes and escapes keep their existing obligations.
         if (auto *pointer=dyn_cast<IntToPtrInst>(user)) {
           if (pointer->getAddressSpace()!=0)return false;
           pending.push_back(pointer);continue;
         }
         auto *instruction=dyn_cast<Instruction>(user);
-        if (instruction && instruction->getType()->isIntegerTy(64)) {
-          auto *binary=dyn_cast<BinaryOperator>(instruction);
-          bool offset=binary && (binary->getOpcode()==Instruction::Add ||
-              (binary->getOpcode()==Instruction::Sub && binary->getOperand(0)==value));
-          if (offset || isa<PHINode>(instruction) || isa<SelectInst>(instruction)) {
-            pending.push_back(instruction);continue;
-          }
+        if (instruction && readAddressWordStep(*instruction,*value)) {
+          pending.push_back(instruction);continue;
         }
         if (auto *ret=dyn_cast<ReturnInst>(user)) {
           if (ret->getReturnValue()==value && ret->getFunction()->getReturnType()->isIntegerTy())continue;
@@ -1335,6 +1357,9 @@ static bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
           pointerLoad=true;pending.push_back(load);
         } else if (!type->isIntegerTy(8) && !type->isIntegerTy(16) &&
                    !type->isIntegerTy(32) && !type->isIntegerTy(64))return false;
+        else if(type->isIntegerTy(64) && integerAddressUse(*load)) {
+          wordAddress=true;pending.push_back(load);
+        }
         if (load->getFunction()==&owner)reads.push_back(load);
         continue;
       }

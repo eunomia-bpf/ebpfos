@@ -49,7 +49,54 @@ word volatile_box(const struct node *p) { return (word)*(const struct node * con
 word boxed_count(const struct node *p) { return __builtin_popcountl((word)p->next); }
 word numeric_choice(const struct node *p) { return ((word)p->next & 1) ? p->value : 37; }
 word reinterpreted(const struct node *p) { return ((const struct node *)((word)p->next & ~7UL))->value; }
+struct encoded_word { word bits; };
+word integer_masked(const struct encoded_word *p) {
+    word bits=p->bits;
+    if((bits&7)!=3 || bits==3)return bits&7;
+    return *(const word *)(bits&~7UL);
+}
+word integer_subtract(const struct encoded_word *p) {
+    word bits=p->bits;
+    if(!(bits&1) || bits==1)return bits&1;
+    return *(const word *)(bits-1);
+}
+word integer_choice(const struct encoded_word *p) {
+    word bits=p->bits;
+    word address=(bits&1) ? bits-1 : bits;
+    return *(const word *)address;
+}
+word volatile_integer(const struct encoded_word *p) {
+    word bits=*(const volatile word *)&p->bits;
+    return *(const volatile word *)(bits&~7UL);
+}
+word integer_offset(const struct encoded_word *p, word bytes) {
+    return *(const word *)(p->bits+bytes);
+}
+word integer_narrow(const struct encoded_word *p) {
+    return *(const word *)(word)(unsigned int)p->bits;
+}
+word high_mask(const struct encoded_word *p) {
+    return *(const word *)(p->bits&0x0000ffffffffffffUL);
+}
+word boolean_address(const struct node *p, _Bool mode) {
+    _Bool bit=(word)p->next & 1;
+    _Bool choice=bit ? bit : mode;
+    return *(const word *)(word)choice;
+}
+word boxed_selection(const struct node *p, const void *other) {
+    const void *choice=((word)p->next&1) ? (const void *)0 : other;
+    return choice!=0;
+}
+void integer_write(const struct encoded_word *p, word n) {
+    *(word *)(p->bits&~7UL)=n;
+}
 word saved_bits;
+word integer_escape(const struct encoded_word *p) {
+    word bits=p->bits;
+    word result=*(const word *)(bits&~7UL);
+    saved_bits=bits;
+    return result;
+}
 word store_bits(const struct node *p) { return saved_bits=(word)p->next; }
 extern word unknown_bits(word);
 word unknown_bits_call(const struct node *p) { return unknown_bits((word)p->next); }
@@ -133,7 +180,7 @@ def main():
              '-passes=ebpfos-btf-read-chains,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'chains.bc']))
     repeat = json.loads(run('repeat', [*lower, a.out / 'chains.bc', '-o', a.out / 'repeat.bc']))
-    assert first['read_chain_loads'] == 46, first
+    assert first['read_chain_loads'] == 59, first
     assert repeat['read_chain_loads'] == 0, repeat
     assert (a.out / 'chains.bc').read_bytes() == (a.out / 'repeat.bc').read_bytes()
     ir = run('chains-ir', ['llvm-dis-18', a.out / 'chains.bc', '-o', '-'])
@@ -143,15 +190,19 @@ def main():
                'volatile_void_chain', 'indirect_chain', 'array_chain',
                'encoded', 'boxed_mask', 'boxed_trunc', 'volatile_box',
                'boxed_count', 'numeric_choice', 'offset_read', 'subtract_read',
-               'volatile_offset', 'offset_merge', 'offset_loop')
+               'volatile_offset', 'offset_merge', 'offset_loop', 'reinterpreted',
+               'integer_masked', 'integer_subtract', 'integer_choice', 'volatile_integer', 'integer_offset',
+               'boxed_selection')
     for name in lowered:
         assert '@__ebpfos_read_' in bodies[name], name
         if name=='offset_loop':
             assert len(re.findall(r'\bload\b', bodies[name]))==1, name
         else:
             assert not re.search(r'\bload\b', bodies[name]), name
-    for name in ('address_result', 'reinterpreted', 'store_bits', 'unknown_bits_call',
+    for name in ('address_result', 'store_bits', 'unknown_bits_call',
                  'assembly_bits', 'narrowed_address', 'offset_write',
+                 'integer_narrow', 'high_mask', 'integer_write', 'integer_escape',
+                 'boolean_address',
                  'atomic_read', 'write_chain', 'escape',
                  'tagged', 'declared', 'record_tag', 'unknown_call',
                  'global_write', 'global_escape', 'global_unknown', 'global_atomic',
@@ -192,7 +243,7 @@ def main():
         for line in source_ir.splitlines()) + '\n')
     untyped = json.loads(run('missing-global-descriptions', [*lower,
         a.out / 'no-global-descriptions.ll', '-o', a.out / 'untyped.bc']))
-    assert untyped['read_chain_loads'] == 41, untyped
+    assert untyped['read_chain_loads'] == 54, untyped
 
     env = {**os.environ, 'EBPFOS_TYPE_BTF': str((a.out / 'image.o').resolve())}
     run('contracts', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
@@ -258,7 +309,9 @@ def main():
         void_indirect_and_array_source_inputs=True, inner_type_tags_retained=True,
         numeric_pointer_field_conversions=True, integer_casts_masks_and_intrinsics=True,
         full_width_read_only_address_offsets_and_joins=True,
-        numeric_pointer_reinterpretation_stores_and_unknown_calls_excluded=True,
+        low_tag_masks_and_integer_storage_decoders=True,
+        boolean_discriminators_preserve_address_choices=True,
+        narrowed_high_masked_addresses_stores_and_unknown_calls_excluded=True,
         writes_atomic_reads_escapes_and_annotations_excluded=True,
         source_signatures_retained=True, odr_reads_merged=True, idempotent=True, native_unchanged=True,
         stock_admission_claim=False)
