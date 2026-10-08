@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image_types.h"
+#include "numeric_pointer_reads.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Operator.h"
 
@@ -58,6 +59,34 @@ inline bool scalarRecordSpan(const BTF &image, unsigned id, uint64_t offset,
   return false;
 }
 
+// A complete pointer slot can supply opaque address bits to a numeric-only
+// read. Require its exact width and layout; mixed union interpretations and
+// accesses crossing slots remain excluded. This never grants pointee access.
+inline bool pointerRecordSpan(const BTF &image, unsigned id, uint64_t offset,
+                              uint64_t bytes, std::set<unsigned> active = {}) {
+  id = image.strip(id);
+  auto *type = image.type(id);
+  int64_t size = type ? btf__resolve_size(image.data, id) : -1;
+  if (!bytes || size <= 0 || offset >= uint64_t(size) ||
+      bytes > uint64_t(size) - offset || !active.insert(id).second) return false;
+  if (btf_is_ptr(type)) return !offset && bytes == uint64_t(size);
+  if (btf_is_array(type)) {
+    auto *array = btf_array(type);
+    int64_t width = btf__resolve_size(image.data, array->type);
+    return width > 0 && offset / width < array->nelems &&
+        pointerRecordSpan(image, array->type, offset % width, bytes, active);
+  }
+  if (!btf_is_struct(type)) return false;
+  for (unsigned i = 0; i < btf_vlen(type); ++i) {
+    unsigned bits = btf_member_bit_offset(type, i);
+    if (bits % 8 || btf_member_bitfield_size(type, i)) continue;
+    uint64_t start = bits / 8;
+    if (offset >= start && pointerRecordSpan(image, btf_members(type)[i].type,
+                                            offset - start, bytes, active)) return true;
+  }
+  return false;
+}
+
 inline bool boundedRecordWriter(llvm::Argument &argument, const BTF &image,
                                 unsigned record) {
   using namespace llvm;
@@ -94,9 +123,15 @@ inline bool boundedRecordWriter(llvm::Argument &argument, const BTF &image,
       } else if (auto *cmp = dyn_cast<AtomicCmpXchgInst>(user)) {
         pointer = cmp->getPointerOperand(); scalar = cmp->getNewValOperand()->getType(); write = true;
       }
-      if (pointer != value || !scalar || !scalar->isIntegerTy() || offset < 0) return false;
+      if (pointer != value || !scalar ||
+          (!scalar->isIntegerTy() && !scalar->isPointerTy()) || offset < 0) return false;
       TypeSize bytes = layout.getTypeStoreSize(scalar);
-      if (bytes.isScalable() || !scalarRecordSpan(image, record, offset, bytes.getFixedValue())) return false;
+      if (bytes.isScalable()) return false;
+      if (scalar->isPointerTy()) {
+        auto *load = dyn_cast<LoadInst>(user);
+        if (!load || load->isAtomic() || !numericPointerRead(*load) ||
+            !pointerRecordSpan(image, record, offset, bytes.getFixedValue())) return false;
+      } else if (!scalarRecordSpan(image, record, offset, bytes.getFixedValue())) return false;
       writes |= write;
     }
   }

@@ -13,6 +13,7 @@
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include "../idioms/numeric_pointer_reads.h"
 #include <optional>
 using namespace llvm;
 static cl::opt<std::string> Input("input",cl::Required),Out("out",cl::Required),Entry("entry",cl::Required);
@@ -117,6 +118,8 @@ static std::optional<WriterView> writerView(Argument &argument) {
       if(auto *load=dyn_cast<LoadInst>(user)) {
         if(load->isAtomic())return std::nullopt;
         address=load->getPointerOperand();integer=dyn_cast<IntegerType>(load->getType());
+        if(!integer && ebpfos::numericPointerRead(*load))
+          integer=IntegerType::get(load->getContext(),layout.getPointerSizeInBits(0));
       }
       if(auto *store=dyn_cast<StoreInst>(user)) {
         if(store->isAtomic())return std::nullopt;
@@ -157,7 +160,7 @@ int main(int argc,char **argv) {
     if(arg.getType()->isIntegerTy(32) || arg.getType()->isIntegerTy(64))continue;
     if(!arg.getType()->isPointerTy() || arg.getType()->getPointerAddressSpace())return 2;
     auto view=writerView(arg);if(!view) {errs()<<"unsupported writer view: "<<arg<<'\n';return 2;}
-    outputs+=view->writes.size();views.try_emplace(arg.getArgNo(),std::move(*view));
+    outputs+=view->fields.size();views.try_emplace(arg.getArgNo(),std::move(*view));
   }
   if(!outputs || outputs>5) {errs()<<"writer test requires one to five exact scalar outputs\n";return 2;}
   for(Instruction &i:instructions(original))if(auto *call=dyn_cast<CallBase>(&i))
@@ -209,7 +212,7 @@ int main(int argc,char **argv) {
       auto *address=b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)});
       b.CreateAlignedStore(b.CreateZExtOrTrunc(word,field.type),address,Align(1));
     }
-    for(auto field:view.writes)observations.push_back({b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)}),field.type});
+    for(auto field:view.fields)observations.push_back({b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)}),field.type});
     args.push_back(data);
   }
   auto *call=b.CreateCall(root,args);call->setCallingConv(root->getCallingConv());

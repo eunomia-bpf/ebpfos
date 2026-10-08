@@ -22,6 +22,22 @@
 | Depth-zero return/frame snapshots as raw scalar KOperations in the compiled x86 call frame | Whole IR: **608 sites / 379 functions**, including allocation and trace paths; targets the **348 unimplemented-opcode** rows | Pending paired full WK runs on the same descriptor image and frozen compilers; no admitted-count claim | Separate four-vCPU native/BPF KVM: **1,024 pairs, zero mismatches** for call-site identity and nested-frame ordering; stock matching-image admission; raw-frame dereference rejected as scalar |
 | Closed scalar record writers use the stock bounded writable-memory ABI; compiled callers establish non-nullness statically | Largest U load cluster: **361 silent store rejections**; generic BTF/IR rule, unchanged source layout and instructions; scheduler, RCU, timer and trace writers included | Frozen diagnostic replay of all **58** matching store failures: **0 → 50 admitted**. **Full WK delta pending; candidate**, not accepted from this replay | Separate four-vCPU native/BPF KVM: unchanged `prandom_u32_state`, **4,096 pairs × four updated fields plus return, zero mismatches**; stock global-function admission |
 | Scalar-only union views within closed record writers | **29 additional whole-image interfaces**, including spin-unlock helpers; pointer, bitfield and opaque alternatives excluded | Frozen replay of all 29: **16 → 16 compiled, 0 → 5 admitted**, including scheduler `init_dl_bw` and `perf_ibs_set_period`. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged `init_dl_bw`, **256 pairs × three written fields, zero mismatches**; fixed canonical scalar configuration; stock global-function admission |
+| Numeric-only pointer-field reads in closed scalar writers | Largest U load cluster: **361 silent stores**; whole-IR profile adds core `rcu_segcblist_disable`; exact pointer slots supply opaque bits, never pointee access | Same representative: **1 → 1 compiled, 0 → 1 admitted**. **Full WK delta pending; candidate**, not a whole-image gain | Separate four-vCPU native/BPF KVM: **4,096 pairs × three observed fields, zero mismatches**; original volatile reads and scalar flag store; named global stock admission |
+
+- Numeric writer-read raw: `results/u-numeric-writer-reads-20261008.tar.gz`;
+  retained summary: `results/u-numeric-writer-reads-20261008/summary.json`.
+  Twenty-one ABI/layout controls and seven caller-contract controls pass.
+  Source instructions and executable bytes are identical; current compiler
+  integration also retains the stock-tested object's BTF. Complete non-atomic
+  pointer slots may be discarded, tested against NULL or explicitly converted
+  to numeric-only values. Pointer writes, dereferences, escapes, reconstructed
+  addresses and union interpretations remain excluded. Caller bounds,
+  initialized storage and non-nullness still apply; no trust or reference
+  ownership is inferred. The differential observes 64 NULL and 4,032 non-NULL
+  head representations and 25 final flag values. This tests the configured
+  RCU leaf, not callback execution or concurrent RCU. Other attempted view
+  extensions were dropped and their diagnostics are archived. Latest completed
+  canonical WK remains **13,736 compiled / 1,759 admitted / 1,648 closure-complete**.
 
 - Scalar-union raw: `results/u-scalar-union-writes-20261008.tar.gz`; summary:
   `results/u-scalar-union-writes-20261008/summary.json`. Sixteen ABI/layout controls
