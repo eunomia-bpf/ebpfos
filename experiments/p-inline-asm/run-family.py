@@ -96,7 +96,7 @@ try:
         if not args.kop_bindings_plugin:
             raise ValueError('--kop-bindings-plugin is required for '+args.family)
         fixture='asm_avx2_state.S' if args.family=='avx2' else 'asm_indexed_frames.S' if args.family=='indexed-frames' else 'asm_cache.S' if args.family=='cache' else 'asm_calls.S' if args.family=='calls' else 'asm_fences.S' if args.family=='fences' else 'asm_queries.S'
-        names=('avx2_state','avx2_shuffle') if args.family=='avx2' else ('indexed_frame_state',) if args.family=='indexed-frames' else ('cache_state',) if args.family=='cache' else ('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
+        names=('avx2_state','avx2_shuffle') if args.family=='avx2' else ('indexed_frame_state',) if args.family=='indexed-frames' else ('cache_state',) if args.family=='cache' else ('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer','scalar_tail64','scalar_tail32') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
         command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
             ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
         (build/'catalog.json').write_text(json.dumps(dict(functions=[dict(function=name,size=1,
@@ -162,7 +162,7 @@ try:
             'branches':['TEST32rr','TEST64rr','BT32rr','BT64rr','JCC_1','JCC_4','MOVSB'],
             'memory-writes':['MOV'+str(width)+form for width in (8,16,32,64) for form in (('mr',) if width==64 else ('mr','mi'))]+['MOV64mi32'],
             'strings':['MOVSB','MOVSW','MOVSL','MOVSQ','STOSB','STOSW','STOSL','STOSQ','TEST8ri','TEST64rr','JCC_1'],
-            'calls':['CALL64pcrel32','PUSH64r','POP64r','INC64m','DEC64m','MOV64rm']}[args.family],
+            'calls':['JMP_4','CALL64pcrel32','PUSH64r','POP64r','INC64m','DEC64m','MOV64rm']}[args.family],
         canonical_stock_load=not bool(args.admission_kernel_build),stock_load=True,
         admission_btf=str(admission_btf),admission_image=str(admission_image)),indent=2)+'\n')
     if args.family=='machine-queries':
@@ -195,7 +195,7 @@ try:
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='calls':
         summary=json.loads((out/'summary.json').read_text())
-        summary['observables']='scalar arguments/results, saved registers, memory effects and CPU-local counter before/after CALL; no scheduling-interleaving proof'
+        summary['observables']='scalar arguments/results, direct external tail jumps, saved registers, memory effects and CPU-local counter before/after CALL; no scheduling-interleaving proof'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     for name in ('driver.bc','lifted.bc','closure.o'):shutil.copy2(build/name,out/name)
     if args.test_btf:

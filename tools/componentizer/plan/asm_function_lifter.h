@@ -19,7 +19,7 @@ struct FunctionInstruction {
   MCInst inst;
   std::optional<uint64_t> branch;
   std::string relocationTarget,externalFunction;
-  bool hasRelocation=false;
+  bool hasRelocation=false, externalFunctionDefined=false;
   std::optional<SectionLocation> data;
 };
 
@@ -56,7 +56,10 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
     uint64_t destination;
     if (decoder.analysis->evaluateBranch(item.inst,physical.offset+offset,item.size,destination)) {
       item.branch=targetOffset(physical.section,destination);
-      if (!item.branch) item.externalFunction=namedFunction(physical.section,destination);
+      if (!item.branch) {
+        item.externalFunction=namedFunction(physical.section,destination);
+        item.externalFunctionDefined=!item.externalFunction.empty();
+      }
     }
     for (auto relocSection:object.sections()) {
       auto relocated=relocSection.getRelocatedSection();
@@ -70,6 +73,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
           return createStringError(inconvertibleErrorCode(),"relocation has no symbol");
         item.relocationTarget=cantFail(target->getName()).str();
         item.hasRelocation=true;item.branch.reset();item.externalFunction.clear();
+        item.externalFunctionDefined=false;
         const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
         if (desc.isBranch() || desc.isCall()) {
           if (relocation.getType()!=2 && relocation.getType()!=4)
@@ -80,8 +84,11 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
           if (*targetSection!=object.section_end()) {
             uint64_t address=cantFail(target->getAddress())-(*targetSection)->getAddress()+*addend+bias;
             item.branch=targetOffset(**targetSection,address);
-            if (!item.branch) item.externalFunction=namedFunction(**targetSection,address);
-          } else if (desc.isCall() && *addend+bias==0)
+            if (!item.branch) {
+              item.externalFunction=namedFunction(**targetSection,address);
+              item.externalFunctionDefined=!item.externalFunction.empty();
+            }
+          } else if ((desc.isCall() || desc.isUnconditionalBranch()) && *addend+bias==0)
             // An undefined ELF symbol still names an entry, but only an
             // existing IR prototype can establish its register ABI below.
             // Do not bind transfers to a byte offset within that entry.
@@ -392,6 +399,30 @@ public:
       return fail("ABI does not match function type");
     std::set<uint64_t> boundaries{0};
     std::map<uint64_t,unsigned> indices;
+    auto cRegisterConvention=[](Function *callee) {
+      return callee && callee->getCallingConv()==CallingConv::C && !callee->isVarArg() &&
+          callee->arg_size()<=6 && !callee->getAddressSpace() && !callee->isIntrinsic() &&
+          !callee->hasFnAttribute("ebpfos.asm.register-abi") &&
+          !callee->hasFnAttribute(Attribute::Naked) && !callee->hasFnAttribute(Attribute::NoReturn);
+    };
+    auto scalarRegisterTypes=[](Function &callee) {
+      auto scalar=[](Type *type) {
+        return (type->isPointerTy() && !type->getPointerAddressSpace()) ||
+            type->isIntegerTy(32) || type->isIntegerTy(64);
+      };
+      return (callee.getReturnType()->isVoidTy() || scalar(callee.getReturnType())) &&
+          llvm::none_of(callee.args(),[&](Argument &arg) {
+            return !scalar(arg.getType()) || callee.hasParamAttribute(arg.getArgNo(),Attribute::ByVal) ||
+                callee.hasParamAttribute(arg.getArgNo(),Attribute::StructRet) ||
+                callee.hasParamAttribute(arg.getArgNo(),Attribute::InAlloca) ||
+                callee.hasParamAttribute(arg.getArgNo(),Attribute::ByRef) ||
+                callee.hasParamAttribute(arg.getArgNo(),Attribute::Preallocated) ||
+                callee.hasParamAttribute(arg.getArgNo(),Attribute::Nest) ||
+                callee.hasParamAttribute(arg.getArgNo(),Attribute::SwiftSelf) ||
+                callee.hasParamAttribute(arg.getArgNo(),Attribute::SwiftError) ||
+                callee.hasParamAttribute(arg.getArgNo(),Attribute::InReg);
+          });
+    };
     for (unsigned i=0;i<instructions.size();++i) {
       const auto &item=instructions[i];indices[item.offset]=i;
       auto &desc=decoder.opcodes->get(item.inst.getOpcode());
@@ -403,34 +434,29 @@ public:
         // Bind the register portion of the scalar C ABI from a source
         // prototype. ELF names alone do not specify a calling convention.
         if (item.branch || decoder.opcodes->getName(item.inst.getOpcode())!="CALL64pcrel32" ||
-            item.externalFunction.empty() || !callee ||
-            callee->getCallingConv()!=CallingConv::C || callee->isVarArg() ||
-            callee->arg_size()>6 ||
-            callee->getAddressSpace() || callee->isIntrinsic() ||
-            callee->hasFnAttribute("ebpfos.asm.register-abi") ||
-            callee->hasFnAttribute(Attribute::Naked) ||
-            callee->hasFnAttribute(Attribute::NoReturn))
+            item.externalFunction.empty() || !cRegisterConvention(callee))
           return fail("call requires a linked scalar C register ABI");
-        auto scalar=[](Type *type) {
-          return (type->isPointerTy() && !type->getPointerAddressSpace()) ||
-              type->isIntegerTy(32) || type->isIntegerTy(64);
-        };
-        if ((!callee->getReturnType()->isVoidTy() && !scalar(callee->getReturnType())) ||
-            llvm::any_of(callee->args(),[&](Argument &arg) {
-              return !scalar(arg.getType()) || callee->hasParamAttribute(arg.getArgNo(),Attribute::ByVal) ||
-                  callee->hasParamAttribute(arg.getArgNo(),Attribute::StructRet) ||
-                  callee->hasParamAttribute(arg.getArgNo(),Attribute::InAlloca) ||
-                  callee->hasParamAttribute(arg.getArgNo(),Attribute::ByRef) ||
-                  callee->hasParamAttribute(arg.getArgNo(),Attribute::Preallocated) ||
-                  callee->hasParamAttribute(arg.getArgNo(),Attribute::Nest) ||
-                  callee->hasParamAttribute(arg.getArgNo(),Attribute::SwiftSelf) ||
-                  callee->hasParamAttribute(arg.getArgNo(),Attribute::SwiftError) ||
-                  callee->hasParamAttribute(arg.getArgNo(),Attribute::InReg);
-            })) return fail("call requires scalar register arguments and result");
+        if (!scalarRegisterTypes(*callee)) return fail("call requires scalar register arguments and result");
       }
       if (desc.isBranch() && !item.branch &&
           (desc.isConditionalBranch() || item.externalFunction.empty() || !abi.directionFlagClear))
         return fail(Twine("unresolved external/indirect branch: ")+item.relocationTarget);
+      if (desc.isBranch() && !item.branch) {
+        auto *module=function.getParent();
+        auto *callee=module->getFunction(item.externalFunction);
+        // A defined, sized assembly entry can acquire its register ABI from
+        // this observed C tail caller. Its body must then be lifted under
+        // that ABI as a separate obligation. An undefined external entry
+        // has no such body to check and requires its own source prototype.
+        if (!callee && item.externalFunctionDefined && !module->getNamedValue(item.externalFunction) &&
+            cRegisterConvention(&function) && scalarRegisterTypes(function))
+          callee=Function::Create(function.getFunctionType(),GlobalValue::ExternalLinkage,item.externalFunction,*module);
+        if (!cRegisterConvention(&function) || !cRegisterConvention(callee) ||
+            !scalarRegisterTypes(*callee))
+          return fail("tail transfer requires a linked scalar C register ABI");
+        if (callee->getFunctionType()!=function.getFunctionType())
+          return fail("tail transfer has an incompatible declared ABI");
+      }
       if (item.hasRelocation && !desc.isBranch() && !desc.isCall() && !item.data)
         return fail("symbolic data relocation requires typed data binding");
     }
@@ -681,17 +707,7 @@ public:
             // A direct tail transfer forwards the current argument registers
             // and returns the callee's result in the caller's declared ABI.
             // Its body is a separate ordinary compilation/link obligation.
-            auto *module=function.getParent();
-            auto *callee=module->getFunction(item.externalFunction);
-            if (function.hasFnAttribute("ebpfos.asm.register-abi") ||
-                (callee && callee->hasFnAttribute("ebpfos.asm.register-abi")))
-              return fail("tail transfer requires an observed callee register ABI");
-            if (callee && (callee->getFunctionType()!=function.getFunctionType() || callee->getCallingConv()!=CallingConv::C))
-              return fail("tail transfer has an incompatible declared ABI");
-            if (!callee) {
-              if (module->getNamedValue(item.externalFunction)) return fail("tail target is a non-function IR value");
-              callee=Function::Create(function.getFunctionType(),GlobalValue::ExternalLinkage,item.externalFunction,*module);
-            }
+            auto *callee=function.getParent()->getFunction(item.externalFunction);
             SmallVector<Value *> arguments;
             for (auto &arg:function.args()) {
               unsigned number=registerNumber(abi.inputs[arg.getArgNo()]);
@@ -706,7 +722,8 @@ public:
               arguments.push_back(arg.getType()->isPointerTy()?builder.CreateIntToPtr(value,arg.getType()):builder.CreateZExtOrTrunc(value,arg.getType()));
             }
             returnDirections.emplace_back(flag(5)); // C callees also require DF=0 on entry
-            Value *result=builder.CreateCall(callee,arguments);
+            auto *result=builder.CreateCall(callee,arguments);
+            result->setAttributes(callee->getAttributes());
             if (function.getReturnType()->isVoidTy()) builder.CreateRetVoid();else builder.CreateRet(result);
             break;
           }

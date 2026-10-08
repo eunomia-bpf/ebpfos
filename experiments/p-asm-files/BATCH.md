@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Resolve exact external JMP relocations against declared scalar C ABIs; retain caller-derived ABI propagation only for defined assembly entries | All 120 attempted: 22 lifted / 47 aliases / 51 unavailable; emitted IR unchanged. WK: 19 compiled / seven named admissions, zero gain; whole-image delta pending. Core task switch now reaches its incoming RSP/context requirement | Extended CALL family: 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock admission. 13 file controls, 25 constraint controls and 200,000 host tail cases |
 | Decode YMM shuffles, lane arithmetic and flag-preserving RORX; prove counted frame fills across exact loop exits, including nested loops | All 120 attempted: 22 lifted, 47 aliases, 51 unavailable. `sha256_transform_rorx` gains IR and next hits the BPF stack limit. WK replay: 19 compiled / seven named admissions, zero gain; whole-image delta pending | One AVX2 family: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Lane boundaries, mask zeroing, saturated shifts, unaligned sources, flags and counted fills; 35 host controls plus 25 constraint controls |
 | Prove indexed private-frame bounds and initialized bytes; retain SUB/CMP signed predicates; decode scalar byte swaps and SIMD byte shifts | All 120 attempted: 21 lifted, 47 aliases, 52 unavailable; current WK emitted-body replay: 19 compiled, seven named admissions. No additional body emitted; whole-image delta pending. SHA-NI next fails a frame bound; AVX2 next fails VPSHUFBYrr | One frame family: 1,024 separate native/eBPF KVM pairs, zero differences; indexed bytes, overlapping stores, swaps, SIMD transfer/shift and signed conditions; canonical stock load succeeds; 24 frame and 25 constraint controls |
 | Bind unlocked XADD/CMPXCHG addresses through existing per-opcode effects without an alignment promise | All 120 rows unchanged: 21 lifted / 47 C-alias obligations / 52 unavailable. WK inline-family replay: 12 more emitted, zero admitted; full-image delta pending | One local-exchange family: 1,024 separate native/eBPF KVM pairs, zero differences; packed words, old results and zero flags; matching stock admission succeeds |
@@ -28,23 +29,23 @@
 | Preserve caller DF across MC-decoded branches and asm-goto successors | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; emitted IR byte-identical to the stock-checked 19 compiled / seven admitted artifact | TEST/BT/JCC followed by REP MOVSB: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
 | Share LFENCE KOperation emission with inline MC translation | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; emitted IR unchanged | Inline and decoded-file LFENCE: 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock load succeeds; registers/flags and timestamp widths, no timing proof |
 
-Current complete assembly batch: **21 lifted, 47 weak C-body alias obligations,
-52 unavailable**. The current emitted-body replay uses WK’s saved compiler and
-real-callee loader: **19/21 compiled**, **7/21 named admissions**. Five pointer-return
+Current complete assembly batch: **22 lifted, 47 weak C-body alias obligations,
+51 unavailable**. The current emitted-body replay uses WK’s saved compiler and
+real-callee loader: **19/22 compiled**, **7/22 named admissions**. Five pointer-return
 bodies and two incomplete BTF prototypes are not checked; three bodies fail
-nullable-pointer access; two exceed the
+nullable-pointer access; three exceed the
 BPF stack limit; two thunks need their real C callees. This scope does not measure
 whole-image admission or closure-complete; those await WK’s full run.
 `__SCT__*` remains SC's lane.
 
 Remaining lift failures: exception recovery 24; caller state/ABI 16; indexed
-computational bodies 2 (AVX2 shuffle opcode / SHA-NI frame bound); bootstrap stack context 1; typed data relocation
-4; call ABI 2; external branches 2; opcode 1.
+computational body 1 (SHA-NI frame bound); bootstrap stack context 1; typed data relocation
+5; call ABI 2; external branches 1; opcode 1.
 Latest codegen/load failures: pointer return ABI 5; incomplete pointer BTF
-types 2; nullable-pointer access 3; BPF stack limit 2; missing compiled C
+types 2; nullable-pointer access 3; BPF stack limit 3; missing compiled C
 callees 2 (stock check not reached). Every failure is retained raw.
 Core: `copy_mc_enhanced_fast_string` requires machine-check recovery (type 14);
-`__switch_to_asm` requires P7/P8 task-context bindings. SHA-NI still needs a proved index bound; AVX2 needs decoded shuffle rules.
+`__switch_to_asm` requires P7/P8 task-context bindings. SHA-NI still needs a proved index bound; AVX2 now emits IR and reaches the BPF stack limit.
 
 Native oracle and stock admission: canonical Linux 7.1.8 `#10`. Differential
 eBPF execution: Linux 7.1.8-00269-gb809cfaaf37b-dirty `#63`; differential guests
@@ -125,3 +126,5 @@ Local-exchange raw: `results/p-local-exchanges-20261008.tar.gz` (all rows and CL
 Frame-rule raw: `results/p-indexed-frames-20261008.tar.gz` (all-120 CLI/pass agreement and host controls), `results/p-indexed-frames-wk-20261008.tar.gz` (all 21 WK compiler/load results), `results/p-indexed-frames-comparison-final-kvm-20261008.tar.gz` (differential). The main archive retains earlier family attempts: runner layout mismatch, canonical test-run unavailable (-524), and unsupported OR64mr in the initial fixture. No assumed frame bounds or initialized bytes are added.
 
 AVX2 raw: `results/p-avx2-mc-20261008.tar.gz` (all-120 CLI/pass agreement, host controls and earlier failures), `results/p-avx2-mc-nested-wk-20261008.tar.gz` (all 22 through WK’s saved compiler and canonical stock loader), `results/p-avx2-mc-program16-kvm-20261008.tar.gz` (family differential). The closed family test retains two computational subprograms checked in the driver’s context; it does not establish standalone SHA admission. Core file bodies still require source exception recovery or P7/P8 execution contexts.
+
+Tail-transfer raw: `results/p-tail-mc-20261008.tar.gz` (all-120 CLI/pass agreement, unchanged emitted IR, controls and failed earlier attempts), `results/p-tail-wk-20261008.tar.gz` (all emitted bodies through WK’s saved compiler/stock loader), `results/p-tail-calls-kvm-20261008.tar.gz` (CALL-family differential). No task-stack binding is invented; that remains P7/P8.

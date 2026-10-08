@@ -127,4 +127,49 @@ scalar_call_pointer:
  popq %rbp
  retq
 .size scalar_call_pointer,.-scalar_call_pointer
+
+/* Undefined ELF entries must retain their declared C register ABI. The
+ * narrow argument wraps before the transfer; no return-site MOV32 exists. */
+.globl scalar_tail64
+.type scalar_tail64,@function
+scalar_tail64:
+ addl $5,%edi
+ xorq $-1,%rsi
+ jmp call_scalar64
+.size scalar_tail64,.-scalar_tail64
+
+.globl scalar_tail32
+.type scalar_tail32,@function
+scalar_tail32:
+ subl $7,%edi
+ jmp call_scalar32
+.size scalar_tail32,.-scalar_tail32
+
+.globl tail_offset
+.type tail_offset,@function
+tail_offset:
+ jmp call_scalar64+1
+.size tail_offset,.-tail_offset
+
+.globl tail_conditional
+.type tail_conditional,@function
+tail_conditional:
+ testl %edi,%edi
+ je call_scalar64
+ xorl %eax,%eax
+ retq
+.size tail_conditional,.-tail_conditional
+
+.globl tail_indirect
+.type tail_indirect,@function
+tail_indirect:
+ jmp *%rsi
+.size tail_indirect,.-tail_indirect
+
+.globl tail_direction
+.type tail_direction,@function
+tail_direction:
+ std
+ jmp call_scalar64
+.size tail_direction,.-tail_direction
 .section .note.GNU-stack,"",@progbits

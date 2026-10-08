@@ -13,6 +13,8 @@ extern unsigned long scalar_call64(unsigned,unsigned long);
 extern unsigned scalar_call32(unsigned,unsigned long);
 extern unsigned long scalar_call32_extend(unsigned,unsigned long);
 extern unsigned long scalar_call_pointer(unsigned long *,unsigned);
+extern unsigned long scalar_tail64(unsigned,unsigned long);
+extern unsigned scalar_tail32(unsigned,unsigned long);
 register unsigned long call_stack __asm__("rsp");
 __attribute__((noinline)) void call_effect(void) {
  closure_answer.values[2]+=0x9e3779b97f4a7c15UL;
@@ -50,6 +52,8 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  closure_answer.values[1]^=scalar_call32(x,value);
  closure_answer.values[1]^=scalar_call32_extend(x+1,~value);
  closure_answer.values[0]^=scalar_call_pointer(&closure_answer.values[2],x);
+ closure_answer.values[0]^=scalar_tail64(x,value);
+ closure_answer.values[1]^=scalar_tail32(x,~value);
  // Exercise the same MC CALL rule at an inline-asm site as well as file
  // bodies. Both the source C arguments and result are explicit constraints.
  unsigned long inline_result;

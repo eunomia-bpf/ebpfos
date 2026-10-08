@@ -89,7 +89,7 @@ class AssemblyFiles(unittest.TestCase):
             'declare i64 @narrow_input(i8)\ndeclare i64 @undefined_flags(i64)\n'
             'declare i64 @inconsistent_stack(i64)\ndeclare i64 @instruction_middle(i64)\n',
             ['external_branch','unbound','narrow_input','undefined_flags','inconsistent_stack','instruction_middle'],False)
-        expected={'external_branch':'external/indirect branch','unbound':'incoming state',
+        expected={'external_branch':'linked scalar C register ABI','unbound':'incoming state',
             'narrow_input':'incoming state','undefined_flags':'undefined flags',
             'inconsistent_stack':'stack','instruction_middle':'instruction boundary'}
         for record in records:
@@ -147,7 +147,8 @@ class AssemblyFiles(unittest.TestCase):
         for record in records:self.assertIn('prefix',record['failure'].lower())
 
     def test_tail_transfer_uses_live_registers_and_links_real_body(self):
-        records=self.lift('declare i64 @tail_forward(i64,i64)\n',['tail_forward','tail_leaf'])
+        records=self.lift('declare i64 @tail_forward(i64,i64)\ndeclare i64 @tail_leaf(i64,i64)\n',
+                          ['tail_forward','tail_leaf'])
         self.assertTrue(all(r['lifted'] for r in records))
         ir=subprocess.check_output(['llvm-dis-18',self.work/'lifted.bc','-o','-'],text=True)
         self.assertIn('call i64 @tail_leaf',ir)
@@ -155,6 +156,12 @@ class AssemblyFiles(unittest.TestCase):
         library=ctypes.CDLL(str(self.work/'tail.so'));library.tail_forward.argtypes=[ctypes.c_uint64]*2;library.tail_forward.restype=ctypes.c_uint64
         for a,b in ((0,0),(17,42),((1<<64)-1,7)):
             self.assertEqual(library.tail_forward(a,b),(a+b+3)&((1<<64)-1))
+
+    def test_defined_tail_body_acquires_abi_from_observed_caller(self):
+        records=self.lift('declare i64 @tail_forward(i64,i64)\n',['tail_forward','tail_leaf'])
+        self.assertTrue(all(r['lifted'] for r in records))
+        ir=subprocess.check_output(['llvm-dis-18',self.work/'lifted.bc','-o','-'],text=True)
+        self.assertIn('define i64 @tail_leaf(i64',ir)
 
     def test_elf_constants_have_typed_shared_storage(self):
         self.lift('declare i64 @constant_word(i64)\ndeclare ptr @constant_address_a()\n'
