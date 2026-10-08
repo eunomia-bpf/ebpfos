@@ -1,0 +1,92 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Resolve instruction descriptors, never native Linux function imports.
+#include "../btf_image.h"
+#include "../plan/koperation_data.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Passes/PassPlugin.h"
+#include <cstdlib>
+
+using namespace llvm;
+namespace {
+bool matchesType(const ebpfos::BTF &image, unsigned id, StringRef spelling) {
+  spelling = spelling.trim();
+  id = image.strip(id);
+  if (spelling.consume_back("*")) {
+    const auto *type = image.type(id);
+    if (!type || btf_kind(type) != BTF_KIND_PTR) return false;
+    return matchesType(image, type->type, spelling);
+  }
+  if (spelling == "void") return id == 0;
+  unsigned bytes = StringSwitch<unsigned>(spelling)
+      .Case("u8", 1).Case("u32", 4).Cases("u64", "unsigned long", 8)
+      .Default(0);
+  const auto *type = image.type(id);
+  return bytes && type && btf_kind(type) == BTF_KIND_INT &&
+      type->size == bytes && btf_int_bits(type) == bytes * 8 &&
+      btf_int_offset(type) == 0 && !(btf_int_encoding(type) & BTF_INT_SIGNED);
+}
+
+bool matchesAbi(const ebpfos::BTF &image, unsigned id, StringRef abi) {
+  const auto *function = image.type(id);
+  const auto *proto = function ? image.type(function->type) : nullptr;
+  if (!proto || btf_kind(proto) != BTF_KIND_FUNC_PROTO) return false;
+  auto parts = abi.split('(');
+  if (parts.first == abi || !parts.second.consume_back(")") ||
+      !matchesType(image, proto->type, parts.first)) return false;
+  SmallVector<StringRef> arguments;
+  if (!parts.second.empty()) parts.second.split(arguments, ',');
+  if (arguments.size() != btf_vlen(proto)) return false;
+  for (unsigned i = 0; i < arguments.size(); ++i)
+    if (!matchesType(image, btf_params(proto)[i].type, arguments[i])) return false;
+  return true;
+}
+
+struct Bind : PassInfoMixin<Bind> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    const char *path = std::getenv("EBPFOS_TYPE_BTF");
+    if (!path || !*path) report_fatal_error("EBPFOS_TYPE_BTF required for KOperation bindings");
+    ebpfos::BTF image(path);
+    if (!image.data) report_fatal_error(Twine(image.error));
+    auto *table = module.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
+    table->clearOperands();
+    std::map<std::string, std::string> abis;
+    for (const auto &recipe : koperation_data::opcodeRecipes())
+      abis.emplace(recipe.kfunc.str(), recipe.abi.str());
+    // Existing fixed-width memory effect ABIs. current_task is deliberately
+    // absent: BTF existence cannot establish a per-CPU pointer's provenance.
+    for (auto entry : {std::make_pair("xadd64", "u64(u64*,u64)"),
+                       std::make_pair("atomic64", "u64(u64*,u64,u64)"),
+                       std::make_pair("atomic32", "u32(u32*,u32,u32)"),
+                       std::make_pair("load32", "u32(u32*)")})
+      abis.emplace(entry.first, entry.second);
+    unsigned bound = 0;
+    for (const auto &[operation, abi] : abis) {
+      auto ids = image.find(BTF_KIND_FUNC, "bpf_ebpfos_kop_" + operation);
+      unsigned selected = 0;
+      for (unsigned id : ids) {
+        if (!matchesAbi(image, id, abi)) continue;
+        if (selected) report_fatal_error(Twine("ambiguous KOperation descriptor: ") + operation);
+        selected = id;
+      }
+      if (!selected) continue;
+      auto &context = module.getContext();
+      table->addOperand(MDNode::get(context, {
+          MDString::get(context, operation), ConstantAsMetadata::get(
+              ConstantInt::get(Type::getInt32Ty(context), selected))}));
+      ++bound;
+    }
+    errs() << "KOperation bindings: " << bound << " matching image descriptors\n";
+    return PreservedAnalyses::none();
+  }
+};
+}
+extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
+  return {LLVM_PLUGIN_API_VERSION, "ebpfos-koperation-bindings", "1",
+      [](PassBuilder &builder) {
+        builder.registerPipelineParsingCallback([](StringRef name,
+            ModulePassManager &passes, ArrayRef<PassBuilder::PipelineElement>) {
+          if (name != "ebpfos-koperation-bindings") return false;
+          passes.addPass(Bind()); return true;
+        });
+      }};
+}

@@ -4,6 +4,7 @@
 // Shared by the instruction lifter and its data-emission pass. Runtime
 // descriptor expansion and native emission remain in the L1 substrate.
 #include "asm_lifter.h"
+#include "koperation_binding.h"
 #include "llvm/ADT/StringExtras.h"
 #include "llvm/ADT/StringSwitch.h"
 #include "llvm/IR/InstIterator.h"
@@ -400,9 +401,7 @@ inline IntrinsicBinding bindIntrinsic(const CallBase &call) {
   }
   const auto *recipe = lookupBoundOpcode(encode(intrinsicAssembly(id)).front());
   if (!recipe) return {};
-  std::string key = "P_X86_KOP_" + recipe->kfunc.upper() + "_BTF_ID";
-  const char *value = std::getenv(key.c_str());
-  unsigned btfId = value ? std::strtoul(value, nullptr, 10) : 0;
+  unsigned btfId = descriptorId(*call.getModule(), recipe->kfunc);
   uint64_t payload = id == Intrinsic::x86_sse2_pause ?
       (uint64_t(btfId) << 8) | 2 : btfId;
   return {recipe, btfId, payload, outputBits};

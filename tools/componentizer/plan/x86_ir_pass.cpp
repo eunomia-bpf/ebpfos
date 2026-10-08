@@ -91,33 +91,20 @@ struct Inventory : PassInfoMixin<Inventory> {
       if (error) report_fatal_error(Twine("cannot write ready record: ") +
                                      error.message());
     }
-    unsigned pushf64BtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_PUSHF64_BTF_ID"))
-      pushf64BtfId = std::strtoul(id, nullptr, 10);
-    unsigned invlpgBtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_INVLPG_BTF_ID"))
-      invlpgBtfId = std::strtoul(id, nullptr, 10);
-    unsigned rdseed64BtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_RDSEED64_BTF_ID"))
-      rdseed64BtfId = std::strtoul(id, nullptr, 10);
-    unsigned cpuidBtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_CPUID_BTF_ID"))
-      cpuidBtfId = std::strtoul(id, nullptr, 10);
+    unsigned pushf64BtfId = koperation_data::descriptorId(M, "pushf64");
+    unsigned invlpgBtfId = koperation_data::descriptorId(M, "invlpg");
+    unsigned rdseed64BtfId = koperation_data::descriptorId(M, "rdseed64");
+    unsigned cpuidBtfId = koperation_data::descriptorId(M, "cpuid");
     unsigned timestampBtfIds[2] = {};
     for (unsigned i = 0; i < 2; ++i) {
-      const char *key = i ? "P_X86_KOP_RDTSCP_BTF_ID" : "P_X86_KOP_RDTSC_BTF_ID";
-      if (const char *id = std::getenv(key))
-        timestampBtfIds[i] = std::strtoul(id, nullptr, 10);
+      timestampBtfIds[i] = koperation_data::descriptorId(M, i ? "rdtscp" : "rdtsc");
     }
     unsigned readCrBtfIds[5] = {};
     for (unsigned number : {0, 2, 3, 4}) {
-      std::string name = "P_X86_KOP_READ_CR" + std::to_string(number) + "_BTF_ID";
-      if (const char *id = std::getenv(name.c_str()))
-        readCrBtfIds[number] = std::strtoul(id, nullptr, 10);
+      readCrBtfIds[number] = koperation_data::descriptorId(M,
+          "read_cr" + std::to_string(number));
     }
-    unsigned reloadCr3BtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_RELOAD_CR3_BTF_ID"))
-      reloadCr3BtfId = std::strtoul(id, nullptr, 10);
+    unsigned reloadCr3BtfId = koperation_data::descriptorId(M, "reload_cr3");
     SmallVector<StringRef> moduleLines;
     StringRef(M.getModuleInlineAsm()).split(moduleLines, '\n');
     uint64_t rowIndex = 0;
@@ -1236,56 +1223,31 @@ struct Lower : PassInfoMixin<Lower> {
                              "patchable-function-prefix"})
         F.removeFnAttr(name);
     }
-    unsigned pushf64BtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_PUSHF64_BTF_ID"))
-      pushf64BtfId = std::strtoul(id, nullptr, 10);
+    unsigned pushf64BtfId = koperation_data::descriptorId(M, "pushf64");
     unsigned changed = 0, unmapped = 0;
     if (x86Source)
       for (Function &function : M)
         if (!function.isDeclaration())
           changed += liftLocalIrqRegions(function, pushf64BtfId);
-    unsigned kopBtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_XADD64_BTF_ID"))
-      kopBtfId = std::strtoul(id, nullptr, 10);
-    unsigned atomic64BtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_ATOMIC64_BTF_ID"))
-      atomic64BtfId = std::strtoul(id, nullptr, 10);
-    unsigned atomic32BtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_ATOMIC32_BTF_ID"))
-      atomic32BtfId = std::strtoul(id, nullptr, 10);
-    unsigned barrierBtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_COMPILER_BARRIER_BTF_ID"))
-      barrierBtfId = std::strtoul(id, nullptr, 10);
-    unsigned load32BtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_LOAD32_BTF_ID"))
-      load32BtfId = std::strtoul(id, nullptr, 10);
-    unsigned currentTaskBtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_CURRENT_TASK_BTF_ID"))
-      currentTaskBtfId = std::strtoul(id, nullptr, 10);
-    unsigned invlpgBtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_INVLPG_BTF_ID"))
-      invlpgBtfId = std::strtoul(id, nullptr, 10);
-    unsigned rdseed64BtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_RDSEED64_BTF_ID"))
-      rdseed64BtfId = std::strtoul(id, nullptr, 10);
-    unsigned cpuidBtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_CPUID_BTF_ID"))
-      cpuidBtfId = std::strtoul(id, nullptr, 10);
+    unsigned kopBtfId = koperation_data::descriptorId(M, "xadd64");
+    unsigned atomic64BtfId = koperation_data::descriptorId(M, "atomic64");
+    unsigned atomic32BtfId = koperation_data::descriptorId(M, "atomic32");
+    unsigned barrierBtfId = koperation_data::descriptorId(M, "compiler_barrier");
+    unsigned load32BtfId = koperation_data::descriptorId(M, "load32");
+    unsigned currentTaskBtfId = koperation_data::descriptorId(M, "current_task");
+    unsigned invlpgBtfId = koperation_data::descriptorId(M, "invlpg");
+    unsigned rdseed64BtfId = koperation_data::descriptorId(M, "rdseed64");
+    unsigned cpuidBtfId = koperation_data::descriptorId(M, "cpuid");
     unsigned timestampBtfIds[2] = {};
     for (unsigned i = 0; i < 2; ++i) {
-      const char *key = i ? "P_X86_KOP_RDTSCP_BTF_ID" : "P_X86_KOP_RDTSC_BTF_ID";
-      if (const char *id = std::getenv(key))
-        timestampBtfIds[i] = std::strtoul(id, nullptr, 10);
+      timestampBtfIds[i] = koperation_data::descriptorId(M, i ? "rdtscp" : "rdtsc");
     }
     unsigned readCrBtfIds[5] = {};
     for (unsigned number : {0, 2, 3, 4}) {
-      std::string name = "P_X86_KOP_READ_CR" + std::to_string(number) + "_BTF_ID";
-      if (const char *id = std::getenv(name.c_str()))
-        readCrBtfIds[number] = std::strtoul(id, nullptr, 10);
+      readCrBtfIds[number] = koperation_data::descriptorId(M,
+          "read_cr" + std::to_string(number));
     }
-    unsigned reloadCr3BtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_RELOAD_CR3_BTF_ID"))
-      reloadCr3BtfId = std::strtoul(id, nullptr, 10);
+    unsigned reloadCr3BtfId = koperation_data::descriptorId(M, "reload_cr3");
     SmallVector<Instruction *> deadRegisterOps;
     std::set<Instruction *> pendingReloadWrites;
     // String stores split blocks. Snapshot source calls before changing the

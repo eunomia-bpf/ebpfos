@@ -9,6 +9,7 @@
 | Constant `memcpy` / `memset` larger than 1,024 bytes become LLVM loops | Whole IR: 37 copies / 40 clears; same `early_ioremap_init` unit changes unsupported `memset` → emitted BPF | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: 1,024 pairs × 2,208 bytes, zero mismatches; both transfer bodies admitted; same object passes canonical stock load |
 | Scalar 32/64-bit `ctlz` expansion, including after O2 | Whole IR: 67 sites; identical-input replay of all eight WK `ctlz` failures: 0 → 8 emitted, including core `seq_put_hex_ll` | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: 1,024 pairs × 4 values, zero mismatches; count and hexadecimal-width family; same object passes canonical stock load |
 | MC-decoded LOCK arithmetic with zero/sign output, separate effect lowering | Whole IR: 3 newly lifted flag sites in `prepare_kernel_cred`, `rcu_barrier`, `rcu_barrier_tasks`; 186 volatile atomic sites across 129 functions | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: 1,024 pairs × 40 values and 40,000 concurrent calls, zero mismatches; same object admitted on canonical image |
+| Matching-image KOperation IDs from libbpf BTF, before MC effect lowering | 24 existing descriptors; 619 KOperation sites / 422 affected functions, including `_raw_spin_lock_irqsave`, `__schedule`, and core TLB paths; unmapped sites 17,555 → 16,931 | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: CPUID and PUSHF64 IF/fixed-bit reads, 1,024 pairs × 5 values, zero mismatches; canonical stock admission |
 
 - Memory rule: [compiler](../../tools/componentizer/idioms/memory_loops.cpp),
   [host controls](../../tools/componentizer/idioms/test_memory_loops.py).
@@ -49,9 +50,14 @@
   Return/frame addresses need a compiled call-frame/code-address contract;
   replacing them with zero or native-caller helpers would change semantics.
   The ctlz/eight-failure work is finished at `061415c8`; no further replay work.
-- Latest WK full result (`5e5fe1f5`): 13,623 compiled, 391 admitted and 294
-  closure-complete / 20,965. Its isolated mutable globals were private during O2;
-  the new full run preserves shared-state visibility. Rule-specific admission
-  changes remain unmeasured; codegen improvements are not admission increases.
+- Descriptor raw: results/u-kop-bindings-20261008.tar.gz; twelve real-BTF controls,
+  ABI widths/pointer shape/arity checked before binding; the image table overrides
+  stale numeric IDs. No native import registrations. Per-CPU pointer provenance
+  is excluded. Rebuilt final compiler emits byte-identical tested objects.
+- Latest WK full result (`6b606457`, results/wk-20261008T002802Z): 13,778 compiled,
+  989 admitted and 989 closure-complete / 20,965 (+155 / +598 / +695). This
+  includes shared-state batch repairs and concurrent rules; no individual U
+  attribution. Descriptor binding is in the next active round,
+  results/wk-20261008T014152Z. Its admission change remains unmeasured.
 - Native coexistence removal is complete; [inventory](../../docs/history/2026-10-06-transitional-removal.md).
   Earlier scoped closure results remain historical, outside the WK gradient.

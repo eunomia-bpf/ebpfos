@@ -30,6 +30,7 @@ PLUGINS = [
     ('sections', 'sections/pass.cpp', 'core analysis passes mc mcparser x86'),
     ('clamp', 'idioms/user_pointer_clamp.cpp', 'core passes mc mcparser x86'),
     ('fences', 'idioms/hardware_fences.cpp', 'core passes mc mcparser x86'),
+    ('kop-bindings', 'idioms/koperation_bindings.cpp', 'core analysis passes mc mcparser x86 transformutils'),
     ('assembly', 'plan/x86_ir_pass.cpp', 'core analysis passes mc mcparser x86 transformutils'),
     ('memory', 'idioms/memory_loops.cpp', 'core analysis passes transformutils'),
     ('bounds', 'idioms/coupled_bounds.cpp', 'core analysis passes'),
@@ -131,7 +132,7 @@ def stages(build, source, work):
     early = ['sections', 'clamp', 'fences']
     return [
         ('idioms', early, 'u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify'),
-        ('assembly', ['assembly'], 'p-x86-lower,verify'),
+        ('assembly', ['kop-bindings', 'assembly'], 'ebpfos-koperation-bindings,p-x86-lower,verify'),
         ('optimize', ['memory', 'bounds', 'cttz', 'returns', 'induction', 'loop-counts', 'offsets', 'scaled', 'rounded', 'identities', 'roundtrips'],
             'ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,'
             'function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts),ebpfos-rounded-indices,verify'),

@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Real BTF and LLVM API checks: wrong-width/signed/pointer/arity contracts
+// cannot acquire a descriptor ID, and an image table overrides stale IDs.
+#include "koperation_bindings.cpp"
+#include "../plan/koperation_binding.h"
+#include <cstdio>
+
+int main(int argc, char **argv) {
+  if (argc != 2) return 2;
+  struct btf *types = btf__new_empty();
+  unsigned word = btf__add_int(types, "word", 8, 0);
+  unsigned half = btf__add_int(types, "half", 4, 0);
+  unsigned signedWord = btf__add_int(types, "signed_word", 8, BTF_INT_SIGNED);
+  unsigned pointer = btf__add_ptr(types, word);
+  unsigned qualified = btf__add_typedef(types, "qualified", btf__add_const(types, word));
+  auto function = [&](const char *name, unsigned result,
+                      std::initializer_list<unsigned> args) {
+    int proto = btf__add_func_proto(types, result);
+    for (unsigned arg : args)
+      if (btf__add_func_param(types, "arg", arg)) std::abort();
+    return btf__add_func(types, name, BTF_FUNC_GLOBAL, proto);
+  };
+  unsigned cpuid = function("bpf_ebpfos_kop_cpuid", qualified, {half, half, pointer});
+  function("bpf_ebpfos_kop_rdtsc", signedWord, {});
+  function("bpf_ebpfos_kop_pushf64", half, {});
+  function("bpf_ebpfos_kop_current_task", pointer, {});
+  __u32 bytes;
+  auto *data = btf__raw_data(types, &bytes);
+  FILE *file = std::fopen(argv[1], "wb");
+  if (!file || std::fwrite(data, 1, bytes, file) != bytes || std::fclose(file)) return 3;
+  btf__free(types);
+  ebpfos::BTF image(argv[1]);
+  if (!image.data) return 4;
+  unsigned checks = 0;
+  auto expect = [&](bool actual, bool wanted) { ++checks; if (actual != wanted) std::abort(); };
+  expect(matchesAbi(image, cpuid, "u64(u32,u32,u64*)"), true);
+  for (StringRef abi : {"u32(u32,u32,u64*)", "u64(u64,u32,u64*)",
+                        "u64(u32,u32,u32*)", "u64(u32,u32,u64)",
+                        "u64(u32,u32)", "u64(u32,u32,u64*)suffix"})
+    expect(matchesAbi(image, cpuid, abi), false);
+  setenv("EBPFOS_TYPE_BTF", argv[1], 1);
+  setenv("P_X86_KOP_CPUID_BTF_ID", "777", 1);
+  setenv("P_X86_KOP_PUSHF64_BTF_ID", "777", 1);
+  LLVMContext context;
+  Module module("binding-test", context);
+  ModuleAnalysisManager analyses;
+  Bind().run(module, analyses);
+  expect(koperation_data::descriptorId(module, "cpuid") == cpuid, true);
+  expect(koperation_data::descriptorId(module, "pushf64") == 0, true);
+  expect(koperation_data::descriptorId(module, "rdtsc") == 0, true);
+  expect(koperation_data::descriptorId(module, "current_task") == 0, true);
+  // Re-running must replace the table, not append duplicate records.
+  Bind().run(module, analyses);
+  expect(module.getNamedMetadata("ebpfos.koperation.bindings")->getNumOperands() == 1, true);
+  std::printf("BTF_BINDINGS checks=%u real_btf=1 stale_id_ignored=1\n", checks);
+  return 0;
+}
