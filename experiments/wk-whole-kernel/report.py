@@ -411,10 +411,11 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         idioms_text = ', '.join(names[:3]) + ('…' if len(names)>3 else '') or 'none'
         header += f'| {label} | {c["functions"]} | {c["owner"]} | {idioms_text}: {biggest["functions"]} | '+', '.join('`'+n+'`' for n in c['examples'])+' |\n'
     header += '\nBlocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): '+ '; '.join(
-        '`'+d['callee']+'` '+str(d['functions'])+' ('+d['state']+', '+d['owner']+')' for d in dependencies[:5])+'.\n\n'
+        '`'+d['callee']+'` '+str(d['functions'])+' ('+d['state']+', '+d['owner']+')' for d in dependencies[:5])+'.'
     if compiled_bindings:
-        header += 'Unresolved extern bindings to compiled functions (SC): '+ '; '.join(
-            '`'+d['callee']+'` '+str(d['functions']) for d in compiled_bindings[:3])+'.\n\n'
+        header += ' Unresolved extern bindings to compiled functions (SC): '+ '; '.join(
+            '`'+d['callee']+'` '+str(d['functions']) for d in compiled_bindings[:3])+'.'
+    header += '\n\n'
     header += (f'U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. '
         f'Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. '
         f'Full cause, diagnostic, idiom and named-callee rankings: `{summary["raw"]}/summary.json.gz`; '
