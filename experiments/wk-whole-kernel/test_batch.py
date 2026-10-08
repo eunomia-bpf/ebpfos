@@ -424,7 +424,23 @@ __attribute__((noinline)) long wk_passing_caller(long n) { return wk_failing_cal
     stage,text,obj=run.lower(build,duplicate/'driver.bc',duplicate,out/'compile/6')
     assert obj,(stage,text)
     run.packed(out/'load-objects/6.o.gz',obj.read_bytes())
-    measured = run.guest(build,out,[0,1,2,3,4,5,6],999,4)
+    # A libc-named body must remain a real subprogram. The old zero scalar
+    # input let SelectionDAG fold memcmp(..., 0) to an empty two-insn entry.
+    builtin=work/'builtin';builtin.mkdir(exist_ok=True)
+    (builtin/'source.c').write_text('''__attribute__((noinline)) int memcmp(const unsigned char *a, const unsigned char *b, unsigned long n) {
+    return n && a && b ? *a - *b : 0;
+}
+''')
+    subprocess.run(['clang-18','-g','-O1','-fno-builtin','-emit-llvm','-c',builtin/'source.c','-o',builtin/'source.bc'],check=True)
+    subprocess.run([build/'driver','--input',builtin/'source.bc','--entry','memcmp',
+        '--btf',run.CANONICAL/'vmlinux.btf','--out',builtin/'driver.bc'],check=True)
+    text=subprocess.check_output(['llvm-dis-18',builtin/'driver.bc','-o','-'],text=True)
+    assert 'load volatile i64' in text and 'nobuiltin' in text, text
+    subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',builtin/'driver.bc','-o',builtin/'test.o'],check=True)
+    run.packed(out/'load-objects/7.o.gz',(builtin/'test.o').read_bytes())
+    measured = run.guest(build,out,[0,1,2,3,4,5,6,7],999,4)
+    assert measured[7]['load_instructions'] > 2, measured[7]
+    assert global_root_verified(measured[7]['verifier_log'],'memcmp'), measured[7]
     collision=dict(id=7,function='wk_duplicate',compiled=True)
     apply_verdict(collision,{k:v for k,v in measured[6].items() if not k.endswith('_log')},measured[6]['verifier_log'],measured[6]['libbpf_log'])
     assert collision['admitted'] and collision['failed_subprogram']=='wk_duplicate.1',collision
@@ -455,7 +471,7 @@ __attribute__((noinline)) long wk_passing_caller(long n) { return wk_failing_cal
     assert not complete_functions([caller,callee],graph)
     run.packed(out/'pair-verdicts.json.gz',json.dumps(dict(caller=caller,callee=callee,evidence=evidence)).encode())
     run.packed(out/'controls.json.gz',json.dumps(measured).encode())
-    print('Canonical KVM controls: global admission, bounds rejection, unresolved callee rejection, pure void retained, hidden root withheld, caller admitted despite failing real global callee; closure withheld.')
+    print('Canonical KVM controls: global admission, bounds rejection, unresolved callee rejection, pure void retained, hidden root withheld, caller admitted despite failing real global callee, libc-named body retained with unknown scalar input; closure withheld.')
 
 
 if __name__ == '__main__':

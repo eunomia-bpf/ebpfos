@@ -37,7 +37,8 @@ uncompiled closure members and the actual unresolved load symbols separately:
 a compiled symbol omitted by the standalone path is not relabeled as a
 compiler failure. Named blockers are ranked by compiled functions blocked.
 
-The C++ load-test entry calls the real global root using zero scalar values
+The C++ load-test entry calls the real global root using unknown scalars from
+volatile mutable slots, with builtin-call folding disabled at that call site,
 and test storage sized from its saved BTF or retained source debug signature.
 The entry is never executed. The stock verifier checks the global body on its
 own with BTF argument types; storage values do not specialize its arguments.

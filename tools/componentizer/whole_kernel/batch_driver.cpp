@@ -103,10 +103,23 @@ int main(int argc, char **argv) {
           ConstantAggregateZero::get(storage), "__wk_arg_" + std::to_string(arg.getArgNo()));
       global->setAlignment(Align(8));
       args.push_back(builder.CreatePointerCast(global, type));
-    } else if (type->isIntegerTy()) args.push_back(ConstantInt::get(type, 0));
+    } else if (type->isIntegerTy()) {
+      // Constant arguments can specialize or erase the measurement call
+      // (memcmp(..., 0), for example). A mutable volatile slot supplies an
+      // unknown scalar without changing the source function or its prototype.
+      auto *slot = new GlobalVariable(*m, type, false, GlobalValue::InternalLinkage,
+          ConstantInt::get(type, 0), "__wk_scalar_" + std::to_string(arg.getArgNo()));
+      slot->setAlignment(Align(8));
+      auto *value = builder.CreateLoad(type, slot);
+      value->setVolatile(true);
+      args.push_back(value);
+    }
     else { errs() << "load test cannot construct aggregate/vector argument\n"; return 1; }
   }
   auto *call = builder.CreateCall(root, args); call->setCallingConv(root->getCallingConv());
+  // Even optnone callers reach SelectionDAG's builtin-call simplifier.
+  // The measurement must call the real body, including libc-named functions.
+  call->addFnAttr(Attribute::NoBuiltin);
   Value *result = builder.getInt32(0);
   if (root->getReturnType()->isIntegerTy()) result = builder.CreateZExtOrTrunc(call, builder.getInt32Ty());
   else if (root->getReturnType()->isPointerTy()) result = builder.CreatePtrToInt(call, builder.getInt32Ty());
