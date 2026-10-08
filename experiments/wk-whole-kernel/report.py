@@ -231,6 +231,28 @@ def idiom_label(name):
     return labels.get(short, short.replace('_',' '))
 
 
+def previous_reports(results, before):
+    """Retained summary metadata survives the two-raw-run retention policy."""
+    results = Path(results); reports = {}
+    for path in sorted((results/'wk-history').glob('wk-*.tar.gz')):
+        name = path.name.removesuffix('.tar.gz')
+        if not re.fullmatch(r'wk-\d{8}T\d{6}Z', name) or name >= before: continue
+        with tarfile.open(path, 'r|gz') as archive:
+            for member in archive:
+                if member.name != 'summary.json.gz': continue
+                with gzip.GzipFile(fileobj=archive.extractfile(member)) as stream:
+                    data = json.load(stream)
+                break
+            else: raise ValueError(f'{path}: retained summary missing')
+        if not data['diagnostic']: reports[name] = data
+    # Prefer the current saved summary if it also has an older archive.
+    for path in sorted(results.glob('wk-*/summary.json.gz')):
+        if path.parent.name >= before: continue
+        with gzip.open(path, 'rt') as stream: data = json.load(stream)
+        if not data['diagnostic']: reports[path.parent.name] = data
+    return [reports[name] for name in sorted(reports)]
+
+
 def publish(run, rows, inventory, limit, auxiliary=()):
     run = run.resolve()
     prior_report = None
@@ -278,11 +300,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
                                admitted=sum(r['admitted'] for r in auxiliary))
     with gzip.open(run/'auxiliary-functions.jsonl.gz', 'wt') as stream:
         for row in sorted(auxiliary, key=lambda r:r['id']): stream.write(json.dumps(row, sort_keys=True)+'\n')
-    previous = []
-    for p in sorted((ROOT/'results').glob('wk-*/summary.json.gz')):
-        if p.parent.name >= run.name: continue
-        with gzip.open(p, 'rt') as stream: old = json.load(stream)
-        if not old['diagnostic']: previous.append(old)
+    previous = previous_reports(ROOT/'results', run.name)
     if previous and not limit:
         old = previous[-1]
         summary['delta'] = {key:summary[key]-old[key] for key in ['compiled', 'admitted', 'closure_complete']}

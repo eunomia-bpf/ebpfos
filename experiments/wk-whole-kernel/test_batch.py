@@ -16,7 +16,7 @@ from run import verifier_failure, classify, global_root_verified, apply_verdict,
 import run
 from subprograms import verdicts, collect_evidence, configure_names, source_name
 from retention import prune
-from report import compiler_cause, dependency_rank
+from report import compiler_cause, dependency_rank, previous_reports
 
 
 class Results(unittest.TestCase):
@@ -175,7 +175,7 @@ processed 12 insns (limit 1000000)
                 (partial/'load-objects').mkdir()
                 with gzip.open(partial/'driver.gz','wb') as f:f.write(b'saved old driver')
                 if stamp=='000004':continue
-                with gzip.open(folder/'summary.json.gz','wt') as f:json.dump(dict(diagnostic=False),f)
+                with gzip.open(folder/'summary.json.gz','wt') as f:json.dump(dict(diagnostic=False,compiled=int(stamp)),f)
                 with gzip.open(folder/'per-function.jsonl.gz','wt') as f:f.write('{}\n')
                 with gzip.open(folder/'function-debug-names.tsv.gz','wt') as f:f.write('source.1\tsource\n')
             prune(root)
@@ -191,6 +191,8 @@ processed 12 insns (limit 1000000)
                 self.assertTrue((root/('wk-20261008T'+stamp+'Z')/'interrupted-load-preparation-123456/driver.gz').exists())
             self.assertTrue((root/'wk-20261008T000004Z/units').exists())
             self.assertTrue((root/'wk-20261008T000004Z/interrupted-load-preparation-123456/load-objects').exists())
+            self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000002Z')],[1])
+            self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000004Z')],[1,2,3])
 
     def test_poweroff_console_interleaving_is_transport_only(self):
         data = gzip.compress(b'actual recorded loader output')
