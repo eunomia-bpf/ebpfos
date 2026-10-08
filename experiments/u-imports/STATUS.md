@@ -25,6 +25,19 @@
 | Numeric-only pointer-field reads in closed scalar writers | Largest U load cluster: **361 silent stores**; whole-IR profile adds core `rcu_segcblist_disable`; exact pointer slots supply opaque bits, never pointee access | Same representative: **1 → 1 compiled, 0 → 1 admitted**. **Full WK delta pending; candidate**, not a whole-image gain | Separate four-vCPU native/BPF KVM: **4,096 pairs × three observed fields, zero mismatches**; original volatile reads and scalar flag store; named global stock admission |
 | Exact full-slot zero/NULL stores within bounded record writers | **15 additional whole-image interfaces**, including `mutex_init_generic` and `__init_rwsem`; eight were in the 361-store cluster | Same core representative: **1 → 1 compiled, 0 → 1 admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged `mutex_init_generic`, **1,024 pairs × four initialized fields, zero mismatches**; named global stock admission |
 | Split ordinary coalesced integer accesses across adjacent scalar fields before deriving the writer ABI | **128 whole-image accesses**; no layout change, pointer/padding access, atomic or volatile decomposition | Core `cpu_detect`: latest WK rejected its store; changed body stock-admitted. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs in two windows covering all nine original scalar views, zero mismatches**; fixed CPU/CPUID configuration |
+| Prove adjacent scalar byte spans in writer ABI analysis; replace the byte-splitting rule | **41 accesses in 14 whole-image writer interfaces**, including CPU detection and printk; source instructions remain intact, including volatile/atomic width and ordering | `cpu_detect` remains stock-admitted with its original coalesced accesses. **Full WK admission delta pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all nine original views, zero mismatches**; source-sized objects and fixed CPU 0 |
+
+- Adjacent-field raw: `results/u-coalesced-contracts-20261008.tar.gz`; summary:
+  `results/u-coalesced-contracts-20261008/summary.json`. Four contracts, eight
+  exclusions, unchanged executable bytes, existing record/wide-integer controls
+  and seven static caller controls pass. Committed compiler headers plus U's
+  change isolate this measurement from concurrent bitfield edits. The old frozen
+  linker predates caller non-null checks and failed that control; final KVM runs
+  use the rebuilt linker. Bounds and initialization remain stock checks; byte
+  coverage grants no pointer authority. Latest completed canonical WK remains
+  **13,756 compiled / 2,009 admitted / 1,845 closure-complete**. The isolated frame
+  A/B has **14,310 → 14,409 compiled (+99)** and zero unimplemented-opcode
+  failures; admission and closure counts are still pending load preparation.
 
 - Coalesced-access raw: `results/u-coalesced-writes-20261008.tar.gz`; summary:
   `results/u-coalesced-writes-20261008/summary.json`. Twelve thousand two hundred

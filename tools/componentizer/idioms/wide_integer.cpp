@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // BPF has word arithmetic, but no 128-bit multiply or dynamic wide shift.
-#include "coalesced_scalar_accesses.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -87,11 +86,9 @@ struct WideIntegers : PassInfoMixin<WideIntegers> {
         operation->replaceAllUsesWith(result); operation->eraseFromParent(); ++shifts;
       }
     }
-    unsigned coalesced=ebpfos::splitCoalescedScalarAccesses(module);
     outs() << formatv("{0}\n", json::Value(json::Object{
-        {"coalesced_scalar_accesses", coalesced},
         {"wide_products", products}, {"wide_shifts", shifts}, {"functions", functions}}));
-    return products || shifts || coalesced ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    return products || shifts ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 }

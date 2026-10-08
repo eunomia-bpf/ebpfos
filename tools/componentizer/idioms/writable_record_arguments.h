@@ -146,7 +146,17 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         auto *load = dyn_cast<LoadInst>(user);
         if (!nullSlot && (!load || load->isAtomic() || !numericPointerRead(*load) ||
             !pointerSpan(offset, bytes.getFixedValue()))) return false;
-      } else if (!nullSlot && !scalarSpan(offset, bytes.getFixedValue())) return false;
+      } else if (!nullSlot && !scalarSpan(offset, bytes.getFixedValue())) {
+        // LLVM combines adjacent scalar fields into integer accesses. Prove
+        // the original byte span without splitting the operation: each byte
+        // must be declared scalar storage. Padding, pointer representations,
+        // const and tagged source fields remain excluded by scalarSpan. This
+        // also preserves volatile/atomic width and ordering exactly.
+        uint64_t width=bytes.getFixedValue();
+        if(!width || width>8)return false;
+        for(uint64_t byte=0;byte<width;++byte)
+          if(!scalarSpan(uint64_t(offset)+byte,1))return false;
+      }
       writes |= write;
     }
   }

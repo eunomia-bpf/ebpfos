@@ -76,6 +76,7 @@ def main():
  tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
  accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','pointer_read','pointer_null_test','pointer_clear','pointer_word_clear','forwarded')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
+ assert (functions['crossed_fields'],'arg:nonnull',0) in tags
  excluded=('nullable','escape','pointer_write','union_writer','bitfield_writer','outside','unknown_call','tagged','hidden_pointer','hidden_float','pointer_dereference','pointer_roundtrip','pointer_escape','pointer_comparison','pointer_partial_clear','pointer_word_nonzero','pointer_union_clear','forward_nullable','forward_escape','forward_offset','forward_tagged','forward_incompatible')
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  assert (functions['tagged'],'arg:untrusted',0) in tags
@@ -97,8 +98,9 @@ def main():
  source_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in source_types.values() if t['kind']==17}
  source_accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','forwarded','other_layout')
  for name in source_accepted:assert (source_functions[name],'arg:nonnull',0) in source_tags,name
+ assert (source_functions['crossed_fields'],'arg:nonnull',0) in source_tags
  for name in (*excluded,'pointer_read','pointer_null_test','pointer_clear','pointer_word_clear',
-              'const_record','owned_writer','annotated_member','crossed_fields'):
+              'const_record','owned_writer','annotated_member'):
   assert (source_functions[name],'arg:nonnull',0) not in source_tags,name
  run('source-layout-repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
      '-passes=ebpfos-btf-types,verify',a.out/'source-layout.bc','-o',a.out/'source-layout-twice.bc'],source_env)
