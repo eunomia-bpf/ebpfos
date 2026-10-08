@@ -14,7 +14,7 @@ Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own
 | codegen: x86 inline assembly reached BPF backend (invalid register/token name: 3571, register constraint {ax}: 233, flag constraint {@cc..}: 177, register constraint {cx}: 175, invalid operand: 122, register constraint q: 45) | 4340 | P | field write, possible write, unknown effects…: 288 | `BUG_func`, `ZSTD_initDCtx_internal`, `___d_drop` |
 | types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2167 | SC | indirect call, unknown loop bound, pointer walk: 317 | `ZSTD_DCtx_loadDictionary_advanced`, `ZSTD_DCtx_refDDict`, `ZSTD_DCtx_reset` |
 | pointer_provenance: # invalid mem access 'mem_or_null' | 595 | V | none: 269 | `FSE_initDState`, `HUF_fillDTableX2ForWeight`, `LZ4_decompress_fast_continue` |
-| no_diagnostic_store | 361 | U | field write: 177 | `ZSTD_DCtx_setFormat`, `ZSTD_DCtx_setMaxWindowSize`, `ZSTD_DCtx_setParameter` |
+| verifier stopped at memory store without diagnostic | 361 | U | field write: 177 | `ZSTD_DCtx_setFormat`, `ZSTD_DCtx_setMaxWindowSize`, `ZSTD_DCtx_setParameter` |
 | codegen: unimplemented opcode | 348 | U | field write, global write, list or tree…: 162 | `__devres_alloc_node`, `__get_wchan`, `__irq_work_queue_local` |
 | codegen: unsupported argument ABI | 254 | V | possible write: 39 | `HUF_readDTableX1_wksp`, `HUF_readDTableX2_wksp`, `HUF_readStats` |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 240 | V | none: 94 | `BIT_initDStream`, `BIT_initDStream.16695`, `FSE_buildDTable_internal` |
