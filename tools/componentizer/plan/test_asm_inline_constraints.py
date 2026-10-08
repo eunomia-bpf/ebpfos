@@ -123,6 +123,35 @@ ret i64 %v
             retained,_=self.lower(source)
             self.assertIn('asm sideeffect "',retained)
 
+    def test_unlocked_memory_arithmetic_uses_one_local_effect_and_its_old_word(self):
+        for bits,suffix in ((32,'l'),(64,'q')):
+            bindings=f'''!ebpfos.koperation.bindings = !{{!0}}
+!0 = !{{!"local_add{bits}",i32 101}}
+'''
+            for opcode in ('inc','dec','add','sub'):
+                operation=opcode+suffix+(' $$3,$0' if opcode in ('add','sub') else ' $0')
+                body=f'''define i8 @update(ptr align {bits//8} %p) {{
+%flag = call i8 asm sideeffect "{operation}", "=*m,={{@ccz}},*m,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %p,ptr elementtype(i{bits}) %p)
+ret i8 %flag
+}}
+'''
+                lifted,_=self.lower(body+bindings)
+                self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+                self.assertNotIn('load volatile',lifted)
+                self.assertNotIn('store volatile',lifted)
+                self.assertNotIn('atomicrmw',lifted)
+                self.assertIn('icmp eq',lifted)
+                for control in (body,body.replace('ptr align', 'ptr addrspace(1) align').replace('ptr elementtype','ptr addrspace(1) elementtype')):
+                    retained,_=self.lower(control+(bindings if control!=body else ''))
+                    self.assertIn('asm sideeffect "'+operation,retained)
+                    self.assertNotIn('!ebpfos.koperation.func !',retained)
+            unaligned,_=self.lower(body.replace(f'align {bits//8}','align 1')+bindings)
+            self.assertEqual(unaligned.count('!ebpfos.koperation.func !'),1)
+            self.assertNotIn('load volatile',unaligned)
+            # OR does not expose an old word through the local-add effect.
+            retained,_=self.lower(body.replace('sub'+suffix+' $$3','or'+suffix+' $$3')+bindings)
+            self.assertIn('asm sideeffect "or',retained)
+
     def test_source_direction_fact_survives_only_marked_koperations(self):
         proof = 'call i64 asm sideeffect ".byte 0x85,0x40,0,0,101,0,0,0", "={r0},~{r1},~{r2},~{r3},~{r4},~{r5},~{memory}"(), !ebpfos.koperation.func !0, !ebpfos.asm.preserves-df !1'
         body = '''declare i64 @scalar(i64)

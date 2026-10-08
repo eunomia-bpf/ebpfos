@@ -1231,11 +1231,14 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
       memory->getType()->getPointerAddressSpace() != 0 ||
       getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value() < bits / 8))
     return false;
+  if (!locked && (bitOr || !koperation_data::descriptorId(*call->getModule(),
+          bits == 32 ? "local_add32" : "local_add64") ||
+      memory->getType()->getPointerAddressSpace()))
+    return false;
   if (locked)
     for (unsigned index : memoryArguments)
       if (call->getParamElementType(index) != Type::getIntNTy(call->getContext(), bits))
         return false;
-  if (memoryClobber && !signFlag && !zeroFlag && !locked) return false;
   Value *memoryBase = memory->stripPointerCasts();
   while (auto *ge = dyn_cast<GEPOperator>(memoryBase))
     memoryBase = ge->getPointerOperand()->stripPointerCasts();
@@ -1257,7 +1260,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   IRBuilder<> builder(call);
   if (gs) {
     memory = gsCurrentCpuPointer(builder, memory, bits, locked ?
-        x86_effects::CpuAccess::LockedRmw : x86_effects::CpuAccess::LocalRmw);
+        x86_effects::CpuAccess::LockedRmw : x86_effects::CpuAccess::Read);
     if (!memory) return false;
   }
   if (memoryClobber) {
@@ -1278,13 +1281,16 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
         (decrement || sub) ? AtomicRMWInst::Sub : bitOr ? AtomicRMWInst::Or :
             AtomicRMWInst::Add, memory, amount, Align(bits / 8)).newValue;
   } else {
-    auto *old = builder.CreateLoad(integer, memory, true, "asm.old");
-    old->setAlignment(Align(1));
-    updated = decrement || sub ? builder.CreateSub(old, amount) :
-              bitOr ? builder.CreateOr(old, amount) :
-                      builder.CreateAdd(old, amount);
-    auto *store = builder.CreateStore(updated, memory, true);
-    store->setAlignment(Align(1));
+    // An unlocked x86 RMW is still one local instruction. Splitting it
+    // into a load/store pair changes interruption behavior; adding LOCK
+    // changes remote ordering. U's local XADD effect returns the same old
+    // word used to reconstruct this instruction's source flag outputs.
+    // XADD permits unaligned words; its normal proof call checks the actual
+    // memory span. It needs no invented alignment fact on the source pointer.
+    Value *delta = decrement || sub ? builder.CreateNeg(amount) : amount;
+    Value *old = x86_effects::emitLocalAdd(builder, memory, delta);
+    if (!old) return false;
+    updated = builder.CreateAdd(old, delta);
   }
   if (memoryClobber) {
     FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);

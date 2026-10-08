@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Use existing local XADD effects for unlocked memory arithmetic in the MC inline lifter | 0 measured admission gain; all 120 rows unchanged: 21 lifted / 47 C-alias obligations / 52 unavailable; file IR unchanged | One local-arithmetic family: 1,024 separate native/eBPF KVM pairs, zero differences; packed global words and sign/zero outputs; matching stock admission succeeds |
 | Retain x86 DF through existing local KOperation lowering before file/inline CALL binding | Pending next WK full run; all 120 rows remain 21 lifted / 47 C-alias obligations / 52 unavailable; file IR unchanged | Extended CALL family: 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock admission succeeds |
 | Bind LLVM indirect scalar outputs through legal register allocation in the shared inline MC path | All 120 rows attempted; 21 lifted, 47 aliases, 52 unavailable; file IR unchanged (19 compiled / seven admitted). Whole-image admission pending | Extended ADD/SUB family: 1,024 separate native/eBPF KVM pairs, zero differences; scalar outputs, flags and packed destinations; canonical stock load succeeds |
 | Bind cache-maintenance MC addresses to existing per-opcode descriptors and retain typed pointer arithmetic | All 120 rows attempted; 21 lifted, 47 aliases, 52 unavailable; file IR matches the WK artifact (19 compiled / seven admitted). Whole-image admission pending | One CLFLUSH/CLFLUSHOPT/CLWB family: 1,024 separate native/eBPF KVM pairs, zero differences; registers, flags and memory contents; matching stock load succeeds |
@@ -110,3 +111,5 @@ Scalar CALL raw: `results/p-asm-call-abi-all-20261008.tar.gz` (all rows and CLI/
 Cache raw: `results/p-asm-cache-all-20261008.tar.gz`, `results/p-cache-mc-final-kvm-20261008.tar.gz`, `results/p-cache-mc-20261008.tar.gz`. Assembly IR retains SHA-256 `cc979d489d3d92dd51a16a628f5736b357e9429a17cc6129bb52ad5736296e3c`; its WK result remains 19 compiled / seven admitted. The remaining file barriers are unchanged.
 
 DF-transfer raw: `results/p-proof-df-20261008.tar.gz` (all rows, CLI/pass agreement, file-IR comparison and matched whole-source runs), `results/p-proof-df-final-kvm-20261008.tar.gz` (one CALL-family differential). File IR comparison differs only in LLVM’s module identifier; no new file-body admission is claimed.
+
+Local-arithmetic raw: `results/p-local-arithmetic-20261008.tar.gz` (all rows and CLI/pass agreement), `results/p-local-arithmetic-global-kvm-20261008.tar.gz` (family differential). Whole-image acceptance awaits WK’s next completed run.
