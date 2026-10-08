@@ -36,3 +36,5 @@ Blocking callees ranked by compiled functions blocked (overlapping sets): `sized
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261008T030431Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed compiler/KVM logs. Completed runs discard load objects/units; only two full raw directories remain.
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
+
+Active rerun `wk-20261008T042115Z`: **13,268/20,965 compiled (+311)**; admission/closure delta pending. KVM-tested measurement calls now retain libc-named bodies with unknown scalar inputs. All load preparation uses that driver. Compressed compilation checkpoint: `results/wk-20261008T042115Z/compile-phase.jsonl.gz`.
