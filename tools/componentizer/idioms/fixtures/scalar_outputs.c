@@ -7,6 +7,7 @@ static struct scalar_record record;
 static unsigned int array[5];
 struct bitfields { unsigned low:3, high:5, middle:8, tail:16; };
 static struct bitfields flags;
+static word memory[4];
 
 __attribute__((noinline)) void v_scalar_outputs(unsigned int *small, word *large, word a, word b)
 {
@@ -88,8 +89,26 @@ __attribute__((noinline)) word v_record_scalar_members(struct scalar_record *p,w
     return count^p->value^written;
 }
 
+__attribute__((noinline)) word v_fixed_memory_outputs(unsigned char *p,word n,word value)
+{
+    if(n&1)
+        __builtin_memmove(p+8,p,24);
+    if(n&2)
+        __builtin_memset(p+8,(unsigned char)value,24);
+    return *(word *)(p+8)^*(word *)(p+24);
+}
+
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+    if (input[0]&2048) {
+        word n=input[0],value=input[4];
+        memory[0]=input[1];memory[1]=input[2];
+        memory[2]=input[3];memory[3]=value;
+        word result=v_fixed_memory_outputs((unsigned char *)memory,n,value);
+        input[0]=result;input[1]=memory[0];input[2]=memory[1];
+        input[3]=memory[2];input[4]=memory[3];input[5]=n&3;
+        return 0;
+    }
     if (input[0]&1024) {
         word n=input[0],old_count=(unsigned int)input[1],old_value=input[2];
         record.count=old_count;record.value=old_value;

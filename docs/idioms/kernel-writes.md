@@ -31,6 +31,16 @@ the caller's reference obligations. Partial slots, mixed unions, const and
 tagged storage remain excluded. Original accesses and source linking types
 remain; verified callers provide the entire non-null writable object.
 
+Fixed-size memcpy, memmove and memset accesses through mutable scalar or void
+buffer arguments contribute their entire byte interval to the required
+writable extent. Only destinations establish a writer; reads also contribute
+to its required range. The original intrinsic, overlap behavior, fill value,
+volatility and source signature remain. Dynamic or zero lengths, negative
+offsets, optional buffers, const storage and pointer-slot pointees grant no
+such contract. Callers must supply the actual non-null writable range; stock
+verification still checks source initialization and every access. No LLVM
+nonnull fact, runtime guard or storage is introduced.
+
 ## Linear FIFO tail outputs: pilot design
 
 Link the original `__kfifo_out_linear` and `__kfifo_out_linear_r` exports

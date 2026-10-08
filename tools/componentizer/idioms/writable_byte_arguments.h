@@ -46,6 +46,21 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
         if(!cast->getType()->isPointerTy() || cast->getType()->getPointerAddressSpace())return 0;
         pending.push_back({cast,offset});continue;
       }
+      if(auto *memory=dyn_cast<MemIntrinsic>(user)) {
+        auto *length=dyn_cast<ConstantInt>(memory->getLength());
+        auto *transfer=dyn_cast<MemTransferInst>(memory);
+        bool write=memory->getDest()==value;
+        if((!write && (!transfer || transfer->getSource()!=value)) || offset<0 ||
+            !length || length->getValue().getActiveBits()>32)return 0;
+        uint64_t bytes=length->getZExtValue();
+        if(!bytes || uint64_t(offset)>UINT32_MAX-bytes)return 0;
+        // Fixed scalar/void buffers carry bytes, not pointer capabilities.
+        // Retain the original transfer/fill, overlap behavior and volatility.
+        // The actual source initialization and both incoming object extents
+        // remain stock verifier obligations; only destinations imply writes.
+        extent=std::max(extent,uint64_t(offset)+bytes);written|=write;
+        continue;
+      }
       Value *address=nullptr;Type *type=nullptr;bool write=false;
       if(auto *load=dyn_cast<LoadInst>(user)) {address=load->getPointerOperand();type=load->getType();}
       else if(auto *store=dyn_cast<StoreInst>(user)) {address=store->getPointerOperand();type=store->getValueOperand()->getType();write=true;}

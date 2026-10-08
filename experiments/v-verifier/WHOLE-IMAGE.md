@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Include fixed memcpy/memmove/memset intervals in scalar/void output-buffer contracts; retain overlap and source types | Pending next WK full run; original `hchacha_block_generic` gains a 32-byte output contract with identical executable sections | Generic fixed-buffer control: 4,096 paired cases in separate native/eBPF KVM boots, zero differences across six words; 1,024 cases each unchanged, overlapping move, fill and move-then-fill. Independently accepted; previous compiler rejects nullable memory |
 | Describe complete source pointer slots for NULL writes, zero fills and numeric observations; retain qualifiers and source types | Pending next WK full run; corrects the recorded nullable output contract for `arch_uprobe_init_state` | Original `arch_uprobe_init_state` and `mutex_init_generic`: 8,192 paired KVM cases, zero differences; both independently accepted. Previous compiler reproduces the arch routine's nullable-store rejection with identical executable bytes |
 | Carry complete writable record contracts through closed scalar-member calls; preserve non-null member addresses at calls | Pending next WK full run; seven source parameters gain the writer profile. Core `event_trigger_parse_num` has identical code with a writable output-record contract; its previous WK check stops at a callee prototype | Generic record/scalar-call control: 4,096 paired KVM cases, zero differences across six words; 2,048 writing and 2,048 unchanged paths, 320 wrapping updates. Wrapper independently accepted; previous compiler refuses its missing non-null contract |
 | Describe integer bitfield storage units as required writable bytes; retain masks, access widths and source layouts | Pending next WK full run; twelve source parameters satisfy the writer profile. Core `ptrace_fill_bp_fields` changes from nullable untrusted memory to a non-null writable object with identical code | Generic bitfield-output control: 4,096 paired KVM cases, zero differences across six words; 2,048 conditional writes and 2,048 unchanged high-field paths. Previous compiler rejects nullable storage |
@@ -43,6 +44,14 @@
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
 
 
+
+Fixed-intrinsic raw: `results/v-fixed-memory-intrinsics-20261008.tar.gz`
+(`host-final/`, `differential/`, `baseline/`, `differential-coverage.json`,
+`original-*`, `wk-observation.json`, `whole-image-verify.log`, `*-analysis.log`,
+`rule-checks.json`, compiler snapshots/patch, `initial-*`). Whole-image LLVM
+verification passed. One canonical source parameter gains the buffer profile;
+this is not an admission count. WK `152148` still rejects the original output
+access; original execution remains untested. Stock rules and limits remain.
 
 Source-slot raw: `results/v-source-null-slots-20261008.tar.gz`
 (`host-final-verified/`, `record-compatible/`, `tracepoint-differential/`,

@@ -25,6 +25,16 @@ void tagged(u32 *p __attribute__((btf_decl_tag("owner")))) { p[3]=1; }
 void record_output(struct record *p) { p->fields[3]=1; }
 word identity(u32 *p) { p[3]=1; return (word)p; }
 u32 joined(u32 *p,word n) { u32 *q=n ? p:p+2; *q=1; return *q; }
+void fill(u32 *p,u32 value) { __builtin_memset(p+2,value,32); }
+void move(u32 *p) { __builtin_memmove(p+2,p,32); }
+void copy(u32 *p) { __builtin_memcpy(p+2,p+16,32); }
+void void_fill(void *p,u32 value) { __builtin_memset((char *)p+3,value,40); }
+void optional_move(u32 *p) { if(p)__builtin_memmove(p+2,p,32); }
+void negative_move(u32 *p) { __builtin_memmove(p-2,p,32); }
+void const_fill(const u32 *p) { __builtin_memset((void *)p,0,32); }
+void pointer_slots(void **p) { __builtin_memset(p,0,32); }
+void source_only(const u32 *p,u32 *out) { __builtin_memcpy(out,p,32); }
+void zero_only(u32 *p) { __builtin_memset(p,0,0); }
 '''
 def main():
  p=argparse.ArgumentParser(__doc__);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--component-plugin',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
@@ -45,7 +55,9 @@ def main():
  for n in ('source','typed','twice'):run(n+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(n+'.bc'),'-o',a.out/(n+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
  tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
- for name,extent in [('array_outputs',20),('byte_outputs',16),('void_outputs',7)]:
+ extents=[('array_outputs',20),('byte_outputs',16),('void_outputs',7),
+          ('fill',40),('move',40),('copy',96),('void_fill',43)]
+ for name,extent in extents:
   assert (functions[name],'arg:nonnull',0) in tags,name
   proto=types[types[functions[name]]['target']]
   pointer=types[struct.unpack_from('<II',proto['payload'])[1]]
@@ -53,7 +65,8 @@ def main():
   array=types[pointer['target']];assert array['kind']==3
   element,index,count=struct.unpack('<III',array['payload']);assert count==extent,(name,count,extent)
   assert types[element]['kind']==1 and types[element]['target']==1
- for name in ('optional','negative','dynamic','escape','call','pointer_store','const_output','tagged','identity','joined'):
+ for name in ('optional','negative','dynamic','escape','call','pointer_store','const_output','tagged','identity','joined',
+              'optional_move','negative_move','const_fill','pointer_slots','source_only','zero_only'):
   assert (functions[name],'arg:nonnull',0) not in tags,name
  # Complete source records retain their existing record contract.
  proto=types[types[functions['record_output']]['target']]
@@ -64,11 +77,27 @@ def main():
  assert all(data==after[n][1] for n,(h,data) in before.items() if h[2]&4)
  assert after['.BTF'][1]==sections((a.out/'twice.o').read_bytes())[1]['.BTF'][1]
  run('instructions',['llvm-diff-18',a.out/'source.bc',a.out/'typed.bc'])
+ # This backend cannot codegen a dynamic memset. Its writer contract must
+ # still stay excluded in LLVM; retain the intrinsic for another lowering.
+ (a.out/'dynamic.c').write_text(SOURCE+'\nvoid variable_fill(u32 *p,word n) { __builtin_memset(p,0,n); }\n')
+ run('dynamic-source',[*common,'-emit-llvm','-c',a.out/'dynamic.c','-o',a.out/'dynamic.bc'])
+ run('dynamic-types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'dynamic.bc','-o',a.out/'dynamic-typed.bc'],env)
+ (a.out/'dynamic-check.cpp').write_text(r'''
+#include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/IR/Module.h"
+#include "component_link/memory_call_contracts.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/Support/SourceMgr.h"
+int main(int argc,char **argv) {
+ llvm::LLVMContext c;llvm::SMDiagnostic e;auto m=llvm::parseIRFile(argv[1],e,c);
+ return !m || component_link::nonnullMemoryArgument(*m->getFunction("variable_fill")->getArg(0));
+}
+''')
  ir=run('ir',['llvm-dis-18',a.out/'typed.bc','-o','-'])
  assert 'null_pointer_is_valid' in ir
  assert 'ebpfos.source.value-abi' in ir
  for line in ir.splitlines():
-  if line.startswith('define ') and '@array_outputs(' in line:assert 'nonnull' not in line,line
+  if line.startswith('define ') and any('@'+name+'(' in line for name,_ in extents):assert 'nonnull' not in line,line
  # Literal NULL remains excluded even when the data selects an inactive path.
  (a.out/'null.c').write_text(SOURCE+'\nu32 invalid(void) {return array_outputs(0,0);}\n')
  run('null-source',[*common,'-emit-llvm','-c',a.out/'null.c','-o',a.out/'null.bc'])
@@ -89,14 +118,16 @@ int main(int argc,char **argv) {
  LLVMContext context;SMDiagnostic error;
  auto source=parseIRFile(argv[1],error,context),typed=parseIRFile(argv[2],error,context),wrong=parseIRFile(argv[3],error,context);
  if(!source || !typed || !wrong)return 1;
- for(auto name:{"array_outputs","byte_outputs","void_outputs"})
+ for(auto name:{"array_outputs","byte_outputs","void_outputs","fill","move","copy","void_fill"})
   if(!component_link::sameUnitSourceTypes(*source->getFunction(name),*typed->getFunction(name)))return 2;
  return component_link::sameUnitSourceTypes(*wrong->getFunction("array_outputs"),*typed->getFunction("array_outputs")) ? 3 : 0;
 }
 ''')
  flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader'],text=True).split()
+ run('dynamic-check-build',['clang++-18',*flags,'-std=c++17','-I'+str(Path(__file__).resolve().parents[1]),a.out/'dynamic-check.cpp','-o',a.out/'dynamic-check'])
+ run('dynamic-check',[a.out.resolve()/'dynamic-check',a.out/'dynamic-typed.bc'])
  run('build-check',['clang++-18',*flags,'-std=c++17','-I'+str(Path(__file__).resolve().parents[1]),a.out/'check.cpp','-o',a.out/'check'])
  run('source-types',[a.out.resolve()/'check',a.out/'source.bc',a.out/'typed.bc',a.out/'wrong.bc'])
- summary=dict(fixed_byte_extents=[20,16,7],exclusions=10,source_types_and_instructions_retained=True,executable_bytes_unchanged=True,incompatible_source_type_rejected=True,literal_null_rejected=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False)
+ summary=dict(fixed_byte_extents=[n for _,n in extents],exclusions=17,source_types_and_instructions_retained=True,executable_bytes_unchanged=True,incompatible_source_type_rejected=True,literal_null_rejected=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()
