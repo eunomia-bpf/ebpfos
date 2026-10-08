@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
+#include <memory>
 
 namespace component_link {
 inline bool observesPointerValue(llvm::Argument &argument) {
@@ -37,6 +40,7 @@ inline bool observesPointerValue(llvm::Argument &argument) {
 // Keep the fact on the physical formal when extraction exports that body.
 inline unsigned inferCallsiteContracts(llvm::Module &module) {
   using namespace llvm;
+  DenseMap<Function *,std::unique_ptr<DominatorTree>> dominators;
   unsigned total = 0, changed;
   do {
     changed = 0;
@@ -60,8 +64,12 @@ inline unsigned inferCallsiteContracts(llvm::Module &module) {
         // forwarding graph; imposing a memory prototype would add no safety.
         if (!observesPointerValue(argument)) continue;
         bool known = llvm::all_of(calls, [&](CallBase *call) {
+          // The context instruction alone does not expose guarding branches
+          // to ValueTracking. CFGs stay unchanged while these facts propagate.
+          auto &tree=dominators[call->getFunction()];
+          if (!tree)tree=std::make_unique<DominatorTree>(*call->getFunction());
           return isKnownNonZero(call->getArgOperand(argument.getArgNo()),
-              module.getDataLayout(), 0, nullptr, call);
+              module.getDataLayout(), 0, nullptr, call, tree.get());
         });
         if (known) { argument.addAttr(Attribute::NonNull); ++changed; }
       }

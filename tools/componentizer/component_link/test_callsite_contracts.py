@@ -23,6 +23,29 @@ PRIVATE word escaped(struct record *p) { return p->value + 4; }
 PRIVATE word weak_input(struct record *p) { return p->value + 5; }
 PRIVATE word metadata_escape(struct record *p) { return p->value + 9; }
 PRIVATE word alias_target(struct record *p) { return p->value + 8; }
+PRIVATE word guarded_inner(struct record *p) { p->value += 11; return p->value; }
+PRIVATE word guarded_outer(struct record *p) { return guarded_inner(p) + 1; }
+PRIVATE word mixed_input(struct record *p) { return p->value + 12; }
+PRIVATE word after_merge(struct record *p) { return p->value + 13; }
+PRIVATE word after_dereference(struct record *p) { return p->value + 14; }
+word guarded_driver(struct record *p) {
+ if (!p) return 0;
+ return guarded_outer(p);
+}
+word mixed_driver(struct record *p, word n) {
+ word r = 0;
+ if (p) r = mixed_input(p);
+ if (n) r += mixed_input(p);
+ return r;
+}
+word merged_driver(struct record *p, word n) {
+ if (!p) --n;
+ return after_merge(p) + n;
+}
+word dereferenced_driver(struct record *p) {
+ word v = p->value;
+ return after_dereference(p) + v;
+}
 word public_alias(struct record *) __attribute__((alias("alias_target")));
 PRIVATE word self_argument(callback fn, struct record *p) { saved = fn; return p->value + 6; }
 word public_input(struct record *p) { return p->value + 7; }
@@ -72,9 +95,10 @@ def main():
     run('lower', [*pipeline, a.out / 'ssa.bc', '-o', a.out / 'lower.bc'])
     after = run('after', ['llvm-dis-18', a.out / 'lower.bc', '-o', '-'])
     headers = {name: header for header, name in re.findall(r'(define[^\n]*@([^ (]+)[^\n]*)', after)}
-    for name in ('inner', 'outer'):
+    for name in ('inner', 'outer', 'guarded_inner', 'guarded_outer'):
         assert 'ptr noundef nonnull' in headers[name], headers[name]
-    for name in ('unknown', 'nullable', 'escaped', 'weak_input', 'public_input', 'self_argument', 'alias_target', 'ignored_leaf', 'ignored_outer', 'metadata_escape'):
+    for name in ('unknown', 'nullable', 'escaped', 'weak_input', 'public_input', 'self_argument', 'alias_target', 'ignored_leaf', 'ignored_outer', 'metadata_escape',
+                 'mixed_input', 'after_merge', 'after_dereference'):
         assert 'nonnull' not in headers[name], headers[name]
     run('body-diff', ['llvm-diff-18', a.out / 'ssa.bc', a.out / 'lower.bc'])
     run('repeat', [*pipeline, a.out / 'lower.bc', '-o', a.out / 'twice.bc'])
@@ -88,15 +112,17 @@ def main():
     assert 'nonnull' not in re.search(r'define[^\n]*@alias_target\([^\n]*', prepared_ir)[0]
     run('inventory', [a.units.resolve(), '--input', prepared, '--out', a.out / 'inventory', '--inventory'])
     lines = (a.out / 'inventory/functions-0.tsv').read_text().splitlines()[1:]
-    index = next(line.split('\t')[0] for line in lines if line.split('\t')[1] == 'inner')
+    index = next(line.split('\t')[0] for line in lines if line.split('\t')[1] == 'guarded_inner')
     run('extract', [a.units.resolve(), '--input', prepared, '--out', a.out / 'extracted', '--start', index, '--count', '1'])
     unit = next((a.out / 'extracted').glob('*.bc'))
     extracted = run('unit', ['llvm-dis-18', unit, '-o', '-'])
-    assert re.search(r'define[^\n]*@inner\(ptr[^\n]*nonnull', extracted)
+    assert re.search(r'define[^\n]*@guarded_inner\(ptr[^\n]*nonnull', extracted)
     summary = dict(all_callers_required=True, transitive_private_inputs=True,
         public_unknown_nullable_weak_and_escaped_excluded=True,
         self_function_argument_counts_as_escape=True, callee_dereference_is_not_evidence=True,
         metadata_targets_count_as_escape=True,
+        dominating_guards_propagate=True, mixed_and_merged_paths_excluded=True,
+        caller_dereference_is_not_evidence=True,
         ignored_forwarding_graphs_keep_zero_extent=True,
         bodies_unchanged=True, idempotent=True, extracted_global_keeps_contract=True,
         stock_admission_claim=False)

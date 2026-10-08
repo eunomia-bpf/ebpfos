@@ -24,6 +24,18 @@
 | Establish read-only pointer-chain contracts from address uses when volatile loads prevent LLVM attributes; preserve barriers | Pending WK's next full run | Generic volatile-link/full-barrier control: 4,096 paired cases in separate native/eBPF KVM boots, zero stored-result differences; both readers independently accepted. Previous compiler rejects nullable memory |
 | Give equality-only incomplete-record and callback arguments zero-extent stock BTF; preserve address values and source types | Pending WK's next full run | Generic address-identity control: 4,096 cases in separate native/eBPF KVM boots, zero differences; both comparison globals independently accepted. Previous compiler rejects the unknown pointee size |
 | Outline closed read graphs through pointers loaded from source globals; retain the global cell loads, guards and ordering | Pending WK's next full run | Generic global-table/nested-chain control: 4,096 cases in separate native/eBPF KVM boots, zero stored-result differences; both globals independently accepted. Previous compiler rejects a scalar memory access |
+| Carry dominating NULL guards at every direct call into private input contracts; preserve the caller branches | Pending WK's next full run | Generic guarded read/write control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-field differences; update and caller independently accepted. Previous rule rejects nullable memory |
+
+Guarded-contract raw: `results/v-guarded-contracts-20261008.tar.gz`
+(`host/`, `differential/`, `baseline/`, `whole-image*.log`, `rule-checks.json`,
+`wk-observation.json`, `program.o`, `before.cpp`, `before-callsite.h`,
+`build-*.log`). Whole-image LLVM verification passed: inferred non-null formals
+increase from 746 to 1,024; these are not admissions. The control exercises
+2,048 NULL and 2,048 non-NULL inputs. Mixed paths, non-dominating guards,
+escapes and public interfaces remain excluded. Caller/callee dereferences
+still establish no non-null fact under Linux's null-pointer semantics.
+Guards supply only non-nullness; source types continue to supply extents.
+Instructions, verifier rules and limits are unchanged.
 
 Global-read raw: `results/v-global-read-roots-20261008.tar.gz`
 (`host/`, `differential/`, `baseline/`, `core/`, `whole-image.log`,
