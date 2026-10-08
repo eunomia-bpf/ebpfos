@@ -101,6 +101,7 @@ processed 12 insns (limit 1000000)
         normalized, _ = compiler_cause(row,'LLVM ERROR: unimplemented opcode')
         self.assertEqual(normalized,'codegen: unimplemented opcode')
         self.assertEqual(owner(normalized,[]),'U')
+
         self.assertEqual(owner('codegen: LLVM ERROR: Named registers not implemented for this target',[]),'P')
         self.assertEqual(owner('unresolved_indirect_call: unknown opcode 8d',[]),'SC')
         row=dict(compiled=True,verification='not_checked',verifier_class='load_entry',
@@ -116,6 +117,28 @@ processed 12 insns (limit 1000000)
         normalized,_=compiler_cause(row,'error: kernel-src/lib/string_helpers.c:989:9: in function initcall_blacklisted i1 (ptr): Looks like the BPF stack limit is exceeded.')
         self.assertEqual(normalized,'codegen: BPF stack limit exceeded')
         self.assertEqual(owner(normalized,[]),'U')
+
+    def test_first_body_failure_keeps_its_instruction_and_evidence(self):
+        first = dict(function='source',raw_function='source',subprogram=2,
+                     verdict='rejected',message="R1 invalid mem access 'mem_or_null'",instruction=14)
+        later = dict(first,instruction=119)
+        target = dict(id=20,function='source',compiled=True,admitted=False,
+                      subprogram_verdicts=[later])
+        context = dict(id=3,function='caller',compiled=True,admitted=False,
+                       subprogram_verdicts=[first])
+        collect_evidence([target,context])
+        self.assertEqual(target['verifier_instruction'],14)
+        self.assertEqual(target['own_body_evidence']['load_id'],3)
+        self.assertEqual(target['own_body_evidence']['instruction'],14)
+        # An independent global success supersedes the rejection and supplies
+        # positive evidence, even when it occurs in another real load.
+        success = dict(id=30,function='other',compiled=True,admitted=False,
+                       subprogram_verdicts=[dict(first,verdict='admitted')])
+        collect_evidence([target,context,success])
+        self.assertTrue(target['admitted'])
+        self.assertIsNone(target['verifier_instruction'])
+        self.assertEqual(target['own_body_evidence']['verdict'],'admitted')
+        self.assertEqual(target['own_body_evidence']['load_id'],30)
 
     def test_named_uncompiled_callee_ranking(self):
         rows = [dict(function=n,compiled=True,admitted=False,blocking_callees=['bad'],

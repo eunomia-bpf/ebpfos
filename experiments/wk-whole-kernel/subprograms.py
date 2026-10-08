@@ -78,7 +78,9 @@ def collect_evidence(rows):
     """Use independently checked globals, including checks in other loads."""
     by_name = {r['function']: r for r in rows}
     evidence = []
-    for load in rows:
+    # A body's first saved rejection and its evidence must describe the same
+    # check. Compilation completes out of order; use stable load-id order.
+    for load in sorted(rows, key=lambda row: row['id']):
         for check in load.get('subprogram_verdicts', ()):
             record = dict(check, load_id=load['id'])
             evidence.append(record)
@@ -88,12 +90,16 @@ def collect_evidence(rows):
                 target.update(admitted=True, own_body_verdict='admitted', global_root_verified=True,
                               verification='admitted', verifier_message='', verifier_class=None,
                               verifier_instruction=None)
-                target.setdefault('own_body_evidence', record)
+                target.pop('verifier_note', None)
+                if target.get('own_body_evidence', {}).get('verdict') != 'admitted':
+                    target['own_body_evidence'] = record
             elif check['verdict'] == 'rejected' and not target['admitted']:
+                if 'own_body_evidence' in target: continue
                 from run import classify
                 target.update(own_body_verdict='rejected', verification='verifier_failure',
                               verifier_message=check['message'], verifier_instruction=check['instruction'],
                               verifier_class=classify(check.get('diagnostic_note') or check['message']))
+                target.pop('verifier_note', None)
                 if check.get('diagnostic_note'): target['verifier_note'] = check['diagnostic_note']
-                target.setdefault('own_body_evidence', record)
+                target['own_body_evidence'] = record
     return evidence
