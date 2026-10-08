@@ -37,13 +37,14 @@ def main():
     parser.add_argument('--recover-source-types', action='store_true',
                         help='run full matching-image BTF recovery with --type-plugin')
     parser.add_argument('--table-plugin', type=Path)
+    parser.add_argument('--wide-integer-plugin', type=Path)
     parser.add_argument('--entry', required=True)
     parser.add_argument('--verifier-entry', help='emitted BTF name when source debug names were renamed')
     parser.add_argument('--cases', type=int, default=4096)
     parser.add_argument('--first-min', type=int, default=1)
     parser.add_argument('--first-max', type=int, default=64)
     a = parser.parse_args()
-    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin', 'abi_plugin', 'callsite_plugin'):
+    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin', 'abi_plugin', 'callsite_plugin', 'wide_integer_plugin'):
         if getattr(a, name) is not None:
             setattr(a, name, getattr(a, name).resolve())
     if bool(a.bpf_unit) == bool(a.control_source):
@@ -131,6 +132,10 @@ def main():
         command('bpf-constant-tables', ['opt-18', '-load-pass-plugin', a.table_plugin,
             '-passes=ebpfos-constant-table-loads,verify', current, '-o', a.build / 'tables.bc'])
         current = a.build / 'tables.bc'
+    if a.wide_integer_plugin:
+        command('bpf-wide-integers', ['opt-18', '-load-pass-plugin', a.wide_integer_plugin,
+            '-passes=ebpfos-wide-integers,verify', current, '-o', a.build / 'wide-integers.bc'])
+        current = a.build / 'wide-integers.bc'
     if a.type_plugin:
         type_pass = 'ebpfos-btf-types' if a.recover_source_types else 'ebpfos-btf-call-types'
         command('bpf-argument-types', ['opt-18', '-load-pass-plugin', a.type_plugin,

@@ -50,6 +50,7 @@ PLUGINS = [
     ('identities', 'idioms/pointer_identities.cpp', 'core analysis passes'),
     ('roundtrips', 'idioms/guarded_integer_roundtrips.cpp', 'core analysis passes'),
     ('tables', 'idioms/constant_table_loads.cpp', 'core analysis passes transformutils ipo'),
+    ('wide-integers', 'idioms/wide_integer.cpp', 'core passes'),
     ('asm-files', 'plan/asm_file_batch.cpp', 'all'),
 ]
 
@@ -162,7 +163,7 @@ def stages(build, source, work):
         ('optimize', ['memory', 'bounds', 'cttz', 'returns', 'induction', 'loop-counts', 'offsets', 'scaled', 'rounded', 'identities', 'roundtrips', 'tables'],
             'ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,'
             'function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify'),
-        ('types', ['types', 'abi', 'arg-packets', 'subprograms', 'fences'], 'ebpfos-bpf-fences,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify'),
+        ('types', ['types', 'abi', 'arg-packets', 'subprograms', 'fences', 'wide-integers'], 'ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify'),
     ]
 
 

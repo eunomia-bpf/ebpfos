@@ -16,6 +16,14 @@
 | Resolve native types and stock argument contracts by executable symbol after debug-name changes; retain layout checks | Pending WK's next full run; full-image LLVM recovery retains 6,080 parameter contracts, not admissions | Original `__bpf_prog_ret1` with a renamed debug scope: 4,096 paired KVM cases, zero differences; independently accepted global |
 | Emit zero-extent BTF for unobserved record/function pointers; preserve source types for linking | Pending WK's next full run; whole-image LLVM verification changes 2,418 argument descriptions in 1,978 exported bodies, not admissions | Original core `alloc_rt_sched_group`: 4,096 paired KVM cases, zero differences; independently accepted global. This configuration returns one |
 | Infer non-null inputs from every direct caller of original private functions; carry complete generic memory contracts into stock BTF | Pending next WK full run; whole-image LLVM inference establishes 746 formal contracts, not admissions | Generic caller-owned record read/write control with Linux null-pointer semantics: 4,096 separate native/eBPF KVM cases, zero return or stored-field differences; independently accepted global |
+| Lower 128-bit products and variable shifts into 64-bit limbs after optimization; retain carries and both result words | Pending WK's next full run; original core `delta_to_ns_safe` now emits BPF | Generic timekeeping-expression and full-width product control: separate native/eBPF KVM boots, 4,096 carry cases, zero differences; independently accepted `v_wide_high` |
+
+Wide-integer raw: `results/v-wide-integers-20261008.tar.gz`
+(`host-shifts/`, `differential-carries/`, `differential-shifts/`, `core-diagnostic/`,
+`delta-source.bc.gz`, `program.o`, `diagnostics/`, `build-*.log`,
+`whole-image-shifts.log`, `wk-observation.json`, `wk-delta-baseline-*.gz`).
+Whole-image LLVM verification passes; no whole-image load loop was run.
+The differential is a compiler control, not Linux-source coverage.
 
 Caller-contract raw: `results/v-callsite-contracts-20261008.tar.gz`
 (`host-metadata/`, `differential-current/`, `baseline-kvm/`, `unused-current/`,

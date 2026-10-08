@@ -71,6 +71,14 @@ adds 2,048 paired KVM states and exact-object canonical admission with both
 original exports named. The smaller SRCU enter/exit group still requires
 current-CPU storage; this is not a completed read-side protection pilot.
 
+## Wide integer arithmetic
+
+`wide_integer.cpp` supplies `ebpfos-wide-integers`, run after optimization.
+It lowers scalar 128-bit products and variable left/logical-right/arithmetic-right
+shifts into 64-bit words, preserving carries and every defined source count.
+It emits no runtime helpers and changes no memory accesses or verifier rules.
+`test_wide_integer.py` checks both words against native IR and exact arithmetic.
+
 ## Unsigned pointer clipping
 
 `user_pointer_clamp.cpp` provides `ebpfos-user-pointer-clamp`. LLVM operand
