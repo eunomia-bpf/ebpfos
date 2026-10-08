@@ -34,3 +34,7 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261008T191144Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two full raw directories remain.
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
+
+Audit: 13,889 KVM loads; named verdicts, compiler logs, closure and blocker rankings match (`whole-run-audit.json.gz`). Function delta (`function-delta.json.gz`): compiled 8 gained/0 lost; own-body 96 gained/4 lost; closure 99 gained/0 lost. Four losses are unchecked: three nonnull link-type errors; `mm_free_global_asid` entry BTF-size error (V; `admission-losses.json.gz`). No per-rule attribution; owner differential tests required.
+
+Watcher active: `wk-20261008T215402Z`, compiling newer compiler changes.
