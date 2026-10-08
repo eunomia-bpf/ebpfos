@@ -105,7 +105,7 @@ def build_all(build, run, jobs):
         if rc: raise RuntimeError(f'build {name}: {text[-2000:]}')
     tasks = [(n+'.so', TOOLS/s, libs, True, False) for n, s, libs in PLUGINS]
     tasks += [
-        ('units', TOOLS/'whole_kernel/batch_units.cpp', 'core irreader bitwriter transformutils ipo', False, False),
+        ('units', TOOLS/'whole_kernel/batch_units.cpp', 'core irreader bitwriter transformutils ipo mc mcparser x86', False, False),
         ('driver', TOOLS/'whole_kernel/batch_driver.cpp', 'core irreader bitwriter', False, False),
         ('loader', TOOLS/'whole_kernel/batch_load.cpp', '', False, True),
         ('linker', TOOLS/'component_link/link.cpp', 'core irreader bitwriter transformutils ipo linker passes', False, False),

@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
+#define _GNU_SOURCE
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
@@ -6,6 +7,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sched.h>
+#ifndef WRITE_CPU_INSTANCES
+#define WRITE_CPU_INSTANCES 1
+#endif
 struct request { unsigned int function,seed; };
 struct answer { int result; unsigned int untouched;
 #ifdef WRITE_VALUE_WORDS
@@ -85,7 +90,11 @@ int main(int argc, char **argv) {
   btf__free(types); free(functions);
   printf("WRITE_ADMITTED jited_len=%u subprograms=%u\n",info.jited_prog_len,info.nr_jited_func_lens);
   if (load_only) { bpf_object__close(object); return 0; }
-  for (unsigned int function=0;function<2;++function)
+  for (unsigned int function=0;function<2*WRITE_CPU_INSTANCES;++function) {
+    if (WRITE_CPU_INSTANCES > 1) {
+      cpu_set_t affinity; CPU_ZERO(&affinity); CPU_SET(function/2,&affinity);
+      if (sched_setaffinity(0,sizeof(affinity),&affinity)) return 1;
+    }
     for (unsigned int seed=0;seed<512;++seed) {
       struct request request={function,seed};
       LIBBPF_OPTS(bpf_test_run_opts,run,.ctx_in=&request,.ctx_size_in=sizeof(request));
@@ -123,7 +132,8 @@ int main(int argc, char **argv) {
 #endif
       puts("");
     }
+  }
   bpf_object__close(object);
-  puts("WRITE_EXECUTED selections=2 cases=1024");
+  printf("WRITE_EXECUTED selections=%u cases=%u\n",2*WRITE_CPU_INSTANCES,1024*WRITE_CPU_INSTANCES);
   return 0;
 }

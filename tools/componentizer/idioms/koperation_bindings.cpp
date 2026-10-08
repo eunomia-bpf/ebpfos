@@ -2,6 +2,7 @@
 // Resolve instruction descriptors, never native Linux function imports.
 #include "../btf_image.h"
 #include "../plan/koperation_data.h"
+#include "percpu_sources.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include <cstdlib>
@@ -47,6 +48,25 @@ struct Bind : PassInfoMixin<Bind> {
     if (!path || !*path) report_fatal_error("EBPFOS_TYPE_BTF required for KOperation bindings");
     ebpfos::BTF image(path);
     if (!image.data) report_fatal_error(Twine(image.error));
+    unsigned configuredCpus = x86_effects::cpuInstances(module);
+    auto *cpus = module.getOrInsertNamedMetadata("ebpfos.cpu.instances");
+    cpus->clearOperands();
+    auto offsets = image.find(BTF_KIND_VAR, "__per_cpu_offset");
+    if (offsets.size() == 1) {
+      const auto *type = image.type(image.strip(image.type(offsets.front())->type));
+      if (type && btf_is_array(type)) {
+        const auto *bound = btf_array(type);
+        if (bound->nelems && matchesType(image, bound->type, "u64"))
+          cpus->addOperand(MDNode::get(module.getContext(), ConstantAsMetadata::get(
+              ConstantInt::get(Type::getInt32Ty(module.getContext()), bound->nelems))));
+      }
+    } else if (offsets.empty()) {
+      // Some matching builds omit this VAR's BTF. Its configured array
+      // extent is also present in the input IR declaration; use that type,
+      // never a guessed CPU maximum or a mask on a runtime CPU number.
+      if (configuredCpus) cpus->addOperand(MDNode::get(module.getContext(), ConstantAsMetadata::get(
+          ConstantInt::get(Type::getInt32Ty(module.getContext()), configuredCpus))));
+    }
     auto *table = module.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
     table->clearOperands();
     std::map<std::string, std::string> abis;
@@ -79,12 +99,22 @@ struct Bind : PassInfoMixin<Bind> {
     return PreservedAnalyses::none();
   }
 };
+
+struct CpuStorage : PassInfoMixin<CpuStorage> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    x86_effects::analyzeCpuStorage(module);
+    return PreservedAnalyses::none();
+  }
+};
 }
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION, "ebpfos-koperation-bindings", "1",
       [](PassBuilder &builder) {
         builder.registerPipelineParsingCallback([](StringRef name,
             ModulePassManager &passes, ArrayRef<PassBuilder::PipelineElement>) {
+          if (name == "ebpfos-percpu-storage") {
+            passes.addPass(CpuStorage()); return true;
+          }
           if (name != "ebpfos-koperation-bindings") return false;
           passes.addPass(Bind()); return true;
         });

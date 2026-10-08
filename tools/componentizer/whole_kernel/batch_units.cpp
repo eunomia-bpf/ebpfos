@@ -2,6 +2,7 @@
 // Bounded per-function extraction for the whole-image measurement.
 #include "../debug_linkage.h"
 #include "../static_calls/binding.h"
+#include "../idioms/percpu_sources.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -81,6 +82,7 @@ int main(int argc, char **argv) {
   for (GlobalAlias *a : aliases) { a->replaceAllUsesWith(a->getAliasee()); a->eraseFromParent(); }
   std::error_code ec = sys::fs::create_directories(Out);
   if (Prepare) {
+    x86_effects::analyzeCpuStorage(*source);
     source->setModuleInlineAsm("");
     raw_fd_ostream stream(Out + "/linked.bc", ec);
     if (ec) return 1;
@@ -115,6 +117,8 @@ int main(int argc, char **argv) {
     unit->setSourceFileName(source->getSourceFileName());
     if (auto *flags = source->getModuleFlagsMetadata())
       for (MDNode *node : flags->operands()) unit->getOrInsertNamedMetadata("llvm.module.flags")->addOperand(node);
+    if (auto *count = source->getNamedMetadata("ebpfos.cpu.instances"))
+      for (MDNode *node : count->operands()) unit->getOrInsertNamedMetadata("ebpfos.cpu.instances")->addOperand(node);
     ValueToValueMapTy mapping; References references(*unit);
     auto *copy = cast<Function>(references.materialize(&root)); mapping[&root] = copy;
     auto dest = copy->arg_begin();
@@ -128,6 +132,8 @@ int main(int argc, char **argv) {
       SmallVector<MDNode *, 2> debug; original->getMetadata(LLVMContext::MD_dbg, debug);
       for (MDNode *node : debug) global->addMetadata(LLVMContext::MD_dbg,
           *MapMetadata(node, mapping, RF_None, nullptr, &references));
+      if (auto *storage = original->getMetadata("ebpfos.percpu.gs-only"))
+        global->setMetadata("ebpfos.percpu.gs-only", storage);
     }
     copy->removeFnAttr(Attribute::AlwaysInline); copy->addFnAttr(Attribute::NoInline);
     ebpfos::normalizeDebugLinkage(*copy);

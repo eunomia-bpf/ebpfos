@@ -10,6 +10,7 @@
 | Scalar 32/64-bit `ctlz` expansion, including after O2 | Whole IR: 67 sites; identical-input replay of all eight WK `ctlz` failures: 0 → 8 emitted, including core `seq_put_hex_ll` | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: 1,024 pairs × 4 values, zero mismatches; count and hexadecimal-width family; same object passes canonical stock load |
 | MC-decoded LOCK arithmetic with zero/sign output, separate effect lowering | Whole IR: 3 newly lifted flag sites in `prepare_kernel_cred`, `rcu_barrier`, `rcu_barrier_tasks`; 186 volatile atomic sites across 129 functions | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: 1,024 pairs × 40 values and 40,000 concurrent calls, zero mismatches; same object admitted on canonical image |
 | Matching-image KOperation IDs from libbpf BTF, before MC effect lowering | 24 existing descriptors; 619 KOperation sites / 422 affected functions, including `_raw_spin_lock_irqsave`, `__schedule`, and core TLB paths; unmapped sites 17,555 → 16,931 | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: CPUID and PUSHF64 IF/fixed-bit reads, 1,024 pairs × 5 values, zero mismatches; canonical stock admission |
+| Whole-image GS storage identity, CPU selection and scalar effects called by P's MC lifter | 35 newly lifted accesses / 29 functions, including printk, IRQ and scheduler accounting; unmapped sites 17,151 → 17,116 | Pending WK round after `20261008T014152Z`; candidate | Separate four-vCPU native/BPF KVM: 4,096 pairs × 16 values, zero mismatches; 8/16/32/64-bit reads/writes and LOCK XADD/CMPXCHG32/64; padded CPU instances; canonical stock admission |
 
 - Memory rule: [compiler](../../tools/componentizer/idioms/memory_loops.cpp),
   [host controls](../../tools/componentizer/idioms/test_memory_loops.py).
@@ -54,10 +55,21 @@
   ABI widths/pointer shape/arity checked before binding; the image table overrides
   stale numeric IDs. No native import registrations. Per-CPU pointer provenance
   is excluded. Rebuilt final compiler emits byte-identical tested objects.
-- Latest WK full result (`6b606457`, results/wk-20261008T002802Z): 13,778 compiled,
-  989 admitted and 989 closure-complete / 20,965 (+155 / +598 / +695). This
-  includes shared-state batch repairs and concurrent rules; no individual U
-  attribution. Descriptor binding is in the next active round,
-  results/wk-20261008T014152Z. Its admission change remains unmeasured.
+- Per-CPU raw: results/u-percpu-effects-20261008.tar.gz; 77 LLVM/MC controls.
+  [Storage and effects](../../tools/componentizer/idioms/percpu_effects.h),
+  [whole-image identity analysis](../../tools/componentizer/idioms/percpu_sources.h).
+  One initialized, aligned instance array per source object; configured CPU count
+  from matching BTF or whole-image IR; CPU bound from stock helper 8. The proof
+  survives cutting units. Ordinary/escaping template addresses and literal asm
+  symbols remain unresolved. Pointer bytes, including `current_task`, gain no
+  capability. Unlocked local RMW still needs a single-instruction KOperation:
+  split accesses lose local interruption atomicity; LOCK adds remote atomicity.
+  The family test does not execute whole kernel functions or prove kernel boot.
+- Latest completed WK result, results/wk-20261008T002802Z: 13,778 compiled,
+  1,056 own-body admitted and 989 closure-complete / 20,965. The saved-log
+  attribution correction adds 67 body verdicts without a new compiler run.
+  No individual U attribution. Descriptor binding is in the active round,
+  results/wk-20261008T014152Z; GS storage is for its successor. Both admission
+  changes remain unmeasured.
 - Native coexistence removal is complete; [inventory](../../docs/history/2026-10-06-transitional-removal.md).
   Earlier scoped closure results remain historical, outside the WK gradient.

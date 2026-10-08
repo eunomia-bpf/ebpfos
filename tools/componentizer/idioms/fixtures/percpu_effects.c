@@ -1,0 +1,94 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#ifdef NATIVE_ORACLE
+#define _GNU_SOURCE
+#include <asm/prctl.h>
+#include <sched.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <signal.h>
+#include <ucontext.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+#endif
+#define SEC(name) __attribute__((section(name),used))
+#ifdef NATIVE_ORACLE
+// A native ELF section named "syscall" would satisfy the unresolved libc
+// syscall symbol with the start of that section, instead of libc's wrapper.
+#define DRIVER_SEC __attribute__((used))
+#else
+#define DRIVER_SEC SEC("syscall")
+#endif
+struct cpu_state { unsigned char byte; unsigned short half; unsigned word; unsigned long wide; };
+_Alignas(64) struct cpu_state state SEC(".data..percpu")={0x81,0x8001,0x80000001,0x8000000000000001UL};
+unsigned long __per_cpu_offset[8];
+struct request {unsigned function,seed;};
+struct answer {int result;unsigned untouched;unsigned long values[16];};
+struct answer closure_answer SEC(".bss.answer");
+#define LOAD(name,type,field,suffix,constraint) \
+ static __attribute__((noinline)) type name(void){type value; \
+ __asm__ volatile("mov" suffix " %%gs:%1,%0":"=" constraint(value):"m"(state.field));return value;}
+#define STORE(name,type,field,suffix,constraint) \
+ static __attribute__((noinline)) void name(type value){ \
+ __asm__ volatile("mov" suffix " %1,%%gs:%0":"=m"(state.field):constraint(value):"memory");}
+LOAD(read8,unsigned char,byte,"b","q") LOAD(read16,unsigned short,half,"w","r")
+LOAD(read32,unsigned,word,"l","r") LOAD(read64,unsigned long,wide,"q","r")
+STORE(write8,unsigned char,byte,"b","q") STORE(write16,unsigned short,half,"w","r")
+STORE(write32,unsigned,word,"l","r") STORE(write64,unsigned long,wide,"q","r")
+#define ATOMICS(type,width,field,suffix) \
+ static __attribute__((noinline)) type add##width(type value){ \
+ __asm__ volatile("lock xadd" suffix " %0,%%gs:%1":"+r"(value),"+m"(state.field)::"memory");return value;} \
+ static __attribute__((noinline)) type compare##width(type expected,type desired){ \
+ __asm__ volatile("lock cmpxchg" suffix " %2,%%gs:%1":"+a"(expected),"+m"(state.field):"r"(desired):"memory");return expected;}
+ATOMICS(unsigned,32,word,"l") ATOMICS(unsigned long,64,wide,"q")
+DRIVER_SEC int write_closure_driver(const struct request *request){
+ unsigned seed=request->seed & 511;
+ unsigned long value=(0x9e3779b97f4a7c15UL*(seed+1)) ^ ((unsigned long)request->function<<48);
+ if(seed<64)value=1UL<<seed;
+ if(request->function&1)value=~value;
+ closure_answer.values[0]=read8();closure_answer.values[1]=read16();
+ closure_answer.values[2]=read32();closure_answer.values[3]=read64();
+ write8(value);write16(value);write32(value);write64(value);
+ closure_answer.values[4]=read8();closure_answer.values[5]=read16();
+ closure_answer.values[6]=read32();closure_answer.values[7]=read64();
+ closure_answer.values[8]=add32(1);closure_answer.values[9]=add64(~0UL);
+ closure_answer.values[10]=compare32((unsigned)value+1,(unsigned)~value);
+ closure_answer.values[11]=compare64(value-1,~value);
+ closure_answer.values[12]=compare32((unsigned)value,123); // mismatch retains the old word
+ closure_answer.values[13]=compare64(value,123);
+ closure_answer.values[14]=read32();closure_answer.values[15]=read64();
+ closure_answer.result=0;closure_answer.untouched=0;return 0;
+}
+#ifndef NATIVE_ORACLE
+char percpu_license[] SEC("license")="GPL";
+#else
+static void fault(int sig,siginfo_t *info,void *context){
+ ucontext_t *machine=context;
+ fprintf(stderr,"FAULT signal=%d address=%p ip=%llx\n",sig,info->si_addr,
+         (unsigned long long)machine->uc_mcontext.gregs[REG_RIP]);_Exit(5);
+}
+int main(void){
+ struct sigaction handler={.sa_sigaction=fault,.sa_flags=SA_SIGINFO};
+ sigaction(SIGSEGV,&handler,NULL);
+ struct cpu_state *instances=aligned_alloc(64,64*4);
+ if(!instances)return 1;
+ for(unsigned cpu=0;cpu<4;cpu++)*(struct cpu_state *)((char *)instances+64*cpu)=state;
+ for(unsigned cpu=0;cpu<4;cpu++){
+  cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(cpu,&affinity);
+  if(sched_setaffinity(0,sizeof(affinity),&affinity))return 2;
+  struct cpu_state *instance=(struct cpu_state *)((char *)instances+64*cpu);
+  unsigned long base=(unsigned long)instance-(unsigned long)&state;
+  if(syscall(SYS_arch_prctl,ARCH_SET_GS,base))return 3;
+  unsigned long actual=0;
+  if(syscall(SYS_arch_prctl,ARCH_GET_GS,&actual) || actual!=base)return 6;
+  fflush(stdout);
+  fprintf(stderr,"CPU_INSTANCE cpu=%u source=%p storage=%p GS=%lx\n",cpu,&state,instance,actual);
+  for(unsigned variant=0;variant<2;variant++)for(unsigned seed=0;seed<512;seed++){
+   unsigned function=2*cpu+variant;
+   struct request request={function,seed};if(write_closure_driver(&request))return 4;
+   printf("CASE %u %u %d %u",function,seed,closure_answer.result,closure_answer.untouched);
+   for(unsigned i=0;i<16;i++)printf(" %lu",closure_answer.values[i]);puts("");
+  }
+ }
+ return 0;
+}
+#endif

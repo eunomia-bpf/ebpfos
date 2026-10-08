@@ -2,6 +2,7 @@
 #pragma once
 
 #include "../idioms/x86_locked_effects.h"
+#include "../idioms/percpu_effects.h"
 
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/DIBuilder.h"
@@ -400,10 +401,12 @@ static Value *leadingCount(IRBuilder<> &builder, Value *input) {
                            populationCount(builder, filled));
 }
 
-// Native per-CPU pointer helpers are retired. Preserve unsupported source
-// operations for the per-CPU idiom pass rather than borrowing native storage.
-static Value *gsCurrentCpuPointer(IRBuilder<> &, Value *, bool = false, bool = false) {
-  return nullptr;
+// Resolve only compiler-owned CPU instances. An unlocked memory RMW needs
+// its single-instruction KOperation; neither a split load/store nor a LOCK
+// operation has the original local-interruption/remote-CPU semantics.
+static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *address,
+                                 unsigned bits, x86_effects::CpuAccess access) {
+  return x86_effects::cpuStorageAddress(builder, address, bits, access);
 }
 
 static bool liftDeadLea(CallBase *call, InlineAsm *assembly,
@@ -789,18 +792,25 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
       !instruction.getOperand(3).isImm() ||
       instruction.getOperand(3).getImm() != 0 ||
       !instruction.getOperand(4).isReg() ||
-      instruction.getOperand(4).getReg() != 0 ||
       !instruction.getOperand(5).isReg() ||
       StringRef(registerInfo->getName(instruction.getOperand(5).getReg())) !=
           (bits == 32 ? "R12D" : "R12"))
     return false;
+  bool gs = instruction.getOperand(4).getReg() != 0;
+  if (gs && (StringRef(registerInfo->getName(instruction.getOperand(4).getReg())) != "GS" ||
+             instruction.getFlags() != lockPrefix)) return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
   IRBuilder<> builder(call);
+  if (gs) {
+    memory = gsCurrentCpuPointer(builder, memory, bits, x86_effects::CpuAccess::LockedRmw);
+    if (!memory) return false;
+  }
   auto *pair = builder.CreateAtomicCmpXchg(
       memory, expected, desired, MaybeAlign(bits / 8),
       AtomicOrdering::SequentiallyConsistent,
       AtomicOrdering::SequentiallyConsistent);
+  if (gs) pair->setVolatile(true);
   Value *old = builder.CreateExtractValue(pair, 0);
   Value *result = old;
   if (flagOutput) {
@@ -919,13 +929,15 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
   IRBuilder<> builder(call);
   if (gs) {
-    memory = gsCurrentCpuPointer(builder, memory);
+    if (instruction.getFlags() != lockPrefix) return false;
+    memory = gsCurrentCpuPointer(builder, memory, bits, x86_effects::CpuAccess::LockedRmw);
     if (!memory) return false;
   }
   Value *old;
   old = builder.CreateAtomicRMW(
       AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),
       AtomicOrdering::SequentiallyConsistent);
+  if (gs) cast<AtomicRMWInst>(old)->setVolatile(true);
   call->replaceAllUsesWith(old);
   call->eraseFromParent();
   return true;
@@ -1182,7 +1194,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   // This rule consumes the source's full memory clobber; returned flags
   // describe this same atomic effect.
   // A LOCK operation is one atomic effect, never a volatile load/store pair.
-  if (locked && (gs || !memoryClobber ||
+  if (locked && (!memoryClobber ||
       memory->getType()->getPointerAddressSpace() != 0 ||
       getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value() < bits / 8))
     return false;
@@ -1211,7 +1223,8 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
   if (gs) {
-    memory = gsCurrentCpuPointer(builder, memory, false, true);
+    memory = gsCurrentCpuPointer(builder, memory, bits, locked ?
+        x86_effects::CpuAccess::LockedRmw : x86_effects::CpuAccess::LocalRmw);
     if (!memory) return false;
   }
   if (memoryClobber) {
@@ -1231,14 +1244,6 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
     updated = x86_effects::emitLockedArithmetic(builder,
         (decrement || sub) ? AtomicRMWInst::Sub : bitOr ? AtomicRMWInst::Or :
             AtomicRMWInst::Add, memory, amount, Align(bits / 8)).newValue;
-  } else if (gs) {
-    Value *old = builder.CreateAtomicRMW(
-        (decrement || sub) ? AtomicRMWInst::Sub : bitOr ? AtomicRMWInst::Or :
-            AtomicRMWInst::Add, memory, amount,
-        MaybeAlign(bits / 8), AtomicOrdering::SequentiallyConsistent);
-    updated = (decrement || sub) ? builder.CreateSub(old, amount) :
-              bitOr ? builder.CreateOr(old, amount) :
-                      builder.CreateAdd(old, amount);
   } else {
     auto *old = builder.CreateLoad(integer, memory, true, "asm.old");
     old->setAlignment(Align(1));
@@ -1410,9 +1415,7 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
   if (gs) {
-    // A dynamic operand must retain ARG_PTR_TO_PERCPU_BTF_ID provenance.
-    // Helper 154 checks that input; this lowering introduces no pointer cast.
-    memory = gsCurrentCpuPointer(builder, memory, false, true);
+    memory = gsCurrentCpuPointer(builder, memory, bits, x86_effects::CpuAccess::Write);
     if (!memory) return false;
   }
   FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);
@@ -1524,7 +1527,7 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
           "GS")
     return false;
   IRBuilder<> builder(call);
-  memory = gsCurrentCpuPointer(builder, memory, true);
+  memory = gsCurrentCpuPointer(builder, memory, bits, x86_effects::CpuAccess::Read);
   if (!memory) return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();

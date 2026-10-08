@@ -30,9 +30,31 @@ an annotation or scalar conversion cannot supply the missing provenance.
 An alternative is a compiled owner returning an ordinary bounded instance
 capability after proving the CPU selection and lifetime in the same closure.
 This can cover scalar CPU-local state without claiming `MEM_PERCPU`.
-An array layout alone proves neither CPU identity nor migration exclusion;
-the explicit-index read-only subset has the scoped pilot below. Current-CPU
-context and migration exclusion still have no completed pilot.
+An array layout alone proves neither CPU identity nor migration exclusion.
+The current GS scalar rule below supplies bounded CPU selection; the older
+explicit-index pilots remain scoped evidence. Full per-CPU ownership and
+kernel execution are unfinished.
+
+## Current whole-image scalar GS rule
+
+The C++ [storage analysis](../../tools/componentizer/idioms/percpu_sources.h)
+runs before unit extraction. Every template use must be an MC-decoded GS
+memory operand; discarded addressability records have no execution semantics.
+Unknown aliases, ordinary CPU-offset selection and literal symbol operands
+are unresolved. The [effect lowering](../../tools/componentizer/idioms/percpu_effects.h)
+creates one persistent instance array with the source initializer, field
+layout and alignment. Stock helper 8 supplies a CPU index bounded by
+`nr_cpu_ids`, within the matching image's configured array extent. Selection
+is repeated for each operation; entry/re-entry must exclude migration through
+the selected operation. Stock pinned program execution supplies this in the
+differential test; compiled context entries must supply the same contract.
+
+Scalar reads/writes keep their width and volatility. Aligned LOCK RMW and
+CMPXCHG32/64 remain one atomic effect. Unlocked local RMW is unresolved:
+load/store pairs permit local interruption, while LOCK strengthens remote
+atomicity. Pointer-valued slots create no pointee capability. Whole-image
+admission is pending; the short rule and differential results are in
+[U's status](../../experiments/u-imports/STATUS.md).
 
 ## Compiler and runtime responsibilities
 

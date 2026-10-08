@@ -21,6 +21,11 @@ parser.add_argument('--build', type=Path, required=True)
 parser.add_argument('--out', type=Path, required=True)
 parser.add_argument('--test-kernel', type=Path, required=True)
 parser.add_argument('--canonical', type=Path, default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
+parser.add_argument('--source', type=Path, default=ROOT/'tools/componentizer/idioms/fixtures/x86_descriptor_bindings.c')
+parser.add_argument('--value-words', type=int, default=5)
+parser.add_argument('--cpu-instances', type=int, default=1)
+parser.add_argument('--passes', default='ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify')
+parser.add_argument('--family', default='CPUID and PUSHF64 IF/fixed-bit reads')
 args = parser.parse_args()
 build, out = args.build.resolve(), args.out.resolve()
 build.mkdir(parents=True, exist_ok=True)
@@ -98,11 +103,12 @@ while true; do /bin/busybox sleep 60; done
         raise RuntimeError(mode+' guest failed: '+str(path))
     return [line for line in (out/(mode+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
 
-source = ROOT/'tools/componentizer/idioms/fixtures/x86_descriptor_bindings.c'
+source = args.source.resolve()
 try:
     run('driver', ['clang-18','-O2','-g','-emit-llvm','-c',source,'-o',build/'driver.bc'])
     run('native', ['clang-18','-O2','-g','-static','-DNATIVE_ORACLE',source,'-o',build/'oracle'])
-    run('runner', ['clang-18','-O2','-static','-DWRITE_VALUE_WORDS=5',
+    run('runner', ['clang-18','-O2','-static','-DWRITE_VALUE_WORDS='+str(args.value_words),
+        '-DWRITE_CPU_INSTANCES='+str(args.cpu_instances),
         '-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
         ROOT/'experiments/u-imports/write_closure_runner.c',args.canonical/'libbpf-current-cc0b.a',
         '-lelf','-lz','-lzstd','-o',build/'runner'])
@@ -110,19 +116,20 @@ try:
         env = dict(os.environ, EBPFOS_TYPE_BTF=str(btf), P_X86_TABLE=str(args.canonical/'p-source-table.tsv'))
         run(mode+'-lift', ['opt-18','-load-pass-plugin='+str(args.bindings.resolve()),
             '-load-pass-plugin='+str(args.assembly.resolve()),
-            '-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify',
+            '-passes='+args.passes,
             build/'driver.bc','-o',build/(mode+'.bc')], env=env)
         run(mode+'-codegen', ['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
             build/(mode+'.bc'),'-o',build/(mode+'.o')])
     native = guest('native', args.canonical/'image.bzImage')
     guest('canonical', args.canonical/'image.bzImage')
     bpf = guest('bpf', args.test_kernel/'arch/x86/boot/bzImage')
-    if len(native)!=1024 or native!=bpf: raise RuntimeError('CPUID/RFLAGS differential mismatch')
+    cases = 1024*args.cpu_instances
+    if len(native)!=cases or native!=bpf: raise RuntimeError(args.family+' differential mismatch')
     inputs = dict(canonical_btf=args.canonical/'vmlinux.btf', canonical_image=args.canonical/'image.bzImage',
         execution_btf=args.test_kernel/'vmlinux', execution_image=args.test_kernel/'arch/x86/boot/bzImage',
         verifier_source=ROOT/'kernel/kernel/bpf/verifier.c')
-    (out/'summary.json').write_text(json.dumps(dict(paired_cases=1024, mismatches=0,
-        family='CPUID and PUSHF64 IF/fixed-bit reads', kvm_cpus=4, canonical_stock_admission=True,
+    (out/'summary.json').write_text(json.dumps(dict(paired_cases=cases, mismatches=0,
+        family=args.family, kvm_cpus=4, canonical_stock_admission=True,
         whole_image_admission_delta=None,
         inputs={k:dict(path=str(v),sha256=digest(v)) for k,v in inputs.items()}), indent=2)+'\n')
     for path in (source, build/'canonical.o', build/'bpf.o'):
