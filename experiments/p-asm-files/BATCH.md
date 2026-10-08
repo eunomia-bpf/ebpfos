@@ -1,13 +1,14 @@
 # Assembly batch handoff
 
-All 120 catalog rows are attempted together: **28 lifted / 47 weak C-body
-alias obligations / 45 unavailable**. Static-call trampolines remain SC's lane.
-WK's matched assembly-body replay: **25/28 compiled, seven named own-body
+All 120 catalog rows are attempted together: **29 lifted / 47 weak C-body
+alias obligations / 44 unavailable**. Static-call trampolines remain SC's lane.
+WK's matched assembly-body replay: **25/29 compiled, seven named own-body
 admissions**. Whole-image admission and closure-complete deltas are pending
 WK's next completed run; compilation gains below are not admission gains.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Bind unchanged original entry tail-jump ABIs before alternatives; emit PREFETCHT0/W through existing opcode descriptors; remove dead private-frame save/restore uses after promotion | **+0 measured admissions**. All 120 rows: **29 lifted / 47 aliases / 44 unavailable**; `copy_page_regs` gains IR and next exceeds the BPF stack limit. All emitted bodies replayed in WK: **25 compiled / seven admitted**. Matched WK replay of both remaining inline PREFETCH owners: **0→2 compiled / zero admitted**; stock rejects both own bodies without a terminating diagnostic. Whole-image delta pending | One extended cache/PREFETCH family: **1,024 native/eBPF KVM pairs, zero differences**, canonical stock load; registers, flags, full memory, counted hints and balanced private-frame saves. Seven batch, 27 constraint and 28 file controls pass |
 | Shared MC memory CMP/TEST operands, sign-extended immediates and read-only effects | Unmeasured in the whole image. All four affected callers replayed: **0→3 compiled** (`tasklet_unlock_wait`, `tasklet_kill`, `kbd_start`); `__x64_sys_ptrace` still reaches other x86 assembly. File batch unchanged | One family: **1,024 native/eBPF KVM pairs, zero differences**; canonical stock load. All widths, flags, immediates and surrounding bytes at fixed unaligned offset 1; variable-address admission remains open |
 | Recover runtime C prototypes from LLVM memory intrinsics; propagate through exact ELF extents and decoded tail jumps | **+0 measured admissions**; six additional definitions emitted. Matched file replay **19→25 compiled; seven admissions unchanged**. Next barrier: stock global-function pointer-return ABI | One memory family: **1,024 native/eBPF KVM pairs, zero differences**; canonical stock load. Lengths 0–768, overlap, byte offsets, backward REP at 704 bytes; variable backward-REP bounds remain open |
 
@@ -31,3 +32,11 @@ references are in the [history](../../docs/history/2026-10-08-assembly-batch-bef
 
 Rerun: `python3 experiments/p-asm-files/run-batch.py --out results/p-asm-batch-RUN --check-pass`.
 WK runs `ebpfos-asm-file-batch` before extracting the whole image's functions.
+
+Latest evidence: `results/p-entry-tail-prefetch-all-20261008.tar.gz` (all
+120 rows and CLI/WK-pass agreement), `results/p-entry-tail-prefetch-wk-20261008.tar.gz`
+(all 29 compiler/stock checks), `results/p-entry-tail-prefetch-accepted-kvm-20261008.tar.gz`
+(family execution), `results/p-entry-tail-prefetch-20261008.tar.gz` (paired image
+inventories, both affected WK compiler/stock replays, controls and earlier failures).
+Raw opcode rows now include function names for WK family replay. Preventing loop
+unrolling did not resolve the copy body's spill stack; that experiment is unshipped.

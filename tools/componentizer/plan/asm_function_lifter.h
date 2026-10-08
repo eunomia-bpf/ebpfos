@@ -737,7 +737,8 @@ public:
           break;
         }
         if (opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW" || opcode=="ENDBR64") continue;
-        if (opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB") {
+        if (opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB" ||
+            opcode=="PREFETCHT0" || opcode=="PREFETCHW") {
           if (inst.getNumOperands()!=5 || !inst.getOperand(4).isReg())
             return fail("invalid cache instruction address");
           // CS/DS/ES/SS bases are ignored in 64-bit mode. FS/GS retain
@@ -750,7 +751,8 @@ public:
             address.getOperand(4).setReg(0);
           }
           Value *pointer=memoryAddress(address,0,1,true);if (!pointer) return fail(error);
-          StringRef operation=opcode=="CLFLUSH"?"clflush":opcode=="CLFLUSHOPT"?"clflushopt":"clwb";
+          StringRef operation=opcode=="CLFLUSH"?"clflush":opcode=="CLFLUSHOPT"?"clflushopt":
+              opcode=="CLWB"?"clwb":opcode=="PREFETCHT0"?"prefetcht0":"prefetchw";
           unsigned descriptor=koperation_data::descriptorId(*function.getParent(),operation);
           if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
           koperation_data::emitKoperation(builder,descriptor,descriptor,
@@ -1072,24 +1074,27 @@ public:
     // Partial-register updates can leave pure SSA cycles for unused wider
     // aliases. Mark from effects and every terminator, then delete dead
     // cycles without choosing a frozen value or changing the source CFG.
-    SmallPtrSet<Instruction *,32> live;
-    SmallVector<Instruction *> worklist,dead;
-    auto mark=[&](Instruction *instruction) {
-      if (live.insert(instruction).second) worklist.push_back(instruction);
+    auto pruneDeadComputation=[&]() {
+      SmallPtrSet<Instruction *,32> live;
+      SmallVector<Instruction *> worklist,dead;
+      auto mark=[&](Instruction *instruction) {
+        if (live.insert(instruction).second) worklist.push_back(instruction);
+      };
+      for (auto &block:function) for (auto &instruction:block)
+        if (instruction.isTerminator() || instruction.mayHaveSideEffects()) mark(&instruction);
+      for (auto &direction:returnDirections)
+        if (auto *instruction=dyn_cast_or_null<Instruction>(direction)) mark(instruction);
+      while (!worklist.empty()) {
+        auto *instruction=worklist.pop_back_val();
+        for (auto &operand:instruction->operands())
+          if (auto *dependency=dyn_cast<Instruction>(operand.get())) mark(dependency);
+      }
+      for (auto &block:function) for (auto &instruction:block)
+        if (!live.count(&instruction)) dead.push_back(&instruction);
+      for (auto *instruction:dead) instruction->dropAllReferences();
+      for (auto *instruction:dead) instruction->eraseFromParent();
     };
-    for (auto &block:function) for (auto &instruction:block)
-      if (instruction.isTerminator() || instruction.mayHaveSideEffects()) mark(&instruction);
-    for (auto &direction:returnDirections)
-      if (auto *instruction=dyn_cast_or_null<Instruction>(direction)) mark(instruction);
-    while (!worklist.empty()) {
-      auto *instruction=worklist.pop_back_val();
-      for (auto &operand:instruction->operands())
-        if (auto *dependency=dyn_cast<Instruction>(operand.get())) mark(dependency);
-    }
-    for (auto &block:function) for (auto &instruction:block)
-      if (!live.count(&instruction)) dead.push_back(&instruction);
-    for (auto *instruction:dead) instruction->dropAllReferences();
-    for (auto *instruction:dead) instruction->eraseFromParent();
+    pruneDeadComputation();
     FunctionAnalysisManager analyses;PassBuilder passes;
     passes.registerFunctionAnalyses(analyses);
     if (!vectors.validateAlignments(error,analyses.getResult<ScalarEvolutionAnalysis>(function))) return fail(error);
@@ -1100,6 +1105,9 @@ public:
     // read remains an explicit incoming-state failure after promotion.
     if (frames.hasStorage()) {
       SROAPass(SROAOptions::PreserveCFG).run(function,analyses);
+      // Frame promotion can expose dead save/restore SSA cycles. Remove
+      // those uses before checking for live incoming register values.
+      pruneDeadComputation();
     }
     for (auto &block:function) for (auto &inst:block)
       if (isa<FreezeInst>(inst) && !inst.use_empty())

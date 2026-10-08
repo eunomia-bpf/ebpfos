@@ -134,6 +134,31 @@ struct AssemblyCallIndex {
   }
 };
 
+// An original entry tail jump forwards the declared C argument registers
+// unchanged, even when configured alternatives remove that jump. Inspect
+// original object bytes only for ABI discovery; body translation still uses
+// the configured sections. Any instruction changing state stops this rule.
+inline std::string entryTailTarget(const object::ObjectFile &object,
+    object::SymbolRef symbol,ObjectDecoder &decoder) {
+  auto section=symbol.getSection();
+  if (!section) {consumeError(section.takeError());return {};}
+  if (*section==object.section_end()) return {};
+  SectionLocation start{**section,cantFail(symbol.getAddress())-(**section).getAddress()};
+  uint64_t length=object::ELFSymbolRef(symbol).getSize();
+  auto stream=decodeFunctionRange(object,start,length,0,start,length,decoder);
+  if (!stream) {consumeError(stream.takeError());return {};}
+  for (const auto &item:*stream) {
+    StringRef opcode=decoder.opcodes->getName(item.inst.getOpcode());
+    if (item.inst.getFlags()) return {};
+    if ((opcode=="ENDBR64" || opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW") &&
+        !item.hasRelocation) continue;
+    if ((opcode=="JMP_1" || opcode=="JMP_4") && !item.branch &&
+        item.externalFunctionDefined) return item.externalFunction;
+    return {};
+  }
+  return {};
+}
+
 // Operates on WK's original module in memory, before per-function extraction.
 // Successful fixed-register calls are rebound here, where their original
 // pointer operands and globals still have the correct LLVM identity.
@@ -228,6 +253,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   }
   ObjectDecoder decoder;
   std::map<std::string,object::OwningBinary<object::ObjectFile>> objects;
+  std::set<const object::ObjectFile *> indexedOriginalTails;
   AssemblyBatchResult result;
   std::set<std::string> reboundOwners;
   std::map<std::string,size_t> reportSlots;
@@ -288,6 +314,47 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         if (!symbol) decodeFailure="function missing from matched assembled object";
       }
     } else {object=image;outcome["object"]="linked image extent";}
+    if (object && symbol && indexedOriginalTails.insert(object).second) {
+      // Collect every source prototype before creating any declaration: two
+      // entry jumps with different C signatures cannot choose an ABI by row
+      // order. Propagation through unchanged entry jumps is a finite worklist.
+      std::map<std::string,std::string> edges;
+      std::map<std::string,std::set<Function *>> prototypes;
+      for (auto candidate:object->symbols()) {
+        if (cantFail(candidate.getType())!=object::SymbolRef::ST_Function) continue;
+        auto source=cantFail(candidate.getName()).str();
+        auto target=entryTailTarget(*object,candidate,decoder);
+        if (target.empty()) continue;
+        edges[source]=target;
+        if (auto *known=module.getFunction(source)) {
+          FunctionRegisterABI standard;
+          if (cABI(*known,standard)) prototypes[source].insert(known);
+        }
+      }
+      bool changed;
+      do {
+        changed=false;
+        for (auto &[source,target]:edges) for (auto *prototype:prototypes[source])
+          changed|=prototypes[target].insert(prototype).second;
+      } while (changed);
+      for (auto &[target,observed]:prototypes) {
+        if (!selection.count(target) || observed.empty() || module.getNamedValue(target)) continue;
+        // Equal register signatures may carry distinct debug qualifiers.
+        // Choose reproducibly, never by allocator addresses or catalog order.
+        auto *prototype=*std::min_element(observed.begin(),observed.end(),[](Function *a,Function *b) {
+          return a->getName()<b->getName();
+        });
+        auto &callee=bindings.at(target);
+        if (llvm::any_of(observed,[&](Function *other) {
+              return other->getFunctionType()!=prototype->getFunctionType();
+            })) {callee.failure="original entry tail jumps have incompatible observed prototypes";continue;}
+        Function::Create(prototype->getFunctionType(),GlobalValue::ExternalLinkage,target,module);
+        if (prototype->getSubprogram()) callee.prototype=prototype->getSubprogram()->getType();
+        else if (auto known=bindings.find(prototype->getName().str());known!=bindings.end())
+          callee.prototype=known->second.prototype;
+        changedBindings=true;
+      }
+    }
     if (!binding.function && binding.failure=="no observed caller ABI") {
       // A preceding lifted tail transfer can have established this ordinary
       // prototype. Its body remains a separate compilation obligation.

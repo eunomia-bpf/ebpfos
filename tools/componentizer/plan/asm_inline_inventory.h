@@ -48,8 +48,12 @@ inline json::Object inlineInstructionInventory(Module &module) {
   }
   auto rows=[](const std::map<std::string,Count> &counts) {
     json::Array result;
-    for (auto &[name,count]:counts) result.push_back(json::Object{{"opcode",name},{"sites",count.sites},
-        {"instructions",count.instructions},{"functions",count.functions.size()}});
+    for (auto &[name,count]:counts) {
+      json::Array owners;for (const auto &owner:count.functions) owners.push_back(owner);
+      result.push_back(json::Object{{"opcode",name},{"sites",count.sites},
+          {"instructions",count.instructions},{"functions",count.functions.size()},
+          {"function_names",std::move(owners)}});
+    }
     return result;
   };
   json::Object rejected;for (auto &[reason,count]:failures) rejected[reason]=count;

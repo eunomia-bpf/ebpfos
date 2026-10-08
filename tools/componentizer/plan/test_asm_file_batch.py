@@ -12,6 +12,83 @@ BUILD = Path(os.environ.get('ASM_FILE_BATCH_BUILD', '.build/p-asm-batch')).resol
 
 
 class AssemblyBatch(unittest.TestCase):
+    def test_original_entry_tail_jump_binds_abi_after_alternative_selection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            template=''' .text
+.globl entry
+.type entry,@function
+entry: endbr64
+PREFIX
+old: jmp hidden
+old_end:
+movq %rdi,%rax
+retq
+.size entry,.-entry
+.globl hidden
+.type hidden,@function
+hidden: subq $16,%rsp
+movq %rbx,(%rsp)
+movq %r12,8(%rsp)
+xorl %ebx,%ebx
+xorl %r12d,%r12d
+movq %rdi,%rax
+movq (%rsp),%rbx
+movq 8(%rsp),%r12
+addq $16,%rsp
+retq
+.size hidden,.-hidden
+.pushsection .altinstructions,"a",@progbits
+.long old-.
+.long replacement-.
+.long 7
+.byte old_end-old
+.byte 0
+.popsection
+.pushsection .altinstr_replacement,"ax",@progbits
+replacement:
+.popsection
+'''
+            (work/'input.ll').write_text('target triple = "x86_64-pc-linux-gnu"\ndeclare ptr @entry(ptr)\n')
+            (work/'features.tsv').write_text('7 1\n')
+            for prefix in ('nop','addq $1,%rdi'):
+                (work/'fixture.S').write_text(template.replace('PREFIX',prefix))
+                subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)
+                (work/'catalog.json').write_text(json.dumps(dict(functions=[dict(function=name,size=1,
+                    source_candidates=[dict(object=str(work/'fixture.o'),nonrelocated_bytes_match=True)]) for name in ('hidden','entry')])))
+                subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv','none',work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+                rows={r['function']:r for r in json.loads((work/'report.json').read_text())['functions']}
+                self.assertTrue(rows['entry']['lifted'],rows)
+                self.assertEqual(rows['hidden']['lifted'],prefix=='nop',rows)
+                if prefix=='nop':
+                    subprocess.run(['llvm-dis-18',work/'overlay.bc','-o',work/'output.ll'],check=True,capture_output=True)
+                    self.assertIn('define ptr @hidden(ptr',(work/'output.ll').read_text())
+                    self.assertNotIn('call ptr @hidden',(work/'output.ll').read_text())
+            # Conflicting observed C signatures do not choose the first
+            # caller's convention. Discover all original entry jumps first.
+            (work/'fixture.S').write_text(template.replace('PREFIX','nop')+'''
+.globl other
+.type other,@function
+other: jmp hidden
+.size other,.-other
+''')
+            (work/'input.ll').write_text('target triple = "x86_64-pc-linux-gnu"\ndeclare ptr @entry(ptr)\ndeclare void @other(ptr)\n')
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)
+            subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv','none',work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+            rows={r['function']:r for r in json.loads((work/'report.json').read_text())['functions']}
+            self.assertFalse(rows['hidden']['lifted'],rows)
+            self.assertIn('incompatible observed prototypes',rows['hidden']['failure'])
+            # The post-frame dead-code pass must retain an incoming register
+            # that reaches the result, even after a balanced save/restore.
+            (work/'fixture.S').write_text(template.replace('PREFIX','nop').replace('addq $16,%rsp\nretq','addq $16,%rsp\nmovq %r12,%rax\nretq'))
+            (work/'input.ll').write_text('target triple = "x86_64-pc-linux-gnu"\ndeclare ptr @entry(ptr)\n')
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)
+            subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv','none',work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+            rows={r['function']:r for r in json.loads((work/'report.json').read_text())['functions']}
+            self.assertFalse(rows['hidden']['lifted'],rows)
+            self.assertIn('incoming state',rows['hidden']['failure'])
+
+
     def test_memory_intrinsics_recover_runtime_prototypes_without_replacing_bodies(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)

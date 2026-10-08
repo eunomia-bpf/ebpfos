@@ -75,12 +75,14 @@ ret void
         self.assertNotIn('store ',retained)
 
     def test_cache_addresses_bind_descriptors_and_preserve_registers_and_flags(self):
-        bindings='''!ebpfos.koperation.bindings = !{!0,!1,!2}
+        bindings='''!ebpfos.koperation.bindings = !{!0,!1,!2,!3,!4}
 !0 = !{!"clflush",i32 101}
 !1 = !{!"clflushopt",i32 102}
 !2 = !{!"clwb",i32 103}
+!3 = !{!"prefetcht0",i32 104}
+!4 = !{!"prefetchw",i32 105}
 '''
-        for opcode in ('clflush','ds clflush','clflushopt','clwb'):
+        for opcode in ('clflush','ds clflush','clflushopt','clwb','prefetcht0','prefetchw'):
             body=f'''define {{ptr,i64,i8}} @maintain(ptr %p,i64 %x) {{
 %v = call {{ptr,i64,i8}} asm sideeffect "stc; {opcode} 8($3)", "={{di}},={{si}},={{@ccc}},0,1,~{{memory}},~{{flags}}"(ptr %p,i64 %x)
 ret {{ptr,i64,i8}} %v

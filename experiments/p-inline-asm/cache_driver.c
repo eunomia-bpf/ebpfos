@@ -15,13 +15,13 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  unsigned long a=seed==0?0:seed==1?~0UL:(seed*0x9e3779b97f4a7c15UL);
  unsigned char carry,zero,sign,overflow;
  if(!request->function) {
-  asm volatile("testq %1,%1; stc; clflush (%0); clflushopt 1(%0); clwb 2(%0)"
+  asm volatile("testq %1,%1; stc; clflush (%0); clflushopt 1(%0); clwb 2(%0); prefetcht0 3(%0); prefetchw 4(%0)"
    : "+r"(p),"+r"(a),"=@ccc"(carry),"=@cce"(zero),"=@ccs"(sign),"=@cco"(overflow)
    : : "memory");
  } else {
   // Linux's +m cache operand names a byte; the KOperation has the cache
   // effect. The source instruction does not write that byte.
-  asm volatile("testq %6,%6; stc; clflush %0; clflushopt %0; clwb %0"
+  asm volatile("testq %6,%6; stc; clflush %0; clflushopt %0; clwb %0; prefetcht0 %0; prefetchw %0"
    : "+m"(*p),"=@ccc"(carry),"=@cce"(zero),"=@ccs"(sign),"=@cco"(overflow)
    : "r"(p),"r"(a) : "memory");
  }

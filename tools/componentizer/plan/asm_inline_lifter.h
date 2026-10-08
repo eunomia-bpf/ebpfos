@@ -89,7 +89,8 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
       continue; // Shared emitter validates the address/REP operands and state.
     }
     if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID" || opcode=="LFENCE" ||
-        opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB") {
+        opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB" ||
+        opcode=="PREFETCHT0" || opcode=="PREFETCHW") {
       if (!assembly->hasSideEffects()) return fail("machine instruction requires a side-effecting source");
       continue; // FunctionEmitter binds each opcode to its own descriptor.
     }
