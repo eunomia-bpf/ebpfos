@@ -1,36 +1,36 @@
 # Whole-image batch
 
-Compiled **13778/20,965**; admitted **989/20,965**; closure-complete **989/20,965**. All-eBPF boot/BusyBox untested.
+Compiled **13778/20,965**; own-body admitted **1056/20,965**; closure-complete **989/20,965**. All-eBPF boot/BusyBox untested.
 
-Delta from previous full run: compiled +155, admitted +598, closure_complete +695.
+Saved-log attribution correction in this same run: admitted +67, closure_complete +0; no new compiler run.
 
-The delta also includes the batch repair preserving shared-state visibility; it cannot be attributed to one owner rule.
+Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Canonical LLVM 18.1.3 IR and saved BTF; stock canonical Linux `2d3e88d9f` KVM image, verifier limits unchanged. Every source body receives independent code generation; admission requires the stock success message for its named global root. Loads include actual compiled callees; uncompiled/unavailable callees and open bindings are link failures, not verifier rejections. The stock interface requires callee bodies, so prototype-only independent admission is unavailable. The load test entry is never executed; globals use BTF entry typing, static helpers use caller context.
+| Normalized cause | Functions | Owner | Largest M2 candidate set (breakdown only) | Three examples |
+|---|---:|---|---|---|
+| unresolved_symbol: callee bodies or call bindings unavailable for this load | 9628 | SC | possible write: 1527 | `FSE_readNCount`, `IO_APIC_get_PCI_irq_vector`, `MP_bus_info` |
+| codegen: x86 inline assembly reached BPF backend (invalid register/token name: 3606, flag constraint {@cc..}: 1085, register constraint {ax}: 370, register constraint {cx}: 201, invalid operand: 157, register constraint q: 47) | 5481 | P | field write, possible write, unknown effects…: 288 | `BUG_func`, `ZSTD_initDCtx_internal`, `___d_drop` |
+| btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 617 | V | none: 475 | `LZ4_decompress_fast_extDict`, `ZSTD_DDictHashSet_emplaceDDict`, `ZSTD_checkContinuity` |
+| pointer_provenance: # invalid mem access 'mem_or_null' | 542 | V | none: 231 | `FSE_initDState`, `HUF_fillDTableX2ForWeight`, `LZ4_decompress_fast_continue` |
+| codegen: unimplemented opcode | 364 | U | field write, global write, list or tree…: 162 | `__devm_ioremap`, `__devres_alloc_node`, `__get_wchan` |
+| no_diagnostic_store | 333 | U | field write: 161 | `ZSTD_DCtx_setFormat`, `ZSTD_DCtx_setMaxWindowSize`, `ZSTD_DCtx_setParameter` |
+| unresolved_indirect_call: CALLX opcode 8d | 276 | SC | indirect call: 191 | `ZSTD_DCtx_reset`, `ZSTD_freeDCtx`, `ZSTD_freeDDict` |
+| codegen: unsupported LLVM opcode | 119 | U | possible write: 28 | `BIT_initDStream`, `BIT_initDStream.16695`, `FSE_buildDTable_internal` |
+| pointer_provenance: # invalid mem access 'scalar' | 84 | V | none: 27 | `__device_links_queue_sync_state`, `__pause_named_trigger`, `__tick_broadcast_oneshot_control` |
+| memory_bounds: access beyond BTF type bounds | 82 | V | none: 20 | `__anon_vma_interval_tree_augment_rotate`, `__bpf_lru_list_rotate`, `__range_it_augment_rotate` |
+| pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first | 75 | V | none: 20 | `LZ4_decompress_fast`, `LZ4_decompress_fast_usingDict`, `ZSTD_safecopy` |
+| memory_bounds: invalid access to map value, value_size=# off=# size=# | 61 | V | none: 28 | `__x64_sys_ni_syscall`, `acpi_duplicate_processor_id`, `acr_is_visible` |
+| other: Caller passes invalid args into func## ('<symbol>') | 50 | V | global write, read only: 20 | `__control_devkmsg`, `__show_smap`, `acpi_enforce_resources_setup` |
+| offset_bounds: # unbounded memory access, make sure to bounds check any such access | 44 | V | none: 18 | `HUF_selectDecoder`, `acpi_get_cpu_uid`, `acpi_get_psd_map` |
+| offset_bounds: math between map_value pointer and register with unbounded min value is not allowed | 44 | V | per CPU: 19 | `acpi_cpc_valid`, `acpi_map_cpuid`, `acpi_processor_get_bios_limit` |
+| global_linkage: load succeeded without independent global-root prototype verification | 26 | V | none: 15 | `amd_branches_is_visible`, `amd_get_event_constraints_f17h`, `amd_get_event_constraints_f19h` |
+| blocked_subprogram: pointer_provenance | 23 | V | none: 23 | `cmask_show.408`, `cmask_show.552`, `cmask_show.655` |
+| memory_bounds: invalid access to memory, mem_size=# off=# size=# | 23 | V | unknown loop bound, read only, pointer walk: 5 | `acpi_dev_uid_to_integer`, `acpi_ut_strlwr`, `acpi_ut_strupr` |
+| offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed | 20 | V | unknown loop bound, per CPU, pointer walk: 3 | `__zone_set_pageset_high_and_batch`, `__zone_watermark_ok`, `add_range` |
+| other: # cannot write into rdonly_untrusted_mem | 18 | V | field write: 8 | `__kfifo_dma_in_finish_r`, `__put_unused_fd`, `amd_pstate_update_min_max_limit` |
 
-| Cause × M2 idiom candidates | Functions | Owner | Three examples |
-|---|---:|---|---|
-| unresolved_symbol: missing BTF binding for external symbol × possible write | 1510 | SC | `FSE_readNCount`, `IO_APIC_get_PCI_irq_vector`, `ZSTD_decompressBlock` |
-| btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# × none | 475 | V | `ZSTD_decompress`, `ZSTD_getDictID_fromDict`, `ZSTD_isFrame` |
-| unresolved_symbol: missing BTF binding for external symbol × indirect call, unknown loop bound, pointer walk | 303 | SC | `__traceiter_alarmtimer_cancel`, `__traceiter_alarmtimer_fired`, `__traceiter_alarmtimer_start` |
-| codegen: unsupported inline assembly × field write, possible write, unknown effects, per CPU, rcu, RCU pointer load | 281 | P | `__do_trace_alarmtimer_cancel`, `__do_trace_alarmtimer_fired`, `__do_trace_alarmtimer_start` |
-| unresolved_symbol: missing BTF binding for external symbol × field write, possible write | 258 | SC | `ZSTD_decodeLiteralsBlock_wrapper`, `ZSTD_decompressBegin_usingDict`, `ZSTD_decompressBlock_deprecated` |
-| pointer_provenance: # invalid mem access 'mem_or_null' × none | 254 | V | `__bitmap_and`, `__bitmap_andnot`, `__bitmap_complement` |
-| unresolved_symbol: missing BTF binding for external symbol × possible write, rcu, unknown effects | 228 | SC | `__bpf_trace_alarm_class`, `__bpf_trace_alloc_vmap_area`, `__bpf_trace_amd_pstate_cppc_req2` |
-| unresolved_symbol: missing BTF binding for external symbol × possible write, unknown effects | 223 | SC | `ZSTD_DCtx_loadDictionary`, `ZSTD_DCtx_loadDictionary_byReference`, `ZSTD_freeDStream` |
-| unresolved_symbol: missing BTF binding for external symbol × lock acquire, lock release, possible write | 211 | SC | `__alps_command_mode_write_reg`, `__get_unused_fd_flags`, `__initstub__kmod_boot__402_968_hpet_insert_resource7` |
-| unresolved_indirect_call × indirect call | 191 | SC | `ZSTD_freeDDict`, `__acpi_processor_get_throttling`, `__hid_hw_output_report` |
-| verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read # × field write | 166 | U | `ZSTD_DCtx_setFormat`, `ZSTD_DCtx_setMaxWindowSize`, `ZSTD_DCtx_setParameter` |
-| unresolved_symbol: missing BTF binding for external symbol × global write, possible write | 165 | SC | `MP_processor_info`, `__UNIQUE_ID_e6xx_force_enable_hpet_401`, `__acpi_osi_setup_darwin` |
-| codegen: unsupported assembly register constraint {@cce} × field write, global write, lock acquire, IRQ state, lock release, possible write, unknown effects, per CPU | 141 | P | `trace_event_raw_event_alarm_class`, `trace_event_raw_event_amd_pstate_cppc_req2`, `trace_event_raw_event_bdi_dirty_ratelimit` |
-| codegen: unsupported inline assembly × per CPU | 115 | P | `__perf_event_read_cpu`, `__srcu_read_lock`, `__srcu_read_unlock` |
-| unresolved_symbol: missing BTF binding for external symbol × none | 113 | SC | `__setscheduler_class`, `acpi_fwnode_device_is_available`, `acpi_is_pnp_device` |
-| unresolved_symbol: missing BTF binding for external symbol × free, free, possible write | 110 | SC | `__bpf_prog_array_free_sleepable_cb`, `__bpf_struct_ops_map_free`, `__free_fdtable` |
-| unresolved_symbol: missing BTF binding for external symbol × possible write, rcu | 99 | SC | `___p4d_free_tlb`, `___pmd_free_tlb`, `___pte_free_tlb` |
-| unresolved_symbol: missing BTF binding for external symbol × lock acquire, IRQ state, lock release, possible write | 96 | SC | `__acct_reclaim_writeback`, `__initstub__kmod_setup__489_1308_register_kernel_offset_dumper6`, `__initstub__kmod_tree__719_4615_rcu_spawn_gp_kthreadearly` |
-| pointer_provenance: # invalid mem access 'mem_or_null' × field write | 93 | V | `FSE_initDState`, `HUF_fillDTableX2ForWeight`, `LZ4_setStreamDecode` |
-| unresolved_symbol: libbpf: prog '<symbol>': bad call relo against '<symbol>' in section '<symbol>' × none | 86 | SC | `__alt_reloc_selftest`, `__initstub__kmod_amd__391_1439_print_dmi_agesa7`, `__initstub__kmod_irq_work__310_334_irq_work_init_threadsearly` |
+Blocking callees ranked by compiled functions blocked (overlapping sets): `native_sched_clock` 8218 (not compiled, P); `sched_clock` 8207 (not compiled, P); `bpf_trace_run1` 8037 (not compiled, P); `bpf_trace_run2` 8036 (not compiled, P); `bpf_trace_run3` 8027 (not compiled, P).
 
-U effects; V types; P assembly; SC call bindings. Candidates are M2 observations, not diagnosed proofs. Closure-complete is the conjunction of current batch admissions over the recorded call graph; unavailable bodies and open indirect edges block it. Auxiliary assembly/dispatch bodies are measured separately and included in the conjunction. Raw: `results/wk-20261008T002802Z/per-function.jsonl.gz`, compressed compiler logs, objects and KVM verifier logs.
+U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261008T002802Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed compiler/KVM logs. Completed runs discard load objects/units; only two full raw directories remain.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores; reruns after compiler changes).
+Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
