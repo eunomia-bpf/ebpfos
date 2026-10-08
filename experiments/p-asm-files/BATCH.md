@@ -9,17 +9,19 @@
 | Prove SIMD table-induction alignment with LLVM ScalarEvolution | +0 admitted; `sha256_transform_ssse3` gains an IR body and BPF code (17→18 lifted); next failure is nullable-pointer access | Existing SHA family with SSSE3: 1,024 separate native/eBPF KVM pairs and independent SHA calculations, zero differences |
 | Prove narrow-register upper halves from original MC callers and project register results constant at every return | 18→19 lifted (`__clear_pages_unrolled`); admission increase awaits WK | Four host batch tests pass; page-family KVM attempt interrupted before execution, no differential claim |
 | Rerun every emitted body with current WK lowering and its KVM stock loader | 17/19 compiled, 7/19 admitted individually; shared compiler changes included, whole-image delta pending | Existing family differentials retained; stock admission only in this run |
+| Prove caller DF state through decoded instructions and source C calls; bind only proved sites; project balanced stack-register results and unused arguments | +0 measured admission; 19→21 lifted, 17→19 compiled; 1,604 inline CALL sites bound. The two new bodies need compiled C callees in WK's next full run | CALL/save/restore and fixed-stack constraints: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
 
-Current complete assembly batch: **19 lifted, 47 weak C-body alias obligations,
-54 unavailable**. Current WK lowering tools compile **17/19** and the
-canonical stock verifier admits **7/19** individually. These are assembly counts; whole-image admission and
+Current complete assembly batch: **21 lifted, 47 weak C-body alias obligations,
+52 unavailable**. Current WK lowering tools compile **19/21** and the
+canonical stock verifier admits **7/21** individually. These are assembly counts; whole-image admission and
 closure-complete await WK's full run. `__SCT__*` remains SC's lane.
 
 Remaining lift failures: exception recovery 24; caller state/ABI 16; indexed
 frames 2; bootstrap stack context 1; typed data relocation
-4; call ABI 2; direction flag 2; external branches 2; opcode 1.
+4; call ABI 2; external branches 2; opcode 1.
 Latest codegen/load failures: pointer return ABI 5; incomplete pointer BTF
-types 2; nullable-pointer access 3; BPF stack limit 2. Every failure is retained raw.
+types 2; nullable-pointer access 3; BPF stack limit 2; missing compiled C
+callees 2 (stock check not reached). Every failure is retained raw.
 Core: `copy_mc_enhanced_fast_string` requires machine-check recovery (type 14);
 `__switch_to_asm` requires P7/P8 task-context bindings. Indexed frames need
 bounds and initialized-byte proofs.
@@ -63,3 +65,11 @@ Current complete WK verification: `results/p-asm-wk-current-20261008.tar.gz`
 (`summary.json`, `per-function.jsonl.gz`, raw compiler and KVM verifier logs).
 Fresh all-120 CLI/pass run: `results/p-asm-bits-all-20261008.tar.gz`;
 its assembly IR is byte-identical to the caller-state batch verified above.
+
+Current CALL-family evidence: `results/p-asm-calls-projection-20261008.tar.gz`
+(all 120 rows and exact CLI/pass agreement), `results/p-asm-calls-wk-final-20261008.tar.gz`
+(all 21 WK results), `results/p-asm-call-constraints-kvm-20261008.tar.gz`
+(representative differential), `results/p-inline-calls-20261008.tar.gz`
+(whole-module inventory, five batch tests and 43 DF controls). The decoded
+`preempt_schedule_thunk` and `preempt_schedule_notrace_thunk` bodies call their
+original C callees; 132 sites without proved DF remain unavailable.

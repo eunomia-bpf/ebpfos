@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One arithmetic/condition-output family test; native and eBPF run separately."""
+"""One instruction-family test; native and eBPF run separately."""
 import argparse
 import base64
 import gzip
@@ -14,11 +14,12 @@ ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--plugin',type=Path,required=True)
+parser.add_argument('--asm-file-plugin',type=Path)
 parser.add_argument('--out',type=Path,required=True)
 parser.add_argument('--build',type=Path,required=True)
 parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
 parser.add_argument('--test-image',type=Path,required=True)
-parser.add_argument('--family',choices=('arithmetic','atomics','bit-tests','population'),default='arithmetic')
+parser.add_argument('--family',choices=('arithmetic','atomics','bit-tests','population','calls'),default='arithmetic')
 args=parser.parse_args()
 out=args.out.resolve();build=args.build.resolve()
 out.mkdir(parents=True,exist_ok=True);build.mkdir(parents=True,exist_ok=True)
@@ -81,14 +82,30 @@ while true; do /bin/busybox sleep 60; done
     return [line for line in (out/(mode+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
 
 try:
-    source=HERE/('atomic_driver.c' if args.family=='atomics' else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
+    source=HERE/('call_driver.c' if args.family=='calls' else 'atomic_driver.c' if args.family=='atomics' else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else []
     command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',*defines,'-emit-llvm','-c',source,'-o',build/'driver.bc'])
+    native_objects=[]
+    if args.family=='calls':
+        if not args.asm_file_plugin:raise ValueError('--asm-file-plugin is required for calls')
+        command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+            ROOT/'tools/componentizer/plan/fixtures/asm_calls.S','-o',build/'calls.o'])
+        (build/'catalog.json').write_text(json.dumps(dict(functions=[dict(function=name,size=1,
+            source_candidates=[dict(object=str(build/'calls.o'),nonrelocated_bytes_match=True)])
+            for name in ('saved_call','saved_stack_call')])))
+        command('lift-functions',['opt-18','-load-pass-plugin='+str(args.asm_file_plugin.resolve()),
+            '-passes=ebpfos-asm-file-batch,verify',build/'driver.bc','-o',build/'functions.bc'],
+            env=dict(__import__('os').environ,EBPFOS_ASM_FILES_CATALOG=str(build/'catalog.json'),
+                EBPFOS_ASM_FILES_FEATURES=str(args.canonical/'feature-bits.tsv'),EBPFOS_ASM_FILES_IMAGE='none',
+                EBPFOS_ASM_FILES_REPORT=str(out/'assembly-report.json')))
+        shutil.copy2(build/'functions.bc',out/'functions.bc')
+        shutil.copy2(build/'functions.bc',build/'driver.bc')
+        native_objects=[build/'calls.o']
     command('lift',['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=p-x86-lower,default<O2>,verify',
         build/'driver.bc','-o',build/'lifted.bc'],env=dict(__import__('os').environ,P_X86_TABLE=str(args.canonical/'p-source-table.tsv'),
             EBPFOS_ASM_FILES_FEATURES=str(args.canonical/'feature-bits.tsv')))
     command('codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'lifted.bc','-o',build/'closure.o'])
-    command('native',['clang-18','-O2','-g','-static','-DNATIVE_ORACLE',*defines,source,'-o',build/'oracle'])
+    command('native',['clang-18','-O2','-g','-static','-DNATIVE_ORACLE',*defines,source,*native_objects,'-o',build/'oracle'])
     command('runner',['clang-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
         ROOT/'experiments/u-imports/write_closure_runner.c',args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
     native=guest('native',args.canonical/'image.bzImage')
@@ -99,7 +116,8 @@ try:
         family=args.family,
         instructions={'atomics':['CMPXCHG64rm','XADD64rm'],'arithmetic':['ADD64rr','SUB64rr'],
             'bit-tests':['BT32rr','BT64rr','BTS32rr','BTS64rr','BTR32rr','BTR64rr','BTC32rr','BTC64rr'],
-            'population':['POPCNT32rr','POPCNT64rr']}[args.family],
+            'population':['POPCNT32rr','POPCNT64rr'],
+            'calls':['CALL64pcrel32','PUSH64r','POP64r']}[args.family],
         canonical_stock_load=True),indent=2)+'\n')
     for name in ('driver.bc','lifted.bc','closure.o'):shutil.copy2(build/name,out/name)
 finally:

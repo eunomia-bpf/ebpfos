@@ -6,6 +6,7 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import sys
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,6 +23,8 @@ args.build = args.build.resolve(); args.out = args.out.resolve()
 if args.wk_build: args.wk_build = args.wk_build.resolve()
 args.build.mkdir(parents=True, exist_ok=True); args.out.mkdir(parents=True, exist_ok=True)
 spec = importlib.util.spec_from_file_location('wk_batch', ROOT/'experiments/wk-whole-kernel/run.py')
+# WK imports its sibling verdict module when the KVM batch completes.
+sys.path.insert(0, str(ROOT/'experiments/wk-whole-kernel'))
 wk = importlib.util.module_from_spec(spec); spec.loader.exec_module(wk)
 
 # Reuse the actual WK binaries; isolated temporary outputs cannot race its run.

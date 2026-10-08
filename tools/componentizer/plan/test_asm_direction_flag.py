@@ -80,7 +80,40 @@ def main():
         ('bound-memory', caller('call void asm sideeffect "incl $0", "*m,~{dirflag},~{flags}"'
             '(ptr elementtype(i32) @counter)\n' + CALL) + '@counter = global i32 0\n', True),
         ('alternate-dialect', caller('call void asm sideeffect inteldialect "cld", "~{dirflag}"()\n' + CALL), False),
+        ('symbolic-gs-read', caller('%slot = call i64 asm sideeffect "movq %gs:${1:a},$0", "=r,i,~{dirflag},~{flags}"(ptr @counter)\n' + CALL) + '@counter = global i64 0\n', True),
+        ('multiple-flag-outputs', caller('%flags = call {i8,i8} asm "testq $2,$2", "={@cce},={@ccs},r"(i64 %seed)\n' + CALL), True),
+        ('interrupt-neutral-df', caller(asm('pushfq; popq %rax; cli; sti; stac; clac') + CALL), True),
+        ('asm-c-call', caller(asm('call call_effect') + CALL), True),
+        ('asm-c-call-set', caller(asm('std') + asm('call call_effect') + CALL), False),
+        ('asm-c-call-offset', caller(asm('call call_effect+1') + CALL), False),
+        ('asm-unknown-call', caller(asm('call unknown_callee') + CALL), False),
+        ('pure-intrinsic', caller('%count = call i64 @llvm.ctpop.i64(i64 %seed)\n' + CALL) +
+            'declare i64 @llvm.ctpop.i64(i64)\n', True),
+        ('intrinsic-does-not-repair-set-df', caller(asm('std') + '%count = call i64 @llvm.ctpop.i64(i64 %seed)\n' + CALL) +
+            'declare i64 @llvm.ctpop.i64(i64)\n', False),
     ]
+    debug='''
+!llvm.dbg.cu = !{!0}
+!llvm.module.flags = !{!5}
+!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !2, producer: "clang", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug)
+!1 = distinct !DISubprogram(name: "caller", scope: !2, file: !2, line: 1, type: !3, unit: !0, spFlags: DISPFlagDefinition)
+!2 = !DIFile(filename: "source.c", directory: "/")
+!3 = !DISubroutineType(cc: DW_CC_normal, types: !4)
+!4 = !{!6,!6}
+!5 = !{i32 2, !"Debug Info Version", i32 3}
+!6 = !DIBasicType(name: "unsigned long", size: 64, encoding: DW_ATE_unsigned)
+!7 = !DILocation(line: 1, column: 1, scope: !1)
+'''
+    located_call=CALL.replace('(i64 %seed)\n','(i64 %seed), !dbg !7\n')
+    source_c=caller(located_call,'fastcc ',attributes='!dbg !1')+debug
+    cases.extend([
+        ('lto-source-c',source_c,True),
+        ('lto-private-source-c',source_c.replace('DW_CC_normal','DW_CC_nocall'),True),
+        ('lto-naked-source-c',caller(located_call,'fastcc ',attributes='naked !dbg !1')+debug,False),
+        ('lto-unknown-language',source_c.replace('DW_LANG_C11','DW_LANG_Mips_Assembler'),False),
+        ('lto-nonstandard-source-abi',source_c.replace('DW_CC_normal','DW_CC_BORLAND_fastcall'),False),
+        ('lto-source-set',caller(asm('std')+located_call,'fastcc ',attributes='!dbg !1')+debug,False),
+    ])
     results = {}
     for name, source, success in cases:
         (out / (name + '.ll')).write_text('target triple = "x86_64-pc-linux-gnu"\n' +

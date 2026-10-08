@@ -5,6 +5,7 @@
 | Bind fixed registers, ties, multiple scalar results and all 16 x86 flag conditions; share the file-assembly MC register/flags translator | Pending next WK full run; whole-module unhandled sites 21,428→21,041, functions containing nonempty asm 6,256→6,234 | 1,024 separate native/eBPF KVM pairs, zero differences; ADD/SUB results and all condition outputs; canonical stock load succeeds |
 | Parse Linux SMP lock-site records in MC; expand immediate/address modifiers and assembler macro escapes | Pending next WK full run; current shared compiler unhandled sites 21,041→17,775, functions containing nonempty asm 6,234→5,848 (includes U lock-effect code) | CMPXCHG/XADD: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
 | Select configured Linux alternatives through ELF records; translate POPCNT and register BT/BTS/BTR/BTC with defined flags; honor immediate constraint ranges | Pending next WK full run; unhandled sites 17,775→17,555, functions containing nonempty asm 5,848→5,790; all 138 remaining POPCNT sites lowered | Each family: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock loads succeed |
+| Bind decoded register-saving CALL bodies using per-site DF proofs; remove proved stack-register identities | Pending next WK full run; 1,604 sites bound, unhandled sites 17,555→15,951; functions containing nonempty asm remain 5,790 | CALL/save/restore and fixed-stack constraints: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
 
 MC inventory: 32,837 source sites, 32,095 decoded, including empty barriers.
 Largest families by sites: MOV 6,040; INC 2,853; CMPXCHG 2,836;
@@ -35,3 +36,10 @@ Current raw: `results/p-inline-bits-20261008.tar.gz` (whole-module logs,
 inventories, six host controls and native MC immediate selection),
 `results/p-inline-bit-test-kvm-20261008.tar.gz`,
 `results/p-inline-population-kvm-20261008.tar.gz` (family cases and verifier logs).
+
+CALL-family raw: `results/p-inline-calls-20261008.tar.gz` (full-module
+inventory, 43 DF controls and five batch tests),
+`results/p-asm-call-constraints-kvm-20261008.tar.gz` (KVM differential).
+The all-120 assembly batch now emits 21 bodies; WK compiles 19 and admits
+seven in its assembly-only run. The two new thunks need their compiled C
+callees for stock checking; 132 unproved caller sites remain unavailable.

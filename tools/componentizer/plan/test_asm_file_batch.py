@@ -12,6 +12,60 @@ BUILD = Path(os.environ.get('ASM_FILE_BATCH_BUILD', '.build/p-asm-batch')).resol
 
 
 class AssemblyBatch(unittest.TestCase):
+    def test_call_contexts_are_bound_individually_and_balanced_stack_is_projected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            assembly=(HERE/'fixtures/asm_calls.S').read_text()+'''
+.text
+.globl call_effect
+.type call_effect,@function
+call_effect: retq
+.size call_effect,.-call_effect
+'''
+            (work/'fixture.S').write_text(assembly)
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)
+            subprocess.run(['ld.lld-18',work/'fixture.o','-e','saved_stack_call','-o',work/'native.elf','-Map='+str(work/'linker.map')],check=True,capture_output=True)
+            functions=[]
+            for name,set_df,escape in [('clear',False,False),('set',True,False),('escaped',False,True)]:
+                before='call void asm sideeffect "std", "~{dirflag},~{flags}"()\n' if set_df else ''
+                escaped='store i64 %sp,ptr @observation\n' if escape else ''
+                after='call void asm sideeffect "cld", "~{dirflag},~{flags}"()\n' if set_df else ''
+                functions.append(f'''define void @{name}() {{
+{before}%sp = call i64 @llvm.read_register.i64(metadata !0)
+{escaped}%out = call i64 asm sideeffect "call saved_stack_call", "={{rsp}},0,~{{memory}},~{{dirflag}},~{{flags}}"(i64 %sp)
+call void @llvm.write_register.i64(metadata !0,i64 %out)
+{after}ret void
+}}
+''')
+            (work/'input.ll').write_text('''target triple = "x86_64-pc-linux-gnu"
+@observation = global i64 0
+define void @call_effect() {ret void}
+declare i64 @llvm.read_register.i64(metadata)
+declare void @llvm.write_register.i64(metadata,i64)
+!0 = !{!"rsp"}
+'''+''.join(functions))
+            row=dict(function='saved_stack_call',size=1,source_candidates=[dict(object=str(work/'fixture.o'),nonrelocated_bytes_match=True)])
+            (work/'catalog.json').write_text(json.dumps(dict(functions=[row],linker_map=str(work/'linker.map'))))
+            (work/'features.tsv').write_text('7 0\n')
+            subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv',work/'native.elf',work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+            outcome=json.loads((work/'report.json').read_text())['functions'][0]
+            self.assertTrue(outcome['lifted'],outcome)
+            self.assertEqual(outcome['failure'],'')
+            self.assertEqual(outcome['rebound_single_call_sites'],2)
+            self.assertEqual(outcome['unresolved_inline_call_sites'],1)
+            env=dict(os.environ,EBPFOS_ASM_FILES_CATALOG=str(work/'catalog.json'),
+                EBPFOS_ASM_FILES_FEATURES=str(work/'features.tsv'),EBPFOS_ASM_FILES_IMAGE=str(work/'native.elf'),
+                EBPFOS_ASM_FILES_REPORT=str(work/'pass.json'))
+            subprocess.run(['opt-18','-load-pass-plugin='+str(BUILD/'batch.so'),'-passes=ebpfos-asm-file-batch,verify',
+                '-S',work/'input.ll','-o',work/'output.ll'],env=env,check=True,capture_output=True)
+            ir=(work/'output.ll').read_text()
+            clear=ir.split('define void @clear()',1)[1].split('}',1)[0]
+            self.assertIn('call void @saved_stack_call()',clear)
+            self.assertNotIn('read_register',clear);self.assertNotIn('write_register',clear)
+            self.assertEqual(ir.count('asm sideeffect "call saved_stack_call"'),1)
+            escaped=ir.split('define void @escaped()',1)[1].split('}',1)[0]
+            self.assertIn('read_register',escaped);self.assertIn('write_register',escaped)
+
     def test_native_callers_prove_narrow_register_high_halves(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)
@@ -134,7 +188,7 @@ call {name}
             self.assertEqual(outcomes['side_helper']['abi_failure'], 'no observed caller ABI')
             self.assertNotIn('result_identity_inputs', outcomes['changed_helper'])
             prepared = (work/'prepared.ll').read_text()
-            self.assertIn('call i32 @plain_helper(i32 %value, i64 %stack)', prepared)
+            self.assertIn('call i32 @plain_helper(i32 %value)', prepared)
             self.assertIn(', i64 %stack, 1', prepared)
             self.assertIn('asm sideeffect "661:', prepared)
             self.assertIn('call alternative_helper', prepared)

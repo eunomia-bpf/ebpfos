@@ -112,11 +112,13 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     return a->getInteger("closures_blocked").value_or(0)>b->getInteger("closures_blocked").value_or(0);
   });
   AssemblyCallIndex index(module,selection);
-  SourceDirectionFlags directions;
+  SourceDirectionFlags directions(image && nativeSymbols?
+      nativeDirectionSummaries(module,selection,*image,*nativeSymbols,features):std::set<std::string>{},&features);
   struct Binding {
     Function *function=nullptr;FunctionRegisterABI abi;
     DISubroutineType *prototype=nullptr;
     std::vector<CallInst *> calls;std::string failure;
+    std::set<CallInst *> clearCallers;
     unsigned unresolved=0;bool created=false;
   };
   std::map<std::string,Binding> bindings;
@@ -137,7 +139,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       auto *assembly=cast<InlineAsm>(call->getCalledOperand());
       if (!binding.function) {
         if (module.getNamedValue(name)) {binding.failure="name already bound to a non-function";continue;}
-        binding.abi=observed;
+        binding.abi=observed;binding.abi.directionFlagClear=false;
         binding.function=Function::Create(assembly->getFunctionType(),GlobalValue::ExternalLinkage,name,module);
         binding.function->addFnAttr("ebpfos.asm.register-abi");binding.created=true;
       }
@@ -147,8 +149,11 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         if (binding.created) binding.failure="incompatible single-call register ABIs";
         continue;
       }
-      binding.abi.directionFlagClear&=observed.directionFlagClear;
-      if (index.singleCalls.count(call)) binding.calls.push_back(call);
+      if (!binding.created) binding.abi.directionFlagClear&=observed.directionFlagClear;
+      if (index.singleCalls.count(call)) {
+        binding.calls.push_back(call);
+        if (observed.directionFlagClear) binding.clearCallers.insert(call);
+      }
       else ++binding.unresolved;
     }
     if (!binding.function && binding.failure.empty()) binding.failure="no observed caller ABI";
@@ -320,6 +325,25 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       auto *declarationDebug=binding.function->getSubprogram();binding.function->setSubprogram(nullptr);
       FunctionEmitter emitter(*binding.function,decoder,*object);
       success=emitter.emit(instructions,binding.abi,failure);
+      // A register convention need not impose DF=0 on all callers. First
+      // translate without it. If the body needs the C DF precondition, retry
+      // under the fact proved at specific source sites and bind only those
+      // sites. Unproved callers keep their original unavailable assembly.
+      if (!success && binding.created && !binding.abi.directionFlagClear && !binding.clearCallers.empty()) {
+        binding.abi.directionFlagClear=true;
+        failure.clear();
+        FunctionEmitter conditioned(*binding.function,decoder,*object);
+        success=conditioned.emit(instructions,binding.abi,failure);
+        if (success) {
+          binding.function->addFnAttr("ebpfos.asm.requires-clear-df");
+          auto end=std::remove_if(binding.calls.begin(),binding.calls.end(),[&](CallInst *call) {
+            if (binding.clearCallers.count(call)) return false;
+            ++binding.unresolved;return true;
+          });
+          binding.calls.erase(end,binding.calls.end());
+          outcome["unresolved_inline_call_sites"]=binding.unresolved;
+        }
+      }
       if (!success) binding.function->setSubprogram(declarationDebug);
       else {
         auto projection=binding.prototype?RegisterResultProjection{}:
@@ -329,10 +353,15 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         changedBindings=true;
         for (auto *call:binding.calls) {
           reboundOwners.insert(call->getFunction()->getName().str());
+          auto stack=projectedStackIdentity(*call,projection);
           IRBuilder<> builder(call);
-          auto *direct=builder.CreateCall(binding.function,SmallVector<Value *>(call->args()));
+          SmallVector<Value *> arguments;
+          if (projection.inputs.empty()) arguments.append(call->arg_begin(),call->arg_end());
+          else for (unsigned original:projection.arguments) arguments.push_back(call->getArgOperand(original));
+          auto *direct=builder.CreateCall(binding.function,arguments);
           direct->setDebugLoc(call->getDebugLoc());
           call->replaceAllUsesWith(projection.reconstruct(builder,*call,direct));call->eraseFromParent();
+          if (stack.first) {stack.second->eraseFromParent();if (stack.first->use_empty()) stack.first->eraseFromParent();}
         }
         if (!projection.inputs.empty()) {
           json::Array identity;

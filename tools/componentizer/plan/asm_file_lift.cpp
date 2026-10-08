@@ -27,7 +27,7 @@ int main(int argc,char **argv) {
   if (!binary) {errs()<<toString(binary.takeError());return 1;}
   auto &object=*binary->getBinary();
   ObjectDecoder decoder;
-  SourceDirectionFlags directions;
+  SourceDirectionFlags directions({},features?&*features:nullptr);
   std::ifstream selection(argv[3]);std::string name;json::Array outcomes;
   bool all=true;
   while (std::getline(selection,name)) {
