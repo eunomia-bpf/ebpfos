@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Decode memory CMP/TEST operands and sign-extended immediates in the shared MC register/flags translator; retain read-only memory effects | Whole-image admission pending. Four image byte-test sites lower; matched WK replay **0→3/4 compiled** (`tasklet_unlock_wait`, `tasklet_kill`, `kbd_start`). `__x64_sys_ptrace` next fails other x86 assembly. All 120 file rows remain **28 lifted / 47 aliases / 45 unavailable**; IR identical to the stock-checked **25 compiled / seven admitted** artifact | One CMP/TEST family: **1,024** separate native/eBPF KVM pairs, **zero differences**, canonical stock load; 8/16/32/64-bit flags, register/immediate forms, sign extension and full surrounding bytes at an unaligned fixed offset. 27 constraint and 28 file controls pass |
 | Recover runtime C prototypes from LLVM memory intrinsics and target library metadata; propagate through identical ELF extents and decoded tail jumps | +0 admitted; all 120 rows: **28 lifted / 47 aliases / 45 unavailable**. Six definitions newly compiled (`memmove`, `__memmove`, `memset`, `__memset`, `__pi_memset`, `memset_orig`); matched WK replay **19→25 compiled, seven admissions unchanged**. Next barrier: stock global-function pointer-return ABI; whole-image delta pending | Extended memory family: **1,024** separate native/eBPF KVM pairs, **zero differences**, canonical stock load; exact buffers and returns, lengths 0–768, overlap, byte offsets and backward REP MOVSQ at 704 bytes. Six batch and 26 constraint controls pass |
 | Preserve existing DF facts across LLVM prefetch, vararg intrinsics and alias annotations | No new admission claim. Three CALL sites lower; matched configured-WK replay compiles `__dentry_path` and `prepend_path` (0→2). Canonical BTF leaves other assembly in both. All 120 file rows: 22 lifted / 47 aliases / 51 unavailable; WK 19 compiled / seven admitted, unchanged. Whole-image delta pending | Extended CALL family: 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock load. 26 constraint controls and five batch controls pass |
 | Resolve exact external JMP relocations against declared scalar C ABIs; retain caller-derived ABI propagation only for defined assembly entries | All 120 attempted: 22 lifted / 47 aliases / 51 unavailable; emitted IR unchanged. WK: 19 compiled / seven named admissions, zero gain; whole-image delta pending. Core task switch now reaches its incoming RSP/context requirement | Extended CALL family: 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock admission. 13 file controls, 25 constraint controls and 200,000 host tail cases |
@@ -139,3 +140,13 @@ and canonical stock-loader results), `results/p-memory-prototypes-kvm-20261008.t
 Variable-length backward REP still rejects on pointer/count correlation; the
 704-byte case passes. Private-buffer tests establish neither global pointer-return
 admission nor the original callers' memory contexts.
+
+Memory-comparison evidence: `results/p-memory-compare-20261008.tar.gz`
+(matched whole-image inventories, all four affected WK compiler replays and
+host controls), `results/p-memory-compare-all-20261008.tar.gz` (all 120 rows,
+CLI/pass agreement; assembly IR SHA-256
+`0ff0c03320f1320b321c2f7713cf00aaf3dd5cc0f89003119f80cea94bb7a7a5`,
+identical to the memory-prototype batch), `results/p-memory-compare-kvm-20261008.tar.gz`
+(family differential). Earlier variable-address fixture rejection remains in
+`results/p-memory-compare-kvm-variable-address-20261008.tar.gz`; fixed-offset
+KVM cases do not establish arbitrary variable-address admission.

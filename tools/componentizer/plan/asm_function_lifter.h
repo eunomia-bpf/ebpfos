@@ -975,19 +975,26 @@ public:
             bool compare=operation=="CMP" || operation=="TEST";
             bool accumulator=opcode==operation.str()+width+"i"+(bits==64?"32":width);
             bool memoryRight=!shift && opcode==operation.str()+width+"rm";
-            if (!accumulator && !memoryRight && opcode!=operation.str()+width+"rr" && opcode!=operation.str()+width+"ri" &&
+            bool memoryLeft=compare && (opcode==operation.str()+width+"mr" ||
+                opcode==operation.str()+width+"mi" || opcode==operation.str()+width+"mi8" ||
+                opcode==operation.str()+width+"mi32");
+            if (!accumulator && !memoryRight && !memoryLeft && opcode!=operation.str()+width+"rr" && opcode!=operation.str()+width+"ri" &&
                 opcode!=operation.str()+width+"ri8" && opcode!=operation.str()+width+"ri32" && opcode!=operation.str()+width+"rri" &&
                 opcode!=operation.str()+width+"rri8" && !(shift && opcode==operation.str()+width+"r1")) continue;
             unsigned leftIndex=compare?0:1;
-            unsigned destination=accumulator?registerNumber(bits==64?"RAX":bits==32?"EAX":bits==16?"AX":"AL"):inst.getOperand(0).getReg();
-            Value *left=accumulator?read(destination):operand(inst.getOperand(leftIndex),bits);
+            unsigned destination=memoryLeft?0:accumulator?registerNumber(bits==64?"RAX":bits==32?"EAX":bits==16?"AX":"AL"):inst.getOperand(0).getReg();
+            Value *left=nullptr;
+            if (memoryLeft) {
+              Value *address=memoryAddress(inst,0,bits/8);if (!address) return fail(error);
+              left=builder.CreateAlignedLoad(builder.getIntNTy(bits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
+            } else left=accumulator?read(destination):operand(inst.getOperand(leftIndex),bits);
             Value *right=nullptr;
             if (memoryRight) {
               Value *address=memoryAddress(inst,leftIndex+1,bits/8);if (!address) return fail(error);
               right=builder.CreateAlignedLoad(builder.getIntNTy(bits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
-            } else right=accumulator?operand(inst.getOperand(0),bits):
+            } else right=memoryLeft?operand(inst.getOperand(5),bits):accumulator?operand(inst.getOperand(0),bits):
                 shift && opcode.ends_with("r1")?builder.getIntN(bits,1):operand(inst.getOperand(leftIndex+1),bits);
-            if (!accumulator && !memoryRight && !(shift && opcode.ends_with("r1")) &&
+            if (!accumulator && !memoryRight && !memoryLeft && !(shift && opcode.ends_with("r1")) &&
                 inst.getOperand(leftIndex).isReg() && inst.getOperand(leftIndex+1).isReg() &&
                 inst.getOperand(leftIndex).getReg()==inst.getOperand(leftIndex+1).getReg())
               right=left; // the two MC operands read the same register state

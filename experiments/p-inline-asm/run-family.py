@@ -22,7 +22,7 @@ parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/
 parser.add_argument('--test-image',type=Path,required=True)
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
 parser.add_argument('--admission-kernel-build',type=Path,help='alternate L1 build: use its vmlinux BTF and bzImage together for stock admission')
-parser.add_argument('--family',choices=('avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','strings'),default='arithmetic')
+parser.add_argument('--family',choices=('avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
 args=parser.parse_args()
 admission_btf=args.admission_kernel_build.resolve()/'vmlinux' if args.admission_kernel_build else args.canonical/'vmlinux.btf'
 admission_image=args.admission_kernel_build.resolve()/'arch/x86/boot/bzImage' if args.admission_kernel_build else args.canonical/'image.bzImage'
@@ -87,7 +87,7 @@ while true; do /bin/busybox sleep 60; done
     return [line for line in (out/(mode+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
 
 try:
-    source=HERE/('vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
+    source=HERE/('memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else ['-DLOCAL_ARITHMETIC_DRIVER'] if args.family=='local-arithmetic' else ['-DLOCAL_EXCHANGE_DRIVER'] if args.family=='local-exchanges' else []
     command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',*defines,'-emit-llvm','-c',source,'-o',build/'driver.bc'])
     native_objects=[]
@@ -149,6 +149,22 @@ try:
     bpf=guest('bpf',args.test_image)
     guest('admission',admission_image)
     if len(native)!=1024 or native!=bpf:raise RuntimeError('instruction-family mismatch; raw cases retained')
+    if args.family=='memory-compare':
+        for line in native:
+            _,function,seed,flags,untouched,left,right,low,high=line.split()
+            function,seed,flags,untouched,left,right,low,high=map(int,(function,seed,flags,untouched,left,right,low,high))
+            bits=8<<(seed&3);variant=(seed>>2)&3;mask=(1<<bits)-1;sign=1<<(bits-1)
+            a=left&mask;b=(-(1<<(min(bits,32)-1)) if variant==0 else -128 if variant==1 else right)&mask
+            if variant==3:a,b=b,a
+            value=(a&b if function else a-b)&mask
+            carry=not function and a<b
+            overflow=not function and bool((a^b)&(a^value)&sign)
+            negative=bool(value&sign);parity=(value&255).bit_count()%2==0
+            expected=int(carry)|(int(value==0)<<1)|(int(negative)<<2)|(int(overflow)<<3)|(int(parity)<<4)|(int(negative!=overflow)<<5)
+            original=bytearray(((i*17+seed)^0xa5)&255 for i in range(16));offset=1
+            original[offset:offset+8]=left.to_bytes(8,'little')
+            assert flags==expected and untouched==0
+            assert low.to_bytes(8,'little')+high.to_bytes(8,'little')==original
     (out/'summary.json').write_text(json.dumps(dict(paired_cases=1024,differences=0,
         family=args.family,
         instructions={'avx2':['VPSHUFBYrr','VPALIGNRYrri','VPERM2I128rr','VPSHUFDYri','VPSLLDYri','VPSRLDYri','VPSLLQYri','VPSRLQYri','VPADDDYrr','VPADDDYrm','VPORYrr','VPXORYrr','RORX32ri','RORX64ri'],'indexed-frames':['MOV32mr','MOV64rm','MOV64mr','MOV64toPQIrr','PSLLDQri','MOVDQAmr','BSWAP32r','BSWAP64r'],'local-exchanges':['XADD32rm','XADD64rm','CMPXCHG32rm','CMPXCHG64rm'],'local-arithmetic':[op+str(width)+form for op,form in [('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr'),('ADD','mi8'),('SUB','mi8')] for width in (32,64)],'atomics':['CMPXCHG64rm','XADD64rm'],'arithmetic':[op+str(width)+'rr' for op in ('ADD','SUB') for width in (8,16,32,64)]+['MOV64rr'],
@@ -161,6 +177,7 @@ try:
             'population':['POPCNT32rr','POPCNT64rr'],
             'branches':['TEST32rr','TEST64rr','BT32rr','BT64rr','JCC_1','JCC_4','MOVSB'],
             'memory-writes':['MOV'+str(width)+form for width in (8,16,32,64) for form in (('mr',) if width==64 else ('mr','mi'))]+['MOV64mi32'],
+            'memory-compare':['CMP'+str(width)+form for width in (8,16,32,64) for form in ('mr','rm')]+['TEST'+str(width)+'mr' for width in (8,16,32,64)]+['TEST8mi','TEST16mi','TEST32mi','TEST64mi32','CMP8mi','CMP16mi','CMP32mi','CMP64mi32','CMP16mi8','CMP32mi8','CMP64mi8'],
             'strings':['MOVSB','MOVSW','MOVSL','MOVSQ','STOSB','STOSW','STOSL','STOSQ','TEST8ri','TEST64rr','JCC_1'],
             'calls':['JMP_4','CALL64pcrel32','PUSH64r','POP64r','INC64m','DEC64m','MOV64rm']}[args.family],
         canonical_stock_load=not bool(args.admission_kernel_build),stock_load=True,

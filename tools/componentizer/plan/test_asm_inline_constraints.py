@@ -11,6 +11,24 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_memory_comparisons_bind_immediates_registers_and_flags(self):
+        for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
+            for operation in ('cmp','test'):
+                for right,constraint,argument in (('$$-128','', ''),('$2',',r',f',i{bits} %x')):
+                    body=f'''define i8 @probe(ptr %p,i{bits} %x) {{
+%v = call i8 asm sideeffect "{operation}{suffix} {right},$1", "={{@ccl}},*m{constraint},~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %p{argument})
+ret i8 %v
+}}'''
+                    lifted,_=self.lower(body)
+                    self.assertNotIn('asm sideeffect "'+operation,lifted)
+                    self.assertIn(f'load volatile i{bits}',lifted)
+                    self.assertIn('ptr %p, align 1',lifted)
+                    self.assertNotIn('store ',lifted)
+                    for prefix in ('lock; ','%gs:'):
+                        control=body.replace(operation+suffix+' ', 'lock; '+operation+suffix+' ') if prefix=='lock; ' else body.replace(',$1"',',%gs:$1"')
+                        retained,_=self.lower(control)
+                        self.assertIn('asm sideeffect "',retained)
+
     def test_indirect_register_outputs_use_element_types_and_original_destinations(self):
         for ty,instruction in (('i8','addb'),('i16','addw'),('i32','addl'),('i64','addq')):
             body=f'''define void @store_result(ptr %out,{ty} %x,{ty} %y) {{

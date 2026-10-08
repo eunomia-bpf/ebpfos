@@ -46,6 +46,36 @@ class PrivateFrames(unittest.TestCase):
             expected=((value>>17)|(value<<47))&mask
             self.assertEqual([library.probe(a,b) for library in libraries],[expected]*2)
 
+    def test_memory_comparison_forms_match_native_flags_without_stores(self):
+        rng=random.Random(0x434d5054)
+        for bits,suffix,register in ((8,'b','%sil'),(16,'w','%si'),(32,'l','%esi'),(64,'q','%rsi')):
+            for operation in ('cmp','test'):
+                for right in (register,'$-128','$1',*(['$-2147483648'] if bits>=32 else ['$-32768'] if bits==16 else [])):
+                    body=f'{operation}{suffix} {right},(%rdi)\nmovq $0,%rax\n'
+                    for bit,branch in enumerate(('jnc','jnz','jns','jno','jnp','jge')):
+                        body+=f'{branch} .Lflag{bit}\nleaq {1<<bit}(%rax),%rax\n.Lflag{bit}:\n'
+                    work,_=self.lift(body,'i64 (ptr,i64)',prologue='',tail='retq\n')
+                    libraries=self.libraries(work)
+                    for library in libraries:
+                        library.probe.argtypes=[ctypes.c_void_p,ctypes.c_uint64];library.probe.restype=ctypes.c_uint64
+                    mask=(1<<bits)-1;sign=1<<(bits-1)
+                    for case in range(64):
+                        a=rng.getrandbits(bits);b=rng.getrandbits(64)
+                        if case<8:a=(0,1,127,128,sign-1,sign,mask-1,mask)[case]
+                        rhs=(b if right==register else int(right[1:]))&mask
+                        result=(a-rhs if operation=='cmp' else a&rhs)&mask
+                        carry=operation=='cmp' and a<rhs
+                        overflow=operation=='cmp' and bool((a^rhs)&(a^result)&sign)
+                        negative=bool(result&sign);parity=(result&255).bit_count()%2==0
+                        expected=int(carry)|(int(result==0)<<1)|(int(negative)<<2)|(int(overflow)<<3)|(int(parity)<<4)|(int(negative!=overflow)<<5)
+                        buffers=[(ctypes.c_ubyte*16)(*range(16)) for _ in libraries]
+                        offset=1+(case&7)
+                        for buffer in buffers:
+                            for j,byte in enumerate(a.to_bytes(bits//8,'little')):buffer[offset+j]=byte
+                        before=bytes(buffers[0])
+                        self.assertEqual([library.probe(ctypes.byref(buffer,offset),b) for library,buffer in zip(libraries,buffers)],[expected]*2)
+                        self.assertTrue(all(bytes(buffer)==before for buffer in buffers))
+
     def test_vector_alignment_and_qword_shift_in_private_frame(self):
         work,_ = self.lift('movdqu (%rdi),%xmm0\npsrlq $17,%xmm0\nmovdqa %xmm0,16(%rsp)\nmovdqa 16(%rsp),%xmm1\nmovdqu %xmm1,(%rsi)', 'void (ptr, ptr)')
         libraries=self.libraries(work);rng=random.Random(91918)
