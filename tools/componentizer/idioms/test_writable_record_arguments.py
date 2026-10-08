@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Writer contracts retain source layout/code and exclude pointer authority."""
+import argparse,json,os,struct,subprocess,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from test_abi_frame_types import btf_types
+from test_elf_types import sections
+SOURCE=r'''
+typedef unsigned long word;
+struct record { unsigned values[4]; void *opaque; };
+union overlap { word word; unsigned words[2]; };
+struct flags { unsigned value:3; };
+struct record *saved;
+extern void other(struct record *);
+unsigned writer(struct record *p, unsigned n) { p->values[1]+=n; return p->values[1]; }
+unsigned conditional_writer(struct record *p, unsigned n) { if(n)p->values[2]=n; return n; }
+word atomic_writer(struct record *p) { return __atomic_fetch_add(&p->values[0],1,__ATOMIC_SEQ_CST); }
+unsigned nullable(struct record *p) { if(!p)return 9; p->values[0]=7; return 7; }
+void escape(struct record *p) { saved=p; p->values[0]=1; }
+void pointer_write(struct record *p,void *q) { p->opaque=q; }
+word pointer_read(struct record *p) { p->values[0]=1; return (word)p->opaque; }
+void union_writer(union overlap *p) { p->word=1; }
+void bitfield_writer(struct flags *p) { p->value=1; }
+void outside(struct record *p) { *((volatile unsigned *)((char *)p+32))=1; }
+void unknown_call(struct record *p) { other(p); p->values[0]=1; }
+void tagged(struct record *p __attribute__((btf_decl_tag("arg:untrusted")))) { p->values[0]=1; }
+'''
+def main():
+ p=argparse.ArgumentParser(__doc__);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ commands=[]
+ def run(label,argv,env=None):
+  argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True,env=env)
+  commands.append(dict(argv=argv,returncode=r.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+  (a.out/(label+'.log')).write_text(r.stdout+r.stderr);r.check_returncode();return r.stdout
+ (a.out/'source.c').write_text(SOURCE)
+ common=['clang-18','-O2','-g','-fno-delete-null-pointer-checks','-target','bpf','-mcpu=v3']
+ run('image',[*common,'-c',a.out/'source.c','-o',a.out/'image.o'])
+ run('source',[*common,'-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
+ env=dict(os.environ,EBPFOS_TYPE_BTF=str((a.out/'image.o').resolve()))
+ for before,after in [('source','typed'),('typed','twice')]:
+  run(after,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/(before+'.bc'),'-o',a.out/(after+'.bc')],env)
+ for name in ('source','typed','twice'):
+  run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
+ types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
+ tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
+ for name in ('writer','conditional_writer','atomic_writer'):assert (functions[name],'arg:nonnull',0) in tags,name
+ excluded=('nullable','escape','pointer_write','pointer_read','union_writer','bitfield_writer','outside','unknown_call','tagged')
+ for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
+ assert (functions['tagged'],'arg:untrusted',0) in tags
+ before=sections((a.out/'source.o').read_bytes())[1]
+ for name in ('typed','twice'):
+  after=sections((a.out/(name+'.o')).read_bytes())[1]
+  assert all(data==after[section][1] for section,(header,data) in before.items() if header[2]&4)
+ run('instructions',['llvm-diff-18',a.out/'source.bc',a.out/'typed.bc'])
+ assert sections((a.out/'typed.o').read_bytes())[1]['.BTF'][1]==sections((a.out/'twice.o').read_bytes())[1]['.BTF'][1]
+ # LLVM attributes/IR behavior remain exactly those of the Linux producer.
+ ir=run('ir',['llvm-dis-18',a.out/'typed.bc','-o','-'])
+ assert 'null_pointer_is_valid' in ir
+ for line in ir.splitlines():
+  if line.startswith('define ') and '@writer(' in line:assert 'nonnull' not in line,line
+ summary=dict(writer_contracts=3,exclusions=len(excluded),source_instructions_and_executable_bytes_unchanged=True,source_null_pointer_semantics_unchanged=True,idempotent=True,stock_admission_claim=False)
+ (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
+if __name__=='__main__':main()

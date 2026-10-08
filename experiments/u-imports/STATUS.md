@@ -20,6 +20,20 @@
 | Closed `arch_raw_cpu_ptr` views capture the CPU at the exact MC-decoded `this_cpu_off` read | Whole IR: **9 more coherent scalar objects, 42 more explicit selections, 27 captures / 20 core functions**; same lifter/image: unmapped assembly **13,400 → 13,359** | Pending next full WK; no new compiled/admitted-count claim | Separate four-vCPU native/BPF KVM: **4,096 pairs × 8 values, zero mismatches**; identical object admitted on original canonical stock image |
 | MC-decoded unlocked AND/OR8/16/32/64, one memory instruction and coherent byte-register/immediate CPU operands | Whole IR: **30 new bitwise sites / 26 core functions**; coherent objects **66 → 73**; same lifter/image unmapped assembly **13,359 → 13,221** | Pending next matching-image full WK; no new admitted-count claim | Separate four-vCPU native/BPF KVM: **4,096 pairs × 32 values, zero mismatches**; stock matching-image load; read-only halfword rejects OR-with-zero |
 | Depth-zero return/frame snapshots as raw scalar KOperations in the compiled x86 call frame | Whole IR: **608 sites / 379 functions**, including allocation and trace paths; targets the **348 unimplemented-opcode** rows | Pending paired full WK runs on the same descriptor image and frozen compilers; no admitted-count claim | Separate four-vCPU native/BPF KVM: **1,024 pairs, zero mismatches** for call-site identity and nested-frame ordering; stock matching-image admission; raw-frame dereference rejected as scalar |
+| Closed scalar record writers use the stock bounded writable-memory ABI; compiled callers establish non-nullness statically | Largest U load cluster: **361 silent store rejections**; generic BTF/IR rule, unchanged source layout and instructions; scheduler, RCU, timer and trace writers included | Frozen diagnostic replay of all **58** matching store failures: **0 → 50 admitted**. **Full WK delta pending; candidate**, not accepted from this replay | Separate four-vCPU native/BPF KVM: unchanged `prandom_u32_state`, **4,096 pairs × four updated fields plus return, zero mismatches**; stock global-function admission |
+
+- Writer raw: `results/u-record-writes-20261008.tar.gz`; retained summary:
+  `results/u-record-writes-20261008/summary.json`. Twelve layout/ABI controls and
+  seven static caller-contract controls pass, including unoptimized debug
+  parameters. Complete original object extent,
+  initialized writable storage and non-nullness are caller preconditions;
+  pointer fields, escapes, unknown offsets and NULL-sensitive views stay excluded.
+  The pinned stock verifier admitted a literal NULL caller (**never executed**);
+  the compiler now rejects it statically. Stock checks reject read-only and
+  undersized objects. No kernel/verifier change, runtime check or LLVM nonnull
+  inference. Unknown callers may fail compilation; next full WK must measure
+  these regressions as well as gains. Latest completed WK remains
+  **13,736 compiled / 1,759 admitted / 1,648 closure-complete**.
 
 - Memory rule: [compiler](../../tools/componentizer/idioms/memory_loops.cpp),
   [host controls](../../tools/componentizer/idioms/test_memory_loops.py).

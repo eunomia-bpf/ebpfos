@@ -3,6 +3,7 @@
 #include "stack_borrows.h"
 #include "register_results.h"
 #include "callsite_contracts.h"
+#include "memory_call_contracts.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 
@@ -16,7 +17,11 @@ struct CallsiteContracts : llvm::PassInfoMixin<CallsiteContracts> {
 };
 struct Subprograms : llvm::PassInfoMixin<Subprograms> {
   llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
-    return component_link::finalizeSubprograms(module)
+    // First retain parameters that unoptimized producers leave only in debug
+    // intrinsics. Enforce every contract that will reach emitted BTF.
+    bool changed = component_link::finalizeSubprograms(module);
+    component_link::checkMemoryCallContracts(module);
+    return changed
       ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
   }
 };

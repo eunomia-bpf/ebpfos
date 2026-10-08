@@ -6,6 +6,7 @@
 #include "idioms/readonly_source_types.h"
 #include "idioms/readonly_record_views.h"
 #include "idioms/numeric_address_uses.h"
+#include "idioms/writable_record_arguments.h"
 #include "plan/koperation_result.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
@@ -1166,6 +1167,22 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
              addressEquality(*function.getArg(index-1)));
         bool nativeRecord=variable->getType()==source &&
             nativeRecordParameter(index-1,source);
+        // A closed scalar writer requires a writable complete object. Express
+        // that ABI with the stock bounded-memory contract, not kernel pointer
+        // identity. Every compiled caller must prove its extent, writability
+        // and non-nullness. This is not an LLVM nonnull inference: executable
+        // IR and null_pointer_is_valid remain unchanged. NULL-sensitive views,
+        // escapes, pointer fields and original source tags are excluded.
+        bool writableRecord=false;
+        if (nativeRecord && proto) {
+          auto *pointer=types.image.type(types.image.strip(btf_params(proto)[index-1].type, false));
+          auto *record=pointer && btf_is_ptr(pointer) ?
+              types.image.type(types.image.strip(pointer->type, false)) : nullptr;
+          if (record && btf_is_struct(record) &&
+              ebpfos::boundedRecordWriter(*function.getArg(index-1), types.image, pointer->type)) {
+            writableRecord=true;
+          }
+        }
         // LLVM nonnull is a producer contract, including the whole-image
         // all-callsite inference for private interfaces. Carry it to stock
         // generic memory arguments only when their source extent is complete.
@@ -1228,7 +1245,9 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         }
         annotations.push_back(MDTuple::get(context,{
           MDString::get(context,"btf_decl_tag"),
-          MDString::get(context,!unobserved && !readonlyMemory && !nativeRecord && nonnull ? "arg:nonnull" : "arg:untrusted")}));
+          MDString::get(context,writableRecord ||
+              (!unobserved && !readonlyMemory && !nativeRecord && nonnull) ?
+              "arg:nonnull" : "arg:untrusted")}));
         auto *replacement=DILocalVariable::get(context,scope,variable->getName(),
             variable->getFile(),variable->getLine(),source,index,variable->getFlags(),
             variable->getAlignInBits(),MDTuple::get(context,annotations));

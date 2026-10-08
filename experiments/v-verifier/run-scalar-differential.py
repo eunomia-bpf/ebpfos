@@ -21,6 +21,10 @@ def main():
     for name in ('canonical', 'plugin', 'image', 'build', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--bpf-unit', type=Path)
+    parser.add_argument('--driver', type=Path,
+                        help='prebuilt LLVM diagnostic driver with the scalar request ABI')
+    parser.add_argument('--native-image', type=Path,
+                        help='separate native oracle image; defaults to --image')
     parser.add_argument('--memory-input', action='store_true',
                         help='own source-sized objects for constant-offset integer and pointer-field reads')
     parser.add_argument('--control-source', type=Path)
@@ -87,10 +91,13 @@ def main():
         command('bpf-source', ['clang-18', *target, *semantics, '-O2', '-g', '-emit-llvm',
             '-c', a.control_source, '-o', a.build / 'bpf.bc'])
     else:
-        command('build-driver', ['clang++-18', *flags('--cxxflags'), '-O2',
-            ROOT / 'tools/componentizer/whole_kernel/scalar_test_driver.cpp',
-            *flags('--ldflags', '--system-libs', '--libs', 'core', 'irreader',
-                   'bitwriter', 'transformutils'), '-o', a.build / 'driver'])
+        if a.driver:
+            shutil.copy2(a.driver, a.build / 'driver')
+        else:
+            command('build-driver', ['clang++-18', *flags('--cxxflags'), '-O2',
+                ROOT / 'tools/componentizer/whole_kernel/scalar_test_driver.cpp',
+                *flags('--ldflags', '--system-libs', '--libs', 'core', 'irreader',
+                       'bitwriter', 'transformutils'), '-o', a.build / 'driver'])
         # Read canonical IR in place. Only a derived WK unit is decompressed here.
         source = a.build / 'bpf-source.bc'
         source.write_bytes(gzip.decompress(a.bpf_unit.read_bytes()))
@@ -204,7 +211,8 @@ while true; do /bin/busybox sleep 60; done
             cwd=fs, input=listing, capture_output=True, check=True)
         initrd.write_bytes(gzip.compress(packed.stdout, compresslevel=1))
         argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host',
-            '-smp', '4', '-m', '1024', '-kernel', a.image, '-initrd', initrd,
+            '-smp', '4', '-m', '1024', '-kernel',
+            (a.native_image or a.image) if mode == 'native' else a.image, '-initrd', initrd,
             '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
             '-nographic', '-no-reboot']))
         row = {'label': mode + '-kvm', 'argv': argv}
@@ -250,6 +258,8 @@ while true; do /bin/busybox sleep 60; done
         'native_source': str(a.control_source or (a.canonical / 'linked-ir.bc')),
         'bpf_unit': str(a.bpf_unit) if a.bpf_unit else None,
         'image': str(a.image), 'image_sha256': hashlib.sha256(a.image.read_bytes()).hexdigest(),
+        'native_image': str(a.native_image or a.image),
+        'native_image_sha256': hashlib.sha256((a.native_image or a.image).read_bytes()).hexdigest(),
         'compiler': subprocess.check_output(['llc-18', '--version'], text=True),
         'plugin_sha256': hashlib.sha256(a.plugin.read_bytes()).hexdigest()}
     (a.out / 'comparison.json').write_text(json.dumps(result, indent=2) + '\n')

@@ -1,0 +1,196 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Diagnostic writer driver: clone one real leaf unchanged, supply private
+// source-sized records, and return every written scalar plus its return value.
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/ADT/DenseMap.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/Support/CommandLine.h"
+#include "llvm/Support/SourceMgr.h"
+#include "llvm/Transforms/Utils/Cloning.h"
+#include <optional>
+using namespace llvm;
+static cl::opt<std::string> Input("input",cl::Required),Out("out",cl::Required),Entry("entry",cl::Required);
+static cl::opt<bool> Native("native",cl::init(false)),MemoryInput("memory-input",cl::init(false));
+static cl::opt<std::string> Control("writer-control",cl::init("valid"));
+struct WriterField {int64_t offset;IntegerType *type;};
+class WriterReferences : public ValueMaterializer {
+  Module &module;
+public:
+  bool hasStorage=false;
+  explicit WriterReferences(Module &m):module(m) {}
+  Value *materialize(Value *value) override {
+    if(auto *function=dyn_cast<Function>(value)) {
+      auto *copy=Function::Create(function->getFunctionType(),GlobalValue::ExternalLinkage,
+          function->getAddressSpace(),function->getName(),&module);
+      copy->copyAttributesFrom(function);copy->setLinkage(GlobalValue::ExternalLinkage);
+      copy->setComdat(nullptr);copy->setSection("");return copy;
+    }
+    if(isa<GlobalValue>(value)) {
+      errs()<<"writer diagnostic requires no external storage: "<<*value<<'\n';
+      hasStorage=true;
+    }
+    return nullptr;
+  }
+};
+
+struct WriterView {
+  uint64_t bytes;
+  SmallVector<WriterField,8> fields, writes;
+};
+static std::optional<WriterView> writerView(Argument &argument) {
+  auto *scope=argument.getParent()->getSubprogram();
+  if(!scope || !scope->getType())return std::nullopt;
+  auto types=scope->getType()->getTypeArray();
+  if(types.size()!=argument.getParent()->arg_size()+1)return std::nullopt;
+  DIType *type=dyn_cast_or_null<DIType>(types[argument.getArgNo()+1]);
+  while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+    if(derived->getTag()==dwarf::DW_TAG_pointer_type) {type=derived->getBaseType();break;}
+    type=derived->getBaseType();
+  }
+  while(auto *derived=dyn_cast_or_null<DIDerivedType>(type))type=derived->getBaseType();
+  if(!type || !type->getSizeInBits() || type->getSizeInBits()%8)return std::nullopt;
+  WriterView view{type->getSizeInBits()/8,{}, {}};
+  const auto &layout=argument.getParent()->getParent()->getDataLayout();
+  SmallVector<std::pair<Value *,int64_t>,16> pending{{&argument,0}};
+  DenseMap<Value *,int64_t> seen;
+  auto append=[](auto &fields,WriterField field) {
+    for(auto old:fields)if(old.offset==field.offset && old.type==field.type)return;
+    fields.push_back(field);
+  };
+  while(!pending.empty()) {
+    auto [value,offset]=pending.pop_back_val();
+    auto [old,inserted]=seen.try_emplace(value,offset);
+    if(!inserted) {if(old->second!=offset)return std::nullopt;continue;}
+    for(User *user:value->users()) {
+      if(isa<DbgVariableIntrinsic>(user))continue;
+      if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
+        APInt next(layout.getIndexSizeInBits(0),offset,true);
+        if(gep->getPointerOperand()!=value || !gep->accumulateConstantOffset(layout,next) ||
+            !next.isSignedIntN(64))return std::nullopt;
+        pending.push_back({gep,next.getSExtValue()});continue;
+      }
+      if(auto *cast=dyn_cast<BitCastInst>(user)) {pending.push_back({cast,offset});continue;}
+      Value *address=nullptr;IntegerType *integer=nullptr;bool write=false;
+      if(auto *load=dyn_cast<LoadInst>(user)) {
+        if(load->isAtomic())return std::nullopt;
+        address=load->getPointerOperand();integer=dyn_cast<IntegerType>(load->getType());
+      }
+      if(auto *store=dyn_cast<StoreInst>(user)) {
+        if(store->isAtomic())return std::nullopt;
+        address=store->getPointerOperand();integer=dyn_cast<IntegerType>(store->getValueOperand()->getType());write=true;
+      }
+      if(address!=value || !integer || integer->getBitWidth()>64 || offset<0 ||
+          uint64_t(offset)>=view.bytes ||
+          layout.getTypeStoreSize(integer).getFixedValue()>view.bytes-uint64_t(offset))return std::nullopt;
+      WriterField field{offset,integer};
+      append(view.fields,field);if(write)append(view.writes,field);
+    }
+  }
+  if(view.writes.empty())return std::nullopt;
+  // Use physical field order on both sides. LLVM user iteration order can
+  // change during lowering and must not permute inputs and observations.
+  auto physicalOrder=[](WriterField a,WriterField b) {
+    return a.offset!=b.offset ? a.offset<b.offset :
+        a.type->getBitWidth()<b.type->getBitWidth();
+  };
+  llvm::sort(view.fields,physicalOrder);
+  llvm::sort(view.writes,physicalOrder);
+  return view;
+}
+int main(int argc,char **argv) {
+  cl::ParseCommandLineOptions(argc,argv);
+  if(!MemoryInput || (Control!="valid" && Control!="null" && Control!="readonly" && Control!="undersized") ||
+      (Native && Control!="valid"))return 2;
+  LLVMContext context;SMDiagnostic error;auto source=parseIRFile(Input,error,context);
+  if(!source) {error.print(argv[0],errs());return 1;}
+  auto *original=source->getFunction(Entry);
+  if(!original || original->isDeclaration() || original->isVarArg() || original->arg_size()>5 ||
+      !original->getReturnType()->isIntegerTy() || original->getReturnType()->getIntegerBitWidth()>64)return 2;
+  DenseMap<unsigned,WriterView> views;
+  unsigned outputs=0;
+  for(Argument &arg:original->args()) {
+    if(arg.getType()->isIntegerTy(32) || arg.getType()->isIntegerTy(64))continue;
+    if(!arg.getType()->isPointerTy() || arg.getType()->getPointerAddressSpace())return 2;
+    auto view=writerView(arg);if(!view) {errs()<<"unsupported writer view: "<<arg<<'\n';return 2;}
+    outputs+=view->writes.size();views.try_emplace(arg.getArgNo(),std::move(*view));
+  }
+  if(!outputs || outputs>5) {errs()<<"writer test requires one to five exact scalar outputs\n";return 2;}
+  for(Instruction &i:instructions(original))if(auto *call=dyn_cast<CallBase>(&i))
+    if(!call->getCalledFunction() || !call->getCalledFunction()->isIntrinsic()) {
+      errs()<<"writer diagnostic requires a real leaf: "<<i<<'\n';return 2;
+    }
+  if(auto *units=source->getNamedMetadata("llvm.dbg.cu"))
+    for(MDNode *node:units->operands())if(auto *cu=dyn_cast<DICompileUnit>(node)) {
+      cu->replaceEnumTypes(nullptr);cu->replaceRetainedTypes(nullptr);cu->replaceGlobalVariables(nullptr);
+      cu->replaceImportedEntities(nullptr);cu->replaceMacros(nullptr);
+    }
+  auto unit=std::make_unique<Module>(source->getModuleIdentifier(),context);
+  unit->setDataLayout(source->getDataLayout());unit->setTargetTriple(source->getTargetTriple());
+  if(auto *flags=source->getModuleFlagsMetadata())
+    for(MDNode *node:flags->operands())unit->getOrInsertNamedMetadata("llvm.module.flags")->addOperand(node);
+  WriterReferences references(*unit);ValueToValueMapTy mapping;
+  auto *root=cast<Function>(references.materialize(original));mapping[original]=root;
+  auto dest=root->arg_begin();for(Argument &arg:original->args())mapping[&arg]=&*dest++;
+  SmallVector<ReturnInst *,8> returns;
+  CloneFunctionInto(root,original,mapping,CloneFunctionChangeType::DifferentModule,returns,"",nullptr,nullptr,&references);
+  if(references.hasStorage)return 2; // No borrowed mutable kernel state.
+  root->setLinkage(GlobalValue::ExternalLinkage);root->removeFnAttr(Attribute::AlwaysInline);
+  root->addFnAttr(Attribute::NoInline);
+  for(StringRef name:{"fentry-call","fentry-record","patchable-function-entry","patchable-function-prefix"})root->removeFnAttr(name);
+  IRBuilder<> b(context);
+  auto *entry=Function::Create(FunctionType::get(b.getInt32Ty(),{PointerType::get(context,0)},false),
+      GlobalValue::ExternalLinkage,"__v_scalar_driver",*unit);
+  if(!Native)entry->setSection("syscall");
+  entry->addFnAttr(Attribute::OptimizeNone);entry->addFnAttr(Attribute::NoInline);
+  b.SetInsertPoint(BasicBlock::Create(context,"entry",entry));
+  auto *request=ArrayType::get(b.getInt64Ty(),6);
+  SmallVector<Value *,5> args;SmallVector<std::pair<Value *,IntegerType *>,5> observations;
+  for(Argument &arg:root->args()) {
+    auto found=views.find(arg.getArgNo());
+    if(found==views.end()) {
+      auto *word=b.CreateAlignedLoad(b.getInt64Ty(),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,arg.getArgNo()),Align(8));
+      args.push_back(b.CreateZExtOrTrunc(word,arg.getType()));continue;
+    }
+    auto &view=found->second;
+    if(Control=="null") {args.push_back(ConstantPointerNull::get(cast<PointerType>(arg.getType())));continue;}
+    auto *bytes=ArrayType::get(b.getInt8Ty(),view.bytes-(Control=="undersized"));
+    auto *data=new GlobalVariable(*unit,bytes,Control=="readonly",GlobalValue::InternalLinkage,ConstantAggregateZero::get(bytes),"__u_writer_input");
+    data->setAlignment(Align(8));
+    if(Control!="valid") {args.push_back(data);continue;}
+    unsigned i=0;
+    for(auto field:view.fields) {
+      auto *slot=b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,(arg.getArgNo()+1+i++)%5);
+      auto *word=b.CreateAlignedLoad(b.getInt64Ty(),slot,Align(8));
+      auto *address=b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)});
+      b.CreateAlignedStore(b.CreateZExtOrTrunc(word,field.type),address,Align(1));
+    }
+    for(auto field:view.writes)observations.push_back({b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)}),field.type});
+    args.push_back(data);
+  }
+  auto *call=b.CreateCall(root,args);call->setCallingConv(root->getCallingConv());
+  for(unsigned i=0;i<observations.size();++i) {
+    auto [address,type]=observations[i];auto *word=b.CreateAlignedLoad(type,address,Align(1));
+    b.CreateAlignedStore(b.CreateZExtOrTrunc(word,b.getInt64Ty()),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));
+  }
+  b.CreateAlignedStore(b.CreateZExtOrTrunc(call,b.getInt64Ty()),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,5),Align(8));
+  b.CreateRet(b.getInt32(0));
+  DIBuilder debug(*unit,true);auto *file=debug.createFile("scalar-writer-differential-driver",".");
+  auto *cu=debug.createCompileUnit(dwarf::DW_LANG_C,file,"LLVM writer differential test",true,"",0);
+  auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({debug.createBasicType("int",32,dwarf::DW_ATE_signed),debug.createPointerType(nullptr,64)}));
+  auto *scope=debug.createFunction(file,entry->getName(),entry->getName(),file,1,signature,1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+  scope->replaceUnit(cu);entry->setSubprogram(scope);
+  debug.createParameterVariable(scope,"ctx",1,file,1,cast<DIType>(signature->getTypeArray()[1]),true);
+  for(Instruction &i:entry->getEntryBlock())i.setDebugLoc(DILocation::get(context,1,0,scope));debug.finalize();
+  if(!Native) {
+    auto *license=new GlobalVariable(*unit,ArrayType::get(b.getInt8Ty(),4),true,GlobalValue::ExternalLinkage,ConstantDataArray::getString(context,"GPL"),"__u_license");license->setSection("license");
+  }
+  if(verifyModule(*unit,&errs()))return 1;
+  std::error_code ec;raw_fd_ostream out(Out,ec);if(ec)return 1;
+  WriteBitcodeToFile(*unit,out);
+  errs()<<"WRITER_OBSERVATIONS fields="<<outputs<<" return_bits="<<root->getReturnType()->getIntegerBitWidth()<<'\n';
+}
