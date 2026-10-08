@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import struct
 import subprocess
@@ -12,6 +13,13 @@ from test_elf_types import sections
 SOURCE = r'''
 typedef unsigned long word;
 struct record { word value; const word *nested; unsigned flag:7; int signed_flag:9; };
+struct member { word value; };
+word view_before(const struct member *p) { return *(const word *)((const char *)p - 8); }
+word view_after(const struct member *p) { return *(const word *)((const char *)p + 8); }
+word view_inside(const struct member *p) { return p->value; }
+void write_view(struct member *p, word n) { *(word *)((char *)p - 8)=n; }
+word escape_view(const struct member *p) { return (word)((const char *)p - 8); }
+word declared_view(const struct member *p __attribute__((btf_decl_tag("arg:ctx")))) { return *(const word *)((const char *)p - 8); }
 struct __attribute__((btf_decl_tag("owner"))) declared_record { word value; };
 union choice { word value; unsigned char bytes[8]; };
 word read_record(const struct record *p) { return p ? p->value + p->signed_flag : 9; }
@@ -56,7 +64,15 @@ def main():
         return r.stdout
 
     (a.out / 'source.c').write_text(SOURCE)
-    (a.out / 'image.c').write_text('unsigned long unrelated(unsigned long n) { return n; }\n')
+    (a.out / 'image.c').write_text('''typedef unsigned long word;
+struct member { word value; };
+word view_before(const struct member *p) { return p->value; }
+word view_after(const struct member *p) { return p->value; }
+word view_inside(const struct member *p) { return p->value; }
+void write_view(struct member *p, word n) { p->value=n; }
+word escape_view(const struct member *p) { return (word)p; }
+word declared_view(const struct member *p) { return p->value; }
+''')
     run('image', ['clang-18', '-O2', '-g', '-target', 'bpf', '-c',
         a.out / 'image.c', '-o', a.out / 'image.o'])
     run('source', ['clang-18', '-O2', '-g', '-fno-delete-null-pointer-checks',
@@ -68,12 +84,12 @@ def main():
              '-passes=ebpfos-btf-call-types,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'typed.bc'], env))
     second = json.loads(run('repeat', [*lower, a.out / 'typed.bc', '-o', a.out / 'twice.bc'], env))
-    assert first['call_parameters'] == 8 and first['unused_pointer_operands'] == 0, first
+    assert first['call_parameters'] == 13 and first['unused_pointer_operands'] == 0, first
     assert second['call_parameters'] == 0 and second['unused_pointer_operands'] == 0, second
     assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
     run('unchanged-bodies', ['llvm-diff-18', a.out / 'source.bc', a.out / 'typed.bc'])
     ir = run('typed-ir', ['llvm-dis-18', a.out / 'typed.bc', '-o', '-'])
-    assert ir.count('!ebpfos.source.value-abi') == 7
+    assert ir.count('!ebpfos.source.value-abi') == 9
     run('after', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         a.out / 'typed.bc', '-o', a.out / 'after.o'])
     types = btf_types(a.out / 'after.o')
@@ -81,12 +97,26 @@ def main():
     tags = {(t['target'], t['name'], struct.unpack('<i', t['payload'])[0])
             for t in types.values() if t['kind'] == 17}
     for name in ('read_record', 'read_union', 'read_leaf', 'read_forward',
-                 'read_volatile_record', 'volatile_leaf', 'volatile_forward'):
+                 'read_volatile_record', 'volatile_leaf', 'volatile_forward',
+                 'view_before', 'view_after'):
         assert (functions[name][0], 'arg:untrusted', 0) in tags, name
         proto = functions[name][1]
         _, parameter = struct.unpack('<II', proto['payload'][:8])
         assert types[parameter]['kind'] == 2 and types[parameter]['target'] == 0, name
     assert (functions['read_volatile_primitive'][0], 'arg:untrusted', 0) in tags
+    # A matching native record remains usable for reads within that member.
+    _, inside_param = struct.unpack('<II', functions['view_inside'][1]['payload'][:8])
+    assert types[inside_param]['kind'] == 2
+    inside_pointee = types[inside_param]['target']
+    while types[inside_pointee]['kind'] in (8, 9, 10, 11):
+        inside_pointee = types[inside_pointee]['target']
+    assert types[inside_pointee]['kind'] == 4 and types[inside_pointee]['name'] == 'member'
+    for name in ('write_view', 'escape_view', 'declared_view'):
+        _, parameter = struct.unpack('<II', functions[name][1]['payload'][:8])
+        target = types[parameter]['target']
+        while types[target]['kind'] in (8, 9, 10, 11):
+            target = types[target]['target']
+        assert types[target]['kind'] == 4 and types[target]['name'] == 'member', name
     for name in ('read_nested', 'read_volatile_nested', 'write_record', 'volatile_rmw',
                  'atomic_rmw', 'escape_record', 'encode_record',
                  'tagged', 'explicit_contract', 'record_contract', 'unknown_forward'):
@@ -95,6 +125,17 @@ def main():
     before = sections((a.out / 'before.o').read_bytes())[1]
     after = sections((a.out / 'after.o').read_bytes())[1]
     assert all(data == after[name][1] for name, (header, data) in before.items() if header[2] & 4)
+
+    # The full pipeline also checks literal address choices through global
+    # readers. Native member bounds alone cannot represent these views.
+    run('full-types', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
+        '-passes=ebpfos-btf-types,verify', a.out / 'source.bc', '-o', a.out / 'full.bc'], env)
+    full_ir = run('full-ir', ['llvm-dis-18', a.out / 'full.bc', '-o', '-'])
+    bodies = dict(re.findall(r'^define[^\n]*@([^ (]+)[^\n]*\{\n(.*?)^}', full_ir, re.M | re.S))
+    for name in ('view_before', 'view_after'):
+        assert '@__ebpfos_read_' in bodies[name] and not re.search(r'\bload\b', bodies[name]), name
+    for name in ('view_inside', 'write_view', 'escape_view', 'declared_view'):
+        assert '@__ebpfos_read_' not in bodies[name], name
 
     # Exercise logical source contracts after physical pointee erasure.
     (a.out / 'wrong.c').write_text(SOURCE.replace('word value;', 'word other;').replace('->value', '->other'))
@@ -110,7 +151,7 @@ int main(int argc, char **argv) {
   auto before=parseIRFile(argv[1],error,context), after=parseIRFile(argv[2],error,context), wrong=parseIRFile(argv[3],error,context);
   if (!before || !after || !wrong)return 1;
   for (auto name:{"read_record","read_union","read_leaf","read_forward",
-                  "read_volatile_record","volatile_leaf","volatile_forward"}) {
+                  "read_volatile_record","volatile_leaf","volatile_forward", "view_before", "view_after"}) {
     if (!component_link::sameUnitSourceTypes(*before->getFunction(name),*after->getFunction(name)))return 2;
     if (component_link::sameUnitSourceTypes(*wrong->getFunction(name),*after->getFunction(name)))return 3;
   }
@@ -126,6 +167,7 @@ int main(int argc, char **argv) {
         source_signatures_retained=True, pointer_loads_writes_escapes_and_tags_excluded=True,
         incompatible_source_layout_rejected=True,
         no_native_identity_trust_extent_or_nonnull_granted=True, idempotent=True,
+        incompatible_native_member_views_erased=2, compatible_native_member_retained=True,
         stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

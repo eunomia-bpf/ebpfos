@@ -26,6 +26,19 @@
 | Outline closed read graphs through pointers loaded from source globals; retain the global cell loads, guards and ordering | Pending WK's next full run | Generic global-table/nested-chain control: 4,096 cases in separate native/eBPF KVM boots, zero stored-result differences; both globals independently accepted. Previous compiler rejects a scalar memory access |
 | Carry dominating NULL guards at every direct call into private input contracts; preserve the caller branches | Pending WK's next full run | Generic guarded read/write control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-field differences; update and caller independently accepted. Previous rule rejects nullable memory |
 | Outline closed read graphs from void, indirect and array inputs; describe read-only indirect/array arguments as zero-extent memory | Pending WK's next full run | Generic volatile/indirect/indexed-array control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all three readers independently accepted. Previous compiler rejects the unknown BTF pointee size |
+| Check read-only enclosing-record views beyond the declared member through ordinary global readers; retain source address choices and linking types | Pending WK's next full run | Original core `ns_cmp`: 4,096 cases in separate native/eBPF KVM boots, zero differences; all three results exercised; root and reader independently accepted. Previous compiler rejects the negative member access |
+
+Read-view raw: `results/v-readonly-views-20261008.tar.gz`
+(`host-product/`, `differential-final/`, `baseline/`, `diagnostics/`,
+`whole-image*.log`, `ns-source.bc.gz`, `rule-checks.json`, `wk-observation.json`,
+`program.o`, `build-*.log`, `source-abi.cpp`, `compiler-rule.patch`,
+`product-types.cpp`, `before-types.cpp`). Whole-image LLVM verification passed:
+3,739 reads outlined versus 3,487, not admissions. The reusable driver owns the
+complete 256-byte aggregate and passes its member at offset 152 to the original
+body. Reads inside a compatible native member keep that contract; writes,
+escapes and explicit tags remain excluded. Source NULL choices and read
+alignment remain. The BTF-only attempt's literal-address rejection is retained.
+Stock verifier rules and limits are unchanged.
 
 Read-root raw: `results/v-read-root-types-20261008.tar.gz`
 (`host-product/`, `unobserved-product/`, `records-product/`,

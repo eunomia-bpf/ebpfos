@@ -4,6 +4,7 @@
 #include "btf_image_types.h"
 #include "debug_linkage.h"
 #include "idioms/readonly_source_types.h"
+#include "idioms/readonly_record_views.h"
 #include "plan/koperation_result.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
@@ -1043,7 +1044,10 @@ static unsigned memoryPointeeABI(Function &function,
       }
       bool unobserved=!observesArgument(argument);
       bool scalarMemory=(memoryShape || (record && record->getAnnotations().empty())) &&
-          scalarMemoryReads(argument) && !nativeRecord(index-1,source);
+          scalarMemoryReads(argument) &&
+          (!nativeRecord(index-1,source) ||
+           (record && record->getSizeInBits() && !(record->getSizeInBits()%8) &&
+            ebpfos::readonlyViewOutsidePointee(argument,record->getSizeInBits()/8)));
       bool addressOnly=(!record || record->getAnnotations().empty()) &&
           addressEquality(argument) && !nativeRecord(index-1,source);
       if (described && !conflict && (unobserved || scalarMemory || addressOnly))changed.push_back(index);
@@ -1254,7 +1258,8 @@ struct CallTypes : PassInfoMixin<CallTypes> {
 // Follow the complete read-only address graph, including loaded pointers.
 // Returns of addresses, writes, atomics, unknown calls and pointer encodings
 // exclude the graph. Integer results do not supply pointer authority.
-static bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &reads) {
+static bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &reads,
+                       bool scalarView=false) {
   SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
   bool pointerLoad=isa<LoadInst>(root);
   while (!pending.empty()) {
@@ -1291,7 +1296,7 @@ static bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
       pending.push_back(callee->getArg(index));
     }
   }
-  return pointerLoad && !reads.empty();
+  return (pointerLoad || scalarView) && !reads.empty();
 }
 
 static unsigned readonlyChains(Module &module) {
@@ -1336,7 +1341,13 @@ static unsigned readonlyChains(Module &module) {
       // Volatile loads and barriers suppress LLVM's readonly inference.
       // The complete address-use graph establishes this read-only contract
       // directly, without adding an LLVM attribute or dropping an effect.
-      if (chainReads(argument,function,reads))selected.insert(reads.begin(),reads.end());
+      auto *record=dyn_cast_or_null<DICompositeType>(unqualified(pointer->getBaseType()));
+      bool adjusted=record && record->getSizeInBits() && !(record->getSizeInBits()%8) &&
+          ebpfos::readonlyViewOutsidePointee(argument,record->getSizeInBits()/8);
+      // A NULL-preserving member view can produce scalar address bits even
+      // without a pointer-valued load. Keep that calculation and check each
+      // scalar read through the same independently verified memory ABI.
+      if (chainReads(argument,function,reads,adjusted))selected.insert(reads.begin(),reads.end());
     }
     // A pointer cell in mapped source globals supplies address bits, not
     // authority for the object it points at. Keep that cell load unchanged;

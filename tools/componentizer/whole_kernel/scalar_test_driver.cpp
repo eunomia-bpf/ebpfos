@@ -13,6 +13,7 @@
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/MathExtras.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
 #include <optional>
@@ -24,17 +25,19 @@ static cl::opt<bool> Native("native", cl::init(false));
 static cl::opt<bool> ExportOnly("export-only", cl::init(false));
 static cl::opt<bool> MemoryInput("memory-input", cl::init(false));
 
-struct MemoryRead { int64_t offset; IntegerType *type; };
+struct MemoryRead { int64_t offset; IntegerType *type; Align alignment; };
 struct MemoryPointer { int64_t offset; unsigned target; };
 struct MemoryObject {
   DIType *type; uint64_t bytes; Align alignment;
+  int64_t first, last; uint64_t prefix;
   SmallVector<MemoryRead,4> reads;SmallVector<MemoryPointer,2> pointers;
 };
 struct MemoryDescription { SmallVector<MemoryObject,4> objects; };
 
 // Generate owned storage from the source description without borrowing kernel
 // storage or replacing the body. This diagnostic supports fixed field
-// reads and fixed pointer fields; dynamic addresses and writes need other inputs.
+// reads and fixed pointer fields, including constant enclosing-record views;
+// dynamic addresses and writes need other inputs.
 static std::optional<MemoryDescription> memoryDescription(Argument &argument) {
   auto &layout=argument.getParent()->getParent()->getDataLayout();
   auto *scope=argument.getParent()->getSubprogram();
@@ -57,24 +60,35 @@ static std::optional<MemoryDescription> memoryDescription(Argument &argument) {
   if (!pointee || !pointee->getSizeInBits() || pointee->getSizeInBits()%8)return std::nullopt;
   auto object=[](DIType *type) {
     return MemoryObject{type,type->getSizeInBits()/8,
-        Align(std::max<uint64_t>(8,type->getAlignInBits()/8)),{}, {}};
+        Align(std::max<uint64_t>(8,type->getAlignInBits()/8)),
+        0,int64_t(type->getSizeInBits()/8),0,{}, {}};
   };
   MemoryDescription result{{object(pointee)}};
   SmallVector<std::tuple<Value *,int64_t,unsigned>,8> pending{{&argument,0,0}};
   DenseMap<Value *,std::pair<int64_t,unsigned>> seen;
   bool integerRead=false;
+  auto includeSpan=[&](unsigned node,int64_t offset,uint64_t bytes) {
+    if(bytes>INT64_MAX)return false;
+    int64_t end;
+    if(__builtin_add_overflow(offset,int64_t(bytes),&end))return false;
+    auto &storage=result.objects[node];
+    storage.first=std::min(storage.first,offset);storage.last=std::max(storage.last,end);
+    return true;
+  };
   while (!pending.empty()) {
     auto [value,offset,node]=pending.pop_back_val();
     auto [found,inserted]=seen.try_emplace(value,std::make_pair(offset,node));
     if (!inserted) {if(found->second!=std::make_pair(offset,node))return std::nullopt;continue;}
+    if (!includeSpan(node,offset,0))return std::nullopt;
     for (User *user:value->users()) {
       if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
       if (auto *load=dyn_cast<LoadInst>(user)) {
         auto *type=dyn_cast<IntegerType>(load->getType());
         auto &storage=result.objects[node];
-        if (load->getPointerOperand()!=value || offset<0 || uint64_t(offset)>storage.bytes ||
-            layout.getTypeStoreSize(load->getType()).getFixedValue()>storage.bytes-uint64_t(offset))return std::nullopt;
+        if (load->getPointerOperand()!=value || load->isAtomic())return std::nullopt;
         if (load->getType()->isPointerTy()) {
+          if(offset<0 || uint64_t(offset)>storage.bytes ||
+             layout.getTypeStoreSize(load->getType()).getFixedValue()>storage.bytes-uint64_t(offset))return std::nullopt;
           auto *record=dyn_cast<DICompositeType>(storage.type);DIType *target=nullptr;
           if(!record || load->getType()->getPointerAddressSpace()!=0)return std::nullopt;
           for(DINode *element:record->getElements()) {
@@ -95,12 +109,30 @@ static std::optional<MemoryDescription> memoryDescription(Argument &argument) {
           pending.push_back({load,0,child});continue;
         }
         if(!type || type->getBitWidth()>64)return std::nullopt;
-        storage.reads.push_back({offset,type});integerRead=true;continue;
+        if(!includeSpan(node,offset,layout.getTypeStoreSize(type).getFixedValue()))return std::nullopt;
+        storage.alignment=std::max(storage.alignment,load->getAlign());
+        storage.reads.push_back({offset,type,load->getAlign()});integerRead=true;continue;
       }
       if (auto *gep=dyn_cast<GetElementPtrInst>(user)) {
         APInt next(layout.getPointerSizeInBits(0),offset,true);
         if (gep->getPointerOperand()!=value || !gep->accumulateConstantOffset(layout,next))return std::nullopt;
+        // Retain the whole aggregate needed by an inbounds source view, not
+        // just the bytes eventually loaded through it.
+        if (gep->getSourceElementType()->isAggregateType() &&
+            !includeSpan(node,offset,layout.getTypeAllocSize(gep->getSourceElementType()).getFixedValue()))return std::nullopt;
         pending.push_back({gep,next.getSExtValue(),node});continue;
+      }
+      if (auto *select=dyn_cast<SelectInst>(user)) {
+        // Owned source inputs are non-NULL. Follow only an explicit NULL
+        // guard on this formal; arbitrary pointer selections remain unsupported.
+        auto *compare=dyn_cast<ICmpInst>(select->getCondition());
+        if(!compare || !compare->isEquality())return std::nullopt;
+        bool guarded=(compare->getOperand(0)==&argument && isa<ConstantPointerNull>(compare->getOperand(1))) ||
+                     (compare->getOperand(1)==&argument && isa<ConstantPointerNull>(compare->getOperand(0)));
+        unsigned nonnull=compare->getPredicate()==ICmpInst::ICMP_EQ ? 2 : 1;
+        if(!guarded || select->getOperand(nonnull)!=value ||
+           !isa<ConstantPointerNull>(select->getOperand(3-nonnull)))return std::nullopt;
+        pending.push_back({select,offset,node});continue;
       }
       if (auto *cast=dyn_cast<BitCastInst>(user)) {
         if (!cast->getType()->isPointerTy())return std::nullopt;
@@ -110,6 +142,15 @@ static std::optional<MemoryDescription> memoryDescription(Argument &argument) {
     }
   }
   if (!integerRead)return std::nullopt;
+  for(auto &storage:result.objects) {
+    if(storage.first==INT64_MIN)return std::nullopt;
+    storage.prefix=alignTo(uint64_t(-storage.first),
+        std::max<uint64_t>(8,storage.type->getAlignInBits()/8));
+    if(storage.prefix>INT64_MAX || uint64_t(storage.last)>UINT64_MAX-storage.prefix)return std::nullopt;
+    storage.bytes=storage.prefix+uint64_t(storage.last);
+    for(auto read:storage.reads)
+      if(commonAlignment(storage.alignment,storage.prefix+read.offset)<read.alignment)return std::nullopt;
+  }
   return result;
 }
 
@@ -220,12 +261,13 @@ int main(int argc, char **argv) {
     auto *word = b.CreateAlignedLoad(b.getInt64Ty(), slot, Align(8));
     auto found=memory.find(arg.getArgNo());
     if (found!=memory.end()) {
-      SmallVector<GlobalVariable *,4> buffers;
+      SmallVector<GlobalVariable *,4> buffers;SmallVector<Value *,4> roots;
       for(auto &object:found->second.objects) {
         auto *bytes=ArrayType::get(b.getInt8Ty(),object.bytes);
         auto *data=new GlobalVariable(*unit,bytes,false,GlobalValue::InternalLinkage,
             ConstantAggregateZero::get(bytes),"__v_memory_input"+std::to_string(arg.getArgNo()));
         data->setAlignment(object.alignment);buffers.push_back(data);
+        roots.push_back(b.CreateConstInBoundsGEP2_64(bytes,data,0,object.prefix));
       }
       auto *inputSlot=b.CreateConstInBoundsGEP2_32(storage,entry->getArg(0),0,
           (arg.getArgNo()+1)%5);
@@ -233,18 +275,18 @@ int main(int argc, char **argv) {
       for(unsigned node=0;node<buffers.size();++node) {
         auto &object=found->second.objects[node];auto *data=buffers[node];auto *bytes=data->getValueType();
         for(auto read:object.reads) {
-          auto *address=b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(read.offset)});
+          auto *address=b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(object.prefix+read.offset)});
           b.CreateAlignedStore(b.CreateZExtOrTrunc(inputWord,read.type),address,
-              commonAlignment(object.alignment,read.offset));
+              commonAlignment(object.alignment,object.prefix+read.offset));
         }
         for(auto link:object.pointers) {
-          auto *address=b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(link.offset)});
-          b.CreateAlignedStore(buffers[link.target],address,commonAlignment(object.alignment,link.offset));
+          auto *address=b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(object.prefix+link.offset)});
+          b.CreateAlignedStore(roots[link.target],address,commonAlignment(object.alignment,object.prefix+link.offset));
         }
         errs()<<"MEMORY_INPUT arg="<<arg.getArgNo()<<" node="<<node<<" bytes="<<object.bytes
-              <<" integer_reads="<<object.reads.size()<<" pointer_fields="<<object.pointers.size()<<'\n';
+              <<" prefix="<<object.prefix<<" integer_reads="<<object.reads.size()<<" pointer_fields="<<object.pointers.size()<<'\n';
       }
-      args.push_back(buffers[0]);
+      args.push_back(roots[0]);
     } else if (arg.getType()->isPointerTy())
       args.push_back(b.CreateSelect(b.CreateICmpEQ(b.CreateAnd(word,b.getInt64(1)),b.getInt64(0)),
           ConstantPointerNull::get(cast<PointerType>(arg.getType())),entry->getArg(0)));
