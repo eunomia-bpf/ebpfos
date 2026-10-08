@@ -3,21 +3,44 @@
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/DebugProgramInstruction.h"
+#include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
 
 namespace component_link {
-// DAE changes a private callable's arguments without renumbering source
-// parameter descriptions. Use whole-value SSA descriptions to retain the
-// producer's types; ambiguous or incomplete descriptions stay unresolved.
+inline bool parameterTypeMatches(llvm::DIType *type, llvm::Type *valueType,
+                                 const llvm::DataLayout &layout) {
+  using namespace llvm;
+  auto *physical = type;
+  while (auto *derived = dyn_cast_or_null<DIDerivedType>(physical)) {
+    unsigned tag = derived->getTag();
+    if (tag != dwarf::DW_TAG_typedef && tag != dwarf::DW_TAG_const_type &&
+        tag != dwarf::DW_TAG_volatile_type && tag != dwarf::DW_TAG_restrict_type) break;
+    physical = derived->getBaseType();
+  }
+  // C bool has one logical SSA bit but occupies one byte in its source
+  // debug/BTF type. Retain that type when projecting a callable signature.
+  if (auto *boolean = dyn_cast_or_null<DIBasicType>(physical))
+    if (valueType->isIntegerTy(1) && boolean->getEncoding() == dwarf::DW_ATE_boolean &&
+        boolean->getSizeInBits() == layout.getTypeStoreSize(valueType) * 8)
+      return true;
+  return physical && (valueType->isIntegerTy() || valueType->isPointerTy()) &&
+      physical->getSizeInBits() == layout.getTypeSizeInBits(valueType) &&
+      (valueType->isPointerTy() == (physical->getTag() == dwarf::DW_TAG_pointer_type));
+}
+// DAE and argument promotion change private callables without updating their
+// source prototypes. Retain whole-value source descriptions where available.
+// A promoted integer with no source parameter identity has its exact LLVM bit
+// type; it conveys no native enum identity or pointer authority.
 inline bool normalizePrivateParameters(llvm::Function &function) {
   using namespace llvm;
   auto *scope = function.getSubprogram();
-  if (!function.hasLocalLinkage() || !scope || !scope->getType() ||
+  if (!scope || !scope->getType() || function.isDeclaration() ||
+      (!function.hasLocalLinkage() && !scope->isLocalToUnit()) ||
       function.isVarArg()) return false;
   auto signature = scope->getType()->getTypeArray();
-  if (!signature.size() || signature.size() == function.arg_size() + 1) return false;
+  if (!signature.size()) return false;
   SmallVector<DILocalVariable *> parameters(function.arg_size(), nullptr);
   DenseMap<DILocalVariable *, Argument *> identities;
   bool conflict = false;
@@ -47,23 +70,17 @@ inline bool normalizePrivateParameters(llvm::Function &function) {
   }
   if (conflict) return false;
   auto matches = [&](DIType *type, Type *valueType) {
-    auto *physical = type;
-    while (auto *derived = dyn_cast_or_null<DIDerivedType>(physical)) {
-      unsigned tag = derived->getTag();
-      if (tag != dwarf::DW_TAG_typedef && tag != dwarf::DW_TAG_const_type &&
-          tag != dwarf::DW_TAG_volatile_type && tag != dwarf::DW_TAG_restrict_type) break;
-      physical = derived->getBaseType();
-    }
-    // C bool has one logical SSA bit but occupies one byte in its source
-    // debug/BTF type. Retain that type when projecting a callable signature.
-    if (auto *boolean = dyn_cast_or_null<DIBasicType>(physical))
-      if (valueType->isIntegerTy(1) && boolean->getEncoding() == dwarf::DW_ATE_boolean &&
-          boolean->getSizeInBits() == function.getParent()->getDataLayout().getTypeStoreSize(valueType) * 8)
-        return true;
-    return physical && (valueType->isIntegerTy() || valueType->isPointerTy()) &&
-        physical->getSizeInBits() == function.getParent()->getDataLayout().getTypeSizeInBits(valueType) &&
-        (valueType->isPointerTy() == (physical->getTag() == dwarf::DW_TAG_pointer_type));
+    return parameterTypeMatches(type, valueType, function.getParent()->getDataLayout());
   };
+  // Leave already consistent source signatures, including enums and unused
+  // inputs, untouched. Equal arity alone is insufficient: argument promotion
+  // can replace a record pointer with a scalar field in the same slot.
+  if (signature.size() == function.arg_size() + 1) {
+    bool consistent = true;
+    for (Argument &argument : function.args())
+      consistent &= matches(signature[argument.getArgNo() + 1], argument.getType());
+    if (consistent) return false;
+  }
   DIType *result = function.getReturnType()->isVoidTy() ? nullptr : signature[0];
   // Return packing also uses this before replacing an aggregate result with
   // storage. Retain its existing record description when its physical size
@@ -76,11 +93,25 @@ inline bool normalizePrivateParameters(llvm::Function &function) {
   if (!function.getReturnType()->isVoidTy() &&
       !matches(result, function.getReturnType()) && !aggregateResult) return false;
   SmallVector<Metadata *> types{result};
+  SmallVector<unsigned> promoted;
   for (Argument &argument : function.args()) {
     auto *variable = parameters[argument.getArgNo()];
     auto *type = variable ? variable->getType() : nullptr;
-    if (!matches(type, argument.getType())) return false;
+    if (variable && !matches(type, argument.getType())) return false;
+    if (!variable) {
+      auto *integer = dyn_cast<IntegerType>(argument.getType());
+      if (!integer || integer->getBitWidth() > 64) return false;
+      promoted.push_back(argument.getArgNo());
+    }
     types.push_back(type);
+  }
+  // Every pointer still requires an identified, matching source description.
+  // Only after the complete projection succeeds create physical scalar types.
+  DIBuilder debug(*function.getParent(), true);
+  for (unsigned index : promoted) {
+    unsigned bits = function.getArg(index)->getType()->getIntegerBitWidth();
+    types[index + 1] = debug.createBasicType("__ebpfos_bits" + std::to_string(bits),
+        bits == 1 ? 8 : bits, bits == 1 ? dwarf::DW_ATE_boolean : dwarf::DW_ATE_unsigned);
   }
   DenseMap<DILocalVariable *, DILocalVariable *> variables;
   auto remap = [&](DILocalVariable *variable) {
@@ -99,6 +130,9 @@ inline bool normalizePrivateParameters(llvm::Function &function) {
   SmallVector<Metadata *> retained;
   for (DINode *node : scope->getRetainedNodes())
     retained.push_back(isa<DILocalVariable>(node) ? remap(cast<DILocalVariable>(node)) : node);
+  for (unsigned index : promoted)
+    retained.push_back(debug.createParameterVariable(scope, "arg" + std::to_string(index),
+        index + 1, scope->getFile(), scope->getLine(), cast<DIType>(types[index + 1]), false));
   for (Instruction &instruction : instructions(function)) {
     if (auto *value = dyn_cast<DbgVariableIntrinsic>(&instruction))
       value->setVariable(remap(value->getVariable()));
@@ -109,6 +143,7 @@ inline bool normalizePrivateParameters(llvm::Function &function) {
   scope->replaceType(DISubroutineType::get(function.getContext(),
       scope->getType()->getFlags(), scope->getType()->getCC(),
       MDTuple::get(function.getContext(), types)));
+  debug.finalize();
   return true;
 }
 } // namespace component_link

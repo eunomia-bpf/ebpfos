@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Carry scalar arguments beyond BPF's register ABI in caller-owned storage.
 #include "../debug_linkage.h"
+#include "../component_link/parameter_debug.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
@@ -173,6 +174,10 @@ void describePacket(Function &function, FunctionType *original) {
 struct ScalarPackets : PassInfoMixin<ScalarPackets> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     if (!Triple(module.getTargetTriple()).isBPF()) return PreservedAnalyses::all();
+    unsigned parameters = 0;
+    for (Function &f : module)
+      if (!f.isIntrinsic() && eligible(f.getFunctionType()))
+        parameters += component_link::normalizePrivateParameters(f);
     SmallVector<Function *, 32> functions;
     SmallVector<CallInst *, 32> calls;
     // Invoke/callbr, musttail and operand bundles need their own ABI rules.
@@ -183,11 +188,19 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
           (scope && (!scope->getType() || scope->getType()->getTypeArray().size() != f.arg_size() + 1)))
         excluded.insert(f.getFunctionType());
       if (eligible(f.getFunctionType()) && scope && scope->getType() &&
-          scope->getType()->getTypeArray().size() == f.arg_size() + 1)
+          scope->getType()->getTypeArray().size() == f.arg_size() + 1) {
+        // Register types also reach the emitted BTF prototype. A failed
+        // projection must not leave a promoted scalar described as a pointer.
+        for (Argument &argument : f.args())
+          if (!component_link::parameterTypeMatches(
+                  scope->getType()->getTypeArray()[argument.getArgNo() + 1],
+                  argument.getType(), module.getDataLayout()))
+            excluded.insert(f.getFunctionType());
         for (unsigned i : shape(f.getFunctionType()).tail)
           if (sourceWidth(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[i + 1])) !=
               ((f.getArg(i)->getType()->getIntegerBitWidth() + 7) / 8) * 8)
             excluded.insert(f.getFunctionType());
+      }
     }
     for (Function &f : module) for (Instruction &i : instructions(f))
       if (auto *call = dyn_cast<CallBase>(&i)) {
@@ -223,10 +236,18 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
       // Reading the ABI packet is a real argument-memory effect.
       next->setMemoryEffects(old->getMemoryEffects() | MemoryEffects::argMemOnly(ModRefInfo::Ref));
       if (!old->isDeclaration()) {
+        SmallVector<AllocaInst *, 8> staticStorage;
+        for (Instruction &instruction : old->getEntryBlock())
+          if (auto *allocation = dyn_cast<AllocaInst>(&instruction))
+            if (allocation->isStaticAlloca()) staticStorage.push_back(allocation);
         next->splice(next->begin(), old);
         auto *start = BasicBlock::Create(module.getContext(), "scalar.args", next, &next->getEntryBlock());
         auto *read = BasicBlock::Create(module.getContext(), "scalar.args.read", next, start->getNextNode());
         auto *missing = BasicBlock::Create(module.getContext(), "scalar.args.missing", next, read);
+        // Adding the nullable-packet entry must not turn existing fixed stack
+        // storage into dynamic allocas in a non-entry block.
+        for (AllocaInst *allocation : staticStorage)
+          allocation->moveBefore(*start, start->end());
         IRBuilder<> b(start);
         auto *packet = next->getArg(4); packet->setName("scalar_tail");
         // Nullable memory is the stock global-argument contract. No nonnull
@@ -283,8 +304,9 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
       old->replaceAllUsesWith(next); old->eraseFromParent();
     }
     if (verifyModule(module, &errs())) report_fatal_error("invalid scalar packet ABI");
-    errs() << "SCALAR_ARG_PACKETS functions=" << functions.size() << " calls=" << calls.size() << '\n';
-    return functions.empty() && calls.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+    errs() << "SCALAR_ARG_PACKETS functions=" << functions.size() << " calls=" << calls.size()
+           << " parameter_projections=" << parameters << '\n';
+    return functions.empty() && calls.empty() && !parameters ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };
 }

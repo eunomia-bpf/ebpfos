@@ -23,6 +23,8 @@ def main():
     parser.add_argument('--bpf-unit', type=Path)
     parser.add_argument('--control-source', type=Path)
     parser.add_argument('--packet-plugin', type=Path)
+    parser.add_argument('--promote-private-arguments', action='store_true',
+                        help='apply ordinary LLVM dead-argument elimination and argument promotion')
     parser.add_argument('--type-plugin', type=Path)
     parser.add_argument('--recover-source-types', action='store_true',
                         help='run full matching-image BTF recovery with --type-plugin')
@@ -75,6 +77,14 @@ def main():
         command('bpf-source', [a.build / 'driver', '--input', source, '--entry', a.entry,
             '--out', a.build / 'bpf.bc'])
     current = a.build / 'bpf.bc'
+    if a.promote_private_arguments:
+        # Match the native-image IPA stage: BPF TTI does not promote i16.
+        command('bpf-private-arguments', ['opt-18', '-mtriple=x86_64-unknown-linux-gnu',
+            '-passes=deadargelim,cgscc(argpromotion),verify', current,
+            '-o', a.build / 'promoted.bc'])
+        command('bpf-private-arguments-target', ['opt-18', '-mtriple=bpf',
+            '-passes=verify', a.build / 'promoted.bc', '-o', a.build / 'promoted-bpf.bc'])
+        current = a.build / 'promoted-bpf.bc'
     if a.table_plugin:
         command('bpf-constant-tables', ['opt-18', '-load-pass-plugin', a.table_plugin,
             '-passes=ebpfos-constant-table-loads,verify', current, '-o', a.build / 'tables.bc'])

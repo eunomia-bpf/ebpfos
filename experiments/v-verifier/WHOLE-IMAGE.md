@@ -9,6 +9,7 @@
 | Keep up to four pointer arguments in registers for wide signatures; carry only integers in the array | Pending next WK full comparison | Generic nine-argument ABI control: 4,096 paired cases, zero differences, 3,076 results; independently accepted global |
 | Select small immutable data-table contents directly; preserve actual pointer roots, modular GEP indices and dominating source index tests | Pending next WK full comparison; LLVM verification across the image passed (348 functions transformed, not an admission count) | Original `intel_pmu_event_map`: 4,096 paired cases, zero differences, nine results. Generic pointer-table control: 4,096 paired cases, zero differences, three results. Both independently accepted globals |
 | Complete empty forward enum descriptions from one unannotated matching-image definition, including enum64 | Pending next WK full comparison; whole-image LLVM verification passed (four descriptions completed, not an admission count) | Generic nested-enum control: 4,096 paired KVM cases, zero differences, 1,236 results; independently accepted global |
+| Project private prototypes after LLVM argument promotion/deletion before lowering wide signatures; retain fixed allocas in the new entry block | Pending next WK full comparison; whole-image LLVM verification passed (15 prototypes projected, not an admission count) | Generic promoted/deleted-argument control: 4,096 paired KVM cases, zero differences, 3,460 results; independently accepted global |
 
 WK's `20261008T002802Z` full table records 1,056/20,965 independently
 admitted bodies and 989 closure-complete functions. The original full-load
@@ -34,6 +35,15 @@ nested `intel_cpu_type` callback return emitted a zero-sized enum. Stock
 BTF now accepts the description; independent verification still rejects
 its unbounded array access. The enum differential is a compiler control,
 not Linux-source coverage.
+
+Private argument rule raw: `results/v-lto-argument-types-20261008.tar.gz`
+(`whole-image-final.log`, `host-verified/`, `existing-final/`, `differential2/`,
+`program.o`, `final-object.sha256`, `wk-observation.json`, `rule-checks.json`,
+`abi-*-codegen.log`, `abi-verified.log`, `control-baseline*.log`,
+`entry-alloca-before.log`). Original `__perf_tp_event_target_task` and
+`ZSTD_decompressSequencesLong_bmi2` now receive the physical ABI; direct
+codegen of the raw perf extraction still fails on an unsupported instruction.
+The differential is a compiler control, not Linux-source coverage.
 
 Earlier raw: `results/v-whole-fences-20261007.tar.gz`,
 `results/v-wk-type-diagnosis-20261007.tar.gz`,
