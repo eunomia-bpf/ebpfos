@@ -13,6 +13,7 @@
 | Whole-image GS storage identity, CPU selection and scalar effects called by P's MC lifter | 35 newly lifted accesses / 29 functions, including printk, IRQ and scheduler accounting; unmapped sites 17,151 → 17,116 | WK `030431`: these 29 candidates move 0 → 3 compiled, 0 → 1 admitted; `ktimerd_should_run` closure-complete. Concurrent rules also contribute | Separate four-vCPU native/BPF KVM: 4,096 pairs × 16 values, zero mismatches; 8/16/32/64-bit reads/writes and LOCK XADD/CMPXCHG32/64; padded CPU instances; canonical stock admission |
 | Shared GS / explicit CPU-offset storage, with instance capabilities at direct callee boundaries | Whole image: 67 explicit selections / 37 functions; two CPU-argument ABIs lowered; one additional GS read (`perf_sample_event_took`) | WK `042115`: **2 newly admitted and closure-complete** (`arch_asym_cpu_priority`, `sched_set_itmt_core_prio`); both were rejected for unbounded CPU offsets in `030431` | Separate four-vCPU native/BPF KVM: 4,096 pairs × 8 values, zero mismatches; unchanged canonical native bodies; canonical stock admission; unbounded caller index rejected |
 | Unlocked GS INC/DEC/ADD/SUB, same-operation ZF/SF, coherent storage through linker metadata | Whole IR: 3,461 arithmetic sites / 1,439 functions, including `__schedule`, `vprintk_emit`, `_raw_spin_lock_irqsave`; 57 coherent objects and 83 explicit CPU selections | Pending full WK on updated L1 pin; candidate, no admission-gain claim | Separate four-vCPU native/BPF KVM: 4,096 pairs × 24 values, zero mismatches; stock matching-image admission; ordinary load/store proof, one unlocked native XADD |
+| Source-call lifetime markers for generated SysV GP varargs storage | Largest U stack cluster: 418/430 rows use this lowering (397 have ≥3 calls); exact unchanged `__add_used_map` changes stack failure → emitted BPF | Pending full WK `055751`, whose compiler includes the rule | Separate four-vCPU native/BPF KVM: 4,096 four-call pairs, zero mismatches; same object admitted on canonical stock image |
 
 - Memory rule: [compiler](../../tools/componentizer/idioms/memory_loops.cpp),
   [host controls](../../tools/componentizer/idioms/test_memory_loops.py).
@@ -108,3 +109,12 @@
   paired scheduler rows, exact image identities and KVM diagnostics.
 - Native coexistence removal is complete; [inventory](../../docs/history/2026-10-06-transitional-removal.md).
   Earlier scoped closure results remain historical, outside the WK gradient.
+
+- Stack rule raw: results/u-stack-20261008.tar.gz; same source unit and frozen
+  WK plugins, except the lifetime rule. The source body has no allocas; the old
+  lowering created 832 bytes for four call packets. The resulting BPF frame is 224 bytes. LLVM colors synchronous
+  call lifetimes without per-CPU/global scratch or an increased stack budget.
+  The SysV variadic frame and copies of its va_list cannot outlive the source
+  invocation; pointer arguments still refer to their original objects. The
+  existing ABI family control now varies scalar values and pointer pointees
+  over four calls. Whole-image admission remains the acceptance measurement.

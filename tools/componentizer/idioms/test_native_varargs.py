@@ -43,6 +43,10 @@ def main():
     assert 'store ptr' in text and 'ptrtoint' not in text
     assert 'store i32 8' in text and 'store i32 48' in text
     assert '__ebpfos_sysv_va_list' in text and 'arg:trusted' not in text and 'arg:nonnull' not in text
+    # Each source call owns a complete save area only until its callee returns.
+    # LLVM must see both ends to color the four sequential areas onto one slot.
+    assert text.count('call void @llvm.lifetime.start.p0(i64 176, ptr %va.registers') == 4
+    assert text.count('call void @llvm.lifetime.end.p0(i64 176, ptr %va.registers') == 4
     collect = text.split('define internal i64 @collect(', 1)[1].split('va.args.missing:', 1)[0]
     assert 'alloca [1 x %struct.__va_list_tag]' in collect
     run('repeat', [*opt, a.out / 'fixed.bc', '-o', a.out / 'twice.bc'])

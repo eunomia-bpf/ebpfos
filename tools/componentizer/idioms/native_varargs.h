@@ -267,6 +267,17 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
       auto *area = allocation.CreateAlloca(areaType, nullptr, "va.overflow"); area->setAlignment(Align(8));
       auto *list = allocation.CreateAlloca(state, nullptr, "va.list"); list->setAlignment(Align(8));
       IRBuilder<> builder(old); builder.SetCurrentDebugLocation(old->getDebugLoc());
+      // These are the source call's argument-save areas, not objects with
+      // function-wide lifetimes. A va_list cannot be used after its variadic
+      // invocation returns. End all three lifetimes together, so LLVM's stack
+      // coloring can reuse slots across sequential calls (and loop iterations)
+      // without sharing storage across live calls or recursive frames.
+      auto *savedBytes = builder.getInt64(layout.getTypeAllocSize(registerType));
+      auto *areaBytes = builder.getInt64(layout.getTypeAllocSize(areaType));
+      auto *listBytes = builder.getInt64(layout.getTypeAllocSize(state));
+      builder.CreateLifetimeStart(saved, savedBytes);
+      builder.CreateLifetimeStart(area, areaBytes);
+      builder.CreateLifetimeStart(list, listBytes);
       auto slotValue = [&](unsigned index) -> Value * {
         Value *value = old->getArgOperand(index);
         if (value->getType()->isPointerTy()) return value;
@@ -292,6 +303,9 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
       next->addFnAttr(Attribute::get(context, "ebpfos.varargs", "sysv-x86_64-gp6-overflow8"));
       next->setMemoryEffects(old->getMemoryEffects() | MemoryEffects::argMemOnly(ModRefInfo::Ref));
       next->copyMetadata(*old); next->takeName(old);
+      builder.CreateLifetimeEnd(list, listBytes);
+      builder.CreateLifetimeEnd(area, areaBytes);
+      builder.CreateLifetimeEnd(saved, savedBytes);
       old->replaceAllUsesWith(next); old->eraseFromParent(); ++calls;
     }
     plan.old->eraseFromParent();

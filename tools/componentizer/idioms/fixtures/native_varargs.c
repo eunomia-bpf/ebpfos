@@ -28,7 +28,16 @@ u64 collect(u64 salt, ...) {
 __attribute__((noinline))
 u64 variadic_control(u64 a, u64 b, u64 c, u64 d, u64 e) {
   u64 value = e ^ (a << 32);
-  return collect(e, (int)a, b, (int)c, d, &value, &value);
+  // Sequential calls exercise distinct source-call lifetimes. Values and
+  // pointer pointees change between calls so stale/reused packet contents
+  // cannot silently give the right answer.
+  u64 result = collect(e, (int)a, b, (int)c, d, &value, &value);
+  value ^= result;
+  result += collect(a, (int)b, c, (int)d, e, &value, &value);
+  value += result;
+  result ^= collect(b, (int)c, d, (int)e, a, &value, &value);
+  value -= result;
+  return result + collect(c, (int)d, e, (int)a, b, &value, &value);
 }
 __attribute__((section("syscall"), noinline))
 int __v_scalar_driver(struct input *p) {
