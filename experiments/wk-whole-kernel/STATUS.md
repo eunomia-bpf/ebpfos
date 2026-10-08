@@ -39,4 +39,4 @@ U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
 
-Active canonical `wk-20261008T055751Z`: all bodies attempted; **13,736/20,965 originals compiled (+468)** and **202/318 auxiliaries compiled**. Preparing loads with 6 workers (compiler/KVM 16), reusing 2,839 preparations. Compiler-only snapshot: stack limit 17 (−413), inline assembly 4,340 (−46), unimplemented opcode 348 (unchanged). Resumes keep the saved pass recipe; new compiler rules queued. Own-body/closure delta pending stock KVM (log level 2, ordinary BPF sections).
+Active canonical `wk-20261008T055751Z`: all bodies attempted; **13,736/20,965 originals compiled (+468)** and **202/318 auxiliaries compiled**. Preparing loads with 6 workers (compiler/KVM 16), reusing 5,357 preparations; image parsers share 8 host slots across batches. Compiler-only snapshot: stack limit 17 (−413), inline assembly 4,340 (−46), unimplemented opcode 348 (unchanged). Resumes keep the saved pass recipe; new compiler rules queued. Own-body/closure delta pending stock KVM (log level 2, ordinary BPF sections).
