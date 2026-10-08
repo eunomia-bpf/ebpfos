@@ -40,6 +40,8 @@ struct AssemblyMemoryEffects {
   bool unknownReads=false,unknownWrites=false;
   // Only a complete, single full-width MOV load transports a source pointer.
   std::optional<AssemblyMemoryRead> pointerRead={};
+  // A balanced flag-save pair touches temporary space below the entry RSP.
+  bool requiresNoRedZone=false;
 };
 
 // A constraint-only memory clobber orders accesses; it does not assign a
@@ -247,7 +249,7 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
   if(!decoder)return {};
   AssemblyMemoryEffects effects{false,false,{}};
   std::set<unsigned> changed;
-  bool locked=false;
+  bool locked=false,flagsOnStack=false,stackChanged=false;
   for(uint64_t offset=0;offset<bytes.size();) {
     MCInst instruction;uint64_t size=0;
     if(decoder->getInstruction(instruction,size,ArrayRef<uint8_t>(bytes).drop_front(offset),offset,nulls())
@@ -266,11 +268,30 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
       if(!assemblyMemoryWidth(opcode) || !description.mayLoad() || !description.mayStore())return {};
       locked=false;
     }
-    if(description.hasUnmodeledSideEffects() || description.isBranch() || description.isCall() ||
-       description.isReturn() || description.isTrap())return {};
-    bool reads=description.mayLoad(),writes=description.mayStore();
+    // These architectural state/order operations have no addressable data
+    // access. Keep their source instructions and LLVM ordering attributes.
+    bool stateOnly=opcode=="CLI" || opcode=="STI" || opcode=="STAC" || opcode=="CLAC" ||
+      opcode=="PAUSE" || opcode=="LFENCE" || opcode=="MFENCE" || opcode=="SFENCE";
+    bool temporaryStack=false;
+    if(flagsOnStack) {
+      if(opcode!="POP64r" || instruction.getNumOperands()!=1 ||
+         !instruction.getOperand(0).isReg())return {};
+      auto output=asm_lifter::machineRegister(registers->getName(instruction.getOperand(0).getReg()));
+      if(!output || output->bits!=64 || output->index==4)return {};
+      flagsOnStack=false;temporaryStack=true;
+    } else if(opcode=="PUSHF64") {
+      if(stackChanged)return {};
+      flagsOnStack=true;temporaryStack=true;
+    }
+    if(temporaryStack)effects.requiresNoRedZone=true;
+    if((description.hasUnmodeledSideEffects() && !stateOnly && !temporaryStack) ||
+       description.isBranch() || description.isCall() || description.isReturn() || description.isTrap())return {};
+    // LLVM also marks fences/hints as memory effects to retain ordering.
+    // Their architectural effect has no data address; do not copy that
+    // conservative marker into the callback-storage write set.
+    bool reads=!stateOnly && description.mayLoad(),writes=!stateOnly && description.mayStore();
     effects.reads|=reads;effects.writes|=writes;
-    bool attributed=false;
+    bool attributed=temporaryStack;
     unsigned width=assemblyMemoryWidth(opcode);
     if((reads || writes) && width) {
       std::optional<AssemblyMemoryAccess> access;bool ambiguous=false;
@@ -301,7 +322,11 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
     // Any definition, including a subregister or implicit definition, loses
     // the input address. Do not attribute a later access to its old value.
     auto changedRegister=[&](unsigned number) {
-      if(auto reg=asm_lifter::machineRegister(registers->getName(number)))changed.insert(reg->index);
+      if(auto reg=asm_lifter::machineRegister(registers->getName(number))) {
+        if(reg->index==4) {
+          if(!temporaryStack)stackChanged=true;
+        } else changed.insert(reg->index);
+      }
     };
     for(unsigned i=0;i<description.getNumDefs() && i<instruction.getNumOperands();++i)
       if(instruction.getOperand(i).isReg())changedRegister(instruction.getOperand(i).getReg());
@@ -310,7 +335,7 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
   }
   // A prefix in the middle of another decoded instruction is not a valid
   // patch site, even when its byte happens to equal LOCK.
-  if(locked || !lockOffsets.empty())return {};
+  if(locked || flagsOnStack || !lockOffsets.empty())return {};
   return effects;
 }
 inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffects(llvm::CallBase &call) {

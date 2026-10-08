@@ -212,6 +212,11 @@ struct IndirectAnalysis {
         asm_lifter::InlineBindings bindings;
         if(!bindings.bind(*call,*cast<InlineAsm>(call->getCalledOperand())))
           return {summary.reads,summary.writes,{}};
+        if(summary.requiresNoRedZone &&
+           (!call->getFunction()->hasFnAttribute(Attribute::NoRedZone) ||
+            call->getFunction()->hasFnAttribute(Attribute::Naked) ||
+            llvm::any_of(bindings.operands,[](auto &operand){return operand.reg=="R4";})))
+          return {summary.reads,summary.writes,{}};
         for(auto &access:summary.accesses) {
           Value *address=nullptr;bool ambiguous=false;
           for(auto &operand:bindings.operands)

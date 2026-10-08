@@ -563,6 +563,29 @@ int main(int argc,char **argv) {
   auto lockedOverrun=assemblyEffect(lockRecord+"incq 164($0)","r,~{memory},~{cc}",recordArray);
   if(lockedData.reads || lockedData.writes || !lockedCode.reads || !lockedCode.writes ||
      !lockedCrossing.reads || !lockedCrossing.writes || !lockedOverrun.reads || !lockedOverrun.writes)return 1;
+  auto stateEffect=assemblyEffect("cli; pause; lfence; sti","r,~{memory},~{cc}",recordArray);
+  if(stateEffect.reads || stateEffect.writes)return 1;
+  auto *flagsSignature=FunctionType::get(builder.getInt64Ty(),false);
+  auto saveFlags=[&]() {
+    return builder.CreateCall(InlineAsm::get(flagsSignature,"pushfq; popq $0","=r,~{memory}",true));
+  };
+  auto unsafeFlags=spans.callEffects(saveFlags());
+  if(!unsafeFlags.reads || !unsafeFlags.writes)return 1;
+  function->addFnAttr(Attribute::NoRedZone);
+  auto privateFlags=spans.callEffects(saveFlags());
+  if(privateFlags.reads || privateFlags.writes)return 1;
+  // A naked entry has no compiler-managed C frame contract.
+  function->addFnAttr(Attribute::Naked);
+  auto nakedFlags=spans.callEffects(saveFlags());function->removeFnAttr(Attribute::Naked);
+  if(!nakedFlags.reads || !nakedFlags.writes)return 1;
+  auto *stackInputSignature=FunctionType::get(builder.getInt64Ty(),{builder.getInt64Ty()},false);
+  auto *stackInput=builder.CreateCall(InlineAsm::get(stackInputSignature,
+    "pushfq; popq $0","=r,{rsp},~{memory}",true),{builder.getInt64(8)});
+  auto changedStackFlags=spans.callEffects(stackInput);
+  if(!changedStackFlags.reads || !changedStackFlags.writes)return 1;
+  auto flagsCode=assemblyEffect("pushfq; popq %rax; movq %rax, $0","=*m,~{rax},~{memory}",codeAddress);
+  auto flagsData=assemblyEffect("pushfq; popq %rax; movq %rax, $0","=*m,~{rax},~{memory}",recordArray);
+  if(!flagsCode.writes || flagsData.writes)return 1;
   auto *scalar=new GlobalVariable(*module,builder.getInt64Ty(),false,GlobalValue::ExternalLinkage,
     builder.getInt64(0),"span_scalar");
   recovered.sourceStorage[scalar]={unsigned(word),0};

@@ -1,7 +1,7 @@
 # SC call barriers, ranked against CORE.md
 
-WK 191144 graph, with CORE.md membership from WK 151701:
-**2,141 core image members / 21,462 image roots**.
+WK 191144 graph and current CORE.md membership:
+**2,142 core image members / 21,462 image roots**.
 Each count is distinct roots reaching an unresolved owner. Sets overlap;
 these are priorities, not admissions. Indirect sites use the current C++
 lowering report. Ambiguous printed fields retain separate value sites.
@@ -28,11 +28,11 @@ its unknown update destinations remain open. Core callback sets include five
 scheduling targets in `balance_callback.func` and 69 targets in
 `callback_head.func`; neither set closes yet.
 
-Raw: `results/sc-percpu-field-effects-20261008.tar.gz:priority/`: `summary.json`,
+Raw: `results/sc-machine-flag-effects-20261008.tar.gz:priority/`: `summary.json`,
 `ranked-bindings.json`, `ranked-bindings.tsv`, C++ report projections,
 `projection-inputs.json`, `project.py`, `rank-calls.py`, `report.log`.
 M2's SCC tool passes **73,710** independent root membership checks;
 337 static binding owner sets come from actual WK graph edges.
 Graph: `results/wk-20261008T191144Z/functions.tsv.gz`;
-CORE membership: `results/m2-core-wk-151701-20261008.tar.gz`.
+CORE membership: `results/m2-core-wk-191144-20261008.tar.gz`.
 No new census or canonical copy.

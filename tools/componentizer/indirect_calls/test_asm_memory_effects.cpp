@@ -16,6 +16,24 @@ int main() {
   for(StringRef text:{"","# compiler barrier\n","nop","nop; nop"}) {
     auto value=effects(text);assert(value && !value->reads && !value->writes);
   }
+  for(StringRef text:{"cli","sti","stac","clac","pause","lfence","mfence","sfence"}) {
+    auto value=effects(text);assert(value && !value->reads && !value->writes && !value->requiresNoRedZone);
+  }
+  auto flags=effects("pushfq; popq %rax");
+  assert(flags && flags->reads && flags->writes && flags->requiresNoRedZone &&
+    !flags->unknownReads && !flags->unknownWrites && flags->accesses.empty());
+  auto flagsTwice=effects("pushfq; popq %rax; pushfq; popq %rbx");
+  assert(flagsTwice && flagsTwice->requiresNoRedZone && !flagsTwice->unknownWrites);
+  for(StringRef text:{"pushfq","pushfq; popq %rsp",
+      "pushfq; nop; popq %rax","pushfq; pushfq; popq %rax; popq %rbx",
+      "addq $$8, %rsp; pushfq; popq %rax","movq %rax, %rsp; pushfq; popq %rbx",
+      "pushfq; popq (%rax)","pushfq; popq %rax; callq target"})
+    assert(!effects(text));
+  for(StringRef text:{"pushfw; popw %ax","pushq %rax; popfq","popq %rax"}) {
+    auto value=effects(text);assert(!value || value->unknownReads || value->unknownWrites);
+  }
+  auto flagsAndWrite=effects("cli; movq %rax, (%rbx); sti");
+  assert(flagsAndWrite && flagsAndWrite->writes && !flagsAndWrite->requiresNoRedZone);
   auto read=effects("movq (%rax), %rbx","~{rbx},~{memory}");
   assert(read && read->reads && !read->writes && read->pointerRead && read->pointerRead->resultBank==3);
   auto changedRead=effects("movq (%rax), %rbx; addq $$8, %rbx","~{rbx},~{memory},~{cc}");
