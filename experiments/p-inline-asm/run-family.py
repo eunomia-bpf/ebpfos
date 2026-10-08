@@ -209,7 +209,7 @@ try:
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='sha256':
         summary=json.loads((out/'summary.json').read_text())
-        summary['observables']='SHA message and two-round arithmetic, aliased operands, legacy upper-lane preservation, comparison flags, unaligned operands, full output bytes and unchanged inputs; one instruction-family representative, not full kernel transforms'
+        summary['observables']='SHA message and two-round arithmetic, explicit source/destination aliases with implicit XMM0, legacy upper-lane preservation, comparison flags, unaligned operands, full output bytes and unchanged inputs; one instruction-family representative, not full kernel transforms'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='avx2':
         summary=json.loads((out/'summary.json').read_text())

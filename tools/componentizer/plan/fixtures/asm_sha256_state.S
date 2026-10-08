@@ -19,6 +19,11 @@ sha256_state:
  sha256msg2 %xmm1,%xmm1
  sha256rnds2 %xmm1,%xmm1
 .Lstore:
+ /* Both explicit operands can alias the implicit XMM0 message. The second
+  * round writes XMM0; copy its low result without changing YMM1's upper half. */
+ sha256rnds2 %xmm0,%xmm1
+ sha256rnds2 %xmm1,%xmm0
+ movdqa %xmm0,%xmm1
  vmovdqu %ymm1,(%rcx)
  movl $1,%eax
  jb .Ldone
