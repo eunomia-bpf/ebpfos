@@ -1,52 +1,46 @@
-# Common core — 2026-10-07
+# Common core — 2026-10-08
 
-**The shared locking/scheduling/printk/allocation cycle has a minimal known
-dependency closure of1,925 nodes:1,821 image functions plus104 binding/helper
-nodes. Every member is reached by13,672/21,462 image roots (63.70%).** This is a priority set, not an admitted set.
+**WK's current preparation graph has a minimal lock-dependent set of 2,222
+nodes: 2,118 image functions and 104 other nodes. Every member is reached by
+13,674/21,462 image roots (63.71%).** This is a dependency priority, not admission.
 
-Canonical `/workspaces/canonical/20261006-2d3e88d9f/`, original LLVM18.1.3 IR;
-use the existing structured graph with recorded typed binding alternatives and
-11 lifted assembly definitions. No IR/BTF/image copy or new census pass.
-Each root counts once (including itself), across cycles and repeated paths.
-Unknown calls can enlarge these sets; possible target alternatives are retained.
+Input: `results/wk-20261007T223250Z/functions.tsv.gz` (21,007 prepared bodies).
+Canonical LLVM 18.1.3 IR stays at `/workspaces/canonical/20261006-2d3e88d9f/`.
+Saved image membership supplies 21,462 roots, including bodies absent from WK.
+Each root counts once, including itself, through cycles and repeated paths.
+No new census or IR/BTF/image copy.
 
-| Core function / group | Known image closures reaching it | Original direct graph |
-| --- | ---: | ---: |
-| `native_sched_clock` | 13,971 (65.10%) | 11,342 |
-| `sched_clock` | 13,949 | 11,283 |
-| `strcmp` | 13,796 | 9,011 |
-| `strlen` | 13,778 | 11,722 |
-| `xas_start` / `xas_load` | 13,739 / 13,736 | 8,726 / 8,723 |
-| `_raw_spin_unlock` / `_raw_spin_unlock_irqrestore` | 13,684 / 13,678 | 11,484 / 11,533 |
-| `_raw_spin_lock` / `_raw_spin_lock_irqsave` | 13,672 each | 11,480 / 11,530 |
-| `schedule` / `__schedule` | 13,672 each | 8,639 each |
-| `_printk` / `vprintk_emit` | 13,672 each | 10,976 each |
-| `__kmalloc_noprof` / `kmem_cache_alloc_noprof` | 13,672 each | 8,639 each |
+| Function / group | Known image closures reaching it |
+| --- | ---: |
+| `native_sched_clock` | 13,973 (65.11%) |
+| `sched_clock` | 13,951 |
+| `strcmp` / `strlen` | 13,798 / 13,780 |
+| `xas_start` / `xas_load` | 13,741 / 13,738 |
+| `bpf_trace_run2` / `bpf_trace_run1` | 13,734 / 13,733 |
+| `_raw_spin_unlock` / `_raw_spin_unlock_irqrestore` | 13,686 / 13,680 |
+| `_raw_spin_lock` / `_raw_spin_lock_irqsave` | 13,674 each |
+| `schedule` / `__schedule` | 13,674 each |
+| `_printk` / `vprintk_emit` | 13,674 each |
+| `__kmalloc_noprof` / `kmem_cache_alloc_noprof` | 13,674 each |
 
-The last four families lie in the same1,275-node strongly connected component:
-no member can have a closed known dependency graph without the others.
-Its transitive dependencies give the1,925-node core above; this is the minimal
-set closed under the **recorded** edges containing that cycle. Exactly1,821
-image functions have majority (>50%) reach, and these are the core's image
-members. A single high-ranked leaf already reaches a majority; that does not
-make one compiler fix sufficient to admit those callers.
+The last four families share a 1,178-function dependency cycle. Closing its
+recorded dependencies requires the whole 2,222-node set. Its 2,118 image members
+are exactly the image functions with majority (>50%) reach. A highly reached
+leaf alone is insufficient to admit callers with other rejected dependencies.
 
-**Open obligations:**469 core nodes have unresolved indirect sites,1,165 have
-opaque assembly sites, and `copy_mc_enhanced_fast_string`/`__switch_to_asm`
-have declaration-only bodies; these overlap.
-The100 compiler binding nodes retain target-set obligations. Reach is static
-and may overapproximate callbacks; missing targets/assembly can undercount.
-It is neither BusyBox call frequency nor a count of newly admitted callers.
-WK's individual stock verdicts and closure conjunction will determine gains.
+**Open obligations:** 550 core bodies have unresolved indirect sites and 1,177
+have recorded assembly sites (overlapping). Of the core nodes, 102 lack bodies
+in WK's graph, including binding entries and `copy_mc_enhanced_fast_string` /
+`__switch_to_asm`; no historical binding targets are injected. Assembly-site
+presence is not a lowering failure. Missing targets can enlarge the closure.
+These counts are neither BusyBox call frequency nor predicted admission gains.
 
-Raw: `results/m2-core-20261007.tar.gz` contains `ranked-functions.tsv`
-(all21,900 named nodes, sorted by reach), `majority-core.tsv`, `common-core.tsv`,
-`summary.json` (cycle members), accounting checks and the report script.
-The script reads graphs directly from `results/m2-linear-sha-round-20261007.tar.gz`;
-that archive retains the original C++ census outputs and graph scope.
-SCC bitset counts agree with independent traversal of31 real roots and controls
-for cycles, duplicate paths, unavailable roots and outside targets.
+Raw: `results/m2-core-wk-20261008.tar.gz`: full `ranked-functions.tsv` (21,828
+names), `majority-core.tsv`, `common-core.tsv`, summary and report script.
+SCC bitsets agree with independent traversal of 31 actual image roots.
+The older alternative-binding ranking remains in `results/m2-core-20261007.tar.gz`;
+graph changes do not establish compiler progress.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | ---: | --- |
-| Measurement only; no compiler change | 0 | None required; no execution claimed |
+| Current WK graph ranking; no compiler change | 0 | Report traversal checks; no execution claimed |

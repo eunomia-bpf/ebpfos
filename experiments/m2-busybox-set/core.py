@@ -3,6 +3,8 @@
 import argparse
 from collections import Counter, deque
 import csv
+import gzip
+import io
 import hashlib
 import json
 from pathlib import Path
@@ -84,12 +86,24 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--archive', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--wk-run', type=Path, help='rank the saved WK preparation graph instead of the older compiled graph')
     args = p.parse_args(); args.out.mkdir(parents=True, exist_ok=True)
     prefix = args.archive.name.removesuffix('.tar.gz') + '/'
     original, roots, original_hash = read_graph(args.archive, prefix+'census.json')
     original_masks, _ = reachability(original, roots)
-    graph, current_roots, graph_hash = read_graph(args.archive, prefix+'compiled-census.json')
-    assert roots == current_roots
+    if args.wk_run:
+        graph_path = args.wk_run/'functions.tsv.gz'
+        graph_data = gzip.decompress(graph_path.read_bytes())
+        records = list(csv.DictReader(io.StringIO(graph_data.decode()), delimiter='\t'))
+        graph = {r['function']: dict(function=r['function'],
+                    callees=list(filter(None, r['callees'].split(','))), declaration=False,
+                    indirect_sites=int(r['indirect']), assembly_sites=int(r['assembly']),
+                    compiler_generated=r['function'].startswith('__ebpfos_')) for r in records}
+        assert len(graph) == len(records)
+        graph_hash = hashlib.sha256(graph_data).hexdigest()
+    else:
+        graph, current_roots, graph_hash = read_graph(args.archive, prefix+'compiled-census.json')
+        assert roots == current_roots
     masks, components = reachability(graph, roots)
     # Independent traversal checks cyclic, missing-body and open-target roots
     # from the real graph; these checks grant no verifier outcome.
@@ -138,14 +152,17 @@ def main():
     assert all(masks[n] & masks['_raw_spin_lock'] == masks['_raw_spin_lock'] for n in common_nodes)
     summary = {'common_core': core_info, 'image_functions': len(roots), 'graph_nodes': len(graph), 'ranked_nodes': len(rows),
                'graph_archive': str(args.archive), 'original_graph_member': prefix+'census.json',
-               'compiled_graph_member': prefix+'compiled-census.json',
+               'compiled_graph_member': None if args.wk_run else prefix+'compiled-census.json',
+               'wk_graph': str(graph_path) if args.wk_run else None,
                'original_graph_sha256': original_hash, 'compiled_graph_sha256': graph_hash,
                'majority_core_functions': len(core), 'scc_count': len(components),
                'maximum_reach_scc': {'size': len(representative[0]), 'root_closures': masks[representative[0][0]].bit_count(),
                                      'members': representative[0]},
                'real_graph_brute_force_check_roots': samples,
                'top_functions': rows[:20],
-               'scope': 'Known compiler edges including every recorded binding alternative; open indirect/assembly/missing bodies remain incomplete. No dynamic call rate or admission inferred.'}
+               'scope': ('Recorded WK preparation edges; absent binding bodies remain external and no historical targets are injected. '
+                         if args.wk_run else 'Known compiler edges including every recorded binding alternative; ')
+                        + 'Open indirect/assembly/missing bodies remain incomplete. No dynamic call rate or admission inferred.'}
     (args.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps({k:v for k,v in summary.items() if k not in ['maximum_reach_scc','top_functions','common_core']}),flush=True)
     print(json.dumps(rows[:12]),flush=True)
