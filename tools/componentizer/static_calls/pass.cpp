@@ -66,15 +66,18 @@ struct Binding {
   std::vector<std::pair<CallBase *,unsigned>> registrations;
 };
 bool sameType(ebpfos::BTF &,unsigned,unsigned,std::set<std::pair<unsigned,unsigned>> &);
+bool abiType(ebpfos::BTF &,Type *,unsigned);
 struct Analysis {
   Module &m;
   ebpfos::BTF btf;
+  std::string btfPath;
   bool recordFlows;
   unsigned sourceParameterKind=~0U;
   std::map<GlobalVariable *,Binding> bindings;
   std::map<Function *,Binding *> trampolines;
   std::map<Function *,std::vector<CallBase *>> callers;
   std::map<Function *,unsigned> prototypes;
+  std::unique_ptr<ImageTypes> sourceTypes;
   std::map<Value *,Flow> flows;
   DenseMap<GlobalVariable *,Address> sourceStorage;
   std::map<Value *,unsigned> objectAssumptions;
@@ -97,7 +100,7 @@ struct Analysis {
   };
   std::map<GlobalVariable *,CallbackTable> callbackTables;
   json::Array unassociated,registrationEffects;
-  explicit Analysis(Module &mod,const char *path,bool records=true):m(mod),btf(path),recordFlows(records) {
+  explicit Analysis(Module &mod,const char *path,bool records=true):m(mod),btf(path),btfPath(path),recordFlows(records) {
     if(!btf.data)report_fatal_error(Twine(btf.error));
     ImageTypes storage(path,mod.getDataLayout());
     sourceStorageRoots(mod,storage,sourceStorage,true);
@@ -239,9 +242,27 @@ struct Analysis {
   }
   unsigned prototype(Function *f) {
     auto cached=prototypes.find(f);if(cached!=prototypes.end())return cached->second;
+    // A specialization's parameter map indexes its original source contract,
+    // even after its physical debug signature loses the bound inputs.
+    if(auto origin=f->getFnAttribute("ebpfos.specialization.source");origin.isStringAttribute())
+      if(auto *definition=m.getFunction(origin.getValueAsString());definition && definition!=f)
+        return prototypes[f]=prototype(definition);
     auto ids=btf.find(BTF_KIND_FUNC,f->getName());
     if(ids.empty() && f->getSubprogram())ids=btf.find(BTF_KIND_FUNC,f->getSubprogram()->getName());
-    if(ids.empty())return prototypes[f]=0;
+    if(ids.empty()) {
+      // Native optimization can remove a FUNC while linked IR still has its
+      // definition. Recover that definition's complete source contract from
+      // an existing BTF type graph; this never supplies additional callees.
+      auto *scope=f->getSubprogram();auto *signature=scope ? scope->getType() : nullptr;
+      if(f->isDeclaration() || f->isVarArg() || !signature)return prototypes[f]=0;
+      if(!sourceTypes)sourceTypes=std::make_unique<ImageTypes>(btfPath.c_str(),m.getDataLayout());
+      unsigned id=sourceTypes->fromDebug(signature);auto *proto=btf.type(id);
+      if(!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=f->arg_size() ||
+         !abiType(btf,f->getReturnType(),proto->type))return prototypes[f]=0;
+      for(auto &argument:f->args())
+        if(!abiType(btf,argument.getType(),btf_params(proto)[argument.getArgNo()].type))return prototypes[f]=0;
+      return prototypes[f]=id;
+    }
     unsigned type=btf.strip(btf.type(ids[0])->type);
     // Optimized clones can leave multiple FUNC records with the same source
     // spelling. Accept them only when their source contracts agree.

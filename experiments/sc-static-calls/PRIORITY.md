@@ -33,6 +33,10 @@ are not a closed target set. The two remaining calls in each specialized CPU
 callback variant are these `smp_ops` IPI methods; the previous SC report
 incorrectly called them tracepoint calls.
 
+WK's newly completed 042115 run still ranks the APIC read binding first among
+SC's missing callees: **8,333 compiled functions blocked**. The root counts
+above continue to use CORE.md's 030431 graph; these are different measures.
+
 The source-view rule now attributes `__wake_up_common:28` to
 `wait_queue_entry.func` (11 observed stored targets), and scheduling's list
 callbacks to `balance_callback.func` (one target). These sets still have open

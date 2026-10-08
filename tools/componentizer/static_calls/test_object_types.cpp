@@ -74,5 +74,36 @@ int main(int argc,char **argv) {
     const auto &layout=module->getDataLayout();
     if(layout.getTypeAllocSize(add->getValueType())!=layout.getTypeAllocSize(unrelated->getValueType()))return 1;
   }
+  // A definition can survive in linked IR after native optimization removes
+  // its FUNC record. Its source graph must still match an existing prototype.
+  auto *target=module->getFunction("target_add");if(!target || !target->getSubprogram())return 2;
+  auto create=[&](StringRef name,FunctionType *type) {
+    auto *definition=Function::Create(type,GlobalValue::InternalLinkage,name,*module);
+    auto *old=target->getSubprogram();
+    auto *description=DISubprogram::getDistinct(context,old->getScope(),name,name,old->getFile(),old->getLine(),
+      old->getType(),old->getScopeLine(),old->getContainingType(),old->getVirtualIndex(),old->getThisAdjustment(),
+      old->getFlags(),old->getSPFlags() | DISubprogram::SPFlagLocalToUnit,old->getUnit(),
+      old->getTemplateParams(),old->getDeclaration(),nullptr,old->getThrownTypes(),old->getAnnotations(),
+      old->getTargetFuncName());
+    definition->setSubprogram(description);
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",definition));
+    builder.CreateRet(Constant::getNullValue(type->getReturnType()));
+    return definition;
+  };
+  auto *defined=create("definition_without_native_func",target->getFunctionType());
+  auto *drift=create("definition_with_changed_abi",FunctionType::get(target->getReturnType(),
+    {PointerType::get(context,0)},false));
+  Analysis recovered(*module,argv[2],false);
+  std::set<std::pair<unsigned,unsigned>> checked;
+  if(!recovered.prototype(defined) || !sameType(recovered.btf,recovered.prototype(defined),
+       recovered.prototype(target),checked) || recovered.prototype(drift))return 1;
+  ValueToValueMapTy arguments;arguments[defined->getArg(0)]=ConstantInt::get(Type::getInt64Ty(context),0);
+  auto *variant=CloneFunction(defined,arguments);
+  variant->setName("reduced_definition_without_native_func");
+  variant->addFnAttr("ebpfos.specialization.source",defined->getName());
+  component_link::normalizePrivateParameters(*variant);
+  if(variant->arg_size() || recovered.prototype(variant)!=recovered.prototype(defined))return 1;
+  if(verifyModule(*module,&errs()))return 1;
   outs()<<"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass\n";
+  outs()<<"Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass\n";
 }
