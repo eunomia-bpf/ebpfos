@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Replace wholly unused excess pointer inputs with zero scalar arguments before packing; retain logical source types, caller operand effects and musttail prototypes | Pending next WK full run; `ftrace_cpudump_callback` and `irq_domain_xlate_onecell` now emit BPF through WK's compiler stages. Preparation retains native executable bytes | Existing argument control: 4,096 paired native/eBPF KVM cases, zero differences across six words; global independently accepted. Previous compiler reproduces stack-argument failures; linker still rejects different source pointer records for ignored arguments |
 | Pass numeric-only excess pointer arguments as their scalar address values; retain source pointer types across extracted declarations and ordinary scalar packing | Pending next WK full run; core `__bpf_trace_devres` now emits BPF with one original pointer, three scalar registers and two scalar slots. Preparation retains its native executable bytes | Existing address-argument control: 4,096 paired native/eBPF KVM cases, zero differences; global independently accepted. Previous compiler reproduces stack-argument codegen failure; linker still rejects different source pointer records |
 | Describe private LTO argument promotion/removal before whole-image extraction exports each body; retain source-sized scalar types and existing pointer identities | Pending next WK full run; core `__perf_tp_event_target_task` now emits BPF with four pointer registers and two scalar slots. Preparation leaves its executable instructions and physical source signature unchanged | Existing promoted-argument control: 4,096 paired native/eBPF KVM cases, zero differences; promoted global independently accepted. Unprepared control reproduces the stack-argument codegen failure |
 | Describe source enclosing-record suffixes as required writable bytes; retain scalar accesses and check nested reads through word readers. Size WK test inputs from the compiled contract | Pending next WK full run; core `min_vruntime_cb_rotate` gains two 240-byte suffixes, preserves all ten store operations and its source signature. WK `191144` still rejects its old 24-byte member view | Existing enclosing-record control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 each writing/inactive and NULL/live child paths. Global independently accepted; previous compiler reproduces nullable-memory rejection |
@@ -469,6 +470,13 @@ Address-argument raw: `results/v-register-addresses-20261008.tar.gz`
 JSON and whole-image logs).
 Four argument descriptions in whole-image preparation are not admissions;
 LLVM verification passes. Core execution/admission is unmeasured.
+
+Unused-argument raw: `results/v-unused-pointer-args-20261008.tar.gz`
+(`host-final-complete/`, `existing-complete/`, `promoted-final/`,
+`differential-verified/`, core/baseline logs and objects, whole-image preparation
+and verification logs, coverage/observation JSON, snapshots and compiler patch).
+Preparation adds 44 argument descriptions, not admissions; LLVM verification
+passes. Trace/IRQ execution and WK admission delta remain unmeasured.
 
 Earlier raw: `results/v-whole-fences-20261007.tar.gz`,
 `results/v-wk-type-diagnosis-20261007.tar.gz`,

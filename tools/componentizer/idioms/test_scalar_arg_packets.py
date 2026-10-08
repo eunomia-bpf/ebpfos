@@ -87,6 +87,10 @@ def main():
                              if line.startswith('define') and '@five_addresses(' in line)
     assert address_prototype.count('ptr ') == 2
     assert 'ebpfos.source.value-abi' in text and '__ebpfos_address_bits' in text
+    unused_prototype = next(line for line in text.splitlines()
+                            if line.startswith('define') and '@six_with_unused(' in line)
+    assert unused_prototype.count('ptr ') == 3 and unused_prototype.count(',') == 4
+    assert '__ebpfos_unused_argument' in text
     run('pointer-repeat', [*opt, pointer_fixed, '-o', a.out / 'pointers-twice.bc'])
     assert pointer_fixed.read_bytes() == (a.out / 'pointers-twice.bc').read_bytes()
     run('pointer-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', pointer_fixed,

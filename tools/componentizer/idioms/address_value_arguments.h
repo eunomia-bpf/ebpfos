@@ -7,7 +7,8 @@
 namespace ebpfos {
 // An explicit integral-pointer observation needs the pointer's bits, not a
 // pointer register. Recover that physical value ABI before argument packing.
-// Every executable pointer use must already be ptrtoint; memory operations,
+// Executable uses must already be ptrtoint, or the input is entirely unused.
+// Unused inputs become zero words, never pointer bits. Memory operations,
 // pointer forwarding/returns and escaped callable interfaces remain unchanged.
 inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOnly = false) {
   using namespace llvm;
@@ -21,6 +22,11 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         old->hasFnAttribute(Attribute::Naked) || old->hasFnAttribute(Attribute::AllocSize)) continue;
     auto *result = old->getReturnType();
     if (!result->isVoidTy() && (!result->isIntegerTy() || result->getIntegerBitWidth() > 64)) continue;
+    // A musttail site constrains its enclosing callable's prototype too.
+    if (llvm::any_of(instructions(*old), [](Instruction &instruction) {
+          auto *call = dyn_cast<CallBase>(&instruction);
+          return call && call->isMustTailCall();
+        })) continue;
     unsigned pointers = 0;
     for (Argument &argument : old->args()) pointers += argument.getType()->isPointerTy();
     if (pointers <= 4) continue;
@@ -37,18 +43,26 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     }
     if (unsupported && !describeOnly) continue;
     SmallVector<unsigned, 8> selected;
+    SmallVector<unsigned, 8> discarded;
     auto signature = scope->getType()->getTypeArray();
     for (Argument &argument : old->args()) {
       if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()) continue;
       bool eligible = true, observed = false;
+      bool unused = llvm::all_of(argument.users(), [](User *user) {
+        return isa<DbgVariableIntrinsic>(user);
+      });
       auto descriptor = old->getAttributes().getParamAttr(argument.getArgNo(), "ebpfos.address.value");
-      bool described = descriptor.isStringAttribute() && descriptor.getValueAsString() == "i64";
+      bool discard = descriptor.isStringAttribute() && descriptor.getValueAsString() == "unused";
+      bool described = descriptor.isStringAttribute() &&
+          (descriptor.getValueAsString() == "i64" || discard);
       if (old->isDeclaration() && !described) continue;
+      if (old->isDeclaration()) unused = discard;
       // Pointer promises and special ABI slots cannot become scalar promises.
       // Keep only noundef on the new integer; readonly/nocapture describe the
       // original pointer's unused memory capability and do not affect its bits.
-      auto ordinary = [](AttributeSet attributes) {
-        return llvm::all_of(attributes, [](Attribute attribute) {
+      // Nonnull is likewise irrelevant when the pointer itself is unused.
+      auto ordinary = [&](AttributeSet attributes) {
+        return llvm::all_of(attributes, [&](Attribute attribute) {
           if (attribute.isStringAttribute())
             return attribute.getKindAsString() == "ebpfos.btf.pointee" ||
                 attribute.getKindAsString() == "ebpfos.address.value";
@@ -56,7 +70,8 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
               (attribute.getKindAsEnum() == Attribute::NoUndef ||
                attribute.getKindAsEnum() == Attribute::ReadOnly ||
                attribute.getKindAsEnum() == Attribute::ReadNone ||
-               attribute.getKindAsEnum() == Attribute::NoCapture);
+               attribute.getKindAsEnum() == Attribute::NoCapture ||
+               (unused && attribute.getKindAsEnum() == Attribute::NonNull));
         });
       };
       eligible &= ordinary(old->getAttributes().getParamAttrs(argument.getArgNo()));
@@ -75,9 +90,20 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       eligible &= pointer && pointer->getTag() == dwarf::DW_TAG_pointer_type &&
           pointer->getSizeInBits() == 64 && pointer->getAnnotations().empty();
       auto inspect = [&](DILocalVariable *variable) {
-        if (variable->getScope() == scope && variable->getArg() == argument.getArgNo() + 1)
-          eligible &= variable->getType() == signature[argument.getArgNo() + 1] &&
-              variable->getAnnotations().empty();
+        if (variable->getScope() != scope || variable->getArg() != argument.getArgNo() + 1) return;
+        eligible &= variable->getType() == signature[argument.getArgNo() + 1];
+        auto *annotations = variable->getAnnotations().get();
+        if (!annotations) return;
+        for (const MDOperand &metadata : annotations->operands()) {
+          auto *annotation = dyn_cast_or_null<MDNode>(metadata.get());
+          auto *kind = annotation && annotation->getNumOperands() == 2 ?
+              dyn_cast<MDString>(annotation->getOperand(0)) : nullptr;
+          auto *value = kind ? dyn_cast<MDString>(annotation->getOperand(1)) : nullptr;
+          // Type recovery gives unused formals zero-extent untrusted memory.
+          // Dropping this unused capability cannot authorize a memory access.
+          eligible &= unused && kind && value && kind->getString() == "btf_decl_tag" &&
+              value->getString() == "arg:untrusted";
+        }
       };
       for (DINode *node : scope->getRetainedNodes())
         if (auto *variable = dyn_cast<DILocalVariable>(node)) inspect(variable);
@@ -88,9 +114,14 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
             conversion->getType()->getIntegerBitWidth() <= 64;
         observed |= conversion != nullptr;
       }
-      for (Instruction &instruction : instructions(*old))
+      for (Instruction &instruction : instructions(*old)) {
+        if (auto *value = dyn_cast<DbgVariableIntrinsic>(&instruction)) inspect(value->getVariable());
         for (DPValue &value : instruction.getDbgValueRange()) inspect(value.getVariable());
-      if (eligible && (observed || (old->isDeclaration() && described))) selected.push_back(argument.getArgNo());
+      }
+      if (eligible && (unused || observed || (old->isDeclaration() && described))) {
+        selected.push_back(argument.getArgNo());
+        if (unused) discarded.push_back(argument.getArgNo());
+      }
     }
     if (selected.empty() || pointers - selected.size() > 4) continue;
     if (describeOnly) {
@@ -98,7 +129,8 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       // Carry the proven value requirement through extraction; each real
       // body is checked again, and declarations use that same physical ABI.
       for (unsigned index : selected) old->addParamAttr(index,
-          Attribute::get(module.getContext(), "ebpfos.address.value", "i64"));
+          Attribute::get(module.getContext(), "ebpfos.address.value",
+              is_contained(discarded, index) ? "unused" : "i64"));
       if (!old->getMetadata("ebpfos.source.value-abi"))
         old->setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {scope->getType()}));
       changed += selected.size(); continue;
@@ -137,6 +169,10 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         conversion->eraseFromParent();
       }
       if (old->isDeclaration()) continue;
+      if (is_contained(discarded, argument.getArgNo())) {
+        argument.replaceAllUsesWith(UndefValue::get(argument.getType()));
+        continue;
+      }
       // Only source debug observations remain. Keep their logical pointer
       // value through a debug-only round trip, removed by ordinary DCE.
       IRBuilder<> builder(&*next->getEntryBlock().getFirstInsertionPt());
@@ -145,8 +181,11 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     next->setSubprogram(scope); old->setSubprogram(nullptr);
     DIBuilder debug(module, true);
     auto *word = debug.createBasicType("__ebpfos_address_bits", 64, dwarf::DW_ATE_unsigned);
+    auto *unusedWord = discarded.empty() ? word :
+        debug.createBasicType("__ebpfos_unused_argument", 64, dwarf::DW_ATE_unsigned);
     SmallVector<Metadata *, 8> description(signature.begin(), signature.end());
-    for (unsigned index : selected) description[index + 1] = word;
+    for (unsigned index : selected)
+      description[index + 1] = is_contained(discarded, index) ? unusedWord : word;
     if (next->isDeclaration()) {
       next->setSubprogram(DISubprogram::get(module.getContext(), scope->getScope(),
           scope->getName(), scope->getLinkageName(), scope->getFile(), scope->getLine(),
@@ -170,7 +209,8 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     SmallVector<Metadata *, 8> retained;
     for (DINode *node : scope->getRetainedNodes()) retained.push_back(isa<DILocalVariable>(node) ? local(cast<DILocalVariable>(node)) : node);
     for (unsigned index : selected) retained.push_back(debug.createParameterVariable(scope,
-        "address_bits" + std::to_string(index), index + 1, scope->getFile(), scope->getLine(), word, false));
+        "address_bits" + std::to_string(index), index + 1, scope->getFile(), scope->getLine(),
+        cast<DIType>(description[index + 1]), false));
     for (Instruction &instruction : instructions(*next)) {
       if (auto *value = dyn_cast<DbgVariableIntrinsic>(&instruction)) value->setVariable(local(value->getVariable()));
       for (DPValue &value : instruction.getDbgValueRange()) value.setVariable(local(value.getVariable()));
@@ -182,15 +222,20 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     for (CallInst *call : callers) {
       IRBuilder<> builder(call); builder.SetCurrentDebugLocation(call->getDebugLoc());
       SmallVector<Value *, 8> values;
-      for (unsigned index = 0; index < call->arg_size(); ++index)
-        values.push_back(is_contained(selected, index) ? builder.CreatePtrToInt(call->getArgOperand(index), builder.getInt64Ty()) : call->getArgOperand(index));
+      for (unsigned index = 0; index < call->arg_size(); ++index) {
+        Value *value = call->getArgOperand(index);
+        if (is_contained(discarded, index)) value = builder.getInt64(0);
+        else if (is_contained(selected, index)) value = builder.CreatePtrToInt(value, builder.getInt64Ty());
+        values.push_back(value);
+      }
       auto *replacement = builder.CreateCall(next, values);
       replacement->setCallingConv(call->getCallingConv());
       replacement->setAttributes(reducedAttributes(call->getAttributes()));
       replacement->copyMetadata(*call); replacement->takeName(call);
       call->replaceAllUsesWith(replacement); call->eraseFromParent();
     }
-    errs() << "ADDRESS_VALUE_ARGUMENTS " << next->getName() << " arguments=" << selected.size() << '\n';
+    errs() << "ADDRESS_VALUE_ARGUMENTS " << next->getName() << " arguments=" << selected.size()
+           << " unused=" << discarded.size() << '\n';
     changed += selected.size(); old->eraseFromParent();
   }
   return changed;

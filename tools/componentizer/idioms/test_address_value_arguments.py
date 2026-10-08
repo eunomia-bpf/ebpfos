@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numeric-only address arguments and extracted logical ABI; WK owns admission."""
+"""Numeric-only/unused pointer arguments and extracted ABI; WK owns admission."""
 import argparse
 import csv
 import json
@@ -49,7 +49,9 @@ EXTRA
 !9 = !{!"btf_decl_tag", !"arg:untrusted"}
 !14 = !DILocation(line: 1, column: 1, scope: !4)
 '''.replace('FIRST', attributes).replace('FN', '')
-            .replace('BODY', '\n'.join(line + ', !dbg !14' for line in body.splitlines()))
+            .replace('BODY', '\n'.join(line + ', !dbg !14' for line in
+                ('%keep_b = load volatile i64, ptr %b\n %keep_c = load volatile i64, ptr %c\n'
+                 ' %keep_d = load volatile i64, ptr %d\n %keep_e = load volatile i64, ptr %e\n' + body).splitlines()))
             .replace('EXTRA', extra).replace('SIGNATURE', signature or '!3, !3, !3, !3, !3, !2')
             .replace('ANNOTATION', tag))
         return p
@@ -59,6 +61,27 @@ EXTRA
         ('word', plain, '', '', None, '', True),
         ('narrow', '%x = ptrtoint ptr %a to i8\n %z = zext i8 %x to i64\n ret i64 %z', '', '', None, '', True),
         ('observe-call', '%x = ptrtoint ptr %a to i64\n %r = call i64 @observer(i64 %x)\n ret i64 %r', 'declare i64 @observer(i64)', '', None, '', True),
+        ('unused', 'ret i64 %n', '', '', None, '', True),
+        ('unused-nonnull', 'ret i64 %n', '', 'nonnull', None, '', True),
+        ('unused-local-tag', 'call void @llvm.dbg.value(metadata ptr %a, metadata !10, metadata !DIExpression())\n ret i64 %n', '''
+declare void @llvm.dbg.value(metadata, metadata, metadata)
+!10 = !DILocalVariable(name: "a", arg: 1, scope: !4, file: !1, line: 1, type: !3, annotations: !7)
+''', '', None, '', True),
+        ('observed-local-tag', 'call void @llvm.dbg.value(metadata ptr %a, metadata !10, metadata !DIExpression())\n' + plain, '''
+declare void @llvm.dbg.value(metadata, metadata, metadata)
+!10 = !DILocalVariable(name: "a", arg: 1, scope: !4, file: !1, line: 1, type: !3, annotations: !7)
+''', '', None, '', False),
+        ('unused-escaped', 'ret i64 %n', '@held = global ptr @root', '', None, '', False),
+        ('unused-musttail', '%r = musttail call i64 @tail_target(ptr null, ptr %b, ptr %c, ptr %d, ptr %e, i64 %n)\n ret i64 %r',
+         'declare i64 @tail_target(ptr, ptr, ptr, ptr, ptr, i64)', '', None, '', False),
+        ('unused-call', 'ret i64 %n', '''
+declare ptr @effect()
+define i64 @caller(i64 %n, ptr %memory) {
+ %p = call ptr @effect()
+ %r = call i64 @root(ptr nonnull %p, ptr %memory, ptr %memory, ptr %memory, ptr %memory, i64 %n)
+ ret i64 %r
+}
+''', '', None, '', True),
         ('load', '%x = load i64, ptr %a\n ret i64 %x', '', '', None, '', False),
         ('store', 'store i64 %n, ptr %a\n ret i64 %n', '', '', None, '', False),
         ('forward', '%x = call i64 @observer(ptr %a)\n ret i64 %x', 'declare i64 @observer(ptr)', '', None, '', False),
@@ -78,12 +101,16 @@ EXTRA
         output = a.out / (name + '.bc')
         run(name, [*opt, p, '-o', output])
         text = run(name + '-ir', ['llvm-dis-18', output, '-o', '-'])
-        assert ('__ebpfos_address_bits' in text) == expected, name
+        assert ('__ebpfos_address_bits' in text or '__ebpfos_unused_argument' in text) == expected, name
         if expected:
             assert 'ebpfos.source.value-abi' in text
             run(name + '-repeat', [*opt, output, '-o', a.out / (name + '-twice.bc')])
             twice = run(name + '-twice-ir', ['llvm-dis-18', a.out / (name + '-twice.bc'), '-o', '-'])
             assert text.splitlines()[1:] == twice.splitlines()[1:]
+            if name.startswith('unused'):
+                assert '__ebpfos_unused_argument' in text and 'ptrtoint' not in text
+            if name == 'unused-call':
+                assert 'call ptr @effect()' in text and 'store i64 0,' in text
         else:
             run(name + '-before', ['opt-18', '-passes=verify', p, '-o', a.out / (name + '-before.bc')])
             assert output.read_bytes() == (a.out / (name + '-before.bc')).read_bytes(), name
@@ -100,8 +127,10 @@ EXTRA
     # linker must still distinguish different source pointer record identities
     # after both physical signatures have the same integer slot.
     tables = {}
-    for name, record in [('good', 'record_a'), ('bad', 'record_b')]:
-        p = source(name + '-link', plain, '''
+    for name, record, body in [('good', 'record_a', plain), ('bad', 'record_b', plain),
+                               ('unused-good', 'record_a', 'ret i64 %n'),
+                               ('unused-bad', 'record_b', 'ret i64 %n')]:
+        p = source(name + '-link', body, '''
 define i64 @caller(i64 %n) {
  %p = inttoptr i64 %n to ptr
  %r = call i64 @root(ptr %p, ptr null, ptr null, ptr null, ptr null, i64 %n)
@@ -125,16 +154,19 @@ define i64 @caller(i64 %n) {
             run(name + '-' + function + '-lower', [*opt, original, '-o', lowered])
             tables[name][function] = lowered.resolve()
     (a.out / 'members').write_text('caller\nroot\n')
-    for name in ('good', 'bad'):
+    for name in ('good', 'bad', 'unused-good', 'unused-bad'):
+        caller = 'unused-good' if name.startswith('unused-') else 'good'
         table = a.out / (name + '-table.tsv')
-        table.write_text('function\tunit\ncaller\t' + str(tables['good']['caller']) +
+        table.write_text('function\tunit\ncaller\t' + str(tables[caller]['caller']) +
                          '\nroot\t' + str(tables[name]['root']) + '\n')
         run(name + '-link', [a.linker.resolve(), '--units', table.resolve(),
             '--members', (a.out / 'members').resolve(), '--out', (a.out / (name + '-linked.bc')).resolve(),
-            '--graph', (a.out / (name + '-graph.tsv')).resolve()], fail=name == 'bad')
-    summary = {'positive_cases': 3, 'excluded_cases': 11, 'idempotent': True,
+            '--graph', (a.out / (name + '-graph.tsv')).resolve()], fail=name.endswith('bad'))
+    summary = {'positive_cases': 7, 'excluded_cases': 14, 'idempotent': True,
                'extracted_logical_abi_preserved': True, 'linker_refuses_pointer_record_mismatch': True,
                'callback_table_source_prototype_preserved': True,
+               'unused_argument_linker_refuses_pointer_record_mismatch': True,
+               'unused_call_preserves_operand_effects': True,
                'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
