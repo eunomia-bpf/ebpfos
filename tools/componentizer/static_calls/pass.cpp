@@ -293,6 +293,27 @@ struct Analysis {
   unsigned objectType(Value *v,unsigned depth=0) {
     if(depth>24)return 0;
     v=v->stripPointerCasts();
+    if(isa<PHINode>(v) || isa<SelectInst>(v) || isa<FreezeInst>(v)) {
+      // Pointer merges retain a source object type only when every live
+      // input has that same nominal BTF identity. A backedge supplies no
+      // additional object; a cycle without a typed seed proves nothing.
+      std::set<Value *> pending{v},seen;unsigned result=0;
+      while(!pending.empty()) {
+        auto *input=(*pending.begin())->stripPointerCasts();pending.erase(pending.begin());
+        if(!seen.insert(input).second)continue;
+        if(auto *phi=dyn_cast<PHINode>(input)) {
+          for(auto &value:phi->incoming_values())pending.insert(value);
+        } else if(auto *select=dyn_cast<SelectInst>(input)) {
+          pending.insert(select->getTrueValue());pending.insert(select->getFalseValue());
+        } else if(auto *freeze=dyn_cast<FreezeInst>(input))pending.insert(freeze->getOperand(0));
+        else {
+          unsigned type=objectType(input,depth+1);
+          if(!type || (result && result!=type))return 0;
+          result=type;
+        }
+      }
+      return result;
+    }
     if(auto *g=dyn_cast<GlobalVariable>(v)) {
       auto id=variable(g);if(id)return btf.strip(btf.type(id)->type);
       auto source=sourceStorage.find(g);return source!=sourceStorage.end() ? btf.strip(source->second.object) : 0;

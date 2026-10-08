@@ -33,6 +33,12 @@ def main():
         assert (out/'before.bc').read_bytes() == (out/'after.bc').read_bytes()
         return json.loads((out/(stem+'.json')).read_text())
     data = discover('fixture')
+    flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs',
+        'core', 'analysis', 'passes', 'transformutils', 'irreader'], text=True).split()
+    run(['clang++', '-O1', here.parent/'static_calls/test_object_types.cpp',
+         '-I', here.parents[2]/'kernel/tools/lib', '-o', out/'object-types', *flags,
+         '-l:libbpf.so.1', '-lelf', '-lz'])
+    run([out/'object-types', out/'fixture.bc', out/'fixture.o'])
     calls = {c['function']: c for c in data['calls']}
     field = calls['ops_caller']
     assert field['closed'] and field['fields'][0]['name'] == 'struct operations.run'
