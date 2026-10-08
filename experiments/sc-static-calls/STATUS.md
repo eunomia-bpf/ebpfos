@@ -2,15 +2,15 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Resolve lock-prefix metadata and attribute decoded atomic memory footprints to native storage | 0 credited; next WK full run pending | Both compiler suites, canonical LLVM verification and merged product build pass; KVM pending |
+| Use instruction-local integer bounds for native data spans and memory-effect lengths | 0 credited; next WK full run pending | Both compiler suites, canonical LLVM verification and merged product build pass; KVM pending |
 
-Unclassified writes: **40,099 → 35,420**. The rule attributes **4,679** writes
-to data, including **392 in 213 core functions**. Core owners include
-`__schedule`, `_raw_spin_lock` and `clocksource_watchdog`. MC/ELF resolution
-checks each Linux lock record against an instruction prefix; complete native
-data spans exclude callback effects. Callback overlap, overruns, changed
-addresses, malformed records and unresolved code remain unknown. Assembly
-and its synchronization are unchanged.
+Unclassified writes: **35,420 → 35,312**. The rule attributes **108** more
+writes to data, including **7 in core functions**. Data effects change in
+119 functions, 11 in CORE; owners include `__rb_reserve_next`,
+`console_prepend_message` and `rcu_segcblist_advance`. LLVM path facts bound
+the complete native access interval. Callback overlap, the unbounded branch,
+unrelated indices and overruns remain unknown. The expanded compiler control
+fails on the baseline and passes with the rule.
 
 Every static/field target row and unresolved site is unchanged:
 **36 indirect calls lowered / 3,514 unresolved**. No additional set closes.
@@ -19,8 +19,8 @@ The [ranked queue](PRIORITY.md) still starts with clocksource reads:
 WK 151701 reference: **2,255 admitted / 2,095 closure-complete**;
 no gain is attributed to this rule.
 
-Raw: `results/sc-lock-metadata-20261008.tar.gz`: `summary.json`, `checks.json`,
+Raw: `results/sc-guarded-effects-20261008.tar.gz`: `summary.json`, `checks.json`,
 `data-owner-deltas.json`, before/after binding reports, compiler controls,
-baseline and initial-candidate failures, `source.diff`, frozen sources,
+baseline control failure, `source.diff`, frozen sources,
 plugins and identities. Canonical inputs are referenced without copies.
-Baseline: `results/sc-enclosing-view-bounds-20261008.tar.gz`.
+Baseline: `results/sc-lock-metadata-20261008.tar.gz`.

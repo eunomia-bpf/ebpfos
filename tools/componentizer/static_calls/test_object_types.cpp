@@ -428,6 +428,34 @@ int main(int argc,char **argv) {
      spans.nonCodeSpan(negativeWords,8) || spans.nonCodeSpan(unboundedWords,8) ||
      spans.nonCodeSpan(partialCode,1) || spans.nonCodeSpan(erasedWords,8) ||
      spans.nonCodeSpan(boundedWords,17))return 1;
+  // A branch constrains this access, not the same index on another path.
+  // Signed-negative values and bounded callback overlap stay unresolved.
+  auto *guarded=Function::Create(FunctionType::get(builder.getVoidTy(),
+    {builder.getInt64Ty(),builder.getInt64Ty()},false),GlobalValue::InternalLinkage,
+    "guarded_native_span_controls",*module);
+  auto *guardEntry=BasicBlock::Create(context,"entry",guarded);
+  auto *inside=BasicBlock::Create(context,"inside",guarded);
+  auto *outside=BasicBlock::Create(context,"outside",guarded);
+  IRBuilder<> guard(guardEntry);
+  guard.CreateCondBr(guard.CreateICmpULT(guarded->getArg(0),guard.getInt64(4)),inside,outside);
+  guard.SetInsertPoint(inside);
+  auto *guardedAddress=guard.CreateGEP(guard.getInt64Ty(),recordArray,guarded->getArg(0));
+  auto *guardedUse=guard.CreateStore(guard.getInt64(0),guardedAddress);
+  auto *crossedAddress=guard.CreateGEP(guard.getInt64Ty(),guardedAddress,guard.getInt64(3));
+  auto *crossedUse=guard.CreateStore(guard.getInt64(0),crossedAddress);
+  auto *unrelatedAddress=guard.CreateGEP(guard.getInt64Ty(),recordArray,guarded->getArg(1));
+  auto *unrelatedUse=guard.CreateStore(guard.getInt64(0),unrelatedAddress);
+  auto *guardedClear=guard.CreateMemSet(recordArray,guard.getInt8(0),guarded->getArg(0),MaybeAlign());
+  guard.CreateRetVoid();guard.SetInsertPoint(outside);
+  auto *unguardedAddress=guard.CreateGEP(guard.getInt64Ty(),recordArray,guarded->getArg(0));
+  auto *unguardedUse=guard.CreateStore(guard.getInt64(0),unguardedAddress);
+  auto *unguardedClear=guard.CreateMemSet(recordArray,guard.getInt8(0),guarded->getArg(0),MaybeAlign());
+  guard.CreateRetVoid();
+  if(!spans.nonCodeSpan(guardedAddress,8,0,guardedUse) ||
+     spans.nonCodeSpan(crossedAddress,8,0,crossedUse) ||
+     spans.nonCodeSpan(unrelatedAddress,8,0,unrelatedUse) ||
+     spans.nonCodeSpan(unguardedAddress,8,0,unguardedUse) ||
+     spans.callEffects(guardedClear).writes || !spans.callEffects(unguardedClear).writes)return 1;
   auto *linksAddress=builder.CreateConstGEP1_64(Type::getInt8Ty(context),linked,16);
   auto *eraseData=builder.CreateMemSet(linksAddress,builder.getInt8(0),16,MaybeAlign());
   auto *eraseCode=builder.CreateMemSet(linked,builder.getInt8(0),16,MaybeAlign());

@@ -54,6 +54,27 @@ struct IndirectAnalysis {
   std::set<Argument *> spanArguments;
   std::set<Field> erasedCodeFields;
   std::set<Value *> erasedCodeObjects;
+  struct RangeContext {
+    AssumptionCache assumptions;
+    LazyValueInfo values;
+    explicit RangeContext(Function &function):assumptions(function),
+      values(&assumptions,&function.getParent()->getDataLayout()) {}
+  };
+  // Source effects are discovered before lowering mutates IR. Keep each
+  // instruction's path facts separate; a guard in another block is no bound.
+  std::map<Function *,std::unique_ptr<RangeContext>> ranges;
+  ConstantRange integerRange(Value *value,bool signedRange,Instruction *use) {
+    auto result=computeConstantRange(value,signedRange);
+    if(!use)return result;
+    if(auto *instruction=dyn_cast<Instruction>(value))
+      if(instruction->getFunction()!=use->getFunction())return result;
+    if(auto *argument=dyn_cast<Argument>(value))
+      if(argument->getParent()!=use->getFunction())return result;
+    auto &context=ranges[use->getFunction()];
+    if(!context)context=std::make_unique<RangeContext>(*use->getFunction());
+    return result.intersectWith(context->values.getConstantRange(value,use,false),
+      signedRange ? ConstantRange::Signed : ConstantRange::Unsigned);
+  }
   static bool codeValue(Value *value) {
     if(function(value))return true;
     auto *op=dyn_cast<Operator>(value);
@@ -148,11 +169,11 @@ struct IndirectAnalysis {
       default:return -1;
     }
   }
-  static std::optional<uint64_t> memoryLengthBound(MemIntrinsic *copy) {
+  std::optional<uint64_t> memoryLengthBound(MemIntrinsic *copy) {
     // Cover every possible byte touched, including variable prefix lengths.
     // This is only an exclusion of code-storage effects: a possible partial
     // callback copy/clear still needs its ordinary producer proof.
-    auto range=computeConstantRange(copy->getLength(),false);
+    auto range=integerRange(copy->getLength(),false,copy);
     if(range.isEmptySet())return {};
     auto maximum=range.getUnsignedMax();
     if(maximum.getActiveBits()>64)return {};
@@ -287,7 +308,7 @@ struct IndirectAnalysis {
     }
     return btf_is_int(t) || btf_is_enum(t) || btf_is_enum64(t) || btf_is_float(t);
   }
-  bool boundedDataSpan(Value *address,uint64_t bytes,int64_t displacement=0) {
+  bool boundedDataSpan(Value *address,uint64_t bytes,int64_t displacement=0,Instruction *use=nullptr) {
     // Enclose every possible byte offset of the GEP chain. A bounded index
     // is not enough: the whole access interval must avoid all code slots and
     // fit the complete native object. This proves an effect, not allocation
@@ -305,7 +326,7 @@ struct IndirectAnalysis {
          __builtin_add_overflow(high,constant.getSExtValue(),&high))return false;
       for(auto &[index,scale]:indices) {
         if(!index->getType()->isIntegerTy() || index->getType()->getIntegerBitWidth()>64)return false;
-        auto range=computeConstantRange(index,true);if(range.isEmptySet())return false;
+        auto range=integerRange(index,true,use);if(range.isEmptySet())return false;
         int64_t first,last;
         if(__builtin_mul_overflow(range.getSignedMin().getSExtValue(),scale.getSExtValue(),&first) ||
            __builtin_mul_overflow(range.getSignedMax().getSExtValue(),scale.getSExtValue(),&last))return false;
@@ -430,7 +451,7 @@ struct IndirectAnalysis {
         {bool overflow=false;delta=delta.sadd_ov(APInt(delta.getBitWidth(),displacement),overflow);
           return !overflow && delta.isNonNegative() && dataSpan(root,delta.getZExtValue(),bytes);}
     }
-    return boundedDataSpan(address,bytes,displacement);
+    return boundedDataSpan(address,bytes,displacement,use);
   }
   bool nonCodeAccess(Value *address,Type *valueType,Instruction *use=nullptr) {
     auto bytes=a.m.getDataLayout().getTypeStoreSize(valueType);
