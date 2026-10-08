@@ -74,7 +74,8 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
         return fail("string memory instruction requires side effects and a proved clear direction flag");
       continue; // Shared emitter validates the address/REP operands and state.
     }
-    if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID" || opcode=="LFENCE") {
+    if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID" || opcode=="LFENCE" ||
+        opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB") {
       if (!assembly->hasSideEffects()) return fail("machine instruction requires a side-effecting source");
       continue; // FunctionEmitter binds each opcode to its own descriptor.
     }

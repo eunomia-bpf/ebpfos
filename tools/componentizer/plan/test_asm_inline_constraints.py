@@ -11,6 +11,31 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_cache_addresses_bind_descriptors_and_preserve_registers_and_flags(self):
+        bindings='''!ebpfos.koperation.bindings = !{!0,!1,!2}
+!0 = !{!"clflush",i32 101}
+!1 = !{!"clflushopt",i32 102}
+!2 = !{!"clwb",i32 103}
+'''
+        for opcode in ('clflush','ds clflush','clflushopt','clwb'):
+            body=f'''define {{ptr,i64,i8}} @maintain(ptr %p,i64 %x) {{
+%v = call {{ptr,i64,i8}} asm sideeffect "stc; {opcode} 8($3)", "={{di}},={{si}},={{@ccc}},0,1,~{{memory}},~{{flags}}"(ptr %p,i64 %x)
+ret {{ptr,i64,i8}} %v
+}}'''
+            lifted,_=self.lower(body+bindings)
+            self.assertNotIn(opcode+' 8',lifted)
+            self.assertIn('getelementptr i8, ptr %p, i64 8',lifted)
+            self.assertIn('i8 1',lifted)
+            self.assertNotIn('load ',lifted)
+            self.assertNotIn('store ',lifted)
+            self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+            for control in (body,body.replace('asm sideeffect','asm'),
+                            body.replace(opcode+' 8',opcode+' %gs:8'),
+                            body.replace(opcode+' 8',opcode+' %fs:8'),
+                            body.replace(opcode+' 8','lock; '+opcode+' 8')):
+                retained,_=self.lower(control+(bindings if control!=body else ''))
+                self.assertIn('asm ',retained)
+
     def test_calls_bind_declared_scalar_c_arguments_and_results(self):
         for result in ('i32','i64','ptr'):
             body=f'''declare {result} @scalar(i32,ptr)

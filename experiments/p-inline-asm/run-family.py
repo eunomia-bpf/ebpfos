@@ -22,7 +22,7 @@ parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/
 parser.add_argument('--test-image',type=Path,required=True)
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
 parser.add_argument('--admission-kernel-build',type=Path,help='alternate L1 build: use its vmlinux BTF and bzImage together for stock admission')
-parser.add_argument('--family',choices=('arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','population','calls','branches','memory-writes','strings'),default='arithmetic')
+parser.add_argument('--family',choices=('arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','strings'),default='arithmetic')
 args=parser.parse_args()
 admission_btf=args.admission_kernel_build.resolve()/'vmlinux' if args.admission_kernel_build else args.canonical/'vmlinux.btf'
 admission_image=args.admission_kernel_build.resolve()/'arch/x86/boot/bzImage' if args.admission_kernel_build else args.canonical/'image.bzImage'
@@ -87,16 +87,16 @@ while true; do /bin/busybox sleep 60; done
     return [line for line in (out/(mode+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
 
 try:
-    source=HERE/('fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family=='atomics' else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
+    source=HERE/('cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family=='atomics' else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else []
     command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',*defines,'-emit-llvm','-c',source,'-o',build/'driver.bc'])
     native_objects=[]
-    if args.family in ('calls','machine-queries','fences'):
+    if args.family in ('calls','machine-queries','fences','cache'):
         if not args.asm_file_plugin:raise ValueError('--asm-file-plugin is required for '+args.family)
-        if args.family in ('machine-queries','fences') and not args.kop_bindings_plugin:
+        if args.family in ('machine-queries','fences','cache') and not args.kop_bindings_plugin:
             raise ValueError('--kop-bindings-plugin is required for '+args.family)
-        fixture='asm_calls.S' if args.family=='calls' else 'asm_fences.S' if args.family=='fences' else 'asm_queries.S'
-        names=('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
+        fixture='asm_cache.S' if args.family=='cache' else 'asm_calls.S' if args.family=='calls' else 'asm_fences.S' if args.family=='fences' else 'asm_queries.S'
+        names=('cache_state',) if args.family=='cache' else ('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
         command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
             ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
         (build/'catalog.json').write_text(json.dumps(dict(functions=[dict(function=name,size=1,
@@ -152,6 +152,7 @@ try:
             'carry':[operation+str(width)+form for operation in ('ADD','SUB','ADC','SBB') for width in (8,16,32,64) for form in ('rm',)] + ['CLC','STC','CMC','ADC8ri','SBB8ri'] + [operation+str(width)+'ri8' for operation in ('ADC','SBB') for width in (16,32,64)],
             'machine-queries':['CPUID','RDTSC','RDTSCP'],
             'fences':['LFENCE','RDTSC'],
+            'cache':['CLFLUSH','CLFLUSHOPT','CLWB'],
             'population':['POPCNT32rr','POPCNT64rr'],
             'branches':['TEST32rr','TEST64rr','BT32rr','BT64rr','JCC_1','JCC_4','MOVSB'],
             'memory-writes':['MOV'+str(width)+form for width in (8,16,32,64) for form in (('mr',) if width==64 else ('mr','mi'))]+['MOV64mi32'],
@@ -166,6 +167,10 @@ try:
     if args.family=='fences':
         summary=json.loads((out/'summary.json').read_text())
         summary['observables']='preserved scalar registers and arithmetic flags; ordered timestamp upper halves, not time values; no timing or concurrency proof'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.family=='cache':
+        summary=json.loads((out/'summary.json').read_text())
+        summary['observables']='registers, arithmetic flags and memory bytes; no cache-latency or persistence-ordering proof'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     for name in ('driver.bc','lifted.bc','closure.o'):shutil.copy2(build/name,out/name)
     if args.test_btf:

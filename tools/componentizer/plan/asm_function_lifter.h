@@ -329,7 +329,8 @@ class FunctionEmitter {
     Value *pointer=builder.CreateGEP(builder.getInt8Ty(),global,builder.getInt64(location.offset));
     return builder.CreatePtrToInt(pointer,builder.getInt64Ty());
   }
-  Value *memoryAddress(const MCInst &inst,unsigned first,unsigned bytes) {
+  Value *memoryAddress(const MCInst &inst,unsigned first,unsigned bytes,
+                       bool typedPointerArithmetic=false) {
     if (inst.getNumOperands()<first+5 || !inst.getOperand(first).isReg() ||
         !inst.getOperand(first+1).isImm() || !inst.getOperand(first+2).isReg() ||
         !inst.getOperand(first+3).isImm() || !inst.getOperand(first+4).isReg() ||
@@ -353,13 +354,17 @@ class FunctionEmitter {
     if ((baseInfo && baseInfo->index==4) || (indexInfo && indexInfo->index==4)) {
       error="architectural stack memory requires an execution-context type";return nullptr;
     }
-    Value *value=builder.getInt64(inst.getOperand(first+3).getImm());
+    Value *value=builder.getInt64(inst.getOperand(first+3).getImm()),*pointer=nullptr;
     for (auto [reg,multiplier]:{std::pair<unsigned,int64_t>{base,1},{index,scale}}) {
       if (!reg) continue;
       Value *part=read(reg);if (!part) return nullptr;
       part=builder.CreateZExtOrTrunc(part,builder.getInt64Ty());
-      value=builder.CreateAdd(value,builder.CreateMul(part,builder.getInt64(multiplier)));
+      if (typedPointerArithmetic && reg==base && !pointer)
+        pointer=builder.CreateIntToPtr(part,builder.getPtrTy());
+      else value=builder.CreateAdd(value,builder.CreateMul(part,builder.getInt64(multiplier)));
     }
+    if (pointer) return builder.CreatePtrToInt(
+        builder.CreateGEP(builder.getInt8Ty(),pointer,value),builder.getInt64Ty());
     return value;
   }
 public:
@@ -526,7 +531,8 @@ public:
         // LOCK and other semantic prefixes must still be handled explicitly.
         unsigned prefixes=inst.getFlags();
         if (opcode.contains("16") || opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW" ||
-            opcode=="MOVSW" || opcode=="STOSW" || opcode.starts_with("V"))
+            opcode=="MOVSW" || opcode=="STOSW" || opcode.starts_with("V") ||
+            opcode=="CLFLUSHOPT" || opcode=="CLWB")
           prefixes&=~decoder.operandSizePrefix;
         if (prefixes && (!(stringMove || stringStore) || prefixes!=decoder.repeatPrefix))
           return fail(Twine("instruction prefixes require semantics: ")+opcode);
@@ -701,6 +707,28 @@ public:
           break;
         }
         if (opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW" || opcode=="ENDBR64") continue;
+        if (opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB") {
+          if (inst.getNumOperands()!=5 || !inst.getOperand(4).isReg())
+            return fail("invalid cache instruction address");
+          // CS/DS/ES/SS bases are ignored in 64-bit mode. FS/GS retain
+          // their architectural bases and require a typed machine context.
+          MCInst address=inst;
+          if (unsigned segment=address.getOperand(4).getReg()) {
+            StringRef name=decoder.registers->getName(segment);
+            if (name!="CS" && name!="DS" && name!="ES" && name!="SS")
+              return fail("segmented cache address requires a typed machine context");
+            address.getOperand(4).setReg(0);
+          }
+          Value *pointer=memoryAddress(address,0,1,true);if (!pointer) return fail(error);
+          StringRef operation=opcode=="CLFLUSH"?"clflush":opcode=="CLFLUSHOPT"?"clflushopt":"clwb";
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),operation);
+          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
+          koperation_data::emitKoperation(builder,descriptor,descriptor,
+              {builder.CreateIntToPtr(pointer,builder.getPtrTy())},64);
+          // Cache effects are in the single-opcode descriptor. Source
+          // registers, arithmetic flags and memory bytes are preserved.
+          continue;
+        }
         if (opcode=="LFENCE") {
           if (inst.getNumOperands() || inst.getFlags()) return fail("invalid fence instruction");
           unsigned descriptor=koperation_data::descriptorId(*function.getParent(),"lfence");
