@@ -1,12 +1,16 @@
 # Whole-image batch
 
-Compiled **12902/20,965**; own-body admitted **1448/20,965**; closure-complete **1380/20,965**. All-eBPF boot/BusyBox untested.
+Compiled **12902/20,965**; own-body admitted **1445/20,965**; closure-complete **1377/20,965**. All-eBPF boot/BusyBox untested.
 
-Delta from previous full run: compiled -876, admitted +392, closure_complete +391.
+Delta from previous full run: compiled -876, admitted +390, closure_complete +389.
 
 This run also repairs measurement: Root first in LLVM function order; retain own global success before a real callee failure. Admission changes include this repair, not just compiler rules.
 
+Saved-log attribution correction in this same run: admitted -3, closure_complete -3; no new compiler run.
+
 Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
+
+Legacy BTF source names can collide between distinct IR bodies; ambiguous saved verdicts are withheld. The active run uses distinct measurement names.
 
 | Normalized cause | Functions | Owner | Largest M2 candidate set (breakdown only) | Three examples |
 |---|---:|---|---|---|
@@ -15,7 +19,7 @@ Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own
 | types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC | indirect call, unknown loop bound, pointer walk: 317 | `ZSTD_DCtx_loadDictionary_advanced`, `ZSTD_DCtx_refDDict`, `ZSTD_DCtx_reset` |
 | codegen: unsupported argument ABI | 708 | V | possible write: 223 | `HUF_readStats`, `HUF_readStats_body_bmi2`, `HUF_readStats_wksp` |
 | unresolved_symbol: callee bodies or call bindings unavailable for this load | 682 | SC | none: 253 | `__absent_pages_in_range`, `__alt_reloc_selftest`, `__bpf_arch_ibpb` |
-| pointer_provenance: # invalid mem access 'mem_or_null' | 560 | V | none: 239 | `FSE_initDState`, `HUF_fillDTableX2ForWeight`, `LZ4_decompress_fast_continue` |
+| pointer_provenance: # invalid mem access 'mem_or_null' | 554 | V | none: 233 | `FSE_initDState`, `HUF_fillDTableX2ForWeight`, `LZ4_decompress_fast_continue` |
 | no_diagnostic_store | 345 | U | field write: 169 | `ZSTD_DCtx_setFormat`, `ZSTD_DCtx_setMaxWindowSize`, `ZSTD_DCtx_setParameter` |
 | codegen: unimplemented opcode | 340 | U | field write, global write, list or tree…: 162 | `__devres_alloc_node`, `__get_wchan`, `__irq_work_queue_local` |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 249 | V | none: 108 | `BIT_initDStream`, `BIT_initDStream.16695`, `FSE_buildDTable_internal` |
@@ -24,7 +28,7 @@ Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own
 | memory_bounds: access beyond BTF type bounds | 86 | V | none: 24 | `__anon_vma_interval_tree_augment_rotate`, `__bpf_lru_list_rotate`, `__range_it_augment_rotate` |
 | pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first | 78 | V | none: 20 | `LZ4_decompress_fast`, `LZ4_decompress_fast_usingDict`, `LZ4_decompress_safe_usingDict` |
 | codegen: unsupported dynamic stack allocation | 71 | U | free, possible write, per CPU: 12 | `FSE_decompress_wksp_bmi2`, `FSE_decompress_wksp_body_bmi2`, `FSE_readNCount_bmi2` |
-| codegen: LLVM ERROR: Named registers not implemented for this target | 65 | V | none: 10 | `__bitmap_weight`, `__bitmap_weight_and`, `__bitmap_weight_andnot` |
+| codegen: LLVM ERROR: Named registers not implemented for this target | 65 | P | none: 10 | `__bitmap_weight`, `__bitmap_weight_and`, `__bitmap_weight_andnot` |
 | memory_bounds: invalid access to map value, value_size=# off=# size=# | 65 | V | none: 29 | `__probestub_cap_capable`, `__probestub_xdp_devmap_xmit`, `__probestub_xdp_redirect` |
 | other: Caller passes invalid args into func## ('<symbol>') | 51 | V | global write, read only: 20 | `HUF_decompress4X1_usingDTable_internal_fast`, `__control_devkmsg`, `__show_smap` |
 | offset_bounds: # unbounded memory access, make sure to bounds check any such access | 41 | V | none: 16 | `HUF_selectDecoder`, `acpi_get_cpu_uid`, `acpi_get_psd_map` |
