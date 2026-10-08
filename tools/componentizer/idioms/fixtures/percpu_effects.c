@@ -22,7 +22,12 @@ struct cpu_state { unsigned char byte; unsigned short half; unsigned word; unsig
 _Alignas(64) struct cpu_state state SEC(".data..percpu")={0x81,0x8001,0x80000001,0x8000000000000001UL};
 unsigned long __per_cpu_offset[8];
 struct request {unsigned function,seed;};
-struct answer {int result;unsigned untouched;unsigned long values[16];};
+#ifdef U_LOCAL_ARITHMETIC
+#define VALUE_WORDS 24
+#else
+#define VALUE_WORDS 16
+#endif
+struct answer {int result;unsigned untouched;unsigned long values[VALUE_WORDS];};
 struct answer closure_answer SEC(".bss.answer");
 #define LOAD(name,type,field,suffix,constraint) \
  static __attribute__((noinline)) type name(void){type value; \
@@ -40,6 +45,18 @@ STORE(write32,unsigned,word,"l","r") STORE(write64,unsigned long,wide,"q","r")
  static __attribute__((noinline)) type compare##width(type expected,type desired){ \
  __asm__ volatile("lock cmpxchg" suffix " %2,%%gs:%1":"+a"(expected),"+m"(state.field):"r"(desired):"memory");return expected;}
 ATOMICS(unsigned,32,word,"l") ATOMICS(unsigned long,64,wide,"q")
+#ifdef U_LOCAL_ARITHMETIC
+#define LOCAL_ARITHMETIC(type,width,field,suffix) \
+ static __attribute__((noinline)) void inc##width(void){ \
+ __asm__("inc" suffix " %%gs:%0":"=m"(state.field):"m"(state.field));} \
+ static __attribute__((noinline)) unsigned char deczero##width(void){unsigned char flag; \
+ __asm__ volatile("dec" suffix " %%gs:%0":"=m"(state.field),"=@ccz"(flag):"m"(state.field):"memory");return flag;} \
+ static __attribute__((noinline)) unsigned char addsign##width(type value){unsigned char flag; \
+ __asm__ volatile("add" suffix " %2,%%gs:%0":"=m"(state.field),"=@ccs"(flag):"ri"(value),"m"(state.field):"memory");return flag;} \
+ static __attribute__((noinline)) void sub##width(type value){ \
+ __asm__ volatile("sub" suffix " %1,%%gs:%0":"=m"(state.field):"ri"(value),"m"(state.field):"memory");}
+LOCAL_ARITHMETIC(unsigned,32,word,"l") LOCAL_ARITHMETIC(unsigned long,64,wide,"q")
+#endif
 DRIVER_SEC int write_closure_driver(const struct request *request){
  unsigned seed=request->seed & 511;
  unsigned long value=(0x9e3779b97f4a7c15UL*(seed+1)) ^ ((unsigned long)request->function<<48);
@@ -56,6 +73,15 @@ DRIVER_SEC int write_closure_driver(const struct request *request){
  closure_answer.values[12]=compare32((unsigned)value,123); // mismatch retains the old word
  closure_answer.values[13]=compare64(value,123);
  closure_answer.values[14]=read32();closure_answer.values[15]=read64();
+#ifdef U_LOCAL_ARITHMETIC
+ inc32();inc64();
+ closure_answer.values[16]=deczero32();closure_answer.values[17]=deczero64();
+ closure_answer.values[18]=addsign32(value);closure_answer.values[19]=addsign64(value);
+ sub32(value);sub64(value);
+ closure_answer.values[20]=read32();closure_answer.values[21]=read64();
+ write32(0);write64(0);inc32();inc64();
+ closure_answer.values[22]=deczero32();closure_answer.values[23]=deczero64();
+#endif
  closure_answer.result=0;closure_answer.untouched=0;return 0;
 }
 #ifndef NATIVE_ORACLE
@@ -86,7 +112,7 @@ int main(void){
    unsigned function=2*cpu+variant;
    struct request request={function,seed};if(write_closure_driver(&request))return 4;
    printf("CASE %u %u %d %u",function,seed,closure_answer.result,closure_answer.untouched);
-   for(unsigned i=0;i<16;i++)printf(" %lu",closure_answer.values[i]);puts("");
+   for(unsigned i=0;i<VALUE_WORDS;i++)printf(" %lu",closure_answer.values[i]);puts("");
   }
  }
  return 0;

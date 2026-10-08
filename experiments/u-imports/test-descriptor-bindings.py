@@ -20,6 +20,8 @@ parser.add_argument('--bindings', type=Path, required=True)
 parser.add_argument('--build', type=Path, required=True)
 parser.add_argument('--out', type=Path, required=True)
 parser.add_argument('--test-kernel', type=Path, required=True)
+parser.add_argument('--admission-kernel', type=Path,
+    help='Use this kernel build for admission when testing newly added L1 descriptors; the native oracle remains canonical')
 parser.add_argument('--canonical', type=Path, default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
 parser.add_argument('--source', type=Path, default=ROOT/'tools/componentizer/idioms/fixtures/x86_descriptor_bindings.c')
 parser.add_argument('--value-words', type=int, default=5)
@@ -120,13 +122,15 @@ try:
             *['--override='+str(unit.resolve()) for unit in args.link_bitcode],'-o',build/'native-linked.bc'])
         run('native', ['clang-18','-O2','-static',build/'native-linked.bc','-o',build/'oracle'])
     else:
-        run('native', ['clang-18','-O2','-g','-static','-DNATIVE_ORACLE',source,'-o',build/'oracle'])
+        run('native', ['clang-18','-O2','-g','-static','-DNATIVE_ORACLE',*args.source_cc_arg,source,'-o',build/'oracle'])
     run('runner', ['clang-18','-O2','-static','-DWRITE_VALUE_WORDS='+str(args.value_words),
         '-DWRITE_CPU_INSTANCES='+str(args.cpu_instances),
         '-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
         ROOT/'experiments/u-imports/write_closure_runner.c',args.canonical/'libbpf-current-cc0b.a',
         '-lelf','-lz','-lzstd','-o',build/'runner'])
-    for mode, btf in [('canonical',args.canonical/'vmlinux.btf'),('bpf',args.test_kernel/'vmlinux')]:
+    admission_btf = args.admission_kernel/'vmlinux' if args.admission_kernel else args.canonical/'vmlinux.btf'
+    admission_image = args.admission_kernel/'arch/x86/boot/bzImage' if args.admission_kernel else args.canonical/'image.bzImage'
+    for mode, btf in [('canonical',admission_btf),('bpf',args.test_kernel/'vmlinux')]:
         env = dict(os.environ, EBPFOS_TYPE_BTF=str(btf), P_X86_TABLE=str(args.canonical/'p-source-table.tsv'))
         run(mode+'-lift', ['opt-18','-load-pass-plugin='+str(args.bindings.resolve()),
             '-load-pass-plugin='+str(args.assembly.resolve()),
@@ -136,15 +140,17 @@ try:
         run(mode+'-codegen', ['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
             build/(mode+'.bc'),'-o',build/(mode+'.o')])
     native = guest('native', args.canonical/'image.bzImage')
-    guest('canonical', args.canonical/'image.bzImage')
+    guest('canonical', admission_image)
     bpf = guest('bpf', args.test_kernel/'arch/x86/boot/bzImage')
     cases = 1024*args.cpu_instances
     if len(native)!=cases or native!=bpf: raise RuntimeError(args.family+' differential mismatch')
     inputs = dict(canonical_btf=args.canonical/'vmlinux.btf', canonical_image=args.canonical/'image.bzImage',
+        admission_btf=admission_btf, admission_image=admission_image,
         execution_btf=args.test_kernel/'vmlinux', execution_image=args.test_kernel/'arch/x86/boot/bzImage',
         verifier_source=ROOT/'kernel/kernel/bpf/verifier.c')
     (out/'summary.json').write_text(json.dumps(dict(paired_cases=cases, mismatches=0,
-        family=args.family, kvm_cpus=4, canonical_stock_admission=True,
+        family=args.family, kvm_cpus=4, canonical_stock_admission=not bool(args.admission_kernel),
+        matching_image_stock_admission=True,
         whole_image_admission_delta=None,
         inputs={k:dict(path=str(v),sha256=digest(v)) for k,v in inputs.items()}), indent=2)+'\n')
     for path in (source, build/'canonical.o', build/'bpf.o'):

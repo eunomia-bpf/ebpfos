@@ -10,8 +10,9 @@
 | Scalar 32/64-bit `ctlz` expansion, including after O2 | Whole IR: 67 sites; identical-input replay of all eight WK `ctlz` failures: 0 → 8 emitted, including core `seq_put_hex_ll` | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: 1,024 pairs × 4 values, zero mismatches; count and hexadecimal-width family; same object passes canonical stock load |
 | MC-decoded LOCK arithmetic with zero/sign output, separate effect lowering | Whole IR: 3 newly lifted flag sites in `prepare_kernel_cred`, `rcu_barrier`, `rcu_barrier_tasks`; 186 volatile atomic sites across 129 functions | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: 1,024 pairs × 40 values and 40,000 concurrent calls, zero mismatches; same object admitted on canonical image |
 | Matching-image KOperation IDs from libbpf BTF, before MC effect lowering | 24 existing descriptors; 619 KOperation sites / 422 affected functions, including `_raw_spin_lock_irqsave`, `__schedule`, and core TLB paths; unmapped sites 17,555 → 16,931 | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: CPUID and PUSHF64 IF/fixed-bit reads, 1,024 pairs × 5 values, zero mismatches; canonical stock admission |
-| Whole-image GS storage identity, CPU selection and scalar effects called by P's MC lifter | 35 newly lifted accesses / 29 functions, including printk, IRQ and scheduler accounting; unmapped sites 17,151 → 17,116 | Pending WK round after `20261008T014152Z`; candidate | Separate four-vCPU native/BPF KVM: 4,096 pairs × 16 values, zero mismatches; 8/16/32/64-bit reads/writes and LOCK XADD/CMPXCHG32/64; padded CPU instances; canonical stock admission |
+| Whole-image GS storage identity, CPU selection and scalar effects called by P's MC lifter | 35 newly lifted accesses / 29 functions, including printk, IRQ and scheduler accounting; unmapped sites 17,151 → 17,116 | WK `030431`: these 29 candidates move 0 → 3 compiled, 0 → 1 admitted; `ktimerd_should_run` closure-complete. Concurrent rules also contribute | Separate four-vCPU native/BPF KVM: 4,096 pairs × 16 values, zero mismatches; 8/16/32/64-bit reads/writes and LOCK XADD/CMPXCHG32/64; padded CPU instances; canonical stock admission |
 | Shared GS / explicit CPU-offset storage, with instance capabilities at direct callee boundaries | Whole image: 67 explicit selections / 37 functions; two CPU-argument ABIs lowered; one additional GS read (`perf_sample_event_took`) | Full WK delta pending; two original scheduler accessors admitted as global BPF functions in the differential | Separate four-vCPU native/BPF KVM: 4,096 pairs × 8 values, zero mismatches; unchanged canonical native bodies; canonical stock admission; unbounded caller index rejected |
+| Unlocked GS INC/DEC/ADD/SUB, same-operation ZF/SF, coherent storage through linker metadata | Whole IR: 3,461 arithmetic sites / 1,439 functions, including `__schedule`, `vprintk_emit`, `_raw_spin_lock_irqsave`; 57 coherent objects and 83 explicit CPU selections | Pending full WK on updated L1 pin; candidate, no admission-gain claim | Separate four-vCPU native/BPF KVM: 4,096 pairs × 24 values, zero mismatches; stock matching-image admission; ordinary load/store proof, one unlocked native XADD |
 
 - Memory rule: [compiler](../../tools/componentizer/idioms/memory_loops.cpp),
   [host controls](../../tools/componentizer/idioms/test_memory_loops.py).
@@ -77,11 +78,25 @@
   out-of-object offsets, non-selection CPU uses and address-taken callees.
   The test executes those accessors and GS observers, not scheduler placement
   or kernel boot. The first attempts retain their linker/debug-visibility failures.
-- Latest completed WK result, results/wk-20261008T014152Z: 12,902 compiled,
-  1,448 own-body admitted and 1,380 closure-complete / 20,965; delta -876/+392/+391
-  includes concurrent rules and the root-first measurement repair. No individual
-  U attribution. Active round results/wk-20261008T030431Z contains the first GS
-  rule; explicit selection and capability ABIs are for its successor. Neither
-  admission delta is yet measured.
+- Local arithmetic summary: results/u-gs-local-20261008/summary.json;
+  raw: results/u-gs-local-20261008.tar.gz; 230 LLVM/MC controls
+  and 59 CPU-selection controls. `.lto_discard` and module `.export_symbol`
+  records do not constitute executable template accesses; aliases and other
+  literal relocations still exclude an object. Aligned 32/64-bit scalar storage
+  only; CF, LOCK, pointer slots and unsupported operations remain unresolved.
+  CPU pinning must span selection through the instruction; the differential
+  uses fixed affinity. It tests the instruction family, not scheduling or boot.
+  L1 commit `fe7f5b3a1` adds the two descriptors without changing the verifier.
+  WK must use matching descriptor BTF and image: `.build/u-minimal-local-kernel`
+  retains canonical NET=n / NR_CPUS=8 config; canonical IR is referenced directly.
+  This minimal image admits the family; NET=n's upstream syscall test-run returns
+  `-524`, so execution uses the NET=y image with its own descriptor bindings.
+  The original image has only 24 descriptors and lowers zero local operations.
+- Latest completed WK result, results/wk-20261008T030431Z: 12,957 compiled,
+  1,444 own-body admitted and 1,394 closure-complete / 20,965; delta +55/−1/+17
+  includes concurrent rules and repaired BTF measurement names. The explicit
+  CPU-selection rule is in active WK `042115`; its full admission result remains
+  pending. The new arithmetic descriptors require the updated L1 image; the
+  differential's first image was NET=y and is not a canonical whole-image result.
 - Native coexistence removal is complete; [inventory](../../docs/history/2026-10-06-transitional-removal.md).
   Earlier scoped closure results remain historical, outside the WK gradient.

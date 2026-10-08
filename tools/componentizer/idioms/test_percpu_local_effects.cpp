@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "percpu_sources.h"
+#include "percpu_local_effects.h"
+#include "llvm/IR/Verifier.h"
+#include <cstdio>
+using namespace llvm;
+int main() {
+  unsigned checks=0;
+  auto expect=[&](bool value){++checks;if(!value)std::abort();};
+  for(unsigned bits:{32u,64u})for(unsigned form=0;form<21;++form) {
+    LLVMContext context;Module module("GS local arithmetic",context);
+    module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+    auto *integer=Type::getIntNTy(context,bits);
+    auto *source=new GlobalVariable(module,integer,false,GlobalValue::ExternalLinkage,
+        ConstantInt::get(integer,0x80000001),"counter");
+    source->setAlignment(Align(8));source->setSection(".data..percpu");
+    if(form==12)source->setAlignment(Align(1));
+    auto *offsets=ArrayType::get(Type::getInt64Ty(context),8);
+    new GlobalVariable(module,offsets,false,GlobalValue::ExternalLinkage,
+        ConstantAggregateZero::get(offsets),"__per_cpu_offset");
+    auto *table=module.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
+    if(form!=7)table->addOperand(MDNode::get(context,{MDString::get(context,
+        bits==32?"local_add32":"local_add64"),ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),123))}));
+    auto *function=Function::Create(FunctionType::get(Type::getInt8Ty(context),{integer},false),
+        GlobalValue::ExternalLinkage,"update",module);
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
+    bool flag=form==1 || form==2 || form==9;
+    bool binary=form==3 || form==4 || form==5 || form==6;
+    std::string op=form==1?"dec":form==5||form==6?"sub":binary?"add":"inc";
+    std::string suffix=bits==32?"l":"q";
+    std::string text=op+suffix+" %gs:$0";
+    std::string constraints="=*m,";
+    if(flag)constraints+=form==2?"={@ccs},":form==9?"={@ccc},":"={@cce},";
+    constraints+="*m";
+    SmallVector<Value *,3> args{source,source};
+    SmallVector<Type *,3> types{builder.getPtrTy(),builder.getPtrTy()};
+    if(binary) {
+      text=op+suffix+" $2,%gs:$0";constraints+=form==4||form==6?",i":",r";
+      args.push_back(form==4||form==6?static_cast<Value *>(builder.getIntN(bits,-3)):function->getArg(0));types.push_back(integer);
+    }
+    constraints+=",~{memory},~{dirflag},~{fpsr},~{flags}";
+    if(form==8)text="lock "+text;
+    if(form==10)text="inc"+suffix+" $0";
+    if(form==11)text+="\ninc"+suffix+" %gs:$0";
+    auto *type=FunctionType::get(flag?builder.getInt8Ty():builder.getVoidTy(),types,false);
+    auto *call=builder.CreateCall(type,InlineAsm::get(type,text,constraints,true),args);
+    for(unsigned i=0;i<2;++i)call->addParamAttr(i,Attribute::get(context,Attribute::ElementType,integer));
+    builder.CreateRet(flag?static_cast<Value *>(call):builder.getInt8(0));
+    if(form==13) {
+      IRBuilder<> escape(call);
+      auto *target=Function::Create(FunctionType::get(builder.getVoidTy(),{builder.getPtrTy()},false),
+          GlobalValue::ExternalLinkage,"escape",module);
+      escape.CreateCall(target,{source});
+    }
+    if(form==14) {IRBuilder<> ordinary(call);ordinary.CreateLoad(integer,source);}
+    if(form==15)module.setModuleInlineAsm(".lto_discard counter\n");
+    if(form==16)module.setModuleInlineAsm(".set alias, counter\n");
+    if(form==17)module.setModuleInlineAsm(".section \".export_symbol\",\"a\"; .quad counter; .previous\n");
+    if(form==18)module.setModuleInlineAsm(".section \".export_symbol\",\"a\"; .quad counter; .section .data; .quad counter\n");
+    if(form==19)module.setModuleInlineAsm(".data; .pushsection .export_symbol; .quad counter; .popsection\n");
+    if(form==20)module.setModuleInlineAsm(".data; .pushsection .export_symbol; .quad counter; .popsection; .quad counter\n");
+    x86_effects::analyzeCpuStorage(module);
+    bool changed=x86_effects::lowerGsLocalArithmetic(*call);
+    expect(changed==(form<7 || form==15 || form==17 || form==19));
+    unsigned operations=0,loads=0,stores=0,atomics=0;
+    for(auto &block:*function)for(auto &instruction:block) {
+      loads+=isa<LoadInst>(instruction);stores+=isa<StoreInst>(instruction);
+      atomics+=isa<AtomicRMWInst>(instruction)||isa<AtomicCmpXchgInst>(instruction);
+      if(auto *next=dyn_cast<CallBase>(&instruction))operations+=bool(next->getMetadata("ebpfos.koperation.func"));
+    }
+    expect(loads==(form==14) && !stores && !atomics);
+    expect(operations==unsigned(changed));
+    expect(bool(module.getGlobalVariable("__ebpfos_percpu_counter"))==changed);
+    expect(!verifyModule(module,&errs()));
+    if(changed)expect(x86_effects::lowerGsLocalArithmetic(module)==0);
+  }
+  std::printf("GS_LOCAL_CHECKS %u\n",checks);
+}

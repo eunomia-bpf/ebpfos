@@ -1,0 +1,126 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "percpu_effects.h"
+#include "../plan/asm_lifter.h"
+#include "../plan/koperation_binding.h"
+#include "../plan/koperation_emitter.h"
+
+namespace x86_effects {
+// Source GS updates are locally indivisible, but are not LOCK operations.
+// Select storage exactly as for a GS read; a matching L1 descriptor performs
+// the one unlocked memory instruction. An image without it stays unresolved.
+inline bool lowerGsLocalArithmetic(CallBase &call) {
+  using namespace llvm;
+  auto *assembly = dyn_cast<InlineAsm>(call.getCalledOperand());
+  if (!assembly || !isa<CallInst>(call) ||
+      (!call.getType()->isVoidTy() && !call.getType()->isIntegerTy(8))) return false;
+  SmallVector<asm_lifter::BoundOperand, 6> operands;
+  Value *memory = nullptr, *amount = nullptr;
+  unsigned argument = 0, bits = 0;
+  bool sign = false, zero = false;
+  for (auto constraint : assembly->ParseConstraints()) {
+    if (constraint.isMultipleAlternative) return false;
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes[0] != "{memory}" && constraint.Codes[0] != "{flags}" &&
+           constraint.Codes[0] != "{cc}" && constraint.Codes[0] != "{dirflag}" &&
+           constraint.Codes[0] != "{fpsr}")) return false;
+      continue;
+    }
+    asm_lifter::BoundOperand operand;
+    if (constraint.Type == InlineAsm::isOutput && !constraint.isIndirect) {
+      if (constraint.Codes.size() != 1 || sign || zero) return false;
+      auto code = asm_lifter::canonicalFlagConstraint(constraint.Codes[0]);
+      sign = code == "{@ccs}"; zero = code == "{@ccz}";
+      if ((!sign && !zero) || !call.getType()->isIntegerTy(8)) return false;
+      operand.text = "%r13b";
+    } else {
+      if (argument >= call.arg_size()) return false;
+      Value *value = call.getArgOperand(argument);
+      if (constraint.isIndirect && constraint.Codes.size() == 1 && constraint.Codes[0] == "m") {
+        auto *type = call.getParamElementType(argument);
+        if (!value->getType()->isPointerTy() || !type ||
+            (!type->isIntegerTy(32) && !type->isIntegerTy(64)) ||
+            (memory && memory->stripPointerCasts() != value->stripPointerCasts()) ||
+            (bits && bits != type->getIntegerBitWidth())) return false;
+        memory = value; bits = type->getIntegerBitWidth(); operand.text = "(%r11)";
+      } else {
+        bool immediate = constraint.Codes.size() == 1 && constraint.Codes[0] == "i";
+        bool reg = constraint.Codes.size() == 1 && constraint.Codes[0] == "r";
+        bool either = constraint.Codes.size() == 2 &&
+            ((constraint.Codes[0] == "r" && constraint.Codes[1] == "i") ||
+             (constraint.Codes[0] == "i" && constraint.Codes[1] == "r"));
+        if (constraint.Type != InlineAsm::isInput || constraint.isIndirect || amount ||
+            (!immediate && !reg && !either) || !value->getType()->isIntegerTy() ||
+            (value->getType()->getIntegerBitWidth() != 32 && value->getType()->getIntegerBitWidth() != 64)) return false;
+        amount = value;
+        if (immediate || (either && isa<ConstantInt>(value))) {
+          auto *integer = dyn_cast<ConstantInt>(value); if (!integer) return false;
+          operand.text = "$" + std::to_string(integer->getSExtValue());
+        } else operand.text = value->getType()->isIntegerTy(32) ? "%r12d" : "%r12";
+      }
+      ++argument;
+    }
+    operands.push_back(std::move(operand));
+  }
+  if (!memory || argument != call.arg_size() ||
+      (amount && !amount->getType()->isIntegerTy(bits)) ||
+      (call.getType()->isVoidTy() != (!sign && !zero))) return false;
+  unsigned descriptor = koperation_data::descriptorId(*call.getModule(),
+      bits == 32 ? "local_add32" : "local_add64");
+  if (!descriptor) return false;
+  std::vector<asm_lifter::BoundOperand> bound(operands.begin(), operands.end());
+  std::string expanded;
+  if (!asm_lifter::expand(assembly->getAsmString(), bound, expanded)) return false;
+  SmallVector<MCInst, 2> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> info;
+  if (!asm_lifter::parse(expanded, instructions, registers, info) || instructions.size() != 1) return false;
+  auto &instruction = instructions.front();
+  StringRef name = info->getName(instruction.getOpcode());
+  std::string width = std::to_string(bits);
+  bool inc = name == "INC" + width + "m", dec = name == "DEC" + width + "m";
+  bool add = name == "ADD" + width + "mr" || name == "ADD" + width + "mi8" ||
+      name == (bits == 32 ? "ADD32mi" : "ADD64mi32");
+  bool sub = name == "SUB" + width + "mr" || name == "SUB" + width + "mi8" ||
+      name == (bits == 32 ? "SUB32mi" : "SUB64mi32");
+  if (instruction.getFlags() || !(inc || dec || add || sub) ||
+      bool(amount) != bool(add || sub) ||
+      instruction.getNumOperands() != (amount ? 6u : 5u)) return false;
+  auto reg = [&](unsigned index, StringRef expected) {
+    const auto &part = instruction.getOperand(index);
+    return part.isReg() && part.getReg() && StringRef(registers->getName(part.getReg())) == expected;
+  };
+  if (!reg(0,"R11") || !instruction.getOperand(1).isImm() || instruction.getOperand(1).getImm()!=1 ||
+      !instruction.getOperand(2).isReg() || instruction.getOperand(2).getReg() ||
+      !instruction.getOperand(3).isImm() || instruction.getOperand(3).getImm() || !reg(4,"GS")) return false;
+  if (amount) {
+    const auto &encoded = instruction.getOperand(5);
+    if (encoded.isReg()) { if (!reg(5,bits==32 ? "R12D" : "R12")) return false; }
+    else if (!encoded.isImm() || !isa<ConstantInt>(amount) ||
+        APInt(bits,encoded.getImm()) != cast<ConstantInt>(amount)->getValue()) return false;
+  }
+  if (getKnownAlignment(memory,call.getModule()->getDataLayout(),&call).value() < bits/8) return false;
+  IRBuilder<> builder(&call); builder.SetCurrentDebugLocation(call.getDebugLoc());
+  auto *selected = cpuStorageAddress(builder,memory,bits,CpuAccess::Read);
+  if (!selected) return false;
+  Value *delta = amount ? amount : builder.getIntN(bits,1);
+  if (dec || sub) delta = builder.CreateNeg(delta);
+  Value *old = koperation_data::emitKoperation(builder,descriptor,descriptor,{selected,delta},bits);
+  if (sign || zero) {
+    Value *updated = builder.CreateAdd(old,delta);
+    Value *flag = sign ? builder.CreateICmpSLT(updated,builder.getIntN(bits,0)) :
+                        builder.CreateICmpEQ(updated,builder.getIntN(bits,0));
+    call.replaceAllUsesWith(builder.CreateZExt(flag,builder.getInt8Ty()));
+  }
+  call.eraseFromParent(); return true;
+}
+inline unsigned lowerGsLocalArithmetic(Module &module) {
+  SmallVector<CallBase *,32> calls;
+  for(auto &function:module)for(auto &block:function)for(auto &instruction:block)
+    if(auto *call=dyn_cast<CallBase>(&instruction))if(isa<InlineAsm>(call->getCalledOperand()))calls.push_back(call);
+  unsigned changed=0;
+  for(auto *call:calls)if(lowerGsLocalArithmetic(*call))++changed;
+  errs()<<"U_GS_LOCAL_ARITHMETIC sites="<<changed<<'\n'; return changed;
+}
+} // namespace x86_effects

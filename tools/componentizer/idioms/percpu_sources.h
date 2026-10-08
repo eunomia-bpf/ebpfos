@@ -19,7 +19,9 @@ inline bool onlyGsMemory(CallBase &call, Value &global, StringMap<bool> &cache, 
     if (constraint.Type == InlineAsm::isClobber) continue;
     bool registerImmediate = constraint.Codes.size() == 2 &&
         ((constraint.Codes[0] == "r" && constraint.Codes[1] == "e") ||
-         (constraint.Codes[0] == "e" && constraint.Codes[1] == "r"));
+         (constraint.Codes[0] == "e" && constraint.Codes[1] == "r") ||
+         (constraint.Codes[0] == "r" && constraint.Codes[1] == "i") ||
+         (constraint.Codes[0] == "i" && constraint.Codes[1] == "r"));
     if (constraint.isMultipleAlternative ||
         (constraint.Codes.size() != 1 && !registerImmediate)) return false;
     StringRef code = constraint.Codes.front();
@@ -248,16 +250,62 @@ inline void analyzeCpuStorage(Module &module) {
   std::unique_ptr<MCAsmInfo> info(target->createMCAsmInfo(*registers, "x86_64-pc-linux-gnu", MCTargetOptions()));
   SmallPtrSet<GlobalVariable *, 16> literal;
   SmallPtrSet<Function *, 16> literalFunctions;
-  auto scan = [&](StringRef text) {
+  auto scan = [&](StringRef text, bool moduleMetadata = false) {
     AsmLexer lexer(*info); lexer.setBuffer(text);
+    bool statementStart = true, discard = false;
+    bool sectionOperand = false;
+    StringRef section, previous;
+    SmallVector<StringRef, 4> sections;
     while (!lexer.Lex().is(AsmToken::Eof)) {
+      if (lexer.getTok().is(AsmToken::EndOfStatement)) {
+        statementStart = true; discard = false; sectionOperand = false; continue;
+      }
+      if (statementStart) {
+        // LLVM's .lto_discard lists IR-provided symbols for the assembler;
+        // it emits no access or relocation. This is not an assembly alias
+        // or a GS operand, and must not prevent giving the IR object one
+        // coherent set of CPU instances. All other literal uses still count.
+        discard = lexer.getTok().is(AsmToken::Identifier) &&
+            lexer.getTok().getString() == ".lto_discard";
+        statementStart = false;
+        if (moduleMetadata && lexer.getTok().is(AsmToken::Identifier)) {
+          StringRef directive = lexer.getTok().getString();
+          if (directive == ".section" || directive == ".pushsection") {
+            if (directive == ".pushsection") sections.push_back(section);
+            sectionOperand = true; continue;
+          }
+          if (directive == ".previous") {
+            std::swap(section, previous); continue;
+          }
+          if (directive == ".popsection") {
+            section = sections.empty() ? StringRef() : sections.pop_back_val();
+            continue;
+          }
+          if (directive == ".text" || directive == ".data" || directive == ".bss") {
+            previous = section; section = directive; continue;
+          }
+        }
+      }
+      if (sectionOperand) {
+        previous = section;
+        section = lexer.getTok().is(AsmToken::String) ? lexer.getTok().getStringContents() :
+            lexer.getTok().is(AsmToken::Identifier) ? lexer.getTok().getString() : StringRef();
+        sectionOperand = false;
+        continue;
+      }
+      // Linux's .export_symbol records linker exports, not executable
+      // accesses to a native object. Component exports refer to the compiled
+      // object's storage; these native-address records are not runtime data.
+      // Only module metadata gets this treatment. A real literal operand,
+      // alias or relocation in any other section still prevents lowering.
+      if (discard || (moduleMetadata && section == ".export_symbol")) continue;
       if (!lexer.getTok().is(AsmToken::Identifier)) continue;
       if (auto *function = module.getFunction(lexer.getTok().getString())) literalFunctions.insert(function);
       auto found = symbols.find(lexer.getTok().getString());
       if (found != symbols.end()) for (auto *global : found->second) literal.insert(global);
     }
   };
-  scan(module.getModuleInlineAsm());
+  scan(module.getModuleInlineAsm(), true);
   for (auto &function : module) for (auto &block : function) for (auto &instruction : block)
     if (auto *call = dyn_cast<CallBase>(&instruction))
       if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand())) scan(assembly->getAsmString());

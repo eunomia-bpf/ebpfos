@@ -552,7 +552,7 @@ inline void emitPointerTagBtfBinding(raw_ostream &out);
 inline void emitCoreBtfBindings(StringRef directory) {
   static const StringRef operations[] = {
       "xadd64", "atomic64", "atomic32", "bit64", "compiler_barrier",
-      "tzcnt64", "load32", "current_task", "cmp_mask"};
+      "tzcnt64", "load32", "current_task", "cmp_mask", "local_add32", "local_add64"};
   std::string text;
   raw_string_ostream out(text);
   out << "operation\tdescriptor\n";
@@ -641,6 +641,14 @@ inline std::string macro(StringRef name, StringRef semantic, ArrayRef<uint8_t> b
   return "/* "+semantic.str()+" */\n#define EBPFOS_KOP_"+name.str()+"_SEMANTIC_SHA256 { "+cBytes(digest(semantic))+" }\n#define EBPFOS_KOP_"+name.str()+ (prefix ? "_NATIVE_PREFIX" : "_NATIVE_BYTES")+" { "+cBytes(bytes)+" }\n";
 }
 inline void emitSimple(StringRef directory) {
+  for (unsigned bits : {32u, 64u}) {
+    std::string width = std::to_string(bits), family = "local_add" + width;
+    std::string suffix = bits == 32 ? "l" : "q";
+    std::string input = bits == 32 ? "%esi" : "%rsi", result = bits == 32 ? "%eax" : "%rax";
+    write(directory, "koperation_" + family + ".generated.h", banner() +
+        macro(StringRef(family).upper(), "kop-" + family + "-v1:local-interruption-atomic;remote-nonatomic:old=*ptr;*ptr=old+delta",
+              nativeBytes("mov" + suffix + " " + input + ", " + result + "\nxadd" + suffix + " " + result + ", (%rdi)")));
+  }
   write(directory,"koperation_xadd64.generated.h",banner()+macro("XADD64","kop-xadd64-v1:seqcst:old=atomic_fetch_add_u64(ptr,delta)",nativeBytes("movq %rsi, %rax\nlock xaddq %rax, (%rdi)"))+
         "#define EBPFOS_KOP_XADD64_PROOF0 BPF_MOV64_REG(BPF_REG_0, BPF_REG_2)\n#define EBPFOS_KOP_XADD64_PROOF1 BPF_ATOMIC_OP(BPF_DW, BPF_ADD | BPF_FETCH, BPF_REG_1, BPF_REG_0, 0)\n");
   write(directory,"koperation_compiler_barrier.generated.h",banner()+

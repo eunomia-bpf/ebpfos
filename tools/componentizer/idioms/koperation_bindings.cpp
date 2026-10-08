@@ -3,6 +3,7 @@
 #include "../btf_image.h"
 #include "../plan/koperation_data.h"
 #include "percpu_sources.h"
+#include "percpu_local_effects.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include <cstdlib>
@@ -77,6 +78,8 @@ struct Bind : PassInfoMixin<Bind> {
     for (auto entry : {std::make_pair("xadd64", "u64(u64*,u64)"),
                        std::make_pair("atomic64", "u64(u64*,u64,u64)"),
                        std::make_pair("atomic32", "u32(u32*,u32,u32)"),
+                       std::make_pair("local_add32", "u32(u32*,u32)"),
+                       std::make_pair("local_add64", "u64(u64*,u64)"),
                        std::make_pair("load32", "u32(u32*)")})
       abis.emplace(entry.first, entry.second);
     unsigned bound = 0;
@@ -96,6 +99,7 @@ struct Bind : PassInfoMixin<Bind> {
       ++bound;
     }
     errs() << "KOperation bindings: " << bound << " matching image descriptors\n";
+    x86_effects::lowerGsLocalArithmetic(module);
     return PreservedAnalyses::none();
   }
 };
