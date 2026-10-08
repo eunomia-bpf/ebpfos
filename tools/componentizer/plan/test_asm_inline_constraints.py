@@ -11,6 +11,51 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_locked_byte_masks_require_an_initialized_aligned_integer_cell(self):
+        for operation in ('or','and','xor'):
+            for bits in (32,64):
+                for offset in range(bits//8):
+                    with self.subTest(operation=operation,bits=bits,offset=offset):
+                        body=f'''@word = global i{bits} 0, align 8
+ define void @update(i8 %mask) {{
+ call void asm sideeffect "lock {operation}b $1,$0", "=*m,iq,*m,~{{memory}},~{{flags}}"(ptr elementtype(i8) getelementptr(i8,ptr @word,i64 {offset}),i8 %mask,ptr elementtype(i8) getelementptr(i8,ptr @word,i64 {offset}))
+ ret void
+ }}'''
+                        lifted,_=self.lower(body)
+                        self.assertNotIn('lock '+operation+'b',lifted)
+                        self.assertIn('atomicrmw volatile '+operation,lifted)
+                        self.assertIn('i32',lifted)
+                        self.assertIn('seq_cst, align 4',lifted)
+                        self.assertNotIn('atomicrmw volatile '+operation+' ptr @word, i8',lifted)
+        promoted='''@word = global i32 0, align 4
+ define void @promoted(i64 %mask) {
+ call void asm sideeffect "lock; orb ${1:b},$0", "=*m,iq,*m,~{memory},~{flags}"(ptr elementtype(i8) @word,i64 %mask,ptr elementtype(i8) @word)
+ ret void
+ }'''
+        lifted,_=self.lower(promoted)
+        self.assertNotIn('lock;',lifted)
+        self.assertIn('trunc i64 %mask to i32',lifted)
+        self.assertRegex(lifted,r'and i32 %\w+, 255')
+        self.assertIn('atomicrmw volatile or',lifted)
+        baseline='''@word = global i32 0, align 4
+ define void @control(i8 %mask) {
+ call void asm sideeffect "lock orb $1,$0", "=*m,iq,*m,~{memory},~{flags}"(ptr elementtype(i8) @word,i8 %mask,ptr elementtype(i8) @word)
+ ret void
+ }'''
+        for replacement in ('@word = global [4 x i8] zeroinitializer, align 4',
+                            '@word = external global i32, align 4',
+                            '@word = global i32 undef, align 4',
+                            '@word = global i32 0, align 1',
+                            '@word = global ptr null, align 8',
+                            '@word = global i32 0, section ".data..percpu", align 4'):
+            retained,_=self.lower(baseline.replace(baseline.splitlines()[0],replacement))
+            self.assertIn('lock orb',retained)
+        for replacement in (baseline.replace('lock orb','orb'),
+                            baseline.replace('lock orb','lock xorb').replace('~{memory},',''),
+                            baseline.replace('lock orb $1,$0','lock orb $1,$0; incb $0')):
+            retained,_=self.lower(replacement)
+            self.assertIn('asm sideeffect',retained)
+
     def test_gs_stores_select_signed_immediates_or_full_width_registers(self):
         prefix='''@__per_cpu_offset = constant [4 x i64] zeroinitializer
 @word = global i64 0, section ".data..percpu", align 8, !ebpfos.percpu.gs-only !0

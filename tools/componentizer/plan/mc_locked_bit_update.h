@@ -22,16 +22,7 @@ inline bool liftLockedMemoryBitUpdate(CallBase *call,InlineAsm *assembly) {
   std::unique_ptr<MCRegisterInfo> registers;
   std::unique_ptr<MCInstrInfo> opcodes;
   if (!parse(text,instructions,registers,opcodes,{},false,true)) return false;
-  // MC represents a separately written LOCK prefix as its own MCInst.
-  // It is still part of the following machine instruction, not another
-  // memory effect. Bind that opcode identity without rewriting source text.
-  if (instructions.size()==2 &&
-      opcodes->getName(instructions.front().getOpcode())=="LOCK_PREFIX" &&
-      !instructions.front().getFlags() && !instructions.front().getNumOperands() &&
-      !instructions.back().getFlags()) {
-    instructions.back().setFlags(0x10);
-    instructions.erase(instructions.begin());
-  }
+  joinSingleLockPrefix(instructions,*opcodes);
   if (instructions.size()!=1) return false;
   const auto &instruction=instructions.front();
   StringRef opcode=opcodes->getName(instruction.getOpcode());

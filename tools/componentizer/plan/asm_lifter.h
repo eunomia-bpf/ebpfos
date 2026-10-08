@@ -325,6 +325,20 @@ static bool parse(StringRef text, SmallVectorImpl<MCInst> &instructions,
   return true;
 }
 
+// MC emits a separately written LOCK prefix as its own MCInst. It belongs
+// to the following instruction; joining this pair never erases another
+// instruction or an existing prefix.
+inline void joinSingleLockPrefix(SmallVectorImpl<MCInst> &instructions,
+                                 const MCInstrInfo &opcodes) {
+  if (instructions.size()==2 &&
+      opcodes.getName(instructions.front().getOpcode())=="LOCK_PREFIX" &&
+      !instructions.front().getFlags() && !instructions.front().getNumOperands() &&
+      !instructions.back().getFlags()) {
+    instructions.back().setFlags(0x10);
+    instructions.erase(instructions.begin());
+  }
+}
+
 static bool supported(StringRef opcode, const MCInst &instruction) {
   if (instruction.getFlags() || instruction.getNumOperands() < 2) return false;
   for (unsigned bits : {32U, 64U}) {
