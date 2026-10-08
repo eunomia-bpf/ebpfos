@@ -11,7 +11,7 @@ import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-CORE_ARCHIVE = ROOT/'results/m2-core-wk-20261008.tar.gz'
+CORE_ARCHIVE = ROOT/'results/m2-core-current-wk-20261008.tar.gz'
 
 
 def admitted_functions(rows):
@@ -127,7 +127,11 @@ def status(result, run):
         leading, count = classes.most_common(1)[0]
         stage_rows.append(f'| {stage} | {sum(classes.values()):,} | {leading or "—"}: {count:,} |')
     stages = '\n'.join(stage_rows)
-    delta = ('WK-reported net admission change: '+str(result['wk_delta']['admitted'])
+    comparison = result.get('batch_comparison')
+    delta = (f"{comparison['admissions_added']} gained, {comparison['admissions_removed']} lost; "
+             f"net {comparison['admission_net']:+d}. No per-rule attribution."
+             if comparison else
+             'WK-reported net admission change: '+str(result['wk_delta']['admitted'])
              if result.get('wk_delta') and 'admitted' in result['wk_delta'] else
              'Not established: needs two comparable full batches.')
     agreement = result['wk_closure_count_agrees']
@@ -142,6 +146,9 @@ def status(result, run):
     state_limitation = ('' if result['shared_state_external'] else
                         'Baseline limitation: isolated mutable globals could be folded during O2. '
                         'Counts describe this compiler output; source-equivalent admission is not established.\n')
+    if comparison and comparison['shared_state_visibility_changed']:
+        state_limitation = ('Current run preserves shared-state visibility; the prior private-global baseline '
+                            'and multiple compiler changes prevent per-rule attribution.\n')
     return f'''# BusyBox kernel: whole-image measurement
 
 **WK stock-admitted {result['admitted']:,}/{n:,} ({100*result['admitted']/n:.2f}%);
@@ -186,7 +193,7 @@ WK/M2 closure count agreement: {agreement}. Historical fixtures add no coverage.
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
-| Compiler-rule delta | {delta} | Owner's representative native/BPF KVM test required |
+| Whole-batch change | {delta} | Owner's representative native/BPF KVM test required |
 
 {recovery}Raw WK rows/graph/KVM logs:`{raw}`; M2 join:`{result.get('join_archive', 'results/m2-wk-join-20261007.tar.gz')}`.
 Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run {raw} --out {output}{recovery_option} --publish`.
@@ -222,6 +229,33 @@ def main():
     result['core_archive'] = str(archive.relative_to(ROOT))
     result['join_archive'] = str(args.out.with_suffix('.tar.gz'))
     args.out.mkdir(parents=True, exist_ok=True)
+    if result['full_batch'] and summary.get('previous'):
+        previous_run = Path(summary['previous'])
+        if not previous_run.is_absolute(): previous_run = ROOT/previous_run
+        previous_rows, _, previous_summary, _ = read_run(previous_run)
+        if (previous_summary['diagnostic'] or len(previous_rows) != len(rows)
+                or {r['function'] for r in previous_rows} != {r['function'] for r in rows}):
+            raise ValueError('previous batch is not a complete matching source cohort')
+        old_admitted = admitted_functions(previous_rows); new_admitted = admitted_functions(rows)
+        old_complete = {r['function'] for r in previous_rows if r['closure_complete']}
+        new_complete = set(result['complete_functions'])
+        comparison = {'admissions_added': len(new_admitted-old_admitted),
+                      'admissions_removed': len(old_admitted-new_admitted),
+                      'admission_net': len(new_admitted)-len(old_admitted),
+                      'closures_added': len(new_complete-old_complete),
+                      'closures_removed': len(old_complete-new_complete),
+                      'shared_state_visibility_changed':
+                          result['shared_state_external'] != previous_summary.get('shared_state_external', False)}
+        if summary.get('delta') and comparison['admission_net'] != summary['delta']['admitted']:
+            raise ValueError('WK admission delta disagrees with per-function comparison')
+        result['batch_comparison'] = comparison
+        with (args.out/'changed-functions.tsv').open('w') as stream:
+            writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
+            writer.writerow(['function', 'metric', 'change'])
+            for metric, before, after in [('admission',old_admitted,new_admitted),
+                                          ('closure',old_complete,new_complete)]:
+                writer.writerows((name,metric,'gained') for name in sorted(after-before))
+                writer.writerows((name,metric,'lost') for name in sorted(before-after))
     (args.out/'joined-summary.json').write_text(json.dumps(result, indent=2)+'\n')
     if args.recover_saved:
         for filename, records in [('recovered-per-function.jsonl.gz', rows), ('recovered-auxiliary.jsonl.gz', auxiliary)]:
