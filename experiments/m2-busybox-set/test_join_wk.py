@@ -16,6 +16,15 @@ def node(name, callees='', indirect=0):
 
 
 class JoinTests(unittest.TestCase):
+    def test_measurement_repair_names_the_current_batch_change(self):
+        repair='Distinct BTF function names resolve the observed source-name collision'
+        result=measure([dict(row('leaf'),own_body_verdict='admitted')],[node('leaf')],
+                       dict(denominator=1,measured=1,diagnostic=False,closure_complete=1,
+                            measurement='per-subprogram',measurement_repair=repair),set())
+        report=status(result,Path('/recorded'))
+        self.assertIn(repair,report)
+        self.assertNotIn('changed verification order',report)
+
     def test_named_body_success_survives_a_later_callee_failure(self):
         caller=dict(row('caller'),rc=-13,own_body_verdict='admitted')
         callee=dict(row('callee',False),own_body_verdict='rejected')

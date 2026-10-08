@@ -11,7 +11,7 @@ import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-CORE_ARCHIVE = ROOT/'results/m2-core-wk-014152-20261008.tar.gz'
+CORE_ARCHIVE = ROOT/'results/m2-core-wk-030431-20261008.tar.gz'
 
 
 def admitted_functions(rows):
@@ -159,8 +159,8 @@ def status(result, run):
         state_limitation = ('Current run preserves shared-state visibility; the prior private-global baseline '
                             'and multiple compiler changes prevent per-rule attribution.\n')
     if result.get('measurement_repair'):
-        state_limitation += ('WK changed verification order to check the root first; '
-                             'this delta includes that measurement repair.\n')
+        state_limitation += ('WK measurement repair: '+result['measurement_repair']+'. '
+                             'This delta includes the repair.\n')
     admission_label = 'Stock own-body admitted' if result['measurement'] == 'per-subprogram' else 'WK stock-admitted'
     metric_label = 'Own-body admitted' if result['measurement'] == 'per-subprogram' else 'Stock-admitted'
     change_row = f'| Whole-batch change | {delta} | Owner\'s representative native/BPF KVM test required |'
