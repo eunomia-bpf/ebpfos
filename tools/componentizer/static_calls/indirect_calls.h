@@ -53,10 +53,16 @@ struct IndirectAnalysis {
   std::map<Function *,std::array<unsigned,3>> registerEffectOwners;
   std::set<Argument *> spanArguments;
   std::set<Field> erasedCodeFields;
+  std::set<Value *> erasedCodeObjects;
+  static bool codeValue(Value *value) {
+    if(function(value))return true;
+    auto *op=dyn_cast<Operator>(value);
+    return op && op->getOpcode()==Instruction::PtrToInt && function(op->getOperand(0));
+  }
   explicit IndirectAnalysis(Analysis &analysis):a(analysis) {
-    // Some source slots erase a callback to void*. Their native pointer
-    // spelling cannot establish a data-only effect once IR calls through
-    // that slot. This records storage effects, not a guessed prototype.
+    // Source slots can erase a callback to void* or integer bits. Neither
+    // spelling proves a data-only effect when actual code values reside
+    // there. This records storage effects, not a guessed prototype.
     Analysis::LoadEffect loads=[&](LoadInst *load,Flow &,const Analysis::CallContext *) {
       markErasedCode(load->getPointerOperand(),load);return false;
     };
@@ -64,18 +70,36 @@ struct IndirectAnalysis {
       erasedInitializer(&g,g.getInitializer(),g.getValueType(),0);
     for(auto &f:a.m)for(auto &i:instructions(f)) {
       if(auto *call=dyn_cast<CallBase>(&i))
-        if(!call->isInlineAsm() && !function(call->getCalledOperand()))
+        if(!call->isInlineAsm() && !function(call->getCalledOperand())) {
           a.effectFlow(call->getCalledOperand(),nullptr,&loads);
-      if(auto *store=dyn_cast<StoreInst>(&i)) {
-        auto *value=store->getValueOperand()->stripPointerCastsAndAliases();
-        if(function(value))markErasedCode(store->getPointerOperand(),store);
-      }
+          // An integer load used as a callee is code storage even though
+          // ordinary target flow still refuses its erased prototype. Look
+          // through exact-width transport only; this grants no targets.
+          SmallVector<Value *,16> leaves;
+          a.mergeInputs(call->getCalledOperand(),nullptr,leaves);
+          for(auto *leaf:leaves)if(auto *cast=dyn_cast<Operator>(leaf);
+             cast && cast->getOpcode()==Instruction::IntToPtr &&
+             cast->getOperand(0)->getType()->isIntegerTy(a.m.getDataLayout().getPointerSizeInBits(
+               cast->getType()->getPointerAddressSpace())))
+            a.effectFlow(cast->getOperand(0),nullptr,&loads);
+        }
+      Value *value=nullptr,*address=nullptr;
+      if(auto *store=dyn_cast<StoreInst>(&i)){value=store->getValueOperand();address=store->getPointerOperand();}
+      if(auto *store=dyn_cast<AtomicRMWInst>(&i)){value=store->getValOperand();address=store->getPointerOperand();}
+      if(auto *store=dyn_cast<AtomicCmpXchgInst>(&i)){value=store->getNewValOperand();address=store->getPointerOperand();}
+      if(value && codeValue(value))markErasedCode(address,&i);
     }
   }
   void erasedInitializer(GlobalVariable *object,Constant *value,Type *type,uint64_t offset) {
-    if(function(value)) {
+    if(codeValue(value)) {
       unsigned root=a.objectType(object);
-      if(offset<=INT64_MAX && a.atOffset(root,offset))markErasedCode(a.leafField(root,offset));
+      if(offset<=INT64_MAX && a.atOffset(root,offset)) {
+        if(markErasedCode(a.leafField(root,offset)))return;
+        // A native function-pointer slot is already protected. Do not
+        // turn its enclosing object's ordinary data into code storage.
+        if(!dataSpan(root,offset,1))return;
+      }
+      erasedCodeObjects.insert(object);
       return;
     }
     if(value->isNullValue())return;
@@ -91,18 +115,28 @@ struct IndirectAnalysis {
     }
   }
   void markErasedCode(Value *address,Instruction *use=nullptr) {
-    markErasedCode(a.addressField(address,0,use));
+    if(markErasedCode(a.addressField(address,0,use)))return;
+    int64_t offset=0;
+    auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+    unsigned root=a.objectType(base);
+    if(root && offset>=0 && !dataSpan(root,offset,1))return;
+    if(isa<GlobalVariable>(base) || isa<AllocaInst>(base))erasedCodeObjects.insert(base);
   }
-  void markErasedCode(Analysis::Field field) {
+  bool markErasedCode(Analysis::Field field) {
     auto *record=a.btf.type(field.first);
-    if(!record || (!btf_is_struct(record) && !btf_is_union(record)))return;
+    if(!record || (!btf_is_struct(record) && !btf_is_union(record)))return false;
+    bool found=false;
     for(unsigned i=0;i<btf_vlen(record);++i) {
       auto &member=btf_members(record)[i];
       if(btf_member_bitfield_size(record,i) || btf_member_bit_offset(record,i)%8 ||
          int64_t(btf_member_bit_offset(record,i)/8)!=field.second)continue;
       auto *type=a.btf.type(a.btf.strip(member.type));
-      if(type && btf_is_ptr(type) && !codePrototype(member.type))erasedCodeFields.insert({field.first,i});
+      if(type && (btf_is_ptr(type) || btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type))) {
+        found=true;
+        if(!codePrototype(member.type))erasedCodeFields.insert({field.first,i});
+      }
     }
+    return found;
   }
   static int registerEffect(CallBase *call) {
     auto *callee=function(call->getCalledOperand());
@@ -275,6 +309,7 @@ struct IndirectAnalysis {
     if(__builtin_add_overflow(low,displacement,&low) ||
        __builtin_add_overflow(high,displacement,&high) ||
        !variable || low<0 || high<low || bytes>UINT64_MAX-uint64_t(high-low))return false;
+    if(erasedCodeObjects.count(base))return false;
     unsigned root=a.objectType(base),type=root;bool record=false;
     for(unsigned depth=0;depth<=24;++depth) {
       auto *t=a.btf.type(a.btf.strip(type));if(!t)return false;
@@ -288,6 +323,7 @@ struct IndirectAnalysis {
     if(a.conflictingLocal(address))return false;
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
+    if(erasedCodeObjects.count(base))return false;
     unsigned root=a.objectType(base);
     auto record=[&](unsigned type) {
       for(unsigned depth=0;depth<=24;++depth) {
@@ -377,7 +413,8 @@ struct IndirectAnalysis {
     // inside that object still requires the ordinary callback store proof.
     bool known=global->hasLocalLinkage() && global->hasDefinitiveInitializer() &&
       !global->isExternallyInitialized() && !global->isThreadLocal() &&
-      !containsCodeStorage(a.objectType(global)) && !GlobalStatus::analyzeGlobal(global,status);
+      !erasedCodeObjects.count(global) && !containsCodeStorage(a.objectType(global)) &&
+      !GlobalStatus::analyzeGlobal(global,status);
     std::set<Value *> pending{global},seen;
     while(known && !pending.empty()) {
       auto *pointer=*pending.begin();pending.erase(pending.begin());if(!seen.insert(pointer).second)continue;

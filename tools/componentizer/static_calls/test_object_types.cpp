@@ -255,6 +255,44 @@ int main(int argc,char **argv) {
   if(storedEffects.nonCodeSpan(storedCode,8) || storedEffects.codePrototype(erasedPointer) ||
      storedEffects.nonCodeSpan(initializedCode,1) || !storedEffects.containsCodeStorage(initializedRecord) ||
      storedEffects.privateDataAccess(initializedCode,builder.getInt64Ty()))return 1;
+  // Integer spelling also erases code storage. An actual function-address
+  // producer or call through its bits protects the slot without fabricating
+  // a BTF function prototype. Adjacent ordinary integer data stays data.
+  int integerRecord=btf__add_struct(types.data,"integer_code_storage",16);
+  if(integerRecord<0 || btf__add_field(types.data,"value",word,0,0)<0 ||
+     btf__add_field(types.data,"data",word,64,0)<0)return 2;
+  auto *integerLayout=StructType::get(builder.getInt64Ty(),builder.getInt64Ty());
+  auto *codeBits=ConstantExpr::getPtrToInt(target,builder.getInt64Ty());
+  auto *initializedBits=new GlobalVariable(*module,integerLayout,false,GlobalValue::InternalLinkage,
+    ConstantStruct::get(integerLayout,{codeBits,builder.getInt64(0)}),"initialized_integer_code");
+  recovered.sourceStorage[initializedBits]={unsigned(integerRecord),0};
+  auto *storedBits=new GlobalVariable(*module,builder.getInt64Ty(),false,GlobalValue::InternalLinkage,
+    builder.getInt64(0),"stored_integer_code");
+  recovered.sourceStorage[storedBits]={unsigned(word),0};
+  builder.CreateStore(codeBits,storedBits);
+  auto *atomicBits=new GlobalVariable(*module,builder.getInt64Ty(),false,GlobalValue::InternalLinkage,
+    builder.getInt64(0),"atomic_integer_code");
+  recovered.sourceStorage[atomicBits]={unsigned(word),0};
+  builder.CreateAtomicCmpXchg(atomicBits,builder.getInt64(0),codeBits,MaybeAlign(8),
+    AtomicOrdering::SequentiallyConsistent,AtomicOrdering::SequentiallyConsistent);
+  auto *calledBits=new GlobalVariable(*module,builder.getInt64Ty(),false,GlobalValue::InternalLinkage,
+    builder.getInt64(0),"called_integer_code");
+  recovered.sourceStorage[calledBits]={unsigned(word),0};
+  auto *loadedBits=builder.CreateLoad(builder.getInt64Ty(),calledBits);
+  builder.CreateCall(target->getFunctionType(),builder.CreateIntToPtr(loadedBits,target->getType()),
+    {builder.getInt64(0)});
+  auto *plainBits=new GlobalVariable(*module,builder.getInt64Ty(),false,GlobalValue::InternalLinkage,
+    builder.getInt64(3),"plain_integer_data");
+  recovered.sourceStorage[plainBits]={unsigned(word),0};
+  IndirectAnalysis integerEffects(recovered);
+  if(!integerEffects.erasedCodeFields.count({unsigned(integerRecord),0}) ||
+     integerEffects.dataSpan(integerRecord,0,1) || !integerEffects.dataSpan(integerRecord,8,8) ||
+     integerEffects.codePrototype(word) || integerEffects.nonCodeSpan(initializedBits,1))return 1;
+  for(auto *object:{storedBits,atomicBits,calledBits})
+    if(integerEffects.nonCodeSpan(object,1) ||
+       integerEffects.privateDataAccess(object,builder.getInt64Ty()))return 1;
+  if(!integerEffects.nonCodeSpan(plainBits,8) ||
+     !integerEffects.privateDataAccess(plainBits,builder.getInt64Ty()))return 1;
   if(!spans.dataSpan(container,0,40) || !spans.dataSpan(container,3,34) ||
      !spans.dataSpan(container,48,8) || spans.dataSpan(container,32,16) ||
      spans.dataSpan(container,39,2) || spans.dataSpan(container,48,9) ||
