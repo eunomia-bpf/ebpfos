@@ -59,6 +59,9 @@ def main():
     stack = next(s for s in record['sources'] if s.get('function')=='stack_ops_caller')
     assert stack['value']['known_functions'] == ['target_xor'] and not stack['value']['unknown']
     assert calls['singleton_caller']['closed'] and len(calls['singleton_caller']['targets']) == 1
+    linked=calls['linked_reader']
+    assert linked['closed'] and linked['fields'][0]['name']=='struct linked_methods.run'
+    assert {r['function'] for r in linked['targets']}=={'target_add'}
     assert calls['table_caller']['closed'] and not calls['table_caller']['fields']
     assert {r['function'] for r in calls['table_caller']['targets']}=={'target_add','target_xor'}
     assert any(r['kind']=='readonly_callback_table' for r in calls['table_caller']['value_flow']['origins'])

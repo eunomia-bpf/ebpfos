@@ -3,42 +3,31 @@
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | Typed static bindings and source-field initializer/store effects | 0 credited; WK pending | Compiler controls pass; KVM pending |
-| Constant callbacks, immutable ops objects and closed conditional inputs | 0 credited; WK pending | Compiler controls and canonical LLVM verification pass; KVM pending |
+| Constant/private callbacks, immutable ops objects, NULL guard folding and preserved pointer observations | 0 credited; WK pending | Compiler controls and canonical LLVM verification pass; KVM pending |
 | Reject unresolved indirect calls before BPF code generation | 0 credited | Saved WK IR checks pass; no new execution |
-| Recover initializer storage from matching source type graphs | 0 credited; WK pending | Type/storage controls and canonical LLVM verification pass; KVM pending |
-| Retain nominal object types across compatible pointer merges | 0 credited; WK pending | Nominal identity/merge controls and canonical LLVM verification pass; KVM pending |
-| Specialize constant callbacks that are also stored or observed; preserve their source pointer values | 0 credited; WK pending | Stored-pointer/address-observation controls and canonical LLVM verification pass; KVM pending |
-| Substitute optional NULL callbacks and fold specialized guards before dependency analysis | 0 credited; WK pending | NULL-store and unreachable-call controls; canonical LLVM verification passes; KVM pending |
-| Keep exact constant inputs for private callbacks with stores/observations; substitute closed nonnullable singleton flows | 0 credited; WK pending | Loaded singleton, private-store, address-observation and nullable-input controls pass; canonical LLVM verification passes; KVM pending |
+| Match source storage and retain record types across pointer merges | 0 credited; WK pending | Type/storage controls and canonical LLVM verification pass; KVM pending |
+| Recover embedded-list callback fields from seeded pointer-load loops and matching source/BTF record views | 0 credited; next WK full run pending | Changed-type, unknown-input and conflicting-view controls pass; KVM pending |
 
-Latest rule adds **8 specialized calls / 8 variants**, including two core
-`smp_call_function_many_cond` variants. Each retains its two unresolved
-`smp_ops` IPI methods. Field target sets and closed/encoded flags are unchanged.
-Canonical lowering: 358 specialized calls / 256 variants, 36 indirect calls
-lowered, 3,510 unresolved sites including copied bodies (four additional sites
-from the new core variants); 1,559 field entries. All 374 static bindings remain
-open. The prior guard rule removed 53 unresolved sites, 46 in core variants;
-its report incorrectly called the remaining IPI methods tracepoint calls.
+Latest rule recovers/corrects fields at **100 unresolved sites**, including
+**seven sites in six core functions**. Scheduling's `balance_callback.func`
+now has one observed target instead of ten unrelated candidates;
+`__wake_up_common` resolves to `wait_queue_entry.func` and its 11 stored targets.
+Source views identify fields; they grant no pointer authority. Open writers,
+registration inputs and prototype mismatches remain unresolved.
 
-Acceptance awaits the next full WK barrier table and closure-complete count.
-The completed reference is **1,444 admitted / 1,394 closure-complete** (WK
-030431), predating these changes: its lowering log still has 214 specialized
-calls / 155 variants. Its admission delta includes a BTF-name measurement repair.
-WK 042115 has started with the updated compiler.
-The [ranked queue](PRIORITY.md) uses current CORE.md. No new closure fixture or
-KVM execution.
+Canonical LLVM verification passes: **36 indirect calls lowered / 3,510
+unresolved sites**, unchanged; **1,570 field entries** (11 added), 358 specialized
+calls / 256 variants. No field set or static binding became closed. The attempted
+immutable-load rule produced no whole-image gain and was removed.
 
-Raw: `results/sc-singleton-callback-flow-20261008.tar.gz`: `summary.json`,
-`bindings.json`, `lower-result.json`, build/verification/control logs, compiler
-plugins and controls (including the initial obsolete public-entry assertion);
-`singleton-only-*` records the first trial with no canonical lowering change.
-Previous: `results/sc-null-callback-control-20261008.tar.gz`: `summary.json`,
-`bindings.json`, `lower-result.json`, build/verification/control logs,
-`null-store-control.log`, compiler plugins and compiler controls.
-Previous: `results/sc-constant-callback-writes-20261008.tar.gz`: `summary.json`,
-`bindings.json`, `lower-result.json`, build/verification/control logs (including
-the initial failed instruction census), compiler plugins and compiler controls.
-Earlier: `results/sc-source-storage-20261008.tar.gz` (194 recovered objects;
-five field sets corrected), `results/sc-pointer-merges-20261008.tar.gz`
-(53 call-site attribution changes, three core), `results/sc-immutable-ops-20261008.tar.gz`,
-`results/sc-callx-20261008.tar.gz`. Canonical IR/BTF/images are referenced.
+Acceptance awaits WK's next full barrier table and closure count. Completed
+reference: **1,444 admitted / 1,394 closure-complete** (WK 030431); its delta
+includes a BTF-name measurement repair. WK 042115 uses the prior callback rules
+and is in load preparation; it predates this source-view rule. No new closure
+fixture or KVM execution. [Ranked queue](PRIORITY.md).
+
+Raw: `results/sc-core-call-flows-20261008.tar.gz`: `summary.json`,
+`changed-calls.json`, `changed-fields.json`, `source-view-bindings.json`,
+`source-view-static-bindings.json`, build/verification/compiler-control logs and
+plugins; initial failed controls/analysis logs and the removed immutable-load
+trial are retained. Canonical IR/BTF/images are referenced, never copied.

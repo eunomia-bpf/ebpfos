@@ -107,3 +107,22 @@ void update_mutable_table(unsigned index,unsigned which) {
     mutable_callback_table[index%3]=which ? target_xor : target_add;
 }
 long mutable_table_caller(unsigned index,long x) { return mutable_callback_table[index%3](x); }
+/* Type-analysis controls for loop-carried embedded-list callback addresses. */
+struct method_links { struct method_links *next, *previous; };
+struct linked_methods { long flags; long (*run)(long); struct method_links links; };
+struct changing_links { struct method_links *next; struct changing_links *previous; };
+struct method_links link_seed;
+struct changing_links changing_seed;
+struct linked_methods linked_object={0,target_add,{0,0}};
+struct linked_methods *linked_pointer=&linked_object;
+struct other_linked_methods { long flags; long (*run)(long); struct method_links links; };
+struct other_linked_methods other_linked_object={0,target_xor,{0,0}};
+struct other_linked_methods *other_linked_pointer=&other_linked_object;
+long linked_reader(struct method_links *head,long x) {
+    long result=0;
+    for(struct method_links *entry=head->next; entry!=head; entry=entry->next) {
+        struct linked_methods *ops=(void *)((char *)entry-__builtin_offsetof(struct linked_methods,links));
+        result+=ops->run(x);
+    }
+    return result;
+}

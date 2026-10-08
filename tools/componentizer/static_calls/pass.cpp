@@ -77,6 +77,10 @@ struct Analysis {
   std::map<Function *,unsigned> prototypes;
   std::map<Value *,Flow> flows;
   DenseMap<GlobalVariable *,Address> sourceStorage;
+  std::map<Value *,unsigned> objectAssumptions;
+  std::set<Value *> objectTypePath;
+  struct SourceView { Value *root; int64_t offset; unsigned record; };
+  std::map<Value *,std::vector<SourceView>> sourceViews;
   DenseMap<const Instruction *,unsigned> positions;
   using Field = std::pair<unsigned,int64_t>;
   struct FieldStore { StoreInst *instruction; GlobalVariable *object; };
@@ -105,6 +109,7 @@ struct Analysis {
         if(auto *c=dyn_cast<CallBase>(&i))if(auto *f=function(c->getCalledOperand()))callers[f].push_back(c);
       }
     }
+    indexSourceViews(storage);
     // Index source storage, not function prototypes: two fields with the
     // same function type need not carry the same functions.
     for(auto &g:m.globals()) {
@@ -294,11 +299,20 @@ struct Analysis {
   unsigned objectType(Value *v,unsigned depth=0) {
     if(depth>24)return 0;
     v=v->stripPointerCasts();
+    auto assumed=objectAssumptions.find(v);
+    if(assumed!=objectAssumptions.end())return assumed->second;
+    if(!objectTypePath.insert(v).second)return 0;
+    unsigned result=objectTypeImpl(v,depth);
+    objectTypePath.erase(v);return result;
+  }
+  unsigned objectTypeImpl(Value *v,unsigned depth) {
+    if(depth>24)return 0;
+    v=v->stripPointerCasts();
     if(isa<PHINode>(v) || isa<SelectInst>(v) || isa<FreezeInst>(v)) {
       // Pointer merges retain a source object type only when every live
       // input has that same nominal BTF identity. A backedge supplies no
       // additional object; a cycle without a typed seed proves nothing.
-      std::set<Value *> pending{v},seen;unsigned result=0;
+      std::set<Value *> pending{v},seen,leaves;unsigned result=0;
       while(!pending.empty()) {
         auto *input=(*pending.begin())->stripPointerCasts();pending.erase(pending.begin());
         if(!seen.insert(input).second)continue;
@@ -307,12 +321,20 @@ struct Analysis {
         } else if(auto *select=dyn_cast<SelectInst>(input)) {
           pending.insert(select->getTrueValue());pending.insert(select->getFalseValue());
         } else if(auto *freeze=dyn_cast<FreezeInst>(input))pending.insert(freeze->getOperand(0));
-        else {
-          unsigned type=objectType(input,depth+1);
-          if(!type || (result && result!=type))return 0;
-          result=type;
-        }
+        else leaves.insert(input);
       }
+      // A pointer load along a backedge is not a new arbitrary object. Find
+      // an independent nominal seed, then check every leaf under that seed.
+      // Unknown leaves and a changed pointee type still reject the merge.
+      for(auto *input:leaves)if(unsigned type=objectType(input,depth+1)) {
+        if(result && result!=type)return 0;
+        result=type;
+      }
+      if(!result)return 0;
+      objectAssumptions[v]=result;bool valid=true;
+      for(auto *input:leaves)valid &= objectType(input,depth+1)==result;
+      objectAssumptions.erase(v);
+      if(!valid)return 0;
       return result;
     }
     if(auto *g=dyn_cast<GlobalVariable>(v)) {
@@ -385,7 +407,59 @@ struct Analysis {
         }
       }
     }
-    return id && atOffset(id,offset) ? leafField(id,offset) : Field{0,0};
+    if(id && atOffset(id,offset))return leafField(id,offset);
+    // A source container conversion can remain only as a debug value after
+    // optimization. The view is tied to this exact SSA address and to a
+    // complete BTF enclosing record; it does not grant allocation authority.
+    std::optional<Field> selected;
+    auto found=sourceViews.find(base);
+    if(found!=sourceViews.end())for(auto view:found->second) {
+      int64_t delta;
+      if(__builtin_sub_overflow(offset,view.offset,&delta) || !atOffset(view.record,delta))continue;
+      auto field=leafField(view.record,delta);
+      if(selected && *selected!=field)return {0,0};
+      selected=field;
+    }
+    return selected.value_or(Field{0,0});
+  }
+  bool embeddedRecord(unsigned parent,unsigned child,int64_t offset,std::set<unsigned> seen={}) {
+    parent=btf.strip(parent);child=btf.strip(child);auto *record=btf.type(parent);
+    if(offset<0 || !record || (!btf_is_struct(record) && !btf_is_union(record)) ||
+       !seen.insert(parent).second)return false;
+    for(unsigned i=0;i<btf_vlen(record);++i) {
+      if(btf_member_bitfield_size(record,i) || btf_member_bit_offset(record,i)%8)continue;
+      unsigned member=btf.strip(btf_members(record)[i].type);auto *type=btf.type(member);
+      int64_t start=btf_member_bit_offset(record,i)/8;
+      if(!type || (!btf_is_struct(type) && !btf_is_union(type)) || offset<start)continue;
+      int64_t delta=offset-start;
+      if(!delta && member==child)return true;
+      if(delta<int64_t(type->size) && embeddedRecord(member,child,delta,seen))return true;
+    }
+    return false;
+  }
+  void indexSourceViews(ImageTypes &types) {
+    for(auto &f:m)for(auto &instruction:instructions(f)) {
+      auto *description=dyn_cast<DbgValueInst>(&instruction);
+      if(!description || description->getNumVariableLocationOps()!=1)continue;
+      if(description->getVariable()->getArg() &&
+         (!description->getDebugLoc() || !description->getDebugLoc()->getInlinedAt() ||
+          description->getVariable()->getScope()->getSubprogram()==f.getSubprogram()))continue;
+      auto *value=description->getValue();
+      if(!value || !value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace()!=0)continue;
+      SmallVector<uint64_t,8> operations(description->getExpression()->getElements());
+      if(!operations.empty() && operations.back()==dwarf::DW_OP_stack_value)operations.pop_back();
+      auto *expression=DIExpression::get(m.getContext(),operations);int64_t adjustment=0;
+      if(!expression->isValid() || !expression->extractIfOffset(adjustment))continue;
+      unsigned parent=types.enclosingRecord(description->getVariable()->getType());
+      int64_t offset=0;auto *root=GetPointerBaseWithConstantOffset(value,offset,m.getDataLayout());
+      if(!parent || isa<Constant>(root) || __builtin_add_overflow(offset,adjustment,&offset) ||
+         offset>=0 || offset==INT64_MIN)continue;
+      unsigned child=objectType(root);
+      if(!child || !embeddedRecord(parent,child,-offset))continue;
+      auto &views=sourceViews[root];
+      if(!llvm::any_of(views,[&](auto view){return view.offset==offset && view.record==parent;}))
+        views.push_back({root,offset,parent});
+    }
   }
   unsigned addressType(Value *address,unsigned depth=0) {
     auto field=addressField(address,depth);return field.first ? atOffset(field.first,field.second) : 0;

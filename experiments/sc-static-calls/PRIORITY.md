@@ -33,6 +33,11 @@ are not a closed target set. The two remaining calls in each specialized CPU
 callback variant are these `smp_ops` IPI methods; the previous SC report
 incorrectly called them tracepoint calls.
 
+The source-view rule now attributes `__wake_up_common:28` to
+`wait_queue_entry.func` (11 observed stored targets), and scheduling's list
+callbacks to `balance_callback.func` (one target). These sets still have open
+writer effects; the reach ranking remains the completed WK graph above.
+
 Raw: `results/sc-call-priority-wk-030431-20261008.tar.gz`: `summary.json`,
 `ranked-bindings.json`, `ranked-bindings.tsv`, `indirect-sites.json`,
 `static-sites.json`, `report.log`. Existing C++ discoveries are reused with
