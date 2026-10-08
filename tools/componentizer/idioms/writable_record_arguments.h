@@ -3,6 +3,7 @@
 #include "../btf_image_types.h"
 #include "numeric_pointer_reads.h"
 #include "bounded_writer_offsets.h"
+#include "required_writer_declarations.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -181,6 +182,13 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       }
       if(auto *call=dyn_cast<CallBase>(user)) {
         if(range.low!=range.high)return false;
+        if(uint64_t extent=requiredWriterDeclarationExtent(*call,use)) {
+          // The entire callee extent must fit declared mutable scalar bytes.
+          // A declaration supplies no field identity or pointer authority;
+          // pointer slots, qualifiers and uncovered bytes remain excluded.
+          if(!scalarInterval(range,extent))return false;
+          writes=true;continue;
+        }
         auto *formal=forwardView(*call,use,offset);
         if(!formal)return false;
         pending.push_back({formal,range});continue;

@@ -24,6 +24,13 @@ in-bounds member addresses within an incoming non-null object's declared
 extent; the stock verifier still checks the actual callee range. Source
 signatures, calls, instructions and LLVM null-pointer semantics remain.
 
+An extracted declaration can retain its required scalar or record writer
+extent. Callers propagate that incoming requirement only through a complete
+scalar object or an enclosing record's mutable scalar span. It supplies no
+callee effects, field identity or pointer authority. Unknown or interposable
+declarations, optional interfaces and uncovered storage remain excluded;
+the actual callee and calls still require stock verification.
+
 Complete source pointer slots can also supply opaque numeric reads or receive
 full-width NULL stores and zero fills. Their exact layout grants no pointee
 access, native identity or reference ownership; erasure does not discharge

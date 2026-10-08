@@ -28,6 +28,8 @@ def main():
     parser.add_argument('--memory-input', action='store_true',
                         help='own source-sized objects for constant-offset integer and pointer-field reads')
     parser.add_argument('--control-source', type=Path)
+    parser.add_argument('--bpf-control-bitcode', type=Path,
+                        help='compiled generic control with separately recovered unit types; native uses --control-source')
     parser.add_argument('--packet-plugin', type=Path)
     parser.add_argument('--abi-plugin', type=Path)
     parser.add_argument('--callsite-plugin', type=Path)
@@ -60,13 +62,15 @@ def main():
     parser.add_argument('--first-min', type=int, default=1)
     parser.add_argument('--first-max', type=int, default=64)
     a = parser.parse_args()
-    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin', 'abi_plugin', 'callsite_plugin', 'wide_integer_plugin', 'instruction_plugin', 'operation_plugin'):
+    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'bpf_control_bitcode', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin', 'abi_plugin', 'callsite_plugin', 'wide_integer_plugin', 'instruction_plugin', 'operation_plugin'):
         if getattr(a, name) is not None:
             setattr(a, name, getattr(a, name).resolve())
     if bool(a.bpf_unit) == bool(a.control_source):
         parser.error('provide either a WK unit or a generic C ABI control')
     if a.memory_input and not a.bpf_unit:
         parser.error('--memory-input requires an original source unit')
+    if a.bpf_control_bitcode and not a.control_source:
+        parser.error('--bpf-control-bitcode requires --control-source')
     if a.scalar_input_limit is not None and (not a.memory_input or
             not 0 < a.scalar_input_limit < 1 << 64):
         parser.error('--scalar-input-limit requires --memory-input and 0 < N < 2**64')
@@ -98,9 +102,13 @@ def main():
         semantics = ['-fno-delete-null-pointer-checks'] if a.null_pointer_is_valid else []
         command('native-source', ['clang-18', *semantics, '-O2', '-g', '-emit-llvm', '-c',
             a.control_source, '-o', a.build / 'native.bc'])
-        target = [] if a.varargs_plugin else ['-target', 'bpf']
-        command('bpf-source', ['clang-18', *target, *semantics, '-O2', '-g', '-emit-llvm',
-            '-c', a.control_source, '-o', a.build / 'bpf.bc'])
+        if a.bpf_control_bitcode:
+            shutil.copy2(a.bpf_control_bitcode, a.build / 'bpf.bc')
+            command('bpf-source', ['opt-18', '-passes=verify', a.build / 'bpf.bc', '-disable-output'])
+        else:
+            target = [] if a.varargs_plugin else ['-target', 'bpf']
+            command('bpf-source', ['clang-18', *target, *semantics, '-O2', '-g', '-emit-llvm',
+                '-c', a.control_source, '-o', a.build / 'bpf.bc'])
     else:
         if a.driver:
             shutil.copy2(a.driver, a.build / 'driver')
@@ -283,6 +291,7 @@ while true; do /bin/busybox sleep 60; done
         'first_argument_range': [a.first_min, a.first_max], 'vcpus': 4,
         'native_source': str(a.control_source or (a.canonical / 'linked-ir.bc')),
         'bpf_unit': str(a.bpf_unit) if a.bpf_unit else None,
+        'bpf_control_bitcode': str(a.bpf_control_bitcode) if a.bpf_control_bitcode else None,
         'image': str(a.image), 'image_sha256': hashlib.sha256(a.image.read_bytes()).hexdigest(),
         'native_image': str(a.native_image or a.image),
         'native_image_sha256': hashlib.sha256((a.native_image or a.image).read_bytes()).hexdigest(),

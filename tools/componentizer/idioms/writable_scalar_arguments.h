@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "required_writer_declarations.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DebugInfoMetadata.h"
@@ -94,6 +95,12 @@ inline bool writableScalarArgument(llvm::Argument &argument, llvm::DIType *sourc
         pending.push_back({cast,offset});continue;
       }
       if(auto *call=dyn_cast<CallBase>(user)) {
+        if(uint64_t extent=requiredWriterDeclarationExtent(*call,use)) {
+          // The whole scalar object satisfies the retained incoming ABI.
+          // Keep optional outputs, interior views and unknown calls excluded.
+          if(offset || extent!=bytes)return false;
+          written=true;continue;
+        }
         auto *callee=call->getCalledFunction();
         if(!call->isArgOperand(&use) || call->hasOperandBundles() || !callee ||
             callee->isDeclaration() || callee->isInterposable() || callee->isVarArg())return false;
