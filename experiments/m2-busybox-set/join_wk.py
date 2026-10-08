@@ -178,14 +178,10 @@ No load-test entry is executed; source execution equivalence remains untested.
 
 ## Core and closure join
 
-[CORE.md](CORE.md) ranks the current WK graph. Its {c['total']:,} image functions
-form the common dependency priority set; reach does not predict admission gains.
-Closure coverage conjoins current verdicts over every reachable batch member;
-auxiliary verdicts count in dependencies, never in the source denominator;
-external or unresolved indirect edges and unmeasured helpers block callers,
-including cycles. WK/M2 closure count agreement: {agreement}.
-Recorded target alternatives remain; historical fixtures add no coverage.
-Unmeasured graph nodes: {result['unmeasured_graph_nodes']}.
+[CORE.md](CORE.md) ranks {c['total']:,} common dependency image functions.
+Coverage conjoins current admissions over every reachable member, including
+auxiliaries and cycles; missing bodies and open targets block callers.
+WK/M2 closure count agreement: {agreement}. Historical fixtures add no coverage.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |

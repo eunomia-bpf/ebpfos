@@ -116,4 +116,18 @@ def recover_run(run):
     summary = dict(denominator=20965, measured=len(source), diagnostic=False,
                    collection_complete=set(collected)==candidates,
                    closure_complete=None, recovered_collection=collection)
+    if (run/'summary.json.gz').exists():
+        with gzip.open(run/'summary.json.gz', 'rt') as stream: published = json.load(stream)
+        summary.update(closure_complete=published['closure_complete'],
+                       delta=published.get('delta'), previous=published.get('previous'))
+        # Preserve diagnosed preparation failures from WK's final table; no
+        # stock load occurred for these rows. Only collected load logs are
+        # reclassified by the current parser.
+        with gzip.open(run/'per-function.jsonl.gz', 'rt') as stream:
+            for line in stream:
+                saved = json.loads(line); index = int(saved['id'])
+                if rows[index]['verification'] == 'load_preparation_failure' and not saved['admitted']:
+                    for key in ['verification', 'verifier_class', 'verifier_message',
+                                'verifier_instruction', 'stock_verifier_attempted']:
+                        if key in saved: rows[index][key] = saved[key]
     return source, inventory, summary, auxiliary
