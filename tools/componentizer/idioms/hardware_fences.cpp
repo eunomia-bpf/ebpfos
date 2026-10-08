@@ -1,12 +1,19 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Full x86 source barriers, then verifier-visible BPF full-order exchanges.
 #include "../plan/asm_lifter.h"
+#include "native_varargs.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
+#include "llvm/Transforms/Scalar/SROA.h"
 using namespace llvm;
 namespace {
+struct NativeVarargs : PassInfoMixin<NativeVarargs> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    return ebpfos::lowerNativeVarargs(module) ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
 void synchronizationEffects(Module &module, SmallPtrSetImpl<Function *> &sync) {
   bool changed;
   do {
@@ -124,7 +131,18 @@ struct HardwareFences : PassInfoMixin<HardwareFences> {
   }
 };
 struct BPFFences : PassInfoMixin<BPFFences> {
-  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &analyses) {
+    SmallPtrSet<Function *, 16> listFunctions;
+    unsigned lists = ebpfos::lowerVaListCopies(module, listFunctions);
+    if (lists) {
+      // Promote local list fields to SSA before SelectionDAG can combine two
+      // adjacent 32-bit copies back into an opaque 64-bit stack spill.
+      auto &functions = analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
+      for (Function *function : listFunctions) {
+        SROAPass(SROAOptions::ModifyCFG).run(*function, functions);
+        functions.invalidate(*function, PreservedAnalyses::none());
+      }
+    }
     SmallVector<FenceInst *> fences;
     for (Function &function : module)
       for (Instruction &instruction : instructions(function))
@@ -167,7 +185,7 @@ struct BPFFences : PassInfoMixin<BPFFences> {
     errs() << "bpf_full_fences lowered=" << fences.size()
            << " functions=" << scratch.size()
            << " scratch_bytes=" << 4 * scratch.size() << '\n';
-    return fences.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+    return fences.empty() && !lists ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };
 } // namespace
@@ -176,7 +194,11 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
     [](PassBuilder &builder) {
       builder.registerPipelineParsingCallback([](StringRef name,
           ModulePassManager &manager, ArrayRef<PassBuilder::PipelineElement>) {
-        if (name == "ebpfos-hardware-fences") manager.addPass(HardwareFences());
+        if (name == "ebpfos-hardware-fences") {
+          manager.addPass(NativeVarargs());
+          manager.addPass(HardwareFences());
+        }
+        else if (name == "ebpfos-native-varargs") manager.addPass(NativeVarargs());
         else if (name == "ebpfos-bpf-fences") manager.addPass(BPFFences());
         else return false;
         return true;

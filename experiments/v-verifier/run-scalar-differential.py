@@ -23,6 +23,8 @@ def main():
     parser.add_argument('--bpf-unit', type=Path)
     parser.add_argument('--control-source', type=Path)
     parser.add_argument('--packet-plugin', type=Path)
+    parser.add_argument('--varargs-plugin', type=Path,
+                        help='compile a C control with its native ABI, then lower SysV varargs')
     parser.add_argument('--promote-private-arguments', action='store_true',
                         help='apply ordinary LLVM dead-argument elimination and argument promotion')
     parser.add_argument('--type-plugin', type=Path)
@@ -34,13 +36,15 @@ def main():
     parser.add_argument('--first-min', type=int, default=1)
     parser.add_argument('--first-max', type=int, default=64)
     a = parser.parse_args()
-    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin', 'table_plugin'):
+    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin'):
         if getattr(a, name) is not None:
             setattr(a, name, getattr(a, name).resolve())
     if bool(a.bpf_unit) == bool(a.control_source):
         parser.error('provide either a WK unit or a generic C ABI control')
     if a.recover_source_types and not a.type_plugin:
         parser.error('--recover-source-types requires --type-plugin')
+    if a.varargs_plugin and not a.control_source:
+        parser.error('--varargs-plugin requires a native-ABI C control')
     a.build.mkdir(parents=True, exist_ok=True)
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
@@ -62,7 +66,8 @@ def main():
     if a.control_source:
         command('native-source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c',
             a.control_source, '-o', a.build / 'native.bc'])
-        command('bpf-source', ['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+        target = [] if a.varargs_plugin else ['-target', 'bpf']
+        command('bpf-source', ['clang-18', *target, '-O2', '-g', '-emit-llvm',
             '-c', a.control_source, '-o', a.build / 'bpf.bc'])
     else:
         command('build-driver', ['clang++-18', *flags('--cxxflags'), '-O2',
@@ -77,6 +82,21 @@ def main():
         command('bpf-source', [a.build / 'driver', '--input', source, '--entry', a.entry,
             '--out', a.build / 'bpf.bc'])
     current = a.build / 'bpf.bc'
+    if a.varargs_plugin:
+        command('bpf-native-varargs', ['opt-18', '-load-pass-plugin', a.varargs_plugin,
+            '-passes=ebpfos-native-varargs,verify', current, '-o', a.build / 'varargs.bc'])
+        # The production x86 lowering removes backend-only target attributes.
+        # Use LLVM's forceattrs pass for this ABI-only diagnostic control.
+        symbols = subprocess.check_output(['llvm-nm-18', '--defined-only', '--format=posix',
+            a.build / 'varargs.bc'], text=True)
+        remove = ['-force-remove-attribute=' + row.split()[0] + ':' + attr
+            for row in symbols.splitlines() if len(row.split()) >= 2 and row.split()[1] in ('T', 't')
+            for attr in ('target-cpu', 'target-features', 'tune-cpu')]
+        command('bpf-native-varargs-target', ['opt-18', '-mtriple=bpf', *remove,
+            '-passes=forceattrs,verify', a.build / 'varargs.bc', '-o', a.build / 'varargs-bpf.bc'])
+        command('bpf-native-varargs-copies', ['opt-18', '-load-pass-plugin', a.varargs_plugin,
+            '-passes=default<O2>,ebpfos-bpf-fences,verify', a.build / 'varargs-bpf.bc', '-o', a.build / 'varargs-copies.bc'])
+        current = a.build / 'varargs-copies.bc'
     if a.promote_private_arguments:
         # Match the native-image IPA stage: BPF TTI does not promote i16.
         command('bpf-private-arguments', ['opt-18', '-mtriple=x86_64-unknown-linux-gnu',

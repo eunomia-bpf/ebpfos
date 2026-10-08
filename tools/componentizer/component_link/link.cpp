@@ -175,6 +175,8 @@ static bool sameABI(FunctionType *left, CallingConv::ID cc, AttributeList attrs,
   // including imports that lack source debug types.
   if (attrs.getFnAttr("ebpfos.scalar-tail") != right.getFnAttribute("ebpfos.scalar-tail"))
     return false;
+  if (attrs.getFnAttr("ebpfos.varargs") != right.getFnAttribute("ebpfos.varargs"))
+    return false;
   std::set<std::pair<Type *, Type *>> seen;
   auto sameType = [&](Type *a, Type *b) {
     return a == b || (separateUnits && sameUnitType(a, b, seen));
