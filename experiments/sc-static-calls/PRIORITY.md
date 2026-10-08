@@ -1,42 +1,40 @@
 # SC call barriers, ranked against CORE.md
 
 Counts are distinct roots reaching recorded unresolved call owners in WK's
-20261007T223250Z graph: **2,118 core image members / 21,462 image roots**.
-Counts overlap; they are priorities, not admission gains. Owners with no
-remaining indirect calls are excluded. Recorded sites predate recent lowering;
-mixed open/closed owners can still overcount individual sites.
+20261008T002802Z graph: **2,126 core image members / 21,462 image roots**.
+Counts overlap; they are priorities, not admission gains. Recorded locations
+precede recent lowering. Owners without open calls are excluded; mixed owners
+can still overcount individual sites.
 
 | Binding / value source | Core roots | Image roots | Sites |
-| --- | ---: | ---: | ---: |
-| `struct bpf_prog.bpf_func` | 1,410 | 13,912 | 42 |
-| `struct clocksource.read` | 1,180 | 13,725 | 26 |
-| `@delay_fn+0` | 1,180 | 13,711 | 5 |
-| `struct fwnode_operations.get_parent` | 1,179 | 13,696 | 10 |
-| `struct pmu.pmu_enable` | 1,179 | 13,685 | 16 |
-| `fwnode_get_next_parent:30` | 1,179 | 13,684 | 1 |
-| `struct pmu.pmu_disable` | 1,179 | 13,683 | 14 |
-| `__SCK__apic_call_read` | 1,178 | 13,716 | 79 |
-| `struct pmu.del` | 1,178 | 13,679 | 1 |
-| `struct regex.match` | 1,178 | 13,678 | 6 |
-| `struct fwnode_operations.get` | 1,177 | 13,680 | 3 |
-| `struct event_command.count_func` | 1,177 | 13,677 | 3 |
-| `struct event_command.trigger` | 1,177 | 13,677 | 3 |
-| `__rb_insert_augmented:argument:2` | 1,176 | 13,682 | 4 |
-| `__rb_erase_color:argument:2` | 1,176 | 13,680 | 6 |
-| `struct pmu.event_idx` | 1,176 | 13,677 | 1 |
-| `struct sched_class.put_prev_task` | 1,176 | 13,676 | 4 |
+| --- | ---: | ---: | ---: | ---: |
+| `struct bpf_prog.bpf_func` | 1,408 | 13,914 | 42 |
+| `__SCK__apic_call_read` | 1,179 | 13,718 | 79 |
+| `struct clocksource.read` | 1,178 | 13,727 | 26 |
+| `struct fwnode_operations.get_parent` | 1,177 | 13,698 | 10 |
+| `struct pmu.pmu_enable` | 1,177 | 13,687 | 16 |
+| `fwnode_get_next_parent:30` | 1,177 | 13,686 | 1 |
+| `struct pmu.pmu_disable` | 1,177 | 13,685 | 14 |
+| `struct pmu.del` | 1,176 | 13,681 | 1 |
+| `struct regex.match` | 1,176 | 13,680 | 6 |
+| `struct fwnode_operations.get` | 1,175 | 13,682 | 3 |
+| `struct event_command.count_func` | 1,175 | 13,679 | 3 |
+| `struct event_command.trigger` | 1,175 | 13,679 | 3 |
+| `struct pmu.event_idx` | 1,174 | 13,679 | 1 |
+| `struct sched_class.put_prev_task` | 1,174 | 13,678 | 4 |
+| `fwnode_full_name_string:35` | 1,174 | 13,678 | 1 |
+| `fwnode_full_name_string:50` | 1,174 | 13,678 | 1 |
+| `fwnode_full_name_string:76` | 1,174 | 13,678 | 1 |
 
-`bpf_prog.bpf_func` retains dynamic program values; its two recorded functions
-are not a closed set. `clocksource.read` has five recorded functions but
-unattributed write effects. APIC updates and tracepoint registrations also
-retain unresolved value flows. Constant callback specialization addresses
-known actual operands in the core helper queue without discarding these
-obligations. Admission and differential execution await corrected WK results.
+The largest sets remain open: dynamic program values in `bpf_prog.bpf_func`,
+APIC updates with unresolved destinations, and unattributed write effects for
+clocksource and core ops tables. Known functions are not a closed target set.
+Immutable-record and conditional-callback specialization produced no core
+gain in canonical compiler checks; these do not displace the ranked queue.
 
-Raw: `results/sc-call-priority-wk-20261008.tar.gz`: `ranked-bindings.tsv`,
-`ranked-bindings.json`, `summary.json`, `indirect-sites.json`,
-`static-sites.json`, `report.log`. `rank-calls.py` reuses M2's archived SCC
-reachability code and existing C++ discovery outputs. Graph and membership
-match `results/m2-core-wk-20261008.tar.gz`; independent traversal checks
-70,650 memberships across 30 real roots. Canonical inputs are referenced,
-not copied.
+Raw: `results/sc-call-priority-current-20261008.tar.gz`: `summary.json`,
+`ranked-bindings.json`, `ranked-bindings.tsv`, `indirect-sites.json`,
+`static-sites.json`, `report.log`. `rank-calls.py` reuses M2's SCC code and
+existing C++ discovery outputs; 70,590 independent membership checks pass.
+The graph matches `results/m2-core-current-wk-20261008.tar.gz`. No new census
+or canonical IR/BTF/image copy. Admission awaits WK's next full run.
