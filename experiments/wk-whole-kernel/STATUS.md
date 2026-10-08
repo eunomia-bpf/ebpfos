@@ -39,4 +39,4 @@ U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
 
-Newer run `wk-20261008T054654Z` aborted before function compilation: P's assembly-file lifter queried a missing value in `projectedStackIdentity`. Failure: `results/wk-history/wk-preparation-20261008T054654Z.tar.gz`. The watcher has restarted and retries compiler changes; completed counts above are unchanged.
+Active rerun `wk-20261008T055751Z`: assembly preparation passed; compiling all 20,965 original bodies and 318 auxiliaries. Uses stock log level 2 and ordinary BPF sections. New admission/closure delta pending.
