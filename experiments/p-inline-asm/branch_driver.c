@@ -23,9 +23,18 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
      (seed*0x9e3779b97f4a7c15UL)^0xdeadbeef071a3579UL;
  unsigned long index=seed%4==0?seed:seed%4==1?~(unsigned long)seed:seed%4==2?63:1UL<<63;
  unsigned result=request->function?choose64(value,index):choose32(value,index);
- closure_answer.result=result;closure_answer.untouched=0;
+ // A source branch must preserve the clear C-ABI direction flag before a
+ // later string transfer. Compare bytes and both final register pointers.
+ unsigned char source[8],destination[8];
+ for(unsigned i=0;i<8;++i) {source[i]=(value>>(i*8))^result;destination[i]=0xa5;}
+ unsigned char *to=destination+2,*from=source+2;unsigned long count=4;
+ asm volatile("rep movsb" : "+D"(to),"+S"(from),"+c"(count) : : "memory");
+ unsigned long bytes=0;
+ for(unsigned i=0;i<8;++i) bytes|=(unsigned long)destination[i]<<(i*8);
+ closure_answer.result=result;
+ closure_answer.untouched=(to!=destination+6)||(from!=source+6)||(count!=0);
  closure_answer.values[0]=value;closure_answer.values[1]=index;
- closure_answer.values[2]=result;closure_answer.values[3]=0;
+ closure_answer.values[2]=result;closure_answer.values[3]=bytes;
  return 0;
 }
 #ifndef NATIVE_ORACLE

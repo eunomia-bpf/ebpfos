@@ -119,27 +119,43 @@ inline bool directionAssembly(CallBase &call,InlineAsm &assembly,std::string &te
   return expand(assembly.getAsmString(),binding.operands,text,true);
 }
 
-inline DirectionFlag alternativeDirection(CallBase &call,StringRef text,DirectionFlag state,
+inline DirectionFlag controlFlowDirection(CallBase &call,StringRef text,DirectionFlag state,
     const std::set<std::string> &summaries,const MachineFeatures *features) {
-  if (!features) return DirectionFlag::Unknown;
-  auto assembled=assembleTemplate(".text\n.type __df_body,@function\n__df_body:\n"+
-      text.str()+"\nretq\n.size __df_body,.-__df_body\n");
+  // Bind every asm-goto successor to a local exit. Decoding then proves that
+  // all transfers stay inside the fragment or call a known source ABI. The
+  // synthetic returns describe LLVM edges, not source return instructions.
+  std::string body=".text\n.type __df_body,@function\n__df_body:\n"+text.str()+
+      "\n.text\n__df_exits:\nretq\n";
+  if (auto *branch=dyn_cast<CallBrInst>(&call))
+    for (unsigned i=1;i<=branch->getNumIndirectDests();++i)
+      body+="__inline_mc_exit_"+std::to_string(i)+":\nretq\n";
+  body+=".size __df_body,.-__df_body\n";
+  auto assembled=assembleTemplate(body);
   if (!assembled) {consumeError(assembled.takeError());return DirectionFlag::Unknown;}
   auto &object=*assembled->getBinary();
   auto records=readLinuxSections(object);
   if (!records) {consumeError(records.takeError());return DirectionFlag::Unknown;}
-  bool alternative=false;
   for (const auto &record:*records) {
-    if (record.kind!=".altinstructions") return DirectionFlag::Unknown;
-    alternative=true;
+    // Exception recovery and mutable jump labels require their own state
+    // transfer rules; ordinary branches do not establish those semantics.
+    if (record.kind!=".altinstructions" || !features) return DirectionFlag::Unknown;
   }
-  if (!alternative) return DirectionFlag::Unknown;
   ObjectDecoder decoder;
+  std::optional<uint64_t> exits;
+  for (auto symbol:object.symbols()) if (cantFail(symbol.getName())=="__df_exits")
+    exits=cantFail(symbol.getAddress());
+  if (!exits) return DirectionFlag::Unknown;
   for (auto symbol:object.symbols()) if (cantFail(symbol.getName())=="__df_body") {
+    uint64_t exitsOffset=*exits-cantFail(symbol.getAddress());
     auto decoded=decodeObjectFunction(object,symbol,decoder,features);
     if (!decoded) {consumeError(decoded.takeError());return DirectionFlag::Unknown;}
     for (const auto &item:*decoded) {
       const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
+      if (desc.isReturn()) {
+        if (item.offset<exitsOffset || decoder.opcodes->getName(item.inst.getOpcode())!="RET64")
+          return DirectionFlag::Unknown;
+        continue;
+      }
       if (desc.isCall()) {
         if (state!=DirectionFlag::Clear || item.externalFunction.empty() ||
             (!summaries.count(item.externalFunction) && !ordinaryDirectionABI(call.getModule()->getFunction(item.externalFunction))))
@@ -174,7 +190,12 @@ inline DirectionFlag assemblyDirection(CallBase &call,DirectionFlag state,
   // Metadata and asm-local control flow must be interpreted before this
   // straight-line analysis; partial parses never establish a direction fact.
   if (!parse(text,instructions,registers,opcodes,inspect,false,true))
-    return alternativeDirection(call,text,state,summaries,features);
+    return controlFlowDirection(call,text,state,summaries,features);
+  // The straight-line parser does not bind local branch targets. Use the
+  // object decoder before establishing facts across any control transfer.
+  for (const auto &instruction:instructions)
+    if (opcodes->get(instruction.getOpcode()).isBranch())
+      return controlFlowDirection(call,text,state,summaries,features);
   for (unsigned i=0;i<instructions.size();++i) {
     const auto &instruction=instructions[i];
     StringRef opcode=opcodes->getName(instruction.getOpcode());
@@ -199,14 +220,15 @@ class SourceDirectionFlags {
   std::map<const Function *,std::map<const Instruction *,DirectionFlag>> cache;
   std::set<std::string> summaries;
   const MachineFeatures *features;
-  std::map<std::pair<std::string,DirectionFlag>,DirectionFlag> assemblyTransfers;
+  std::map<std::tuple<std::string,DirectionFlag,unsigned>,DirectionFlag> assemblyTransfers;
   DirectionFlag operation(Instruction &instruction,DirectionFlag state) {
     auto *call=dyn_cast<CallBase>(&instruction);if (!call) return state;
     if (call->isInlineAsm()) {
       auto &assembly=*cast<InlineAsm>(call->getCalledOperand());
       if (assembly.getDialect()!=InlineAsm::AD_ATT) return DirectionFlag::Unknown;
       std::string text;if (!directionAssembly(*call,assembly,text)) return DirectionFlag::Unknown;
-      auto key=std::make_pair(std::move(text),state);
+      auto *branch=dyn_cast<CallBrInst>(call);
+      auto key=std::make_tuple(std::move(text),state,branch?branch->getNumIndirectDests():0);
       auto found=assemblyTransfers.find(key);
       if (found!=assemblyTransfers.end()) return found->second;
       DirectionFlag result=assemblyDirection(*call,state,summaries,features);

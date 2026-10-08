@@ -11,6 +11,35 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_direction_fact_survives_bound_asm_goto_and_local_branches(self):
+        transfer='''
+%copied = call {ptr,ptr,i64} asm sideeffect "rep movsb", "={di},={si},={cx},0,1,2,~{memory}"(ptr %d,ptr %s,i64 %n)
+ret {ptr,ptr,i64} %copied
+'''
+        source='''define {ptr,ptr,i64} @branch_copy(ptr %d,ptr %s,i64 %n,i64 %value) {
+entry:
+callbr void asm sideeffect "testq $0,$0; jz ${1:l}", "r,!i,~{flags}"(i64 %value) to label %fall [label %taken]
+fall: br label %join
+taken: br label %join
+join:
+'''+transfer+'}'
+        lifted,_=self.lower(source)
+        self.assertNotIn('rep movsb',lifted)
+        self.assertIn('load volatile i8',lifted)
+        for instruction in ('std; ', 'popfq; '):
+            retained,_=self.lower(source.replace('testq $0',instruction+'testq $0'))
+            self.assertIn('rep movsb',retained)
+        local='''define {ptr,ptr,i64} @local_copy(ptr %d,ptr %s,i64 %n) {
+call void asm sideeffect "testq %rax,%rax; jz 1f; nop; 1: nop", "~{flags}"()
+'''+transfer+'}'
+        lifted,_=self.lower(local)
+        self.assertNotIn('rep movsb',lifted)
+        for text in ('jmp outside_fragment', 'retq',
+                     'jmp 1f; std; 1: nop',
+                     '1: nop; .pushsection __ex_table,\\22aM\\22,@progbits,12\\0A.long 1b-.,1b-.,20\\0A.popsection'):
+            retained,_=self.lower(local.replace('testq %rax,%rax; jz 1f; nop; 1: nop',text))
+            self.assertIn('rep movsb',retained)
+
     def test_string_memory_uses_source_direction_and_volatile_accesses(self):
         for width,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
             source=f'''define {{ptr,ptr,i64}} @transfer(ptr %d,ptr %s,i64 %count) {{

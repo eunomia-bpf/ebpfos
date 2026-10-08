@@ -149,7 +149,7 @@ try:
             'carry':[operation+str(width)+form for operation in ('ADD','SUB','ADC','SBB') for width in (8,16,32,64) for form in ('rm',)] + ['CLC','STC','CMC','ADC8ri','SBB8ri'] + [operation+str(width)+'ri8' for operation in ('ADC','SBB') for width in (16,32,64)],
             'machine-queries':['CPUID','RDTSC','RDTSCP'],
             'population':['POPCNT32rr','POPCNT64rr'],
-            'branches':['TEST32rr','TEST64rr','BT32rr','BT64rr','JCC_1','JCC_4'],
+            'branches':['TEST32rr','TEST64rr','BT32rr','BT64rr','JCC_1','JCC_4','MOVSB'],
             'memory-writes':['MOV'+str(width)+form for width in (8,16,32,64) for form in (('mr',) if width==64 else ('mr','mi'))]+['MOV64mi32'],
             'strings':['MOVSB','MOVSW','MOVSL','MOVSQ','STOSB','STOSW','STOSL','STOSQ','TEST8ri','TEST64rr','JCC_1'],
             'calls':['CALL64pcrel32','PUSH64r','POP64r']}[args.family],

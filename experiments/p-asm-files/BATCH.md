@@ -18,6 +18,8 @@
 | Close projected stack identities through SSA merges; retain unbound or changed execution stacks | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; file IR unchanged; rebuilt WK compiles 19/21 and admits 7/21 | Branching POPCNT/MOV with fixed-stack constraints: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
 | Share MC string-transfer semantics with inline callers; preserve typed pointer advancement and volatile accesses | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; rebuilt WK compiles 19/21 and admits 7/21 | MOVS/STOS family: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
 
+| Preserve caller DF across MC-decoded branches and asm-goto successors | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; emitted IR byte-identical to the stock-checked 19 compiled / seven admitted artifact | TEST/BT/JCC followed by REP MOVSB: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
+
 Current complete assembly batch: **21 lifted, 47 weak C-body alias obligations,
 52 unavailable**. Current WK lowering tools compile **19/21** and the
 canonical stock verifier admits **7/21** individually. These are assembly counts; whole-image admission and
@@ -94,3 +96,5 @@ MOV-store raw: `results/p-asm-memory-all-20261008.tar.gz` (CLI and pass agree on
 SSA-merge raw: `results/p-asm-register-merges-all-20261008.tar.gz` (all 120 extents), `results/p-asm-register-merges-wk-20261008.tar.gz` (rebuilt WK stock checks), `results/p-inline-register-merges-20261008.tar.gz` (whole-image comparison and controls), `results/p-inline-register-merges-final-kvm-20261008.tar.gz` (family differential).
 
 String-transfer raw: `results/p-asm-string-mc-final-all-20261008.tar.gz` (all 120 extents and CLI/pass agreement), `results/p-asm-string-mc-wk-20261008.tar.gz` (rebuilt WK stock checks), `results/p-inline-string-mc-20261008.tar.gz` (whole-image comparison), `results/p-inline-string-mc-complete-kvm-20261008.tar.gz` (family differential). Initial null stack-result assertion retained in `results/p-asm-string-mc-all-20261008.tar.gz`.
+
+Branch/DF raw: `results/p-asm-branch-df-all-20261008.tar.gz` (all extents and CLI/pass agreement), `results/p-inline-loads-20261008.tar.gz` (whole-image comparison, 64 additional CALL sites bound across 37 callers (five in the common core)), `results/p-inline-branch-df-final-kvm-20261008.tar.gz` (differential). The all-body IR is byte-identical to `results/p-asm-string-mc-final-all-20261008.tar.gz`, verified in `results/p-asm-string-mc-wk-20261008.tar.gz`; no repeated admission claim.
