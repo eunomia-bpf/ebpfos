@@ -293,6 +293,34 @@ int main(int argc,char **argv) {
        integerEffects.privateDataAccess(object,builder.getInt64Ty()))return 1;
   if(!integerEffects.nonCodeSpan(plainBits,8) ||
      !integerEffects.privateDataAccess(plainBits,builder.getInt64Ty()))return 1;
+  // Missing native record metadata does not make a closed scalar stack
+  // object an alias of every callback field. Escape, overrun and actual
+  // code-slot uses still prevent that exclusion.
+  builder.SetInsertPoint(&*entry->getFirstInsertionPt());
+  auto *localWord=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"closed_local_word");
+  auto *localBytes=builder.CreateAlloca(ArrayType::get(builder.getInt8Ty(),16),nullptr,"closed_local_bytes");
+  auto *localEscape=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"escaped_local_word");
+  auto *localCode=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"local_code_bits");
+  auto *localView=builder.CreateAlloca(ArrayType::get(builder.getInt8Ty(),16),nullptr,"local_code_view");
+  builder.SetInsertPoint(exit->getTerminator());
+  builder.CreateStore(builder.getInt64(0),localWord);
+  builder.CreateLoad(builder.getInt64Ty(),localWord);
+  auto *localPart=builder.CreateConstGEP1_64(builder.getInt8Ty(),localBytes,4);
+  builder.CreateStore(builder.getInt32(0),localPart);
+  builder.CreateLoad(builder.getInt32Ty(),localPart);
+  auto observer=module->getOrInsertFunction("local_storage_observer",
+    FunctionType::get(builder.getVoidTy(),{localEscape->getType()},false));
+  builder.CreateCall(observer,{localEscape});
+  builder.CreateStore(codeBits,localCode);
+  auto *viewCode=builder.CreateStructGEP(add->getValueType(),localView,0);
+  builder.CreateLoad(target->getType(),viewCode);
+  IndirectAnalysis localEffects(recovered);
+  if(!localEffects.privateDataAccess(localWord,builder.getInt64Ty()) ||
+     !localEffects.nonCodeSpan(localWord,8) || localEffects.nonCodeSpan(localWord,9) ||
+     !localEffects.nonCodeSpan(localPart,4) || !localEffects.nonCodeSpan(localBytes,16) ||
+     localEffects.nonCodeSpan(localPart,13) || localEffects.nonCodeSpan(localWord,1,-1) ||
+     localEffects.nonCodeSpan(localEscape,8) || localEffects.nonCodeSpan(localCode,8) ||
+     localEffects.nonCodeSpan(localView,8))return 1;
   if(!spans.dataSpan(container,0,40) || !spans.dataSpan(container,3,34) ||
      !spans.dataSpan(container,48,8) || spans.dataSpan(container,32,16) ||
      spans.dataSpan(container,39,2) || spans.dataSpan(container,48,9) ||

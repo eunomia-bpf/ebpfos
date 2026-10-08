@@ -39,7 +39,7 @@ struct IndirectAnalysis {
   std::map<MemSetInst *,std::set<Field>> clears;
   json::Array unattributedWrites,registrations;
   bool opaqueWrites=false,opaqueReads=false;
-  std::map<GlobalVariable *,bool> privateData;
+  std::map<Value *,bool> privateData;
   unsigned privateDataWrites=0,privateDataReads=0;
   unsigned nonCodeWrites=0,nonCodeReads=0,dataIntrinsicWrites=0;
   std::map<Function *,std::array<unsigned,3>> dataEffectOwners;
@@ -355,6 +355,9 @@ struct IndirectAnalysis {
         if(!native.isScalable() && size>0 && uint64_t(size)==native.getFixedValue())
           return offset>=0 && dataSpan(root,offset,bytes);
       }
+      uint64_t extent=0;
+      if(localDataStorage(local,extent))
+        return offset>=0 && uint64_t(offset)<=extent && bytes<=extent-uint64_t(offset);
     }
     if(auto *argument=dyn_cast<Argument>(base)) {
       // A source scalar pointer alone says nothing about code storage.
@@ -398,8 +401,67 @@ struct IndirectAnalysis {
     auto bytes=a.m.getDataLayout().getTypeStoreSize(valueType);
     return !bytes.isScalable() && nonCodeSpan(address,bytes.getFixedValue(),0,use);
   }
+  bool localDataStorage(AllocaInst *local,uint64_t &extent) {
+    // A fixed, nonescaping stack object cannot alias another object's code
+    // slots. Check every actual use, including native field views, before
+    // excluding its accesses from the callback writer graph. This supplies
+    // no allocation or pointer authority to generated code.
+    auto *count=dyn_cast<ConstantInt>(local->getArraySize());
+    auto bytes=a.m.getDataLayout().getTypeAllocSize(local->getAllocatedType());
+    if(!local->isStaticAlloca() || local->getAddressSpace() || !count ||
+       count->getValue().getActiveBits()>64 || bytes.isScalable() ||
+       __builtin_mul_overflow(bytes.getFixedValue(),count->getZExtValue(),&extent) || !extent)return false;
+    auto cached=privateData.find(local);if(cached!=privateData.end())return cached->second;
+    unsigned native=a.objectType(local);
+    bool known=!a.conflictingLocal(local) && !erasedCodeObjects.count(local) &&
+      (!native || !containsCodeStorage(native));
+    auto views=a.sourceViews.find(local);
+    if(views!=a.sourceViews.end())for(auto &view:views->second)
+      known &= !containsCodeStorage(view.record);
+    auto span=[&](Value *address,uint64_t width,Instruction *use) {
+      int64_t offset=0;
+      auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+      return base==local && offset>=0 && uint64_t(offset)<=extent && width<=extent-uint64_t(offset) &&
+        !residence(address,use).first;
+    };
+    std::set<Value *> pending{local},seen;
+    while(known && !pending.empty()) {
+      auto *pointer=*pending.begin();pending.erase(pending.begin());if(!seen.insert(pointer).second)continue;
+      if(seen.size()>512){known=false;break;}
+      for(auto *user:pointer->users()) {
+        if(auto *gep=dyn_cast<GEPOperator>(user)) {
+          if(gep->getPointerOperand()==pointer)pending.insert(gep);else known=false;
+        } else if(auto *load=dyn_cast<LoadInst>(user)) {
+          auto width=a.m.getDataLayout().getTypeStoreSize(load->getType());
+          known &= load->getPointerOperand()==pointer && !width.isScalable() &&
+            span(pointer,width.getFixedValue(),load);
+        } else if(auto *store=dyn_cast<StoreInst>(user)) {
+          auto width=a.m.getDataLayout().getTypeStoreSize(store->getValueOperand()->getType());
+          known &= store->getPointerOperand()==pointer && store->getValueOperand()!=pointer &&
+            !codeValue(store->getValueOperand()) && !width.isScalable() &&
+            span(pointer,width.getFixedValue(),store);
+        } else if(auto *copy=dyn_cast<MemIntrinsic>(user)) {
+          auto *length=dyn_cast<ConstantInt>(copy->getLength());
+          auto *transfer=dyn_cast<MemTransferInst>(copy);
+          known &= length && length->getValue().getActiveBits()<=64 &&
+            (copy->getRawDest()==pointer || (transfer && transfer->getRawSource()==pointer)) &&
+            span(pointer,length ? length->getZExtValue() : 0,copy);
+        } else if(auto *intrinsic=dyn_cast<IntrinsicInst>(user)) {
+          known &= isa<DbgInfoIntrinsic>(intrinsic) ||
+            intrinsic->getIntrinsicID()==Intrinsic::lifetime_start ||
+            intrinsic->getIntrinsicID()==Intrinsic::lifetime_end;
+        } else known=false;
+      }
+    }
+    return privateData[local]=known;
+  }
   bool privateDataAccess(Value *address,Type *valueType) {
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+    if(auto *local=dyn_cast<AllocaInst>(base)) {
+      auto width=a.m.getDataLayout().getTypeStoreSize(valueType);uint64_t extent=0;
+      return !width.isScalable() && localDataStorage(local,extent) && offset>=0 &&
+        uint64_t(offset)<=extent && width.getFixedValue()<=extent-uint64_t(offset);
+    }
     auto *global=dyn_cast<GlobalVariable>(base);
     if(!global || offset<0 || !global->getValueType()->isSized())return false;
     auto bytes=a.m.getDataLayout().getTypeStoreSize(valueType);
