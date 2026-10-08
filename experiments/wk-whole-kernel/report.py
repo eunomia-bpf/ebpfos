@@ -255,6 +255,9 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     summary['own_body_admitted'] = summary['admitted']
     summary['measurement'] = 'per-subprogram'
     summary['own_body_statuses'] = dict(Counter(r['own_body_verdict'] for r in rows))
+    repair = run/'measurement-driver-repair.json.gz'
+    if repair.exists():
+        with gzip.open(repair,'rt') as stream: summary['measurement_repair'] = json.load(stream)['reason']
     summary['shared_state_external'] = all(r.get('shared_state_external',False) for r in rows)
     summary['auxiliary'] = dict(measured=len(auxiliary), compiled=sum(r['compiled'] for r in auxiliary),
                                admitted=sum(r['admitted'] for r in auxiliary))
@@ -284,6 +287,8 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         f'closure-complete **{summary["closure_complete"]}/20,965**. '
         'All-eBPF boot/BusyBox untested.\n\n')
     if 'delta' in summary: header += 'Delta from previous full run: '+', '.join(f'{k} {v:+d}' for k,v in summary['delta'].items())+'.\n\n'
+    if 'measurement_repair' in summary:
+        header += 'This run also repairs measurement: '+summary['measurement_repair']+'. Admission changes include this repair, not just compiler rules.\n\n'
     if 'attribution_delta' in summary:
         header += ('Saved-log attribution correction in this same run: '+', '.join(
             f'{k} {v:+d}' for k,v in summary['attribution_delta'].items())+
