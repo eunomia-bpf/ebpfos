@@ -124,5 +124,71 @@ int main() {
     expect(atomics == unsigned(form == 1));
     expect(!verifyModule(module, &errs()));
   }
+  for (unsigned bits : {32u, 64u}) for (unsigned form = 0; form < 14; ++form)
+    for (bool flag : {false, true}) {
+    LLVMContext context; Module module("local CMPXCHG", context);
+    module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+    auto *integer = Type::getIntNTy(context, bits);
+    auto *source = new GlobalVariable(module, integer, false,
+        GlobalValue::ExternalLinkage, ConstantInt::get(integer, 7), "counter");
+    source->setAlignment(Align(form == 3 ? 1 : 8));
+    source->setSection(form == 10 ? ".data" : ".data..percpu");
+    auto *offsets = ArrayType::get(Type::getInt64Ty(context), 8);
+    new GlobalVariable(module, offsets, false, GlobalValue::ExternalLinkage,
+        ConstantAggregateZero::get(offsets), "__per_cpu_offset");
+    if (form != 2) module.getOrInsertNamedMetadata("ebpfos.koperation.bindings")->addOperand(
+        MDNode::get(context, {MDString::get(context,
+            bits == 32 ? "local_cmpxchg32" : "local_cmpxchg64"),
+            ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context), 123))}));
+    Type *result = flag ? static_cast<Type *>(form == 13 ?
+        StructType::get(context, {integer, Type::getInt8Ty(context)}) :
+        StructType::get(context, {Type::getInt8Ty(context), integer})) : integer;
+    auto *function = Function::Create(FunctionType::get(result, {integer, integer}, false),
+        GlobalValue::ExternalLinkage, "update", module);
+    IRBuilder<> builder(BasicBlock::Create(context, "entry", function));
+    auto *type = FunctionType::get(result, flag ?
+        ArrayRef<Type *>({builder.getPtrTy(), integer, builder.getPtrTy(), integer}) :
+        ArrayRef<Type *>({builder.getPtrTy(), integer, integer, builder.getPtrTy()}), false);
+    std::string text = "cmpxchg" + std::string(bits == 32 ? "l" : "q") +
+        (flag ? " $3,%gs:$1" : " $2,%gs:$1");
+    if (form == 1) text = "lock " + text;
+    if (form == 4) text.replace(text.find("%gs"), 3, "%fs");
+    if (form == 5) text += "\n" + text;
+    if (form == 6) text = "rep " + text;
+    if (form == 7) text = ".pushsection .smp_locks,\"a\"\n.popsection\n" + text;
+    if (form == 10) text.replace(text.find("%gs:"), 4, "");
+    if (form >= 12 && flag) text = "cmpxchg" + std::string(bits == 32 ? "l" : "q") +
+        (form == 13 ? " $4,%gs:$2" : " $3,%gs:$2");
+    auto *assembly = InlineAsm::get(type, text, flag ?
+        (form == 13 ? "={ax},={@ccz},=*m,0,r,*m,~{memory},~{dirflag},~{fpsr},~{flags}" :
+        form == 12 ? "={@ccz},={ax},=*m,r,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}" :
+        "={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}") :
+        "={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}", true);
+    Value *duplicate = source;
+    if (form == 8) duplicate = new GlobalVariable(module, integer, false,
+        GlobalValue::ExternalLinkage, ConstantInt::get(integer, 0), "different");
+    SmallVector<Value *, 4> arguments{source, function->getArg(0),
+        flag ? duplicate : function->getArg(1), flag ? function->getArg(1) : duplicate};
+    if (form == 12 && flag) std::swap(arguments[2], arguments[3]);
+    if (form == 13 && flag) arguments = {source, function->getArg(1), function->getArg(0), duplicate};
+    auto *call = builder.CreateCall(type, assembly, arguments);
+    call->addParamAttr(0, Attribute::get(context, Attribute::ElementType, integer));
+    call->addParamAttr(flag && form < 12 ? 2 : 3, Attribute::get(context, Attribute::ElementType, integer));
+    builder.CreateRet(call);
+    if (form == 9) { IRBuilder<> ordinary(call); ordinary.CreateLoad(integer, source); }
+    if (form == 11) module.setModuleInlineAsm(".set alias, counter\n");
+    x86_effects::analyzeCpuStorage(module);
+    bool changed = asm_lifter::liftCmpxchg(call, assembly);
+    expect(changed == (form == 0 || form == 1 || form == 7 || form == 10 || form >= 12));
+    unsigned operations = 0, atomics = 0;
+    for (auto &block : *function) for (auto &instruction : block) {
+      atomics += isa<AtomicCmpXchgInst>(instruction);
+      if (auto *next = dyn_cast<CallBase>(&instruction))
+        operations += bool(next->getMetadata("ebpfos.koperation.func"));
+    }
+    expect(operations == unsigned(form == 0 || form == 7 || form == 10 || form >= 12));
+    expect(atomics == unsigned(form == 1));
+    expect(!verifyModule(module, &errs()));
+  }
   std::printf("GS_LOCAL_CHECKS %u\n",checks);
 }

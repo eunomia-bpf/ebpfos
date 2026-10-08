@@ -22,7 +22,9 @@ struct cpu_state { unsigned char byte; unsigned short half; unsigned word; unsig
 _Alignas(64) struct cpu_state state SEC(".data..percpu")={0x81,0x8001,0x80000001,0x8000000000000001UL};
 unsigned long __per_cpu_offset[8];
 struct request {unsigned function,seed;};
-#ifdef U_LOCAL_ARITHMETIC
+#ifdef U_LOCAL_CMPXCHG
+#define VALUE_WORDS 56
+#elif defined(U_LOCAL_ARITHMETIC)
 #define VALUE_WORDS 32
 #else
 #define VALUE_WORDS 16
@@ -66,6 +68,21 @@ LOCAL_XADD(unsigned,32,word,"l") LOCAL_XADD(unsigned long,64,wide,"q")
  __asm__ volatile("xadd" suffix " %0,%1":"+r"(delta),"+m"(word)::"memory"); \
  closure_answer.values[slot]=word;return delta;}
 ORDINARY_XADD(unsigned,32,"l",29) ORDINARY_XADD(unsigned long,64,"q",31)
+#ifdef U_LOCAL_CMPXCHG
+#define LOCAL_COMPARE(type,width,field,suffix) \
+ static __attribute__((noinline)) type localcompare##width(type expected,type desired,unsigned char *flag){ \
+ __asm__ volatile("cmpxchg" suffix " %3,%%gs:%2":"=@ccz"(*flag),"+a"(expected),"+m"(state.field):"r"(desired):"memory");return expected;}
+LOCAL_COMPARE(unsigned,32,word,"l") LOCAL_COMPARE(unsigned long,64,wide,"q")
+#define ORDINARY_COMPARE(type,name,suffix,slot) \
+ static __attribute__((noinline)) type name(type initial,type expected,type desired){ \
+ type word=initial;unsigned char flag; \
+ __asm__ volatile("cmpxchg" suffix " %3,%1":"=@ccz"(flag),"+m"(word),"+a"(expected):"r"(desired):"memory"); \
+ closure_answer.values[slot+1]=word;closure_answer.values[slot+2]=flag;return expected;}
+ORDINARY_COMPARE(unsigned,ordinarycompare32success,"l",44)
+ORDINARY_COMPARE(unsigned,ordinarycompare32failure,"l",47)
+ORDINARY_COMPARE(unsigned long,ordinarycompare64success,"q",50)
+ORDINARY_COMPARE(unsigned long,ordinarycompare64failure,"q",53)
+#endif
 #endif
 DRIVER_SEC int write_closure_driver(const struct request *request){
  unsigned seed=request->seed & 511;
@@ -96,6 +113,22 @@ DRIVER_SEC int write_closure_driver(const struct request *request){
  closure_answer.values[26]=read32();closure_answer.values[27]=read64();
  closure_answer.values[28]=ordinaryadd32((unsigned)~value,(unsigned)value);
  closure_answer.values[30]=ordinaryadd64(value^0x9e3779b97f4a7c15UL,value);
+#ifdef U_LOCAL_CMPXCHG
+ unsigned char flag=0;
+ write32(value);write64(value);
+ closure_answer.values[32]=localcompare32(value,~value,&flag);
+ closure_answer.values[33]=flag;closure_answer.values[34]=read32();
+ closure_answer.values[35]=localcompare32(value,123,&flag);
+ closure_answer.values[36]=flag;closure_answer.values[37]=read32();
+ closure_answer.values[38]=localcompare64(value,~value,&flag);
+ closure_answer.values[39]=flag;closure_answer.values[40]=read64();
+ closure_answer.values[41]=localcompare64(value,123,&flag);
+ closure_answer.values[42]=flag;closure_answer.values[43]=read64();
+ closure_answer.values[44]=ordinarycompare32success(value,value,~value);
+ closure_answer.values[47]=ordinarycompare32failure(value,value^1,~value);
+ closure_answer.values[50]=ordinarycompare64success(value,value,~value);
+ closure_answer.values[53]=ordinarycompare64failure(value,value^1,~value);
+#endif
 #endif
  closure_answer.result=0;closure_answer.untouched=0;return 0;
 }

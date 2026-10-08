@@ -16,6 +16,7 @@
 | Source-call lifetime markers for generated SysV GP varargs storage | Largest U stack cluster: 418/430 rows use this lowering (397 have ≥3 calls); exact unchanged `__add_used_map` changes stack failure → emitted BPF | Pending full WK `055751`, whose compiler includes the rule | Separate four-vCPU native/BPF KVM: 4,096 four-call pairs, zero mismatches; same object admitted on canonical stock image |
 | MC-decoded unlocked XADD32/64 using existing local-add KOperations | Whole IR: **13 new sites in 12 core functions** (NMI, trace and perf); LOCK stays distinct; ordinary unlocked XADD no longer gains LOCK semantics | Pending next matching-image full WK run; current `060838` predates this rule | Separate four-vCPU native/BPF KVM: **4,096 pairs × 32 values, zero mismatches**; old/new GS and ordinary values; stock matching-image admission |
 | GP-only SysV varargs save area: 48 bytes instead of 176 | Frozen WK replay: **3 more emitted** (`kmem_dump_obj`, `dump_page`, `acpi_ns_lookup`); whole-IR diagnostic: 20 functions / 371 call profiles | Pending next full WK; emitted is not admitted | Separate four-vCPU native/BPF KVM: **4,096 four-call pairs, zero mismatches**; same object admitted on original canonical stock image |
+| Unlocked CMPXCHG32/64 through one local memory instruction; MC output binding follows constraint order | Whole IR: **14 newly lowered sites / 7 core functions**, including `__schedule`, `finish_task_switch`, `handle_softirqs`; pointer slots remain unresolved | Pending next matching-image full WK; lowering is not admission | Separate four-vCPU native/BPF KVM: **4,096 pairs × 56 values, zero mismatches**; matching-image stock load passes; read-only memory rejects even on a failed comparison |
 
 - Memory rule: [compiler](../../tools/componentizer/idioms/memory_loops.cpp),
   [host controls](../../tools/componentizer/idioms/test_memory_loops.py).
@@ -143,3 +144,17 @@
   change, scratch storage or allocation helper. Matching round `060838` keeps
   all compiled rows and resumes with WK’s committed load-preparation repair;
   its successor includes the XADD and compact GP rules.
+
+- Local CMPXCHG raw: results/u-local-cmp-20261008.tar.gz; summary:
+  results/u-local-cmp-20261008/summary.json. L1 `7c59c5133`;
+  **558 LLVM/MC controls** and
+  100,000 LOCK host comparisons pass. C++ emits both instruction descriptors;
+  their stock proofs check a write on both comparison outcomes. Ordinary
+  unlocked sources no longer gain LOCK ordering. The final whole-module
+  verification passes; the initial diagnostic exposed Linux's different
+  memory-output position, which is now handled without function cases.
+  Missing descriptors, unaligned operands, FS and pointer slots stay unresolved.
+  CPU pinning must span instance selection through the operation; the family
+  test uses fixed affinity and does not execute scheduling or prove kernel boot.
+  The successor to matching round `060838` rebuilds its same NET=n variant
+  before measuring the new descriptors; active image pins stay unchanged.

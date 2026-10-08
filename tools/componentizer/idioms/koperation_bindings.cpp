@@ -80,6 +80,8 @@ struct Bind : PassInfoMixin<Bind> {
                        std::make_pair("atomic32", "u32(u32*,u32,u32)"),
                        std::make_pair("local_add32", "u32(u32*,u32)"),
                        std::make_pair("local_add64", "u64(u64*,u64)"),
+                       std::make_pair("local_cmpxchg32", "u32(u32*,u32,u32)"),
+                       std::make_pair("local_cmpxchg64", "u64(u64*,u64,u64)"),
                        std::make_pair("load32", "u32(u32*)")})
       abis.emplace(entry.first, entry.second);
     unsigned bound = 0;

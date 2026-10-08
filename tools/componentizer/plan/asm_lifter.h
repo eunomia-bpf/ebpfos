@@ -696,6 +696,7 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   Value *memory = nullptr, *duplicate = nullptr;
   Value *expected = nullptr, *desired = nullptr;
   unsigned argument = 0, output = 0, accumulatorOutput = ~0U;
+  unsigned scalarOutputs = 0, accumulatorResult = ~0U, flagResult = ~0U;
   bool flagOutput = false;
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
@@ -713,8 +714,9 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
     StringRef code = canonicalFlagConstraint(constraint.Codes.front());
     BoundOperand bound;
     if (constraint.Type == InlineAsm::isOutput) {
-      if (!constraint.isIndirect && code == "{@ccz}" && output == 0) {
+      if (!constraint.isIndirect && code == "{@ccz}" && !flagOutput) {
         flagOutput = true;
+        flagResult = scalarOutputs++;
       } else if (constraint.isIndirect && code == "m" && !memory) {
         if (argument >= call->arg_size()) return false;
         memory = call->getArgOperand(argument++);
@@ -722,6 +724,7 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
       } else if (!constraint.isIndirect && code == "{ax}" &&
                  accumulatorOutput == ~0U) {
         accumulatorOutput = output;
+        accumulatorResult = scalarOutputs++;
         bound.reg = "AX";
       } else {
         return false;
@@ -759,12 +762,12 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   if (bits != 32 && bits != 64) return false;
   if (flagOutput) {
     auto *result = dyn_cast<StructType>(call->getType());
-    if (output != 3 || accumulatorOutput != 2 || !result ||
+    if (output != 3 || scalarOutputs != 2 || !result ||
         result->getNumElements() != 2 ||
-        result->getElementType(0) != Type::getInt8Ty(call->getContext()) ||
-        result->getElementType(1) != expected->getType())
+        result->getElementType(flagResult) != Type::getInt8Ty(call->getContext()) ||
+        result->getElementType(accumulatorResult) != expected->getType())
       return false;
-  } else if (output != 2 || accumulatorOutput != 0 ||
+  } else if (output != 2 || scalarOutputs != 1 ||
              call->getType() != expected->getType()) {
     return false;
   }
@@ -781,8 +784,8 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
       instructions.size() != 1)
     return false;
   const MCInst &instruction = instructions.front();
-  // LLVM 18 records LOCK as MCInst flag 0x10. CMPXCHG already becomes one
-  // sequentially consistent LLVM atomic operation for either prefix form.
+  // LLVM 18 records LOCK as MCInst flag 0x10. Only the prefixed form is
+  // remotely atomic; the unlocked form keeps its exact local memory effect.
   constexpr unsigned lockPrefix = 0x10;
   if ((instruction.getFlags() != 0 &&
        instruction.getFlags() != lockPrefix) ||
@@ -803,28 +806,42 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
           (bits == 32 ? "R12D" : "R12"))
     return false;
   bool gs = instruction.getOperand(4).getReg() != 0;
-  if (gs && (StringRef(registerInfo->getName(instruction.getOperand(4).getReg())) != "GS" ||
-             instruction.getFlags() != lockPrefix)) return false;
+  if (gs && StringRef(registerInfo->getName(instruction.getOperand(4).getReg())) != "GS")
+    return false;
+  bool local = !instruction.getFlags();
+  if (local && (!koperation_data::descriptorId(*call->getModule(),
+          bits == 32 ? "local_cmpxchg32" : "local_cmpxchg64") ||
+      memory->getType()->getPointerAddressSpace() ||
+      getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value() < bits / 8))
+    return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
   IRBuilder<> builder(call);
   if (gs) {
-    memory = gsCurrentCpuPointer(builder, memory, bits, x86_effects::CpuAccess::LockedRmw);
+    memory = gsCurrentCpuPointer(builder, memory, bits, local ?
+        x86_effects::CpuAccess::Read : x86_effects::CpuAccess::LockedRmw);
     if (!memory) return false;
   }
-  auto *pair = builder.CreateAtomicCmpXchg(
-      memory, expected, desired, MaybeAlign(bits / 8),
-      AtomicOrdering::SequentiallyConsistent,
-      AtomicOrdering::SequentiallyConsistent);
-  if (gs) pair->setVolatile(true);
-  Value *old = builder.CreateExtractValue(pair, 0);
+  Value *old, *success;
+  if (local) {
+    old = x86_effects::emitLocalCompare(builder, memory, expected, desired);
+    if (!old) return false;
+    success = builder.CreateICmpEQ(old, expected);
+  } else {
+    auto *pair = builder.CreateAtomicCmpXchg(
+        memory, expected, desired, MaybeAlign(bits / 8),
+        AtomicOrdering::SequentiallyConsistent,
+        AtomicOrdering::SequentiallyConsistent);
+    if (gs) pair->setVolatile(true);
+    old = builder.CreateExtractValue(pair, 0);
+    success = builder.CreateExtractValue(pair, 1);
+  }
   Value *result = old;
   if (flagOutput) {
-    Value *success = builder.CreateZExt(builder.CreateExtractValue(pair, 1),
-                                        builder.getInt8Ty());
+    success = builder.CreateZExt(success, builder.getInt8Ty());
     result = builder.CreateInsertValue(PoisonValue::get(call->getType()),
-                                       success, 0);
-    result = builder.CreateInsertValue(result, old, 1);
+                                       success, flagResult);
+    result = builder.CreateInsertValue(result, old, accumulatorResult);
   }
   call->replaceAllUsesWith(result);
   call->eraseFromParent();

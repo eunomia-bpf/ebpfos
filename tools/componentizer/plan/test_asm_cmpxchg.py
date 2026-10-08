@@ -43,6 +43,9 @@ define i32 @lift_cmpxchg32_old(ptr %p, i32 %desired, i32 %expected) {
   ret i32 %v
 }
 '''
+# Without a matching local descriptor, unlocked forms must stay unbound.
+# This host control exercises LOCK lowering; local effects execute in KVM.
+IR = IR.replace('"cmpxchg', '"lock cmpxchg')
 NEGATIVE_IR = r'''
 target triple = "x86_64-pc-linux-gnu"
 define i64 @different_memory(ptr %write, ptr %read, i64 %desired, i64 %expected) {
@@ -52,6 +55,14 @@ define i64 @different_memory(ptr %write, ptr %read, i64 %desired, i64 %expected)
 define i64 @unknown_clobber(ptr %p, i64 %desired, i64 %expected) {
   %v = call i64 asm sideeffect "cmpxchgq $2, $1", "={ax},=*m,r,0,*m,~{r14},~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %desired, i64 %expected, ptr elementtype(i64) %p)
   ret i64 %v
+}
+define i64 @unbound_local64(ptr align 8 %p, i64 %desired, i64 %expected) {
+  %v = call i64 asm sideeffect "cmpxchgq $2, $1", "={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %desired, i64 %expected, ptr elementtype(i64) %p)
+  ret i64 %v
+}
+define i32 @unbound_local32(ptr align 4 %p, i32 %desired, i32 %expected) {
+  %v = call i32 asm sideeffect "cmpxchgl $2, $1", "={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 %desired, i32 %expected, ptr elementtype(i32) %p)
+  ret i32 %v
 }
 '''
 HARNESS = r'''
@@ -121,7 +132,7 @@ int main(void) {
       fprintf(stderr, "CMPXCHG32rm old mismatch at %u\n", i); return 1;
     }
   }
-  puts("CMPXCHG32rm/64rm flag/old, locked 64 old/flag: 100000 native differential inputs each");
+  puts("LOCK CMPXCHG32rm/64rm flag/old: 100000 native differential inputs each (host diagnostic)");
 }
 '''
 
@@ -159,7 +170,7 @@ def main():
             "-passes=p-x86-lower,verify", "-S", out / "negative.ll", "-o",
             out / "negative-lifted.ll",
             env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
-        if (out / "negative-lifted.ll").read_text().count(' asm ') != 2:
+        if (out / "negative-lifted.ll").read_text().count(' asm ') != 4:
             raise RuntimeError("a guarded CMPXCHG form was lifted")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             out / "lifted.ll", "-o", out / "lifted.o")

@@ -31,6 +31,8 @@ parser.add_argument('--plugin', type=Path, action='append', default=[])
 parser.add_argument('--source-cc-arg', action='append', default=[])
 parser.add_argument('--link-bitcode', type=Path, action='append', default=[])
 parser.add_argument('--family', default='CPUID and PUSHF64 IF/fixed-bit reads')
+parser.add_argument('--readonly-control', type=Path,
+    help='Optional source control whose memory effect must reject a read-only map')
 args = parser.parse_args()
 build, out = args.build.resolve(), args.out.resolve()
 build.mkdir(parents=True, exist_ok=True)
@@ -50,13 +52,13 @@ def digest(path):
         for block in iter(lambda: stream.read(1 << 20), b''): h.update(block)
     return h.hexdigest()
 
-def guest(mode, image):
+def guest(mode, image, readonly_rejection=False):
     fs = build/('fs-'+mode)
     for directory in ('bin','dev','proc','sys'): (fs/directory).mkdir(parents=True, exist_ok=True)
     shutil.copy2('/bin/busybox', fs/'bin/busybox')
     shutil.copy2(build/('oracle' if mode=='native' else 'runner'), fs/'run')
     if mode!='native': shutil.copy2(build/(mode+'.o'), fs/'closure.o')
-    command = '/run --load-only' if mode=='canonical' else '/run'
+    command = '/run --load-only' if mode in ('canonical','readonly') else '/run'
     (fs/'init').write_text('''#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 /bin/busybox mount -t proc proc /proc
@@ -104,6 +106,11 @@ while true; do /bin/busybox sleep 60; done
         if kind+'_END' in text:
             data = gzip.decompress(base64.b64decode(text.split(kind+'_BEGIN',1)[1].split(kind+'_END',1)[0]))
             (out/(mode+'-'+kind.lower()+'.log')).write_bytes(data)
+    if readonly_rejection:
+        verdict = (out/(mode+'-verifier.log')).read_text()
+        if 'U_CPUS=4' not in text or 'U_DIFF_RC=1' not in text or 'write into map forbidden' not in verdict:
+            raise RuntimeError('read-only memory was not rejected for its write: '+str(path))
+        return []
     if 'U_CPUS=4' not in text or 'U_DIFF_RC=0' not in text:
         raise RuntimeError(mode+' guest failed: '+str(path))
     return [line for line in (out/(mode+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
@@ -144,6 +151,20 @@ try:
     bpf = guest('bpf', args.test_kernel/'arch/x86/boot/bzImage')
     cases = 1024*args.cpu_instances
     if len(native)!=cases or native!=bpf: raise RuntimeError(args.family+' differential mismatch')
+    if args.readonly_control:
+        run('readonly-driver', ['clang-18','-O2','-g','-emit-llvm','-c',
+            args.readonly_control.resolve(),'-o',build/'readonly.bc'])
+        env = dict(os.environ, EBPFOS_TYPE_BTF=str(admission_btf),
+            P_X86_TABLE=str(args.canonical/'p-source-table.tsv'))
+        run('readonly-lift', ['opt-18','-load-pass-plugin='+str(args.bindings.resolve()),
+            '-load-pass-plugin='+str(args.assembly.resolve()),
+            *['-load-pass-plugin='+str(plugin.resolve()) for plugin in args.plugin],
+            '-passes='+args.passes,build/'readonly.bc','-o',build/'readonly-lowered.bc'], env=env)
+        run('readonly-codegen', ['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
+            build/'readonly-lowered.bc','-o',build/'readonly.o'])
+        guest('readonly', admission_image, readonly_rejection=True)
+        shutil.copy2(args.readonly_control, out/args.readonly_control.name)
+        shutil.copy2(build/'readonly.o', out/'readonly.o')
     inputs = dict(canonical_btf=args.canonical/'vmlinux.btf', canonical_image=args.canonical/'image.bzImage',
         admission_btf=admission_btf, admission_image=admission_image,
         execution_btf=args.test_kernel/'vmlinux', execution_image=args.test_kernel/'arch/x86/boot/bzImage',
@@ -151,12 +172,13 @@ try:
     (out/'summary.json').write_text(json.dumps(dict(paired_cases=cases, mismatches=0,
         family=args.family, kvm_cpus=4, canonical_stock_admission=not bool(args.admission_kernel),
         matching_image_stock_admission=True,
+        readonly_write_rejected=bool(args.readonly_control),
         whole_image_admission_delta=None,
         inputs={k:dict(path=str(v),sha256=digest(v)) for k,v in inputs.items()}), indent=2)+'\n')
     for path in (source, build/'canonical.o', build/'bpf.o'):
         shutil.copy2(path, out/path.name)
 finally:
     with tarfile.open(str(out)+'.tar.gz','w:gz') as archive: archive.add(out, arcname=out.name)
-    for mode in ('native','canonical','bpf'):
+    for mode in ('native','canonical','bpf','readonly'):
         shutil.rmtree(build/('fs-'+mode), ignore_errors=True)
         (build/(mode+'-initramfs.gz')).unlink(missing_ok=True)
