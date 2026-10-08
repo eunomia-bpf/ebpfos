@@ -874,13 +874,13 @@ struct Analysis {
     } else out.unknown.insert("unresolved_key_value");
     active.erase(v);
   }
-  void discover() {
+  void discover(const LoadEffect *loads=nullptr) {
     // Macro prefixes identify declared Linux symbols; no source/assembly text is parsed.
     for(auto &g:m.globals())if(g.getName().starts_with("__SCK__")) {
       auto var=variable(&g);auto *t=var ? btf.type(btf.strip(btf.type(var)->type)) : nullptr;
       if(!t || !btf_is_struct(t) || std::string(btf__name_by_offset(btf.data,t->name_off))!="static_call_key")continue;
       Binding b;b.key=&g;b.var=var;b.tramp=m.getFunction(("__SCT__"+g.getName().drop_front(7)).str());b.initial=initialAt(&g,0);
-      if(b.initial)merge(b,flow(b.initial));else b.unknown.insert("missing_initializer");
+      if(b.initial)merge(b,effectFlow(b.initial,nullptr,loads));else b.unknown.insert("missing_initializer");
       bindings.emplace(&g,std::move(b));
     }
     for(auto &[g,b]:bindings)if(b.tramp)trampolines[b.tramp]=&b;
@@ -903,7 +903,7 @@ struct Analysis {
           updateSites.push_back(c);std::set<Function *> path;unsigned count=0;
           contexts(&f,path,count,[&](const CallContext *context) {
             std::set<Value *> active;KeySet destination;keyFlow(c->getArgOperand(0),destination,active,0,context);
-            auto value=effectFlow(c->getArgOperand(2),context);
+            auto value=effectFlow(c->getArgOperand(2),context,loads);
             if(destination.keys.empty() || !destination.unknown.empty()) {
               auto r=site(c);r["key"]=flowJSON(c->getArgOperand(0));r["value"]=flowJSON(c->getArgOperand(2),value);
               std::set<std::string> names;for(auto *key:destination.keys)names.insert(key->getName().str());
@@ -923,7 +923,7 @@ struct Analysis {
           contexts(&f,path,count,[&](const CallContext *context) {
             auto *actual=literal(c->getArgOperand(0),context);
             auto *tp=actual ? dyn_cast<GlobalVariable>(actual->stripPointerCastsAndAliases()) : nullptr;
-            auto probe=effectFlow(c->getArgOperand(1),context);
+            auto probe=effectFlow(c->getArgOperand(1),context,loads);
             unsigned effectIndex=registrationEffects.size();
             if(recordFlows) {
             auto effect=site(c);effect["interface"]=target->getName();
@@ -946,7 +946,7 @@ struct Analysis {
         }
       }
       if(auto *s=dyn_cast<StoreInst>(&i)) {int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(s->getPointerOperand(),offset,m.getDataLayout());
-        if(auto *g=dyn_cast<GlobalVariable>(base))if(offset==0 && bindings.count(g)){auto &b=bindings.at(g);b.stores.push_back(s);merge(b,flow(s->getValueOperand()));}
+        if(auto *g=dyn_cast<GlobalVariable>(base))if(offset==0 && bindings.count(g)){auto &b=bindings.at(g);b.stores.push_back(s);merge(b,effectFlow(s->getValueOperand(),nullptr,loads));}
       }
     }
     for(auto &[g,b]:bindings) {
@@ -954,7 +954,7 @@ struct Analysis {
       if(b.proto)b.protoSource="trampoline_definition";
       if(!b.proto && b.initial)if(auto *f=function(b.initial))if(b.tramp && f->getFunctionType()==b.tramp->getFunctionType()) {b.proto=prototype(f);b.protoSource=f->getName().str();}
       // NULL definitions may derive typeof(func) from a typed ops-table field.
-      for(auto *c:b.updates)if(!b.proto) {auto r=flow(c->getArgOperand(2));
+      for(auto *c:b.updates)if(!b.proto) {auto r=effectFlow(c->getArgOperand(2),nullptr,loads);
         for(auto id:r.storageTypes) {
           auto *t=btf.type(btf.strip(id));if(t && btf_is_ptr(t)){auto type=btf.strip(t->type);auto *p=btf.type(type);
             if(p && btf_is_func_proto(p)){b.proto=type;b.protoSource="update_operand_field";break;}}}
@@ -1045,11 +1045,24 @@ bool abiPrototype(Analysis &a,Binding &b) {
 #include "indirect_calls.h"
 #include "../indirect_calls/specialize.h"
 #include "../indirect_calls/lower.h"
+void discoverBindings(Analysis &a) {
+  // Updates and probe registrations consume the same typed producer graph
+  // as indirect calls, including record copies and object-scoped stores.
+  // Analysis is read-only here: callback representations are not rewritten.
+  IndirectAnalysis effects(a);effects.discover();
+  Analysis::LoadEffect loads=[&](LoadInst *load,Flow &flow,const Analysis::CallContext *frame) {
+    auto exact=a.constantAddress(load->getPointerOperand(),frame);
+    if(exact.first && a.constantStorage(exact.first) && !load->isAtomic() && !load->isVolatile())
+      return false; // The ordinary value flow already reads this exact initializer.
+    return effects.loadFlow(load,flow,frame,nullptr,true);
+  };
+  a.discover(&loads);
+}
 struct Lower:PassInfoMixin<Lower> {
   PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_STATIC_CALL_BTF");if(!path)report_fatal_error("static-call lowering needs source BTF");
     if(m.getNamedMetadata("ebpfos.bindings"))report_fatal_error("static calls already lowered");
-    Analysis a(m,path,false);a.discover();auto &c=m.getContext();
+    Analysis a(m,path,false);discoverBindings(a);auto &c=m.getContext();
     auto *entries=m.getOrInsertNamedMetadata("ebpfos.bindings");
     auto *excluded=m.getOrInsertNamedMetadata("ebpfos.static.calls");
     auto integer=[&](unsigned n){return ConstantInt::get(Type::getInt32Ty(c),n);};
@@ -1151,7 +1164,7 @@ struct Discovery:PassInfoMixin<Discovery> {
   PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {
     const char *btf=std::getenv("EBPFOS_STATIC_CALL_BTF"),*path=std::getenv("EBPFOS_STATIC_CALL_OUT");
     if(!btf || !path)report_fatal_error("static-call discovery needs BTF and output paths");
-    Analysis a(m,btf);a.discover();std::error_code e;raw_fd_ostream out(path,e);if(e)report_fatal_error("cannot write static-call report");out<<formatv("{0:2}\n",json::Value(a.report()));return PreservedAnalyses::all();
+    Analysis a(m,btf);discoverBindings(a);std::error_code e;raw_fd_ostream out(path,e);if(e)report_fatal_error("cannot write static-call report");out<<formatv("{0:2}\n",json::Value(a.report()));return PreservedAnalyses::all();
   }
 };
 }

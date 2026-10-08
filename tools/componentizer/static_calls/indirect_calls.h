@@ -357,29 +357,33 @@ struct IndirectAnalysis {
     }
     return nullptr;
   }
+  bool loadFlow(LoadInst *load,Flow &flow,const Analysis::CallContext *frame,
+                std::set<Residence> *dependencies,bool scoped) {
+    auto field=residence(load->getPointerOperand());if(!field.first)return false;
+    auto *object=scoped ? sourceObject(load->getPointerOperand(),frame) : nullptr;
+    Residence input{field,object};
+    auto source=a.site(load);source["kind"]="field_effect";
+    source["record"]=field.first;source["member"]=field.second;source["name"]=name(field);
+    if(object)source["source_object"]=object->getName();
+    if(a.recordFlows)flow.origins.push_back(std::move(source));
+    if(a.m.getDataLayout().getTypeStoreSize(load->getType())!=8) {
+      flow.unknown.insert("partial_callback_load");return true;
+    }
+    if(dependencies)dependencies->insert(input);
+    else {
+      auto found=effects.find(input);
+      // A report-only context not used by a producer keeps the conservative
+      // nominal summary. It cannot silently lose an initializer or writer.
+      auto &r=found==effects.end() ? effects.at({field,nullptr}) : found->second;
+      flow.targets.insert(r.targets.begin(),r.targets.end());
+      flow.unknown.insert(r.unknown.begin(),r.unknown.end());flow.null|=r.nullable;
+    }
+    return true;
+  }
   Flow sourceFlow(Value *v,std::set<Residence> *dependencies=nullptr,
                   const Analysis::CallContext *context=nullptr,bool scoped=true) {
     Analysis::LoadEffect loads=[&](LoadInst *load,Flow &flow,const Analysis::CallContext *frame) {
-      auto field=residence(load->getPointerOperand());if(!field.first)return false;
-      auto *object=scoped ? sourceObject(load->getPointerOperand(),frame) : nullptr;
-      Residence input{field,object};
-      auto source=a.site(load);source["kind"]="field_effect";
-      source["record"]=field.first;source["member"]=field.second;source["name"]=name(field);
-      if(object)source["source_object"]=object->getName();
-      if(a.recordFlows)flow.origins.push_back(std::move(source));
-      if(a.m.getDataLayout().getTypeStoreSize(load->getType())!=8) {
-        flow.unknown.insert("partial_callback_load");return true;
-      }
-      if(dependencies)dependencies->insert(input);
-      else {
-        auto found=effects.find(input);
-        // A report-only context not used by a producer keeps the conservative
-        // nominal summary. It cannot silently lose an initializer or writer.
-        auto &r=found==effects.end() ? effects.at({field,nullptr}) : found->second;
-        flow.targets.insert(r.targets.begin(),r.targets.end());
-        flow.unknown.insert(r.unknown.begin(),r.unknown.end());flow.null|=r.nullable;
-      }
-      return true;
+      return loadFlow(load,flow,frame,dependencies,scoped);
     };
     return a.effectFlow(v,context,&loads);
   }
@@ -416,7 +420,14 @@ struct IndirectAnalysis {
     // Discover object-scoped nodes before propagation. Unknown destinations
     // contribute to every possibly affected object, never just one object.
     std::set<Residence> pending,done;
-    for(auto &[field,r]:fields)pending.insert({field,nullptr});
+    for(auto &[field,r]:fields) {
+      pending.insert({field,nullptr});
+      // A private registration/update wrapper can read a concrete object
+      // only in its caller context. Seed those objects before propagation;
+      // a late nominal fallback would mix unrelated stored functions.
+      for(auto &source:r.sources)if(!source.instruction && source.global)
+        pending.insert({field,source.global});
+    }
     // Call value flows and report rows can also read a concrete object.
     for(auto &f:a.m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i)) {
       auto field=residence(load->getPointerOperand());

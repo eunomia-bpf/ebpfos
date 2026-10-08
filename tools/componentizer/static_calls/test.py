@@ -111,13 +111,16 @@ def main():
         'field_add', 'field_xor', 'field_stored', 'field_argument', 'other_object'}
     assert {t['function'] for t in specific['known_targets']} == {
         'field_add', 'field_stored', 'field_argument'}
-    assert {'memory_flow', 'mutable_memory', 'parameter_flow'} <= set(table['unknown'])
+    assert {'parameter_flow', 'unattributed_memory_writes'} <= set(table['unknown'])
     origins = table['update_sites'][0]['value']['origins']
     assert {o['object'] for o in origins if o['kind'] == 'field_initializer'} == {'first', 'second'}
     assert {'store_field', 'store_argument', 'store_other_object'} <= {
         o['function'] for o in origins if o['kind'] == 'field_store'}
     assert any(o['kind'] == 'field_store' and o['value'] == '@field_argument'
                for o in origins), 'optimized field writer omitted'
+    origins = table['update_effects'][0]['value']['origins']
+    assert any(o['kind'] == 'field_effect' and o['name'] == 'struct operations.run'
+               for o in origins), 'typed source effect missing'
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
          '-passes=ebpfos-static-call-lower,verify', out/'fields.bc',
          '-o', out/'fields-lowered.bc'], env=field_env)
@@ -238,9 +241,34 @@ def main():
     rows={r['key']:r for r in json.loads((out/'paired.json').read_text())['bindings']}
     for key,expected in [('__SCK__red',{'red_target','red_stored'}),('__SCK__blue',{'blue_target','blue_stored'})]:
         assert {r['function'] for r in rows[key]['known_targets']}==expected
-        assert 'mutable_memory' in rows[key]['unknown']
+        assert 'unattributed_memory_writes' in rows[key]['unknown']
         assert len(rows[key]['update_effects'])==1
     print('Mutable callback initializers/stores remain paired to actual objects; binding stays open: pass')
+    # Reuse the source image and its BTF: a complete native record copy must
+    # contribute to static updates just as it contributes to indirect calls.
+    ir=subprocess.check_output(['llvm-dis',str(out/'paired.bc'),'-o','-']).decode()
+    ir+='''
+declare void @llvm.memcpy.p0.p0.i64(ptr nocapture writeonly, ptr nocapture readonly, i64, i1 immarg)
+define void @copy_records() {
+  call void @llvm.memcpy.p0.p0.i64(ptr @blue, ptr @red, i64 8, i1 false)
+  ret void
+}
+'''
+    (out/'paired-copy.ll').write_text(ir)
+    run(['llvm-as',out/'paired-copy.ll','-o',out/'paired-copy.bc'])
+    copy_env={**paired_env,'EBPFOS_STATIC_CALL_OUT':str(out/'paired-copy.json'),
+              'EBPFOS_STATIC_BINDINGS_OUT':str(out/'paired-copy-bindings.json')}
+    run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-static-call-discovery,ebpfos-static-call-lower,verify',
+         out/'paired-copy.bc','-o',out/'paired-copy-lowered.bc'],env=copy_env)
+    copied={r['key']:r for r in json.loads((out/'paired-copy.json').read_text())['bindings']}
+    assert {r['function'] for r in copied['__SCK__red']['known_targets']}=={'red_target','red_stored'}
+    assert {r['function'] for r in copied['__SCK__blue']['known_targets']}=={
+        'blue_target','blue_stored','red_target','red_stored'}
+    bindings={r['key']:r for r in json.loads((out/'paired-copy-bindings.json').read_text())['bindings']}
+    assert set(bindings['__SCK__blue']['targets'])=={'blue_target','blue_stored','red_target','red_stored'}
+    assert not bindings['__SCK__blue']['complete']
+    assert 'unattributed_memory_writes' in copied['__SCK__blue']['unknown']
+    print('Static update uses copied source field effects; unknown writers remain open: pass')
     fixture=Path(__file__).with_name('subobject_fixture.c')
     run(['clang','-O1','-g','-emit-llvm','-c',fixture,'-o',out/'subobjects.bc'])
     run(['clang','-target','bpf','-O1','-g','-c',fixture,'-o',out/'subobjects.o'])
@@ -250,7 +278,7 @@ def main():
          out/'subobjects.bc','-disable-output'],env=sub_env)
     row=json.loads((out/'subobjects.json').read_text())['bindings'][0]
     assert {r['function'] for r in row['known_targets']}=={'first_target','second_target','stored_target'}
-    assert 'mutable_memory' in row['unknown']
+    assert 'unattributed_memory_writes' in row['unknown']
     print('Nested record/union initializer leaves and nested source stores retained: pass')
 
 if __name__ == '__main__':
