@@ -37,4 +37,4 @@ Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
 
 Audit: 13,863 KVM loads; named verdicts, compiler failures, closure and blocker rankings match (`whole-run-audit.json.gz`). Function delta (`function-delta.json.gz`): compiled 1 gained/7 lost; own-body 254 gained/8 lost; closure 250 gained/0 lost. Six admission losses are unchecked after nonnull link-type errors (V); `tracing_on`/`tracing_off` reject at instruction 7: scalar where frame pointer required. No per-rule attribution; owner differential tests required.
 
-Preparation recovered in `wk-20261008T191144Z`: all 20,965 originals and 327 auxiliaries inventoried; per-function compilation running, KVM pending. Prior preparation crash retained in `results/wk-20261008T190326Z/prepare.gz`. Watcher active.
+Active `wk-20261008T191144Z`: all originals attempted; **13,758/20,965 compiled (+8; 8 gained, 0 lost)**; **211/327 auxiliaries compiled**. Compiler-only assembly 4,328 (P, −8); indirect calls 2,167 (SC, unchanged); unimplemented opcode 348 (U, unchanged). Compressed compiler table/delta saved; own-body/closure pending; load preparation running.
