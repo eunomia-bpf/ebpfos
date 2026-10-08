@@ -22,6 +22,27 @@ from report import compiler_cause, dependency_rank, previous_reports, comparison
 
 
 class Results(unittest.TestCase):
+    def test_resume_reuses_prepared_objects_and_real_failure_diagnostics(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp); (folder/'load-objects').mkdir()
+            with gzip.open(folder/'load-objects/1.o.gz','wb') as stream: stream.write(b'saved compiled object')
+            row=dict(id=1,verification='pending')
+            self.assertTrue(run.recover_preparation(folder,row))
+            self.assertEqual(row['verification'],'ready')
+            logs=folder/'link/2'; logs.mkdir(parents=True)
+            with gzip.open(logs/'types.gz','wt') as stream:
+                stream.write(json.dumps(dict(rc=1))+'\nLLVM ERROR: unresolved indirect call target set\n')
+            row=dict(id=2,verification='pending')
+            self.assertTrue(run.recover_preparation(folder,row))
+            self.assertEqual(row['verification'],'link_failure')
+            self.assertEqual(row['verifier_class'],'linked_types')
+            self.assertIn('unresolved indirect call',row['verifier_message'])
+            damaged=folder/'load-objects/3.o.gz'; damaged.write_bytes(gzip.compress(b'object')[:-5])
+            row=dict(id=3,verification='pending')
+            self.assertFalse(run.recover_preparation(folder,row))
+            self.assertFalse(damaged.exists())
+            self.assertEqual(row['verification'],'pending')
+
     def test_watch_survives_preparation_failure_and_reloads_changed_compiler(self):
         class Reload(Exception): pass
         with patch('sys.argv',['run.py','--watch','--jobs','1']), \

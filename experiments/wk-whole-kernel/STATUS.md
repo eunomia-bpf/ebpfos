@@ -39,4 +39,4 @@ U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
 
-Active canonical rerun `wk-20261008T055751Z`: all bodies attempted; **13,736/20,965 originals compiled (+468)** and **202/318 auxiliaries compiled**. Preparing loads with real bodies; own-body/closure delta pending stock KVM (log level 2, ordinary BPF sections). New compiler changes are queued for the next rerun.
+Active canonical rerun `wk-20261008T055751Z`: all bodies attempted; **13,736/20,965 originals compiled (+468)** and **202/318 auxiliaries compiled**. Load preparation resumed with 2 workers after shared-memory pressure, reusing 2,158 completed preparations; compiler/KVM workers remain 16. Own-body/closure delta pending stock KVM (log level 2, ordinary BPF sections); new compiler changes queued.

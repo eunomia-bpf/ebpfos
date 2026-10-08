@@ -273,6 +273,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs):
         row['blocking_callees'] = missing + sorted(externals)
         if missing or externals or indirect:
             row['closure_blocker'] = 'uncompiled_callee' if missing else 'unavailable_body' if externals else 'unresolved_indirect_call'
+        if row['verification'] != 'pending': return
         folder = out/str(index); folder.mkdir(exist_ok=True)
         logs = run/'link'/str(index)
         memberfile = folder/'members'; memberfile.write_text('\n'.join(sorted(members))+'\n')
@@ -585,7 +586,12 @@ def run_once(args):
 
 
 def finish_run(args, run, build, prepared, original, inventory, rows, key):
-    indices = assemble_all(build, run, prepared, inventory, rows, args.jobs)
+    # A whole-image linker reaches ~1.6 GiB RSS. Compilation and KVM still
+    # use every requested core; bound concurrent image parses separately.
+    load_jobs = min(args.jobs, args.load_jobs or 8)
+    print(f'load preparation workers {load_jobs}; compiler/KVM workers {args.jobs}', flush=True)
+    assemble_all(build, run, prepared, inventory, rows, load_jobs)
+    indices = [i for i,r in rows.items() if r['verification'] == 'ready']
     print(f'compiled {sum(r["compiled"] for r in rows.values())}; stock-load candidates {len(indices)}', flush=True)
     verify_all(build, run, indices, rows, args.jobs, args.batch_size)
     original_names = {r['function'] for r in original}
@@ -603,6 +609,34 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     return key
 
 
+def recover_preparation(run, row):
+    """Reuse a completed object or a saved preparation failure, never a stub."""
+    index = row['id']; obj = run/'load-objects'/f'{index}.o.gz'
+    if obj.exists():
+        try:
+            with gzip.open(obj,'rb') as stream:
+                while stream.read(1 << 20): pass
+        except (OSError, EOFError):
+            # A process stopped while packing can leave an incomplete object.
+            obj.unlink()
+        else:
+            row['verification'] = 'ready'
+            return True
+    for stage in ['source','driver','idioms','assembly','optimize','types','codegen']:
+        log = run/'link'/str(index)/(stage+'.gz')
+        if not log.exists(): continue
+        try:
+            with gzip.open(log,'rt') as stream:
+                command = json.loads(stream.readline()); text = stream.read()
+        except (OSError, EOFError, ValueError): continue
+        if command['rc']:
+            row.update(verification='link_failure',
+                verifier_class='component_link' if stage in {'source','driver'} else 'linked_'+stage,
+                verifier_message=message(text))
+            return True
+    return False
+
+
 def resume_loads(args):
     """Recover a completed compilation phase after a batch-driver repair."""
     run = args.resume.resolve()
@@ -617,17 +651,22 @@ def resume_loads(args):
         index = int(record['id'])
         with gzip.open(run/'rows'/f'{index}.json.gz', 'rt') as stream: rows[index] = json.load(stream)
         rows[index].update(admitted=False, verification='pending')
-    # Preserve the interrupted preparation, then rebuild only the measurement
-    # driver. Linux compiler plugins and compiled units remain this run's inputs.
+    shutil.rmtree(build/'loads', ignore_errors=True)
+    old_driver = (build/'driver').read_bytes()
+    with gzip.open(run/'build/driver.gz', 'rt') as stream: argv = json.loads(stream.readline())['argv']
+    rc, text = invoke(argv, run/'build/driver-resume.gz', timeout=600)
+    if rc: raise RuntimeError('measurement driver rebuild: '+text)
+    if digest(build/'driver') == identity['compiler']['driver']:
+        reused = sum(recover_preparation(run,row) for row in rows.values() if row['compiled'])
+        print(f'resume {run}; unchanged measurement driver; reuse {reused} completed preparations',flush=True)
+        return finish_run(args, run, build, build/'prepared/linked.bc', original, inventory, rows, identity['source_key'])
+    # Changed measurement drivers require new objects. Keep the old evidence;
+    # Linux compiler plugins and compiled units remain this run's inputs.
     partial = run/('interrupted-load-preparation-'+datetime.now(timezone.utc).strftime('%H%M%S'))
     partial.mkdir()
     for name in ['link', 'load-objects']:
         if (run/name).exists(): (run/name).rename(partial/name)
-    shutil.rmtree(build/'loads', ignore_errors=True)
-    packed(partial/'driver.gz', (build/'driver').read_bytes())
-    with gzip.open(run/'build/driver.gz', 'rt') as stream: argv = json.loads(stream.readline())['argv']
-    rc, text = invoke(argv, run/'build/driver-resume.gz', timeout=600)
-    if rc: raise RuntimeError('measurement driver rebuild: '+text)
+    packed(partial/'driver.gz', old_driver)
     packed(run/'compiler/driver.gz', (build/'driver').read_bytes())
     repair_reason = 'rebuild measurement driver from current sources'
     repair = run/'measurement-driver-repair.json.gz'
@@ -711,6 +750,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--kernel-build', type=Path, help='explicit alternate L1 build for descriptor BTF and stock KVM; fresh runs default to the canonical image, resumes retain their recorded image')
     p.add_argument('--jobs', type=int, default=os.cpu_count())
+    p.add_argument('--load-jobs', type=int, help='concurrent whole-image linkers (default at most 8); compiler and KVM use --jobs')
     p.add_argument('--batch-size', type=int, default=128)
     p.add_argument('--limit', type=int, default=0, help='diagnostic prefix, never a whole-image result')
     p.add_argument('--watch', action='store_true', help='rerun after tools/componentizer compiler changes')
@@ -718,7 +758,8 @@ def main():
     p.add_argument('--resume', type=Path, help='recover load preparation from a completed compilation checkpoint after a batch-driver repair')
     p.add_argument('--resume-verification', type=Path, help='recover completed KVM loads and retry results lost by interrupted serial transport')
     args = p.parse_args()
-    if args.jobs < 1 or args.batch_size < 1: p.error('positive jobs and batch size required')
+    if args.jobs < 1 or args.batch_size < 1 or (args.load_jobs is not None and args.load_jobs < 1):
+        p.error('positive jobs, load jobs and batch size required')
     os.chdir(ROOT)
     while True:
         # A whole-image preparation crash must not kill the compiler-change
@@ -738,6 +779,7 @@ def main():
         argv = [sys.executable, str(Path(__file__).resolve()), '--jobs', str(args.jobs), '--batch-size', str(args.batch_size), '--watch']
         if args.limit: argv.extend(['--limit', str(args.limit)])
         if args.publish: argv.append('--publish')
+        if args.load_jobs is not None: argv.extend(['--load-jobs',str(args.load_jobs)])
         if args.kernel_build: argv.extend(['--kernel-build', str(args.kernel_build.resolve())])
         os.execv(sys.executable, argv)
 

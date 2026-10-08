@@ -11,6 +11,11 @@ bounded ranges, releasing LLVM contexts between ranges; compiler processes use a
 KVM guests load batches, using all cores between them. `--jobs N` controls
 parallelism; `--limit N` is a diagnostic prefix that never publishes a
 whole-image headline. `--batch-size N` changes only guest packing.
+Load preparation limits whole-image linkers to eight: a linker reaches about
+1.6 GiB RSS. `--load-jobs N` can reduce that number when other batches share
+memory; compilation and KVM retain `--jobs` parallelism. Resuming with an
+unchanged measurement driver reuses completed compressed load objects and
+recorded preparation failures. A changed driver rebuilds those objects.
 
 Inputs stay at `/workspaces/canonical/20261006-2d3e88d9f/`; the runner does not
 use the changed persistent `vmlinux`. It records the actual LLVM version,
