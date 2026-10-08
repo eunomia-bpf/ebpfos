@@ -9,6 +9,7 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "llvm/Transforms/Utils/GlobalStatus.h"
+#include "llvm/Transforms/Utils/Local.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Analysis/ConstantFolding.h"

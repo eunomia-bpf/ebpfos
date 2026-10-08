@@ -174,6 +174,27 @@ struct CallbackSpecialize {
     bool called=false;std::set<Value *> seen;
     return constantCallableUses(argument,target,source,seen,called) && called;
   }
+  void foldSpecializedControl(Function &function) {
+    // Cloning substitutes operands, but does not propagate constants through
+    // their guards. Remove only control paths made unreachable by ordinary
+    // LLVM constant folding, before collecting callback dependencies.
+    bool changed=true;
+    while(changed) {
+      changed=false;
+      for(auto &block:function) {
+        for(auto it=block.begin();it!=block.end();) {
+          auto *instruction=&*it++;
+          if(instruction->isTerminator() || instruction->mayReadOrWriteMemory() ||
+             instruction->mayHaveSideEffects())continue;
+          if(auto *value=ConstantFoldInstruction(instruction,function.getParent()->getDataLayout())) {
+            instruction->replaceAllUsesWith(value);instruction->eraseFromParent();changed=true;
+          }
+        }
+        changed |= ConstantFoldTerminator(&block);
+      }
+      changed |= removeUnreachableBlocks(function);
+    }
+  }
   void run(Module &module,const char *btf) {
     ebpfos::BTF recordBtf(btf);
     bool changed=true;
@@ -214,7 +235,7 @@ struct CallbackSpecialize {
               refusals.emplace(callee,argument.getArgNo(),target,"missing_source_prototype");
             continue;
           }
-          Arguments arguments;Finite finite;
+          Arguments arguments,nullArguments;Finite finite;
           for(auto &argument:callee->args()) {
             bool copied=false;
             for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,Attribute::StructRet})
@@ -230,6 +251,10 @@ struct CallbackSpecialize {
               auto *pointer=source.btf.type(source.btf.strip(btf_params(prototype)[index].type));
               auto *callback=pointer && btf_is_ptr(pointer) ? source.btf.type(source.btf.strip(pointer->type)) : nullptr;
               if(!callback || !btf_is_func_proto(callback))continue;
+              if(auto *null=dyn_cast<ConstantPointerNull>(call->getArgOperand(argument.getArgNo()))) {
+                if(!copied)nullArguments.emplace(argument.getArgNo(),null);
+                continue;
+              }
               auto &values=source.flow(call->getArgOperand(argument.getArgNo()));
               if(!values.unknown.empty() || values.targets.empty())continue;
               bool supported=true;
@@ -261,6 +286,10 @@ struct CallbackSpecialize {
             if(source.closedInputs(callee) && source.flow(&argument).unknown.empty())continue;
             arguments.emplace(argument.getArgNo(),target);
           }
+          // Specialize an optional NULL callback together with a resolved
+          // callback input, not as a separate registration-only variant.
+          if(!finite.empty() || llvm::any_of(arguments,[](auto &argument){return isa<Function>(argument.second);}))
+            arguments.insert(nullArguments.begin(),nullArguments.end());
           if(!arguments.empty() || !finite.empty()) {
             std::vector<int> parameters;
             for(auto &argument:callee->args())parameters.push_back(source.sourceParameter(&argument));
@@ -313,6 +342,7 @@ struct CallbackSpecialize {
               }
             }
             component_link::normalizePrivateParameters(*clone);
+            foldSpecializedControl(*clone);
             if(!clone->getSubprogram()->getType() ||
                clone->getSubprogram()->getType()->getTypeArray().size()!=clone->arg_size()+1) {
               for(auto &[index,value]:plan.arguments)if(auto *target=dyn_cast<Function>(value))
@@ -324,8 +354,9 @@ struct CallbackSpecialize {
             for(auto &[index,value]:plan.arguments)if(auto *global=dyn_cast<GlobalVariable>(value))
               objects.push_back(ValueAsMetadata::get(global));
             if(!objects.empty())clone->setMetadata("ebpfos.specialization.objects",MDNode::get(module.getContext(),objects));
-            for(auto &[index,value]:plan.arguments)bound.push_back(json::Object{{"argument",index},{"target",value->getName()},
-              {"kind",isa<GlobalVariable>(value) ? "constant-record" : "function"}});
+            for(auto &[index,value]:plan.arguments)bound.push_back(json::Object{{"argument",index},
+              {"target",isa<ConstantPointerNull>(value) ? json::Value(nullptr) : json::Value(value->getName())},
+              {"kind",isa<ConstantPointerNull>(value) ? "null" : isa<GlobalVariable>(value) ? "constant-record" : "function"}});
             json::Array dispatch;
             for(auto &[index,targets]:plan.finite) {
               std::set<std::string> names;for(auto *target:targets)names.insert(target->getName().str());

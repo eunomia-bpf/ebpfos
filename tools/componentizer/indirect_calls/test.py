@@ -217,10 +217,13 @@ def main():
     assert {sites['record_caller']['specialization'],sites['record_other']['specialization']}<=set(record['readers'])
     observed=json.loads((out/'argument_escape_fixture-bindings.json').read_text())
     observed_sites={r['caller']:r for r in observed['specialized_call_sites']}
-    assert {'constant_caller','forwarded_caller','stored_caller'}<=set(observed_sites)
+    assert {'constant_caller','forwarded_caller','stored_caller','null_condition','dynamic_condition'}<=set(observed_sites)
     assert 'caller' not in observed_sites
     saved=next(r for r in observed['fields'] if r['field']=='struct saved_callback.fn')
     assert not saved['closed'] and not saved['encoded']
+    optional={r['function']:r for r in observed['specializations']}
+    assert {'argument':1,'kind':'null','target':None} in optional[observed_sites['null_condition']['specialization']]['bound_arguments']
+    assert all(r['kind']!='null' for r in optional[observed_sites['dynamic_condition']['specialization']]['bound_arguments'])
     run(['clang++', '-O1', here/'test_callback_values.cpp', '-o', out/'callback-values', *flags])
     run([out/'callback-values',out/'argument_escape_fixture-lowered.bc'])
     if args.subprograms:
@@ -357,12 +360,14 @@ def main():
         assert not specialized_graph[sites['fallback_caller']['specialization']]['indirect_sites']
         assert graph(out/'argument_escape_fixture-lowered.bc')['invoke']['indirect_sites']==1
         observed_graph=graph(out/'argument_escape_fixture-lowered.bc')
-        for caller in ('constant_caller','forwarded_caller','stored_caller'):
+        for caller in ('constant_caller','forwarded_caller','stored_caller','null_condition'):
             clone=observed_sites[caller]['specialization']
             assert not observed_graph[clone]['indirect_sites']
         stored=observed_sites['stored_caller']['specialization']
         assert observed_graph[stored]['callees']==['target']
         assert observed_graph['store_and_invoke']['indirect_sites']==1
+        assert observed_graph[observed_sites['null_condition']['specialization']]['callees']==['target']
+        assert observed_graph[observed_sites['dynamic_condition']['specialization']]['indirect_sites']==1
     print('Direct dispatch/singleton; both target closures; singleton preserves address observation; open writes refused: pass')
 
 

@@ -8,14 +8,16 @@
 | Recover initializer storage from matching source type graphs | 0 credited; WK pending | Type/storage controls and canonical LLVM verification pass; KVM pending |
 | Retain nominal object types across compatible pointer merges | 0 credited; WK pending | Nominal identity/merge controls and canonical LLVM verification pass; KVM pending |
 | Specialize constant callbacks that are also stored or observed; preserve their source pointer values | 0 credited; WK pending | Stored-pointer/address-observation controls and canonical LLVM verification pass; KVM pending |
+| Substitute optional NULL callbacks and fold specialized guards before dependency analysis | 0 credited; WK pending | NULL-store and unreachable-call controls; canonical LLVM verification passes; KVM pending |
 
-Latest rule: **+136 specialized calls / +93 variants**, including core callers
-`flush_tlb_all`, `flush_tlb_kernel_range`, `flush_tlb_multi` and core helpers
-`on_each_cpu_cond_mask`, `smp_call_function_many_cond`. Finite variable-input
-encoding keeps its stricter use rules. All field target sets and closed/encoded
-flags are unchanged. Canonical lowering: 350 specialized calls / 248 variants,
-75 indirect calls lowered, 3,559 unresolved sites including copied bodies;
-1,559 field entries. All 374 static bindings remain open.
+Latest rule removes **53 unresolved indirect sites**, including 46 across 23
+variants of core `smp_call_function_many_cond` (92 to 46 sites). Each retains
+two unresolved tracepoint calls. Four other variants lose their last unresolved
+site; this is LLVM dependency analysis, not admission. Known callback/NULL
+stores remain intact; dynamic optional callbacks stay open. All field target
+sets and closed/encoded flags are unchanged. Canonical lowering: 350 specialized
+calls / 248 variants, 36 indirect calls lowered, 3,506 unresolved sites including
+copied bodies; 1,559 field entries. All 374 static bindings remain open.
 
 Acceptance awaits the next full WK barrier table and closure-complete count.
 The completed reference is **1,445 admitted / 1,377 closure-complete**, predating
@@ -23,7 +25,10 @@ these changes; saved-log attribution corrected its earlier 1,448 / 1,380.
 The [ranked queue](PRIORITY.md) uses current CORE.md. No new closure fixture or
 KVM execution.
 
-Raw: `results/sc-constant-callback-writes-20261008.tar.gz`: `summary.json`,
+Raw: `results/sc-null-callback-control-20261008.tar.gz`: `summary.json`,
+`bindings.json`, `lower-result.json`, build/verification/control logs,
+`null-store-control.log`, compiler plugins and compiler controls.
+Previous: `results/sc-constant-callback-writes-20261008.tar.gz`: `summary.json`,
 `bindings.json`, `lower-result.json`, build/verification/control logs (including
 the initial failed instruction census), compiler plugins and compiler controls.
 Earlier: `results/sc-source-storage-20261008.tar.gz` (194 recovered objects;

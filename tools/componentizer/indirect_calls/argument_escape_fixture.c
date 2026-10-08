@@ -17,3 +17,10 @@ __attribute__((noinline)) long store_and_invoke(callback fn,long x) {
     return fn(x);
 }
 long stored_caller(long x) { return store_and_invoke(target,x); }
+__attribute__((noinline)) long optional_invoke(callback fn,callback condition,long x) {
+    saved.fn=condition;
+    if(condition && !condition(x))return -2;
+    return fn(x);
+}
+long null_condition(long x) { return optional_invoke(target,0,x); }
+long dynamic_condition(callback condition,long x) { return optional_invoke(target,condition,x); }
