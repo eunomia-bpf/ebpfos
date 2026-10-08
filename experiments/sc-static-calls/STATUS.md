@@ -21,8 +21,10 @@ open. The prior guard rule removed 53 unresolved sites, 46 in core variants;
 its report incorrectly called the remaining IPI methods tracepoint calls.
 
 Acceptance awaits the next full WK barrier table and closure-complete count.
-The completed reference is **1,445 admitted / 1,377 closure-complete**, predating
-these changes; saved-log attribution corrected its earlier 1,448 / 1,380.
+The completed reference is **1,444 admitted / 1,394 closure-complete** (WK
+030431), predating these changes: its lowering log still has 214 specialized
+calls / 155 variants. Its admission delta includes a BTF-name measurement repair.
+WK 042115 has started with the updated compiler.
 The [ranked queue](PRIORITY.md) uses current CORE.md. No new closure fixture or
 KVM execution.
 
