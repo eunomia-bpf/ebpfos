@@ -453,6 +453,7 @@ def classify(text):
         return 'no_diagnostic_store' if 'memory store' in text else 'no_diagnostic'
     if re.search(r"^libbpf:.*bad (?:call|map) relo.*in section '",text,re.I):
         return 'elf_section'
+    if re.search(r'^libbpf:.*unrecognized extern section\b',text,re.I): return 'elf_section'
     if re.search(r'^libbpf:.*(?:find BTF for extern|bad .*relo|undefined symbol|failed to resolve)',text,re.I):
         return 'unresolved_symbol'
     if re.search(r'unknown opcode (?:0x)?8d\b',text,re.I): return 'unresolved_indirect_call'

@@ -18,7 +18,7 @@ from run import verifier_failure, classify, global_root_verified, apply_verdict,
 import run
 from subprograms import verdicts, collect_evidence, configure_names, source_name
 from retention import prune
-from report import compiler_cause, dependency_rank, previous_reports, comparison_inputs
+from report import compiler_cause, dependency_rank, compiled_binding_rank, previous_reports, comparison_inputs
 
 
 class Results(unittest.TestCase):
@@ -210,6 +210,62 @@ processed 12 insns (limit 1000000)
         dependency_rank(rows,{})
         self.assertNotIn('dependency_status',rows[0])
         self.assertTrue(cause(rows[0]).startswith('pointer_provenance:'))
+
+    def test_unavailable_extern_bindings_are_named_dependencies(self):
+        # Real saved loads failed on these externs without any uncompiled
+        # function in their recorded call closure. Storage is a binding,
+        # never a function body invented to complete the load.
+        rows = [dict(function=name,compiled=True,admitted=False,
+                     blocking_callees=[],own_body_verdict='not_checked',
+                     verifier_class='unresolved_symbol',verification='libbpf_failure',
+                     load_verifier_message="libbpf: failed to find BTF for extern 'phys_base' [79] section: -2")
+                for name in ['vdso_fault','other']]
+        rows.append(dict(function='x86_pmu_filter',compiled=True,admitted=False,
+                         blocking_callees=['__ebpfos_bound_x86_pmu_filter'],
+                         own_body_verdict='not_checked',verifier_class='unresolved_symbol',
+                         verification='libbpf_failure',
+                         load_verifier_message="libbpf: failed to find BTF for extern '__ebpfos_bound_x86_pmu_filter': -2"))
+        original_message=rows[0]['load_verifier_message']
+        ranked=dependency_rank(rows,{})
+        self.assertEqual([(r['callee'],r['functions']) for r in ranked],
+                         [('phys_base',2),('__ebpfos_bound_x86_pmu_filter',1)])
+        self.assertEqual(rows[0]['blocking_dependencies'],['phys_base'])
+        self.assertEqual(rows[0]['blocking_callees'],[])
+        self.assertEqual(rows[0]['load_verifier_message'],original_message)
+        self.assertTrue(all(cause(row)=='dependency not compiled' for row in rows))
+        # A named own-body verdict is kept even when another load or callee
+        # lacks an extern. Stale dependency classifications are removed.
+        rows[0].update(admitted=True,own_body_verdict='admitted')
+        rows[1].update(own_body_verdict='rejected',verifier_class='pointer_provenance',
+                       verifier_message='R1 invalid mem access scalar')
+        dependency_rank(rows,{})
+        self.assertNotIn('dependency_status',rows[0])
+        self.assertNotIn('dependency_status',rows[1])
+        self.assertTrue(cause(rows[1]).startswith('pointer_provenance:'))
+
+    def test_compiled_callee_imports_keep_their_compilation_and_named_rank(self):
+        rows=[dict(function=name,compiled=True,admitted=False,blocking_callees=[],
+                   own_body_verdict='not_checked',verifier_class='unresolved_symbol',
+                   verification='libbpf_failure',
+                   load_verifier_message="libbpf: failed to find BTF for extern 'gate_vma_name': -2")
+              for name in ['get_gate_vma','in_gate_area']]
+        rows.append(dict(function='gate_vma_name',compiled=True,admitted=True))
+        self.assertEqual(dependency_rank(rows,{}),[])
+        self.assertEqual(cause(rows[0]),'dependency binding unresolved')
+        self.assertEqual(compiled_binding_rank(rows),[
+            dict(callee='gate_vma_name',functions=2,examples=['get_gate_vma','in_gate_area'],owner='SC')])
+        self.assertTrue(all(row['compiled'] for row in rows))
+        self.assertTrue(rows[2]['admitted'])
+        rows[0].update(own_body_verdict='rejected',verifier_class='pointer_provenance',
+                       verifier_message='R1 invalid mem access scalar')
+        dependency_rank(rows,{})
+        self.assertEqual(compiled_binding_rank(rows)[0]['functions'],1)
+        self.assertTrue(cause(rows[0]).startswith('pointer_provenance:'))
+
+    def test_native_extern_sections_are_elf_metadata_failures(self):
+        failure="libbpf: unrecognized extern section '.init.text'"
+        self.assertEqual(classify(failure),'elf_section')
+        self.assertEqual(owner('elf_section: '+failure,[]),'V')
 
     def test_retention_keeps_two_full_raw_runs_and_active_units(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -110,6 +110,7 @@ def complete_functions(rows, graph):
 def cause(row):
     if not row['compiled'] and row.get('compiler_cause'): return row['compiler_cause']
     if row.get('dependency_status') == 'dependency not compiled': return 'dependency not compiled'
+    if row.get('dependency_status') == 'dependency binding unresolved': return 'dependency binding unresolved'
     stage = row['compiler_stage'] if not row['compiled'] else row.get('verifier_class', row['verification'])
     text = row.get('compiler_message', '') if not row['compiled'] else row.get('verifier_message', '')
     if stage == 'load_entry':
@@ -144,7 +145,7 @@ def owner(cause, candidates):
     if 'Named registers not implemented for this target' in cause: return 'P'
     if 'unimplemented opcode' in cause or 'unsupported LLVM opcode' in cause: return 'U'
     if category in {'pointer_provenance','memory_bounds','offset_bounds','btf_prototype','btf_metadata','global_linkage','btf_failure','elf_section'}: return 'V'
-    if category in {'unresolved_symbol','unresolved_indirect_call','uncompiled_callee','unavailable_body','call_structure'}: return 'SC'
+    if category in {'unresolved_symbol','unresolved_indirect_call','uncompiled_callee','unavailable_body','call_structure','dependency binding unresolved'}: return 'SC'
     if re.search(r'CTTZ|CTLZ|CTPOP', cause, re.I): return 'U'
     if 'abi' in cause.lower(): return 'V'
     if any(s in cause for s in ['assembly', 'inline asm', 'inline assembly', 'Cannot select', 'instruction']): return 'P'
@@ -203,6 +204,8 @@ def dependency_rank(rows, graph):
     for row in rows:
         row.pop('dependency_status', None)
         row.pop('uncompiled_callees', None)
+        row.pop('blocking_dependencies', None)
+        row.pop('unresolved_compiled_callees', None)
         if not row['compiled'] or row['admitted']: continue
         symbols = re.findall(r"(?:find BTF for extern|bad call relo against|undefined symbol|resolve extern) '([^']+)'",
                              row.get('load_verifier_message', row.get('verifier_message', '')))
@@ -214,22 +217,34 @@ def dependency_rank(rows, graph):
             members, external, _ = reachable(row['function'], graph)
             blockers = sorted(n for n in members if n in by_name and not by_name[n]['compiled']) + sorted(external)
             row['blocking_callees'] = blockers
-        missing = any(n in by_name and not by_name[n]['compiled'] for n in blockers)
+        missing = sorted({n for n in [*blockers, *symbols]
+                          if n not in by_name or not by_name[n]['compiled']})
+        row['blocking_dependencies'] = missing
+        row['unresolved_compiled_callees'] = sorted({n for n in symbols
+                                                    if n in by_name and by_name[n]['compiled']})
         # Keep the real load error and the absence of an own-body verdict. A
         # missing graph member is not itself a rejection of the caller body.
+        # An extern with no inventory body is also an unavailable dependency;
+        # this includes storage bindings, not only function bodies.
         stage = row.get('load_verifier_class') or row.get('verifier_class')
-        if missing and row.get('own_body_verdict', 'not_checked') == 'not_checked' and stage == 'unresolved_symbol':
-            row['dependency_status'] = 'dependency not compiled'
-        for callee in blockers:
-            if callee not in by_name or not by_name[callee]['compiled']:
-                groups[callee].add(row['function'])
-        for symbol in symbols:
-            if symbol not in by_name or not by_name[symbol]['compiled']: groups[symbol].add(row['function'])
+        if row.get('own_body_verdict', 'not_checked') == 'not_checked' and stage == 'unresolved_symbol':
+            if missing: row['dependency_status'] = 'dependency not compiled'
+            elif row['unresolved_compiled_callees']: row['dependency_status'] = 'dependency binding unresolved'
+        for dependency in missing: groups[dependency].add(row['function'])
     return [dict(callee=name, functions=len(callers), examples=sorted(callers)[:3],
                  state='not compiled' if name in by_name else 'unavailable body or binding',
                  compiler_cause=by_name[name].get('compiler_cause') if name in by_name else None,
                  owner=owner(by_name[name].get('compiler_cause',''),[]) if name in by_name else 'SC')
             for name,callers in sorted(groups.items(),key=lambda x:(-len(x[1]),x[0]))]
+
+
+def compiled_binding_rank(rows):
+    groups = defaultdict(set)
+    for row in rows:
+        if row.get('dependency_status') != 'dependency binding unresolved': continue
+        for name in row['unresolved_compiled_callees']: groups[name].add(row['function'])
+    return [dict(callee=name, functions=len(callers), examples=sorted(callers)[:3], owner='SC')
+            for name,callers in sorted(groups.items(),key=lambda pair:(-len(pair[1]),pair[0]))]
 
 
 def idiom_label(name):
@@ -291,6 +306,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     refresh_failure_diagnostics(run, [*rows, *auxiliary])
     enrich_compiler_failures(run, [*rows, *auxiliary])
     dependencies = dependency_rank([*rows, *auxiliary], graph)
+    compiled_bindings = compiled_binding_rank([*rows, *auxiliary])
     complete = complete_functions([*rows, *auxiliary], graph) & {r['function'] for r in rows}
     groups = defaultdict(list)
     for row in rows:
@@ -306,7 +322,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         diagnostics = Counter(r.get('compiler_diagnostic',r.get('verifier_message','')) for r in members)
         lane = owner(normalized,[])
         if normalized == 'dependency not compiled':
-            lanes = {callee_lanes[n] for r in members for n in r['blocking_callees'] if n in callee_lanes}
+            lanes = {callee_lanes.get(n,'SC') for r in members for n in r['blocking_dependencies']}
             lane = '/'.join(n for n in ['P','U','V','SC'] if n in lanes)+' (callees)'
         clusters.append(dict(cause=normalized, functions=len(members), owner=lane,
             examples=sorted(r['function'] for r in members)[:3],
@@ -317,6 +333,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         statuses=dict(Counter(r['verification'] for r in rows)), clusters=clusters, blocking_callees=dependencies,
         raw=str(run.relative_to(ROOT)), diagnostic=bool(limit))
     summary['own_body_admitted'] = summary['admitted']
+    summary['unresolved_compiled_bindings'] = compiled_bindings
     summary['measurement'] = 'per-subprogram'
     summary['name_attribution'] = 'encoded LLVM names; ambiguous legacy source names withheld'
     summary['own_body_statuses'] = dict(Counter(r['own_body_verdict'] for r in rows))
@@ -393,8 +410,11 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         names = [idiom_label(i) for i in biggest['idioms']]
         idioms_text = ', '.join(names[:3]) + ('…' if len(names)>3 else '') or 'none'
         header += f'| {label} | {c["functions"]} | {c["owner"]} | {idioms_text}: {biggest["functions"]} | '+', '.join('`'+n+'`' for n in c['examples'])+' |\n'
-    header += '\nBlocking callees ranked by compiled functions blocked (overlapping sets): '+ '; '.join(
+    header += '\nBlocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): '+ '; '.join(
         '`'+d['callee']+'` '+str(d['functions'])+' ('+d['state']+', '+d['owner']+')' for d in dependencies[:5])+'.\n\n'
+    if compiled_bindings:
+        header += 'Unresolved extern bindings to compiled functions (SC): '+ '; '.join(
+            '`'+d['callee']+'` '+str(d['functions']) for d in compiled_bindings[:3])+'.\n\n'
     header += (f'U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. '
         f'Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. '
         f'Full cause, diagnostic, idiom and named-callee rankings: `{summary["raw"]}/summary.json.gz`; '

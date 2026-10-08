@@ -49,6 +49,12 @@ placeholder or native implementation is installed. Each row names the
 uncompiled closure members and the actual unresolved load symbols separately:
 a compiled symbol omitted by the standalone path is not relabeled as a
 compiler failure. Named blockers are ranked by compiled functions blocked.
+Missing extern bodies or storage bindings also belong to the normalized
+dependency cause, with their raw load errors retained; `blocking_dependencies`
+combines unavailable graph members and observed externs without counting
+compiled members as compiler failures.
+Externs naming compiled functions form a separate unresolved-binding cause
+and ranking; their successful compilation and raw load errors remain recorded.
 
 The C++ load-test entry calls the real global root using unknown scalars from
 volatile mutable slots, with builtin-call folding disabled at that call site,
