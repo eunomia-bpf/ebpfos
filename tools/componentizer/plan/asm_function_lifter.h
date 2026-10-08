@@ -425,6 +425,10 @@ public:
       auto reg=machineRegister(abi.inputs[arg.getArgNo()]);
       unsigned bits=value->getType()->getIntegerBitWidth();
       if (!number || !reg || bits>reg->bits) return fail("invalid input ABI register");
+      if (bits==32 && !reg->shift && abi.zeroHighInputs.count(arg.getArgNo())) {
+        if (!write(number,builder.CreateZExt(value,builder.getInt64Ty()))) return fail(error);
+        continue;
+      }
       // Binding a narrow ABI value is not a machine MOV32 instruction. Only
       // the caller's declared bits are available; preserve unknown high bits
       // until a decoded instruction defines them, including across CFG joins.

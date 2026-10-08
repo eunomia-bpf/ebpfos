@@ -8,12 +8,14 @@
 | Recover bounded private frames; scalar memory arithmetic, rotates/double shifts, aligned vector stores and SSE/VEX qword shifts | +0 admitted; `sha256_transform_avx` gains an IR body and BPF code (16→17 lifted); next failure is nullable-pointer access | Existing SHA family: 1,024 separate native/eBPF KVM pairs and independent SHA calculations, zero differences; original lifted AVX body retained |
 | Prove SIMD table-induction alignment with LLVM ScalarEvolution | +0 admitted; `sha256_transform_ssse3` gains an IR body and BPF code (17→18 lifted); next failure is nullable-pointer access | Existing SHA family with SSSE3: 1,024 separate native/eBPF KVM pairs and independent SHA calculations, zero differences |
 
-Current complete assembly batch: **18 lifted, 47 weak C-body alias obligations,
-55 unavailable**. Rebuilt current WK lowering tools compiled **16/18** and the
-canonical stock verifier admitted **5/18** individually. These are assembly counts; whole-image admission and
+| Prove narrow-register upper halves from original MC callers and project register results constant at every return | 18→19 lifted (`__clear_pages_unrolled`); admission increase awaits WK | Four host batch tests pass; page-family KVM attempt interrupted before execution, no differential claim |
+
+Current complete assembly batch: **19 lifted, 47 weak C-body alias obligations,
+54 unavailable**. Before constant-result projection, rebuilt WK lowering tools compiled **16/19** and the
+canonical stock verifier admitted **5/19** individually. These are assembly counts; whole-image admission and
 closure-complete await WK's full run. `__SCT__*` remains SC's lane.
 
-Remaining lift failures: exception recovery 24; caller state/ABI 17; indexed
+Remaining lift failures: exception recovery 24; caller state/ABI 16; indexed
 frames 2; bootstrap stack context 1; typed data relocation
 4; call ABI 2; direction flag 2; external branches 2; opcode 1.
 Latest codegen/load failures: incomplete pointer BTF types 8; nullable-pointer
@@ -51,3 +53,9 @@ and `results/p-asm-batch-20261007.tar.gz`.
 WK invokes `ebpfos-asm-file-batch` on its original module before extraction.
 Rerun all bodies: `python3 experiments/p-asm-files/run-batch.py --out results/p-asm-batch-RUN --check-pass`.
 Canonical IR/BTF/images are referenced; only small assembly IR and logs are archived.
+
+Latest caller-state evidence: `results/p-asm-caller-final-20261008.tar.gz`
+(all 120 rows, CLI/pass agreement, four host tests),
+`results/p-asm-caller-admission-20261008.tar.gz` (before constant projection),
+`results/p-asm-caller-kvm-20261008.tar.gz` (interrupted preparation).
+Inline assembly failures in WK now take priority over remaining file bodies.

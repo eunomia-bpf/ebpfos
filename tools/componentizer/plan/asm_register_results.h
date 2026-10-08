@@ -1,18 +1,20 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/Analysis/LazyValueInfo.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 
 namespace asm_lifter {
 struct RegisterResultProjection {
-  // Original result positions: either an unchanged input or a retained result.
+  // Original result positions: a proven input identity, constant, or retained result.
   std::vector<int> inputs;
+  std::vector<Constant *> constants;
   std::vector<unsigned> retained;
   Value *reconstruct(IRBuilder<> &builder,CallBase &source,Value *result) const {
     if (inputs.empty()) return result;
     Value *aggregate=PoisonValue::get(source.getType());unsigned next=0;
     for (unsigned i=0;i<inputs.size();++i) {
-      Value *value=inputs[i]>=0?source.getArgOperand(inputs[i]):
+      Value *value=constants[i]?constants[i]:inputs[i]>=0?source.getArgOperand(inputs[i]):
           retained.size()==1?result:builder.CreateExtractValue(result,next++);
       aggregate=builder.CreateInsertValue(aggregate,value,i);
     }
@@ -32,6 +34,9 @@ inline RegisterResultProjection projectRegisterResults(Function *&function,
   SmallVector<ReturnInst *> returns;
   for (auto &block:*function) if (auto *ret=dyn_cast<ReturnInst>(block.getTerminator())) returns.push_back(ret);
   if (returns.empty()) return projection;
+  FunctionAnalysisManager analyses;PassBuilder passes;
+  passes.registerFunctionAnalyses(analyses);
+  auto &values=analyses.getResult<LazyValueAnalysis>(*function);
   bool changed=false;
   for (unsigned i=0;i<structure->getNumElements();++i) {
     Argument *identity=nullptr;bool same=true;
@@ -40,7 +45,17 @@ inline RegisterResultProjection projectRegisterResults(Function *&function,
       if (!argument || (identity && identity!=argument)) {same=false;break;}
       identity=argument;
     }
+    Constant *constant=nullptr;bool fixed=true;
+    for (auto *ret:returns) {
+      Value *element=FindInsertedValue(ret->getReturnValue(),{i});
+      Constant *observed=element?values.getConstant(element,ret):nullptr;
+      if ((!isa_and_nonnull<ConstantInt>(observed) && !isa_and_nonnull<ConstantPointerNull>(observed)) ||
+          (constant && constant!=observed)) {fixed=false;break;}
+      constant=observed;
+    }
+    projection.constants.push_back(fixed?constant:nullptr);
     if (same) {projection.inputs.push_back(identity->getArgNo());changed=true;}
+    else if (fixed) {projection.inputs.push_back(-1);changed=true;}
     else {projection.inputs.push_back(-1);projection.retained.push_back(i);}
   }
   if (!changed) return {};
@@ -77,6 +92,7 @@ inline RegisterResultProjection projectRegisterResults(Function *&function,
     for (auto &block:*copy) for (auto &instruction:make_early_inc_range(block))
       if (isInstructionTriviallyDead(&instruction)) {instruction.eraseFromParent();removed=true;}
   } while (removed);
+  analyses.clear();
   function->eraseFromParent();function=copy;abi.outputs=std::move(registers);
   return projection;
 }

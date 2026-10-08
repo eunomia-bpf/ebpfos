@@ -3,6 +3,7 @@
 #include "asm_file_binding.h"
 #include "asm_object_assembler.h"
 #include "asm_register_results.h"
+#include "asm_caller_registers.h"
 #include "llvm/ADT/StringMap.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Transforms/Utils/Cloning.h"
@@ -95,7 +96,7 @@ struct AssemblyCallIndex {
 // pointer operands and globals still have the correct LLVM identity.
 inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     Module &module,const json::Array &catalog,const MachineFeatures &features,
-    const object::ObjectFile *image=nullptr) {
+    const object::ObjectFile *image=nullptr,const std::map<std::string,ObjectSymbol> *nativeSymbols=nullptr) {
   std::vector<const json::Object *> rows;
   std::set<std::string> selection;
   for (auto &value:catalog) {
@@ -152,6 +153,30 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     }
     if (!binding.function && binding.failure.empty()) binding.failure="no observed caller ABI";
   }
+  if (image && nativeSymbols) {
+    NativeCallerRegisters facts(*image,*nativeSymbols);
+    for (auto &[name,binding]:bindings) {
+      if (!binding.created || !binding.failure.empty() || index.calls[name].empty()) continue;
+      auto target=nativeSymbols->find(name);if (target==nativeSymbols->end()) continue;
+      std::map<std::string,unsigned> owners;
+      bool compatible=true;
+      for (auto *call:index.calls[name]) {
+        FunctionRegisterABI observed;
+        auto eligible=index.abiCalls.find(call);
+        compatible&=eligible!=index.abiCalls.end() && eligible->second==name && inlineABI(*call,observed) &&
+            call->getFunctionType()==binding.function->getFunctionType() && observed.inputs==binding.abi.inputs;
+        ++owners[call->getFunction()->getName().str()];
+      }
+      if (!compatible) continue;
+      for (auto &argument:binding.function->args()) {
+        if (!argument.getType()->isIntegerTy(32)) continue;
+        auto reg=machineRegister(binding.abi.inputs[argument.getArgNo()]);if (!reg || reg->shift) continue;
+        bool zero=true;
+        for (auto &[owner,count]:owners) zero&=facts.zeroHigh(owner,target->second.address,reg->index,count);
+        if (zero) binding.abi.zeroHighInputs.insert(argument.getArgNo());
+      }
+    }
+  }
   ObjectDecoder decoder;
   std::map<std::string,object::OwningBinary<object::ObjectFile>> objects;
   AssemblyBatchResult result;
@@ -171,6 +196,10 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     json::Object outcome{{"function",name},{"closures_blocked",row->getInteger("closures_blocked").value_or(0)},
       {"size",*row->getInteger("size")},{"lifted",false},
       {"unresolved_inline_call_sites",binding.unresolved},{"rebound_single_call_sites",0}};
+    if (!binding.abi.zeroHighInputs.empty()) {
+      json::Array inputs;for (unsigned input:binding.abi.zeroHighInputs) inputs.push_back(input);
+      outcome["native_caller_zero_high_inputs"]=std::move(inputs);
+    }
     if (binding.function && !binding.function->isDeclaration()) {
       outcome["status"]="existing IR body";record(name,std::move(outcome));continue;
     }
@@ -309,6 +338,12 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
           json::Array identity;
           for (int input:projection.inputs) identity.push_back(input);
           outcome["result_identity_inputs"]=std::move(identity);
+          json::Array constants;
+          for (unsigned i=0;i<projection.constants.size();++i) if (auto *constant=projection.constants[i]) {
+            std::string text;raw_string_ostream output(text);constant->printAsOperand(output,false);
+            constants.push_back(json::Object{{"output",i},{"value",text}});
+          }
+          if (!constants.empty()) outcome["result_constants"]=std::move(constants);
         }
       }
     }

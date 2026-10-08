@@ -42,6 +42,7 @@ using namespace llvm;
 struct FunctionRegisterABI {
   std::vector<std::string> inputs;
   std::vector<std::string> outputs;
+  std::set<unsigned> zeroHighInputs; // proven from original MC caller instructions
   bool directionFlagClear=false; // System V C ABI; raw register callers must bind it.
 };
 

@@ -28,7 +28,9 @@ Expected<AssemblyBatchResult> run(Module &module,StringRef catalogPath,StringRef
     auto parsed=object::ObjectFile::createObjectFile(bytes->getMemBufferRef());
     if (!parsed) return parsed.takeError();image=std::move(*parsed);
   }
-  return liftAssemblyBatch(module,*rows,*features,image.get());
+  std::map<std::string,ObjectSymbol> symbols;
+  if (auto path=root->getString("linker_map")) symbols=readLinkerSymbols(*path);
+  return liftAssemblyBatch(module,*rows,*features,image.get(),symbols.empty()?nullptr:&symbols);
 }
 Error writeReport(AssemblyBatchResult &result,StringRef path) {
   json::Array definitions,callers;json::Object failures;

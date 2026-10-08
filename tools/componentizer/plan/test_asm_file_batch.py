@@ -12,6 +12,56 @@ BUILD = Path(os.environ.get('ASM_FILE_BATCH_BUILD', '.build/p-asm-batch')).resol
 
 
 class AssemblyBatch(unittest.TestCase):
+    def test_native_callers_prove_narrow_register_high_halves(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            cases={
+                'defined':'movl %edi,%eax',
+                'partial_after_defined':'movl %edi,%eax\nmovw %di,%ax',
+                'partial_only':'movw %di,%ax',
+                'wide_overwrite':'movl %edi,%eax\nmovabsq $0x100000000,%rax',
+                'call_clobber':'movl %edi,%eax\ncall other',
+                'branch_bypass':'testq %rsi,%rsi\njz .Lcall_branch_bypass\nmovl %edi,%eax',
+                'loop_preserved':'movl %edi,%eax\nmovl $2,%ecx\n.Lagain_preserved: call keep\ndecq %rcx\njnz .Lagain_preserved',
+                'loop_clobbered':'movl %edi,%eax\nmovl $2,%ecx\n.Lagain_clobbered: call helper\ndecq %rcx\njnz .Lagain_clobbered',
+                'patched_jump':'1: .byte 0x0f,0x1f,0x44,0,0\nmovl %edi,%eax',
+                'fault_edge':'1: movl (%rdi),%eax',
+                'replacement_overwrite':'1: movl %edi,%eax\n.skip 10-(.-1b),0x90',
+            }
+            assembly=['.text\n.globl helper\n.type helper,@function\nhelper: addq $1,%rax\nretq\n.size helper,.-helper\n',
+                '.globl keep\n.type keep,@function\nkeep: retq\n.size keep,.-keep\n',
+                '.globl other\n.type other,@function\nother: movabsq $0x100000000,%rax\nretq\n.size other,.-other\n']
+            for name,body in cases.items():
+                target='keep' if name=='loop_preserved' else 'helper'
+                assembly.append(f'.globl {name}\n.type {name},@function\n{name}:\n{body}\n.Lcall_{name}: call {target}\nretq\n.size {name},.-{name}\n')
+                if name=='patched_jump':
+                    assembly.append('.pushsection __jump_table,"aw"\n.p2align 3\n.long 1b-.,.Lcall_patched_jump-.\n.quad 0\n.popsection\n')
+                if name=='fault_edge':
+                    assembly.append('.pushsection __ex_table,"a"\n.p2align 2\n.long 1b-.,.Lcall_fault_edge-.,3\n.popsection\n')
+                if name=='replacement_overwrite':
+                    assembly.append('.pushsection .altinstructions,"a"\n.long 1b-.,2f-.\n.long 7\n.byte 10,10\n.popsection\n.pushsection .altinstr_replacement,"ax"\n2: movabsq $0x100000000,%rax\n.popsection\n')
+            (work/'fixture.S').write_text(''.join(assembly))
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)
+            subprocess.run(['ld.lld-18',work/'fixture.o','-e','defined','-o',work/'native.elf','-Map='+str(work/'linker.map')],check=True,capture_output=True)
+            (work/'features.tsv').write_text('7 0\n')
+            for name in cases:
+                with self.subTest(name=name):
+                    target='keep' if name=='loop_preserved' else 'helper'
+                    (work/'input.ll').write_text(f'target triple = "x86_64-pc-linux-gnu"\ndefine i64 @{name}(i32 %value) {{\n%v = call i64 asm sideeffect "call {target}", "={{ax}},{{ax}}"(i32 %value)\nret i64 %v\n}}\n')
+                    row=dict(function=target,size=5,source_candidates=[dict(object=str(work/'fixture.o'),nonrelocated_bytes_match=True)])
+                    (work/'catalog.json').write_text(json.dumps(dict(functions=[row],linker_map=str(work/'linker.map'))))
+                    subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv',work/'native.elf',work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+                    outcome=json.loads((work/'report.json').read_text())['functions'][0]
+                    success=name in ('defined','partial_after_defined','loop_preserved')
+                    self.assertEqual(outcome['lifted'],success,outcome)
+                    if success:self.assertEqual(outcome['native_caller_zero_high_inputs'],[0])
+                    else:self.assertIn('incoming state',outcome['failure'])
+            # The exact same narrow constraints without original caller bytes
+            # still leave the upper half unknown.
+            (work/'input.ll').write_text('target triple = "x86_64-pc-linux-gnu"\ndefine i64 @defined(i32 %value) {\n%v = call i64 asm sideeffect "call helper", "={ax},{ax}"(i32 %value)\nret i64 %v\n}\n')
+            subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv','none',work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+            self.assertFalse(json.loads((work/'report.json').read_text())['functions'][0]['lifted'])
+
     def test_sectioned_register_calls_and_unchanged_result_projection(self):
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
