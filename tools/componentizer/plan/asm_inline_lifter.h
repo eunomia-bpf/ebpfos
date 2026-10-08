@@ -5,8 +5,9 @@
 
 namespace asm_lifter {
 // Bind the source's LLVM constraints, assemble with MC, and reuse the same
-// register/flags translator as file assembly. Effect instructions are left
-// for the effect lowerings; this path admits pure computation only.
+// register/flags translator as file assembly. Ordinary memory reads can
+// feed that computation; stores, atomics and machine contexts need their
+// effect lowerings. No instruction with an unsupported effect is dropped.
 inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
                                   std::string *diagnostic=nullptr,
                                   const MachineFeatures *features=nullptr) {
@@ -32,8 +33,24 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
     const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
     StringRef opcode=decoder.opcodes->getName(item.inst.getOpcode());
     if (opcode=="RET64" && &item==&decoded->back()) continue;
-    if (desc.mayLoad() || desc.mayStore() || desc.isCall() ||
-        (desc.hasUnmodeledSideEffects() && opcode!="RET64") ||
+    if (desc.mayLoad()) {
+      bool scalar=false;
+      for (unsigned bits:{8U,16U,32U,64U}) {
+        std::string width=std::to_string(bits);
+        for (StringRef operation:{"MOV","ADD","SUB","ADC","SBB","AND","OR","XOR","IMUL","CMP","TEST"})
+          scalar|=opcode==operation.str()+width+"rm";
+        for (unsigned source:{8U,16U,32U})
+          scalar|=source<bits && opcode=="MOVZX"+width+"rm"+std::to_string(source);
+      }
+      if (!scalar) return fail(Twine("memory instruction requires its lowering: ")+opcode);
+      for (const auto &operand:item.inst) if (operand.isReg() && operand.getReg()) {
+        StringRef reg=decoder.registers->getName(operand.getReg());
+        if (reg=="GS" || reg=="FS") return fail("segmented memory needs a typed machine context");
+      }
+    }
+    bool carryOnly=opcode=="CLC" || opcode=="STC" || opcode=="CMC";
+    if (desc.mayStore() || desc.isCall() ||
+        (desc.hasUnmodeledSideEffects() && opcode!="RET64" && !carryOnly) ||
         opcode=="RET64")
       return fail(Twine("effect instruction requires its lowering: ")+opcode);
   }
@@ -41,7 +58,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   for (auto *argument:binding.arguments) types.push_back(argument->getType());
   auto *signature=FunctionType::get(call->getType(),types,false);
   auto *helper=Function::Create(signature,GlobalValue::PrivateLinkage,"p.inline.mc",call->getModule());
-  FunctionEmitter emitter(*helper,decoder,object);std::string failure;
+  FunctionEmitter emitter(*helper,decoder,object,assembly->hasSideEffects(),true);std::string failure;
   if (!emitter.emit(*decoded,binding.abi,failure)) {helper->eraseFromParent();return fail(failure);}
   helper->addFnAttr(Attribute::AlwaysInline);
   if (binding.memoryClobber) {
@@ -52,6 +69,8 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   }
   IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
   auto *replacement=builder.CreateCall(helper,binding.arguments);
+  if (binding.memoryClobber)
+    builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true));
   call->replaceAllUsesWith(replacement);call->eraseFromParent();return true;
 }
 } // namespace asm_lifter

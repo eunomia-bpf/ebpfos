@@ -10,6 +10,7 @@
 | Prove narrow-register upper halves from original MC callers and project register results constant at every return | 18→19 lifted (`__clear_pages_unrolled`); admission increase awaits WK | Four host batch tests pass; page-family KVM attempt interrupted before execution, no differential claim |
 | Rerun every emitted body with current WK lowering and its KVM stock loader | 17/19 compiled, 7/19 admitted individually; shared compiler changes included, whole-image delta pending | Existing family differentials retained; stock admission only in this run |
 | Prove caller DF state through decoded instructions and source C calls; bind only proved sites; project balanced stack-register results and unused arguments | +0 measured admission; 19→21 lifted, 17→19 compiled; 1,604 inline CALL sites bound. The two new bodies need compiled C callees in WK's next full run | CALL/save/restore and fixed-stack constraints: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
+| Add ADC/SBB and carry-flag instructions to the shared MC translator; rerun all 120 extents and every emitted body through rebuilt WK tools | +0 file-body admissions: 21 lifted, 47 aliases, 52 unavailable; 19/21 compiled, 7/21 admitted | Carry family: 1,024 separate native/eBPF KVM pairs, zero differences; 8/16/32/64-bit results and flags; canonical stock load succeeds |
 
 Current complete assembly batch: **21 lifted, 47 weak C-body alias obligations,
 52 unavailable**. Current WK lowering tools compile **19/21** and the
@@ -73,3 +74,5 @@ Current CALL-family evidence: `results/p-asm-calls-projection-20261008.tar.gz`
 (whole-module inventory, five batch tests and 43 DF controls). The decoded
 `preempt_schedule_thunk` and `preempt_schedule_notrace_thunk` bodies call their
 original C callees; 132 sites without proved DF remain unavailable.
+
+Current carry rerun: `results/p-asm-carry-all-20261008.tar.gz` (all 120 rows and CLI/pass agreement), `results/p-asm-carry-wk-20261008.tar.gz` (raw compiler/KVM logs), `results/p-asm-carry-wk-names-20261008.tar.gz` (WK's encoded-BTF-name attribution replay), `results/p-inline-carry-widths-kvm-20261008.tar.gz` (differential).

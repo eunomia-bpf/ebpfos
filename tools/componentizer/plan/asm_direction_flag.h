@@ -21,7 +21,8 @@ inline bool preservesDirection(const MCInst &instruction,const MCInstrInfo &opco
   StringRef opcode=opcodes.getName(instruction.getOpcode());
   if (opcode=="LOCK_PREFIX" || opcode=="RET64" || opcode=="PUSHF64" ||
       opcode=="CLI" || opcode=="STI" || opcode=="STAC" || opcode=="CLAC" ||
-      opcode=="PAUSE" || opcode=="LFENCE" || opcode=="MFENCE" || opcode=="SFENCE") return true;
+      opcode=="PAUSE" || opcode=="LFENCE" || opcode=="MFENCE" || opcode=="SFENCE" ||
+      opcode=="CLC" || opcode=="STC" || opcode=="CMC") return true;
   if (opcode=="CPUID" || opcode=="MOVSB" || opcode=="MOVSW" || opcode=="MOVSL" || opcode=="MOVSQ" ||
       opcode=="STOSB" || opcode=="STOSW" || opcode=="STOSL" || opcode=="STOSQ") return true;
   for (StringRef family:{"INC","DEC","CMPXCHG","ADD","SUB","ADC","SBB","CMP","TEST",

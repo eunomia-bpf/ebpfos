@@ -200,6 +200,8 @@ class FunctionEmitter {
   const object::ObjectFile &object;
   const FunctionInstruction *current=nullptr;
   PrivateFramePlan frames;
+  bool volatileMemoryReads;
+  MDNode *constantOwner;
   Value *read(unsigned number) {
     auto r=machineRegister(decoder.registers->getName(number));
     if (!r) {error="unsupported register";return nullptr;}
@@ -296,6 +298,9 @@ class FunctionEmitter {
     // see a new copy of the same section at each reference.
     auto *module=function.getParent();GlobalVariable *global=nullptr;
     for (auto &candidate:module->globals()) {
+      // Inline MC buffers share a filename; their literal sections do not
+      // share storage. File-assembly references still reuse their object.
+      if (candidate.getMetadata("ebpfos.asm.inline.constants")!=constantOwner) continue;
       auto *identity=candidate.getMetadata("ebpfos.asm.section");
       if (!identity || identity->getNumOperands()!=2) continue;
       auto *file=dyn_cast<MDString>(identity->getOperand(0));
@@ -317,6 +322,7 @@ class FunctionEmitter {
       global->setMetadata("ebpfos.asm.section",MDNode::get(function.getContext(),{
           MDString::get(function.getContext(),object.getFileName()),
           ConstantAsMetadata::get(builder.getInt64(location.section.getIndex()))}));
+      if (constantOwner) global->setMetadata("ebpfos.asm.inline.constants",constantOwner);
     }
     Value *pointer=builder.CreateGEP(builder.getInt8Ty(),global,builder.getInt64(location.offset));
     return builder.CreatePtrToInt(pointer,builder.getInt64Ty());
@@ -355,8 +361,11 @@ class FunctionEmitter {
     return value;
   }
 public:
-  FunctionEmitter(Function &function,ObjectDecoder &decoder,const object::ObjectFile &object):
-    function(function),decoder(decoder),builder(function.getContext()),object(object) {}
+  FunctionEmitter(Function &function,ObjectDecoder &decoder,const object::ObjectFile &object,
+      bool volatileMemoryReads=false,bool separateConstants=false):
+    function(function),decoder(decoder),builder(function.getContext()),object(object),
+    volatileMemoryReads(volatileMemoryReads),
+    constantOwner(separateConstants?MDNode::getDistinct(function.getContext(),{}):nullptr) {}
   bool emit(ArrayRef<FunctionInstruction> instructions,const FunctionRegisterABI &abi,
             std::string &failure) {
     auto fail=[&](Twine why) {failure=why.str(); function.deleteBody();return false;};
@@ -629,6 +638,10 @@ public:
           break;
         }
         if (opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW" || opcode=="ENDBR64") continue;
+        if (opcode=="CLC" || opcode=="STC" || opcode=="CMC") {
+          flag(0,opcode=="CLC"?builder.getFalse():opcode=="STC"?builder.getTrue():builder.CreateNot(flag(0)));
+          continue;
+        }
         int vector=vectors.emit(inst,opcode,[&](unsigned reg) {return read(reg);},
             [&](unsigned first,unsigned bytes) {return memoryAddress(inst,first,bytes);},error);
         if (vector<0) return fail(error);
@@ -658,7 +671,7 @@ public:
               builder.CreateAlignedStore(value,pointer,Align(1));
             } else {
               Value *value=lea?builder.CreateZExtOrTrunc(address,builder.getIntNTy(bits)):
-                  builder.CreateAlignedLoad(builder.getIntNTy(bits),pointer,Align(1));
+                  builder.CreateAlignedLoad(builder.getIntNTy(bits),pointer,Align(1),volatileMemoryReads);
               if (!write(inst.getOperand(0).getReg(),value)) return fail(error);
             }
             done=true;break;
@@ -671,9 +684,35 @@ public:
             Value *value=nullptr;
             if (memory) {
               Value *address=memoryAddress(inst,1,sourceBits/8);if (!address) return fail(error);
-              value=builder.CreateAlignedLoad(builder.getIntNTy(sourceBits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1));
+              value=builder.CreateAlignedLoad(builder.getIntNTy(sourceBits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryReads);
             } else value=read(inst.getOperand(1).getReg());
             if (!value || !write(inst.getOperand(0).getReg(),builder.CreateZExt(value,builder.getIntNTy(bits)))) return fail(error);
+            done=true;break;
+          }
+          if (done) break;
+          for (StringRef operation:{"ADC","SBB"}) {
+            bool subtract=operation=="SBB";
+            bool accumulator=opcode==operation.str()+width+"i"+(bits==64?"32":width);
+            bool memoryRight=opcode==operation.str()+width+"rm";
+            if (!accumulator && !memoryRight && opcode!=operation.str()+width+"rr" &&
+                opcode!=operation.str()+width+"ri" && opcode!=operation.str()+width+"ri8" &&
+                opcode!=operation.str()+width+"ri32") continue;
+            unsigned destination=accumulator?registerNumber(bits==64?"RAX":bits==32?"EAX":bits==16?"AX":"AL"):
+                inst.getOperand(0).getReg();
+            Value *left=accumulator?read(destination):operand(inst.getOperand(1),bits);
+            Value *right=nullptr;
+            if (memoryRight) {
+              Value *address=memoryAddress(inst,2,bits/8);if (!address) return fail(error);
+              right=builder.CreateAlignedLoad(builder.getIntNTy(bits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryReads);
+            } else right=operand(inst.getOperand(accumulator?0:2),bits);
+            if (!left || !right) return fail(error);
+            Value *carry=builder.CreateZExt(flag(0),builder.getIntNTy(bits));
+            Value *first=subtract?builder.CreateSub(left,right):builder.CreateAdd(left,right);
+            Value *result=subtract?builder.CreateSub(first,carry):builder.CreateAdd(first,carry);
+            arithmeticFlags(left,right,result,subtract);
+            flag(0,builder.CreateOr(subtract?builder.CreateICmpULT(left,right):builder.CreateICmpULT(first,left),
+                subtract?builder.CreateICmpULT(first,carry):builder.CreateICmpULT(result,first)));
+            if (!write(destination,result)) return fail(error);
             done=true;break;
           }
           if (done) break;
@@ -764,7 +803,7 @@ public:
             Value *right=nullptr;
             if (memoryRight) {
               Value *address=memoryAddress(inst,leftIndex+1,bits/8);if (!address) return fail(error);
-              right=builder.CreateAlignedLoad(builder.getIntNTy(bits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1));
+              right=builder.CreateAlignedLoad(builder.getIntNTy(bits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryReads);
             } else right=accumulator?operand(inst.getOperand(0),bits):
                 shift && opcode.ends_with("r1")?builder.getIntN(bits,1):operand(inst.getOperand(leftIndex+1),bits);
             if (!accumulator && !memoryRight && !(shift && opcode.ends_with("r1")) &&

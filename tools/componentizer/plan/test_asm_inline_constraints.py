@@ -75,6 +75,42 @@ ret i8 %v
             with self.subTest(features=features):
                 control,_=self.lower(body,features)
                 self.assertIn(' asm ',control)
+    def test_carry_arithmetic_and_ordinary_memory_reads(self):
+        bodies=[]
+        for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
+            for opcode in ('adc','sbb'):
+                for condition in ('c','nc','e','o','s','p'):
+                    bodies.append(f'''define {{i{bits},i8}} @{opcode}{bits}_{condition}(i{bits} %x,ptr %memory) {{
+%v = call {{i{bits},i8}} asm sideeffect "stc; {opcode}{suffix} ($2),$0", "=r,={{@cc{condition}}},r,0,~{{memory}},~{{flags}}"(ptr %memory,i{bits} %x)
+ret {{i{bits},i8}} %v
+}}''')
+        lifted,_=self.lower('\n'.join(bodies))
+        self.assertNotIn(' asm sideeffect "stc',lifted)
+        self.assertIn('load volatile',lifted)
+        for source in (
+            '"adcq $2,$0", "=r,={@ccc},r,0"(i64 %y,i64 %x)',
+            '"stc; adcq %gs:($2),$0", "=r,={@ccc},r,0"(ptr %memory,i64 %x)',
+            '"stc; adcq ($2),$0; movq $0,($2)", "=r,={@ccc},r,0,~{memory}"(ptr %memory,i64 %x)',
+        ):
+            control,_=self.lower('define {i64,i8} @control(i64 %x,i64 %y,ptr %memory) {\n%v = call {i64,i8} asm sideeffect '+source+'\nret {i64,i8} %v\n}')
+            self.assertIn(' asm ',control)
+    def test_distinct_inline_objects_keep_their_own_readonly_constants(self):
+        bodies=[]
+        for value in (17,29):
+            text=f'.pushsection .rodata,"a"\n1: .quad {value}\n.popsection\nmovq 1b(%rip),$0'
+            text=text.replace('"','\\22').replace('\n','\\0A')
+            bodies.append(f'define i64 @literal{value}() {{\n%v = call i64 asm sideeffect "{text}", "=r"()\nret i64 %v\n}}')
+        lifted,_=self.lower('\n'.join(bodies))
+        self.assertNotIn(' asm sideeffect',lifted)
+        self.assertEqual(lifted.count('private constant [8 x i8]'),2)
+        self.assertIn('c"\\11\\00',lifted)
+        self.assertIn('c"\\1D\\00',lifted)
+    def test_memory_reads_preserve_volatile_and_clobber_semantics(self):
+        for effect in ('','sideeffect '):
+            lifted,_=self.lower('define i64 @read(ptr %memory) {\n%v = call i64 asm '+effect+'"movq ($1),$0", "=r,r,~{memory}"(ptr %memory)\nret i64 %v\n}')
+            self.assertNotIn('movq',lifted)
+            self.assertIn('load '+('volatile ' if effect else '')+'i64',lifted)
+            self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
     def test_bit_test_defined_and_undefined_flag_outputs(self):
         for bits,suffix in ((16,'w'),(32,'l'),(64,'q')):
             for condition in ('c','nc','e','o','p','s'):
