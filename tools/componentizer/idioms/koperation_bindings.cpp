@@ -4,6 +4,8 @@
 #include "../plan/koperation_data.h"
 #include "percpu_sources.h"
 #include "percpu_local_effects.h"
+#include "percpu_local_bits.h"
+#include "percpu_local_bits_data.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include <cstdlib>
@@ -20,7 +22,7 @@ bool matchesType(const ebpfos::BTF &image, unsigned id, StringRef spelling) {
   }
   if (spelling == "void") return id == 0;
   unsigned bytes = StringSwitch<unsigned>(spelling)
-      .Case("u8", 1).Case("u32", 4).Cases("u64", "unsigned long", 8)
+      .Case("u8", 1).Case("u16", 2).Case("u32", 4).Cases("u64", "unsigned long", 8)
       .Default(0);
   const auto *type = image.type(id);
   return bytes && type && btf_kind(type) == BTF_KIND_INT &&
@@ -84,6 +86,9 @@ struct Bind : PassInfoMixin<Bind> {
                        std::make_pair("local_cmpxchg64", "u64(u64*,u64,u64)"),
                        std::make_pair("load32", "u32(u32*)")})
       abis.emplace(entry.first, entry.second);
+    for (unsigned bits : {8u, 16u, 32u, 64u}) for (StringRef operation : {"and", "or"})
+      abis.emplace("local_" + operation.str() + std::to_string(bits),
+          "u32(u" + std::to_string(bits) + "*,u" + std::to_string(bits < 32 ? 32 : bits) + ")");
     unsigned bound = 0;
     for (const auto &[operation, abi] : abis) {
       auto ids = image.find(BTF_KIND_FUNC, "bpf_ebpfos_kop_" + operation);
@@ -102,10 +107,19 @@ struct Bind : PassInfoMixin<Bind> {
     }
     errs() << "KOperation bindings: " << bound << " matching image descriptors\n";
     x86_effects::lowerGsLocalArithmetic(module);
+    x86_effects::lowerLocalBits(module);
     return PreservedAnalyses::none();
   }
 };
 
+struct LocalBitsData : PassInfoMixin<LocalBitsData> {
+  PreservedAnalyses run(Module &, ModuleAnalysisManager &) {
+    const char *path = std::getenv("EBPFOS_KOP_OUTPUT");
+    if (!path || !*path) report_fatal_error("EBPFOS_KOP_OUTPUT required");
+    x86_effects::emitLocalBitsData(path);
+    return PreservedAnalyses::all();
+  }
+};
 struct CpuStorage : PassInfoMixin<CpuStorage> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     x86_effects::analyzeCpuStorage(module);
@@ -118,6 +132,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
       [](PassBuilder &builder) {
         builder.registerPipelineParsingCallback([](StringRef name,
             ModulePassManager &passes, ArrayRef<PassBuilder::PipelineElement>) {
+          if (name == "u-local-bitwise-data") {
+            passes.addPass(LocalBitsData()); return true;
+          }
           if (name == "ebpfos-percpu-storage") {
             passes.addPass(CpuStorage()); return true;
           }

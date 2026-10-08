@@ -22,11 +22,14 @@ inline bool onlyGsMemory(CallBase &call, Value &global, StringMap<bool> &cache, 
         ((constraint.Codes[0] == "r" && constraint.Codes[1] == "e") ||
          (constraint.Codes[0] == "e" && constraint.Codes[1] == "r") ||
          (constraint.Codes[0] == "r" && constraint.Codes[1] == "i") ||
-         (constraint.Codes[0] == "i" && constraint.Codes[1] == "r"));
+         (constraint.Codes[0] == "i" && constraint.Codes[1] == "r") ||
+         (constraint.Codes[0] == "q" && constraint.Codes[1] == "i") ||
+         (constraint.Codes[0] == "i" && constraint.Codes[1] == "q"));
     if (constraint.isMultipleAlternative ||
         (constraint.Codes.size() != 1 && !registerImmediate)) return false;
     StringRef code = constraint.Codes.front();
-    if (registerImmediate) code = "r";
+    if (registerImmediate) code =
+        (constraint.Codes[0] == "q" || constraint.Codes[1] == "q") ? "q" : "r";
     asm_lifter::BoundOperand operand;
     Value *value = nullptr;
     if (constraint.Type == InlineAsm::isInput || constraint.isIndirect) {

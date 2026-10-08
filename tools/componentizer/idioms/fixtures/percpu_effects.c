@@ -22,7 +22,9 @@ struct cpu_state { unsigned char byte; unsigned short half; unsigned word; unsig
 _Alignas(64) struct cpu_state state SEC(".data..percpu")={0x81,0x8001,0x80000001,0x8000000000000001UL};
 unsigned long __per_cpu_offset[8];
 struct request {unsigned function,seed;};
-#ifdef U_LOCAL_CMPXCHG
+#ifdef U_LOCAL_BITS
+#define VALUE_WORDS 32
+#elif defined(U_LOCAL_CMPXCHG)
 #define VALUE_WORDS 56
 #elif defined(U_LOCAL_ARITHMETIC)
 #define VALUE_WORDS 32
@@ -84,6 +86,21 @@ ORDINARY_COMPARE(unsigned long,ordinarycompare64success,"q",50)
 ORDINARY_COMPARE(unsigned long,ordinarycompare64failure,"q",53)
 #endif
 #endif
+#ifdef U_LOCAL_BITS
+#define LOCAL_BITS(type,width,field,suffix,constraint) \
+ static __attribute__((noinline)) void and##width(type mask){ \
+ __asm__ volatile("and" suffix " %1,%%gs:%0":"=m"(state.field):constraint(mask),"m"(state.field));} \
+ static __attribute__((noinline)) void or##width(type mask){ \
+ __asm__ volatile("or" suffix " %1,%%gs:%0":"=m"(state.field):constraint(mask),"m"(state.field));} \
+ static __attribute__((noinline)) void andimm##width(void){ \
+ __asm__ volatile("and" suffix " %1,%%gs:%0":"=m"(state.field):"i"((type)0x75),"m"(state.field));} \
+ static __attribute__((noinline)) void orimm##width(void){ \
+ __asm__ volatile("or" suffix " %1,%%gs:%0":"=m"(state.field):"i"((type)-128),"m"(state.field));}
+LOCAL_BITS(unsigned char,8,byte,"b","qi")
+LOCAL_BITS(unsigned short,16,half,"w","ri")
+LOCAL_BITS(unsigned,32,word,"l","ri")
+LOCAL_BITS(unsigned long,64,wide,"q","re")
+#endif
 DRIVER_SEC int write_closure_driver(const struct request *request){
  unsigned seed=request->seed & 511;
  unsigned long value=(0x9e3779b97f4a7c15UL*(seed+1)) ^ ((unsigned long)request->function<<48);
@@ -129,6 +146,16 @@ DRIVER_SEC int write_closure_driver(const struct request *request){
  closure_answer.values[50]=ordinarycompare64success(value,value,~value);
  closure_answer.values[53]=ordinarycompare64failure(value,value^1,~value);
 #endif
+#endif
+#ifdef U_LOCAL_BITS
+#define EXERCISE_BITS(width,slot) \
+ write##width(~value);and##width(value^0x9e3779b97f4a7c15UL); \
+ closure_answer.values[slot]=read##width();or##width(value); \
+ closure_answer.values[slot+1]=read##width();andimm##width(); \
+ closure_answer.values[slot+2]=read##width();orimm##width(); \
+ closure_answer.values[slot+3]=read##width();
+ EXERCISE_BITS(8,16) EXERCISE_BITS(16,20) EXERCISE_BITS(32,24) EXERCISE_BITS(64,28)
+#undef EXERCISE_BITS
 #endif
  closure_answer.result=0;closure_answer.untouched=0;return 0;
 }

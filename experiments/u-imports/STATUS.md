@@ -18,6 +18,7 @@
 | GP-only SysV varargs save area: 48 bytes instead of 176 | Frozen WK replay: **3 more emitted** (`kmem_dump_obj`, `dump_page`, `acpi_ns_lookup`); whole-IR diagnostic: 20 functions / 371 call profiles | Pending next full WK; emitted is not admitted | Separate four-vCPU native/BPF KVM: **4,096 four-call pairs, zero mismatches**; same object admitted on original canonical stock image |
 | Unlocked CMPXCHG32/64 through one local memory instruction; MC output binding follows constraint order | Whole IR: **14 newly lowered sites / 7 core functions**, including `__schedule`, `finish_task_switch`, `handle_softirqs`; pointer slots remain unresolved | Pending next matching-image full WK; lowering is not admission | Separate four-vCPU native/BPF KVM: **4,096 pairs × 56 values, zero mismatches**; matching-image stock load passes; read-only memory rejects even on a failed comparison |
 | Closed `arch_raw_cpu_ptr` views capture the CPU at the exact MC-decoded `this_cpu_off` read | Whole IR: **9 more coherent scalar objects, 42 more explicit selections, 27 captures / 20 core functions**; same lifter/image: unmapped assembly **13,400 → 13,359** | Pending next full WK; no new compiled/admitted-count claim | Separate four-vCPU native/BPF KVM: **4,096 pairs × 8 values, zero mismatches**; identical object admitted on original canonical stock image |
+| MC-decoded unlocked AND/OR8/16/32/64, one memory instruction and coherent byte-register/immediate CPU operands | Whole IR: **30 new bitwise sites / 26 core functions**; coherent objects **66 → 73**; same lifter/image unmapped assembly **13,359 → 13,221** | Pending next matching-image full WK; no new admitted-count claim | Separate four-vCPU native/BPF KVM: **4,096 pairs × 32 values, zero mismatches**; stock matching-image load; read-only halfword rejects OR-with-zero |
 
 - Memory rule: [compiler](../../tools/componentizer/idioms/memory_loops.cpp),
   [host controls](../../tools/componentizer/idioms/test_memory_loops.py).
@@ -167,3 +168,14 @@
   addresses and unknown offset producers stay unresolved. CPU pinning remains
   required; the differential uses fixed affinity and does not run those core
   bodies. The next matching WK round consumes this rule with the queued rules.
+
+- Local bitwise raw: results/u-local-bits-20261008.tar.gz; **536 LLVM/MC controls**,
+  59 selection and 84 current-offset controls. Preemption, softirq, scheduler,
+  RCU and printk sites are included. C++ emits eight opcode descriptors; stock
+  proofs check the exact read/write spans, without LOCK or native storage.
+  Flags, unknown aliases and pointer-valued CPU slots remain unresolved. CPU
+  pinning spans selection through the instruction; the family test does not
+  execute the 26 original core bodies. Latest completed WK remains
+  **13,268 compiled / 1,475 admitted / 1,417 closure-complete**; this step has
+  no measured admission delta yet. The indexed-view experiment was reverted
+  because it moved no whole-image sites.
