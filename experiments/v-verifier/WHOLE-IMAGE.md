@@ -18,6 +18,14 @@
 | Infer non-null inputs from every direct caller of original private functions; carry complete generic memory contracts into stock BTF | Pending next WK full run; whole-image LLVM inference establishes 746 formal contracts, not admissions | Generic caller-owned record read/write control with Linux null-pointer semantics: 4,096 separate native/eBPF KVM cases, zero return or stored-field differences; independently accepted global |
 | Lower 128-bit products and variable shifts into 64-bit limbs after optimization; retain carries and both result words | Pending WK's next full run; original core `delta_to_ns_safe` now emits BPF | Generic timekeeping-expression and full-width product control: separate native/eBPF KVM boots, 4,096 carry cases, zero differences; independently accepted `v_wide_high` |
 | Describe read-only, non-escaping primitive/void inputs with stock untrusted memory; retain observed addresses and NULL checks | Pending WK's next full run; original `printk_parse_prefix` input contract corrected without instruction changes | Generic byte-window/void-read control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-value differences; both globals independently accepted |
+| Describe read-only scalar field accesses through records/unions as generic fault-safe memory when no native contract matches; retain source types for linking | Pending WK's next full run; original core `task_prio` contract corrected without instruction changes | Generic record/union/bitfield control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-value differences; both globals independently accepted. Previous compiler rejects nullable pointer arithmetic |
+
+Record-read raw: `results/v-readonly-record-20261008.tar.gz`
+(`host-contracts-final/`, `primitive-final/`, `unobserved-final/`,
+`differential-final/`, `baseline-final/`, `core-task-prio/`, `whole-image.log`,
+`wk-observation.json`, `program.o`, `diagnostics/`, `build-*.log`,
+`image-control.cpp`). Whole-image LLVM verification passed. The differential
+is a compiler control; stock rules and limits are unchanged.
 
 Read-only memory raw: `results/v-readonly-memory-20261008.tar.gz`
 (`host-final/`, `unobserved/`, `differential-level2/`, `baseline/`, `core-printk/`,

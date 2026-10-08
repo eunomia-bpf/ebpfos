@@ -71,7 +71,7 @@ adds 2,048 paired KVM states and exact-object canonical admission with both
 original exports named. The smaller SRCU enter/exit group still requires
 current-CPU storage; this is not a completed read-side protection pilot.
 
-## Read-only primitive inputs
+## Read-only memory inputs
 
 `btf_type_pass.cpp` uses stock `arg:untrusted` for source void/primitive
 arguments proved read-only and non-escaping by LLVM. The contract supplies
@@ -79,6 +79,14 @@ fault-safe reads without pointer trust, native identity or known memory extent.
 Observed addresses and NULL checks remain. Const spelling alone is insufficient;
 writes, address escapes and explicit type contracts keep their existing rules.
 `test_btf_readonly_memory.py` checks contracts and unchanged executable bytes.
+
+Read-only scalar field accesses through records and unions use the same generic
+memory contract when a native record contract is unavailable. Their physical
+pointee is void; the original source signature remains available for component
+linking. Native contracts that already match remain intact. Pointer-valued loads,
+writes, escapes and explicit type annotations exclude this profile.
+`test_btf_readonly_records.py` checks source-layout compatibility after lowering,
+NULL guards, field/union reads, exclusions and unchanged executable bytes.
 
 ## Wide integer arithmetic
 

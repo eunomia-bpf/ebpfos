@@ -922,7 +922,7 @@ static bool unobservedPrimitivePointer(Function &function, unsigned index,
 // NULL guard. Such comparisons preserve the address without exporting it.
 // Follow derived pointers and closed forwarding calls; stores, returns of the
 // address, integer encodings and unknown callees keep their normal contracts.
-static bool noPointerEscape(Argument &argument) {
+static bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false) {
     SmallVector<Value *,16> pending{&argument};
     SmallPtrSet<Value *,32> seen;
     while (!pending.empty()) {
@@ -933,6 +933,7 @@ static bool noPointerEscape(Argument &argument) {
         if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
         if (auto *load=dyn_cast<LoadInst>(user)) {
           if (load->getPointerOperand()!=value)return false;
+          if (scalarLoadsOnly && !load->getType()->isIntegerTy())return false;
           continue;
         }
         if (auto *gep=dyn_cast<GetElementPtrInst>(user)) {
@@ -949,7 +950,7 @@ static bool noPointerEscape(Argument &argument) {
         auto *call=dyn_cast<CallBase>(user);
         if (!call || !call->isArgOperand(&use) || call->hasOperandBundles())return false;
         unsigned index=call->getArgOperandNo(&use);
-        if (call->paramHasAttr(index,Attribute::NoCapture))continue;
+        if (!scalarLoadsOnly && call->paramHasAttr(index,Attribute::NoCapture))continue;
         auto *callee=call->getCalledFunction();
         if (!callee || callee->isDeclaration() || index>=callee->arg_size())return false;
         pending.push_back(callee->getArg(index));
@@ -958,12 +959,13 @@ static bool noPointerEscape(Argument &argument) {
     return true;
 }
 
-// An unused record or function pointer has no pointee operations to describe.
-// Its source type may be incomplete or unsupported as a global BTF argument.
-// Emit void* for that register, retaining the source signature for component
-// linking and the source variable as a local. The ordinary zero-extent contract
-// below still checks callers and grants neither readable memory nor trust.
-static unsigned unobservedPointeeABI(Function &function) {
+// Unobserved pointees and read-only scalar field accesses need no native
+// record identity. Describe the physical register as generic untrusted memory,
+// retaining the logical source signature for component linking. Keep usable
+// native record contracts; pointer-valued loads, writes and escapes are excluded
+// from the observed profile. No source instructions or addresses change.
+static unsigned memoryPointeeABI(Function &function,
+    const std::function<bool(unsigned,DIType *)> &nativeRecord) {
     auto *scope=function.getSubprogram();
     auto signature=scope->getType()->getTypeArray();
     SmallVector<unsigned,4> changed;
@@ -1003,7 +1005,11 @@ static unsigned unobservedPointeeABI(Function &function) {
         if (auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))inspect(value->getVariable());
         for (DPValue &value:instruction.getDbgValueRange())inspect(value.getVariable());
       }
-      if (described && !conflict && !observesArgument(argument))changed.push_back(index);
+      bool unobserved=!observesArgument(argument);
+      bool scalarMemory=record && record->getAnnotations().empty() &&
+          argument.hasAttribute(Attribute::ReadOnly) &&
+          noPointerEscape(argument,true) && !nativeRecord(index-1,source);
+      if (described && !conflict && (unobserved || scalarMemory))changed.push_back(index);
     }
     if (changed.empty())return 0;
     auto &context=function.getContext();
@@ -1034,7 +1040,7 @@ static unsigned unobservedPointeeABI(Function &function) {
       for (DPValue &value:instruction.getDbgValueRange())value.setVariable(remap(value.getVariable()));
     }
     for (unsigned index:changed)
-      retained.push_back(debug.createParameterVariable(scope,"ebpfos_unused_arg"+std::to_string(index),
+      retained.push_back(debug.createParameterVariable(scope,"ebpfos_memory_arg"+std::to_string(index),
           index,scope->getFile(),scope->getLine(),pointer,false,DINode::FlagArtificial));
     scope->replaceType(DISubroutineType::get(context,scope->getType()->getFlags(),
         scope->getType()->getCC(),debug.getOrCreateTypeArray(types).get()));
@@ -1074,7 +1080,24 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
       if (scope->getName()!=name && !proto)continue;
       auto signature=scope->getType()->getTypeArray();
       if (signature.size()!=function.arg_size()+1)continue;
-      unobservedPointeeABI(function);
+      auto nativeRecordParameter=[&](unsigned index,DIType *source) {
+        unsigned id=proto ? btf_params(proto)[index].type : 0;
+        auto *pointer=types.image.type(types.image.strip(id));
+        auto *record=pointer && btf_is_ptr(pointer) ?
+            types.image.type(types.image.strip(pointer->type)) : nullptr;
+        bool native=record && btf_is_struct(record) && record->size &&
+            !types.image.name(types.image.strip(pointer->type)).empty() &&
+            (contract || uniqueRecord(types.image.strip(pointer->type)));
+        if (!native || types.describes(id,source))return native;
+        auto *outer=source;
+        while (auto *derived=dyn_cast_or_null<DIDerivedType>(outer))
+          outer=derived->getBaseType();
+        auto *description=dyn_cast_or_null<DICompositeType>(outer);
+        return description && !description->isForwardDecl() &&
+            uniqueRecord(types.image.strip(pointer->type)) &&
+            types.describesParameter(id,source);
+      };
+      memoryPointeeABI(function,nativeRecordParameter);
       scope=function.getSubprogram();signature=scope->getType()->getTypeArray();
       SmallVector<Metadata *,8> retained;
       DenseMap<DILocalVariable *,DILocalVariable *> replacements;
@@ -1097,27 +1120,8 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
             function.getArg(index-1)->onlyReadsMemory() &&
             (function.getArg(index-1)->hasNoCaptureAttr() ||
              noPointerEscape(*function.getArg(index-1)));
-        unsigned id=proto ? btf_params(proto)[index-1].type : 0;
-        auto *pointer=types.image.type(types.image.strip(id));
-        auto *record=pointer && btf_is_ptr(pointer) ?
-            types.image.type(types.image.strip(pointer->type)) : nullptr;
-        bool nativeRecord=record && btf_is_struct(record) && record->size &&
-            !types.image.name(types.image.strip(pointer->type)).empty() &&
-            variable->getType()==source &&
-            (contract || uniqueRecord(types.image.strip(pointer->type)));
-        if (nativeRecord && !types.describes(id,source)) {
-          auto *outer=source;
-          while (auto *derived=dyn_cast_or_null<DIDerivedType>(outer))
-            outer=derived->getBaseType();
-          auto *description=dyn_cast_or_null<DICompositeType>(outer);
-          // A missing outer layout or ambiguous native record name is not a
-          // recoverable call contract. Do not change existing exact matches.
-          if (!description || description->isForwardDecl() ||
-              !uniqueRecord(types.image.strip(pointer->type)) ||
-              !types.describesParameter(id,source)) {
-            nativeRecord=false;
-          }
-        }
+        bool nativeRecord=variable->getType()==source &&
+            nativeRecordParameter(index-1,source);
         // LLVM nonnull is a producer contract, including the whole-image
         // all-callsite inference for private interfaces. Carry it to stock
         // generic memory arguments only when their source extent is complete.
