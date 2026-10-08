@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Signature-based differential driver. Source bodies and storage are cloned;
-// the driver supplies scalar values or unobserved pointers and records results.
+// the driver supplies scalar values, unobserved pointers or source-described
+// storage for constant-offset integer reads, and records results.
 #include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/IRBuilder.h"
@@ -13,11 +15,72 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
+#include <optional>
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
 static cl::opt<std::string> Entry("entry", cl::Required);
 static cl::opt<bool> Native("native", cl::init(false));
 static cl::opt<bool> ExportOnly("export-only", cl::init(false));
+static cl::opt<bool> MemoryInput("memory-input", cl::init(false));
+
+struct MemoryRead { int64_t offset; IntegerType *type; };
+struct MemoryDescription { uint64_t bytes; Align alignment; SmallVector<MemoryRead,4> reads; };
+
+// Generate owned storage from the source description without borrowing kernel
+// storage or replacing the body. This diagnostic supports fixed field
+// reads; dynamic addresses, writes and pointer-valued fields need other inputs.
+static std::optional<MemoryDescription> memoryDescription(Argument &argument) {
+  auto &layout=argument.getParent()->getParent()->getDataLayout();
+  auto *scope=argument.getParent()->getSubprogram();
+  if (!scope || !scope->getType())return std::nullopt;
+  auto signature=scope->getType()->getTypeArray();
+  if (signature.size()!=argument.getParent()->arg_size()+1)return std::nullopt;
+  auto unqualified=[](DIType *type) {
+    while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+      auto tag=derived->getTag();
+      if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+      type=derived->getBaseType();
+    }
+    return type;
+  };
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(
+      dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1])));
+  if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type)return std::nullopt;
+  auto *pointee=unqualified(pointer->getBaseType());
+  if (!pointee || !pointee->getSizeInBits() || pointee->getSizeInBits()%8)return std::nullopt;
+  MemoryDescription result{pointee->getSizeInBits()/8,
+      Align(std::max<uint64_t>(8,pointee->getAlignInBits()/8)),{}};
+  SmallVector<std::pair<Value *,int64_t>,8> pending{{&argument,0}};
+  DenseMap<Value *,int64_t> seen;
+  while (!pending.empty()) {
+    auto [value,offset]=pending.pop_back_val();
+    auto [found,inserted]=seen.try_emplace(value,offset);
+    if (!inserted) {if(found->second!=offset)return std::nullopt;continue;}
+    for (User *user:value->users()) {
+      if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
+      if (auto *load=dyn_cast<LoadInst>(user)) {
+        auto *type=dyn_cast<IntegerType>(load->getType());
+        if (load->getPointerOperand()!=value || !type || type->getBitWidth()>64 ||
+            offset<0 || uint64_t(offset)>result.bytes ||
+            layout.getTypeStoreSize(type).getFixedValue()>result.bytes-uint64_t(offset))return std::nullopt;
+        result.reads.push_back({offset,type});continue;
+      }
+      if (auto *gep=dyn_cast<GetElementPtrInst>(user)) {
+        APInt next(layout.getPointerSizeInBits(0),offset,true);
+        if (gep->getPointerOperand()!=value || !gep->accumulateConstantOffset(layout,next))return std::nullopt;
+        pending.push_back({gep,next.getSExtValue()});continue;
+      }
+      if (auto *cast=dyn_cast<BitCastInst>(user)) {
+        if (!cast->getType()->isPointerTy())return std::nullopt;
+        pending.push_back({cast,offset});continue;
+      }
+      return std::nullopt;
+    }
+  }
+  if (result.reads.empty())return std::nullopt;
+  return result;
+}
 
 class References : public ValueMaterializer {
   Module &unit;
@@ -63,6 +126,7 @@ int main(int argc, char **argv) {
   if (!original || original->isDeclaration() || original->isVarArg() ||
       original->arg_size() > 5 || !original->getReturnType()->isIntegerTy() ||
       original->getReturnType()->getIntegerBitWidth() > 64) return 2;
+  DenseMap<unsigned,MemoryDescription> memory;
   for (Argument &arg : original->args()) {
     if (arg.getType()->isIntegerTy(32) || arg.getType()->isIntegerTy(64)) continue;
     // An ignored pointer needs no fixture pointee. Test NULL and an aligned
@@ -70,6 +134,11 @@ int main(int argc, char **argv) {
     if (!arg.getType()->isPointerTy() || arg.getType()->getPointerAddressSpace()!=0 ||
         arg.hasNonNullAttr() || arg.getDereferenceableBytes() ||
         arg.getDereferenceableOrNullBytes() || arg.hasByValAttr()) return 2;
+    if (MemoryInput) {
+      auto description=memoryDescription(arg);
+      if (!description) {errs()<<"memory test requires complete source storage and constant integer reads\n";return 2;}
+      memory.try_emplace(arg.getArgNo(),std::move(*description));continue;
+    }
     for (User *user : arg.users()) if (!isa<DbgVariableIntrinsic>(user)) return 2;
   }
   // This reusable scalar test does not supply a stand-in for another body.
@@ -118,7 +187,23 @@ int main(int argc, char **argv) {
   for (Argument &arg : root->args()) {
     auto *slot = b.CreateConstInBoundsGEP2_32(storage, entry->getArg(0), 0, arg.getArgNo());
     auto *word = b.CreateAlignedLoad(b.getInt64Ty(), slot, Align(8));
-    if (arg.getType()->isPointerTy())
+    auto found=memory.find(arg.getArgNo());
+    if (found!=memory.end()) {
+      auto *bytes=ArrayType::get(b.getInt8Ty(),found->second.bytes);
+      auto *data=new GlobalVariable(*unit,bytes,false,GlobalValue::InternalLinkage,
+          ConstantAggregateZero::get(bytes),"__v_memory_input"+std::to_string(arg.getArgNo()));
+      data->setAlignment(found->second.alignment);
+      auto *inputSlot=b.CreateConstInBoundsGEP2_32(storage,entry->getArg(0),0,
+          (arg.getArgNo()+1)%5);
+      auto *inputWord=b.CreateAlignedLoad(b.getInt64Ty(),inputSlot,Align(8));
+      for (auto read:found->second.reads) {
+        auto *address=b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(read.offset)});
+        b.CreateAlignedStore(b.CreateZExtOrTrunc(inputWord,read.type),address,Align(1));
+      }
+      args.push_back(data);
+      errs()<<"MEMORY_INPUT arg="<<arg.getArgNo()<<" bytes="<<found->second.bytes
+            <<" integer_reads="<<found->second.reads.size()<<'\n';
+    } else if (arg.getType()->isPointerTy())
       args.push_back(b.CreateSelect(b.CreateICmpEQ(b.CreateAnd(word,b.getInt64(1)),b.getInt64(0)),
           ConstantPointerNull::get(cast<PointerType>(arg.getType())),entry->getArg(0)));
     else args.push_back(b.CreateZExtOrTrunc(word, arg.getType()));

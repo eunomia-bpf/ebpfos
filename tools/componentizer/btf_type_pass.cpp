@@ -922,7 +922,8 @@ static bool unobservedPrimitivePointer(Function &function, unsigned index,
 // NULL guard. Such comparisons preserve the address without exporting it.
 // Follow derived pointers and closed forwarding calls; stores, returns of the
 // address, integer encodings and unknown callees keep their normal contracts.
-static bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false) {
+static bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false,
+                            bool *sawLoad=nullptr) {
     SmallVector<Value *,16> pending{&argument};
     SmallPtrSet<Value *,32> seen;
     while (!pending.empty()) {
@@ -934,6 +935,7 @@ static bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false) {
         if (auto *load=dyn_cast<LoadInst>(user)) {
           if (load->getPointerOperand()!=value)return false;
           if (scalarLoadsOnly && !load->getType()->isIntegerTy())return false;
+          if (sawLoad)*sawLoad=true;
           continue;
         }
         if (auto *gep=dyn_cast<GetElementPtrInst>(user)) {
@@ -953,10 +955,19 @@ static bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false) {
         if (!scalarLoadsOnly && call->paramHasAttr(index,Attribute::NoCapture))continue;
         auto *callee=call->getCalledFunction();
         if (!callee || callee->isDeclaration() || index>=callee->arg_size())return false;
+        if (scalarLoadsOnly && callee->isInterposable())return false;
         pending.push_back(callee->getArg(index));
       }
     }
     return true;
+}
+// Volatile loads deliberately prevent LLVM from inferring readonly. Establish
+// that profile from all derived-address uses instead, including closed callees.
+// Require a real integer read; comparison-only and unobserved inputs keep their
+// existing rules. Stores, atomics that write, pointer loads and escapes fail.
+static bool scalarMemoryReads(Argument &argument) {
+    bool read=false;
+    return noPointerEscape(argument,true,&read) && read;
 }
 
 // Unobserved pointees and read-only scalar field accesses need no native
@@ -1007,8 +1018,7 @@ static unsigned memoryPointeeABI(Function &function,
       }
       bool unobserved=!observesArgument(argument);
       bool scalarMemory=record && record->getAnnotations().empty() &&
-          argument.hasAttribute(Attribute::ReadOnly) &&
-          noPointerEscape(argument,true) && !nativeRecord(index-1,source);
+          scalarMemoryReads(argument) && !nativeRecord(index-1,source);
       if (described && !conflict && (unobserved || scalarMemory))changed.push_back(index);
     }
     if (changed.empty())return 0;
@@ -1111,15 +1121,16 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         bool unobserved=variable->getType()==source &&
             unobservedPrimitivePointer(function,index-1,source);
         // Stock primitive/void untrusted arguments are fault-safe read-only
-        // memory, with no native identity or trusted extent. LLVM's formal
-        // readonly/readnone and non-escape facts establish this input profile;
+        // memory, with no native identity or trusted extent. Formal LLVM
+        // attributes or closed integer-read use graphs establish this profile;
         // const spelling alone does not. Keep the actual observed address.
         bool readonlyMemory=variable->getType()==source &&
             variable->getAnnotations().empty() &&
             primitiveMemoryPointer(function,index-1,source) &&
-            function.getArg(index-1)->onlyReadsMemory() &&
-            (function.getArg(index-1)->hasNoCaptureAttr() ||
-             noPointerEscape(*function.getArg(index-1)));
+            ((function.getArg(index-1)->onlyReadsMemory() &&
+              (function.getArg(index-1)->hasNoCaptureAttr() ||
+               noPointerEscape(*function.getArg(index-1)))) ||
+             scalarMemoryReads(*function.getArg(index-1)));
         bool nativeRecord=variable->getType()==source &&
             nativeRecordParameter(index-1,source);
         // LLVM nonnull is a producer contract, including the whole-image

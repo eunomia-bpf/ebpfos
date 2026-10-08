@@ -18,8 +18,15 @@ word read_record(const struct record *p) { return p ? p->value + p->signed_flag 
 word read_union(const union choice *p) { return p ? p->value : 17; }
 __attribute__((noinline)) word read_leaf(const struct record *p) { return p->value; }
 word read_forward(const struct record *p) { return read_leaf(p); }
+word read_volatile_record(const struct record *p) { return *(const volatile word *)&p->value; }
+word read_volatile_primitive(const volatile word *p) { return *p; }
+__attribute__((noinline)) word volatile_leaf(const struct record *p) { return *(const volatile word *)&p->value; }
+word volatile_forward(const struct record *p) { return volatile_leaf(p); }
 word read_nested(const struct record *p) { return *p->nested; }
+word read_volatile_nested(const struct record *p) { return *(const volatile word *)p->nested; }
 void write_record(const struct record *p, word v) { ((struct record *)p)->value = v; }
+word volatile_rmw(volatile word *p) { return (*p)++; }
+word atomic_rmw(struct record *p) { return __atomic_fetch_add(&p->value, 1, __ATOMIC_SEQ_CST); }
 const struct record *saved;
 word escape_record(const struct record *p) { saved = p; return p->value; }
 word encode_record(const struct record *p) { return (word)p; }
@@ -61,24 +68,27 @@ def main():
              '-passes=ebpfos-btf-call-types,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'typed.bc'], env))
     second = json.loads(run('repeat', [*lower, a.out / 'typed.bc', '-o', a.out / 'twice.bc'], env))
-    assert first['call_parameters'] == 4 and first['unused_pointer_operands'] == 0, first
+    assert first['call_parameters'] == 8 and first['unused_pointer_operands'] == 0, first
     assert second['call_parameters'] == 0 and second['unused_pointer_operands'] == 0, second
     assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
     run('unchanged-bodies', ['llvm-diff-18', a.out / 'source.bc', a.out / 'typed.bc'])
     ir = run('typed-ir', ['llvm-dis-18', a.out / 'typed.bc', '-o', '-'])
-    assert ir.count('!ebpfos.source.value-abi') == 4
+    assert ir.count('!ebpfos.source.value-abi') == 7
     run('after', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         a.out / 'typed.bc', '-o', a.out / 'after.o'])
     types = btf_types(a.out / 'after.o')
     functions = {t['name']: (i, types[t['target']]) for i, t in types.items() if t['kind'] == 12}
     tags = {(t['target'], t['name'], struct.unpack('<i', t['payload'])[0])
             for t in types.values() if t['kind'] == 17}
-    for name in ('read_record', 'read_union', 'read_leaf', 'read_forward'):
+    for name in ('read_record', 'read_union', 'read_leaf', 'read_forward',
+                 'read_volatile_record', 'volatile_leaf', 'volatile_forward'):
         assert (functions[name][0], 'arg:untrusted', 0) in tags, name
         proto = functions[name][1]
         _, parameter = struct.unpack('<II', proto['payload'][:8])
         assert types[parameter]['kind'] == 2 and types[parameter]['target'] == 0, name
-    for name in ('read_nested', 'write_record', 'escape_record', 'encode_record',
+    assert (functions['read_volatile_primitive'][0], 'arg:untrusted', 0) in tags
+    for name in ('read_nested', 'read_volatile_nested', 'write_record', 'volatile_rmw',
+                 'atomic_rmw', 'escape_record', 'encode_record',
                  'tagged', 'explicit_contract', 'record_contract', 'unknown_forward'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
     assert not any(t['name'] in ('arg:trusted', 'arg:nonnull') for t in types.values() if t['kind'] == 17)
@@ -99,7 +109,8 @@ int main(int argc, char **argv) {
   LLVMContext context; SMDiagnostic error;
   auto before=parseIRFile(argv[1],error,context), after=parseIRFile(argv[2],error,context), wrong=parseIRFile(argv[3],error,context);
   if (!before || !after || !wrong)return 1;
-  for (auto name:{"read_record","read_union","read_leaf","read_forward"}) {
+  for (auto name:{"read_record","read_union","read_leaf","read_forward",
+                  "read_volatile_record","volatile_leaf","volatile_forward"}) {
     if (!component_link::sameUnitSourceTypes(*before->getFunction(name),*after->getFunction(name)))return 2;
     if (component_link::sameUnitSourceTypes(*wrong->getFunction(name),*after->getFunction(name)))return 3;
   }
@@ -110,7 +121,8 @@ int main(int argc, char **argv) {
         '--libs', 'core', 'irreader'], text=True).split()
     run('build-check', ['clang++-18', *flags, '-std=c++17', a.out / 'check.cpp', '-o', a.out / 'check'])
     run('source-contracts', [a.out.resolve() / 'check', a.out / 'source.bc', a.out / 'typed.bc', a.out / 'wrong.bc'])
-    summary = dict(readonly_scalar_record_inputs=4, executable_bytes_unchanged=True,
+    summary = dict(readonly_scalar_record_inputs=7, readonly_volatile_primitive_inputs=1,
+        executable_bytes_unchanged=True, volatile_instructions_preserved=True,
         source_signatures_retained=True, pointer_loads_writes_escapes_and_tags_excluded=True,
         incompatible_source_layout_rejected=True,
         no_native_identity_trust_extent_or_nonnull_granted=True, idempotent=True,

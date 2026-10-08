@@ -21,6 +21,8 @@ def main():
     for name in ('canonical', 'plugin', 'image', 'build', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--bpf-unit', type=Path)
+    parser.add_argument('--memory-input', action='store_true',
+                        help='own source-sized storage for constant-offset integer field reads')
     parser.add_argument('--control-source', type=Path)
     parser.add_argument('--packet-plugin', type=Path)
     parser.add_argument('--abi-plugin', type=Path)
@@ -49,6 +51,8 @@ def main():
             setattr(a, name, getattr(a, name).resolve())
     if bool(a.bpf_unit) == bool(a.control_source):
         parser.error('provide either a WK unit or a generic C ABI control')
+    if a.memory_input and not a.bpf_unit:
+        parser.error('--memory-input requires an original source unit')
     if a.recover_source_types and not a.type_plugin:
         parser.error('--recover-source-types requires --type-plugin')
     if a.varargs_plugin and not a.control_source:
@@ -88,9 +92,10 @@ def main():
         # Read canonical IR in place. Only a derived WK unit is decompressed here.
         source = a.build / 'bpf-source.bc'
         source.write_bytes(gzip.decompress(a.bpf_unit.read_bytes()))
-        command('native-source', [a.build / 'driver', '--native', '--input',
+        memory_options = ['--memory-input'] if a.memory_input else []
+        command('native-source', [a.build / 'driver', '--native', *memory_options, '--input',
             a.canonical / 'linked-ir.bc', '--entry', a.entry, '--out', a.build / 'native.bc'])
-        command('bpf-source', [a.build / 'driver', '--input', source, '--entry', a.entry,
+        command('bpf-source', [a.build / 'driver', *memory_options, '--input', source, '--entry', a.entry,
             '--out', a.build / 'bpf.bc'])
     current = a.build / 'bpf.bc'
     if a.callsite_plugin:

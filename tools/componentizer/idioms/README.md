@@ -85,6 +85,11 @@ memory contract when a native record contract is unavailable. Their physical
 pointee is void; the original source signature remains available for component
 linking. Native contracts that already match remain intact. Pointer-valued loads,
 writes, escapes and explicit type annotations exclude this profile.
+Volatile integer reads use the same contract after checking every derived-address
+use, since LLVM omits readonly attributes for volatile accesses. The analysis
+requires an integer load and excludes stores, writing atomics, pointer-valued
+loads, escapes and unknown or interposable callees. Load instructions and their
+volatile flags remain unchanged.
 `test_btf_readonly_records.py` checks source-layout compatibility after lowering,
 NULL guards, field/union reads, exclusions and unchanged executable bytes.
 

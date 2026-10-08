@@ -19,6 +19,14 @@
 | Lower 128-bit products and variable shifts into 64-bit limbs after optimization; retain carries and both result words | Pending WK's next full run; original core `delta_to_ns_safe` now emits BPF | Generic timekeeping-expression and full-width product control: separate native/eBPF KVM boots, 4,096 carry cases, zero differences; independently accepted `v_wide_high` |
 | Describe read-only, non-escaping primitive/void inputs with stock untrusted memory; retain observed addresses and NULL checks | Pending WK's next full run; original `printk_parse_prefix` input contract corrected without instruction changes | Generic byte-window/void-read control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-value differences; both globals independently accepted |
 | Describe read-only scalar field accesses through records/unions as generic fault-safe memory when no native contract matches; retain source types for linking | Pending WK's next full run; original core `task_prio` contract corrected without instruction changes | Generic record/union/bitfield control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-value differences; both globals independently accepted. Previous compiler rejects nullable pointer arithmetic |
+| Prove read-only scalar memory from derived-address uses when volatile loads prevent LLVM attribute inference; preserve the loads | Pending WK's next full run | Original core `sched_task_on_rq`: 4,096 paired cases in separate native/eBPF KVM boots, zero differences, both results exercised; independently accepted global. Previous compiler rejects nullable memory |
+
+Volatile-read raw: `results/v-volatile-readonly-20261008.tar.gz`
+(`host/`, `primitive/`, `unobserved/`, `differential/`, `baseline/`, `core/`,
+`whole-image.log`, `sched-source.bc.gz`, `wk-observation.json`, `program.o`,
+`build-*.log`, `image-control.cpp`). Whole-image LLVM verification passed.
+The reusable driver owns source-sized storage; native and eBPF arms run the
+original Linux body. Stock rules and limits are unchanged.
 
 Record-read raw: `results/v-readonly-record-20261008.tar.gz`
 (`host-contracts-final/`, `primitive-final/`, `unobserved-final/`,
