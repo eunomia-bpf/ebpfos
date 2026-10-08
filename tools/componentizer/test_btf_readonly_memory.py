@@ -79,7 +79,7 @@ def main():
              '-passes=ebpfos-btf-call-types,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'typed.bc'], env))
     second = json.loads(run('repeat', [*lower, a.out / 'typed.bc', '-o', a.out / 'twice.bc'], env))
-    assert first['call_parameters'] == 14, first  # Six primitive inputs, native record, seven scalar outputs.
+    assert first['call_parameters'] == 15, first  # Six primitive inputs, native record, eight scalar outputs.
     assert first['unused_pointer_operands'] == 0, first
     assert second['call_parameters'] == 0 and second['unused_pointer_operands'] == 0, second
     assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
@@ -95,7 +95,7 @@ def main():
     for name in ('write_void', 'escape_void', 'returned_void', 'unknown_capture', 'tagged', 'explicit_contract', 'other_contract'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
     outputs=('write_word','write_half','write_enum','write_volatile','read_write_word',
-             'write_byte_view','write_bool')
+             'write_byte_view','write_bool','conditional_output')
     for name in outputs:
         assert (functions[name][0], 'arg:nonnull', 0) in tags, name
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
@@ -106,7 +106,7 @@ def main():
             pointee = types[pointee['target']]
         assert pointee['target'] == dict(write_half=2, write_enum=4,
             write_byte_view=4, write_bool=1).get(name, 8), name
-    for name in ('null_sensitive','conditional_output','oversized','const_write',
+    for name in ('null_sensitive','oversized','const_write',
                  'atomic_write','tagged_write','declared_write','forwarded_write'):
         assert (functions[name][0], 'arg:nonnull', 0) not in tags, name
     assert not any(t['name']=='arg:trusted' for t in types.values() if t['kind'] == 17)
@@ -116,31 +116,37 @@ def main():
     after = sections((a.out / 'after.o').read_bytes())[1]
     assert all(data == after[name][1] for name, (header, data) in before.items() if header[2] & 4)
     if a.component_plugin:
-        # Separate source units keep the actual NULL call instead of LLVM's
-        # optional function specialization moving its store into another body.
-        for name, source in dict(
-                writer='__attribute__((noinline)) void writer(unsigned long *p,unsigned long n){*p=n;}\n',
-                caller='extern void writer(unsigned long *,unsigned long); void caller(unsigned long n){writer((void*)0,n);}\n').items():
-            (a.out / (name + '.c')).write_text(source)
-            run(name, ['clang-18', '-O2', '-g', '-fno-delete-null-pointer-checks',
-                '-target', 'bpf', '-emit-llvm', '-c', a.out / (name + '.c'),
-                '-o', a.out / (name + '.bc')])
-        run('null-link', ['llvm-link-18', a.out / 'writer.bc', a.out / 'caller.bc',
-            '-o', a.out / 'null.bc'])
-        run('null-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
-            a.out / 'null.bc', '-o', a.out / 'null.o'])
-        null_env = {**os.environ, 'EBPFOS_TYPE_BTF': str((a.out / 'null.o').resolve())}
-        run('null-types', [*lower, a.out / 'null.bc', '-o', a.out / 'null-typed.bc'], null_env)
-        run('null-call-refused', ['opt-18',
-            '-load-pass-plugin=' + str(a.component_plugin.resolve()),
-            '-passes=ebpfos-component-subprograms,verify', '-disable-output',
-            a.out / 'null-typed.bc'], rejection='caller must statically prove a non-null object')
+        # Separate source units retain the actual call: LLVM specialization
+        # could otherwise move its store into a new body before the ABI check.
+        # The inactive case is source-valid but outside this compiled ABI.
+        for variant, body, value in (
+                ('always', '*p=n;', 'n'),
+                ('inactive', 'if(n)*p=n;', '0')):
+            control=a.out / variant
+            control.mkdir(exist_ok=True)
+            for name, source in dict(
+                    writer='__attribute__((noinline)) void writer(unsigned long *p,unsigned long n){'+body+'}\n',
+                    caller='extern void writer(unsigned long *,unsigned long); void caller(unsigned long n){writer((void*)0,'+value+');}\n').items():
+                (control / (name + '.c')).write_text(source)
+                run(variant+'-'+name, ['clang-18', '-O2', '-g', '-fno-delete-null-pointer-checks',
+                    '-target', 'bpf', '-emit-llvm', '-c', control / (name + '.c'),
+                    '-o', control / (name + '.bc')])
+            run(variant+'-link', ['llvm-link-18', control / 'writer.bc', control / 'caller.bc',
+                '-o', control / 'null.bc'])
+            run(variant+'-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+                control / 'null.bc', '-o', control / 'null.o'])
+            null_env = {**os.environ, 'EBPFOS_TYPE_BTF': str((control / 'null.o').resolve())}
+            run(variant+'-types', [*lower, control / 'null.bc', '-o', control / 'null-typed.bc'], null_env)
+            run(variant+'-call-refused', ['opt-18',
+                '-load-pass-plugin=' + str(a.component_plugin.resolve()),
+                '-passes=ebpfos-component-subprograms,verify', '-disable-output',
+                control / 'null-typed.bc'], rejection='caller must statically prove a non-null object')
     summary = dict(readonly_primitive_inputs=6, executable_bytes_unchanged=True,
         addresses_and_null_calls_preserved=True, writes_escapes_and_tags_excluded=True,
-        writable_scalar_outputs=7, always_written_before_return=True,
-        null_sensitive_and_optional_outputs_excluded=True, no_IR_nonnull_inference=True,
+        writable_scalar_outputs=8, conditional_stores_preserved=True,
+        null_sensitive_outputs_excluded=True, no_IR_nonnull_inference=True,
         source_pointees_and_widths_retained=True, idempotent=True, stock_admission_claim=False)
-    summary['literal_null_call_refused'] = bool(a.component_plugin)
+    summary['active_and_inactive_null_calls_refused'] = bool(a.component_plugin)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
 

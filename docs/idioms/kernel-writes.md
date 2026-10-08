@@ -2,14 +2,16 @@
 
 Complete integer and enum output pointees can retain their source BTF type
 with a stock writable-memory `arg:nonnull` contract. The compiler requires
-only constant-offset ordinary integer accesses within that pointee, and a
-store dominating every normal return. NULL tests, optional writes, escapes,
-atomic accesses, const pointees and source tags prevent this rule. This is a
+only constant-offset ordinary integer accesses within that pointee, and at
+least one store. Stores may be conditional; their branches remain. NULL tests,
+escapes, atomic accesses, const pointees and source tags prevent this rule. This is a
 caller requirement, not an LLVM nonnull inference: every incoming compiled
 call must statically supply a non-null object; the stock verifier checks its
 actual extent, writability and initialization. Instructions, access widths,
 volatile ordering and source linking types stay unchanged. Unsupported callers
 remain rejected rather than receiving a runtime guard or invented storage.
+This ABI also requires the object on paths that perform no write: a source-valid
+NULL call on such a path is outside this compiled interface and is rejected.
 
 ## Linear FIFO tail outputs: pilot design
 

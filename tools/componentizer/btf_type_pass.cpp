@@ -1170,7 +1170,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
             nativeRecordParameter(index-1,source);
         bool writableScalar=variable->getType()==source && variable->getAnnotations().empty() &&
             primitiveMemoryPointer(function,index-1,source) &&
-            ebpfos::alwaysWrittenScalarArgument(*function.getArg(index-1),source);
+            ebpfos::writableScalarArgument(*function.getArg(index-1),source);
         // A closed scalar writer requires a writable complete object. Express
         // that ABI with the stock bounded-memory contract, not kernel pointer
         // identity. Every compiled caller must prove its extent, writability

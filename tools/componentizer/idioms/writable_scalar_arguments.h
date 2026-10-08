@@ -3,7 +3,6 @@
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DebugInfoMetadata.h"
-#include "llvm/IR/Dominators.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
 
@@ -11,7 +10,9 @@ namespace ebpfos {
 // This is a writable-object ABI requirement, not an LLVM nonnull inference.
 // Keep the original scalar pointee and every instruction. Each caller must
 // prove the complete writable extent and non-nullness under the stock ABI.
-inline bool alwaysWrittenScalarArgument(llvm::Argument &argument, llvm::DIType *source) {
+// Conditional stores still require that object at entry. Source NULL guards
+// are excluded; no property of a dereference is promoted to an LLVM fact.
+inline bool writableScalarArgument(llvm::Argument &argument, llvm::DIType *source) {
   using namespace llvm;
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
   if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
@@ -40,7 +41,7 @@ inline bool alwaysWrittenScalarArgument(llvm::Argument &argument, llvm::DIType *
   uint64_t bits=scalar->getSizeInBits();
   if(bits!=8 && bits!=16 && bits!=32 && bits!=64)return false;
   SmallVector<std::pair<Value *,int64_t>,16> pending{{&argument,0}};
-  DenseMap<Value *,int64_t> seen;SmallVector<StoreInst *,4> stores;
+  DenseMap<Value *,int64_t> seen;bool written=false;
   while(!pending.empty()) {
     auto [value,offset]=pending.pop_back_val();
     auto [found,inserted]=seen.try_emplace(value,offset);
@@ -63,20 +64,12 @@ inline bool alwaysWrittenScalarArgument(llvm::Argument &argument, llvm::DIType *
         type=load->getType();
       } else if(auto *store=dyn_cast<StoreInst>(user)) {
         if(store->getPointerOperand()!=value || store->isAtomic())return false;
-        type=store->getValueOperand()->getType();stores.push_back(store);
+        type=store->getValueOperand()->getType();written=true;
       } else return false; // Includes NULL guards, joins, escapes and unknown calls.
       if(!type->isIntegerTy() || offset<0 || uint64_t(offset)>=bits/8 ||
           layout.getTypeStoreSize(type).getFixedValue()>bits/8-uint64_t(offset))return false;
     }
   }
-  if(stores.empty())return false;
-  SmallVector<ReturnInst *,4> returns;
-  for(BasicBlock &block:*argument.getParent())
-    if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))returns.push_back(ret);
-  if(returns.empty())return false;
-  DominatorTree dominators(*argument.getParent());
-  for(StoreInst *store:stores)
-    if(all_of(returns,[&](ReturnInst *ret) {return dominators.dominates(store,ret);}))return true;
-  return false;
+  return written;
 }
 }
