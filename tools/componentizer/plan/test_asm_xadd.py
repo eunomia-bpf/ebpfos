@@ -90,8 +90,11 @@ def main():
         run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
             "-passes=p-x86-lower,verify", "-S", out / "input.ll", "-o",
             out / "lifted.ll", env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
-        if " asm " in (out / "lifted.ll").read_text():
-            raise RuntimeError("an XADD fixture remained inline assembly")
+        # Without the unlocked descriptor, preserve those source effects as
+        # explicit unbound assembly. A LOCK atomic is not an unlocked XADD.
+        text = (out / "lifted.ll").read_text()
+        if text.count(" asm ") != 2 or text.count("atomicrmw add") != 2:
+            raise RuntimeError("LOCK distinction or unbound local XADD was lost")
         (out / "negative.ll").write_text(NEGATIVE_IR)
         run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
             "-passes=p-x86-lower,verify", "-S", out / "negative.ll", "-o",
@@ -101,8 +104,10 @@ def main():
             raise RuntimeError("a guarded XADD form was lifted")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             out / "lifted.ll", "-o", out / "lifted.o")
+        run("llvm-extract", "--func=lift_lock_xadd32", "--func=lift_lock_xadd64",
+            out / "lifted.ll", "-o", out / "locked.bc")
         run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-            out / "lifted.ll", "-o", out / "lifted-bpf.o")
+            out / "locked.bc", "-o", out / "lifted-bpf.o")
         (out / "harness.c").write_text(HARNESS)
         run("clang", "-O2", out / "harness.c", out / "native.o",
             out / "lifted.o", "-o", out / "compare")

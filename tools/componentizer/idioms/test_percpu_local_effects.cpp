@@ -74,5 +74,55 @@ int main() {
     expect(!verifyModule(module,&errs()));
     if(changed)expect(x86_effects::lowerGsLocalArithmetic(module)==0);
   }
+  for (unsigned bits : {32u, 64u}) for (unsigned form = 0; form < 13; ++form) {
+    LLVMContext context; Module module("GS XADD", context);
+    module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+    auto *integer = Type::getIntNTy(context, bits);
+    auto *source = new GlobalVariable(module, integer, false,
+        GlobalValue::ExternalLinkage, ConstantInt::get(integer, 7), "counter");
+    source->setAlignment(Align(form == 3 || form == 11 ? 1 : 8));
+    source->setSection(form >= 10 ? ".data" : ".data..percpu");
+    auto *offsets = ArrayType::get(Type::getInt64Ty(context), 8);
+    new GlobalVariable(module, offsets, false, GlobalValue::ExternalLinkage,
+        ConstantAggregateZero::get(offsets), "__per_cpu_offset");
+    auto *table = module.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
+    if (form != 2 && form != 12) table->addOperand(MDNode::get(context, {
+        MDString::get(context, bits == 32 ? "local_add32" : "local_add64"),
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context), 123))}));
+    auto *function = Function::Create(FunctionType::get(integer, {integer}, false),
+        GlobalValue::ExternalLinkage, "update", module);
+    IRBuilder<> builder(BasicBlock::Create(context, "entry", function));
+    auto *type = FunctionType::get(integer,
+        {builder.getPtrTy(), integer, builder.getPtrTy()}, false);
+    std::string text = bits == 32 ? "xaddl $0,%gs:$1" : "xaddq $0,%gs:$1";
+    if (form == 1) text = "lock " + text;
+    if (form == 4) text = bits == 32 ? "xaddl $0,%fs:$1" : "xaddq $0,%fs:$1";
+    if (form == 5) text += "\n" + text;
+    if (form == 6) text = "rep " + text;
+    if (form == 7) text = ".pushsection .smp_locks,\"a\"\n.popsection\n" + text;
+    if (form >= 10) text = bits == 32 ? "xaddl $0,$1" : "xaddq $0,$1";
+    auto *assembly = InlineAsm::get(type, text,
+        "=r,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}", true);
+    Value *duplicate = source;
+    if (form == 8) duplicate = new GlobalVariable(module, integer, false,
+        GlobalValue::ExternalLinkage, ConstantInt::get(integer, 0), "different");
+    auto *call = builder.CreateCall(type, assembly, {source, function->getArg(0), duplicate});
+    call->addParamAttr(0, Attribute::get(context, Attribute::ElementType, integer));
+    call->addParamAttr(2, Attribute::get(context, Attribute::ElementType, integer));
+    builder.CreateRet(call);
+    if (form == 9) { IRBuilder<> ordinary(call); ordinary.CreateLoad(integer, source); }
+    x86_effects::analyzeCpuStorage(module);
+    bool changed = asm_lifter::liftXadd(call, assembly);
+    expect(changed == (form == 0 || form == 1 || form == 7 || form == 10));
+    unsigned operations = 0, atomics = 0;
+    for (auto &block : *function) for (auto &instruction : block) {
+      atomics += isa<AtomicRMWInst>(instruction);
+      if (auto *next = dyn_cast<CallBase>(&instruction))
+        operations += bool(next->getMetadata("ebpfos.koperation.func"));
+    }
+    expect(operations == unsigned(form == 0 || form == 7 || form == 10));
+    expect(atomics == unsigned(form == 1));
+    expect(!verifyModule(module, &errs()));
+  }
   std::printf("GS_LOCAL_CHECKS %u\n",checks);
 }

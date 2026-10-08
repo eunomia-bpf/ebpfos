@@ -14,6 +14,7 @@
 | Shared GS / explicit CPU-offset storage, with instance capabilities at direct callee boundaries | Whole image: 67 explicit selections / 37 functions; two CPU-argument ABIs lowered; one additional GS read (`perf_sample_event_took`) | WK `042115`: **2 newly admitted and closure-complete** (`arch_asym_cpu_priority`, `sched_set_itmt_core_prio`); both were rejected for unbounded CPU offsets in `030431` | Separate four-vCPU native/BPF KVM: 4,096 pairs × 8 values, zero mismatches; unchanged canonical native bodies; canonical stock admission; unbounded caller index rejected |
 | Unlocked GS INC/DEC/ADD/SUB, same-operation ZF/SF, coherent storage through linker metadata | Whole IR: 3,461 arithmetic sites / 1,439 functions, including `__schedule`, `vprintk_emit`, `_raw_spin_lock_irqsave`; 57 coherent objects and 83 explicit CPU selections | Pending full WK on updated L1 pin; candidate, no admission-gain claim | Separate four-vCPU native/BPF KVM: 4,096 pairs × 24 values, zero mismatches; stock matching-image admission; ordinary load/store proof, one unlocked native XADD |
 | Source-call lifetime markers for generated SysV GP varargs storage | Largest U stack cluster: 418/430 rows use this lowering (397 have ≥3 calls); exact unchanged `__add_used_map` changes stack failure → emitted BPF | Pending full WK `055751`, whose compiler includes the rule | Separate four-vCPU native/BPF KVM: 4,096 four-call pairs, zero mismatches; same object admitted on canonical stock image |
+| MC-decoded unlocked XADD32/64 using existing local-add KOperations | Whole IR: **13 new sites in 12 core functions** (NMI, trace and perf); LOCK stays distinct; ordinary unlocked XADD no longer gains LOCK semantics | Pending next matching-image full WK run; current `060838` predates this rule | Separate four-vCPU native/BPF KVM: **4,096 pairs × 32 values, zero mismatches**; old/new GS and ordinary values; stock matching-image admission |
 
 - Memory rule: [compiler](../../tools/componentizer/idioms/memory_loops.cpp),
   [host controls](../../tools/componentizer/idioms/test_memory_loops.py).
@@ -98,7 +99,8 @@
   +311/+31/+23 includes concurrent rules and measurement repairs. The paired
   scheduler rows show U's two new admissions; no claim that U explains the full
   delta. The arithmetic descriptors remain unmeasured in a full round: active
-  `054654` retains the original canonical image.
+  canonical `055751` and matching-image `060838` include the arithmetic and
+  lifetime rules, but predate the new XADD rule.
 - WK matching-image selection landed with `af87884d`: an explicit
   `--kernel-build .build/u-minimal-local-kernel` selects both descriptor BTF and
   image, records their hashes and restores them on replay. Default rounds keep
@@ -118,3 +120,13 @@
   invocation; pointer arguments still refer to their original objects. The
   existing ABI family control now varies scalar values and pointer pointees
   over four calls. Whole-image admission remains the acceptance measurement.
+
+- XADD raw: results/u-local-xadd-20261008.tar.gz; summary:
+  results/u-local-xadd-20261008/summary.json. **334 LLVM/MC controls** pass,
+  including missing descriptors, alignment, LOCK, aliases and ordinary storage;
+  final whole-module verification passes. The 13 sites include `exc_nmi`,
+  `trace_call_bpf` and `__perf_event_overflow`. Old and updated words come from
+  one unlocked instruction. No verifier or L1 changes; CPU pinning must span
+  instance selection and operation. This tests the instruction family, not NMI
+  execution or kernel boot. Interrupted matching round `060515` has no result;
+  its raw output was archived and its unused build removed.

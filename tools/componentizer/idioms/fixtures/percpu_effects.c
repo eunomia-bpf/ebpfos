@@ -23,7 +23,7 @@ _Alignas(64) struct cpu_state state SEC(".data..percpu")={0x81,0x8001,0x80000001
 unsigned long __per_cpu_offset[8];
 struct request {unsigned function,seed;};
 #ifdef U_LOCAL_ARITHMETIC
-#define VALUE_WORDS 24
+#define VALUE_WORDS 32
 #else
 #define VALUE_WORDS 16
 #endif
@@ -56,6 +56,16 @@ ATOMICS(unsigned,32,word,"l") ATOMICS(unsigned long,64,wide,"q")
  static __attribute__((noinline)) void sub##width(type value){ \
  __asm__ volatile("sub" suffix " %1,%%gs:%0":"=m"(state.field):"ri"(value),"m"(state.field):"memory");}
 LOCAL_ARITHMETIC(unsigned,32,word,"l") LOCAL_ARITHMETIC(unsigned long,64,wide,"q")
+#define LOCAL_XADD(type,width,field,suffix) \
+ static __attribute__((noinline)) type localadd##width(type value){ \
+ __asm__ volatile("xadd" suffix " %0,%%gs:%1":"+r"(value),"+m"(state.field)::"memory");return value;}
+LOCAL_XADD(unsigned,32,word,"l") LOCAL_XADD(unsigned long,64,wide,"q")
+#define ORDINARY_XADD(type,width,suffix,slot) \
+ static __attribute__((noinline)) type ordinaryadd##width(type initial,type delta){ \
+ type word=initial; \
+ __asm__ volatile("xadd" suffix " %0,%1":"+r"(delta),"+m"(word)::"memory"); \
+ closure_answer.values[slot]=word;return delta;}
+ORDINARY_XADD(unsigned,32,"l",29) ORDINARY_XADD(unsigned long,64,"q",31)
 #endif
 DRIVER_SEC int write_closure_driver(const struct request *request){
  unsigned seed=request->seed & 511;
@@ -81,6 +91,11 @@ DRIVER_SEC int write_closure_driver(const struct request *request){
  closure_answer.values[20]=read32();closure_answer.values[21]=read64();
  write32(0);write64(0);inc32();inc64();
  closure_answer.values[22]=deczero32();closure_answer.values[23]=deczero64();
+ write32((unsigned)~value);write64(value^0x9e3779b97f4a7c15UL);
+ closure_answer.values[24]=localadd32(value);closure_answer.values[25]=localadd64(value);
+ closure_answer.values[26]=read32();closure_answer.values[27]=read64();
+ closure_answer.values[28]=ordinaryadd32((unsigned)~value,(unsigned)value);
+ closure_answer.values[30]=ordinaryadd64(value^0x9e3779b97f4a7c15UL,value);
 #endif
  closure_answer.result=0;closure_answer.untouched=0;return 0;
 }

@@ -2,6 +2,7 @@
 #pragma once
 
 #include "../idioms/x86_locked_effects.h"
+#include "../idioms/x86_local_effects.h"
 #include "../idioms/percpu_effects.h"
 
 #include "llvm/IR/InlineAsm.h"
@@ -932,17 +933,27 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
+  bool local = !instruction.getFlags();
+  if (local && (!koperation_data::descriptorId(*call->getModule(),
+          bits == 32 ? "local_add32" : "local_add64") ||
+      getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value() < bits / 8))
+    return false;
   IRBuilder<> builder(call);
   if (gs) {
-    if (instruction.getFlags() != lockPrefix) return false;
-    memory = gsCurrentCpuPointer(builder, memory, bits, x86_effects::CpuAccess::LockedRmw);
+    memory = gsCurrentCpuPointer(builder, memory, bits,
+        local ? x86_effects::CpuAccess::Read : x86_effects::CpuAccess::LockedRmw);
     if (!memory) return false;
   }
   Value *old;
-  old = builder.CreateAtomicRMW(
-      AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),
-      AtomicOrdering::SequentiallyConsistent);
-  if (gs) cast<AtomicRMWInst>(old)->setVolatile(true);
+  if (local) {
+    old = x86_effects::emitLocalAdd(builder, memory, delta);
+    if (!old) return false;
+  } else {
+    old = builder.CreateAtomicRMW(
+        AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),
+        AtomicOrdering::SequentiallyConsistent);
+    if (gs) cast<AtomicRMWInst>(old)->setVolatile(true);
+  }
   call->replaceAllUsesWith(old);
   call->eraseFromParent();
   return true;
