@@ -30,12 +30,44 @@ int main() {
   auto *pointer=ConstantPointerNull::get(PointerType::getUnqual(context));
   auto *operandSignature=FunctionType::get(builder.getVoidTy(),{pointer->getType()},false);
   auto *operandAssembly=InlineAsm::get(operandSignature,"","r,~{memory}",true);
-  assert(!ebpfos::assemblyMemoryEffects(*builder.CreateCall(operandAssembly,{pointer})));
+  auto operand=ebpfos::assemblyMemoryEffects(*builder.CreateCall(operandAssembly,{pointer}));
+  assert(operand && !operand->reads && !operand->writes);
   auto *outputAssembly=InlineAsm::get(FunctionType::get(builder.getInt64Ty(),false),"","=r",true);
-  assert(!ebpfos::assemblyMemoryEffects(*builder.CreateCall(outputAssembly)));
+  auto output=ebpfos::assemblyMemoryEffects(*builder.CreateCall(outputAssembly));
+  assert(output && !output->reads && !output->writes);
+  auto inputEffects=[&](StringRef text,StringRef constraints) {
+    return ebpfos::assemblyMemoryEffects(*builder.CreateCall(
+      InlineAsm::get(operandSignature,text,constraints,true),{pointer}));
+  };
+  auto operandRead=inputEffects("movq ($0), %rax","r,~{rax},~{memory}");
+  assert(operandRead && operandRead->reads && !operandRead->writes);
+  auto operandWrite=inputEffects("movq %rax, ($0)","r,~{memory}");
+  assert(operandWrite && !operandWrite->reads && operandWrite->writes);
+  auto *tiedSignature=FunctionType::get(builder.getInt64Ty(),{builder.getInt64Ty()},false);
+  auto tied=ebpfos::assemblyMemoryEffects(*builder.CreateCall(
+    InlineAsm::get(tiedSignature,"addq $$1, $0","=r,0,~{memory},~{cc}",true),{builder.getInt64(7)}));
+  assert(tied && !tied->reads && !tied->writes);
+  auto *flagSignature=FunctionType::get(builder.getInt1Ty(),{builder.getInt64Ty()},false);
+  auto flag=ebpfos::assemblyMemoryEffects(*builder.CreateCall(
+    InlineAsm::get(flagSignature,"testq $1, $1","={@ccz},r,~{memory}",true),{builder.getInt64(7)}));
+  assert(flag && !flag->reads && !flag->writes);
+  // The same template can encode different instructions for two constants.
+  auto *immediateSignature=FunctionType::get(builder.getVoidTy(),{builder.getInt64Ty()},false);
+  auto *immediateAssembly=InlineAsm::get(immediateSignature,
+    ".if ${0:c}\nmovq %rax, (%rbx)\n.else\nnop\n.endif","i,~{memory}",true);
+  auto zero=ebpfos::assemblyMemoryEffects(*builder.CreateCall(immediateAssembly,{builder.getInt64(0)}));
+  auto one=ebpfos::assemblyMemoryEffects(*builder.CreateCall(immediateAssembly,{builder.getInt64(1)}));
+  assert(zero && !zero->reads && !zero->writes && one && one->writes);
+  assert(!inputEffects("movq $0, %rax","*m,~{rax},~{memory}"));
+  assert(!inputEffects("movq $0, %rax","rm,~{rax},~{memory}"));
+  assert(!inputEffects("callq *$0","r,~{memory}"));
+  assert(!inputEffects("jmp *$0","r,~{memory}"));
+  assert(!inputEffects(".byte 0x90\nmovq ($0), %rax","r,~{memory}"));
+  auto *symbolAssembly=InlineAsm::get(operandSignature,"movq $0, %rax","i,~{rax}",true);
+  assert(!ebpfos::assemblyMemoryEffects(*builder.CreateCall(symbolAssembly,{function})));
   auto *aligned=InlineAsm::get(signature,"","~{memory}",true,true);
   assert(!ebpfos::assemblyMemoryEffects(*builder.CreateCall(aligned)));
   auto *barrier=builder.CreateCall(InlineAsm::get(signature,"","~{memory}",true));
   module.setTargetTriple("bpf");assert(!ebpfos::assemblyMemoryEffects(*barrier));
-  outs()<<"MC callback memory effects: barriers, loads, stores, macros and conservative refusals pass\n";
+  outs()<<"MC callback memory effects: register constraints, ties, immediates, loads, stores and conservative refusals pass\n";
 }

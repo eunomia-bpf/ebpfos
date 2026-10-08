@@ -40,11 +40,17 @@ def main():
     # Use the same source tables to check an assembly observer, writer and
     # undecoded bytes. No assembly is removed or translated by this pass.
     for kind,assembly in [('read','movq (%rax), %rbx'),
-                          ('write','movq %rax, (%rbx)'),('bytes','.byte 0x90')]:
+                          ('write','movq %rax, (%rbx)'),('bytes','.byte 0x90'),
+                          ('bound-read','movq ($0), %rbx'),
+                          ('bound-write','movq %rbx, ($0)'),
+                          ('unclobbered-write','movq %rbx, ($0)'),('register','testq $0, $0')]:
+        bound=kind in {'bound-read','bound-write','unclobbered-write','register'}
         (out/(kind+'-effect.ll')).write_text(
             'target triple = "x86_64-pc-linux-gnu"\n'
-            'define void @assembly_effect() {\n'
-            '  call void asm sideeffect "'+assembly+'", "~{rbx},~{memory}"()\n'
+            'define void @assembly_effect(ptr %address) {\n'
+            '  call void asm sideeffect "'+assembly+'", "'+
+            ('r,' if bound else '')+'~{rbx},'+('' if kind=='unclobbered-write' else '~{memory},')+
+            '~{cc}"('+('ptr %address' if bound else '')+')\n'
             '  ret void\n}\n')
         run(['llvm-as',out/(kind+'-effect.ll'),'-o',out/(kind+'-effect.bc')])
         run(['llvm-link',out/'fixture.bc',out/(kind+'-effect.bc'),'-o',out/(kind+'-tables.bc')])
@@ -54,14 +60,32 @@ def main():
              '-passes=ebpfos-indirect-lower,verify',out/(kind+'-tables.bc'),'-disable-output'],env=env)
         effects=json.loads((out/(kind+'-tables.json')).read_text())
         entry=next(r for r in effects['fields'] if r['field']=='struct operations.run')
-        assert entry['closed']==(kind=='read') and not entry['encoded']
+        assert entry['closed']==(kind in {'read','bound-read','register'})
+        assert entry['encoded']==(kind=='register')
         counts=effects['write_effects']
-        if kind=='read':
+        if kind in {'read','bound-read'}:
             assert counts['mc_assembly_read_only']==1
-        elif kind=='write':
+        elif kind in {'write','bound-write','unclobbered-write'}:
             assert counts['mc_assembly_writes']==1 and counts['unattributed_writes']
-        else:
+        elif kind=='bytes':
             assert not counts['mc_assembly_writes'] and counts['unattributed_writes']
+        else:
+            assert counts['mc_assembly_no_memory'] and not counts['unattributed_writes']
+    # A uniqued InlineAsm template with two immediate values must not share a
+    # summary. The first call assembles a nop; the second stores to memory.
+    (out/'constant-effects.ll').write_text(
+        'target triple = "x86_64-pc-linux-gnu"\n'
+        'define void @constant_effects() {\n'+''.join(
+            '  call void asm sideeffect ".if ${0:c}\\0Amovq %rax, (%rbx)\\0A.else\\0Anop\\0A.endif", '
+            '"i,~{memory}"(i64 '+str(value)+')\n' for value in (0,1))+'  ret void\n}\n')
+    run(['llvm-link',out/'fixture.bc',out/'constant-effects.ll','-o',out/'constant-tables.bc'])
+    run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=ebpfos-indirect-lower,verify',out/'constant-tables.bc','-disable-output'],
+        env={**os.environ,'EBPFOS_STATIC_CALL_BTF':str(out/'fixture.o'),
+             'EBPFOS_FIELD_BINDINGS_OUT':str(out/'constant-tables.json')})
+    constant_effects=json.loads((out/'constant-tables.json').read_text())
+    assert not next(r for r in constant_effects['fields'] if r['field']=='struct operations.run')['closed']
+    assert constant_effects['write_effects']['mc_assembly_writes']==1
     run(['clang++', '-O1', here.parent/'static_calls/test_object_types.cpp',
          '-I', here.parents[2]/'kernel/tools/lib', '-o', out/'object-types', *flags,
          '-l:libbpf.so.1', '-lelf', '-lz'])

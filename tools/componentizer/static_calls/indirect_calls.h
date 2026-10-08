@@ -38,7 +38,10 @@ struct IndirectAnalysis {
   unsigned privateDataWrites=0,privateDataReads=0;
   unsigned nonCodeWrites=0,nonCodeReads=0,dataIntrinsicWrites=0;
   std::map<Function *,std::array<unsigned,3>> dataEffectOwners;
-  std::map<InlineAsm *,std::optional<ebpfos::AssemblyMemoryEffects>> assemblyEffects;
+  // Immediate operands and input ties belong to the call, not InlineAsm's
+  // uniqued template. Never reuse another call's expansion or refusal.
+  std::map<CallBase *,std::optional<ebpfos::AssemblyMemoryEffects>> assemblyEffects;
+  std::map<std::string,std::optional<ebpfos::AssemblyMemoryEffects>> assemblySources;
   unsigned assemblyNoMemory=0,assemblyReadOnly=0,assemblyWrites=0;
   std::map<Function *,std::array<unsigned,3>> assemblyEffectOwners;
   explicit IndirectAnalysis(Analysis &analysis):a(analysis) {}
@@ -53,9 +56,18 @@ struct IndirectAnalysis {
                 !nonCodeSpan(copy->getRawDest(),bytes)};
       }
     }
-    if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))if(ebpfos::assemblyMemoryEffectsEligible(*call)) {
-      auto found=assemblyEffects.find(assembly);
-      if(found==assemblyEffects.end())found=assemblyEffects.emplace(assembly,ebpfos::assemblyMemoryEffects(*call)).first;
+    if(call->isInlineAsm())if(ebpfos::assemblyMemoryEffectsEligible(*call)) {
+      auto found=assemblyEffects.find(call);
+      if(found==assemblyEffects.end()) {
+        std::optional<ebpfos::AssemblyMemoryEffects> summary;
+        if(auto source=ebpfos::assemblyMemoryEffectsSource(*call)) {
+          auto encoded=assemblySources.find(*source);
+          if(encoded==assemblySources.end())encoded=assemblySources.emplace(
+            *source,ebpfos::assemblyMemoryEffectsFromSource(*source)).first;
+          summary=encoded->second;
+        }
+        found=assemblyEffects.emplace(call,summary).first;
+      }
       if(found->second)return *found->second;
     }
     return {call->mayReadFromMemory(),call->mayWriteToMemory()};
@@ -421,7 +433,7 @@ struct IndirectAnalysis {
         bool opaque=opaqueCall(c);
         auto memory=callEffects(c);
         if(c->isInlineAsm() && ebpfos::assemblyMemoryEffectsEligible(*c))
-          if(auto &summary=assemblyEffects.at(cast<InlineAsm>(c->getCalledOperand()));summary) {
+          if(auto &summary=assemblyEffects.at(c);summary) {
             if(summary->writes){++assemblyWrites;++assemblyEffectOwners[&f][2];}
             else if(summary->reads){++assemblyReadOnly;++assemblyEffectOwners[&f][1];}
             else {++assemblyNoMemory;++assemblyEffectOwners[&f][0];}
