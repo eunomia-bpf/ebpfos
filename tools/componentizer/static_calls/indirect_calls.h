@@ -52,6 +52,7 @@ struct IndirectAnalysis {
   std::map<Function *,std::array<unsigned,2>> assemblyDataOwners;
   std::map<Function *,std::array<unsigned,3>> registerEffectOwners;
   std::set<Argument *> spanArguments;
+  std::set<Value *> spanMerges;
   std::set<Field> erasedCodeFields;
   std::set<Value *> erasedCodeObjects;
   struct RangeContext {
@@ -443,6 +444,30 @@ struct IndirectAnalysis {
     // after its code-slot/extent refusal could treat a callback as data under
     // an unrelated LLVM record with the same physical layout.
     if(view)return dataSpan(view->first,view->second,bytes);
+    if(a.mergeValue(base)) {
+      // Different native records need no common nominal field identity to
+      // exclude a write: the complete span must miss code on every incoming
+      // address. Collect independent inputs; a seedless SSA cycle proves
+      // nothing, and address-changing cycles still need their own bounds.
+      if(spanMerges.size()>=24 || !spanMerges.insert(base).second)return false;
+      std::set<Value *> pending{base},seen,leaves;bool data=true;
+      while(data && !pending.empty()) {
+        auto *input=*pending.begin();pending.erase(pending.begin());
+        if(!input->getType()->isPointerTy() || input->getType()->getPointerAddressSpace()) {data=false;break;}
+        input=input->stripPointerCastsAndAliases();
+        if(input->getType()->getPointerAddressSpace()) {data=false;break;}
+        if(!seen.insert(input).second)continue;
+        if(seen.size()>512){data=false;break;}
+        if(auto *phi=dyn_cast<PHINode>(input))for(auto &value:phi->incoming_values())pending.insert(value);
+        else if(auto *select=dyn_cast<SelectInst>(input)) {
+          pending.insert(select->getTrueValue());pending.insert(select->getFalseValue());
+        } else if(auto *freeze=dyn_cast<FreezeInst>(input))pending.insert(freeze->getOperand(0));
+        else leaves.insert(input);
+      }
+      data &= !leaves.empty();
+      for(auto *input:leaves)if(data)data=nonCodeSpan(input,bytes,offset,use);
+      spanMerges.erase(base);return data;
+    }
     if(auto *gep=dyn_cast<GEPOperator>(address)) {
       APInt delta(a.m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
       root=a.storageType(gep->getSourceElementType());

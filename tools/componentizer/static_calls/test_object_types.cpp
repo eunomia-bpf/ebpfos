@@ -449,6 +449,50 @@ int main(int argc,char **argv) {
   // alone is insufficient to erase a read from an unknown source.
   auto *linked=module->getNamedGlobal("linked_object");if(!linked)return 2;
   builder.SetInsertPoint(exit->getTerminator());
+  // Different native objects may both exclude callback storage for this
+  // exact span. Their nominal callback fields must still remain distinct.
+  auto *joinedData=builder.CreateSelect(condition,recordArray,linked);
+  auto *joinedCode=builder.CreateSelect(condition,recordArray,add);
+  auto *joinedUnknown=builder.CreateSelect(condition,recordArray,UndefValue::get(recordArray->getType()));
+  auto *joinedNull=builder.CreateSelect(condition,recordArray,ConstantPointerNull::get(cast<PointerType>(recordArray->getType())));
+  // A typed LLVM GEP cannot select a native record for an unknown or
+  // disagreeing input, even when that printed LLVM field would be data.
+  auto *typedUnknown=builder.CreateStructGEP(linked->getValueType(),joinedUnknown,0);
+  auto *typedCode=builder.CreateStructGEP(linked->getValueType(),joinedCode,0);
+  auto *spaceOne=new GlobalVariable(*module,linked->getValueType(),false,GlobalValue::InternalLinkage,
+    linked->getInitializer(),"joined_other_address_space",nullptr,GlobalVariable::NotThreadLocal,1);
+  recovered.sourceStorage[spaceOne]={recovered.objectType(linked),0};
+  auto *joinedSpace=builder.CreateSelect(condition,recordArray,
+    builder.CreateAddrSpaceCast(spaceOne,recordArray->getType()));
+  auto *joinedInterior=builder.CreateConstGEP1_64(builder.getInt8Ty(),joinedData,4);
+  IRBuilder<> joinedPhis(loop->getFirstNonPHI());
+  auto *joinedLoop=joinedPhis.CreatePHI(recordArray->getType(),2);
+  auto *advancingLoop=joinedPhis.CreatePHI(recordArray->getType(),2);
+  joinedLoop->addIncoming(recordArray,entry);
+  joinedLoop->addIncoming(joinedPhis.CreateSelect(condition,joinedLoop,linked),loop);
+  advancingLoop->addIncoming(recordArray,entry);
+  advancingLoop->addIncoming(joinedPhis.CreateConstGEP1_64(builder.getInt8Ty(),advancingLoop,8),loop);
+  errs()<<"joined_spans data="<<spans.nonCodeSpan(joinedData,8)
+        <<" frozen="<<spans.nonCodeSpan(builder.CreateFreeze(joinedData),8)
+        <<" loop="<<spans.nonCodeSpan(joinedLoop,8)
+        <<" advancing="<<spans.nonCodeSpan(advancingLoop,8)
+        <<" interior="<<spans.nonCodeSpan(joinedInterior,8)
+        <<" crossing="<<spans.nonCodeSpan(joinedData,33)
+        <<" negative="<<spans.nonCodeSpan(joinedData,8,-1)
+        <<" code="<<spans.nonCodeSpan(joinedCode,1)
+        <<" unknown="<<spans.nonCodeSpan(joinedUnknown,8)
+        <<" null="<<spans.nonCodeSpan(joinedNull,8)
+        <<" typed_unknown="<<spans.nonCodeSpan(typedUnknown,8)
+        <<" typed_code="<<spans.nonCodeSpan(typedCode,8)
+        <<" other_space="<<spans.nonCodeSpan(joinedSpace,8)<<'\n';
+  if(recovered.objectType(joinedData) ||
+     !spans.nonCodeSpan(joinedData,8) || !spans.nonCodeSpan(builder.CreateFreeze(joinedData),8) ||
+     !spans.nonCodeSpan(joinedLoop,8) || spans.nonCodeSpan(advancingLoop,8) ||
+     spans.nonCodeSpan(joinedInterior,8) || spans.nonCodeSpan(joinedData,33) ||
+     spans.nonCodeSpan(joinedData,8,-1) || spans.nonCodeSpan(joinedCode,1) ||
+     spans.nonCodeSpan(joinedUnknown,8) || spans.nonCodeSpan(joinedNull,8) ||
+     spans.nonCodeSpan(typedUnknown,8) || spans.nonCodeSpan(typedCode,8) ||
+     spans.nonCodeSpan(joinedSpace,8))return 1;
   auto *unknownIndex=builder.CreateLoad(builder.getInt64Ty(),recordArray);
   auto *boundedIndex=builder.CreateAnd(unknownIndex,builder.getInt64(3));
   auto *boundedWords=builder.CreateGEP(builder.getInt64Ty(),recordArray,boundedIndex);
