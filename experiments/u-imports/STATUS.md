@@ -19,7 +19,7 @@
 | Unlocked CMPXCHG32/64 through one local memory instruction; MC output binding follows constraint order | Whole IR: **14 newly lowered sites / 7 core functions**, including `__schedule`, `finish_task_switch`, `handle_softirqs`; pointer slots remain unresolved | Pending next matching-image full WK; lowering is not admission | Separate four-vCPU native/BPF KVM: **4,096 pairs × 56 values, zero mismatches**; matching-image stock load passes; read-only memory rejects even on a failed comparison |
 | Closed `arch_raw_cpu_ptr` views capture the CPU at the exact MC-decoded `this_cpu_off` read | Whole IR: **9 more coherent scalar objects, 42 more explicit selections, 27 captures / 20 core functions**; same lifter/image: unmapped assembly **13,400 → 13,359** | Pending next full WK; no new compiled/admitted-count claim | Separate four-vCPU native/BPF KVM: **4,096 pairs × 8 values, zero mismatches**; identical object admitted on original canonical stock image |
 | MC-decoded unlocked AND/OR8/16/32/64, one memory instruction and coherent byte-register/immediate CPU operands | Whole IR: **30 new bitwise sites / 26 core functions**; coherent objects **66 → 73**; same lifter/image unmapped assembly **13,359 → 13,221** | Pending next matching-image full WK; no new admitted-count claim | Separate four-vCPU native/BPF KVM: **4,096 pairs × 32 values, zero mismatches**; stock matching-image load; read-only halfword rejects OR-with-zero |
-| Depth-zero return/frame snapshots as raw scalar KOperations in the compiled x86 call frame | Whole IR: **608 sites / 379 functions**, including allocation and trace paths; targets the **348 unimplemented-opcode** rows | Pending paired full WK runs on the same descriptor image and frozen compilers; no admitted-count claim | Separate four-vCPU native/BPF KVM: **1,024 pairs, zero mismatches** for call-site identity and nested-frame ordering; stock matching-image admission; raw-frame dereference rejected as scalar |
+| Depth-zero return/frame snapshots as raw scalar KOperations in the compiled x86 call frame | Whole IR: **608 sites / 379 functions**, including allocation and trace paths; targets the **348 unimplemented-opcode** rows | Paired full WK: **14,310 → 14,408 compiled (+98), 2,016 → 2,016 admitted, 1,857 → 1,857 closure-complete**. No admission gain; not accepted | Separate four-vCPU native/BPF KVM: **1,024 pairs, zero mismatches** for call-site identity and nested-frame ordering; stock matching-image admission; raw-frame dereference rejected as scalar |
 | Closed scalar record writers use the stock bounded writable-memory ABI; compiled callers establish non-nullness statically | Largest U load cluster: **361 silent store rejections**; generic BTF/IR rule, unchanged source layout and instructions; scheduler, RCU, timer and trace writers included | Frozen diagnostic replay of all **58** matching store failures: **0 → 50 admitted**. **Full WK delta pending; candidate**, not accepted from this replay | Separate four-vCPU native/BPF KVM: unchanged `prandom_u32_state`, **4,096 pairs × four updated fields plus return, zero mismatches**; stock global-function admission |
 | Scalar-only union views within closed record writers | **29 additional whole-image interfaces**, including spin-unlock helpers; pointer, bitfield and opaque alternatives excluded | Frozen replay of all 29: **16 → 16 compiled, 0 → 5 admitted**, including scheduler `init_dl_bw` and `perf_ibs_set_period`. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged `init_dl_bw`, **256 pairs × three written fields, zero mismatches**; fixed canonical scalar configuration; stock global-function admission |
 | Numeric-only pointer-field reads in closed scalar writers | Largest U load cluster: **361 silent stores**; whole-IR profile adds core `rcu_segcblist_disable`; exact pointer slots supply opaque bits, never pointee access | Same representative: **1 → 1 compiled, 0 → 1 admitted**. **Full WK delta pending; candidate**, not a whole-image gain | Separate four-vCPU native/BPF KVM: **4,096 pairs × three observed fields, zero mismatches**; original volatile reads and scalar flag store; named global stock admission |
@@ -29,6 +29,26 @@
 | Fixed scalar `memset` ranges contribute to bounded record-writer contracts | **14 fill sites in 11 whole-image interfaces**, including memory reporting; source clear and layout stay intact; dynamic lengths, pointer storage and padding excluded | Core `si_meminfo`: **1 → 1 compiled / 0 → 1 stock-admitted**, same compilers except this rule. **Full WK admission delta pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs covering all seven original written views, zero mismatches** |
 | Fixed scalar `memcpy`/`memmove` ranges contribute to bounded record-writer contracts; source uses do not themselves grant writes | **13 transfer sites in 12 whole-image writer interfaces**; five previously stopped at stores, including verifier-core `coerce_reg_to_size_sx`; original transfers/layout preserved | `coerce_reg_to_size_sx`: **1 → 1 compiled / 0 → 1 stock-admitted**, only this rule changes. **Full WK admission delta pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs covering all ten original scalar views, zero mismatches** |
 | Fixed zero fills may erase complete pointer slots; BTF storage proofs retain const and declaration tags | **12 fills in ten additional whole-image writer interfaces**, including scheduler and lock initialization; six previously stopped at stores; padding, partial slots, nonzero fills and pointer transfers remain excluded | `rt_mutex_base_init`: **1 → 1 compiled / 0 → 1 stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs × four original initialized views, zero mismatches** |
+
+| Within-record pointer links in bounded writer contracts; no loaded-pointer or reference authority | **41 self stores in 14 additional whole-image interfaces**; 12 were WK store failures, including worker, wait-queue and RCU initialization | `rcu_cblist_init`: **1 → 1 compiled / 0 → 1 stock-admitted**. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs × three original views including tail-to-own-head identity, zero mismatches** |
+
+- Self-link raw: `results/u-self-records-20261008.tar.gz`; retained summary:
+  `results/u-self-records-20261008/summary.json`. Six contracts/19 exclusions
+  pass on both BTF and source layouts; existing writer and seven caller checks
+  pass. Original stores and executable bytes stay intact. Foreign pointers,
+  escapes, atomic pointer stores, padding, partial slots and annotated/const
+  storage remain excluded. Observation compares within-record topology between
+  independently owned guests, not relocated addresses. This tests RCU-list
+  initialization, not callbacks, ownership transfer or concurrent RCU.
+
+- Frame full A/B: `results/u-frame-address-20261008/compact-whole-comparison.json`,
+  frozen inputs and completed `wk-20261008T152148Z` tables; raw compression
+  is finishing. Same matching image,
+  only the frame-binding plugin changes. **Compiled +98, admitted +0,
+  closure-complete +0**; clearing code generation alone did not pass the later
+  barriers: all 98 gains stop at unresolved extern bindings before their body
+  is checked. The representative differential still passes, but the rule remains
+  unaccepted by the full-image admission criterion.
 
 - Zero-slot raw: `results/u-store-remaining-20261008.tar.gz`; retained summary:
   `results/u-store-remaining-20261008/summary.json`. Five contracts/15 exclusions,
@@ -68,9 +88,9 @@
   linker predates caller non-null checks and failed that control; final KVM runs
   use the rebuilt linker. Bounds and initialization remain stock checks; byte
   coverage grants no pointer authority. Latest completed canonical WK remains
-  **13,756 compiled / 2,009 admitted / 1,845 closure-complete**. The isolated frame
-  A/B has **14,310 → 14,409 compiled (+99)** and zero unimplemented-opcode
-  failures; admission and closure counts are still pending load preparation.
+  **13,756 compiled / 2,009 admitted / 1,845 closure-complete**. The final isolated frame
+  A/B is **14,310 → 14,408 compiled (+98)**, **2,016 → 2,016 admitted**,
+  **1,857 → 1,857 closure-complete**; the earlier +99 was provisional.
 
 - Coalesced-access raw: `results/u-coalesced-writes-20261008.tar.gz`; summary:
   `results/u-coalesced-writes-20261008/summary.json`. Twelve thousand two hundred
@@ -80,7 +100,8 @@
   on this CPU. No concurrency or boot claim. Failed table/name lookups remain in
   the archive. Latest canonical WK: **13,756 compiled / 2,009 admitted / 1,845
   closure-complete**; the active full rounds predate this rule. The isolated
-  frame-address full comparison has finished compilation and is preparing loads.
+  frame-address full comparison reports **compiled +98 / admitted +0 /
+  closure-complete +0** on the same image.
 
 - NULL-store raw: `results/u-null-record-writes-20261008.tar.gz`; summary:
   `results/u-null-record-writes-20261008/summary.json`. Twenty-six ABI controls

@@ -4,6 +4,7 @@
 #include "numeric_pointer_reads.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Operator.h"
+#include "llvm/Analysis/ValueTracking.h"
 
 namespace ebpfos {
 // Storage writes cannot erase const or declared ownership/type annotations.
@@ -165,6 +166,30 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         auto *formal=forwardView(*call,use,offset);
         if(!formal)return false;
         pending.push_back({formal,offset});continue;
+      }
+      if(auto *store=dyn_cast<StoreInst>(user)) {
+        // Store a link only inside the same source-sized record. Preserve the
+        // pointer store; neither its bits nor a later load gain pointee or
+        // reference authority. External pointers, other arguments, padding,
+        // one-past targets and atomic pointer stores do not establish this ABI.
+        if(!store->isAtomic() && store->getValueOperand()->getType()->isPointerTy() &&
+            !store->getValueOperand()->getType()->getPointerAddressSpace() &&
+            !store->getPointerOperand()->getType()->getPointerAddressSpace()) {
+          int64_t from=0,to=0;
+          auto *source=GetPointerBaseWithConstantOffset(store->getValueOperand(),from,layout);
+          auto *dest=GetPointerBaseWithConstantOffset(store->getPointerOperand(),to,layout);
+          auto root=seen.find(source);
+          if(source==dest && isa<Argument>(source) && root!=seen.end() &&
+              from>=0 && to>=0 && root->second>=0 &&
+              uint64_t(from)<=UINT64_MAX-uint64_t(root->second) &&
+              uint64_t(to)<=UINT64_MAX-uint64_t(root->second)) {
+            uint64_t src=uint64_t(root->second)+from,dst=uint64_t(root->second)+to;
+            uint64_t width=layout.getPointerSize(0);
+            if(pointerSpan(dst,width) && (scalarSpan(src,1) || pointerSpan(src,width))) {
+              writes=true;continue;
+            }
+          }
+        }
       }
       Value *pointer = nullptr; Type *scalar = nullptr; bool write = false;
       if (auto *load = dyn_cast<LoadInst>(user)) {

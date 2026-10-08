@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Diagnostic writer driver: clone one real leaf unchanged, supply private
-// source-sized records, and return every written scalar plus its return value.
+// source-sized records, and observe scalar fields / within-record link identity.
+// Absolute addresses from independently owned guests are never compared.
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -23,7 +24,7 @@ static cl::opt<std::string> Control("writer-control",cl::init("valid"));
 static cl::opt<unsigned> ObservationStart("observation-start",cl::init(0));
 static cl::opt<uint64_t> ScalarInputLimit("scalar-input-limit",cl::init(0));
 static cl::opt<bool> InstructionEffects("instruction-effects",cl::init(false));
-struct WriterField {int64_t offset;IntegerType *type;};
+struct WriterField {int64_t offset;IntegerType *type;std::optional<int64_t> selfTarget=std::nullopt;};
 class WriterReferences : public ValueMaterializer {
   Module &module;
   Function &original;
@@ -133,8 +134,9 @@ static std::optional<WriterView> writerView(Argument &argument) {
   SmallVector<std::pair<Value *,int64_t>,16> pending{{&argument,0}};
   DenseMap<Value *,int64_t> seen;
   auto append=[](auto &fields,WriterField field) {
-    for(auto old:fields)if(old.offset==field.offset && old.type==field.type)return;
-    fields.push_back(field);
+    for(auto old:fields)if(old.offset==field.offset && old.type==field.type)
+      return old.selfTarget==field.selfTarget;
+    fields.push_back(field);return true;
   };
   while(!pending.empty()) {
     auto [value,offset]=pending.pop_back_val();
@@ -149,6 +151,22 @@ static std::optional<WriterView> writerView(Argument &argument) {
         pending.push_back({gep,next.getSExtValue()});continue;
       }
       if(auto *cast=dyn_cast<BitCastInst>(user)) {pending.push_back({cast,offset});continue;}
+      if(auto *store=dyn_cast<StoreInst>(user)) {
+        if(!store->isAtomic() && store->getValueOperand()->getType()->isPointerTy() &&
+            !isa<ConstantPointerNull>(store->getValueOperand())) {
+          int64_t from=0,to=0;
+          auto *source=GetPointerBaseWithConstantOffset(store->getValueOperand(),from,layout);
+          auto *dest=GetPointerBaseWithConstantOffset(store->getPointerOperand(),to,layout);
+          if(source!=&argument || dest!=&argument || from<0 || to<0 ||
+              uint64_t(from)>=view.bytes || uint64_t(to)>=view.bytes ||
+              layout.getPointerSize(0)>view.bytes-uint64_t(to))return std::nullopt;
+          // Observe topology, not relocated address bits. The original root
+          // and its pointer stores remain unchanged on both sides.
+          WriterField field{to,IntegerType::get(argument.getContext(),layout.getPointerSizeInBits(0)),from};
+          for(auto old:view.fields)if(old.offset==to && old.selfTarget!=field.selfTarget)return std::nullopt;
+          if(!append(view.fields,field) || !append(view.writes,field))return std::nullopt;continue;
+        }
+      }
       if(auto *memory=dyn_cast<MemIntrinsic>(user)) {
         auto *length=dyn_cast<ConstantInt>(memory->getLength());
         bool write=memory->getDest()==value;
@@ -162,7 +180,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
         for(uint64_t at=0;at<count;) {
           uint64_t width=count-at>=8 ? 8 : count-at>=4 ? 4 : count-at>=2 ? 2 : 1;
           WriterField field{offset+int64_t(at),IntegerType::get(argument.getContext(),width*8)};
-          append(view.fields,field);if(write)append(view.writes,field);at+=width;
+          if(!append(view.fields,field) || (write && !append(view.writes,field)))return std::nullopt;at+=width;
         }
         continue;
       }
@@ -183,7 +201,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
           uint64_t(offset)>=view.bytes ||
           layout.getTypeStoreSize(integer).getFixedValue()>view.bytes-uint64_t(offset))return std::nullopt;
       WriterField field{offset,integer};
-      append(view.fields,field);if(write)append(view.writes,field);
+      if(!append(view.fields,field) || (write && !append(view.writes,field)))return std::nullopt;
     }
   }
   // Use physical field order on both sides. LLVM user iteration order can
@@ -249,7 +267,8 @@ int main(int argc,char **argv) {
   entry->addFnAttr(Attribute::OptimizeNone);entry->addFnAttr(Attribute::NoInline);
   b.SetInsertPoint(BasicBlock::Create(context,"entry",entry));
   auto *request=ArrayType::get(b.getInt64Ty(),6);
-  SmallVector<Value *,5> args;SmallVector<std::pair<Value *,IntegerType *>,5> observations;
+  struct Observation {Value *address;IntegerType *type;Value *selfTarget;};
+  SmallVector<Value *,5> args;SmallVector<Observation,5> observations;
   for(Argument &arg:root->args()) {
     auto found=views.find(arg.getArgNo());
     if(found==views.end()) {
@@ -272,12 +291,16 @@ int main(int argc,char **argv) {
       auto *address=b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)});
       b.CreateAlignedStore(b.CreateZExtOrTrunc(word,field.type),address,Align(1));
     }
-    for(auto field:view.fields)observations.push_back({b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)}),field.type});
+    for(auto field:view.fields)observations.push_back({
+        b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)}),field.type,
+        field.selfTarget ? b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(*field.selfTarget)}) : nullptr});
     args.push_back(data);
   }
   auto *call=b.CreateCall(root,args);call->setCallingConv(root->getCallingConv());
   for(unsigned i=0;i<5 && ObservationStart+i<observations.size();++i) {
-    auto [address,type]=observations[ObservationStart+i];auto *word=b.CreateAlignedLoad(type,address,Align(1));
+    auto [address,type,selfTarget]=observations[ObservationStart+i];
+    Value *word=selfTarget ? b.CreateICmpEQ(b.CreateAlignedLoad(PointerType::get(context,0),address,Align(1)),selfTarget) :
+        b.CreateAlignedLoad(type,address,Align(1));
     b.CreateAlignedStore(b.CreateZExtOrTrunc(word,b.getInt64Ty()),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));
   }
   auto *result=resultType->isVoidTy() ? b.getInt64(0) : b.CreateZExtOrTrunc(call,b.getInt64Ty());
