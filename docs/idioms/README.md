@@ -8,6 +8,8 @@ or permission to write. Broad rollout remains stopped.
 Current work follows the [whole-image compiler-rule table](../../experiments/v-verifier/WHOLE-IMAGE.md).
 Read-only pointer chains now use independently checked BPF word readers;
 the original SRCU counter reader matches native in 4,096 separate KVM pairs.
+Address-use analysis also handles volatile links without LLVM read-only
+attributes; a generic link/barrier control matches in another 4,096 pairs.
 The whole-image admission delta is pending WK's next full run.
 
 M2's [source census](../../experiments/m2-busybox-set/IDIOMS.md) ranks direct

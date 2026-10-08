@@ -40,6 +40,8 @@ def main():
                         help='run full matching-image BTF recovery with --type-plugin')
     parser.add_argument('--table-plugin', type=Path)
     parser.add_argument('--wide-integer-plugin', type=Path)
+    parser.add_argument('--fence-plugin', type=Path,
+                        help='lower system SC fences before recovering BPF argument types')
     parser.add_argument('--entry', required=True)
     parser.add_argument('--verifier-entry', help='emitted BTF name when source debug names were renamed')
     parser.add_argument('--cases', type=int, default=4096)
@@ -141,6 +143,10 @@ def main():
         command('bpf-wide-integers', ['opt-18', '-load-pass-plugin', a.wide_integer_plugin,
             '-passes=ebpfos-wide-integers,verify', current, '-o', a.build / 'wide-integers.bc'])
         current = a.build / 'wide-integers.bc'
+    if a.fence_plugin:
+        command('bpf-full-fences', ['opt-18', '-load-pass-plugin', a.fence_plugin,
+            '-passes=ebpfos-bpf-fences,verify', current, '-o', a.build / 'fences.bc'])
+        current = a.build / 'fences.bc'
     if a.type_plugin:
         type_pass = 'ebpfos-btf-types' if a.recover_source_types else 'ebpfos-btf-call-types'
         command('bpf-argument-types', ['opt-18', '-load-pass-plugin', a.type_plugin,

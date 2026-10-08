@@ -17,6 +17,17 @@ struct __attribute__((btf_decl_tag("owner"))) annotated { const word *next; };
 word chain(const struct node *p) { return p->next->value; }
 word guarded(const struct node *p) { return p && p->next ? p->next->value : 9; }
 word volatile_chain(const struct node *p) { return *(const volatile word *)&p->next->value; }
+word volatile_pointer_chain(const struct node *p) {
+    const struct node *next=*(const struct node * const volatile *)&p->next;
+    return next->value;
+}
+word barrier_chain(const struct node *p) {
+    __asm__ volatile("" : : : "memory");
+    const struct node *next=*(const struct node * const volatile *)&p->next;
+    word result=next->value;
+    __asm__ volatile("" : : : "memory");
+    return result;
+}
 word widths(const struct node *p) { const struct node *q=p->next; return q->byte + q->half + q->integer; }
 word unaligned(const struct packed *p) { return *p->next; }
 const struct node *address_result(const struct node *p) { return p->next; }
@@ -59,12 +70,13 @@ def main():
              '-passes=ebpfos-btf-read-chains,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'chains.bc']))
     repeat = json.loads(run('repeat', [*lower, a.out / 'chains.bc', '-o', a.out / 'repeat.bc']))
-    assert first['read_chain_loads'] == 12, first
+    assert first['read_chain_loads'] == 16, first
     assert repeat['read_chain_loads'] == 0, repeat
     assert (a.out / 'chains.bc').read_bytes() == (a.out / 'repeat.bc').read_bytes()
     ir = run('chains-ir', ['llvm-dis-18', a.out / 'chains.bc', '-o', '-'])
     bodies = {m[0]: m[1] for m in re.findall(r'^define[^\n]*@([^ (]+)[^\n]*\{\n(.*?)^}', ir, re.M | re.S)}
-    lowered = ('chain', 'guarded', 'volatile_chain', 'widths', 'unaligned')
+    lowered = ('chain', 'guarded', 'volatile_chain', 'volatile_pointer_chain',
+               'barrier_chain', 'widths', 'unaligned')
     for name in lowered:
         assert '@__ebpfos_read_' in bodies[name], name
         assert not re.search(r'\bload\b', bodies[name]), name
@@ -77,10 +89,14 @@ def main():
         assert any(re.search(r'load i' + str(bits) + r', ptr', body) for name, body in bodies.items()
                    if name.startswith('__ebpfos_read_'))
     assert all('inttoptr i64' in bodies[name] for name in lowered)
+    assert bodies['barrier_chain'].count('asm sideeffect') == 2
 
     # Some optimized whole-image loads have no source location. Introducing a
     # call there still requires a valid location in the enclosing debug scope.
     source_ir = run('source-ir', ['llvm-dis-18', a.out / 'source.bc', '-o', '-'])
+    for name in ('volatile_pointer_chain', 'barrier_chain'):
+        definition = re.search(r'^define[^\n]*@' + name + r'\([^\n]+', source_ir, re.M)[0]
+        assert 'readonly' not in definition, definition
     (a.out / 'no-load-locations.ll').write_text('\n'.join(
         re.sub(r', !dbg !\d+', '', line) if re.search(r'\bload\b', line) else line
         for line in source_ir.splitlines()) + '\n')
@@ -139,7 +155,8 @@ def main():
     assert native['read_chain_loads'] == 0
     run('native-unchanged', ['llvm-diff-18', a.out / 'native.bc', a.out / 'native-after.bc'])
     summary = dict(loads_outlined=first['read_chain_loads'], widths=[8, 16, 32, 64],
-        volatile_and_alignment_preserved=True, global_untrusted_void_contracts=True,
+        volatile_and_alignment_preserved=True, barriers_preserved=True,
+        no_readonly_attribute_required=True, global_untrusted_void_contracts=True,
         writes_atomic_reads_escapes_encodings_and_annotations_excluded=True,
         source_signatures_retained=True, odr_reads_merged=True, idempotent=True, native_unchanged=True,
         stock_admission_claim=False)

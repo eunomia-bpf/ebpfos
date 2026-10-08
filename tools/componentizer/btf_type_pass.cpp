@@ -1290,8 +1290,7 @@ static unsigned readonlyChains(Module &module) {
     auto signature=scope->getType()->getTypeArray();
     if (signature.size()!=function.arg_size()+1)continue;
     for (Argument &argument:function.args()) {
-      if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()!=0 ||
-          !argument.onlyReadsMemory())continue;
+      if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()!=0)continue;
       auto *source=dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1]);
       auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(source));
       if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
@@ -1310,6 +1309,9 @@ static unsigned readonlyChains(Module &module) {
       }
       if (!described || conflict)continue;
       SmallVector<LoadInst *,8> reads;
+      // Volatile loads and barriers suppress LLVM's readonly inference.
+      // The complete address-use graph establishes this read-only contract
+      // directly, without adding an LLVM attribute or dropping an effect.
       if (chainReads(argument,reads))selected.insert(reads.begin(),reads.end());
     }
   }

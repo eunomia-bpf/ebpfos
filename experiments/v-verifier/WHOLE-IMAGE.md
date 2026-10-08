@@ -21,6 +21,16 @@
 | Describe read-only scalar field accesses through records/unions as generic fault-safe memory when no native contract matches; retain source types for linking | Pending WK's next full run; original core `task_prio` contract corrected without instruction changes | Generic record/union/bitfield control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-value differences; both globals independently accepted. Previous compiler rejects nullable pointer arithmetic |
 | Prove read-only scalar memory from derived-address uses when volatile loads prevent LLVM attribute inference; preserve the loads | Pending WK's next full run | Original core `sched_task_on_rq`: 4,096 paired cases in separate native/eBPF KVM boots, zero differences, both results exercised; independently accepted global. Previous compiler rejects nullable memory |
 | Outline read-only pointer-chain loads into ordinary global BPF functions with stock untrusted-memory arguments; return loaded bits as integers | Pending WK's next full run | Original core `srcu_batches_completed`: 4,096 paired cases in separate native/eBPF KVM boots, zero differences; root and both generated readers independently accepted. Previous compiler rejects nullable memory |
+| Establish read-only pointer-chain contracts from address uses when volatile loads prevent LLVM attributes; preserve barriers | Pending WK's next full run | Generic volatile-link/full-barrier control: 4,096 paired cases in separate native/eBPF KVM boots, zero stored-result differences; both readers independently accepted. Previous compiler rejects nullable memory |
+
+Read-effect raw: `results/v-read-effects-20261008.tar.gz`
+(`host-barriers/`, `differential-owned/`, `baseline-owned/`, `core/`,
+`diagnostics/`, `whole-image.log`, `wk-observation.json`, `rule-checks.json`,
+`program.o`, `build-*.log`, `image-control.cpp`). Whole-image LLVM verification
+passed. The core `rcu_segcblist_nextgp` read graph is lowered; its writable
+output remains unchanged and is not claimed admitted. The control covers
+2,048 NULL and 2,048 non-NULL links, not concurrent RCU lifetime. The earlier
+input-builder pointer-select rejection remains in `diagnostics/`.
 
 Pointer-chain raw: `results/v-readonly-chains-20261008.tar.gz`
 (`host-product/`, `records/`, `primitive/`, `differential-final/`, `baseline/`,
