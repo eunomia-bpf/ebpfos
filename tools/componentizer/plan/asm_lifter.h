@@ -809,10 +809,11 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   if (gs && StringRef(registerInfo->getName(instruction.getOperand(4).getReg())) != "GS")
     return false;
   bool local = !instruction.getFlags();
+  // The unlocked instruction permits unaligned words. Its descriptor checks
+  // the actual read/write span without claiming alignment on this pointer.
   if (local && (!koperation_data::descriptorId(*call->getModule(),
           bits == 32 ? "local_cmpxchg32" : "local_cmpxchg64") ||
-      memory->getType()->getPointerAddressSpace() ||
-      getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value() < bits / 8))
+      memory->getType()->getPointerAddressSpace()))
     return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
@@ -943,17 +944,17 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
       !instruction.getOperand(6).isReg())
     return false;
   bool gs = instruction.getOperand(6).getReg() != 0;
+  bool local = !instruction.getFlags();
   if (gs && (StringRef(registerInfo->getName(
           instruction.getOperand(6).getReg())) != "GS" ||
-      getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value()
-          < bits / 8))
+      (!local && getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value()
+          < bits / 8)))
     return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
-  bool local = !instruction.getFlags();
   if (local && (!koperation_data::descriptorId(*call->getModule(),
           bits == 32 ? "local_add32" : "local_add64") ||
-      getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value() < bits / 8))
+      memory->getType()->getPointerAddressSpace()))
     return false;
   IRBuilder<> builder(call);
   if (gs) {

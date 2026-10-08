@@ -4,7 +4,7 @@
 #include "../plan/koperation_emitter.h"
 
 namespace x86_effects {
-// MC supplies an exact-width, aligned memory XADD without LOCK. Its old word
+// MC supplies an exact-width memory XADD without LOCK. Its old word
 // and update come from one machine instruction, not a racing reload or a
 // stronger remote atomic operation. A missing image descriptor stays unbound.
 inline llvm::Value *emitLocalAdd(llvm::IRBuilder<> &builder,

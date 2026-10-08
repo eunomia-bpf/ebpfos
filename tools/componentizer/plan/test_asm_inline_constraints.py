@@ -152,6 +152,36 @@ ret i8 %flag
             retained,_=self.lower(body.replace('sub'+suffix+' $$3','or'+suffix+' $$3')+bindings)
             self.assertIn('asm sideeffect "or',retained)
 
+    def test_local_exchange_operands_keep_their_actual_alignment_and_address_space(self):
+        for bits,suffix in ((32,'l'),(64,'q')):
+            bindings=f'''!ebpfos.koperation.bindings = !{{!0,!1}}
+!0 = !{{!"local_add{bits}",i32 101}}
+!1 = !{{!"local_cmpxchg{bits}",i32 102}}
+'''
+            bodies=(f'''define i{bits} @exchange(ptr align 1 %p,i{bits} %delta) {{
+%old = call i{bits} asm sideeffect "xadd{suffix} $0,$1", "=r,=*m,0,*m,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %p,i{bits} %delta,ptr elementtype(i{bits}) %p)
+ret i{bits} %old
+}}
+''',f'''define {{i8,i{bits}}} @compare(ptr align 1 %p,i{bits} %expected,i{bits} %desired) {{
+%old = call {{i8,i{bits}}} asm sideeffect "cmpxchg{suffix} $3,$1", "={{@ccz}},=*m,={{ax}},r,*m,2,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %p,i{bits} %desired,ptr elementtype(i{bits}) %p,i{bits} %expected)
+ret {{i8,i{bits}}} %old
+}}
+''')
+            for body in bodies:
+                lifted,_=self.lower(body+bindings)
+                self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+                self.assertNotIn('load volatile',lifted)
+                self.assertNotIn('store volatile',lifted)
+                self.assertNotIn('atomicrmw',lifted)
+                self.assertNotIn('cmpxchg ptr',lifted)
+                self.assertNotIn('ptr align 4',lifted)
+                self.assertNotIn('ptr align 8',lifted)
+                for control in (body,body.replace('ptr align','ptr addrspace(1) align').replace('ptr elementtype','ptr addrspace(1) elementtype'),
+                                body.replace(f'ptr elementtype(i{bits}) %p', f'ptr elementtype(i{bits}) @other',1)+f'@other = global i{bits} 0\n'):
+                    retained,_=self.lower(control+(bindings if control!=body else ''))
+                    self.assertIn('asm sideeffect',retained)
+                    self.assertNotIn('!ebpfos.koperation.func !',retained)
+
     def test_source_direction_fact_survives_only_marked_koperations(self):
         proof = 'call i64 asm sideeffect ".byte 0x85,0x40,0,0,101,0,0,0", "={r0},~{r1},~{r2},~{r3},~{r4},~{r5},~{memory}"(), !ebpfos.koperation.func !0, !ebpfos.asm.preserves-df !1'
         body = '''declare i64 @scalar(i64)

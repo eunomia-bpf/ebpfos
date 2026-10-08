@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Bind unlocked XADD/CMPXCHG addresses through existing per-opcode effects without an alignment promise | All 120 rows unchanged: 21 lifted / 47 C-alias obligations / 52 unavailable. WK inline-family replay: 12 more emitted, zero admitted; full-image delta pending | One local-exchange family: 1,024 separate native/eBPF KVM pairs, zero differences; packed words, old results and zero flags; matching stock admission succeeds |
 | Use existing local XADD effects for unlocked memory arithmetic in the MC inline lifter | 0 measured admission gain; all 120 rows unchanged: 21 lifted / 47 C-alias obligations / 52 unavailable; file IR unchanged | One local-arithmetic family: 1,024 separate native/eBPF KVM pairs, zero differences; packed global words and sign/zero outputs; matching stock admission succeeds |
 | Retain x86 DF through existing local KOperation lowering before file/inline CALL binding | Pending next WK full run; all 120 rows remain 21 lifted / 47 C-alias obligations / 52 unavailable; file IR unchanged | Extended CALL family: 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock admission succeeds |
 | Bind LLVM indirect scalar outputs through legal register allocation in the shared inline MC path | All 120 rows attempted; 21 lifted, 47 aliases, 52 unavailable; file IR unchanged (19 compiled / seven admitted). Whole-image admission pending | Extended ADD/SUB family: 1,024 separate native/eBPF KVM pairs, zero differences; scalar outputs, flags and packed destinations; canonical stock load succeeds |
@@ -26,9 +27,10 @@
 | Share LFENCE KOperation emission with inline MC translation | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; emitted IR unchanged | Inline and decoded-file LFENCE: 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock load succeeds; registers/flags and timestamp widths, no timing proof |
 
 Current complete assembly batch: **21 lifted, 47 weak C-body alias obligations,
-52 unavailable**. Current WK lowering tools compile **19/21** and the
-canonical stock verifier admits **7/21** individually. These are assembly counts; whole-image admission and
-closure-complete await WK's full run. `__SCT__*` remains SC's lane.
+52 unavailable**. Earlier isolated diagnostics recorded **19/21 compiled** and
+**7/21 admitted**; these predate WK’s current admission method with real callees.
+Current whole-image admission and closure-complete await WK's full run.
+`__SCT__*` remains SC's lane.
 
 Remaining lift failures: exception recovery 24; caller state/ABI 16; indexed
 frames 2; bootstrap stack context 1; typed data relocation
@@ -113,3 +115,5 @@ Cache raw: `results/p-asm-cache-all-20261008.tar.gz`, `results/p-cache-mc-final-
 DF-transfer raw: `results/p-proof-df-20261008.tar.gz` (all rows, CLI/pass agreement, file-IR comparison and matched whole-source runs), `results/p-proof-df-final-kvm-20261008.tar.gz` (one CALL-family differential). File IR comparison differs only in LLVM’s module identifier; no new file-body admission is claimed.
 
 Local-arithmetic raw: `results/p-local-arithmetic-20261008.tar.gz` (all rows and CLI/pass agreement), `results/p-local-arithmetic-global-kvm-20261008.tar.gz` (family differential). Whole-image acceptance awaits WK’s next completed run.
+
+Local-exchange raw: `results/p-local-exchanges-20261008.tar.gz` (all rows and CLI/pass agreement, affected-family WK compilation and leaf loads), `results/p-local-exchanges-kvm-20261008.tar.gz` (family differential). File IR is unchanged.

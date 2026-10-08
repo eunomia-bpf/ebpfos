@@ -8,11 +8,13 @@
 struct request {unsigned function,seed;};
 struct answer {int result;unsigned untouched;unsigned long values[4];};
 struct answer closure_answer SEC(".bss.answer");
-#ifdef LOCAL_ARITHMETIC_DRIVER
+#if defined(LOCAL_ARITHMETIC_DRIVER) || defined(LOCAL_EXCHANGE_DRIVER)
 struct __attribute__((packed,aligned(8))) local_counter32 {unsigned before;unsigned char pad;unsigned counter;unsigned char after;};
 struct __attribute__((packed,aligned(8))) local_counter64 {unsigned long before;unsigned char pad;unsigned long counter;unsigned char after;};
 struct local_counter32 local32 SEC(".bss.local32");
 struct local_counter64 local64 SEC(".bss.local64");
+#endif
+#ifdef LOCAL_ARITHMETIC_DRIVER
 #define LOCAL_UPDATES(type,suffix,local) do { \
  local.before=0xa57;local.pad=0x7a;local.counter=(type)initial;local.after=0xb9; \
  type delta=(type)value;unsigned char flag; \
@@ -32,11 +34,28 @@ struct local_counter64 local64 SEC(".bss.local64");
  closure_answer.values[3]=trace;closure_answer.untouched=(local.before!=0xa57)||(local.pad!=0x7a)||(local.after!=0xb9); \
 } while(0)
 #endif
+#ifdef LOCAL_EXCHANGE_DRIVER
+#define LOCAL_EXCHANGES(type,suffix,local) do { \
+ local.before=0xa57;local.pad=0x7a;local.counter=(type)initial;local.after=0xb9; \
+ type delta=(type)value;unsigned char success; \
+ asm volatile("xadd" suffix " %0,%1" : "+r"(delta),"+m"(local.counter) : : "memory","cc"); \
+ unsigned long trace=(unsigned long)delta;type expected=(type)(initial+value); \
+ type desired=(type)(value^0xa47de725689bc301UL); \
+ if(seed&1) expected^=1; \
+ asm volatile("cmpxchg" suffix " %3,%1" : "+a"(expected),"+m"(local.counter),"=@ccz"(success) : "r"(desired) : "memory"); \
+ trace^=(unsigned long)expected*0x9e3779b97f4a7c15UL; \
+ unsigned flags=success;expected=local.counter;desired=~desired; \
+ asm volatile("cmpxchg" suffix " %3,%1" : "+a"(expected),"+m"(local.counter),"=@ccz"(success) : "r"(desired) : "memory"); \
+ flags|=(unsigned)success<<1;trace^=(unsigned long)expected; \
+ closure_answer.result=flags;closure_answer.values[2]=(unsigned long)local.counter; \
+ closure_answer.values[3]=trace;closure_answer.untouched=(local.before!=0xa57)||(local.pad!=0x7a)||(local.after!=0xb9); \
+} while(0)
+#endif
 SEC("syscall") int write_closure_driver(const struct request *request) {
   unsigned seed=request->seed&511;
   unsigned long initial=seed<64?1UL<<seed:seed<128?~(1UL<<(seed-64)):
       (seed*0x9e3779b97f4a7c15UL)^0xdeadbeef071a3579UL;
-#ifdef LOCAL_ARITHMETIC_DRIVER
+#if defined(LOCAL_ARITHMETIC_DRIVER) || defined(LOCAL_EXCHANGE_DRIVER)
   if(seed==0) initial=0;
   else if(seed==1) initial=~0UL;
   else if(seed==2) initial=request->function?0x7fffffffffffffffUL:0x7fffffffUL;
@@ -48,6 +67,9 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
 #ifdef LOCAL_ARITHMETIC_DRIVER
   if(request->function) {LOCAL_UPDATES(unsigned long,"q",local64);}
   else {LOCAL_UPDATES(unsigned,"l",local32);}
+#elif defined(LOCAL_EXCHANGE_DRIVER)
+  if(request->function) {LOCAL_EXCHANGES(unsigned long,"q",local64);}
+  else {LOCAL_EXCHANGES(unsigned,"l",local32);}
 #else
   if (!request->function) {
     unsigned char success;
@@ -62,7 +84,7 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
     closure_answer.result=0;closure_answer.values[3]=value;
   }
 #endif
-#ifndef LOCAL_ARITHMETIC_DRIVER
+#if !defined(LOCAL_ARITHMETIC_DRIVER) && !defined(LOCAL_EXCHANGE_DRIVER)
   closure_answer.untouched=0;
 #endif
   return 0;
