@@ -31,6 +31,10 @@ Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own
 
 Blocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): `sized_strscpy` 8819 (not compiled, P); `__ebpfos_bound_apic_call_read` 8801 (unavailable body or binding, SC); `copy_from_kernel_nofault` 8800 (not compiled, P); `_prb_read_valid` 8798 (not compiled, P); `ktime_get_with_offset` 8796 (not compiled, SC). Unresolved extern bindings to compiled functions (SC): `acpi_fwnode_device_is_available` 13; `ftrace_stub` 11; `rcu_sr_normal_gp_cleanup_work` 11.
 
-U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261008T093152Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two full raw directories remain.
+Assembly effect semantics also involve U; CALLX belongs to SC. Closure-complete conjoins admissions over the graph, including auxiliaries; open edges block it. Full rankings: `results/wk-20261008T093152Z/summary.json.gz`; compressed tables/verdicts/KVM logs alongside. Compiler logs, rows and link records are ZIP bundles of unchanged gzip members. Only two completed raw runs remain; objects/units/builds deleted.
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
+
+Independent audit: 13,929 distinct KVM loads; named admissions, first failures, compiler logs, closure and blocker rankings match (`whole-run-audit.json.gz`). Function delta (`function-delta.json.gz`): compiled 29 gained/9 lost; own-body 255 gained/5 lost; closure 198 gained/1 lost. Three admission losses are unmeasured after entry jump complexity; two are memory-type rejections (`super_s_dev_set`, `simple_xattr_space`). Closure loss: `super_s_dev_set`. No per-rule attribution; representative differential tests remain the owners' obligation.
+
+Watcher started canonical rerun `wk-20261008T151701Z` with newer compiler changes; compilation and verifier deltas pending.
