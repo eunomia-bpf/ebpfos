@@ -28,16 +28,14 @@ passes. Compiler-generated helpers are separate dependencies, excluded from
 the 20,965 denominator. The original M2 census supplies idiom candidates;
 they are observations, not claims that a failure has that cause.
 
-The stock load interface requires callee bodies, not just BTF prototypes.
-Closed leaves with no unresolved ELF symbols use their compiled unit directly.
-For closed compiled graphs the existing component linker assembles actual
-source bodies and shared data before loading. It keeps helpers static when
-their effects require caller context. Open graphs receive a real single-unit
-load attempt with unresolved symbols: the resulting libbpf/link error is
-recorded separately from a stock-verifier rejection. No stand-in callee body
-or native Linux implementation is installed. Thus the current batch cannot
-provide prototype-only independent admission for callers with rejected or
-unavailable callees. This limitation is explicit in STATUS.
+The stock load interface requires real callee bodies. Closed leaves use their
+compiled unit directly; closed compiled graphs use the existing component
+linker and actual source bodies. Compiler-kept static helpers remain in caller
+context. Missing bodies and open call bindings prevent a complete load; no
+placeholder or native implementation is installed. Each row names the
+uncompiled closure members and the actual unresolved load symbols separately:
+a compiled symbol omitted by the standalone path is not relabeled as a
+compiler failure. Named blockers are ranked by compiled functions blocked.
 
 The C++ load-test entry calls the real global root using zero scalar values
 and test storage sized from its saved BTF or retained source debug signature.
@@ -45,19 +43,24 @@ The entry is never executed. The stock verifier checks the global body on its
 own with BTF argument types; storage values do not specialize its arguments.
 No pointer tags or privileges are invented. A successful load establishes
 admission in this program context, not execution or source equivalence.
-Admission requires the canonical stock verifier's message that the named root
-is safe for every argument matching its prototype. Successful loads that verify
-only the caller and other globals are `not_global`, owned by V: libbpf can turn
-hidden exports into static functions. Aggregate global counts alone cannot
-establish independent root admission. The KVM negative control loads a hidden
-root and another global successfully, then withholds root admission
-(`results/wk-global-root-controls-20261007/`).
+Own-body admission requires the stock verifier's named global-function
+success. It remains admitted when a later global callee fails the whole load.
+The C++ measurement driver places the root first in LLVM function order, ahead
+of real callee bodies; each callee retains its real body and prototype.
+The report attributes every `Validating`/success section by function name,
+records rejected bodies and bodies not reached before stock's first failure,
+and joins independently checked globals across this batch's actual loads.
+`rc` and `load_verification` continue to report the whole load separately.
+Aggregate global counts and static caller-context checks never establish global
+admission. The canonical KVM control admits a scalar caller's own global body,
+rejects its actual global callee's scalar-to-pointer load, and withholds
+closure-complete (`results/wk-subprogram-controls-20261008/`).
 
 `per-function.jsonl.gz` records codegen success/failure and stage, global
 function instruction count, load result, the first terminating verifier
 diagnostic and instruction, error class, candidate idioms and closure-complete.
 Instruction count is null if codegen failed. `load_instructions` includes the
-test entry and linked helpers. Closure-complete is a fixed point over current
+test entry and linked helpers. Closure-complete is a fixed point over current own-body
 admissions with every external or unresolved indirect edge blocking it;
 historical fixture admissions are not mixed in.
 `auxiliary-functions.jsonl.gz` supplies measured assembly and compiler-generated
@@ -105,3 +108,14 @@ with rejected, missing and indirect dependencies. They are host diagnostics.
 `--guest-build BUILD --out RESULTS` also checks real canonical-KVM global
 admission, bounds and unresolved-symbol rejections, and that O2 retains the
 measurement call to a pure void export. These are load checks, not execution.
+
+The top twenty clusters rank normalized causes alone. Compiler diagnostics and
+M2 candidate sets are breakdowns within a cause, retained in `summary.json.gz`.
+Inline assembly belongs to P (effect semantics with U), unimplemented LLVM
+opcodes to U, CALLX/8d to SC, and linkage/BTF sizes/pointer provenance to V.
+`subprogram-verdicts.jsonl.gz` retains the observed checks with load IDs.
+After publishing a full per-function table, disposable load objects, compiled
+objects and intermediate units are deleted. Only the latest two completed full
+raw directories remain; older compressed tables, graph and summary move to
+`results/wk-history/<run>.tar.gz`. Active runs and diagnostic controls are
+excluded from retention.

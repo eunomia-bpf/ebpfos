@@ -28,6 +28,10 @@ def refresh_failure_diagnostics(run, rows):
                     logs[index][kind] = archive.extractfile(member).read().decode(errors='replace')
             for index, saved in logs.items():
                 apply_verdict(by_id[index], {}, saved.get('verifier', ''), saved.get('libbpf', ''))
+    from subprograms import collect_evidence
+    evidence = collect_evidence(rows)
+    with gzip.open(run/'subprogram-verdicts.jsonl.gz', 'wt') as stream:
+        for record in evidence: stream.write(json.dumps(record, sort_keys=True)+'\n')
 
 
 def recover_auxiliary(run, rows, inventory):
@@ -80,16 +84,25 @@ def complete_functions(rows, graph):
 
 
 def cause(row):
+    if not row['compiled'] and row.get('compiler_cause'): return row['compiler_cause']
     stage = row['compiler_stage'] if not row['compiled'] else row.get('verifier_class', row['verification'])
     text = row.get('compiler_message', '') if not row['compiled'] else row.get('verifier_message', '')
+    if stage == 'load_entry':
+        stage = row.get('load_verifier_class') or stage
+        text = row.get('load_verifier_message', text)
+    elif stage == 'blocked_subprogram':
+        return 'blocked_subprogram: '+(row.get('load_verifier_class') or 'other')
+    if stage == 'memory_bounds' and 'access beyond struct' in text:
+        return 'memory_bounds: access beyond BTF type bounds'
     if 'variadic functions are not supported' in text: text = 'unsupported variadic function ABI'
     elif "allocate output register for constraint" in text:
         match = re.search(r"constraint '([^']+)'", text)
         text = 'unsupported assembly register constraint '+(match[1] if match else '')
     elif 'Cannot select' in text: text = 'Cannot select '+text.split(' = ', 1)[-1].split(' ', 1)[0]
     elif 'inline asm' in text.lower() or 'inline assembly' in text.lower(): text = 'unsupported inline assembly'
-    elif stage in {'uncompiled_callee', 'unavailable_body', 'unresolved_indirect_call'}: text = ''
-    elif stage == 'unresolved_symbol' and 'failed to find BTF for extern' in text: text = 'missing BTF binding for external symbol'
+    elif stage == 'unresolved_indirect_call': text = 'CALLX opcode 8d' if 'opcode 8d' in text else ''
+    elif stage in {'uncompiled_callee', 'unavailable_body'}: text = ''
+    elif stage == 'unresolved_symbol': text = 'callee bodies or call bindings unavailable for this load'
     else:
         text = re.sub(r'0x[0-9a-fA-F]+|\b\d+\b|R\d+|r\d+', '#', text)
         semantic_types = {'scalar','mem_or_null','map_value_or_null','map_value','fp','ctx','UNKNOWN'}
@@ -99,7 +112,10 @@ def cause(row):
 
 
 def owner(cause, candidates):
+    if cause.startswith('blocked_subprogram: '): return owner(cause.split(': ',1)[1],candidates)
     category = cause.split(':',1)[0]
+    if category == 'no_diagnostic_store': return 'U'
+    if 'unimplemented opcode' in cause or 'unsupported LLVM opcode' in cause: return 'U'
     if category in {'pointer_provenance','memory_bounds','offset_bounds','btf_prototype','btf_metadata','global_linkage','btf_failure'}: return 'V'
     if category in {'unresolved_symbol','unresolved_indirect_call','uncompiled_callee','unavailable_body','call_structure'}: return 'SC'
     if re.search(r'CTTZ|CTLZ|CTPOP', cause, re.I): return 'U'
@@ -114,6 +130,60 @@ def owner(cause, candidates):
     return 'V'
 
 
+def compiler_cause(row, text):
+    stage = row['compiler_stage']
+    if 'unimplemented opcode' in text:
+        return stage+': unimplemented opcode', 'unimplemented opcode'
+    details = [('invalid register/token name', 'invalid register/token name'),
+               ('{@cc', 'flag constraint {@cc..}'), ('{ax}', 'register constraint {ax}'),
+               ('{cx}', 'register constraint {cx}'), ('invalid operand', 'invalid operand'),
+               ("constraint 'q'", "register constraint q"),
+               ('allocate output register for constraint', 'other register constraint'),
+               ('inline asm', 'other inline assembly'), ('inline assembly', 'other inline assembly')]
+    for pattern, label in details:
+        if pattern in text:
+            return stage+': x86 inline assembly reached BPF backend', label
+    if 'Cannot select' in text:
+        return stage+': unsupported LLVM opcode', 'Cannot select'
+    return cause(row), row.get('compiler_message', '')
+
+
+def enrich_compiler_failures(run, rows):
+    for row in rows:
+        if row['compiled']: continue
+        path = run/'compile'/str(row['id'])/(row['compiler_stage']+'.gz')
+        text = row.get('compiler_message', '')
+        if path.exists():
+            with gzip.open(path, 'rt') as stream: text = stream.read().split('\n', 1)[-1]
+        row.pop('compiler_cause', None)
+        row['compiler_cause'], row['compiler_diagnostic'] = compiler_cause(row, text)
+
+
+def dependency_rank(rows, graph):
+    by_name = {r['function']:r for r in rows}
+    groups = defaultdict(set)
+    for row in rows:
+        if not row['compiled'] or row['admitted']: continue
+        symbols = re.findall(r"(?:find BTF for extern|bad call relo against|undefined symbol|resolve extern) '([^']+)'",
+                             row.get('load_verifier_message', row.get('verifier_message', '')))
+        row['unresolved_load_symbols'] = list(dict.fromkeys(symbols))
+        blockers = row.get('blocking_callees')
+        if blockers is None:
+            # Older batches recorded the graph but not the missing closure.
+            from run import reachable
+            members, external, _ = reachable(row['function'], graph)
+            blockers = sorted(n for n in members if n in by_name and not by_name[n]['compiled']) + sorted(external)
+            row['blocking_callees'] = blockers
+        for callee in blockers: groups[callee].add(row['function'])
+        for symbol in symbols:
+            if symbol not in by_name or not by_name[symbol]['compiled']: groups[symbol].add(row['function'])
+    return [dict(callee=name, functions=len(callers), examples=sorted(callers)[:3],
+                 state='not compiled' if name in by_name else 'unavailable body or binding',
+                 compiler_cause=by_name[name].get('compiler_cause') if name in by_name else None,
+                 owner=owner(by_name[name].get('compiler_cause',''),[]) if name in by_name else 'SC')
+            for name,callers in sorted(groups.items(),key=lambda x:(-len(x[1]),x[0]))]
+
+
 def idiom_label(name):
     labels = {'kernel_field_write':'field write','kernel_global_write':'global write',
               'loop_no_static_bound':'unknown loop bound','pointer_traversal_candidate':'pointer walk',
@@ -126,21 +196,37 @@ def idiom_label(name):
 
 def publish(run, rows, inventory, limit, auxiliary=()):
     run = run.resolve()
+    prior_report = None
+    if (run/'summary.json.gz').exists():
+        with gzip.open(run/'summary.json.gz','rt') as stream: prior_report = json.load(stream)
     candidates = idioms(); graph = {r['function']: r for r in inventory}
     if not auxiliary: auxiliary = recover_auxiliary(run, rows, inventory)
     refresh_failure_diagnostics(run, [*rows, *auxiliary])
+    enrich_compiler_failures(run, [*rows, *auxiliary])
+    dependencies = dependency_rank([*rows, *auxiliary], graph)
     complete = complete_functions([*rows, *auxiliary], graph) & {r['function'] for r in rows}
     groups = defaultdict(list)
     for row in rows:
         row['idiom_candidates'] = list(candidates.get(row['function'], ()))
         row['closure_complete'] = row['function'] in complete
-        if not row['admitted']: groups[(cause(row), tuple(row['idiom_candidates']))].append(row['function'])
-    clusters = [dict(cause=c, idioms=list(i), functions=len(n), examples=sorted(n)[:3], owner=owner(c,i))
-                for (c,i), n in sorted(groups.items(), key=lambda pair:(-len(pair[1]),pair[0]))]
+        row.setdefault('own_body_verdict', 'not_compiled' if not row['compiled'] else 'not_checked')
+        row['own_body_admitted'] = row['admitted']
+        if not row['admitted']: groups[cause(row)].append(row)
+    clusters = []
+    for normalized, members in sorted(groups.items(), key=lambda pair:(-len(pair[1]),pair[0])):
+        breakdown = Counter(tuple(r['idiom_candidates']) for r in members)
+        diagnostics = Counter(r.get('compiler_diagnostic',r.get('verifier_message','')) for r in members)
+        clusters.append(dict(cause=normalized, functions=len(members), owner=owner(normalized,[]),
+            examples=sorted(r['function'] for r in members)[:3],
+            idiom_breakdown=[dict(idioms=list(i),functions=n) for i,n in breakdown.most_common()],
+            diagnostic_breakdown=[dict(message=m,functions=n) for m,n in diagnostics.most_common()]))
     summary = dict(denominator=20965, measured=len(rows), compiled=sum(r['compiled'] for r in rows),
         admitted=sum(r['admitted'] for r in rows), closure_complete=len(complete),
-        statuses=dict(Counter(r['verification'] for r in rows)), clusters=clusters,
+        statuses=dict(Counter(r['verification'] for r in rows)), clusters=clusters, blocking_callees=dependencies,
         raw=str(run.relative_to(ROOT)), diagnostic=bool(limit))
+    summary['own_body_admitted'] = summary['admitted']
+    summary['measurement'] = 'per-subprogram'
+    summary['own_body_statuses'] = dict(Counter(r['own_body_verdict'] for r in rows))
     summary['shared_state_external'] = all(r.get('shared_state_external',False) for r in rows)
     summary['auxiliary'] = dict(measured=len(auxiliary), compiled=sum(r['compiled'] for r in auxiliary),
                                admitted=sum(r['admitted'] for r in auxiliary))
@@ -155,37 +241,57 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         old = previous[-1]
         summary['delta'] = {key:summary[key]-old[key] for key in ['compiled', 'admitted', 'closure_complete']}
         summary['previous'] = old['raw']
+    if prior_report and prior_report.get('measurement') != 'per-subprogram':
+        summary['attribution_delta'] = {key:summary[key]-prior_report[key]
+                                       for key in ['admitted','closure_complete']}
+    elif prior_report and 'attribution_delta' in prior_report:
+        summary['attribution_delta'] = {key:summary[key]-prior_report[key]+value
+                                       for key,value in prior_report['attribution_delta'].items()}
     with gzip.open(run/'summary.json.gz', 'wt') as stream: json.dump(summary, stream, indent=2)
     with gzip.open(run/'per-function.jsonl.gz', 'wt') as stream:
         for row in sorted(rows, key=lambda r:r['id']): stream.write(json.dumps(row, sort_keys=True)+'\n')
     header = '# Whole-image batch\n\n'
     if limit: header += f'**Diagnostic prefix only: {len(rows)} functions; full image unmeasured.**\n\n'
-    header += (f'Compiled **{summary["compiled"]}/20,965**; admitted **{summary["admitted"]}/20,965**; '
+    header += (f'Compiled **{summary["compiled"]}/20,965**; own-body admitted **{summary["admitted"]}/20,965**; '
         f'closure-complete **{summary["closure_complete"]}/20,965**. '
         'All-eBPF boot/BusyBox untested.\n\n')
     if 'delta' in summary: header += 'Delta from previous full run: '+', '.join(f'{k} {v:+d}' for k,v in summary['delta'].items())+'.\n\n'
+    if 'attribution_delta' in summary:
+        header += ('Saved-log attribution correction in this same run: '+', '.join(
+            f'{k} {v:+d}' for k,v in summary['attribution_delta'].items())+
+            '; no new compiler run.\n\n')
     if not summary['shared_state_external']:
         header += ('Baseline limitation: isolated mutable state was private during O2, which can fold reads and remove writes. '
                    'These counts describe that compiler output; the next full run preserves shared-state visibility.\n\n')
     elif previous and not previous[-1].get('shared_state_external',False) and not limit:
         header += 'The delta also includes the batch repair preserving shared-state visibility; it cannot be attributed to one owner rule.\n\n'
-    header += ('Canonical LLVM 18.1.3 IR and saved BTF; stock canonical Linux `2d3e88d9f` KVM image, verifier limits unchanged. '
-        'Every source body receives independent code generation; admission requires the stock success message for its named global root. Loads include actual compiled callees; '
-        'uncompiled/unavailable callees and open bindings are link failures, not verifier rejections. '
-        'The stock interface requires callee bodies, so prototype-only independent admission is unavailable. '
-        'The load test entry is never executed; globals use BTF entry typing, static helpers use caller context.\n\n')
-    header += '| Cause × M2 idiom candidates | Functions | Owner | Three examples |\n|---|---:|---|---|\n'
+    header += ('Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. '
+        'Own-body admission is the stock named global-function success, even when a later callee rejects the load. '
+        'Real callee bodies remain global, except compiler-kept static helpers checked in caller context. '
+        'Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. '
+        'Test entries are never executed.\n\n')
+    header += '| Normalized cause | Functions | Owner | Largest M2 candidate set (breakdown only) | Three examples |\n|---|---:|---|---|---|\n'
     for c in clusters[:20]:
-        label = (c['cause']+' × '+(', '.join(idiom_label(i) for i in c['idioms']) or 'none')).replace('|','/').replace('\n',' ')
-        header += f'| {label} | {c["functions"]} | {c["owner"]} | '+', '.join('`'+n+'`' for n in c['examples'])+' |\n'
-    header += (f'\nU effects; V types; P assembly; SC call bindings. Candidates are M2 observations, not diagnosed proofs. '
-        f'Closure-complete is the conjunction of current batch admissions over the recorded call graph; '
-        f'unavailable bodies and open indirect edges block it. Auxiliary assembly/dispatch bodies are measured separately '
-        f'and included in the conjunction. Raw: `{summary["raw"]}/per-function.jsonl.gz`, '
-        'compressed compiler logs, objects and KVM verifier logs.\n\n'
-        'Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores; reruns after compiler changes).\n')
+        label = c['cause'].replace('|','/').replace('\n',' ')
+        if 'x86 inline assembly' in label:
+            label += ' ('+', '.join(d['message']+': '+str(d['functions']) for d in c['diagnostic_breakdown'][:6])+')'
+        biggest = c['idiom_breakdown'][0]
+        names = [idiom_label(i) for i in biggest['idioms']]
+        idioms_text = ', '.join(names[:3]) + ('…' if len(names)>3 else '') or 'none'
+        header += f'| {label} | {c["functions"]} | {c["owner"]} | {idioms_text}: {biggest["functions"]} | '+', '.join('`'+n+'`' for n in c['examples'])+' |\n'
+    header += '\nBlocking callees ranked by compiled functions blocked (overlapping sets): '+ '; '.join(
+        '`'+d['callee']+'` '+str(d['functions'])+' ('+d['state']+', '+d['owner']+')' for d in dependencies[:5])+'.\n\n'
+    header += (f'U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. '
+        f'Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. '
+        f'Full cause, diagnostic, idiom and named-callee rankings: `{summary["raw"]}/summary.json.gz`; '
+        f'per-function table and subprogram verdicts alongside compressed compiler/KVM logs. '
+        'Completed runs discard load objects/units; only two full raw directories remain.\n\n'
+        'Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).\n')
     destination = run/'STATUS.md.gz' if limit else HERE/'STATUS.md'
     if limit:
         with gzip.open(destination, 'wt') as stream: stream.write(header)
     else: destination.write_text(header)
+    if not limit:
+        from retention import prune
+        prune(ROOT/'results')
     return summary

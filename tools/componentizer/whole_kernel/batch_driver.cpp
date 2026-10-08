@@ -45,6 +45,11 @@ int main(int argc, char **argv) {
   }
   auto *root = m->getFunction(Entry);
   if (!root || root->isDeclaration()) { errs() << "missing compiled root\n"; return 1; }
+  // Stock checks globals in instruction order and stops at the first failure.
+  // Put this root before its real callees so its independent body verdict is
+  // observable even when a later callee rejects the complete load. This only
+  // orders LLVM functions; every callee body and prototype remain unchanged.
+  m->getFunctionList().splice(m->getFunctionList().begin(), m->getFunctionList(), root->getIterator());
   ebpfos::BTF btf(Btf.c_str());
   if (!btf.data) { errs() << btf.error; return 1; }
   auto records = btf.find(BTF_KIND_FUNC, Entry);

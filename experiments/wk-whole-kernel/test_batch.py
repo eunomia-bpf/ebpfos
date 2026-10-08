@@ -14,9 +14,109 @@ import unittest
 from report import complete_functions, recover_auxiliary, refresh_failure_diagnostics, cause, owner
 from run import verifier_failure, classify, global_root_verified, apply_verdict, decode_results
 import run
+from subprograms import verdicts, collect_evidence
+from retention import prune
+from report import compiler_cause, dependency_rank
 
 
 class Results(unittest.TestCase):
+    def test_silent_store_rejection_is_not_verifier_limit_or_prior_warning(self):
+        # Recorded amd_put_event_constraints_f17h, 248.verifier.
+        raw = """Validating source() func#1...
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+10: (61) r2 = *(u32 *)(r1 +6704)
+11: (04) w2 += -1
+12: (63) *(u32 *)(r1 +6704) = r2
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1
+"""
+        message,pc=verifier_failure(raw)
+        self.assertEqual(pc,12)
+        self.assertEqual(classify(message),'no_diagnostic_store')
+        row=dict(function='source',id=0,compiled=True)
+        apply_verdict(row,dict(rc=-13),raw,'libbpf: prog: BPF program load failed')
+        self.assertEqual(row['verifier_message'],'')
+        self.assertEqual(row['verifier_class'],'no_diagnostic_store')
+        self.assertEqual(owner(cause(row),[]),'U')
+        raw="Validating source() func#1...\n14: (79) r2 = *(u64 *)(r2 +0)\naccess beyond struct device_attribute at off 48 size 8\nprocessed 12 insns (limit 1000000)\n"
+        message,pc=verifier_failure(raw)
+        self.assertEqual(message,'access beyond struct device_attribute at off 48 size 8')
+        self.assertEqual(pc,14)
+        self.assertEqual(classify(message),'memory_bounds')
+        for text, category in [('The sequence of 8193 jumps is too complex.','verifier_limit'),
+                               ('value -16 makes map_value pointer be out of bounds','offset_bounds'),
+                               ('At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem)','return_abi')]:
+            raw='4: (95) exit\n'+text+'\nprocessed 6 insns (limit 1000000)\n'
+            self.assertEqual(verifier_failure(raw),(text,4))
+            self.assertEqual(classify(text),category)
+
+    def test_global_caller_success_survives_failing_callee(self):
+        raw = """Validating caller() func#1...
+Func#1 ('caller') is safe for any args that match its prototype
+Validating callee() func#2...
+25: (79) r0 = *(u64 *)(r1 +8)
+R1 invalid access to memory, mem_size=8 off=8 size=8
+processed 12 insns (limit 1000000)
+"""
+        row = dict(id=0,function='caller',compiled=True)
+        apply_verdict(row,dict(rc=-13),raw,'libbpf: prog: BPF program load failed')
+        self.assertTrue(row['admitted'])
+        self.assertEqual(row['own_body_verdict'],'admitted')
+        self.assertEqual(row['load_verification'],'verifier_failure')
+        self.assertEqual(row['failed_subprogram'],'callee')
+        other = dict(id=1,function='callee',compiled=True,admitted=False,subprogram_verdicts=[])
+        collect_evidence([row,other])
+        self.assertFalse(other['admitted'])
+        self.assertEqual(other['verifier_instruction'],25)
+        graph = dict(caller=dict(callees='callee',indirect=0),callee=dict(callees='',indirect=0))
+        self.assertEqual(complete_functions([row,other],graph),set())
+        unchecked = dict(id=2,function='later',compiled=True)
+        apply_verdict(unchecked,dict(rc=-13),raw,'libbpf: prog: BPF program load failed')
+        self.assertEqual(unchecked['own_body_verdict'],'not_checked')
+        self.assertEqual(unchecked['verification'],'not_checked')
+
+    def test_assembly_pool_and_opcode_owner(self):
+        row = dict(compiled=False,compiler_stage='codegen')
+        for text in ["error: invalid register/token name", "error: constraint '{@cce}'",
+                     "error: couldn't allocate output register for constraint '{ax}'"]:
+            normalized, _ = compiler_cause(row,text)
+            self.assertEqual(normalized,'codegen: x86 inline assembly reached BPF backend')
+            self.assertEqual(owner(normalized,[]),'P')
+        normalized, _ = compiler_cause(row,'LLVM ERROR: unimplemented opcode')
+        self.assertEqual(normalized,'codegen: unimplemented opcode')
+        self.assertEqual(owner(normalized,[]),'U')
+        self.assertEqual(owner('unresolved_indirect_call: unknown opcode 8d',[]),'SC')
+        row=dict(compiled=True,verification='not_checked',verifier_class='load_entry',
+                 load_verifier_class='unresolved_indirect_call',load_verifier_message='unknown opcode 8d')
+        self.assertEqual(cause(row),'unresolved_indirect_call: CALLX opcode 8d')
+        self.assertEqual(owner(cause(row),[]),'SC')
+
+    def test_named_uncompiled_callee_ranking(self):
+        rows = [dict(function=n,compiled=True,admitted=False,blocking_callees=['bad'],
+                     load_verifier_message="libbpf: failed to find BTF for extern 'bad'") for n in ['a','b']]
+        rows += [dict(function='bad',compiled=False,admitted=False,compiler_cause='codegen: unimplemented opcode')]
+        ranked = dependency_rank(rows,{})
+        self.assertEqual(ranked[0]['callee'],'bad')
+        self.assertEqual(ranked[0]['functions'],2)
+        self.assertEqual(ranked[0]['owner'],'U')
+        self.assertEqual(rows[0]['unresolved_load_symbols'],['bad'])
+
+    def test_retention_keeps_two_full_raw_runs_and_active_units(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for stamp in ['000001','000002','000003','000004']:
+                folder=root/('wk-20261008T'+stamp+'Z');folder.mkdir()
+                for artifact in ['units','objects','load-objects']:(folder/artifact).mkdir()
+                if stamp=='000004':continue
+                with gzip.open(folder/'summary.json.gz','wt') as f:json.dump(dict(diagnostic=False),f)
+                with gzip.open(folder/'per-function.jsonl.gz','wt') as f:f.write('{}\n')
+            prune(root)
+            self.assertFalse((root/'wk-20261008T000001Z').exists())
+            self.assertTrue((root/'wk-history/wk-20261008T000001Z.tar.gz').exists())
+            for stamp in ['000002','000003']:
+                self.assertTrue((root/('wk-20261008T'+stamp+'Z')/'per-function.jsonl.gz').exists())
+                self.assertFalse((root/('wk-20261008T'+stamp+'Z')/'units').exists())
+            self.assertTrue((root/'wk-20261008T000004Z/units').exists())
+
     def test_poweroff_console_interleaving_is_transport_only(self):
         data = gzip.compress(b'actual recorded loader output')
         encoded = base64.b64encode(data).decode()
@@ -232,7 +332,17 @@ __attribute__((noinline,visibility("hidden"))) long wk_hidden(long n) { return w
         '--btf',run.CANONICAL/'vmlinux.btf','--out',hidden/'driver.bc'],check=True)
     subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',hidden/'driver.bc','-o',hidden/'test.o'],check=True)
     run.packed(out/'load-objects/4.o.gz',(hidden/'test.o').read_bytes())
-    measured = run.guest(build,out,[0,1,2,3,4],999,4)
+    pair = work/'pair'; pair.mkdir(exist_ok=True)
+    (pair/'source.c').write_text('''__attribute__((noinline)) long wk_failing_callee(long n) { return *(volatile long *)n; }
+__attribute__((noinline)) long wk_passing_caller(long n) { return wk_failing_callee(n) + 1; }
+''')
+    subprocess.run(['clang-18','-g','-O1','-emit-llvm','-c',pair/'source.c','-o',pair/'source.bc'],check=True)
+    subprocess.run([build/'driver','--input',pair/'source.bc','--entry','wk_passing_caller',
+        '--btf',run.CANONICAL/'vmlinux.btf','--out',pair/'driver.bc'],check=True)
+    stage, text, obj = run.lower(build,pair/'driver.bc',pair,out/'compile/5')
+    assert obj, (stage,text)
+    run.packed(out/'load-objects/5.o.gz',obj.read_bytes())
+    measured = run.guest(build,out,[0,1,2,3,4,5],999,4)
     assert measured[0]['rc'] == 0 and measured[0]['global_functions'] > 1, measured[0]
     assert measured[1]['rc'] != 0 and 'invalid' in measured[1]['verifier_log'], measured[1]
     assert measured[2]['rc'] != 0 and 'wk_missing_source' in measured[2]['libbpf_log'], measured[2]
@@ -244,8 +354,21 @@ __attribute__((noinline,visibility("hidden"))) long wk_hidden(long n) { return w
     apply_verdict(verdict, {k:v for k,v in measured[4].items() if not k.endswith('_log')},
         measured[4]['verifier_log'],measured[4]['libbpf_log'])
     assert not verdict['admitted'] and verdict['verification'] == 'not_global', verdict
+    caller = dict(id=5,function='wk_passing_caller',compiled=True)
+    apply_verdict(caller,{k:v for k,v in measured[5].items() if not k.endswith('_log')},
+                  measured[5]['verifier_log'],measured[5]['libbpf_log'])
+    assert measured[5]['rc'] != 0 and caller['admitted'], (caller,measured[5])
+    assert caller['failed_subprogram'] == 'wk_failing_callee', caller
+    callee = dict(id=6,function='wk_failing_callee',compiled=True,admitted=False)
+    evidence = collect_evidence([caller,callee])
+    assert not callee['admitted'] and callee['own_body_verdict'] == 'rejected', callee
+    assert callee['verifier_class'] == 'pointer_provenance', callee
+    graph = dict(wk_passing_caller=dict(callees='wk_failing_callee',indirect=0),
+                 wk_failing_callee=dict(callees='',indirect=0))
+    assert not complete_functions([caller,callee],graph)
+    run.packed(out/'pair-verdicts.json.gz',json.dumps(dict(caller=caller,callee=callee,evidence=evidence)).encode())
     run.packed(out/'controls.json.gz',json.dumps(measured).encode())
-    print('Canonical KVM controls: global admission, pointee bounds rejection, unresolved callee rejection, pure void export retained through O2, static root withheld despite successful load and other globals.')
+    print('Canonical KVM controls: global admission, bounds rejection, unresolved callee rejection, pure void retained, hidden root withheld, caller admitted despite failing real global callee; closure withheld.')
 
 
 if __name__ == '__main__':

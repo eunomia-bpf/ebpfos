@@ -245,6 +245,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs):
             row['verification'] = 'not_compiled'; return
         members, externals, indirect = reachable(row['function'], graph)
         missing = sorted(n for n in members if not rows[ids[n]]['compiled'])
+        row['blocking_callees'] = missing + sorted(externals)
         if missing or externals or indirect:
             row['closure_blocker'] = 'uncompiled_callee' if missing else 'unavailable_body' if externals else 'unresolved_indirect_call'
         folder = out/str(index); folder.mkdir(exist_ok=True)
@@ -406,18 +407,22 @@ def apply_verdict(row, measured, raw, libbpf):
         failure, instruction = verifier_failure(raw or libbpf)
         row.update(verification='verifier_failure' if program_rejected else 'btf_failure' if raw else 'libbpf_failure',
                    verifier_message=failure, verifier_instruction=instruction, verifier_class=classify(failure))
+    from subprograms import own_verdict
+    own_verdict(row, raw, verifier_failure, classify)
 
 
 def classify(text):
+    if text.startswith('no terminating verifier diagnostic'):
+        return 'no_diagnostic_store' if 'memory store' in text else 'no_diagnostic'
     if re.search(r'^libbpf:.*(?:find BTF for extern|bad .*relo|undefined symbol|failed to resolve)',text,re.I):
         return 'unresolved_symbol'
     if re.search(r'unknown opcode (?:0x)?8d\b',text,re.I): return 'unresolved_indirect_call'
     for pattern, category in [
-        ('invalid mem access|pointer arithmetic.*prohibited|bitwise operator.*pointer prohibited', 'pointer_provenance'), ('invalid access to', 'memory_bounds'),
-        ('unbounded|min value is negative|max value is outside', 'offset_bounds'),
+        ('invalid mem access|pointer arithmetic.*prohibited|bitwise operator.*pointer prohibited', 'pointer_provenance'), ('invalid access to|access beyond', 'memory_bounds'),
+        ('unbounded|min value is negative|max value is outside|out of bounds', 'offset_bounds'),
         ('infinite loop|back-edge|loop is not bounded', 'loop_bound'),
-        ('too large|too many|complexity|processed.*limit', 'verifier_limit'),
-        ('return value not void or scalar', 'return_abi'),
+        ('too large|too many|too complex|complexity|processed.*limit', 'verifier_limit'),
+        ('return value not void or scalar|At subprogram exit.*not a scalar', 'return_abi'),
         ('arg#|argument|prototype|return type|btf.*func', 'btf_prototype'),
         ('unreleased|reference|ref_obj', 'ownership'), ('lock', 'lock_state'),
         ('subprog|call stack|call depth|recursive', 'call_structure'),
@@ -437,9 +442,9 @@ def verifier_failure(text):
     # continue verification. Static-call argument tags do this too. A later
     # instruction proves that such a diagnostic did not terminate the load.
     last_instruction_line = instruction_lines[-1][0] if instruction_lines else -1
-    pattern = re.compile(r"invalid mem access|invalid access to|type=.*expected=|invalid bpf_context|"
+    pattern = re.compile(r"invalid mem access|invalid access to|access beyond|type=.*expected=|invalid bpf_context|"
         r"not allowed|prohibited|unsupported|unreleased reference|infinite loop|back-edge|"
-        r"too (?:many|large)|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
+        r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
         r"return value not void or scalar|invalid|cannot", re.I)
@@ -449,10 +454,15 @@ def verifier_failure(text):
         if pattern.search(line) and not re.match(r'^\s*\d+:', line):
             candidates.append((n, line.strip()))
     terminating = [(n, line) for n, line in candidates if n > last_instruction_line]
-    if terminating or candidates:
-        n, failure = (terminating or candidates)[0]
+    if terminating:
+        n, failure = terminating[0]
         preceding = [pc for line, pc in instruction_lines if line < n]
         return failure, preceding[-1] if preceding else None
+    if instruction_lines:
+        n, pc = instruction_lines[-1]
+        opcode = re.match(r'^\s*\d+: \(([0-9a-f]+)\)',lines[n])
+        kind = 'memory store' if opcode and int(opcode[1],16) & 7 in {2,3} else 'instruction'
+        return 'no terminating verifier diagnostic (last instruction: '+kind+')', pc
     return message(text), None
 
 
@@ -544,6 +554,9 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     auxiliary = [r for r in rows.values() if r['function'] not in original_names]
     publish(run, final, inventory, args.limit, auxiliary)
     if not args.limit and (args.watch or args.publish): publish_status(run)
+    if not args.limit:
+        from retention import prune
+        for path in prune(ROOT/'results'): print(f'removed completed batch artifact {path}', flush=True)
     print(f'complete {run}', flush=True)
     shutil.rmtree(build)
     return key
