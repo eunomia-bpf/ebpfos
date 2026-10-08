@@ -91,7 +91,7 @@ word declared_view(const struct member *p) { return p->value; }
              '-passes=ebpfos-btf-call-types,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'typed.bc'], env))
     second = json.loads(run('repeat', [*lower, a.out / 'typed.bc', '-o', a.out / 'twice.bc'], env))
-    assert first['call_parameters'] == 17 and first['unused_pointer_operands'] == 0, first
+    assert first['call_parameters'] == 18 and first['unused_pointer_operands'] == 0, first
     assert second['call_parameters'] == 0 and second['unused_pointer_operands'] == 0, second
     assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
     run('unchanged-bodies', ['llvm-diff-18', a.out / 'source.bc', a.out / 'typed.bc'])
@@ -134,8 +134,9 @@ word declared_view(const struct member *p) { return p->value; }
                  'tagged', 'explicit_contract', 'record_contract', 'unknown_forward'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
     assert (functions['volatile_rmw'][0], 'arg:nonnull', 0) in tags  # Existing writable-scalar rule.
+    assert (functions['atomic_rmw'][0], 'arg:nonnull', 0) in tags  # Complete source scalar field, without native identity.
     assert not any(t['name']=='arg:trusted' for t in types.values() if t['kind']==17)
-    assert {t['target'] for t in types.values() if t['kind']==17 and t['name']=='arg:nonnull'} == {functions['volatile_rmw'][0]}
+    assert {t['target'] for t in types.values() if t['kind']==17 and t['name']=='arg:nonnull'} == {functions['volatile_rmw'][0],functions['atomic_rmw'][0]}
     before = sections((a.out / 'before.o').read_bytes())[1]
     after = sections((a.out / 'after.o').read_bytes())[1]
     assert all(data == after[name][1] for name, (header, data) in before.items() if header[2] & 4)

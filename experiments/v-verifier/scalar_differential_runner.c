@@ -14,6 +14,13 @@ extern int __v_scalar_driver(void *);
 #endif
 struct input { uint64_t argument[5], result; };
 static uint64_t edge(unsigned n) {
+  // Retain the original small/width-boundary corpus and exercise intermediate
+  // magnitudes, including adjacent values around each power of two.
+  if (n >= 64) {
+    unsigned step = n - 64;
+    uint64_t power = UINT64_C(1) << (10 + step / 3);
+    return power + step % 3 - 1;
+  }
   static const uint64_t special[32] = {
     32, 63, 64, 65, 126, 127, 128, 129, 255, 256, 257, 512,
     1023, 32767, 32768, 65535, 65536, 65537, 0x7fffffff, 0x80000000,
@@ -66,8 +73,8 @@ int main(int argc, char **argv) {
   for (unsigned seed = 0; seed < count; ++seed) {
     struct input input = {};
     input.argument[0] = first_min + seed % (first_max - first_min + 1);
-    input.argument[1] = edge((seed / (first_max - first_min + 1)) & 63);
-    for (unsigned arg = 2; arg < 5; ++arg) input.argument[arg] = edge((seed + 13 * arg) & 63);
+    input.argument[1] = edge((seed / (first_max - first_min + 1)) & 127);
+    for (unsigned arg = 2; arg < 5; ++arg) input.argument[arg] = edge((seed + 13 * arg) & 127);
 #ifdef NATIVE_ORACLE
     if (__v_scalar_driver(&input)) return 1;
 #else

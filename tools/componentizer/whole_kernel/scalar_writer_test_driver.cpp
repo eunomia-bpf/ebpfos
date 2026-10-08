@@ -134,7 +134,6 @@ static std::optional<WriterView> writerView(Argument &argument) {
       append(view.fields,field);if(write)append(view.writes,field);
     }
   }
-  if(view.writes.empty())return std::nullopt;
   // Use physical field order on both sides. LLVM user iteration order can
   // change during lowering and must not permute inputs and observations.
   auto physicalOrder=[](WriterField a,WriterField b) {
@@ -157,14 +156,14 @@ int main(int argc,char **argv) {
   if(!resultType->isVoidTy() &&
       (!resultType->isIntegerTy() || resultType->getIntegerBitWidth()>64))return 2;
   DenseMap<unsigned,WriterView> views;
-  unsigned outputs=0;
+  unsigned outputs=0,writes=0;
   for(Argument &arg:original->args()) {
     if(arg.getType()->isIntegerTy(32) || arg.getType()->isIntegerTy(64))continue;
     if(!arg.getType()->isPointerTy() || arg.getType()->getPointerAddressSpace())return 2;
     auto view=writerView(arg);if(!view) {errs()<<"unsupported writer view: "<<arg<<'\n';return 2;}
-    outputs+=view->fields.size();views.try_emplace(arg.getArgNo(),std::move(*view));
+    outputs+=view->fields.size();writes+=view->writes.size();views.try_emplace(arg.getArgNo(),std::move(*view));
   }
-  if(!outputs || outputs>5) {errs()<<"writer test requires one to five exact scalar outputs\n";return 2;}
+  if(!writes || !outputs || outputs>5) {errs()<<"writer test requires one to five exact scalar fields and a write\n";return 2;}
   for(Instruction &i:instructions(original))if(auto *call=dyn_cast<CallBase>(&i))
     if(!call->getCalledFunction() || !call->getCalledFunction()->isIntrinsic()) {
       errs()<<"writer diagnostic requires a real leaf: "<<i<<'\n';return 2;

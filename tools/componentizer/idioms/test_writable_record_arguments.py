@@ -13,6 +13,8 @@ struct flags { unsigned value:3; };
 struct scalar_union { union { word word; unsigned char bytes[8]; } value; };
 struct pointer_union { union { word word; void *pointer; } value; };
 struct float_union { union { unsigned word; float fraction; } value; };
+struct __attribute__((btf_decl_tag("owner"))) owned_record { unsigned value; };
+struct member_tag { unsigned value __attribute__((btf_decl_tag("owner"))); };
 struct record *saved;
 extern void other(struct record *);
 unsigned writer(struct record *p, unsigned n) { p->values[1]+=n; return p->values[1]; }
@@ -41,6 +43,10 @@ word union_word(struct scalar_union *p, word value) { p->value.word=value; retur
 unsigned union_byte(struct scalar_union *p, unsigned value) { p->value.bytes[1]=value; return p->value.bytes[1]; }
 void hidden_pointer(struct pointer_union *p) { p->value.word=1; }
 void hidden_float(struct float_union *p) { p->value.word=1; }
+void const_record(const struct record *p) { ((struct record *)p)->values[0]=1; }
+void owned_writer(struct owned_record *p) { p->value=1; }
+void annotated_member(struct member_tag *p) { p->value=1; }
+void crossed_fields(struct record *p) { *(word *)&p->values[0]=1; }
 '''
 def main():
  p=argparse.ArgumentParser(__doc__);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
@@ -71,11 +77,34 @@ def main():
   assert all(data==after[section][1] for section,(header,data) in before.items() if header[2]&4)
  run('instructions',['llvm-diff-18',a.out/'source.bc',a.out/'typed.bc'])
  assert sections((a.out/'typed.o').read_bytes())[1]['.BTF'][1]==sections((a.out/'twice.o').read_bytes())[1]['.BTF'][1]
+ # A generic memory ABI needs the source byte layout, not a matching native
+ # record. Keep pointer representations and all ambiguous views excluded.
+ (a.out/'unrelated.c').write_text('unsigned long unrelated(unsigned long n){return n;}\n')
+ run('unrelated-image',[*common,'-c',a.out/'unrelated.c','-o',a.out/'unrelated.o'])
+ source_env=dict(os.environ,EBPFOS_TYPE_BTF=str((a.out/'unrelated.o').resolve()))
+ run('source-layout',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
+     '-passes=ebpfos-btf-types,verify',a.out/'source.bc','-o',a.out/'source-layout.bc'],source_env)
+ run('source-layout-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'source-layout.bc','-o',a.out/'source-layout.o'])
+ source_types=btf_types(a.out/'source-layout.o');source_functions={t['name']:i for i,t in source_types.items() if t['kind']==12}
+ source_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in source_types.values() if t['kind']==17}
+ source_accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte')
+ for name in source_accepted:assert (source_functions[name],'arg:nonnull',0) in source_tags,name
+ for name in (*excluded,'pointer_read','pointer_null_test','pointer_clear','pointer_word_clear',
+              'const_record','owned_writer','annotated_member','crossed_fields'):
+  assert (source_functions[name],'arg:nonnull',0) not in source_tags,name
+ run('source-layout-repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
+     '-passes=ebpfos-btf-types,verify',a.out/'source-layout.bc','-o',a.out/'source-layout-twice.bc'],source_env)
+ run('source-layout-repeat-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
+     a.out/'source-layout-twice.bc','-o',a.out/'source-layout-twice.o'])
+ assert sections((a.out/'source-layout.o').read_bytes())[1]['.BTF'][1]==sections((a.out/'source-layout-twice.o').read_bytes())[1]['.BTF'][1]
+ run('source-layout-instructions',['llvm-diff-18',a.out/'source.bc',a.out/'source-layout.bc'])
+ source_sections=sections((a.out/'source-layout.o').read_bytes())[1]
+ assert all(data==source_sections[section][1] for section,(header,data) in before.items() if header[2]&4)
  # LLVM attributes/IR behavior remain exactly those of the Linux producer.
  ir=run('ir',['llvm-dis-18',a.out/'typed.bc','-o','-'])
  assert 'null_pointer_is_valid' in ir
  for line in ir.splitlines():
   if line.startswith('define ') and '@writer(' in line:assert 'nonnull' not in line,line
- summary=dict(writer_contracts=len(accepted),exclusions=len(excluded),source_instructions_and_executable_bytes_unchanged=True,source_null_pointer_semantics_unchanged=True,idempotent=True,stock_admission_claim=False)
+ summary=dict(writer_contracts=len(accepted),source_layout_contracts=len(source_accepted),exclusions=len(excluded),source_instructions_and_executable_bytes_unchanged=True,source_null_pointer_semantics_unchanged=True,idempotent=True,stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

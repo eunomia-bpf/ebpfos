@@ -87,8 +87,9 @@ inline bool pointerRecordSpan(const BTF &image, unsigned id, uint64_t offset,
   return false;
 }
 
-inline bool boundedRecordWriter(llvm::Argument &argument, const BTF &image,
-                                unsigned record) {
+template<class ScalarSpan,class PointerSpan>
+inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarSpan,
+                                    PointerSpan pointerSpan) {
   using namespace llvm;
   if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()) return false;
   const auto &layout = argument.getParent()->getParent()->getDataLayout();
@@ -134,15 +135,21 @@ inline bool boundedRecordWriter(llvm::Argument &argument, const BTF &image,
       // transferred by this ABI. Caller reference obligations remain live,
       // independently of erasing an address representation from this storage.
       bool nullSlot = store && !store->isAtomic() && constant && constant->isNullValue() &&
-          pointerRecordSpan(image, record, offset, bytes.getFixedValue());
+          pointerSpan(offset, bytes.getFixedValue());
       if (scalar->isPointerTy()) {
         auto *load = dyn_cast<LoadInst>(user);
         if (!nullSlot && (!load || load->isAtomic() || !numericPointerRead(*load) ||
-            !pointerRecordSpan(image, record, offset, bytes.getFixedValue()))) return false;
-      } else if (!nullSlot && !scalarRecordSpan(image, record, offset, bytes.getFixedValue())) return false;
+            !pointerSpan(offset, bytes.getFixedValue()))) return false;
+      } else if (!nullSlot && !scalarSpan(offset, bytes.getFixedValue())) return false;
       writes |= write;
     }
   }
   return writes;
+}
+inline bool boundedRecordWriter(llvm::Argument &argument, const BTF &image,
+                                unsigned record) {
+  return boundedRecordWriterView(argument,
+      [&](uint64_t offset,uint64_t bytes) {return scalarRecordSpan(image,record,offset,bytes);},
+      [&](uint64_t offset,uint64_t bytes) {return pointerRecordSpan(image,record,offset,bytes);});
 }
 } // namespace ebpfos

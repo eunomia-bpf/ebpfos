@@ -7,6 +7,7 @@
 #include "idioms/readonly_record_views.h"
 #include "idioms/numeric_address_uses.h"
 #include "idioms/writable_record_arguments.h"
+#include "idioms/writable_source_record_arguments.h"
 #include "idioms/writable_scalar_arguments.h"
 #include "plan/koperation_result.h"
 #include "llvm/ADT/DenseMap.h"
@@ -1215,6 +1216,11 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
             writableRecord=true;
           }
         }
+        // Complete C scalar fields need a generic writable byte extent, not
+        // native kernel type identity. Preserve the original source record
+        // and instructions when the native graph is unavailable or differs.
+        if(!writableRecord && variable->getType()==source && variable->getAnnotations().empty())
+          writableRecord=ebpfos::writableSourceRecordArgument(*function.getArg(index-1),source);
         // LLVM nonnull is a producer contract, including the whole-image
         // all-callsite inference for private interfaces. Carry it to stock
         // generic memory arguments only when their source extent is complete.
@@ -1241,7 +1247,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
             variable->getAnnotations().empty();
         if (auto *description=dyn_cast_or_null<DICompositeType>(extent))
           nonnull &= !description->isForwardDecl();
-        if (!unobserved && !readonlyMemory && !nativeRecord && !nonnull && !writableScalar) {retained.push_back(node);continue;}
+        if (!unobserved && !readonlyMemory && !nativeRecord && !nonnull && !writableScalar && !writableRecord) {retained.push_back(node);continue;}
         SmallVector<Metadata *,4> annotations;
         bool existing=false;
         if (auto *array=dyn_cast_or_null<MDNode>(variable->getRawAnnotations()))
