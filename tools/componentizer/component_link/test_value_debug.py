@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Register descriptions for C integer wrappers; WK owns admission counts."""
 import argparse
+import csv
 import json
+import re
 from pathlib import Path
 import subprocess
 
@@ -11,6 +13,7 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     for name in ('plugin', 'packet_plugin', 'linker', 'out'):
         parser.add_argument('--' + name.replace('_', '-'), type=Path, required=True)
+    parser.add_argument('--units', type=Path)
     a = parser.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
@@ -21,7 +24,8 @@ def main():
         commands.append({'label': label, 'argv': argv, 'rc': result.returncode})
         (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         if failure:
-            assert result.returncode and 'component unit source type mismatch: shared' in result.stderr
+            symbol = failure if isinstance(failure, str) else 'shared'
+            assert result.returncode and ('component unit source type mismatch: ' + symbol) in result.stderr
         else:
             result.check_returncode()
         return result.stdout
@@ -54,7 +58,7 @@ u64 bitfield(struct bitfield x) { return x.value; }
     assert 'arg:trusted' not in after and 'arg:nonnull' not in after
     # The transformation changes descriptions only, never function types,
     # arithmetic, loads or stores. Debug-variable bindings can be remapped.
-    instructions = lambda text: [line.split('!dbg')[0].rstrip(', ') for line in text.splitlines()
+    instructions = lambda text: [re.sub(r'[, ]+![\w.-]+ !\d+', '', line).rstrip(', ') for line in text.splitlines()
         if (line.startswith('define ') or line.startswith('  ')) and '@llvm.dbg.' not in line]
     assert instructions(before) == instructions(after)
     run('repeat', [*lower, a.out / 'fixed.bc', '-o', a.out / 'twice.bc'])
@@ -87,7 +91,86 @@ u64 bitfield(struct bitfield x) { return x.value; }
         run(name + '-link', [a.linker.resolve(), '--members', (a.out / 'members').resolve(),
             '--units', (a.out / 'units.tsv').resolve(), '--out', (a.out / (name + '-linked.bc')).resolve(),
             '--graph', (a.out / (name + '-graph.tsv')).resolve()], failure=name == 'mismatch')
-    summary = {'integer_wrapper_register_types': True, 'nested_wrapper': True,
+    # A source record contributes two real register values, not one opaque
+    # record formal. The exact pointer field retains its source pointee type.
+    fragment = a.out / 'fragment-control.c'
+    fragment.write_text('''typedef unsigned long long u64;
+struct view { const u64 *pointer; u64 bias; };
+struct input { u64 argument[5], result; };
+__attribute__((noinline))
+u64 six_with_record(struct view v, u64 a, u64 b, u64 c, u64 d) {
+  if (!v.pointer) return v.bias + a;
+  return *v.pointer*17 + v.bias*31 + a*37 + b*67 + c*127 + d*8191;
+}
+__attribute__((section("syscall"), noinline))
+int __v_scalar_driver(struct input *p) {
+  u64 value = p->argument[2] ^ p->argument[4];
+  volatile u64 *words = p->argument;
+  if (words[0] & 8) {
+    struct view v = {&value, words[1]};
+    p->result = six_with_record(v, words[0], words[2], words[3], words[4]);
+  } else {
+    struct view v = {0, words[1]};
+    p->result = six_with_record(v, words[0], words[2], words[3], words[4]);
+  }
+  return 0;
+}
+char __v_license[] __attribute__((section("license"), used)) = "GPL";
+''')
+    run('fragment-source', ['clang-18', '-O2', '-g', '-fno-delete-null-pointer-checks',
+        '-emit-llvm', '-c', fragment, '-o', a.out / 'fragment-source.bc'])
+    original = run('fragment-original-ir', ['llvm-dis-18', a.out / 'fragment-source.bc', '-o', '-'])
+    assert 'DW_OP_LLVM_fragment, 0, 64' in original and 'DW_OP_LLVM_fragment, 64, 64' in original
+    run('fragment-lower', [*lower, a.out / 'fragment-source.bc', '-o', a.out / 'fragment-fixed.bc'])
+    revised = run('fragment-revised-ir', ['llvm-dis-18', a.out / 'fragment-fixed.bc', '-o', '-'])
+    assert 'fragment_value_abi six_with_record arguments=6' in (a.out / 'fragment-lower.log').read_text()
+    assert 'ebpfos_field_arg1' in revised and 'ebpfos.source.value-abi' in revised
+    assert instructions(original) == instructions(revised)
+    run('fragment-pack', [*packet, a.out / 'fragment-fixed.bc', '-o', a.out / 'fragment-packed.bc'])
+    run('fragment-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+        a.out / 'fragment-packed.bc', '-o', a.out / 'fragment.o'])
+    run('fragment-repeat', [*lower, a.out / 'fragment-fixed.bc', '-o', a.out / 'fragment-twice.bc'])
+    assert (a.out / 'fragment-fixed.bc').read_bytes() == (a.out / 'fragment-twice.bc').read_bytes()
+    # The observed failures include fragments that overlap, cut through a
+    # field, leave a field unbound, or assert a different source field type.
+    for name, text in [
+        ('overlap', original.replace('DW_OP_LLVM_fragment, 64, 64', 'DW_OP_LLVM_fragment, 0, 64')),
+        ('partial', original.replace('DW_OP_LLVM_fragment, 64, 64', 'DW_OP_LLVM_fragment, 64, 32')),
+        ('missing', original.replace('metadata i64 %1,', 'metadata i64 undef,')),
+        ('union', original.replace('tag: DW_TAG_structure_type, name: "view"', 'tag: DW_TAG_union_type, name: "view"')),
+        ('padding', original.replace('DW_OP_LLVM_fragment, 64, 64', 'DW_OP_LLVM_fragment, 96, 64')),
+        ('bitfield', re.sub(r'(!DIDerivedType\(tag: DW_TAG_member, name: "bias"[^\n]*)(\))', r'\1, flags: DIFlagBitField\2', original)),
+        ('annotated', re.sub(r'(!DILocalVariable\(name: "v", arg: 1[^\n]*)(\))', r'\1, annotations: !9999\2', original) + '\n!9999 = !{!9998}\n!9998 = !{!"btf_decl_tag", !"arg:trusted"}\n'),
+    ]:
+        source = a.out / ('fragment-' + name + '.ll'); source.write_text(text)
+        run('fragment-' + name, [*lower, source, '-o', a.out / ('fragment-' + name + '.bc')])
+        assert 'fragment_value_abi six_with_record' not in (a.out / ('fragment-' + name + '.log')).read_text()
+    if a.units:
+        run('fragment-prepare', [a.units.resolve(), '--input', a.out / 'fragment-source.bc',
+            '--out', a.out / 'fragment-prepared', '--prepare'])
+        run('fragment-extract', [a.units.resolve(), '--input', a.out / 'fragment-prepared/linked.bc',
+            '--out', a.out / 'fragment-units'])
+        rows = list(csv.DictReader((a.out / 'fragment-units/functions-0.tsv').open(), delimiter='\t'))
+        ids = {row['function']: row['id'] for row in rows}
+        (a.out / 'fragment-members').write_text('__v_scalar_driver\nsix_with_record\n')
+        for name in ('__v_scalar_driver', 'six_with_record'):
+            unit = a.out / 'fragment-units' / (ids[name] + '.bc')
+            run('fragment-unit-' + name, [*lower, unit, '-o', a.out / (name + '-abi.bc')])
+            run('fragment-packed-' + name, [*packet, a.out / (name + '-abi.bc'), '-o', a.out / (name + '-packed.bc')])
+        callee = run('fragment-callee-ir', ['llvm-dis-18', a.out / 'six_with_record-packed.bc', '-o', '-'])
+        assert 'ebpfos.source.value-abi' in callee
+        for name in ('matching', 'mismatch'):
+            path = a.out / ('fragment-callee-' + name + '.ll')
+            path.write_text(callee if name == 'matching' else callee.replace('name: "pointer"', 'name: "other"'))
+            run('fragment-callee-' + name, ['opt-18', '-passes=verify', path, '-o', a.out / ('fragment-callee-' + name + '.bc')])
+            (a.out / 'fragment-units.tsv').write_text('function\tunit\n__v_scalar_driver\t__v_scalar_driver-packed.bc\nsix_with_record\tfragment-callee-' + name + '.bc\n')
+            argv = [a.linker.resolve(), '--members', (a.out / 'fragment-members').resolve(),
+                '--units', (a.out / 'fragment-units.tsv').resolve(), '--out', (a.out / ('fragment-linked-' + name + '.bc')).resolve(),
+                '--graph', (a.out / ('fragment-graph-' + name + '.tsv')).resolve()]
+            run('fragment-link-' + name, argv, failure='six_with_record' if name == 'mismatch' else False)
+    summary = {'fragment_source_fields': True, 'fragment_exclusions': 7,
+        'fragment_body_unchanged': True, 'fragment_linker_layout_check': bool(a.units),
+        'integer_wrapper_register_types': True, 'nested_wrapper': True,
         'return_and_argument_descriptions': True, 'body_unchanged': True,
         'pointer_union_padding_bitfield_exclusions': True, 'idempotent': True,
         'source_layout_preserved_through_argument_packing': True,

@@ -22,6 +22,8 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
     bool changed = false;
     for (Function &function : module) {
       changed |= component_link::normalizeIntegerWrapperABI(function);
+      if (Triple(module.getTargetTriple()).isBPF())
+        changed |= component_link::normalizeFragmentParameters(function);
       DISubprogram *scope = function.getSubprogram();
       if (function.isDeclaration() || !scope || !scope->getType()) continue;
       // Internalization changes the callable interface. BTF must describe

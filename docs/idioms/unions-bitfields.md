@@ -31,6 +31,14 @@ atomic ordering. This changes the stock memory argument contract, not field
 ownership or the source synchronization protocol. Verified callers supply the
 complete writable object; source layouts remain part of the linking ABI.
 
+Clang can pass a by-value source record as separate pointer and scalar
+registers. Exact debug fragments covering complete, non-overlapping source
+fields describe those physical inputs before extraction and scalar argument
+packing. The original record prototype remains part of component linking;
+pointer fields retain their source pointee types. Partial or overlapping
+fragments, unions, padding, bitfields and annotated or unidentified fields
+remain unresolved. This changes debug descriptions, not executable accesses.
+
 ## Compiler and runtime responsibilities
 
 C++ passes preserve alternative selection and distinguish raw bits from

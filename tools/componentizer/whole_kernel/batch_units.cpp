@@ -2,7 +2,7 @@
 // Bounded per-function extraction for the whole-image measurement.
 #include "../debug_linkage.h"
 #include "../component_link/callsite_contracts.h"
-#include "../component_link/parameter_debug.h"
+#include "../component_link/value_debug.h"
 #include "../static_calls/binding.h"
 #include "../idioms/percpu_sources.h"
 #include "../idioms/address_value_arguments.h"
@@ -50,7 +50,8 @@ public:
           copy->setSubprogram(DISubprogram::get(unit.getContext(), scope->getScope(),
               scope->getName(), scope->getLinkageName(), scope->getFile(), scope->getLine(),
               scope->getType(), scope->getScopeLine(), scope->getContainingType(),
-              scope->getVirtualIndex(), scope->getThisAdjustment(), scope->getFlags(),
+              scope->getVirtualIndex(), scope->getThisAdjustment(),
+              scope->getFlags() & ~DINode::FlagAllCallsDescribed,
               DISubprogram::SPFlagZero, nullptr, scope->getTemplateParams(),
               scope->getDeclaration(), nullptr, scope->getThrownTypes(), scope->getAnnotations(),
               scope->getTargetFuncName()));
@@ -100,10 +101,13 @@ int main(int argc, char **argv) {
   // per-function extraction exports roots and removes the private debug flag.
   // This changes debug descriptions only, not executable values or contracts.
   if (Prepare) {
-    unsigned projections = 0;
+    unsigned projections = 0, fragments = 0;
     for (Function &function : *source)
-      if (!function.isIntrinsic())
+      if (!function.isIntrinsic()) {
+        fragments += component_link::normalizeFragmentParameters(function);
         projections += component_link::normalizePrivateParameters(function);
+      }
+    errs() << "FRAGMENT_PARAMETER_PROJECTIONS functions=" << fragments << '\n';
     errs() << "PRIVATE_PARAMETER_PROJECTIONS functions=" << projections << '\n';
     errs() << "ADDRESS_VALUE_ABI arguments=" << ebpfos::lowerAddressValueArguments(*source, true) << '\n';
   }

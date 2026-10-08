@@ -50,6 +50,160 @@ inline llvm::DIType *integerWrapperValue(llvm::DIType *source, llvm::Type *value
       !enumeration->isForwardDecl() ? leaf : nullptr;
 }
 
+// Clang may split a by-value C record into ordinary LLVM arguments. Recover
+// only complete, non-overlapping source fields from exact fragment bindings;
+// unions, padding fragments, bitfields and unbound values convey no type here.
+// Keep the logical record prototype for linking independently of this ABI.
+inline bool normalizeFragmentParameters(llvm::Function &function) {
+  using namespace llvm;
+  auto *scope = function.getSubprogram();
+  if (function.isDeclaration() || function.isVarArg() || !scope || !scope->getType()) return false;
+  auto signature = scope->getType()->getTypeArray();
+  if (!signature.size()) return false;
+  const auto &layout = function.getParent()->getDataLayout();
+  if (!function.getReturnType()->isVoidTy() &&
+      !parameterTypeMatches(signature[0], function.getReturnType(), layout)) return false;
+  struct Binding {
+    DILocalVariable *variable = nullptr;
+    DIType *type = nullptr;
+    uint64_t offset = 0, size = 0;
+    bool fragment = false;
+  };
+  SmallVector<Binding, 8> bindings(function.arg_size());
+  bool conflict = false, fragmented = false;
+  auto field = [&](auto &&self, DIType *type, uint64_t offset, uint64_t size,
+                   SmallPtrSetImpl<DIType *> &seen) -> DIType * {
+    if (!type || !seen.insert(type).second) return nullptr;
+    if (auto *derived = dyn_cast<DIDerivedType>(type)) {
+      if (!derived->getAnnotations().empty()) return nullptr;
+      unsigned tag = derived->getTag();
+      if (tag == dwarf::DW_TAG_typedef || tag == dwarf::DW_TAG_const_type ||
+          tag == dwarf::DW_TAG_volatile_type || tag == dwarf::DW_TAG_restrict_type)
+        return self(self, derived->getBaseType(), offset, size, seen);
+    }
+    auto *record = dyn_cast<DICompositeType>(type);
+    if (!record) {
+      bool scalar = type->getTag() == dwarf::DW_TAG_pointer_type;
+      if (auto *basic = dyn_cast<DIBasicType>(type))
+        scalar |= basic->getEncoding() == dwarf::DW_ATE_boolean ||
+            basic->getEncoding() == dwarf::DW_ATE_signed || basic->getEncoding() == dwarf::DW_ATE_unsigned ||
+            basic->getEncoding() == dwarf::DW_ATE_signed_char || basic->getEncoding() == dwarf::DW_ATE_unsigned_char;
+      return scalar && !offset && type->getSizeInBits() == size ? type : nullptr;
+    }
+    if (record->getTag() != dwarf::DW_TAG_structure_type &&
+        record->getTag() != dwarf::DW_TAG_class_type) return nullptr;
+    if (record->isForwardDecl() || record->isTypePassByReference() ||
+        !record->getAnnotations().empty() || offset > record->getSizeInBits() ||
+        size > record->getSizeInBits() - offset) return nullptr;
+    DIDerivedType *selected = nullptr;
+    for (DINode *node : record->getElements()) {
+      auto *member = dyn_cast<DIDerivedType>(node);
+      if (!member || member->getTag() != dwarf::DW_TAG_member || member->isBitField() ||
+          !member->getAnnotations().empty()) return nullptr;
+      uint64_t start = member->getOffsetInBits(), length = member->getSizeInBits();
+      if (offset >= start && offset - start <= length && size <= length - (offset - start)) {
+        if (selected) return nullptr;
+        selected = member;
+      }
+    }
+    return selected ? self(self, selected->getBaseType(), offset - selected->getOffsetInBits(), size, seen) : nullptr;
+  };
+  auto observe = [&](DILocalVariable *variable, DIExpression *expression, Value *value) {
+    auto *argument = dyn_cast_or_null<Argument>(value);
+    if (!argument || argument->getParent() != &function || variable->getScope() != scope ||
+        !variable->getArg()) return;
+    unsigned sourceIndex = variable->getArg();
+    if (sourceIndex >= signature.size() || variable->getType() != signature[sourceIndex] ||
+        !variable->getAnnotations().empty()) { conflict = true; return; }
+    Binding next; next.variable = variable; next.type = variable->getType();
+    if (expression->getNumElements()) {
+      auto elements = expression->getElements();
+      if (elements.size() != 3 || elements[0] != dwarf::DW_OP_LLVM_fragment) {
+        conflict = true; return;
+      }
+      next.fragment = true; next.offset = elements[1]; next.size = elements[2];
+      SmallPtrSet<DIType *, 8> seen;
+      next.type = field(field, next.type, next.offset, next.size, seen);
+      fragmented = true;
+    } else next.size = layout.getTypeSizeInBits(argument->getType());
+    if (!next.type || !next.size || !parameterTypeMatches(next.type, argument->getType(), layout)) {
+      conflict = true; return;
+    }
+    Binding &previous = bindings[argument->getArgNo()];
+    if (previous.variable && (previous.variable != next.variable || previous.type != next.type ||
+        previous.offset != next.offset || previous.size != next.size || previous.fragment != next.fragment))
+      conflict = true;
+    previous = next;
+  };
+  for (Instruction &instruction : instructions(function)) {
+    if (auto *value = dyn_cast<DbgValueInst>(&instruction))
+      if (value->getNumVariableLocationOps() == 1)
+        observe(value->getVariable(), value->getExpression(), value->getValue());
+    for (DPValue &value : instruction.getDbgValueRange())
+      if (value.isDbgValue() && value.getNumVariableLocationOps() == 1)
+        observe(value.getVariable(), value.getExpression(), value.getVariableLocationOp(0));
+  }
+  if (conflict || !fragmented || llvm::any_of(bindings, [](const Binding &b) { return !b.variable; })) return false;
+  // Every source input is represented completely once; reject aliases,
+  // overlapping fragments and partial source-record promotions.
+  for (unsigned i = 1; i < signature.size(); ++i) {
+    SmallVector<const Binding *, 4> parts;
+    for (const Binding &binding : bindings) if (binding.variable->getArg() == i) parts.push_back(&binding);
+    if (parts.empty()) return false;
+    if (parts.size() == 1 && !parts[0]->fragment) continue;
+    auto *source = dyn_cast_or_null<DIType>(signature[i]);
+    SmallPtrSet<DIType *, 8> seen;
+    while (auto *derived = dyn_cast_or_null<DIDerivedType>(source)) {
+      unsigned tag = derived->getTag();
+      if (!seen.insert(source).second || !derived->getAnnotations().empty() ||
+          (tag != dwarf::DW_TAG_typedef && tag != dwarf::DW_TAG_const_type &&
+           tag != dwarf::DW_TAG_volatile_type && tag != dwarf::DW_TAG_restrict_type)) return false;
+      source = derived->getBaseType();
+    }
+    auto *record = dyn_cast_or_null<DICompositeType>(source);
+    if (!record || (record->getTag() != dwarf::DW_TAG_structure_type &&
+        record->getTag() != dwarf::DW_TAG_class_type)) return false;
+    llvm::sort(parts, [](const Binding *a, const Binding *b) { return a->offset < b->offset; });
+    uint64_t end = 0;
+    for (const Binding *part : parts) {
+      if (part->offset != end) return false;
+      end += part->size;
+    }
+    if (end != record->getSizeInBits()) return false;
+  }
+  if (!function.getMetadata("ebpfos.source.value-abi"))
+    function.setMetadata("ebpfos.source.value-abi", MDNode::get(function.getContext(), {scope->getType()}));
+  auto *revised = MDNode::replaceWithDistinct(scope->clone());
+  ebpfos::rebaseDebugSubprogram(function, revised); scope = revised;
+  DIBuilder debug(*function.getParent(), true);
+  DenseMap<DILocalVariable *, DILocalVariable *> locals;
+  auto local = [&](DILocalVariable *variable) {
+    if (variable->getScope() != scope || !variable->getArg()) return variable;
+    auto [found, inserted] = locals.try_emplace(variable, nullptr);
+    if (inserted) found->second = DILocalVariable::get(function.getContext(), scope,
+        variable->getName(), variable->getFile(), variable->getLine(), variable->getType(),
+        0, variable->getFlags(), variable->getAlignInBits(), variable->getAnnotations());
+    return found->second;
+  };
+  SmallVector<Metadata *, 8> retained, types{signature[0]};
+  for (DINode *node : scope->getRetainedNodes())
+    retained.push_back(isa<DILocalVariable>(node) ? local(cast<DILocalVariable>(node)) : node);
+  for (Instruction &instruction : instructions(function)) {
+    if (auto *value = dyn_cast<DbgVariableIntrinsic>(&instruction)) value->setVariable(local(value->getVariable()));
+    for (DPValue &value : instruction.getDbgValueRange()) value.setVariable(local(value.getVariable()));
+  }
+  for (unsigned i = 0; i < bindings.size(); ++i) {
+    types.push_back(bindings[i].type);
+    retained.push_back(debug.createParameterVariable(scope, "ebpfos_field_arg" + std::to_string(i + 1),
+        i + 1, scope->getFile(), scope->getLine(), bindings[i].type, false, DINode::FlagArtificial));
+  }
+  scope->replaceType(debug.createSubroutineType(debug.getOrCreateTypeArray(types)));
+  scope->replaceRetainedNodes(debug.getOrCreateArray(retained));
+  debug.finalize();
+  errs() << "fragment_value_abi " << function.getName() << " arguments=" << bindings.size() << '\n';
+  return true;
+}
+
 inline bool normalizeIntegerWrapperABI(llvm::Function &function) {
   using namespace llvm;
   Module &module = *function.getParent();

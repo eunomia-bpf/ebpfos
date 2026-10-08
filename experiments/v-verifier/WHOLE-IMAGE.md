@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Describe by-value records split into exact LLVM pointer/scalar fields before extraction and ordinary argument packing; retain logical source layouts | Pending next WK full run; original `__copy_xstate_to_uabi_buf` now emits BPF through WK's compiler stages. Eight source prototypes projected, not admissions; whole-image LLVM verification passes | Generic split-record control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 NULL and 2,048 live field values. Global independently accepted; previous compiler reproduces stack-argument failure; linker rejects a different record layout |
 | Replace wholly unused excess pointer inputs with zero scalar arguments before packing; retain logical source types, caller operand effects and musttail prototypes | Pending next WK full run; `ftrace_cpudump_callback` and `irq_domain_xlate_onecell` now emit BPF through WK's compiler stages. Preparation retains native executable bytes | Existing argument control: 4,096 paired native/eBPF KVM cases, zero differences across six words; global independently accepted. Previous compiler reproduces stack-argument failures; linker still rejects different source pointer records for ignored arguments |
 | Pass numeric-only excess pointer arguments as their scalar address values; retain source pointer types across extracted declarations and ordinary scalar packing | Pending next WK full run; core `__bpf_trace_devres` now emits BPF with one original pointer, three scalar registers and two scalar slots. Preparation retains its native executable bytes | Existing address-argument control: 4,096 paired native/eBPF KVM cases, zero differences; global independently accepted. Previous compiler reproduces stack-argument codegen failure; linker still rejects different source pointer records |
 | Describe private LTO argument promotion/removal before whole-image extraction exports each body; retain source-sized scalar types and existing pointer identities | Pending next WK full run; core `__perf_tp_event_target_task` now emits BPF with four pointer registers and two scalar slots. Preparation leaves its executable instructions and physical source signature unchanged | Existing promoted-argument control: 4,096 paired native/eBPF KVM cases, zero differences; promoted global independently accepted. Unprepared control reproduces the stack-argument codegen failure |
@@ -477,6 +478,13 @@ Unused-argument raw: `results/v-unused-pointer-args-20261008.tar.gz`
 and verification logs, coverage/observation JSON, snapshots and compiler patch).
 Preparation adds 44 argument descriptions, not admissions; LLVM verification
 passes. Trace/IRQ execution and WK admission delta remain unmeasured.
+
+Split-record raw: `results/v-fragment-abi-20261008.tar.gz`
+(`host-complete/`, `host-complete-final/`, `differential-complete/`,
+`core/`, `core-prepared-final/`, baseline objects and logs, whole-image
+preparation/verification logs, coverage/observation/notes JSON, native byte
+comparisons, compiler snapshots and patch). Source xstate execution
+remains untested; the initial control's pointer-selection rejection is retained.
 
 Earlier raw: `results/v-whole-fences-20261007.tar.gz`,
 `results/v-wk-type-diagnosis-20261007.tar.gz`,
