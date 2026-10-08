@@ -410,7 +410,7 @@ def classify(text):
         return 'unresolved_symbol'
     if re.search(r'unknown opcode (?:0x)?8d\b',text,re.I): return 'unresolved_indirect_call'
     for pattern, category in [
-        ('invalid mem access', 'pointer_provenance'), ('invalid access to', 'memory_bounds'),
+        ('invalid mem access|pointer arithmetic.*prohibited|bitwise operator.*pointer prohibited', 'pointer_provenance'), ('invalid access to', 'memory_bounds'),
         ('unbounded|min value is negative|max value is outside', 'offset_bounds'),
         ('infinite loop|back-edge|loop is not bounded', 'loop_bound'),
         ('too large|too many|complexity|processed.*limit', 'verifier_limit'),
@@ -435,7 +435,7 @@ def verifier_failure(text):
     # instruction proves that such a diagnostic did not terminate the load.
     last_instruction_line = instruction_lines[-1][0] if instruction_lines else -1
     pattern = re.compile(r"invalid mem access|invalid access to|type=.*expected=|invalid bpf_context|"
-        r"not allowed|unsupported|unreleased reference|infinite loop|back-edge|"
+        r"not allowed|prohibited|unsupported|unreleased reference|infinite loop|back-edge|"
         r"too (?:many|large)|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"

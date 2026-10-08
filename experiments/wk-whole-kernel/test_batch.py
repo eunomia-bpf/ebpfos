@@ -131,6 +131,23 @@ processed 2 insns (limit 1000000)
             row = dict(compiled=True, verification='verifier_failure',
                        verifier_class=category, verifier_message=message)
             self.assertEqual(owner(cause(row), []), 'V')
+
+    def test_prohibited_pointer_operation_is_the_terminal_failure(self):
+        # Recorded is_free_buddy_page, WK 20261007T223250Z, 12445.verifier.
+        raw = """arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: (18) r1 = 0xffff888000363550
+2: (85) call pc+1
+4: (b4) w0 = 1
+5: (b7) r2 = 0
+6: (bf) r3 = r1
+7: (77) r3 >>= 6
+R3 pointer arithmetic with >>= operator prohibited
+processed 6 insns (limit 1000000)
+"""
+        failure, pc = verifier_failure(raw)
+        self.assertEqual(failure, 'R3 pointer arithmetic with >>= operator prohibited')
+        self.assertEqual(pc, 7)
+        self.assertEqual(classify(failure), 'pointer_provenance')
         self.assertEqual(owner("unresolved_symbol: failed to find BTF for extern '<symbol>'", []), 'SC')
 
 
