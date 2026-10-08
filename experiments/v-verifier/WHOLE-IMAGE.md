@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Describe closed copies of loaded address representations through complete unowned output slots; retain output requirements across checked integer reads | Pending next WK full run; core `in_task_stack` gains its checked input reader and non-null output-record contract, preserving its source signature, comparisons and stores | Existing address-range control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 1,512 inside, 2,584 outside, 64 wrapped ends. Root and integer reader independently accepted; previous compiler reproduces nullable-memory rejection |
 | Preserve required writable extents through extracted callee declarations; require complete mutable scalar coverage | Pending next WK full run; core `__file_ref_put` gains its eight-byte writer contract with identical executable bytes and source signature. WK `151701` rejects its nullable access at instruction 11 | Existing writer control compiled with separate caller types: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 writing paths, 2,048 inactive paths, 320 wrapping updates. Named global independently accepted; previous compiler cannot prove the required non-null call argument |
 | Recognize BPF comparison intrinsics in closed numeric-use graphs; retain predicates, operands and branches | Pending next WK full run; prepared core `folio_pte_batch` gains its read-only folio contract with identical executable bytes and source signature | Generic comparison/read control: 4,096 paired cases in separate native/eBPF KVM boots, zero differences across six words; 3,968 greater and 128 less-or-equal cases. Independent global accepted; previous compiler rejects nullable arithmetic |
 | Include bounded masked/guarded GEP intervals in scalar-buffer and record writer contracts; preserve accesses and atomic ordering | Pending next WK full run; six canonical parameters gain descriptions, including `find_get_entries`, `find_lock_entries` and `__e820__range_add`. WK `151701` still stops these core bodies at assembly or printk dependencies | Generic indexed-writer control: 4,096 paired cases in separate native/eBPF KVM boots, zero differences across six words; 1,024 per index, 644 ordinary and 416 atomic wrapping updates. All three writers independently accepted; previous compiler rejects nullable arithmetic |
@@ -47,6 +48,15 @@
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
 
 
+
+Pointer-copy raw: `results/v-pointer-representations-20261008.tar.gz`
+(`host-final-complete/`, `record-regression/`, `slots-regression/`,
+`readonly-regression/`, `declarations-regression/`, `differential/`,
+`baseline/`, `core-*`, `wk-row.json`, `differential-coverage.json`,
+`coverage-audit.py`, `whole-image-verify.log`, compiler snapshots/patch,
+build/core commands and scripts, source-signature check, `rule-checks.json`, initial diagnostics).
+Whole-image LLVM verification passed. Core execution and WK admission delta
+remain unmeasured; stock verifier rules and limits unchanged.
 
 Extracted-writer raw: `results/v-extracted-writer-calls-20261008.tar.gz`
 (`host-final/`, `record-regression/`, `differential/`, `baseline/`, `core-*`,

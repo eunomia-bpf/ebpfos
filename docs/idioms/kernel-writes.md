@@ -32,7 +32,12 @@ declarations, optional interfaces and uncovered storage remain excluded;
 the actual callee and calls still require stock verification.
 
 Complete source pointer slots can also supply opaque numeric reads or receive
-full-width NULL stores and zero fills. Their exact layout grants no pointee
+full-width NULL stores, zero fills and copies of loaded address representations.
+For copies, every use of the loaded value must stay within comparisons,
+offsets, integer observations or complete unowned output slots. Retain the
+required output extent before lowering reads to ordinary scalar-returning
+global functions. Incoming capabilities, atomic copies, partial or qualified
+slots and escaping loaded values grant no copy contract. Their exact layout grants no pointee
 access, native identity or reference ownership; erasure does not discharge
 the caller's reference obligations. Partial slots, mixed unions, const and
 tagged storage remain excluded. Original accesses and source linking types

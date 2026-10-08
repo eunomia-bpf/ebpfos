@@ -827,6 +827,10 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     // Finish retained parameter nodes before annotating ordinary BPF calls.
     // Otherwise a second pass sees parameters absent on the first pass.
     debug.finalize();
+    // Infer the required incoming record extents while the original loads
+    // still describe representation copies. Keep those ABI requirements
+    // across ordinary scalar-returning read lowering, without LLVM nonnull.
+    ebpfos::markRecordWriterContracts(module);
     unsigned chainLoads=readonlyChains(module);
     unsigned unused=0,callTypes=callParameters(module,types,unused);
     changed |= chainLoads!=0 || callTypes!=0 || unused!=0;
@@ -1408,6 +1412,9 @@ static bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
     for (Use &use:value->uses()) {
       auto *user=use.getUser();
       if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
+      if(auto *store=dyn_cast<StoreInst>(user);store &&
+          store->getValueOperand()==value && ebpfos::pointerRepresentationStore(*store) &&
+          ebpfos::loadedPointerRepresentation(*value))continue;
       if (value->getType()->isIntegerTy(64)) {
         // Integral 64-bit round trips retain the original address bits. Do
         // not reconstruct a capability: every downstream load is separately
@@ -1606,6 +1613,7 @@ static unsigned readonlyChains(Module &module) {
 }
 struct ReadChains : PassInfoMixin<ReadChains> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    ebpfos::markRecordWriterContracts(module);
     unsigned count=readonlyChains(module);
     if(verifyModule(module,&errs()))report_fatal_error("invalid read-chain lowering");
     outs()<<json::Value(json::Object{{"read_chain_loads",count}})<<'\n';

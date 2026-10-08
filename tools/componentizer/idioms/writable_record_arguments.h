@@ -240,9 +240,12 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       // independently of erasing an address representation from this storage.
       bool nullSlot = range.low==range.high && store && !store->isAtomic() && constant && constant->isNullValue() &&
           pointerSpan(offset, bytes.getFixedValue());
+      bool copiedSlot = range.low==range.high && store && !store->isAtomic() &&
+          scalar->isPointerTy() && pointerSpan(offset,bytes.getFixedValue()) &&
+          loadedPointerRepresentation(*store->getValueOperand());
       if (scalar->isPointerTy()) {
         auto *load = dyn_cast<LoadInst>(user);
-        if (range.low!=range.high || (!nullSlot && (!load || load->isAtomic() || !numericPointerRead(*load) ||
+        if (range.low!=range.high || (!nullSlot && !copiedSlot && (!load || load->isAtomic() || !numericPointerRead(*load) ||
             !pointerSpan(offset, bytes.getFixedValue())))) return false;
       } else if (!nullSlot && !scalarInterval(range, bytes.getFixedValue())) {
         if(range.low!=range.high)return false;

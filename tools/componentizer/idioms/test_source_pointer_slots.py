@@ -23,10 +23,10 @@ void partial_slot(struct slots *p) { *(unsigned *)p=0; }
 void nullable_clear(struct slots *p) { if(p)p->array[0]=0; }
 void live_slot(struct slots *p,void *q) { p->array[0]=q; }
 '''
-WRITERS=('pointer_read','pointer_null_test','pointer_clear','pointer_word_clear',
+WRITERS=('pointer_read','pointer_null_test','pointer_comparison','pointer_clear','pointer_word_clear',
          'array_clear','callback_clear','const_target_clear','nested_clear','volatile_clear')
 EXCLUDED=('pointer_write','pointer_partial_clear','pointer_word_nonzero','pointer_union_clear',
-          'pointer_dereference','pointer_roundtrip','pointer_escape','pointer_comparison',
+          'pointer_dereference','pointer_roundtrip','pointer_escape',
           'const_slot','owned_slot','cross_slots','partial_slot','nullable_clear','live_slot')
 def main():
  p=argparse.ArgumentParser(__doc__);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--units',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)

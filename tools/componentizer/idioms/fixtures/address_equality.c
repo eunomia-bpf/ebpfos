@@ -4,6 +4,17 @@ typedef unsigned long word;
 typedef word (*callback)(word);
 struct opaque;
 static word cells[2];
+struct range_source { unsigned char *begin; };
+struct range_report { unsigned type; unsigned char *begin, *end, *next; };
+
+__attribute__((noinline)) word v_address_bounds(const unsigned char *candidate,
+        const struct range_source *source, struct range_report *report)
+{
+    unsigned char *begin=source->begin, *end=begin+16384;
+    if(candidate<begin || candidate>=end)return 0;
+    report->type=1;report->begin=begin;report->end=end;report->next=0;
+    return 1;
+}
 
 __attribute__((noinline)) static word first_callback(word n) { return n + 17; }
 __attribute__((noinline)) static word second_callback(word n) { return n ^ 31; }
@@ -17,6 +28,18 @@ __attribute__((noinline)) word v_equal_callback(callback p, callback q)
 }
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+    if(input[0]&64) {
+        static const word offsets[8]={~0UL,0,1,16383,16384,16385,32768,~1UL};
+        word offset=offsets[input[0]&7];
+        struct range_source source={.begin=(unsigned char *)input[1]};
+        struct range_report report={.type=(unsigned)input[2],
+            .begin=(unsigned char *)input[2],.end=(unsigned char *)input[3],
+            .next=(unsigned char *)input[4]};
+        word result=v_address_bounds((unsigned char *)(input[1]+offset),&source,&report);
+        input[0]=result;input[1]=report.type;input[2]=(word)report.begin;
+        input[3]=(word)report.end;input[4]=(word)report.next;input[5]=offset;
+        return 0;
+    }
     const struct opaque *p = (const struct opaque *)&cells[0];
     const struct opaque *q = (const struct opaque *)&cells[1];
     callback left = first_callback, right = second_callback;
