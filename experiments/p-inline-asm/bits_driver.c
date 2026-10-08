@@ -10,7 +10,11 @@ struct answer closure_answer SEC(".bss.answer");
 register unsigned long population_stack __asm__("rsp");
 #define CALCULATE(type,suffix) do { \
  type input=(type)left,output; unsigned char cf,zf,sf,of,pf; \
- asm("popcnt" suffix " %7,%5" : "=@ccc"(cf),"=@ccz"(zf),"=@ccs"(sf),"=@cco"(of),"=@ccp"(pf),"=r"(output),"+r"(population_stack) : "r"(input)); \
+ if(seed&1) { \
+  asm("popcnt" suffix " %7,%5" : "=@ccc"(cf),"=@ccz"(zf),"=@ccs"(sf),"=@cco"(of),"=@ccp"(pf),"=r"(output),"+r"(population_stack) : "r"(input)); \
+ } else { \
+  asm("popcnt" suffix " %7,%5; mov" suffix " %5,%5" : "=@ccc"(cf),"=@ccz"(zf),"=@ccs"(sf),"=@cco"(of),"=@ccp"(pf),"=r"(output),"+r"(population_stack) : "r"(input)); \
+ } \
  result=output; flags=cf|zf<<1|sf<<2|of<<3|pf<<4; \
 } while (0)
 #else

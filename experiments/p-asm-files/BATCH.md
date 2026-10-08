@@ -15,6 +15,7 @@
 | Share register-result projection with inline MC bodies and recognize closed aggregate stack identities | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; rebuilt WK compiles 19/21 and admits 7/21 | POPCNT with fixed stack and flag constraints: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
 | Bind asm-goto successors through the shared MC control-flow translator and configured Linux alternatives | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; rebuilt WK compiles 19/21 and admits 7/21 | TEST/BT/JCC family: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
 | Translate scalar MOV stores in the shared MC register/flags translator, preserving volatile inline accesses | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; file IR unchanged; rebuilt WK compiles 19/21 and admits 7/21 | MOV-store family: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
+| Close projected stack identities through SSA merges; retain unbound or changed execution stacks | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; file IR unchanged; rebuilt WK compiles 19/21 and admits 7/21 | Branching POPCNT/MOV with fixed-stack constraints: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
 
 Current complete assembly batch: **21 lifted, 47 weak C-body alias obligations,
 52 unavailable**. Current WK lowering tools compile **19/21** and the
@@ -88,3 +89,5 @@ Current register-projection rerun: `results/p-asm-stack-final-20261008.tar.gz` (
 Current asm-goto rerun: `results/p-asm-branches-all-20261008.tar.gz` (all 120 rows and CLI/pass agreement), `results/p-asm-branches-wk-20261008.tar.gz` (rebuilt WK stock logs), `results/p-inline-branches-20261008.tar.gz` (matched image diagnostics), `results/p-inline-branches-kvm-20261008.tar.gz` (family differential).
 
 MOV-store raw: `results/p-asm-memory-all-20261008.tar.gz` (CLI and pass agree on all 120 extents), `results/p-asm-memory-wk-20261008.tar.gz` (rebuilt WK stock checks), `results/p-inline-core-20261008.tar.gz` (whole-image comparison and controls), `results/p-inline-memory-kvm-20261008.tar.gz` (family differential).
+
+SSA-merge raw: `results/p-asm-register-merges-all-20261008.tar.gz` (all 120 extents), `results/p-asm-register-merges-wk-20261008.tar.gz` (rebuilt WK stock checks), `results/p-inline-register-merges-20261008.tar.gz` (whole-image comparison and controls), `results/p-inline-register-merges-final-kvm-20261008.tar.gz` (family differential).

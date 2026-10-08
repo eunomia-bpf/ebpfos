@@ -1787,6 +1787,8 @@ struct Lower : PassInfoMixin<Lower> {
         }
     for (Instruction *operation : deadRegisterOps)
       if (operation->use_empty()) operation->eraseFromParent();
+    for (Function &function:M)
+      if (!function.isDeclaration()) changed+=asm_lifter::closeMergedStackIdentities(function);
     // A zero-extended 32x64 product has at most 96 significant bits. Build
     // its low and high words from two exact 32x32 products so BPF never needs
     // the unsupported __multi3 libcall for a shifted 64-bit result.

@@ -21,6 +21,12 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
     return fail("control-flow/dialect binding required");
   InlineBindings binding;
   if (!binding.bind(*call,*assembly)) return fail(binding.failure);
+  for (unsigned i=0;i<binding.abi.inputs.size();++i) {
+    auto reg=machineRegister(binding.abi.inputs[i]);
+    if (reg && reg->index==4 &&
+        (reg->bits!=64 || !isStackRegisterIntrinsic(binding.arguments[i],Intrinsic::read_register)))
+      return fail("stack input requires the caller's execution stack");
+  }
   std::string expanded;
   if (!expand(assembly->getAsmString(),binding.operands,expanded,true)) return fail("template expansion required");
   // This helper exists only as IR and is inlined by the ordinary O2 pipeline.
@@ -48,9 +54,17 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   if (exitsBegin) *exitsBegin-=cantFail(symbol->getAddress());
   auto decoded=decodeObjectFunction(object,*symbol,decoder,features);
   if (!decoded) return fail(toString(decoded.takeError()));
+  bool writesStack=false;
   for (const auto &item:*decoded) {
     const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
     StringRef opcode=decoder.opcodes->getName(item.inst.getOpcode());
+    for (unsigned n=0;n<desc.getNumDefs();++n) {
+      const auto &operand=item.inst.getOperand(n);
+      if (operand.isReg()) {
+        auto reg=machineRegister(decoder.registers->getName(operand.getReg()));
+        writesStack|=reg && reg->index==4;
+      }
+    }
     if (opcode=="RET64" && (branch?item.offset>=*exitsBegin:&item==&decoded->back())) continue;
     if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID") {
       if (!assembly->hasSideEffects()) return fail("machine query requires a side-effecting source");
@@ -92,7 +106,19 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   FunctionEmitter emitter(*helper,decoder,object,assembly->hasSideEffects(),true);std::string failure;
   if (!emitter.emit(*decoded,binding.abi,failure)) {helper->eraseFromParent();return fail(failure);}
   helper->addFnAttr("ebpfos.asm.register-abi");
+  auto originalInputs=binding.abi.inputs,originalOutputs=binding.abi.outputs;
   auto projection=branch?RegisterResultProjection{}:projectRegisterResults(helper,binding.abi);
+  bool stackIdentity=false;
+  for (unsigned out=0;out<projection.inputs.size();++out)
+    if (originalOutputs[out]=="RSP" && projection.inputs[out]>=0 &&
+        originalInputs[projection.inputs[out]]=="RSP" && !projection.constants[out])
+      stackIdentity=true;
+  // A dead register result cannot authorize changing the execution stack.
+  // Explicit stack writes need the full-width entry/exit identity proof.
+  if (writesStack && !stackIdentity) {
+    helper->eraseFromParent();return fail("stack write requires a bound, unchanged execution stack");
+  }
+  if (stackIdentity) helper->addFnAttr("ebpfos.asm.stack-identity");
   auto stack=branch?std::pair<CallInst *,CallInst *>{}:
       projectedStackIdentity(*cast<CallInst>(call),projection,binding.arguments);
   if (stack.second && deadRegisters) {

@@ -11,6 +11,61 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_stack_identities_follow_aggregate_phi_and_select(self):
+        declarations='''declare i64 @llvm.read_register.i64(metadata)
+declare void @llvm.write_register.i64(metadata,i64)
+declare void @opaque()
+!0 = !{!"rsp"}
+'''
+        body='''define i64 @merged(i1 %choose,i64 %value,ptr %escape) {
+entry: br i1 %choose,label %a,label %b
+a:
+%sa = call i64 @llvm.read_register.i64(metadata !0)
+%aresult = call {i64,i64} asm "popcntq $2,$0", "={ax},={rsp},{di},{rsp}"(i64 %value,i64 %sa)
+br label %join
+b:
+%sb = call i64 @llvm.read_register.i64(metadata !0)
+%bresult = call {i64,i64} asm "popcntq $2,$0; movq $0,$0", "={ax},={rsp},{di},{rsp}"(i64 %value,i64 %sb)
+br label %join
+join:
+%aggregate = phi {i64,i64} [%aresult,%a],[%bresult,%b]
+%selected = select i1 %choose,{i64,i64} %aggregate,{i64,i64} %aggregate
+%sp = extractvalue {i64,i64} %selected,1
+call void @llvm.write_register.i64(metadata !0,i64 %sp)
+%result = extractvalue {i64,i64} %aggregate,0
+ret i64 %result
+}
+'''
+        for source in (body,body.replace('entry: br','entry:\n%shared = call i64 @llvm.read_register.i64(metadata !0)\nbr').replace(
+                '%sa = call i64 @llvm.read_register.i64(metadata !0)','').replace(
+                '%sb = call i64 @llvm.read_register.i64(metadata !0)','').replace('i64 %sa','i64 %shared').replace('i64 %sb','i64 %shared')):
+            lifted,_=self.lower(source+declarations)
+            self.assertNotIn('call i64 @llvm.read_register',lifted)
+            self.assertNotIn('call void @llvm.write_register',lifted)
+            self.assertIn('llvm.ctpop.i64',lifted)
+        for source in (body.replace('call void @llvm.write_register','store i64 %sp,ptr %escape\ncall void @llvm.write_register'),
+                       body.replace('call void @llvm.write_register','call void @opaque()\ncall void @llvm.write_register'),
+                       body.replace('br label %join','call void @opaque()\nbr label %join',1),
+                       body.replace('i64 %sb)','i64 8)')):
+            retained,_=self.lower(source+declarations)
+            self.assertIn('call void @llvm.write_register',retained)
+        older=body.replace('entry: br','entry:\n%older = call i64 @llvm.read_register.i64(metadata !0)\ncall void @opaque()\n%later = call i64 @llvm.read_register.i64(metadata !0)\nbr').replace(
+            '%sa = call i64 @llvm.read_register.i64(metadata !0)','').replace(
+            '%sb = call i64 @llvm.read_register.i64(metadata !0)','').replace('i64 %sa','i64 %older').replace('i64 %sb','i64 %later')
+        retained,_=self.lower(older+declarations)
+        self.assertIn('call void @llvm.write_register',retained)
+
+    def test_unobserved_stack_writes_require_a_bound_identity(self):
+        for result,constraints,args,text in (
+            ('void','{ax}','i64 %value','movq $0,%rsp'),
+            ('void','{ax}','i64 %value','movl ${0:k},%esp'),
+            ('i64','={rsp},{rsp}','i64 %value','addq $$8,$0'),
+            ('i64','={ax},{rsp}','i64 %value','movq $1,$0'),
+        ):
+            source=f'define {result} @control(i64 %value) {{\n'+('' if result=='void' else '%result = ')+f'call {result} asm sideeffect "{text}", "{constraints}"({args})\n'+('ret void' if result=='void' else 'ret i64 %result')+'\n}'
+            retained,_=self.lower(source)
+            self.assertIn('asm sideeffect "'+text,retained)
+
     def test_scalar_memory_stores_preserve_flags_and_volatility(self):
         bodies=[]
         for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):

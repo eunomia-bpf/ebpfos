@@ -3,8 +3,17 @@
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Analysis/LazyValueInfo.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/IR/CFG.h"
 
 namespace asm_lifter {
+inline bool isStackRegisterIntrinsic(Value *value,Intrinsic::ID kind) {
+  auto *call=dyn_cast<CallInst>(value);
+  if (!call || call->getIntrinsicID()!=kind || call->arg_empty()) return false;
+  auto *metadata=dyn_cast<MetadataAsValue>(call->getArgOperand(0));
+  auto *node=metadata?dyn_cast<MDNode>(metadata->getMetadata()):nullptr;
+  auto *name=node && node->getNumOperands()==1?dyn_cast<MDString>(node->getOperand(0)):nullptr;
+  return name && name->getString()=="rsp";
+}
 struct RegisterResultProjection {
   // Original result positions: a proven input identity, constant, or retained result.
   std::vector<int> inputs;
@@ -134,13 +143,7 @@ inline RegisterResultProjection projectRegisterResults(Function *&function,
 // no observed stack address or other register write is removed.
 inline std::pair<CallInst *,CallInst *> projectedStackIdentity(CallInst &source,
     const RegisterResultProjection &projection,ArrayRef<Value *> inputs={}) {
-  auto stack=[](CallInst *call,Intrinsic::ID kind) {
-    if (!call || call->getIntrinsicID()!=kind || call->arg_empty()) return false;
-    auto *value=dyn_cast<MetadataAsValue>(call->getArgOperand(0));
-    auto *node=value?dyn_cast<MDNode>(value->getMetadata()):nullptr;
-    auto *name=node && node->getNumOperands()==1?dyn_cast<MDString>(node->getOperand(0)):nullptr;
-    return name && name->getString()=="rsp";
-  };
+  auto stack=isStackRegisterIntrinsic;
   for (unsigned i=0;i<projection.inputs.size();++i) {
     if (projection.inputs[i]<0 || projection.constants[i]) continue;
     auto *read=dyn_cast<CallInst>(inputs.empty()?source.getArgOperand(projection.inputs[i]):inputs[projection.inputs[i]]);
@@ -174,5 +177,126 @@ inline std::pair<CallInst *,CallInst *> projectedStackIdentity(CallInst &source,
     if (closed) return {read,write};
   }
   return {};
+}
+
+// Follow a projected register field through SSA aggregates and merges. Every
+// leaf must be a stack read, every use of those leaves must be transport to
+// this one write, and every path between read and write must preserve RSP.
+// The proof is over IR values/CFG edges, not source assembly spellings.
+inline unsigned closeMergedStackIdentities(Function &function) {
+  auto stack=isStackRegisterIntrinsic;
+  using Path=std::vector<unsigned>;
+  using State=std::pair<Value *,Path>;
+  auto prefix=[](ArrayRef<unsigned> a,ArrayRef<unsigned> b) {
+    return a.size()<=b.size() && std::equal(a.begin(),a.end(),b.begin());
+  };
+  SmallVector<CallInst *> writes;
+  for (auto &block:function) for (auto &instruction:block)
+    if (stack(&instruction,Intrinsic::write_register)) writes.push_back(cast<CallInst>(&instruction));
+  unsigned closed=0;
+  for (auto *write:writes) {
+    if (write->arg_size()!=2) continue;
+    std::set<State> active;SmallPtrSet<CallInst *,8> reads;
+    std::function<bool(Value *,Path)> trace=[&](Value *value,Path path) {
+      State state{value,path};if (!active.insert(state).second) return false;
+      auto finish=[&](bool result) {active.erase(state);return result;};
+      if (path.empty() && stack(value,Intrinsic::read_register)) {
+        reads.insert(cast<CallInst>(value));return finish(true);
+      }
+      if (auto *extract=dyn_cast<ExtractValueInst>(value)) {
+        Path combined(extract->idx_begin(),extract->idx_end());
+        combined.insert(combined.end(),path.begin(),path.end());
+        return finish(trace(extract->getAggregateOperand(),std::move(combined)));
+      }
+      if (auto *insert=dyn_cast<InsertValueInst>(value)) {
+        auto indices=insert->getIndices();
+        if (prefix(indices,path))
+          return finish(trace(insert->getInsertedValueOperand(),Path(path.begin()+indices.size(),path.end())));
+        if (prefix(path,indices)) return finish(false);
+        return finish(trace(insert->getAggregateOperand(),std::move(path)));
+      }
+      if (auto *phi=dyn_cast<PHINode>(value)) {
+        for (Value *input:phi->incoming_values()) if (!trace(input,path)) return finish(false);
+        return finish(true);
+      }
+      if (auto *select=dyn_cast<SelectInst>(value))
+        return finish(trace(select->getTrueValue(),path) && trace(select->getFalseValue(),path));
+      return finish(false);
+    };
+    if (!trace(write->getArgOperand(1),{}) || reads.empty()) continue;
+    std::set<State> visited;
+    std::function<bool(Value *,Path)> uses=[&](Value *value,Path path) {
+      if (!visited.insert({value,path}).second) return true;
+      for (User *user:value->users()) {
+        if (user==write) {if (!path.empty() || write->getArgOperand(1)!=value) return false;continue;}
+        if (auto *insert=dyn_cast<InsertValueInst>(user)) {
+          if (insert->getInsertedValueOperand()==value) {
+            Path combined(insert->idx_begin(),insert->idx_end());combined.insert(combined.end(),path.begin(),path.end());
+            if (!uses(insert,std::move(combined))) return false;
+          }
+          if (insert->getAggregateOperand()==value && !prefix(insert->getIndices(),path)) {
+            if (prefix(path,insert->getIndices()) || !uses(insert,path)) return false;
+          }
+        } else if (auto *extract=dyn_cast<ExtractValueInst>(user)) {
+          auto indices=extract->getIndices();
+          if (prefix(indices,path)) {
+            if (!uses(extract,Path(path.begin()+indices.size(),path.end()))) return false;
+          } else if (prefix(path,indices)) return false;
+        } else if (auto *phi=dyn_cast<PHINode>(user)) {
+          if (!uses(phi,path)) return false;
+        } else if (auto *select=dyn_cast<SelectInst>(user)) {
+          if (select->getCondition()==value || !uses(select,path)) return false;
+        } else return false;
+      }
+      return true;
+    };
+    bool safe=true;
+    for (auto *read:reads) safe&=uses(read,{});
+    if (!safe) continue;
+    SmallPtrSet<BasicBlock *,32> reachesWrite;
+    SmallVector<BasicBlock *> pending{write->getParent()};
+    while (!pending.empty()) {
+      auto *block=pending.pop_back_val();
+      if (reachesWrite.insert(block).second)
+        for (auto *predecessor:predecessors(block)) pending.push_back(predecessor);
+    }
+    // Check each read independently. A later read on the same path must not
+    // hide a stack-changing instruction between an older read and the write.
+    for (auto *read:reads) {
+      SmallPtrSet<BasicBlock *,16> done,walking;
+      std::function<bool(BasicBlock *,Instruction *)> paths=[&](BasicBlock *block,Instruction *start) {
+        if (!reachesWrite.count(block)) return true;
+        if (!start && done.count(block)) return true;
+        if (!walking.insert(block).second) return false;
+        auto finish=[&](bool result) {walking.erase(block);if (result && !start) done.insert(block);return result;};
+        auto position=start?start->getIterator():block->begin();
+        for (;position!=block->end();++position) {
+          auto &instruction=*position;
+          if (&instruction==write) return finish(true);
+          if (auto *call=dyn_cast<CallInst>(&instruction)) {
+            if (stack(call,Intrinsic::read_register) || call->getIntrinsicID()==Intrinsic::assume || isa<DbgInfoIntrinsic>(call)) continue;
+            auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
+            if (assembly && assembly->getAsmString().empty() && call->arg_empty() &&
+                (assembly->getConstraintString().empty() || assembly->getConstraintString()=="~{memory}")) continue;
+            auto *target=call->getCalledFunction();
+            if (target && target->hasFnAttribute("ebpfos.asm.stack-identity") && target->hasFnAttribute(Attribute::AlwaysInline)) continue;
+            return finish(false);
+          }
+          if (isa<CallBase>(instruction) || isa<AllocaInst>(instruction) || instruction.mayHaveSideEffects()) return finish(false);
+        }
+        if (succ_empty(block)) return finish(false);
+        for (auto *successor:successors(block)) if (!paths(successor,nullptr)) return finish(false);
+        return finish(true);
+      };
+      if (!paths(read->getParent(),read->getNextNode())) {safe=false;break;}
+    }
+    if (!safe) continue;
+    write->eraseFromParent();
+    // Only unobserved aggregate fields still contain these values. Leaving
+    // poison in those dead fields lets normal scalar replacement remove them.
+    for (auto *read:reads) {read->replaceAllUsesWith(PoisonValue::get(read->getType()));read->eraseFromParent();}
+    ++closed;
+  }
+  return closed;
 }
 } // namespace asm_lifter
