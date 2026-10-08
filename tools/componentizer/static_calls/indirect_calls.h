@@ -148,6 +148,16 @@ struct IndirectAnalysis {
       default:return -1;
     }
   }
+  static std::optional<uint64_t> memoryLengthBound(MemIntrinsic *copy) {
+    // Cover every possible byte touched, including variable prefix lengths.
+    // This is only an exclusion of code-storage effects: a possible partial
+    // callback copy/clear still needs its ordinary producer proof.
+    auto range=computeConstantRange(copy->getLength(),false);
+    if(range.isEmptySet())return {};
+    auto maximum=range.getUnsignedMax();
+    if(maximum.getActiveBits()>64)return {};
+    return maximum.getZExtValue();
+  }
   ebpfos::AssemblyMemoryEffects callEffects(CallBase *call) {
     // These intrinsics operate on named registers, not addressable callback
     // storage. LLVM's conservative memory attributes also keep their order
@@ -155,9 +165,8 @@ struct IndirectAnalysis {
     // this effect summary grants no register/stack/continuation authority.
     if(registerEffect(call)>=0)return {false,false,{}};
     if(auto *copy=dyn_cast<MemIntrinsic>(call)) {
-      auto *length=dyn_cast<ConstantInt>(copy->getLength());
-      if(length && length->getValue().getActiveBits()<=64) {
-        uint64_t bytes=length->getZExtValue();
+      if(auto length=memoryLengthBound(copy)) {
+        uint64_t bytes=*length;
         if(!bytes)return {false,false,{}};
         auto *transfer=dyn_cast<MemTransferInst>(copy);
         return {transfer && !nonCodeSpan(transfer->getRawSource(),bytes,0,copy),
@@ -336,7 +345,31 @@ struct IndirectAnalysis {
     };
     // A primitive/erased pointer alone cannot exclude callback storage.
     // Keep the complete enclosing record instead of its starting leaf.
-    if(record(root))return offset>=0 && dataSpan(root,offset,bytes);
+    if(record(root)) {
+      auto extent=btf__resolve_size(a.btf.data,root);
+      if(extent>=0 && offset>=0 && uint64_t(offset)<=uint64_t(extent) &&
+         bytes<=uint64_t(extent)-uint64_t(offset))return dataSpan(root,offset,bytes);
+      // container_of keeps the interior pointer's native type. An access
+      // outside that subobject can still name data in its enclosing record,
+      // but only through a dominating native view with the exact embedding.
+      // A refusal inside the original object (including code) never falls
+      // through to another view.
+      std::optional<std::pair<unsigned,int64_t>> enclosing;
+      auto found=a.sourceViews.find(base);
+      if(found!=a.sourceViews.end())for(auto &candidate:found->second) {
+        int64_t embedding,delta;
+        if(!a.viewApplies(candidate,use ? use : dyn_cast<Instruction>(address)) ||
+           __builtin_sub_overflow(int64_t(0),candidate.offset,&embedding) ||
+           !a.embeddedRecord(candidate.record,root,embedding) ||
+           __builtin_sub_overflow(offset,candidate.offset,&delta) || delta<0)continue;
+        auto size=btf__resolve_size(a.btf.data,candidate.record);
+        if(size<0 || uint64_t(delta)>uint64_t(size) || bytes>uint64_t(size)-uint64_t(delta))continue;
+        std::pair<unsigned,int64_t> span{candidate.record,delta};
+        if(enclosing && *enclosing!=span)return false;
+        enclosing=span;
+      }
+      return enclosing && dataSpan(enclosing->first,enclosing->second,bytes);
+    }
     // An actual global definition supplies a complete native object even
     // when its source type is scalar. An arbitrary scalar pointer does not.
     if(auto *global=dyn_cast<GlobalVariable>(base))
@@ -441,11 +474,11 @@ struct IndirectAnalysis {
             !codeValue(store->getValueOperand()) && !width.isScalable() &&
             span(pointer,width.getFixedValue(),store);
         } else if(auto *copy=dyn_cast<MemIntrinsic>(user)) {
-          auto *length=dyn_cast<ConstantInt>(copy->getLength());
+          auto length=memoryLengthBound(copy);
           auto *transfer=dyn_cast<MemTransferInst>(copy);
-          known &= length && length->getValue().getActiveBits()<=64 &&
+          known &= length.has_value() &&
             (copy->getRawDest()==pointer || (transfer && transfer->getRawSource()==pointer)) &&
-            span(pointer,length ? length->getZExtValue() : 0,copy);
+            span(pointer,length.value_or(0),copy);
         } else if(auto *intrinsic=dyn_cast<IntrinsicInst>(user)) {
           known &= isa<DbgInfoIntrinsic>(intrinsic) ||
             intrinsic->getIntrinsicID()==Intrinsic::lifetime_start ||

@@ -302,6 +302,8 @@ int main(int argc,char **argv) {
   auto *localEscape=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"escaped_local_word");
   auto *localCode=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"local_code_bits");
   auto *localView=builder.CreateAlloca(ArrayType::get(builder.getInt8Ty(),16),nullptr,"local_code_view");
+  auto *prefixBytes=builder.CreateAlloca(ArrayType::get(builder.getInt8Ty(),16),nullptr,"bounded_prefix_bytes");
+  auto *prefixOverrun=builder.CreateAlloca(ArrayType::get(builder.getInt8Ty(),16),nullptr,"prefix_overrun_bytes");
   builder.SetInsertPoint(exit->getTerminator());
   builder.CreateStore(builder.getInt64(0),localWord);
   builder.CreateLoad(builder.getInt64Ty(),localWord);
@@ -314,13 +316,65 @@ int main(int argc,char **argv) {
   builder.CreateStore(codeBits,localCode);
   auto *viewCode=builder.CreateStructGEP(add->getValueType(),localView,0);
   builder.CreateLoad(target->getType(),viewCode);
+  auto *prefixLength=builder.CreateSelect(condition,builder.getInt64(4),builder.getInt64(12));
+  auto *boundedClear=builder.CreateMemSet(prefixBytes,builder.getInt8(0),prefixLength,Align(1));
+  auto *boundedCopy=builder.CreateMemCpy(prefixBytes,Align(1),localBytes,Align(1),prefixLength);
+  auto *overrunLength=builder.CreateSelect(condition,builder.getInt64(16),builder.getInt64(17));
+  auto *overrunClear=builder.CreateMemSet(prefixOverrun,builder.getInt8(0),overrunLength,Align(1));
+  auto *codeClear=builder.CreateMemSet(localView,builder.getInt8(0),prefixLength,Align(1));
+  auto *wrappedLength=builder.CreateSelect(condition,builder.getInt64(-1),builder.getInt64(4));
+  auto *wrappedClear=builder.CreateMemSet(plainBits,builder.getInt8(0),wrappedLength,Align(1));
   IndirectAnalysis localEffects(recovered);
   if(!localEffects.privateDataAccess(localWord,builder.getInt64Ty()) ||
      !localEffects.nonCodeSpan(localWord,8) || localEffects.nonCodeSpan(localWord,9) ||
      !localEffects.nonCodeSpan(localPart,4) || !localEffects.nonCodeSpan(localBytes,16) ||
      localEffects.nonCodeSpan(localPart,13) || localEffects.nonCodeSpan(localWord,1,-1) ||
      localEffects.nonCodeSpan(localEscape,8) || localEffects.nonCodeSpan(localCode,8) ||
-     localEffects.nonCodeSpan(localView,8))return 1;
+     localEffects.nonCodeSpan(localView,8) ||
+     !localEffects.nonCodeSpan(prefixBytes,16) ||
+     localEffects.callEffects(boundedClear).writes ||
+     localEffects.callEffects(boundedCopy).writes || localEffects.callEffects(boundedCopy).reads ||
+     !localEffects.callEffects(overrunClear).writes ||
+     !localEffects.callEffects(codeClear).writes ||
+     !localEffects.callEffects(wrappedClear).writes)return 1;
+  // A retained container_of view describes the enclosing native record,
+  // while the original SSA pointer still names its small embedded object.
+  int interior=btf__add_struct(types.data,"effect_interior",8);
+  if(interior<0 || btf__add_field(types.data,"value",word,0,0)<0)return 2;
+  int outer=btf__add_struct(types.data,"effect_outer",24);
+  if(outer<0 || btf__add_field(types.data,"data",word,0,0)<0 ||
+     btf__add_field(types.data,"run",code,64,0)<0 ||
+     btf__add_field(types.data,"interior",interior,128,0)<0)return 2;
+  int alternate=btf__add_struct(types.data,"effect_alternate_outer",24);
+  if(alternate<0 || btf__add_field(types.data,"run",code,0,0)<0 ||
+     btf__add_field(types.data,"data",word,64,0)<0 ||
+     btf__add_field(types.data,"interior",interior,128,0)<0)return 2;
+  auto *viewControl=Function::Create(FunctionType::get(builder.getVoidTy(),
+    {add->getType(),add->getType(),add->getType(),add->getType()},false),
+    GlobalValue::InternalLinkage,"native_enclosing_effect_controls",*module);
+  IRBuilder<> views(BasicBlock::Create(context,"entry",viewControl));
+  auto address=[&](unsigned argument,int64_t offset) {
+    return cast<Instruction>(views.CreateConstGEP1_64(views.getInt8Ty(),viewControl->getArg(argument),offset));
+  };
+  auto *outerData=address(0,-16),*outerCode=address(0,-8),*outerOverrun=address(0,8);
+  auto *ambiguousData=address(1,-16),*nativeCode=address(2,0),*wrongEmbedding=address(3,-8);
+  auto *dataUse=views.CreateStore(views.getInt64(0),outerData);
+  auto *returnView=views.CreateRetVoid();
+  for(unsigned i:{0U,1U,3U})recovered.objectAssumptions[viewControl->getArg(i)]=interior;
+  recovered.objectAssumptions[viewControl->getArg(2)]=expected;
+  recovered.sourceViews[viewControl->getArg(0)].push_back({viewControl->getArg(0),-16,unsigned(outer),{outerData}});
+  recovered.sourceViews[viewControl->getArg(1)].push_back({viewControl->getArg(1),-16,unsigned(outer),{ambiguousData}});
+  recovered.sourceViews[viewControl->getArg(1)].push_back({viewControl->getArg(1),-16,unsigned(alternate),{ambiguousData}});
+  recovered.sourceViews[viewControl->getArg(2)].push_back({viewControl->getArg(2),0,unsigned(data),{nativeCode}});
+  recovered.sourceViews[viewControl->getArg(3)].push_back({viewControl->getArg(3),-8,unsigned(outer),{wrongEmbedding}});
+  IndirectAnalysis enclosingEffects(recovered);
+  if(!enclosingEffects.nonCodeSpan(outerData,8,0,dataUse) ||
+     enclosingEffects.nonCodeSpan(outerData,9,0,dataUse) ||
+     enclosingEffects.nonCodeSpan(outerCode,1,0,returnView) ||
+     enclosingEffects.nonCodeSpan(outerOverrun,1,0,returnView) ||
+     enclosingEffects.nonCodeSpan(ambiguousData,8,0,returnView) ||
+     enclosingEffects.nonCodeSpan(nativeCode,8,0,returnView) ||
+     enclosingEffects.nonCodeSpan(wrongEmbedding,8,0,returnView))return 1;
   if(!spans.dataSpan(container,0,40) || !spans.dataSpan(container,3,34) ||
      !spans.dataSpan(container,48,8) || spans.dataSpan(container,32,16) ||
      spans.dataSpan(container,39,2) || spans.dataSpan(container,48,9) ||
