@@ -115,6 +115,7 @@ public:
 
 struct WriterView {
   uint64_t bytes;
+  uint64_t alignment;
   SmallVector<WriterField,8> fields, writes;
 };
 static std::optional<WriterView> writerView(Argument &argument) {
@@ -129,7 +130,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
   }
   while(auto *derived=dyn_cast_or_null<DIDerivedType>(type))type=derived->getBaseType();
   if(!type || !type->getSizeInBits() || type->getSizeInBits()%8)return std::nullopt;
-  WriterView view{type->getSizeInBits()/8,{}, {}};
+  WriterView view{type->getSizeInBits()/8,std::max(uint64_t(8),uint64_t(type->getAlignInBits()/8)),{}, {}};
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
   SmallVector<std::pair<Value *,int64_t>,16> pending{{&argument,0}};
   DenseMap<Value *,int64_t> seen;
@@ -282,7 +283,7 @@ int main(int argc,char **argv) {
     if(Control=="null") {args.push_back(ConstantPointerNull::get(cast<PointerType>(arg.getType())));continue;}
     auto *bytes=ArrayType::get(b.getInt8Ty(),view.bytes-(Control=="undersized"));
     auto *data=new GlobalVariable(*unit,bytes,Control=="readonly",GlobalValue::InternalLinkage,ConstantAggregateZero::get(bytes),"__u_writer_input");
-    data->setAlignment(Align(8));
+    data->setAlignment(Align(view.alignment));
     if(Control!="valid") {args.push_back(data);continue;}
     unsigned i=0;
     for(auto field:view.fields) {

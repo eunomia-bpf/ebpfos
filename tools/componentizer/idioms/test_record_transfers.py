@@ -60,11 +60,11 @@ def main():
             a.out/(name+'-memory.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('copy','conditional','portion','overlap_up','overlap_down','copy_then_write')
-    excluded=('dynamic','pointer_bits','pointer_source','padding','padding_source','owned_fields','const_fields','outside','nullable','empty')
+    accepted=('copy','conditional','portion','overlap_up','overlap_down','copy_then_write','padding','padding_source')
+    excluded=('dynamic','pointer_bits','pointer_source','owned_fields','const_fields','outside','nullable','empty')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
-    for name in ('copy','conditional','portion'):
+    for name in ('copy','conditional','portion','padding'):
         assert (functions[name],'arg:nonnull',1) not in tags,name
     assert (functions['copy_then_write'],'arg:nonnull',1) in tags
     before=sections((a.out/'source.o').read_bytes())[1]

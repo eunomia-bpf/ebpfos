@@ -57,8 +57,8 @@ def main():
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0])
           for t in types.values() if t['kind']==17}
-    accepted=('write_words','write_bytes','volatile_words','atomic_words')
-    excluded=('read_words','padding','pointer_bits','mixed_fields','tagged_fields',
+    accepted=('write_words','write_bytes','volatile_words','atomic_words','padding')
+    excluded=('read_words','pointer_bits','mixed_fields','tagged_fields',
               'const_view','outside','nullable')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name

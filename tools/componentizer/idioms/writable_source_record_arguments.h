@@ -46,7 +46,12 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
   type=mutableStorageType(type);
   uint64_t bits=type ? type->getSizeInBits() : 0;
   if(!bytes || !bits || bits%8 || offset>=bits/8 || bytes>bits/8-offset)return false;
-  if(isa<DIBasicType>(type))return scalarSourceStorage(type);
+  // A complete mutable scalar-only aggregate has no pointer representations
+  // or qualified members. Its padding is ordinary numeric storage too. Keep
+  // the original byte operations and extent; initialized caller bytes and
+  // bounds remain stock obligations. Mixed pointer, const and tagged records
+  // still require the exact member proofs below.
+  if(scalarSourceStorage(type))return true;
   auto *record=dyn_cast<DICompositeType>(type);
   if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return false;
   if(record->getTag()==dwarf::DW_TAG_enumeration_type)return true;
@@ -66,7 +71,7 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
     if(size && !(size%8) && offset>=start && offset-start<size/8 &&
         bytes<=size/8-(offset-start) && scalarSourceSpan(member->getBaseType(),offset-start,bytes))return true;
   }
-  return false; // Padding, crossed fields and pointer representations grant none.
+  return false; // Mixed-record padding and pointer representations grant none.
 }
 // A full mutable pointer slot can hold NULL or supply opaque numeric bits.
 // Source layout establishes only that slot's storage, never its pointee,

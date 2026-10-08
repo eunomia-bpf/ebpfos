@@ -12,6 +12,14 @@ struct record { unsigned words[8]; };
 struct pointer_record { void *p; word words[3]; };
 struct padded { unsigned char first; word rest[3]; };
 struct owned { word first __attribute__((btf_decl_tag("owner"))); word rest[3]; };
+struct nested { void *p; struct padded numeric; };
+struct padded_array { struct padded records[2]; };
+union padded_union { struct padded fields; word words[4]; };
+struct union_container { union padded_union numeric; };
+struct qualified { const unsigned char first; word rest[3]; };
+struct floating { unsigned char first; double rest[3]; };
+struct bitfield { unsigned first:1; word rest[3]; };
+struct mixed_padding { unsigned char first; void *p; };
 void clear(struct record *p) { __builtin_memset(p,0,sizeof(*p)); }
 void conditional(struct record *p,unsigned n) { if(n)__builtin_memset(p,0,sizeof(*p)); }
 void portion(struct record *p) { __builtin_memset(&p->words[2],0,16); }
@@ -19,6 +27,13 @@ void nonzero(struct record *p) { __builtin_memset(p,0x5a,sizeof(*p)); }
 void dynamic(struct record *p,word n) { __builtin_memset(p,0,n); }
 void pointer_bits(struct pointer_record *p) { __builtin_memset(p,1,sizeof(*p)); }
 void padding(struct padded *p) { __builtin_memset(p,0,sizeof(*p)); }
+void nested_padding(struct nested *p) { __builtin_memset(&p->numeric,0,sizeof(p->numeric)); }
+void array_padding(struct padded_array *p) { __builtin_memset(p,0,sizeof(*p)); }
+void union_padding(struct union_container *p) { __builtin_memset(&p->numeric,0x5a,sizeof(p->numeric)); }
+void qualified_padding(struct qualified *p) { __builtin_memset(p,0,sizeof(*p)); }
+void floating_padding(struct floating *p) { __builtin_memset(p,0,sizeof(*p)); }
+void bitfield_padding(struct bitfield *p) { __builtin_memset(p,0,sizeof(*p)); }
+void mixed_padding(struct mixed_padding *p) { __builtin_memset((char *)p+1,0,7); }
 void owned_fields(struct owned *p) { __builtin_memset(p,0,sizeof(*p)); }
 void const_fields(const struct record *p) { __builtin_memset((void *)p,0,sizeof(*p)); }
 void outside(struct record *p) { __builtin_memset(&p->words[4],0,32); }
@@ -56,8 +71,9 @@ def main():
             a.out/(name+'-memory.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('clear','conditional','portion','nonzero')
-    excluded=('dynamic','pointer_bits','padding','owned_fields','const_fields','outside','nullable','empty')
+    accepted=('clear','conditional','portion','nonzero','padding','nested_padding','array_padding','union_padding')
+    excluded=('dynamic','pointer_bits','owned_fields','const_fields','outside','nullable','empty',
+              'qualified_padding','floating_padding','bitfield_padding','mixed_padding')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
     before=sections((a.out/'source.o').read_bytes())[1]
