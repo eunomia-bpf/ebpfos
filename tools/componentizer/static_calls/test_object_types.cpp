@@ -46,8 +46,39 @@ int main(int argc,char **argv) {
   loaded->addIncoming(links,entry);loaded->addIncoming(next,loop);
   auto *changed=builder.CreateLoad(changing->getType(),builder.CreateStructGEP(changing->getValueType(),mismatched,0));
   mismatched->addIncoming(changing,entry);mismatched->addIncoming(changed,loop);
+  auto *firstCallback=module->getFunction("target_add"),*secondCallback=module->getFunction("target_xor");
+  if(!firstCallback || !secondCallback)return 2;
+  IRBuilder<> mergePhis(loop->getFirstNonPHI());
+  auto *callbacks=mergePhis.CreatePHI(firstCallback->getType(),2);
+  callbacks->addIncoming(firstCallback,entry);
+  callbacks->addIncoming(builder.CreateSelect(condition,callbacks,secondCallback),loop);
+  auto *unknownCallback=mergePhis.CreatePHI(firstCallback->getType(),2);
+  unknownCallback->addIncoming(UndefValue::get(firstCallback->getType()),entry);
+  unknownCallback->addIncoming(unknownCallback,loop);
+  auto *memoryCallback=mergePhis.CreatePHI(firstCallback->getType(),2);
+  auto *callbackSlot=new GlobalVariable(*module,firstCallback->getType(),false,
+    GlobalValue::InternalLinkage,firstCallback,"merge_callback_storage");
+  memoryCallback->addIncoming(firstCallback,entry);
+  memoryCallback->addIncoming(builder.CreateLoad(firstCallback->getType(),callbackSlot),loop);
+  auto *firstKey=new GlobalVariable(*module,builder.getInt64Ty(),false,
+    GlobalValue::InternalLinkage,builder.getInt64(0),"merge_first_key");
+  auto *secondKey=new GlobalVariable(*module,builder.getInt64Ty(),false,
+    GlobalValue::InternalLinkage,builder.getInt64(0),"merge_second_key");
+  auto *keys=mergePhis.CreatePHI(firstKey->getType(),2);
+  keys->addIncoming(firstKey,entry);
+  keys->addIncoming(builder.CreateSelect(condition,keys,secondKey),loop);
   builder.CreateCondBr(condition,loop,exit);builder.SetInsertPoint(exit);builder.CreateRetVoid();
   if(verifyModule(*module,&errs()))return 1;
+  auto values=source.effectFlow(callbacks,nullptr);
+  if(!values.unknown.empty() || values.targets!=std::set<Function *>{firstCallback,secondCallback} || values.null ||
+     source.effectFlow(unknownCallback,nullptr).unknown.empty() ||
+     !source.effectFlow(memoryCallback,nullptr).unknown.count("mutable_memory"))return 1;
+  Binding firstBinding;firstBinding.key=firstKey;source.bindings.emplace(firstKey,std::move(firstBinding));
+  Binding secondBinding;secondBinding.key=secondKey;source.bindings.emplace(secondKey,std::move(secondBinding));
+  Analysis::KeySet keyValues;std::set<Value *> keyPath;source.keyFlow(keys,keyValues,keyPath);
+  if(!keyValues.unknown.empty() || keyValues.keys!=std::set<GlobalVariable *>{firstKey,secondKey})return 1;
+  Analysis::KeySet unknownKeys;keyPath.clear();source.keyFlow(unknownCallback,unknownKeys,keyPath);
+  if(unknownKeys.unknown.empty())return 1;
   errs()<<"object_types expected="<<expected<<" same="<<source.objectType(same)
         <<" frozen="<<source.objectType(frozen)<<" seeded="<<source.objectType(seeded)
         <<" seedless="<<source.objectType(seedless)<<" different="<<source.objectType(different)
@@ -479,4 +510,5 @@ int main(int argc,char **argv) {
   outs()<<"Complete native stack declarations recover scalar and unnamed record storage; callbacks retained, fragments/size drift/multiple/dynamic/conflicting/erased objects refused: pass\n";
   outs()<<"Private address parameters retain every actual object/span; mixed, unknown, public, address-taken, recursive and crossing flows stay unresolved; callback fields retained: pass\n";
   outs()<<"Seeded native record strides preserve nominal types; changed and byte strides refused; erased callee/store slots retain code effects without guessed prototypes: pass\n";
+  outs()<<"Local callback/key merge backedges retain all finite inputs; undefined seeds and mutable memory remain unresolved: pass\n";
 }

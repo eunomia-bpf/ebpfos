@@ -767,6 +767,30 @@ struct Analysis {
   Flow effectFlow(Value *v,const CallContext *context,const LoadEffect *loads=nullptr) {
     Flow r;std::set<Value *> path;flow(v,r,path,0,context,loads);return r;
   }
+  bool mergeValue(Value *value) {
+    return isa<PHINode>(value) || isa<SelectInst>(value) || isa<FreezeInst>(value);
+  }
+  bool mergeInputs(Value *value,const CallContext *context,SmallVectorImpl<Value *> &leaves) {
+    // A local SSA backedge carries existing values; it is not another
+    // producer. Collect every non-merge input once, then apply the ordinary
+    // source rules to those inputs. Memory and interprocedural cycles still
+    // go through their own effect/recursion checks.
+    SmallVector<Value *,16> pending{value};std::set<Value *> seen;
+    while(!pending.empty()) {
+      auto *input=pending.pop_back_val()->stripPointerCastsAndAliases();
+      if(!seen.insert(input).second)continue;
+      if(seen.size()>512)return false;
+      if(auto *phi=dyn_cast<PHINode>(input)) {
+        for(unsigned i=phi->getNumIncomingValues();i;--i)pending.push_back(phi->getIncomingValue(i-1));
+      } else if(auto *select=dyn_cast<SelectInst>(input)) {
+        auto *condition=dyn_cast_or_null<ConstantInt>(literal(select->getCondition(),context));
+        if(condition)pending.push_back(condition->isZero() ? select->getFalseValue() : select->getTrueValue());
+        else {pending.push_back(select->getFalseValue());pending.push_back(select->getTrueValue());}
+      } else if(auto *freeze=dyn_cast<FreezeInst>(input))pending.push_back(freeze->getOperand(0));
+      else leaves.push_back(input);
+    }
+    return !leaves.empty();
+  }
   void flow(Value *v,Flow &r,std::set<Value *> &active,unsigned depth=0,
             const CallContext *context=nullptr,const LoadEffect *loads=nullptr) {
     if(depth>24 || ++r.visits>512 || !active.insert(v).second){r.unknown.insert("cyclic_or_deep_value_flow");return;}
@@ -778,13 +802,11 @@ struct Analysis {
     else if(auto *cast=dyn_cast<Operator>(bare);cast && cast->getOpcode()==Instruction::PtrToInt &&
             cast->getType()->isIntegerTy(m.getDataLayout().getPointerSizeInBits(
               cast->getOperand(0)->getType()->getPointerAddressSpace())))flow(cast->getOperand(0),r,active,depth+1,context,loads);
-    else if(auto *s=dyn_cast<SelectInst>(bare)) {
-      auto *condition=dyn_cast_or_null<ConstantInt>(literal(s->getCondition(),context));
-      if(condition)flow(condition->isZero() ? s->getFalseValue() : s->getTrueValue(),r,active,depth+1,context,loads);
-      else {flow(s->getTrueValue(),r,active,depth+1,context,loads);flow(s->getFalseValue(),r,active,depth+1,context,loads);}
+    else if(mergeValue(bare)) {
+      SmallVector<Value *,16> leaves;
+      if(!mergeInputs(bare,context,leaves))r.unknown.insert("cyclic_or_deep_value_flow");
+      for(auto *input:leaves)flow(input,r,active,depth+1,context,loads);
     }
-    else if(auto *p=dyn_cast<PHINode>(bare))for(auto &in:p->incoming_values())flow(in,r,active,depth+1,context,loads);
-    else if(auto *freeze=dyn_cast<FreezeInst>(bare))flow(freeze->getOperand(0),r,active,depth+1,context,loads);
     else if(auto *a=dyn_cast<Argument>(bare)) {
       if(recordFlows)r.origins.push_back(json::Object{{"kind","argument"},{"function",a->getParent()->getName()},{"argument",a->getArgNo()}});
       if(auto *actual=context ? actualArgument(context->call,a) : nullptr) {
@@ -912,15 +934,11 @@ struct Analysis {
     else if(auto *global=dyn_cast<GlobalVariable>(bare)) {
       if(bindings.count(global))out.keys.insert(global);
       else out.unknown.insert("unresolved_key_global");
-    } else if(auto *phi=dyn_cast<PHINode>(bare))
-      for(auto &value:phi->incoming_values())follow(value,context);
-    else if(auto *select=dyn_cast<SelectInst>(bare)) {
-      auto *condition=dyn_cast_or_null<ConstantInt>(literal(select->getCondition(),context));
-      for(auto *value:{select->getTrueValue(),select->getFalseValue()}) {
-        if(condition && value!=(condition->isZero()?select->getFalseValue():select->getTrueValue()))continue;
-        follow(value,context);
-      }
-    } else if(auto *freeze=dyn_cast<FreezeInst>(bare))follow(freeze->getOperand(0),context);
+    } else if(mergeValue(bare)) {
+      SmallVector<Value *,16> leaves;
+      if(!mergeInputs(bare,context,leaves))out.unknown.insert("cyclic_or_deep_key_flow");
+      for(auto *input:leaves)follow(input,context);
+    }
     else if(auto *argument=dyn_cast<Argument>(bare)) {
       if(auto *actual=context ? actualArgument(context->call,argument) : nullptr)
         follow(actual,context->parent);
