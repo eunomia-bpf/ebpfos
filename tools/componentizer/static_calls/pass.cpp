@@ -96,6 +96,8 @@ struct Analysis {
   std::set<AllocaInst *> localConflicts;
   std::map<Value *,unsigned> objectAssumptions;
   std::set<Value *> objectTypePath;
+  std::map<std::string,std::optional<ebpfos::AssemblyMemoryEffects>> assemblyReadSources;
+  std::map<CallBase *,Value *> assemblyReadAddresses;
   struct SourceView {
     Value *root; int64_t offset; unsigned record;
     SmallVector<Instruction *,2> definitions;
@@ -389,9 +391,29 @@ struct Analysis {
     unsigned result=objectTypeImpl(v,depth);
     objectTypePath.erase(v);return result;
   }
+  unsigned assemblyReadObjectType(CallBase *call,unsigned depth) {
+    auto found=assemblyReadAddresses.find(call);
+    if(found==assemblyReadAddresses.end()) {
+      Value *address=nullptr;
+      if(auto text=ebpfos::assemblyMemoryEffectsSource(*call)) {
+        auto summary=assemblyReadSources.find(*text);
+        if(summary==assemblyReadSources.end())summary=assemblyReadSources.emplace(
+          *text,ebpfos::assemblyMemoryEffectsFromSource(*text)).first;
+        if(summary->second)address=ebpfos::assemblyPointerReadAddress(*call,*summary->second);
+      }
+      found=assemblyReadAddresses.emplace(call,address).first;
+    }
+    auto *pointer=found->second ? btf.type(btf.strip(addressType(found->second,depth+1,call))) : nullptr;
+    return pointer && btf_is_ptr(pointer) ? btf.strip(pointer->type) : 0;
+  }
   unsigned objectTypeImpl(Value *v,unsigned depth) {
     if(depth>24)return 0;
     v=v->stripPointerCasts();
+    if(auto *cast=dyn_cast<IntToPtrInst>(v))
+      if(!cast->getType()->getPointerAddressSpace() && cast->getOperand(0)->getType()->isIntegerTy(
+           m.getDataLayout().getPointerSizeInBits(0)))
+        if(auto *call=dyn_cast<CallBase>(cast->getOperand(0));call && call->isInlineAsm())
+          return assemblyReadObjectType(call,depth);
     if(isa<PHINode>(v) || isa<SelectInst>(v) || isa<FreezeInst>(v)) {
       // Pointer merges retain a source object type only when every live
       // input has that same nominal BTF identity. A backedge supplies no
@@ -469,9 +491,16 @@ struct Analysis {
       return result;
     }
     if(auto *l=dyn_cast<LoadInst>(v)){auto *t=btf.type(btf.strip(addressType(l->getPointerOperand(),depth+1,l)));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}
-    if(auto *call=dyn_cast<CallBase>(v))if(auto *callee=function(call->getCalledOperand())) {
+    if(auto *call=dyn_cast<CallBase>(v)) {
+      if(call->isInlineAsm()) {
+        // Retain the native pointee of the loaded slot, just as for an IR
+        // load. This supplies no lifetime, bounds, non-NULL or write authority.
+        return call->getType()->isPointerTy() ? assemblyReadObjectType(call,depth) : 0;
+      }
+      if(auto *callee=function(call->getCalledOperand())) {
       auto *p=btf.type(prototype(callee));auto *t=p && btf_is_func_proto(p) ? btf.type(btf.strip(p->type)) : nullptr;
       return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;
+      }
     }
     return 0;
   }

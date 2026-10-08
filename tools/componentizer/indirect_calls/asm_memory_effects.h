@@ -7,6 +7,7 @@
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/MC/MCAsmInfo.h"
 #include "llvm/MC/MCDisassembler/MCDisassembler.h"
 #include "llvm/MC/MCParser/MCAsmParser.h"
@@ -28,10 +29,17 @@ struct AssemblyMemoryAccess {
   int64_t offset;
   bool reads,writes,perCpu;
 };
+struct AssemblyMemoryRead {
+  unsigned resultBank;
+  AssemblyMemoryAccess access;
+  std::string symbol={};
+};
 struct AssemblyMemoryEffects {
   bool reads, writes;
   std::vector<AssemblyMemoryAccess> accesses;
   bool unknownReads=false,unknownWrites=false;
+  // Only a complete, single full-width MOV load transports a source pointer.
+  std::optional<AssemblyMemoryRead> pointerRead={};
 };
 
 // A constraint-only memory clobber orders accesses; it does not assign a
@@ -137,6 +145,55 @@ inline std::optional<llvm::SmallVector<uint8_t>> assemblyLockMetadataBytes(
   }
   return SmallVector<uint8_t>(bytes);
 }
+inline std::optional<AssemblyMemoryEffects> assemblySymbolPointerRead(
+    llvm::StringRef expanded,const llvm::Target &target,llvm::MCSubtargetInfo &subtarget,
+    llvm::MCContext &context,const llvm::MCInstrInfo &instructions,const llvm::MCRegisterInfo &registers) {
+  using namespace llvm;
+  auto assembled=asm_lifter::assembleTemplate((Twine(".text\n")+expanded+"\n").str());
+  if(!assembled){consumeError(assembled.takeError());return {};}
+  auto &object=*assembled->getBinary();std::optional<object::SectionRef> text;
+  for(auto section:object.sections()) {
+    auto name=section.getName();if(!name){consumeError(name.takeError());return {};}
+    if(*name==".text")text=section;
+    else if(section.getSize() && (object::ELFSectionRef(section).getFlags() & (ELF::SHF_ALLOC|ELF::SHF_EXECINSTR)))return {};
+  }
+  if(!text)return {};
+  auto contents=text->getContents();if(!contents){consumeError(contents.takeError());return {};}
+  auto bytes=arrayRefFromStringRef(*contents);
+  MCInst instruction;uint64_t size=0;
+  std::unique_ptr<MCDisassembler> decoder(target.createMCDisassembler(subtarget,context));
+  if(!decoder || decoder->getInstruction(instruction,size,bytes,0,nulls())!=MCDisassembler::Success ||
+     size!=bytes.size() || size<4 || instructions.getName(instruction.getOpcode())!="MOV64rm" ||
+     instruction.getNumOperands()!=6)return {};
+  auto &out=instruction.getOperand(0);auto &base=instruction.getOperand(1);
+  auto &scale=instruction.getOperand(2);auto &index=instruction.getOperand(3);
+  auto &displacement=instruction.getOperand(4);auto &segment=instruction.getOperand(5);
+  if(!out.isReg() || !base.isReg() || base.getReg() || !scale.isImm() || scale.getImm()!=1 ||
+     !index.isReg() || index.getReg() || !displacement.isImm() || displacement.getImm() || !segment.isReg())return {};
+  auto result=asm_lifter::machineRegister(registers.getName(out.getReg()));
+  bool perCpu=segment.getReg() && StringRef(registers.getName(segment.getReg()))=="GS";
+  if(!result || result->bits!=64 || (segment.getReg() && !perCpu))return {};
+  std::string symbol;unsigned relocations=0;
+  for(auto section:object.sections()) {
+    auto relocated=section.getRelocatedSection();if(!relocated){consumeError(relocated.takeError());return {};}
+    for(auto relocation:section.relocations()) {
+      if(*relocated==object.section_end() || **relocated!=*text || ++relocations!=1 ||
+         relocation.getType()!=ELF::R_X86_64_32S || relocation.getOffset()!=size-4)return {};
+      auto target=relocation.getSymbol();if(target==object.symbol_end())return {};
+      auto name=target->getName();auto targetSection=target->getSection();
+      auto addend=object::ELFRelocationRef(relocation).getAddend();
+      if(!name){consumeError(name.takeError());return {};}
+      if(!targetSection){consumeError(targetSection.takeError());return {};}
+      if(!addend){consumeError(addend.takeError());return {};}
+      if(*targetSection!=object.section_end() || *addend || !name->starts_with("__inline_operand_"))return {};
+      symbol=name->str();
+    }
+  }
+  if(relocations!=1)return {};
+  AssemblyMemoryEffects effects{true,false,{}};effects.unknownReads=true;
+  effects.pointerRead=AssemblyMemoryRead{result->index,{~0U,8,0,true,false,perCpu},symbol};
+  return effects;
+}
 inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm::StringRef expanded) {
   using namespace llvm;
   static const bool initialized=[] {
@@ -166,6 +223,9 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
   for(auto &instruction:streamer.instructions)bytes.append(instruction.bytes);
   std::set<uint64_t> lockOffsets;
   if(streamer.unresolved) {
+    // A symbolic address remains a source operand. Bind its actual ELF
+    // relocation, not template text or a guessed register value.
+    if(auto read=assemblySymbolPointerRead(expanded,*target,*subtarget,context,*instructions,*registers))return read;
     // The instruction recorder allows only text instructions and 32-bit
     // lock records. The object reader then checks their actual extents and
     // relocations. Other sections, data bytes and unresolved code stay open.
@@ -227,7 +287,15 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
         if(access){ambiguous=true;break;}
         access=AssemblyMemoryAccess{reg->index,width,displacement.getImm(),reads,writes,perCpu};
       }
-      if(access && !ambiguous){effects.accesses.push_back(*access);attributed=true;}
+      if(access && !ambiguous){
+        effects.accesses.push_back(*access);attributed=true;
+        if(!offset && size==bytes.size() && opcode=="MOV64rm" &&
+           description.getNumDefs()==1 && instruction.getNumOperands()==6 &&
+           instruction.getOperand(0).isReg())
+          if(auto result=asm_lifter::machineRegister(registers->getName(instruction.getOperand(0).getReg()));
+             result && result->bits==64)
+            effects.pointerRead=AssemblyMemoryRead{result->index,*access};
+      }
     }
     if(!attributed){effects.unknownReads|=reads;effects.unknownWrites|=writes;}
     // Any definition, including a subregister or implicit definition, loses
@@ -248,5 +316,31 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
 inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffects(llvm::CallBase &call) {
   auto source=assemblyMemoryEffectsSource(call);
   return source?assemblyMemoryEffectsFromSource(*source):std::nullopt;
+}
+inline llvm::Value *assemblyPointerReadAddress(llvm::CallBase &call,const AssemblyMemoryEffects &effects) {
+  using namespace llvm;
+  bool pointer=call.getType()->isPointerTy() && !call.getType()->getPointerAddressSpace();
+  if((!pointer && !call.getType()->isIntegerTy(64)) ||
+     !effects.pointerRead || effects.pointerRead->access.offset)return nullptr;
+  auto *assembly=dyn_cast<InlineAsm>(call.getCalledOperand());
+  asm_lifter::InlineBindings bindings;
+  if(!assembly || !bindings.bind(call,*assembly) || bindings.abi.outputs.size()!=1)return nullptr;
+  auto result=asm_lifter::machineRegister(bindings.abi.outputs.front());
+  if(!result || result->bits!=64 || result->index!=effects.pointerRead->resultBank)return nullptr;
+  auto &access=effects.pointerRead->access;Value *address=nullptr;
+  for(auto &operand:bindings.operands)
+    if(operand.value && (effects.pointerRead->symbol.empty() ?
+         operand.reg=="R"+std::to_string(access.bank) : operand.text=="$"+effects.pointerRead->symbol)) {
+      if(address && address!=operand.value)return nullptr;
+      address=operand.value;
+    }
+  if(!address || !address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace())return nullptr;
+  if(access.perCpu) {
+    int64_t offset=0;
+    auto *base=GetPointerBaseWithConstantOffset(address,offset,call.getModule()->getDataLayout());
+    auto *global=dyn_cast<GlobalVariable>(base);
+    if(!global || !global->getSection().starts_with(".data..percpu"))return nullptr;
+  }
+  return address;
 }
 } // namespace ebpfos

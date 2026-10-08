@@ -92,6 +92,46 @@ int main(int argc,char **argv) {
      source.objectType(badStride) || source.objectType(byteStride))return 1;
   if(!source.objectType(links) || source.objectType(loaded)!=source.objectType(links) ||
      source.objectType(mismatched))return 1;
+  // Exact machine loads retain the source slot's pointee, not an output
+  // register guess. Narrow loads, changed values and wrong segments do not.
+  auto *pointerSlot=module->getNamedGlobal("linked_pointer");
+  auto *linkedObject=module->getNamedGlobal("linked_object");
+  if(!pointerSlot || !linkedObject)return 2;
+  IRBuilder<> machineReads(exit->getTerminator());
+  auto *readSignature=FunctionType::get(add->getType(),{add->getType()},false);
+  auto machineRead=[&](StringRef text,Value *address,StringRef constraints="=r,*m,~{memory}") {
+    auto *call=machineReads.CreateCall(InlineAsm::get(readSignature,text,constraints,true),{address});
+    call->addParamAttr(0,Attribute::get(context,Attribute::ElementType,pointerSlot->getValueType()));
+    return call;
+  };
+  auto *read=machineRead("movq $1, $0",pointerSlot);
+  auto *otherRead=machineRead("movq $1, $0",module->getNamedGlobal("other_linked_pointer"));
+  if(source.objectType(read)!=source.objectType(linkedObject) ||
+     source.objectType(otherRead)!=source.objectType(module->getNamedGlobal("other_linked_object")) ||
+     source.objectType(machineRead("movq $1, $0; addq $$8, $0",pointerSlot)) ||
+     source.objectType(machineRead("movl $1, ${0:k}",pointerSlot)) ||
+     source.objectType(machineRead("movq $1, %rax",pointerSlot,"=r,*m,~{rax},~{memory}")) ||
+     source.objectType(machineRead("movq %fs:$1, $0",pointerSlot)) ||
+     source.objectType(machineRead("movq %gs:$1, $0",pointerSlot)) ||
+     source.objectType(machineRead("movq 8$1, $0",pointerSlot)) ||
+     source.objectType(machineRead("movq $1, $0",ConstantPointerNull::get(cast<PointerType>(add->getType())))))return 1;
+  auto *cpuSlot=new GlobalVariable(*module,pointerSlot->getValueType(),false,
+    GlobalValue::InternalLinkage,pointerSlot->getInitializer(),"machine_read_cpu_slot");
+  cpuSlot->setSection(".data..percpu");
+  source.sourceStorage[cpuSlot]={source.objectType(pointerSlot),0};
+  if(source.objectType(machineRead("movq %gs:$1, $0",cpuSlot))!=source.objectType(linkedObject))return 1;
+  auto *numericSignature=FunctionType::get(builder.getInt64Ty(),{add->getType()},false);
+  auto symbolicRead=[&](StringRef text,Value *address) {
+    return machineReads.CreateCall(InlineAsm::get(numericSignature,text,"=r,i",true),{address});
+  };
+  auto *numericRead=symbolicRead("movq %gs:${1:a}, $0",cpuSlot);
+  auto *transport=machineReads.CreateIntToPtr(numericRead,add->getType());
+  if(source.objectType(transport)!=source.objectType(linkedObject) ||
+     source.objectType(machineReads.CreateIntToPtr(machineReads.CreateAdd(numericRead,builder.getInt64(8)),add->getType())) ||
+     source.objectType(machineReads.CreateIntToPtr(symbolicRead("movq %gs:${1:a}, $0",pointerSlot),add->getType())) ||
+     source.objectType(machineReads.CreateIntToPtr(symbolicRead("movq %fs:${1:a}, $0",cpuSlot),add->getType())) ||
+     source.objectType(machineReads.CreateIntToPtr(symbolicRead("movq %gs:${1:a}+8, $0",cpuSlot),add->getType())) ||
+     source.objectType(machineReads.CreateIntToPtr(symbolicRead("movq %gs:${1:a}, $0; addq $$8, $0",cpuSlot),add->getType())))return 1;
   auto *reader=module->getFunction("linked_reader");auto *otherView=module->getNamedGlobal("other_linked_pointer");
   if(!reader || !otherView)return 2;
   LoadInst *method=nullptr;

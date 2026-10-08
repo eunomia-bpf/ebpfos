@@ -17,7 +17,11 @@ int main() {
     auto value=effects(text);assert(value && !value->reads && !value->writes);
   }
   auto read=effects("movq (%rax), %rbx","~{rbx},~{memory}");
-  assert(read && read->reads && !read->writes);
+  assert(read && read->reads && !read->writes && read->pointerRead && read->pointerRead->resultBank==3);
+  auto changedRead=effects("movq (%rax), %rbx; addq $$8, %rbx","~{rbx},~{memory},~{cc}");
+  assert(changedRead && !changedRead->pointerRead);
+  auto narrowRead=effects("movl (%rax), %ebx","~{rbx},~{memory}");
+  assert(narrowRead && !narrowRead->pointerRead);
   auto write=effects("movq %rax, (%rbx)");
   assert(write && !write->reads && write->writes);
   auto macro=effects(".macro assignment\nmovq %rax, (%rbx)\n.endm\nassignment");
