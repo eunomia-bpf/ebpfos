@@ -263,8 +263,19 @@ def main():
     command("lower-mc", ["opt-18", "-load-pass-plugin", build / "closure_asm.so",
         "-passes=v-closure-asm,verify", mc_input, "-o",
         build / "closure-bpf.bc"])
+    # -fno-delete-null-pointer-checks keeps pointer-typed bitwise arithmetic
+    # visible to the verifier by carrying `nonnull` into the linked module.
+    # The tree and RCU drivers require it (their documented passing runs use
+    # it; without it the verifier rejects). Every other driver's documented
+    # passing run omits it, and for `container_closure_driver.c` it is unsafe:
+    # `nonnull` lets O2 SLP-vectorize a pointer select into a stack-returning
+    # form the verifier rejects.
+    null_pointer_checks = driver in ("tree_closure_driver.c",
+                                     "rcu_callback_list_driver.c",
+                                     "rcu_ordered_count_driver.c")
     command("build-driver", ["clang-18", "-target", "bpf", "-O2", "-g",
-        "-fshort-wchar", "-fno-delete-null-pointer-checks", "-emit-llvm", "-c", "-I", build,
+        "-fshort-wchar", *(["-fno-delete-null-pointer-checks"] if null_pointer_checks else []),
+        "-emit-llvm", "-c", "-I", build,
         *(["-DTREE_NEXT"] if args.fixture == "tree-next" else []),
         *(["-DTREE_EXPANDED"] if args.tree_expanded else []),
         *(["-DALPS_ONLY"] if args.fixture in ("alps-updates", "alps-alias-updates") else []),

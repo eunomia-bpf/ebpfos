@@ -54,6 +54,11 @@ bool acyclic(Function &function, DenseMap<Function *, unsigned> &colors) {
   return true;
 }
 bool containsUndefined(Value *value, SmallPtrSetImpl<Value *> &seen) {
+  // Vector lane poison is not source data: broadcast idioms build a constant
+  // vector from `insertelement <N x T> poison, x, 0` followed by a
+  // `shufflevector` that erases the remaining lanes. Such a vector is fully
+  // defined, so refuse only scalar undef/poison here.
+  if (value->getType()->isVectorTy()) return false;
   if (isa<UndefValue>(value) || isa<PoisonValue>(value)) return true;
   if (!seen.insert(value).second) return false;
   if (auto *instruction = dyn_cast<Instruction>(value)) {
