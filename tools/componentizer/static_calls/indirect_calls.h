@@ -34,8 +34,13 @@ struct IndirectAnalysis {
   std::vector<Site> sites;
   json::Array unattributedWrites,registrations;
   bool opaqueWrites=false,opaqueReads=false;
+  std::map<GlobalVariable *,bool> privateData;
+  unsigned privateDataWrites=0,privateDataReads=0;
   explicit IndirectAnalysis(Analysis &analysis):a(analysis) {}
   static bool opaqueCall(CallBase *call) {
+    // LLVM's inaccessible memory is disjoint from addressable source storage
+    // (for example llvm.assume's compiler state), including callback fields.
+    if(!call->isInlineAsm() && call->getMemoryEffects().onlyAccessesInaccessibleMem())return false;
     auto *callee=function(call->getCalledOperand());
     if(call->isInlineAsm())return true;
     if(!callee || !callee->isDeclaration())return false;
@@ -47,6 +52,52 @@ struct IndirectAnalysis {
     auto *pointer=a.btf.type(a.btf.strip(type));
     auto *p=pointer && btf_is_ptr(pointer) ? a.btf.type(a.btf.strip(pointer->type)) : nullptr;
     return p && btf_is_func_proto(p) ? a.btf.strip(pointer->type) : 0;
+  }
+  bool containsCodeStorage(unsigned type,unsigned depth=0) {
+    if(depth>24)return true;
+    type=a.btf.strip(type);auto *t=a.btf.type(type);if(!t)return true;
+    if(btf_is_ptr(t))return bool(codePrototype(type));
+    if(btf_is_array(t))return containsCodeStorage(btf_array(t)->type,depth+1);
+    if(btf_is_struct(t) || btf_is_union(t)) {
+      for(unsigned i=0;i<btf_vlen(t);++i)
+        if(containsCodeStorage(btf_members(t)[i].type,depth+1))return true;
+      return false;
+    }
+    return !btf_is_int(t) && !btf_is_enum(t) && !btf_is_enum64(t) && !btf_is_float(t);
+  }
+  bool privateDataAccess(Value *address,Type *valueType) {
+    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+    auto *global=dyn_cast<GlobalVariable>(base);
+    if(!global || offset<0 || !global->getValueType()->isSized())return false;
+    auto bytes=a.m.getDataLayout().getTypeStoreSize(valueType);
+    auto span=a.m.getDataLayout().getTypeAllocSize(global->getValueType());
+    if(bytes.isScalable() || span.isScalable() || uint64_t(offset)>span.getFixedValue() ||
+       bytes.getFixedValue()>span.getFixedValue()-uint64_t(offset))return false;
+    auto found=privateData.find(global);if(found!=privateData.end())return found->second;
+    GlobalStatus status;
+    // Direct loads/stores of a private object expose no address by which a
+    // callback reader or an opaque writer could alias it. A source code slot
+    // inside that object still requires the ordinary callback store proof.
+    bool known=global->hasLocalLinkage() && global->hasDefinitiveInitializer() &&
+      !global->isExternallyInitialized() && !global->isThreadLocal() &&
+      !containsCodeStorage(a.objectType(global)) && !GlobalStatus::analyzeGlobal(global,status);
+    std::set<Value *> pending{global},seen;
+    while(known && !pending.empty()) {
+      auto *pointer=*pending.begin();pending.erase(pending.begin());if(!seen.insert(pointer).second)continue;
+      for(auto *user:pointer->users()) {
+        if(auto *gep=dyn_cast<GEPOperator>(user)) {
+          if(gep->getPointerOperand()==pointer)pending.insert(gep);else known=false;
+        } else if(auto *load=dyn_cast<LoadInst>(user))known &= load->getPointerOperand()==pointer;
+        else if(auto *store=dyn_cast<StoreInst>(user))
+          known &= store->getPointerOperand()==pointer && store->getValueOperand()!=pointer;
+        else if(auto *atomic=dyn_cast<AtomicRMWInst>(user))
+          known &= atomic->getPointerOperand()==pointer && atomic->getValOperand()!=pointer;
+        else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(user))
+          known &= atomic->getPointerOperand()==pointer && atomic->getNewValOperand()!=pointer;
+        else known=false;
+      }
+    }
+    return privateData[global]=known;
   }
   Field member(unsigned type,int64_t offset,unsigned depth=0) {
     if(depth>24 || offset<0)return {0,0};
@@ -245,6 +296,8 @@ struct IndirectAnalysis {
         else if(a.callbackTable(address)) {
           // This exact private pointer storage has its own writer summary;
           // its nonescaping address cannot alias a nominal record field.
+        } else if(privateDataAccess(address,value->getType())) {
+          ++privateDataWrites;
         } else {
           // Erased destinations may alias a callback residence. Do not
           // manufacture a closed field set by ignoring these assignments.
@@ -252,8 +305,11 @@ struct IndirectAnalysis {
           unsigned root=a.objectType(base);auto *t=a.btf.type(a.btf.strip(root));
           // An exact declared non-code leaf is a different source field.
           unsigned leaf=a.addressType(address);auto *l=a.btf.type(a.btf.strip(leaf));
+          auto bytes=a.m.getDataLayout().getTypeStoreSize(value->getType());
+          auto leafBytes=leaf ? btf__resolve_size(a.btf.data,leaf) : -1;
           bool nonCode=t && btf_is_struct(t) && leaf && l && !btf_is_struct(l) &&
-            !btf_is_union(l) && !btf_is_array(l) && !codePrototype(leaf);
+            !btf_is_union(l) && !btf_is_array(l) && !codePrototype(leaf) &&
+            !bytes.isScalable() && leafBytes>0 && bytes.getFixedValue()<=uint64_t(leafBytes);
           if(!nonCode) {
             auto r=a.site(&i);r["address"]=a.operand(address);r["value"]=a.operand(value);
             r["btf_object"]=root;r["reason"]=t ? "unmapped_code_residence" : "erased_pointer_store";
@@ -307,8 +363,9 @@ struct IndirectAnalysis {
       }
       bool opaque=!unknown.empty() || values.targets.empty();
       for(auto *target:values.targets)opaque |= target->isDeclaration();
-      if(opaque && s.call->mayReadFromMemory())opaqueReads=true;
-      if(opaque && s.call->mayWriteToMemory()) {
+      bool dataMemory=!s.call->getMemoryEffects().onlyAccessesInaccessibleMem();
+      if(opaque && dataMemory && s.call->mayReadFromMemory())opaqueReads=true;
+      if(opaque && dataMemory && s.call->mayWriteToMemory()) {
         auto r=a.site(s.call);r["reason"]="opaque_indirect_memory_effect";
         r["callee"]=a.operand(s.call->getCalledOperand());
         unattributedWrites.push_back(std::move(r));opaqueWrites=true;

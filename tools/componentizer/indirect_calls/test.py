@@ -48,6 +48,7 @@ def main():
     assert erased['closed'] and erased['fields']==field['fields']
     assert erased['targets']==field['targets'] and erased['nullable']
     record = next(r for r in data['fields'] if r['name']=='struct operations.run')
+    assert not any(r['function']=='private_count' for r in data['unattributed_writes'])
     assert set(record['writers']) == {'store_callback', 'stack_ops_caller'}
     constructor=next(r for r in data['callback_arguments'] if r['interface']=='store_callback')
     assert constructor['argument']==0 and constructor['source_argument']==1
@@ -110,6 +111,7 @@ def main():
     assert not erased['calls'][0]['closed']
     assert 'unattributed_memory_writes' in erased['calls'][0]['unknown']
     assert erased['unattributed_writes']
+    assert any(r['function']=='escaped_data_store' for r in erased['unattributed_writes'])
     bits = discover('integer_fixture')
     assert not bits['calls'][0]['closed']
     assert 'unattributed_memory_writes' in bits['calls'][0]['unknown']
@@ -129,6 +131,24 @@ def main():
     masked = json.loads((out/'masked_fixture.json').read_text())
     assert all(not c['closed'] for c in masked['calls'] if c['fields'])
     assert any(r['reason']=='opaque_call_memory_effect' for r in masked['unattributed_writes'])
+    run(['llvm-as',here/'cross_field_store.ll','-o',out/'cross_field_store.bc'])
+    run(['llvm-link',out/'fixture.bc',out/'cross_field_store.bc','-o',out/'cross_field_fixture.bc'])
+    env['EBPFOS_INDIRECT_OUT']=str(out/'cross_field_fixture.json')
+    run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=ebpfos-indirect-discovery,verify',out/'cross_field_fixture.bc','-disable-output'],env=env)
+    crossing=json.loads((out/'cross_field_fixture.json').read_text())
+    crossing_call=next(r for r in crossing['calls'] if r['function']=='linked_reader')
+    assert not crossing_call['closed'] and 'unattributed_memory_writes' in crossing_call['unknown']
+    assert any(r['function']=='cross_field_write' for r in crossing['unattributed_writes'])
+    run(['llvm-extract','--func=cross_field_read',out/'cross_field_store.bc','-o',out/'cross_field_read.bc'])
+    run(['llvm-link',out/'fixture.bc',out/'cross_field_read.bc','-o',out/'cross_field_read_fixture.bc'])
+    env['EBPFOS_FIELD_BINDINGS_OUT']=str(out/'cross_field_read-bindings.json')
+    run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=ebpfos-indirect-lower,verify',out/'cross_field_read_fixture.bc','-disable-output'],env=env)
+    observed=json.loads((out/'cross_field_read-bindings.json').read_text())
+    entry=next(r for r in observed['fields'] if r['field']=='struct linked_methods.run')
+    assert entry['closed'] and not entry['encoded']
+    env['EBPFOS_INDIRECT_OUT']=str(out/'masked_fixture.json')
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
          '-passes=ebpfos-indirect-lower,verify', out/'masked_fixture.bc', '-o',
          out/'masked_fixture-lowered.bc'], env=env)

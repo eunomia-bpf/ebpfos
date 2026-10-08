@@ -271,10 +271,16 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       }
       if(auto *load=dyn_cast<LoadInst>(&i))if(!analysis.residence(load->getPointerOperand()).first) {
         if(a.callbackTable(load->getPointerOperand()))continue;
+        if(analysis.privateDataAccess(load->getPointerOperand(),load->getType())) {
+          ++analysis.privateDataReads;continue;
+        }
         auto raw=a.addressField(load->getPointerOperand());auto *root=a.btf.type(raw.first);
         unsigned leaf=a.addressType(load->getPointerOperand());auto *t=a.btf.type(a.btf.strip(leaf));
+        auto bytes=m.getDataLayout().getTypeStoreSize(load->getType());
+        auto leafBytes=leaf ? btf__resolve_size(a.btf.data,leaf) : -1;
         bool known=root && btf_is_struct(root) && t && !btf_is_struct(t) && !btf_is_union(t) &&
-          !btf_is_array(t) && !analysis.codePrototype(leaf);
+          !btf_is_array(t) && !analysis.codePrototype(leaf) && !bytes.isScalable() &&
+          leafBytes>0 && bytes.getFixedValue()<=uint64_t(leafBytes);
         if(!known)selected.clear();
       }
     }
@@ -565,6 +571,14 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       ConstantArray::get(parametersType,parameterRows),"__ebpfos_parameter_binding_table");
     parameterTable->setSection(".ebpfos.bindings.parameters");appendToCompilerUsed(m,{parameterTable});
     if(const char *report=std::getenv("EBPFOS_FIELD_BINDINGS_OUT")) {
+      std::map<std::string,unsigned> reasons;
+      for(auto &row:analysis.unattributedWrites)
+        if(auto reason=row.getAsObject()->getString("reason"))++reasons[reason->str()];
+      json::Object counts;for(auto &[reason,count]:reasons)counts[reason]=count;
+      json::Object writeEffects{{"private_data_writes",analysis.privateDataWrites},
+        {"private_data_reads",analysis.privateDataReads},
+        {"unattributed_writes",analysis.unattributedWrites.size()},
+        {"unattributed_by_reason",std::move(counts)}};
       std::error_code error;raw_fd_ostream out(report,error);
       if(error)report_fatal_error("cannot write field publication report");
       out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"specializations",std::move(specialization.records)},
@@ -572,6 +586,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         {"constant_record_calls",specialization.recordRewritten},{"constant_record_specializations",specialization.recordClones},
         {"finite_callback_calls",specialization.finiteRewritten},{"finite_callback_specializations",specialization.finiteClones},
         {"callback_refusals",specialization.refusalReport()},{"unresolved_calls",std::move(unresolved)},
+        {"write_effects",std::move(writeEffects)},
         {"fields",std::move(publication)},
         {"parameters",std::move(parameters)},{"globals",std::move(globalPublication)}}));
     }

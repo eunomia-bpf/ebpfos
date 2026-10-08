@@ -5,6 +5,10 @@ __attribute__((noinline)) long target_xor(long x) { return x ^ 85; }
 const struct operations add_operations = {target_add};
 const struct operations xor_operations = {target_xor};
 const struct operations null_operations = {0};
+/* Private scalar state does not share storage with an ops-table method. */
+static long private_counter;
+void private_count(long x) { __builtin_assume(x>=0); private_counter+=x; }
+long private_count_read(void) { return private_counter; }
 struct operations mutable_operations = {target_add};
 static __attribute__((noinline)) void store_callback(struct operations *ops,long (*fn)(long)) {
     ops->run=fn;
