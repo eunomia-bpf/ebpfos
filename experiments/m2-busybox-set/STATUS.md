@@ -1,36 +1,36 @@
 # BusyBox kernel: whole-image measurement
 
-**Stock own-body admitted 2,016/20,965 (9.62%);
-closure-complete 1,857/20,965 (8.86%)
+**Stock own-body admitted 2,255/20,965 (10.76%);
+closure-complete 2,095/20,965 (9.99%)
 over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
 
 
 | Metric | Current full batch |
 | --- | ---: |
-| Original IR functions measured / compiled | 20,965 / 14,408 |
-| Own-body admitted / closure-complete | 2016 / 1857 |
-| Auxiliary measured / compiled / admitted | 318 / 236 / 8 |
-| Common-core measured / compiled / admitted / closure-complete (of 2133) | 2131 / 1056 / 25 / 19 |
+| Original IR functions measured / compiled | 20,965 / 13,750 |
+| Own-body admitted / closure-complete | 2255 / 2095 |
+| Auxiliary measured / compiled / admitted | 319 / 202 / 8 |
+| Common-core measured / compiled / admitted / closure-complete (of 2141) | 2139 / 779 / 38 / 31 |
 
-Compiler: `Ubuntu LLVM version 18.1.3`. Stock verifier on guest image SHA256 `eeb5abc77c15`, BTF `e5848afb4a29`; unchanged limits.
-Guest build: `/workspaces/repository/.build/u-endstate-kernel`.
+Compiler: `Ubuntu LLVM version 18.1.3`. Stock verifier on guest image SHA256 `b068d04e3e74`, BTF `2148e80a7b61`; unchanged limits.
+Guest build: `/workspaces/canonical/20261006-2d3e88d9f`.
 Source IR/BTF: `/workspaces/canonical/20261006-2d3e88d9f/`;
 [WK report](../wk-whole-kernel/STATUS.md).
 Frozen configured image: 21,462 ELF functions (497 lack original IR);
-closure-complete 1,864/21,462 (8.69%),
-including auxiliaries. 20,986 image names measured; other bodies
+closure-complete 2,102/21,462 (9.79%),
+including auxiliaries. 20,987 image names measured; other bodies
 remain unmeasured. The changed persistent ELF is not recounted.
 
 ## Main failure stages
 
 | Failure stage | Functions | Leading classes |
 | --- | ---: | --- |
-| libbpf_failure | 10,002 | unresolved_symbol: 9,984; elf_section: 18 |
-| codegen | 4,388 | x86 inline assembly reached BPF backend: 3,961 |
+| libbpf_failure | 9,354 | unresolved_symbol: 9,336; elf_section: 18 |
+| codegen | 5,046 | x86 inline assembly reached BPF backend: 4,336 |
 | types | 2,169 | LLVM ERROR: unresolved indirect call target set before BPF code generation: 2,167 |
-| verifier_failure | 1,479 | pointer_provenance: 832 |
-| not_checked | 880 | load_entry: 880 |
-| link_failure | 30 | linked_optimize: 22 |
+| verifier_failure | 1,150 | pointer_provenance: 452 |
+| not_checked | 902 | load_entry: 902 |
+| link_failure | 88 | linked_types: 59 |
 | not_global | 1 | global_linkage: 1 |
 
 Loads require compiled callees. Classes are diagnostic observations.
@@ -40,7 +40,7 @@ source equivalence remains untested.
 
 ## Core and closure join
 
-[CORE.md](CORE.md) tracks current dependencies; this batch uses 2,133 core functions.
+[CORE.md](CORE.md) tracks current dependencies; this batch uses 2,141 core functions.
 Coverage conjoins all reachable source and auxiliary bodies through cycles;
 missing bodies and open targets block callers.
 WK/M2 closure count agreement: True. Historical fixtures add no coverage.
@@ -48,10 +48,10 @@ WK/M2 closure count agreement: True. Historical fixtures add no coverage.
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
-| Whole-batch change | 0 gained, 0 lost; net +0. No per-rule attribution. | Owner's representative native/BPF KVM test required |
+| Whole-batch change | 254 gained, 8 lost; net +246. No per-rule attribution. | Owner's representative native/BPF KVM test required |
 
-Raw WK rows/graph/KVM logs:`results/wk-20261008T152148Z`; M2 join:`results/m2-wk-full-152148-20261008.tar.gz`.
-Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261008T152148Z --out results/m2-wk-full-152148-20261008 --publish`.
+Raw WK rows/graph/KVM logs:`results/wk-20261008T151701Z`; M2 join:`results/m2-wk-full-151701-20261008.tar.gz`.
+Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261008T151701Z --out results/m2-wk-full-151701-20261008 --publish`.
 [Historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
