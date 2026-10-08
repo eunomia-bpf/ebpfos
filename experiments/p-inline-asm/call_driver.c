@@ -6,6 +6,8 @@
 struct request {unsigned function,seed;};
 struct answer {int result;unsigned untouched;unsigned long values[4];};
 struct answer closure_answer SEC(".bss.answer");
+unsigned long call_cpu_counter SEC(".data..percpu")=7;
+unsigned long __per_cpu_offset[8];
 extern unsigned long saved_call(unsigned long);
 extern unsigned long scalar_call64(unsigned,unsigned long);
 extern unsigned scalar_call32(unsigned,unsigned long);
@@ -35,6 +37,9 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
      (seed*0x9e3779b97f4a7c15UL)^0xdeadbeef071a3579UL;
  closure_answer.values[0]=value;closure_answer.values[1]=0;
  closure_answer.values[2]=value;closure_answer.values[3]=~value;
+ asm volatile("incq %%gs:%0" : "+m"(call_cpu_counter) : : "cc");
+ unsigned long entered;
+ asm volatile("movq %%gs:%1,%0" : "=r"(entered) : "m"(call_cpu_counter));
  if (request->function) {
   asm volatile("call saved_stack_call" : "+r"(call_stack) : : "memory","cc");
   closure_answer.values[1]=value;
@@ -51,7 +56,10 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  asm volatile("call call_scalar64" : "=a"(inline_result) : "D"(x),"S"(value)
               : "rcx","rdx","r8","r9","r10","r11","memory","cc");
  closure_answer.values[0]^=inline_result;
- closure_answer.result=0;closure_answer.untouched=0;
+ asm volatile("decq %%gs:%0" : "+m"(call_cpu_counter) : : "cc");
+ unsigned long counter;
+ asm volatile("movq %%gs:%1,%0" : "=r"(counter) : "m"(call_cpu_counter));
+ closure_answer.result=0;closure_answer.untouched=(entered!=8)||(counter!=7);
  return 0;
 }
 #ifndef NATIVE_ORACLE

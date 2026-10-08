@@ -224,6 +224,8 @@ class SourceDirectionFlags {
   std::map<std::tuple<std::string,DirectionFlag,unsigned>,DirectionFlag> assemblyTransfers;
   DirectionFlag operation(Instruction &instruction,DirectionFlag state) {
     auto *call=dyn_cast<CallBase>(&instruction);if (!call) return state;
+    if (ebpfos::koperationFunction(instruction))
+      return call->getMetadata("ebpfos.asm.preserves-df")?state:DirectionFlag::Unknown;
     if (call->isInlineAsm()) {
       auto &assembly=*cast<InlineAsm>(call->getCalledOperand());
       if (assembly.getDialect()!=InlineAsm::AD_ATT) return DirectionFlag::Unknown;

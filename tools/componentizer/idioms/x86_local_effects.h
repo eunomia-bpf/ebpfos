@@ -17,7 +17,7 @@ inline llvm::Value *emitLocalAdd(llvm::IRBuilder<> &builder,
   unsigned id = koperation_data::descriptorId(module,
       bits == 32 ? "local_add32" : "local_add64");
   return id ? koperation_data::emitKoperation(builder, id, id,
-      {memory, delta}, bits) : nullptr;
+      {memory, delta}, bits, true) : nullptr;
 }
 
 // Unlocked CMPXCHG also needs one locally indivisible memory instruction.
@@ -33,6 +33,6 @@ inline llvm::Value *emitLocalCompare(llvm::IRBuilder<> &builder,
   unsigned id = koperation_data::descriptorId(module,
       bits == 32 ? "local_cmpxchg32" : "local_cmpxchg64");
   return id ? koperation_data::emitKoperation(builder, id, id,
-      {memory, desired, expected}, bits) : nullptr;
+      {memory, desired, expected}, bits, true) : nullptr;
 }
 } // namespace x86_effects

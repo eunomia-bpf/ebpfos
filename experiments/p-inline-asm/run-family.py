@@ -93,7 +93,7 @@ try:
     native_objects=[]
     if args.family in ('calls','machine-queries','fences','cache'):
         if not args.asm_file_plugin:raise ValueError('--asm-file-plugin is required for '+args.family)
-        if args.family in ('machine-queries','fences','cache') and not args.kop_bindings_plugin:
+        if not args.kop_bindings_plugin:
             raise ValueError('--kop-bindings-plugin is required for '+args.family)
         fixture='asm_cache.S' if args.family=='cache' else 'asm_calls.S' if args.family=='calls' else 'asm_fences.S' if args.family=='fences' else 'asm_queries.S'
         names=('cache_state',) if args.family=='cache' else ('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
@@ -103,7 +103,7 @@ try:
             source_candidates=[dict(object=str(build/'calls.o'),nonrelocated_bytes_match=True)])
             for name in names])))
         file_bindings=['-load-pass-plugin='+str(args.kop_bindings_plugin.resolve())] if args.kop_bindings_plugin else []
-        file_pass='ebpfos-koperation-bindings,' if args.kop_bindings_plugin else ''
+        file_pass=('ebpfos-percpu-storage,' if args.family=='calls' else '')+'ebpfos-koperation-bindings,' if args.kop_bindings_plugin else ''
         command('lift-functions',['opt-18',*file_bindings,'-load-pass-plugin='+str(args.asm_file_plugin.resolve()),
             '-passes='+file_pass+'ebpfos-asm-file-batch,verify',build/'driver.bc','-o',build/'functions.bc'],
             env=dict(__import__('os').environ,EBPFOS_ASM_FILES_CATALOG=str(build/'catalog.json'),
@@ -157,7 +157,7 @@ try:
             'branches':['TEST32rr','TEST64rr','BT32rr','BT64rr','JCC_1','JCC_4','MOVSB'],
             'memory-writes':['MOV'+str(width)+form for width in (8,16,32,64) for form in (('mr',) if width==64 else ('mr','mi'))]+['MOV64mi32'],
             'strings':['MOVSB','MOVSW','MOVSL','MOVSQ','STOSB','STOSW','STOSL','STOSQ','TEST8ri','TEST64rr','JCC_1'],
-            'calls':['CALL64pcrel32','PUSH64r','POP64r']}[args.family],
+            'calls':['CALL64pcrel32','PUSH64r','POP64r','INC64m','DEC64m','MOV64rm']}[args.family],
         canonical_stock_load=not bool(args.admission_kernel_build),stock_load=True,
         admission_btf=str(admission_btf),admission_image=str(admission_image)),indent=2)+'\n')
     if args.family=='machine-queries':
@@ -171,6 +171,10 @@ try:
     if args.family=='cache':
         summary=json.loads((out/'summary.json').read_text())
         summary['observables']='registers, arithmetic flags and memory bytes; no cache-latency or persistence-ordering proof'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.family=='calls':
+        summary=json.loads((out/'summary.json').read_text())
+        summary['observables']='scalar arguments/results, saved registers, memory effects and CPU-local counter before/after CALL; no scheduling-interleaving proof'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     for name in ('driver.bc','lifted.bc','closure.o'):shutil.copy2(build/name,out/name)
     if args.test_btf:

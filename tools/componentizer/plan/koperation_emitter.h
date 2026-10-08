@@ -8,7 +8,8 @@ namespace koperation_data {
 using namespace llvm;
 // Emit the existing L1 proof-call ABI before BPF instruction selection.
 inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payload,
-                             ArrayRef<Value *> arguments, unsigned bits) {
+                             ArrayRef<Value *> arguments, unsigned bits,
+                             bool preservesSourceDirection=false) {
   unsigned char bytes[] = {
       0xb7, static_cast<unsigned char>(0x30 | (payload & 15)),
       static_cast<unsigned char>((payload >> 4) & 255),
@@ -56,6 +57,10 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   InlineAsm *operation = InlineAsm::get(type, body, constraints, true);
   CallInst *call = builder.CreateCall(operation, arguments);
   ebpfos::describeKoperation(*call, btfId);
+  // This is a source-machine fact supplied by the decoded instruction's
+  // lowering. BPF proof bytes cannot establish an x86 flag transfer.
+  if (preservesSourceDirection)
+    call->setMetadata("ebpfos.asm.preserves-df", MDNode::get(builder.getContext(), {}));
   return arguments.empty() ? call : builder.CreateExtractValue(call, 0);
 }
 

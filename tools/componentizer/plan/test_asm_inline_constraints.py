@@ -123,6 +123,29 @@ ret i64 %v
             retained,_=self.lower(source)
             self.assertIn('asm sideeffect "',retained)
 
+    def test_source_direction_fact_survives_only_marked_koperations(self):
+        proof = 'call i64 asm sideeffect ".byte 0x85,0x40,0,0,101,0,0,0", "={r0},~{r1},~{r2},~{r3},~{r4},~{r5},~{memory}"(), !ebpfos.koperation.func !0, !ebpfos.asm.preserves-df !1'
+        body = '''declare i64 @scalar(i64)
+define i64 @invoke(i64 %x) {
+PROOF
+%v = call i64 asm sideeffect "call scalar", "={ax},{di},~{memory},~{flags}"(i64 %x)
+ret i64 %v
+}
+!0 = !{i32 101}
+!1 = !{}
+'''.replace('PROOF', proof)
+        lifted,_ = self.lower(body)
+        self.assertIn('call i64 @scalar(i64 %x)', lifted)
+        self.assertIn('!ebpfos.asm.preserves-df', lifted)
+        # Retaining a fact cannot establish clear DF from set/unknown state.
+        for control in (
+                body.replace(', !ebpfos.asm.preserves-df !1', ''),
+                body.replace(', !ebpfos.koperation.func !0', ''),
+                body.replace(proof, 'call void asm sideeffect "std", "~{flags}"()\n' + proof),
+                body.replace(proof, 'call void asm sideeffect "popfq", "~{flags}"()\n' + proof)):
+            retained,_ = self.lower(control)
+            self.assertIn('asm sideeffect "call scalar"', retained)
+
     def test_direction_fact_survives_bound_asm_goto_and_local_branches(self):
         transfer='''
 %copied = call {ptr,ptr,i64} asm sideeffect "rep movsb", "={di},={si},={cx},0,1,2,~{memory}"(ptr %d,ptr %s,i64 %n)
