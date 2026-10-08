@@ -11,6 +11,7 @@
 | MC-decoded LOCK arithmetic with zero/sign output, separate effect lowering | Whole IR: 3 newly lifted flag sites in `prepare_kernel_cred`, `rcu_barrier`, `rcu_barrier_tasks`; 186 volatile atomic sites across 129 functions | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: 1,024 pairs × 40 values and 40,000 concurrent calls, zero mismatches; same object admitted on canonical image |
 | Matching-image KOperation IDs from libbpf BTF, before MC effect lowering | 24 existing descriptors; 619 KOperation sites / 422 affected functions, including `_raw_spin_lock_irqsave`, `__schedule`, and core TLB paths; unmapped sites 17,555 → 16,931 | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: CPUID and PUSHF64 IF/fixed-bit reads, 1,024 pairs × 5 values, zero mismatches; canonical stock admission |
 | Whole-image GS storage identity, CPU selection and scalar effects called by P's MC lifter | 35 newly lifted accesses / 29 functions, including printk, IRQ and scheduler accounting; unmapped sites 17,151 → 17,116 | Pending WK round after `20261008T014152Z`; candidate | Separate four-vCPU native/BPF KVM: 4,096 pairs × 16 values, zero mismatches; 8/16/32/64-bit reads/writes and LOCK XADD/CMPXCHG32/64; padded CPU instances; canonical stock admission |
+| Shared GS / explicit CPU-offset storage, with instance capabilities at direct callee boundaries | Whole image: 67 explicit selections / 37 functions; two CPU-argument ABIs lowered; one additional GS read (`perf_sample_event_took`) | Full WK delta pending; two original scheduler accessors admitted as global BPF functions in the differential | Separate four-vCPU native/BPF KVM: 4,096 pairs × 8 values, zero mismatches; unchanged canonical native bodies; canonical stock admission; unbounded caller index rejected |
 
 - Memory rule: [compiler](../../tools/componentizer/idioms/memory_loops.cpp),
   [host controls](../../tools/componentizer/idioms/test_memory_loops.py).
@@ -65,11 +66,22 @@
   capability. Unlocked local RMW still needs a single-instruction KOperation:
   split accesses lose local interruption atomicity; LOCK adds remote atomicity.
   The family test does not execute whole kernel functions or prove kernel boot.
-- Latest completed WK result, results/wk-20261008T002802Z: 13,778 compiled,
-  1,056 own-body admitted and 989 closure-complete / 20,965. The saved-log
-  attribution correction adds 67 body verdicts without a new compiler run.
-  No individual U attribution. Descriptor binding is in the active round,
-  results/wk-20261008T014152Z; GS storage is for its successor. Both admission
-  changes remain unmeasured.
+- CPU selection raw: results/u-percpu-selection-20261008.tar.gz. Whole-image
+  analysis recognizes 41 objects (previously 28); aliases and pointer slots remain
+  excluded. The original `arch_asym_cpu_priority` and `sched_set_itmt_core_prio`
+  bodies come directly from canonical IR, with no source rewriting. CPU selection
+  moves to their direct compiled callers; body prototypes retain the actual
+  four-byte integer pointee. Source and call memory effects include argument
+  accesses. Stock rejection of the unbounded caller establishes that the ABI
+  does not hide an unchecked CPU index. Host controls cover escaping views,
+  out-of-object offsets, non-selection CPU uses and address-taken callees.
+  The test executes those accessors and GS observers, not scheduler placement
+  or kernel boot. The first attempts retain their linker/debug-visibility failures.
+- Latest completed WK result, results/wk-20261008T014152Z: 12,902 compiled,
+  1,448 own-body admitted and 1,380 closure-complete / 20,965; delta -876/+392/+391
+  includes concurrent rules and the root-first measurement repair. No individual
+  U attribution. Active round results/wk-20261008T030431Z contains the first GS
+  rule; explicit selection and capability ABIs are for its successor. Neither
+  admission delta is yet measured.
 - Native coexistence removal is complete; [inventory](../../docs/history/2026-10-06-transitional-removal.md).
   Earlier scoped closure results remain historical, outside the WK gradient.

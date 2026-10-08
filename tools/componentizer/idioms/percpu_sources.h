@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../plan/asm_lifter.h"
+#include "percpu_arguments.h"
 #include "llvm/ADT/StringMap.h"
 #include "llvm/MC/MCParser/AsmLexer.h"
 
 namespace x86_effects {
 // Establish storage identity on the complete image, before cutting units.
-// MC, rather than source spelling, proves every use of this template is a
-// GS memory operand. Unknown aliases/CPU-offset arithmetic remain unresolved.
-inline bool onlyGsMemory(CallBase &call, GlobalVariable &global, StringMap<bool> &cache) {
+// MC proves GS operands; explicit CPU-offset selections must have closed,
+// bounded scalar views of the same object. Unknown aliases stay unresolved.
+inline bool onlyGsMemory(CallBase &call, Value &global, StringMap<bool> &cache, bool gs = true) {
   auto *assembly = dyn_cast<InlineAsm>(call.getCalledOperand());
   if (!assembly) return false;
   std::vector<asm_lifter::BoundOperand> operands;
@@ -72,7 +73,8 @@ inline bool onlyGsMemory(CallBase &call, GlobalVariable &global, StringMap<bool>
   if (!used || argument != call.arg_size()) return false;
   std::string expanded;
   if (!asm_lifter::expand(assembly->getAsmString(), operands, expanded, true)) return false;
-  auto cached = cache.find(expanded);
+  std::string cacheKey = std::string(gs ? "GS:" : "plain:") + expanded;
+  auto cached = cache.find(cacheKey);
   if (cached != cache.end()) return cached->second;
   bool valid = true, observed = false;
   SmallVector<MCInst, 4> instructions;
@@ -95,18 +97,128 @@ inline bool onlyGsMemory(CallBase &call, GlobalVariable &global, StringMap<bool>
       // escaping template address, not a CPU-relative memory access.
       valid &= opcodes.get(instruction.getOpcode()).mayLoad() ||
                opcodes.get(instruction.getOpcode()).mayStore();
+      if (base) {
+        if (i + 4 >= instruction.getNumOperands()) { valid = false; continue; }
+        const auto &scale = instruction.getOperand(i + 1);
+        const auto &index = instruction.getOperand(i + 2);
+        const auto &displacement = instruction.getOperand(i + 3);
+        valid &= scale.isImm() && scale.getImm() == 1 &&
+            index.isReg() && !index.getReg() &&
+            displacement.isImm() && displacement.getImm() == 0;
+      }
       // X86 MC memory tuple: base, scale, index, displacement, segment.
       unsigned segment = base ? i + 4 : i + 1;
       if (segment >= instruction.getNumOperands()) { valid = false; continue; }
       const auto &part = instruction.getOperand(segment);
-      valid &= part.isReg() && part.getReg() &&
-          StringRef(registers.getName(part.getReg())) == "GS";
+      valid &= part.isReg() && (gs ? (part.getReg() &&
+          StringRef(registers.getName(part.getReg())) == "GS") : !part.getReg());
       observed = true;
     }
   };
   bool result = asm_lifter::parse(expanded, instructions, registers, info, inspect,
                                  false, true) && valid && observed;
-  cache[expanded] = result; return result;
+  cache[cacheKey] = result; return result;
+}
+
+struct CpuSelection { IntToPtrInst *pointer; Value *cpu; int64_t offset; };
+
+// The kernel's static per-CPU convention: ptrtoint(template + field) plus
+// __per_cpu_offset[cpu]. Only dereferenced instance views are supported;
+// serialization, escapes and alternate offset producers remain unresolved.
+inline Value *explicitCpuIndex(Value *value, Module &module) {
+  auto *load = dyn_cast<LoadInst>(value);
+  if (!load || !load->getType()->isIntegerTy(64) || load->isVolatile() || load->isAtomic()) return nullptr;
+  auto *element = dyn_cast<GEPOperator>(load->getPointerOperand());
+  if (!element || element->getNumIndices() != 2) return nullptr;
+  auto *table = dyn_cast<GlobalVariable>(element->getPointerOperand()->stripPointerCasts());
+  if (!table || table != module.getGlobalVariable("__per_cpu_offset", true)) return nullptr;
+  auto *array = dyn_cast<ArrayType>(table->getValueType());
+  if (!array || !array->getElementType()->isIntegerTy(64) ||
+      array->getNumElements() != cpuInstances(module)) return nullptr;
+  auto index = element->idx_begin();
+  auto *zero = dyn_cast<ConstantInt>(index->get());
+  if (!zero || !zero->isZero()) return nullptr;
+  return (++index)->get();
+}
+
+inline bool closedInstanceView(IntToPtrInst &pointer, uint64_t size, StringMap<bool> &cache) {
+  SmallPtrSet<User *, 16> seen;
+  SmallVector<User *, 16> pending(pointer.users());
+  const auto &layout = pointer.getModule()->getDataLayout();
+  auto bounded = [&](Value *address, Type *type) {
+    if (!type || !type->isSized() || layout.getTypeStoreSize(type).isScalable()) return false;
+    int64_t offset = 0;
+    if (GetPointerBaseWithConstantOffset(address, offset, layout) != &pointer ||
+        offset < 0 || uint64_t(offset) > size) return false;
+    return layout.getTypeStoreSize(type) <= size - uint64_t(offset);
+  };
+  while (!pending.empty()) {
+    auto *user = pending.pop_back_val();
+    if (!seen.insert(user).second) continue;
+    if (isa<GEPOperator>(user) || isa<BitCastOperator>(user)) {
+      append_range(pending, user->users()); continue;
+    }
+    if (auto *load = dyn_cast<LoadInst>(user)) {
+      if (!load->getType()->isIntegerTy() || !bounded(load->getPointerOperand(), load->getType())) return false;
+    } else if (auto *store = dyn_cast<StoreInst>(user)) {
+      if (!store->getValueOperand()->getType()->isIntegerTy() ||
+          !bounded(store->getPointerOperand(), store->getValueOperand()->getType())) return false;
+    } else if (auto *atomic = dyn_cast<AtomicRMWInst>(user)) {
+      if (!atomic->getValOperand()->getType()->isIntegerTy() ||
+          !bounded(atomic->getPointerOperand(), atomic->getValOperand()->getType())) return false;
+    } else if (auto *atomic = dyn_cast<AtomicCmpXchgInst>(user)) {
+      if (!atomic->getNewValOperand()->getType()->isIntegerTy() ||
+          !bounded(atomic->getPointerOperand(), atomic->getNewValOperand()->getType())) return false;
+    } else if (auto *call = dyn_cast<CallBase>(user)) {
+      for (unsigned i = 0; i < call->arg_size(); ++i) {
+        auto *address = call->getArgOperand(i);
+        if (address->getType()->isPointerTy() && getUnderlyingObject(address) == &pointer &&
+            !bounded(address, call->getParamElementType(i))) return false;
+      }
+      if (!onlyGsMemory(*call, pointer, cache, false)) return false;
+    } else return false;
+  }
+  return true;
+}
+
+inline bool discoverCpuSelections(GlobalVariable &global,
+    SmallVectorImpl<CpuSelection> &selections, StringMap<bool> &cache) {
+  SmallPtrSet<User *, 16> seen;
+  SmallVector<User *, 16> pending(global.users());
+  const auto &layout = global.getParent()->getDataLayout();
+  while (!pending.empty()) {
+    auto *user = pending.pop_back_val();
+    if (!seen.insert(user).second) continue;
+    if (auto *record = dyn_cast<GlobalVariable>(user)) {
+      if (record->getName() == "llvm.used" || record->getName() == "llvm.compiler.used" ||
+          record->getSection().starts_with(".discard.")) continue;
+      return false;
+    }
+    if (isa<GEPOperator>(user) || isa<BitCastOperator>(user) || isa<ConstantArray>(user)) {
+      append_range(pending, user->users()); continue;
+    }
+    if (auto *call = dyn_cast<CallBase>(user)) {
+      if (!onlyGsMemory(*call, global, cache)) return false;
+      continue;
+    }
+    auto *integer = dyn_cast<PtrToIntOperator>(user);
+    if (!integer || !integer->getType()->isIntegerTy(64)) return false;
+    int64_t offset = 0;
+    if (GetPointerBaseWithConstantOffset(integer->getPointerOperand(), offset, layout) != &global ||
+        offset < 0 || uint64_t(offset) >= layout.getTypeAllocSize(global.getValueType())) return false;
+    for (auto *use : integer->users()) {
+      auto *add = dyn_cast<BinaryOperator>(use);
+      if (!add || add->getOpcode() != Instruction::Add) return false;
+      auto *cpu = explicitCpuIndex(add->getOperand(add->getOperand(0) == integer ? 1 : 0), *global.getParent());
+      if (!cpu) return false;
+      for (auto *conversion : add->users()) {
+        auto *pointer = dyn_cast<IntToPtrInst>(conversion);
+        if (!pointer || pointer->getAddressSpace() || !closedInstanceView(*pointer, layout.getTypeAllocSize(global.getValueType()) - uint64_t(offset), cache)) return false;
+        selections.push_back({pointer, cpu, offset});
+      }
+    }
+  }
+  return true;
 }
 
 inline void analyzeCpuStorage(Module &module) {
@@ -135,10 +247,12 @@ inline void analyzeCpuStorage(Module &module) {
   std::unique_ptr<MCRegisterInfo> registers(target->createMCRegInfo("x86_64-pc-linux-gnu"));
   std::unique_ptr<MCAsmInfo> info(target->createMCAsmInfo(*registers, "x86_64-pc-linux-gnu", MCTargetOptions()));
   SmallPtrSet<GlobalVariable *, 16> literal;
+  SmallPtrSet<Function *, 16> literalFunctions;
   auto scan = [&](StringRef text) {
     AsmLexer lexer(*info); lexer.setBuffer(text);
     while (!lexer.Lex().is(AsmToken::Eof)) {
       if (!lexer.getTok().is(AsmToken::Identifier)) continue;
+      if (auto *function = module.getFunction(lexer.getTok().getString())) literalFunctions.insert(function);
       auto found = symbols.find(lexer.getTok().getString());
       if (found != symbols.end()) for (auto *global : found->second) literal.insert(global);
     }
@@ -147,25 +261,42 @@ inline void analyzeCpuStorage(Module &module) {
   for (auto &function : module) for (auto &block : function) for (auto &instruction : block)
     if (auto *call = dyn_cast<CallBase>(&instruction))
       if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand())) scan(assembly->getAsmString());
-  unsigned eligible = 0, unresolved = 0;
+  unsigned eligible = 0, unresolved = 0, selected = 0;
   StringMap<bool> cache;
-  for (GlobalVariable &global : module.globals()) {
-    if (!global.getSection().starts_with(".data..percpu")) continue;
+  SmallVector<GlobalVariable *, 32> globals;
+  for (auto &global : module.globals())
+    if (global.getSection().starts_with(".data..percpu")) globals.push_back(&global);
+  for (GlobalVariable *source : globals) {
+    auto &global = *source;
     global.setMetadata("ebpfos.percpu.gs-only", nullptr);
-    bool valid = global.hasInitializer() && !global.isConstant() && !literal.contains(&global) && closedGsStorage(global);
-    SmallPtrSet<User *, 16> seen;
-    SmallVector<User *, 16> pending(global.users());
-    while (valid && !pending.empty()) {
-      auto *user = pending.pop_back_val();
-      if (!seen.insert(user).second) continue;
-      if (auto *call = dyn_cast<CallBase>(user)) valid = onlyGsMemory(*call, global, cache);
-      else if (!isa<GlobalVariable>(user)) append_range(pending, user->users());
-    }
+    bool valid = global.hasInitializer() && !global.isConstant() && !global.getAddressSpace() &&
+        !literal.contains(&global) && global.getValueType()->isSized() &&
+        !module.getDataLayout().getTypeAllocSize(global.getValueType()).isScalable() &&
+        module.getDataLayout().getTypeAllocSize(global.getValueType()) > 0;
+    SmallVector<CpuSelection, 4> selections;
+    if (valid) valid = discoverCpuSelections(global, selections, cache);
+    // Explicit instance access currently covers scalar objects only. No
+    // loaded pointer slot can become an invented pointee capability.
+    if (valid && !selections.empty())
+      valid = !pointerBytes(global.getValueType(), 0,
+          module.getDataLayout().getTypeAllocSize(global.getValueType()), module.getDataLayout());
     if (valid) {
       global.setMetadata("ebpfos.percpu.gs-only", MDNode::get(module.getContext(), {}));
+      for (auto selection : selections) {
+        IRBuilder<> builder(selection.pointer);
+        auto *address = cpuInstanceAddress(builder, global, selection.offset, selection.cpu);
+        if (!address) report_fatal_error("proved CPU selection could not be lowered");
+        selection.pointer->replaceAllUsesWith(address);
+        auto *sum = dyn_cast<Instruction>(selection.pointer->getOperand(0));
+        selection.pointer->eraseFromParent();
+        if (sum && sum->use_empty()) RecursivelyDeleteTriviallyDeadInstructions(sum);
+        ++selected;
+      }
       ++eligible;
     } else ++unresolved;
   }
-  errs() << "U_PERCPU_STORAGE gs_only=" << eligible << " unresolved=" << unresolved << '\n';
+  unsigned arguments = lowerCpuArguments(module, literalFunctions);
+  errs() << "U_PERCPU_ARGUMENTS changed=" << arguments << '\n';
+  errs() << "U_PERCPU_STORAGE gs_only=" << eligible << " unresolved=" << unresolved << " explicit=" << selected << '\n';
 }
 }

@@ -25,6 +25,9 @@ parser.add_argument('--source', type=Path, default=ROOT/'tools/componentizer/idi
 parser.add_argument('--value-words', type=int, default=5)
 parser.add_argument('--cpu-instances', type=int, default=1)
 parser.add_argument('--passes', default='ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify')
+parser.add_argument('--plugin', type=Path, action='append', default=[])
+parser.add_argument('--source-cc-arg', action='append', default=[])
+parser.add_argument('--link-bitcode', type=Path, action='append', default=[])
 parser.add_argument('--family', default='CPUID and PUSHF64 IF/fixed-bit reads')
 args = parser.parse_args()
 build, out = args.build.resolve(), args.out.resolve()
@@ -105,8 +108,19 @@ while true; do /bin/busybox sleep 60; done
 
 source = args.source.resolve()
 try:
-    run('driver', ['clang-18','-O2','-g','-emit-llvm','-c',source,'-o',build/'driver.bc'])
-    run('native', ['clang-18','-O2','-g','-static','-DNATIVE_ORACLE',source,'-o',build/'oracle'])
+    run('driver', ['clang-18','-O2','-g','-emit-llvm','-c',*args.source_cc_arg,source,'-o',build/'driver.bc'])
+    if args.link_bitcode:
+        linked = build/'linked-driver.bc'
+        run('original-bodies', ['llvm-link-18',build/'driver.bc',
+            *['--override='+str(unit.resolve()) for unit in args.link_bitcode],'-o',linked])
+        shutil.move(linked, build/'driver.bc')
+    if args.link_bitcode:
+        run('native-driver', ['clang-18','-O2','-g','-DNATIVE_ORACLE','-emit-llvm','-c',*args.source_cc_arg,source,'-o',build/'native-driver.bc'])
+        run('native-bodies', ['llvm-link-18',build/'native-driver.bc',
+            *['--override='+str(unit.resolve()) for unit in args.link_bitcode],'-o',build/'native-linked.bc'])
+        run('native', ['clang-18','-O2','-static',build/'native-linked.bc','-o',build/'oracle'])
+    else:
+        run('native', ['clang-18','-O2','-g','-static','-DNATIVE_ORACLE',source,'-o',build/'oracle'])
     run('runner', ['clang-18','-O2','-static','-DWRITE_VALUE_WORDS='+str(args.value_words),
         '-DWRITE_CPU_INSTANCES='+str(args.cpu_instances),
         '-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
@@ -116,6 +130,7 @@ try:
         env = dict(os.environ, EBPFOS_TYPE_BTF=str(btf), P_X86_TABLE=str(args.canonical/'p-source-table.tsv'))
         run(mode+'-lift', ['opt-18','-load-pass-plugin='+str(args.bindings.resolve()),
             '-load-pass-plugin='+str(args.assembly.resolve()),
+            *['-load-pass-plugin='+str(plugin.resolve()) for plugin in args.plugin],
             '-passes='+args.passes,
             build/'driver.bc','-o',build/(mode+'.bc')], env=env)
         run(mode+'-codegen', ['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',

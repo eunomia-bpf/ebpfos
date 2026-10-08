@@ -132,6 +132,8 @@ int main(int argc, char **argv) {
       SmallVector<MDNode *, 2> debug; original->getMetadata(LLVMContext::MD_dbg, debug);
       for (MDNode *node : debug) global->addMetadata(LLVMContext::MD_dbg,
           *MapMetadata(node, mapping, RF_None, nullptr, &references));
+      if (auto *origin = original->getMetadata("ebpfos.percpu.source"))
+        global->setMetadata("ebpfos.percpu.source", origin);
       if (auto *storage = original->getMetadata("ebpfos.percpu.gs-only"))
         global->setMetadata("ebpfos.percpu.gs-only", storage);
     }

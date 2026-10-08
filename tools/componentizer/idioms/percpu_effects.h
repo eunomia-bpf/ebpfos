@@ -14,30 +14,6 @@ namespace x86_effects {
 using namespace llvm;
 enum class CpuAccess { Read, Write, LockedRmw, LocalRmw };
 
-inline bool closedGsStorage(GlobalVariable &global) {
-  SmallPtrSet<User *, 16> seen;
-  SmallVector<User *, 16> pending(global.users());
-  while (!pending.empty()) {
-    User *user = pending.pop_back_val();
-    if (!seen.insert(user).second) continue;
-    if (auto *keep = dyn_cast<GlobalVariable>(user)) {
-      if (keep->getName() == "llvm.used" || keep->getName() == "llvm.compiler.used" ||
-          keep->getSection().starts_with(".discard.")) continue;
-      return false;
-    }
-    if (auto *call = dyn_cast<CallBase>(user)) {
-      if (!isa<InlineAsm>(call->getCalledOperand())) return false;
-      continue;
-    }
-    // Explicit per_cpu_offset selection, escaping addresses, ordinary C
-    // loads/stores and pointer serialization need the owner selection pass.
-    if (!isa<GEPOperator>(user) && !isa<BitCastOperator>(user) &&
-        !isa<ConstantArray>(user)) return false;
-    append_range(pending, user->users());
-  }
-  return true;
-}
-
 inline void removeCpuTemplates(Module &module) {
   // Source templates do not also become independent ordinary data objects.
   // A not-yet-lifted instruction still keeps its template and fails codegen.
@@ -94,30 +70,21 @@ inline bool pointerBytes(Type *type, uint64_t offset, uint64_t bytes,
   return false;
 }
 
-// Component-owned instances, not a .ksyms pointer into native per-CPU memory.
-// Every GS instruction selects again. Entry/re-entry must pin its CPU until
-// this instruction completes (as stock bpf_prog_run_pin_on_cpu does).
-// Stock get_smp_processor_id returns [0,nr_cpu_ids-1], proving the array bound
-// without a CPU mask, manufactured pointer tag, or runtime fallback.
-inline Value *cpuStorageAddress(IRBuilder<> &builder, Value *address,
-                               unsigned bits, CpuAccess access) {
-  if (access == CpuAccess::LocalRmw) return nullptr;
-  if (bits != 8 && bits != 16 && bits != 32 && bits != 64) return nullptr;
+// One persistent object per source template, shared by GS and explicit CPU
+// selections. An explicit index retains its source range precondition: this
+// function adds no clamp, fallback or runtime check.
+inline Value *cpuInstanceAddress(IRBuilder<> &builder, GlobalVariable &source,
+                                int64_t offset, Value *cpu) {
   auto &module = *builder.GetInsertBlock()->getModule();
   const auto &layout = module.getDataLayout();
-  int64_t offset = 0;
-  auto *global = dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(address, offset, layout));
-  if (!global || global->getAddressSpace() || !global->hasInitializer() ||
-      global->isConstant() || !global->getSection().starts_with(".data..percpu") ||
-      !global->getMetadata("ebpfos.percpu.gs-only")) return nullptr;
+  auto *global = &source;
   unsigned instances = cpuInstances(module);
   Type *valueType = global->getValueType();
-  if (!instances || !valueType->isSized() || layout.getTypeAllocSize(valueType).isScalable()) return nullptr;
-  uint64_t size = layout.getTypeAllocSize(valueType), bytes = bits / 8;
-  if (offset < 0 || uint64_t(offset) > size || bytes > size-uint64_t(offset) ||
-      pointerBytes(valueType, offset, bytes, layout)) return nullptr;
-  if (access == CpuAccess::LockedRmw &&
-      (global->getAlign().valueOrOne().value() < bytes || uint64_t(offset) % bytes)) return nullptr;
+  if (!instances || !valueType->isSized() || layout.getTypeAllocSize(valueType).isScalable() ||
+      !cpu || !cpu->getType()->isIntegerTy() || !global->hasInitializer() ||
+      !global->getMetadata("ebpfos.percpu.gs-only")) return nullptr;
+  uint64_t size = layout.getTypeAllocSize(valueType);
+  if (offset < 0 || uint64_t(offset) >= size) return nullptr;
   std::string name = "__ebpfos_percpu_" + global->getName().str();
   uint64_t stride = alignTo(size, global->getAlign().valueOrOne());
   uint64_t padding = stride - size;
@@ -173,11 +140,35 @@ inline Value *cpuStorageAddress(IRBuilder<> &builder, Value *address,
       storage->addDebugInfo(variable); debug.finalize();
     }
   }
-  auto *cpuType = FunctionType::get(builder.getInt32Ty(), false);
-  auto *helper = ConstantExpr::getIntToPtr(builder.getInt64(8), builder.getPtrTy());
-  Value *cpu = builder.CreateCall(cpuType, helper, {}, "cpu.instance");
   Value *selected = builder.CreateGEP(arrayType, storage, {builder.getInt32(0), cpu});
   if (padding) selected = builder.CreateStructGEP(instanceType, selected, 0);
   return builder.CreateGEP(builder.getInt8Ty(), selected, builder.getInt64(offset), "cpu.field");
 }
+// Every GS instruction selects again. Entry/re-entry must pin its CPU until
+// this instruction completes. Stock helper 8 supplies the CPU range; no
+// manufactured pointer tag or native data borrowing is involved.
+inline Value *cpuStorageAddress(IRBuilder<> &builder, Value *address,
+                               unsigned bits, CpuAccess access) {
+  if (access == CpuAccess::LocalRmw) return nullptr;
+  if (bits != 8 && bits != 16 && bits != 32 && bits != 64) return nullptr;
+  auto &module = *builder.GetInsertBlock()->getModule();
+  const auto &layout = module.getDataLayout();
+  int64_t offset = 0;
+  auto *global = dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(address, offset, layout));
+  if (!global || global->getAddressSpace() || !global->hasInitializer() ||
+      global->isConstant() || !global->getSection().starts_with(".data..percpu") ||
+      !global->getMetadata("ebpfos.percpu.gs-only") || !cpuInstances(module)) return nullptr;
+  Type *type = global->getValueType();
+  if (!type->isSized() || layout.getTypeAllocSize(type).isScalable()) return nullptr;
+  uint64_t size = layout.getTypeAllocSize(type), bytes = bits / 8;
+  if (offset < 0 || uint64_t(offset) > size || bytes > size - uint64_t(offset) ||
+      pointerBytes(type, offset, bytes, layout)) return nullptr;
+  if (access == CpuAccess::LockedRmw &&
+      (global->getAlign().valueOrOne().value() < bytes || uint64_t(offset) % bytes)) return nullptr;
+  auto *cpuType = FunctionType::get(builder.getInt32Ty(), false);
+  auto *helper = ConstantExpr::getIntToPtr(builder.getInt64(8), builder.getPtrTy());
+  auto *cpu = builder.CreateCall(cpuType, helper, {}, "cpu.instance");
+  return cpuInstanceAddress(builder, *global, offset, cpu);
+}
+
 }

@@ -39,15 +39,25 @@ kernel execution are unfinished.
 
 The C++ [storage analysis](../../tools/componentizer/idioms/percpu_sources.h)
 runs before unit extraction. Every template use must be an MC-decoded GS
-memory operand; discarded addressability records have no execution semantics.
-Unknown aliases, ordinary CPU-offset selection and literal symbol operands
-are unresolved. The [effect lowering](../../tools/componentizer/idioms/percpu_effects.h)
+memory operand or a closed scalar view selected by `__per_cpu_offset[cpu]`.
+The latter becomes a GEP into the same instance array; the source requires a
+valid, initialized CPU instance. No index mask, fallback or range fact is added.
+Escaping views, unknown offset producers and literal symbol operands remain
+unresolved; discarded addressability records have no execution semantics. The [effect lowering](../../tools/componentizer/idioms/percpu_effects.h)
 creates one persistent instance array with the source initializer, field
 layout and alignment. Stock helper 8 supplies a CPU index bounded by
 `nr_cpu_ids`, within the matching image's configured array extent. Selection
 is repeated for each operation; entry/re-entry must exclude migration through
 the selected operation. Stock pinned program execution supplies this in the
 differential test; compiled context entries must supply the same contract.
+
+When a direct callee uses a CPU argument solely to select one static object,
+its compiled ABI takes that object's bounded instance pointer instead. Every
+call site computes the view, where the stock verifier checks its bounds. The
+actual source pointee type and `arg:nonnull` express the persistent array
+capability: no trust or reference ownership is invented. Other CPU uses,
+address-taken functions and literal assembly callers prevent this ABI change.
+Source-object attributes survive extraction for write-authority analysis.
 
 Scalar reads/writes keep their width and volatility. Aligned LOCK RMW and
 CMPXCHG32/64 remain one atomic effect. Unlocked local RMW is unresolved:
