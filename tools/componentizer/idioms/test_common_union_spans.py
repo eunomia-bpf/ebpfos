@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Common numeric union intervals retain source layout and exclude pointer bytes."""
+import argparse,json,os,struct,subprocess,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from test_abi_frame_types import btf_types
+from test_elf_types import sections
+SOURCE=r'''
+typedef unsigned long word;
+struct left { word flags; void *link; };
+struct right { unsigned low,high; void *link; };
+union common { struct left left; struct right right; };
+struct record { union common data; word untouched; };
+struct nested { struct record data[2]; };
+struct const_alt { const word flags; void *link; };
+struct tagged_alt { word flags __attribute__((btf_decl_tag("owner"))); void *link; };
+struct bits_alt { unsigned low:3; unsigned rest:29; void *link; };
+struct pointer_alt { void *flags; word tail; };
+struct float_alt { double flags; void *link; };
+struct frozen { union { struct left left; struct const_alt right; } data; };
+struct tagged { union { struct left left; struct tagged_alt right; } data; };
+struct bits { union { struct left left; struct bits_alt right; } data; };
+struct address { union { struct left left; struct pointer_alt right; } data; };
+struct fraction { union { struct left left; struct float_alt right; } data; };
+struct short_alt { union { struct left left; unsigned right; } data; };
+word common_word(struct record *p,word n) { p->data.left.flags+=n;return p->data.left.flags; }
+word common_half(struct record *p,unsigned n) { p->data.right.high^=n;return p->data.right.high; }
+word common_atomic(struct record *p,word n) { return __atomic_fetch_or(&p->data.left.flags,n,__ATOMIC_SEQ_CST); }
+word common_volatile(volatile struct record *p,word n) { p->data.left.flags=n;return p->data.left.flags; }
+word nested_word(struct nested *p,word n) { p->data[1].data.left.flags+=n;return p->data[1].data.left.flags; }
+void pointer_bytes(struct record *p) { *(word *)&p->data.left.link=1; }
+void crossing(struct record *p) { *(word *)((char *)&p->data+4)=1; }
+void different_alt(struct address *p) { p->data.left.flags=1; }
+void frozen_alt(struct frozen *p) { p->data.left.flags=1; }
+void owned_alt(struct tagged *p) { p->data.left.flags=1; }
+void bitfield_alt(struct bits *p) { p->data.left.flags=1; }
+void float_alt(struct fraction *p) { p->data.left.flags=1; }
+void short_view(struct short_alt *p) { p->data.left.flags=1; }
+void optional(struct record *p) { if(p)p->data.left.flags=1; }
+void const_root(const struct record *p) { ((struct record *)p)->data.left.flags=1; }
+'''
+def main():
+ p=argparse.ArgumentParser(__doc__);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
+ def run(label,args,env=None):
+  args=list(map(str,args));r=subprocess.run(args,capture_output=True,text=True,env=env);commands.append(dict(argv=args,returncode=r.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');(a.out/(label+'.log')).write_text(r.stdout+r.stderr);r.check_returncode();return r.stdout
+ (a.out/'source.c').write_text(SOURCE);(a.out/'unrelated.c').write_text('unsigned long unrelated(unsigned long n){return n;}\n')
+ common=['clang-18','-target','bpf','-mcpu=v3','-O2','-g','-fno-delete-null-pointer-checks']
+ run('source',[*common,'-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc']);run('source-object',[*common,'-c',a.out/'source.c','-o',a.out/'source.o']);run('image',[*common,'-c',a.out/'unrelated.c','-o',a.out/'image.o'])
+ env=dict(os.environ,EBPFOS_TYPE_BTF=str((a.out/'image.o').resolve()))
+ for before,after in [('source','typed'),('typed','twice')]:
+  run(after,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/(before+'.bc'),'-o',a.out/(after+'.bc')],env)
+  run(after+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(after+'.bc'),'-o',a.out/(after+'.o')])
+ types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12};tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
+ accepted=('common_word','common_half','common_atomic','common_volatile','nested_word');excluded=('pointer_bytes','crossing','different_alt','frozen_alt','owned_alt','bitfield_alt','float_alt','short_view','optional','const_root')
+ for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
+ for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
+ before=sections((a.out/'source.o').read_bytes())[1]
+ for name in ('typed','twice'):
+  after=sections((a.out/(name+'.o')).read_bytes())[1];assert all(data==after[section][1] for section,(header,data) in before.items() if header[2]&4)
+ run('instructions',['llvm-diff-18',a.out/'source.bc',a.out/'typed.bc'])
+ assert (a.out/'typed.bc').read_bytes()==(a.out/'twice.bc').read_bytes()
+ ir=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-'])
+ assert 'atomicrmw or' in ir and 'seq_cst' in ir and 'load volatile' in ir and 'store volatile' in ir
+ for line in ir.splitlines():
+  if line.startswith('define ') and any('@'+name+'(' in line for name in accepted):assert 'nonnull' not in line and 'dereferenceable' not in line
+ summary=dict(common_union_writers=len(accepted),excluded_views=len(excluded),identical_executable_bytes=True,atomic_and_volatile_preserved=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False,kvm_execution_claim=False)
+ (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
+if __name__=='__main__':main()

@@ -43,6 +43,15 @@ the caller's reference obligations. Partial slots, mixed unions, const and
 tagged storage remain excluded. Original accesses and source linking types
 remain; verified callers provide the entire non-null writable object.
 
+A union interval can supply mutable scalar bytes when every declared
+alternative covers that same interval with scalar storage. Other bytes in
+those alternatives may contain pointers; they grant no additional access.
+This needs no active-member assumption. Overlapping pointer, const, tagged,
+bitfield, floating or incomplete views remain excluded. Keep the original
+record extent, scalar access width, masks, volatility, atomic ordering and
+source linking types; incoming callers still supply the complete non-null
+writable object under the stock verifier.
+
 A bounded record writer may also read an unowned pointer field whose complete
 use graph contains only nested reads. Establish the original record extent
 before outlining the slot load and its downstream reads through ordinary

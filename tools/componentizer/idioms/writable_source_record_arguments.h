@@ -51,7 +51,24 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
   }
   bool unionView=record->getTag()==dwarf::DW_TAG_union_type;
   if(!unionView && record->getTag()!=dwarf::DW_TAG_structure_type)return false;
-  if(unionView && !scalarSourceStorage(record))return false;
+  if(unionView) {
+    // The accessed interval must be mutable scalar storage in every declared
+    // alternative. Pointer fields elsewhere in a view do not cover these
+    // bytes; no active-member assumption or pointer authority is introduced.
+    bool alternative=false;
+    for(DINode *node:record->getElements()) {
+      auto *member=dyn_cast<DIDerivedType>(node);
+      if(!member || member->getTag()!=dwarf::DW_TAG_member)return false;
+      if(member->isStaticMember())continue;
+      uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
+      if(member->isBitField() || !member->getAnnotations().empty() ||
+          start%8 || !size || size%8 || offset<start/8 ||
+          offset-start/8>=size/8 || bytes>size/8-(offset-start/8) ||
+          !scalarSourceSpan(member->getBaseType(),offset-start/8,bytes))return false;
+      alternative=true;
+    }
+    return alternative;
+  }
   for(DINode *node:record->getElements()) {
     auto *member=dyn_cast<DIDerivedType>(node);
     if(!member || member->getTag()!=dwarf::DW_TAG_member || member->isStaticMember() ||

@@ -117,6 +117,18 @@ __attribute__((noinline)) word v_bounded_record_atomic(struct indexed_record *p,
     return __atomic_fetch_add(&p->values[(n+2)&3],(unsigned int)n,__ATOMIC_SEQ_CST);
 }
 
+// Common scalar union storage needs no active-member or pointer assumption.
+struct union_page { volatile word flags; void *link; };
+struct union_view { volatile word flags; word count; };
+struct union_record { union { struct union_page page; struct union_view view; } data; word guard; };
+static struct union_record union_record;
+__attribute__((noinline)) word v_common_union_dirty(struct union_record *p)
+{
+    if (!(p->data.page.flags&16))
+        return !(__atomic_fetch_or(&p->data.page.flags,16,__ATOMIC_SEQ_CST)&16);
+    return 0;
+}
+
 // Mixed record updates retain writable scalar bytes; nested links only read.
 struct linked_flags { volatile unsigned int flags; };
 struct linked_writer { word value; const struct linked_flags *link; };
@@ -132,6 +144,16 @@ __attribute__((noinline)) word v_record_nested_read(struct linked_writer *p,word
 
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+    if (input[0]&16384) {
+        word old=input[1],guard=input[2];
+        union_record.data.page.flags=old;
+        union_record.data.page.link=0;union_record.guard=guard;
+        word result=v_common_union_dirty(&union_record);
+        input[0]=result;input[1]=union_record.data.page.flags;
+        input[2]=old;input[3]=union_record.guard;
+        input[4]=union_record.data.page.link!=0;input[5]=old&16;
+        return 0;
+    }
     if (input[0]&8192) {
         word n=input[0],old=input[2];
         linked_flags.flags=(unsigned int)input[3];

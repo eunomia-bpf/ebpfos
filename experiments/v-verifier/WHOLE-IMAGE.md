@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Describe union intervals that are mutable scalar storage in every alternative; preserve all accesses and ordering | Pending next WK full run; core `noop_dirty_folio` gains its writable record contract with identical executable bytes and source signature. WK `151701` rejects its nullable access at instruction 7 | Existing union/atomic control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 1,920 atomic sets, 2,176 already-dirty paths, guard and pointer words unchanged. Global independently accepted; previous compiler reproduces nullable-memory rejection |
 | Keep bounded scalar-record writer contracts while outlining closed nested pointer reads | Pending next WK full run; core `vfs_setpos` keeps its source signature, gains its 168-byte writer contract and emits BPF through WK's normal compiler stages. WK `151701` rejects its nullable access at instruction 13 | Existing mixed record control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 1,760 writes, 2,336 unchanged paths, 2,048 each NULL/live links. Writer and both readers independently accepted; previous compiler reproduces nullable-memory rejection |
 | Describe closed copies of loaded address representations through complete unowned output slots; retain output requirements across checked integer reads | Pending next WK full run; core `in_task_stack` gains its checked input reader and non-null output-record contract, preserving its source signature, comparisons and stores | Existing address-range control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 1,512 inside, 2,584 outside, 64 wrapped ends. Root and integer reader independently accepted; previous compiler reproduces nullable-memory rejection |
 | Preserve required writable extents through extracted callee declarations; require complete mutable scalar coverage | Pending next WK full run; core `__file_ref_put` gains its eight-byte writer contract with identical executable bytes and source signature. WK `151701` rejects its nullable access at instruction 11 | Existing writer control compiled with separate caller types: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 writing paths, 2,048 inactive paths, 320 wrapping updates. Named global independently accepted; previous compiler cannot prove the required non-null call argument |
@@ -49,6 +50,13 @@
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
 
 
+
+Common-union raw: `results/v-common-union-20261008.tar.gz`
+(`host/`, `records/`, `fills/`, `mixed-writers/`, `differential/`, `baseline/`,
+execution artifacts, `core-*`, `wk-row.json`, source check, coverage audit,
+`whole-image-verify.log`, compiler snapshots/plugins/patch, verification commands,
+build logs, initial CLI diagnostic and rule checks). Whole-image LLVM verification passed; original core execution
+and WK admission delta remain unmeasured. Stock rules and limits unchanged.
 
 Mixed-record raw: `results/v-mixed-record-reads-20261008.tar.gz`
 (`host/`, `records-final/`, `slots-final/`, `copies/`, `chains/`, `readonly/`,
