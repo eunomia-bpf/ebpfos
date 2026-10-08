@@ -42,6 +42,9 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  asm volatile("incq %%gs:%0" : "+m"(call_cpu_counter) : : "cc");
  unsigned long entered;
  asm volatile("movq %%gs:%1,%0" : "=r"(entered) : "m"(call_cpu_counter));
+ // The source C hint preserves DF before both file-bound and MC calls.
+ // It remains a hint in the native oracle; no memory value is substituted.
+ __builtin_prefetch(&closure_answer.values[2],0,3);
  if (request->function) {
   asm volatile("call saved_stack_call" : "+r"(call_stack) : : "memory","cc");
   closure_answer.values[1]=value;

@@ -351,7 +351,7 @@ define i64 @entry(i64 %a, i64 %b) {
             register = json.loads((work/'register-report.json').read_text())
             self.assertEqual(register['lifted'], 0)
             failures = {row['function']: row['failure'] for row in register['functions']}
-            self.assertEqual(failures['tail_forward'], 'tail transfer requires an observed callee register ABI')
+            self.assertEqual(failures['tail_forward'], 'tail transfer requires a linked scalar C register ABI')
             self.assertEqual(failures['tail_leaf'], 'no observed caller ABI')
 
 

@@ -123,6 +123,36 @@ ret i64 %v
             retained,_=self.lower(source)
             self.assertIn('asm sideeffect "',retained)
 
+    def test_c_memory_intrinsics_preserve_but_do_not_establish_clear_df(self):
+        cases=[
+            ('call void @llvm.prefetch.p0(ptr %p,i32 0,i32 3,i32 1)',
+             'declare void @llvm.prefetch.p0(ptr,i32 immarg,i32 immarg,i32 immarg)', ''),
+            ('call void @llvm.va_start(ptr %p)', 'declare void @llvm.va_start(ptr)', ',...'),
+            ('call void @llvm.va_end(ptr %p)', 'declare void @llvm.va_end(ptr)', ''),
+            ('call void @llvm.va_copy(ptr %p,ptr %q)', 'declare void @llvm.va_copy(ptr,ptr)', ''),
+            ('call void @llvm.experimental.noalias.scope.decl(metadata !2)',
+             'declare void @llvm.experimental.noalias.scope.decl(metadata)\n'
+             '!0=distinct !{!0,!1}\n!1=distinct !{!1}\n!2=!{!0}', ''),
+        ]
+        for operation,declaration,varargs in cases:
+            with self.subTest(operation=operation):
+                body=f'''declare i64 @scalar(i32)
+{declaration}
+define i64 @invoke(ptr %p,ptr %q,i32 %x{varargs}) {{
+{operation}
+%r=call i64 asm sideeffect "call scalar", "={{ax}},{{di}},~{{memory}},~{{flags}}"(i32 %x)
+ret i64 %r
+}}
+'''
+                lifted,_=self.lower(body)
+                self.assertNotIn('asm sideeffect "call scalar"',lifted)
+                self.assertIn('call i64 @scalar(i32 %x)',lifted)
+                for prior in ('std','popfq'):
+                    control=body.replace(operation,'call void asm sideeffect "'+prior+
+                        '", "~{dirflag},~{flags}"()\n'+operation)
+                    retained,_=self.lower(control)
+                    self.assertIn('asm sideeffect "call scalar"',retained)
+
     def test_unlocked_memory_arithmetic_uses_one_local_effect_and_its_old_word(self):
         for bits,suffix in ((32,'l'),(64,'q')):
             bindings=f'''!ebpfos.koperation.bindings = !{{!0}}

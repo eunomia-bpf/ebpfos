@@ -245,6 +245,12 @@ class SourceDirectionFlags {
       case Intrinsic::dbg_declare:case Intrinsic::dbg_value:case Intrinsic::dbg_label:
       case Intrinsic::dbg_assign:case Intrinsic::lifetime_start:case Intrinsic::lifetime_end:
       case Intrinsic::assume:case Intrinsic::expect:case Intrinsic::expect_with_probability:
+      // Optimizer annotations and source C memory/vararg operations have no
+      // architectural direction-flag effect. Preserve a prior fact; none
+      // establishes clear DF after an unknown/set architectural operation.
+      case Intrinsic::experimental_noalias_scope_decl:
+      case Intrinsic::prefetch:
+      case Intrinsic::vastart:case Intrinsic::vaend:case Intrinsic::vacopy:
       // These generic LLVM computations and memory operations do not expose
       // the architectural flags. Native lowering obeys the source C ABI;
       // they preserve an already-clear DF, without repairing set/unknown DF.
