@@ -20,6 +20,17 @@
 | Describe read-only, non-escaping primitive/void inputs with stock untrusted memory; retain observed addresses and NULL checks | Pending WK's next full run; original `printk_parse_prefix` input contract corrected without instruction changes | Generic byte-window/void-read control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-value differences; both globals independently accepted |
 | Describe read-only scalar field accesses through records/unions as generic fault-safe memory when no native contract matches; retain source types for linking | Pending WK's next full run; original core `task_prio` contract corrected without instruction changes | Generic record/union/bitfield control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-value differences; both globals independently accepted. Previous compiler rejects nullable pointer arithmetic |
 | Prove read-only scalar memory from derived-address uses when volatile loads prevent LLVM attribute inference; preserve the loads | Pending WK's next full run | Original core `sched_task_on_rq`: 4,096 paired cases in separate native/eBPF KVM boots, zero differences, both results exercised; independently accepted global. Previous compiler rejects nullable memory |
+| Outline read-only pointer-chain loads into ordinary global BPF functions with stock untrusted-memory arguments; return loaded bits as integers | Pending WK's next full run | Original core `srcu_batches_completed`: 4,096 paired cases in separate native/eBPF KVM boots, zero differences; root and both generated readers independently accepted. Previous compiler rejects nullable memory |
+
+Pointer-chain raw: `results/v-readonly-chains-20261008.tar.gz`
+(`host-product/`, `records/`, `primitive/`, `differential-final/`, `baseline/`,
+`core/`, `diagnostics/`, `whole-image-product.log`, `srcu-source.bc.gz`,
+`wk-observation.json`, `program.o`, `final-object.sha256`, `build-*.log`,
+`image-control.cpp`). Reads retain their source width, alignment, address and
+volatile behavior; source interface types remain available for linking.
+Whole-image LLVM verification passed; its transformation counts are not admissions.
+The reusable driver owns both complete source objects. This tests the SRCU
+counter read, not concurrent RCU lifetime. Stock rules and limits are unchanged.
 
 Volatile-read raw: `results/v-volatile-readonly-20261008.tar.gz`
 (`host/`, `primitive/`, `unobserved/`, `differential/`, `baseline/`, `core/`,

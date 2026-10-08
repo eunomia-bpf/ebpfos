@@ -22,7 +22,7 @@ def main():
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--bpf-unit', type=Path)
     parser.add_argument('--memory-input', action='store_true',
-                        help='own source-sized storage for constant-offset integer field reads')
+                        help='own source-sized objects for constant-offset integer and pointer-field reads')
     parser.add_argument('--control-source', type=Path)
     parser.add_argument('--packet-plugin', type=Path)
     parser.add_argument('--abi-plugin', type=Path)

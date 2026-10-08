@@ -11,10 +11,12 @@
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
+#include "llvm/TargetParser/Triple.h"
 #include <cstdlib>
 #include <functional>
 #include <optional>
@@ -297,6 +299,7 @@ static bool incompleteDefinitionParameter(ImageTypes &types, unsigned id,
 }
 
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused);
+static unsigned readonlyChains(Module &module);
 
 // Completing a source prototype must also update its parameter variables.
 // BTF declaration tags are attached to those nodes; leaving their old types
@@ -817,8 +820,9 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     // Finish retained parameter nodes before annotating ordinary BPF calls.
     // Otherwise a second pass sees parameters absent on the first pass.
     debug.finalize();
+    unsigned chainLoads=readonlyChains(module);
     unsigned unused=0,callTypes=callParameters(module,types,unused);
-    changed |= callTypes!=0 || unused!=0;
+    changed |= chainLoads!=0 || callTypes!=0 || unused!=0;
     if ((recovered || imports) && !module.getModuleFlag("Debug Info Version"))
       module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     if (verifyModule(module,&errs()))report_fatal_error("BTF recovery produced invalid LLVM debug information");
@@ -826,7 +830,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"integer_pointer_values",integerPointers},{"loop_pointer_values",loopPointers},
         {"field_accesses",fields},{"container_relations",containers},
         {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
-        {"forward_enums",enums}})<<'\n';
+        {"forward_enums",enums},{"read_chain_loads",chainLoads}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
@@ -1223,6 +1227,152 @@ struct CallTypes : PassInfoMixin<CallTypes> {
   }
 };
 
+// Follow the complete read-only address graph, including loaded pointers.
+// Returns of addresses, writes, atomics, unknown calls and pointer encodings
+// exclude the graph. Integer results do not supply pointer authority.
+static bool chainReads(Argument &argument,SmallVectorImpl<LoadInst *> &reads) {
+  SmallVector<Value *,16> pending{&argument};SmallPtrSet<Value *,32> seen;
+  bool pointerLoad=false;
+  while (!pending.empty()) {
+    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    for (Use &use:value->uses()) {
+      auto *user=use.getUser();
+      if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
+      if (auto *load=dyn_cast<LoadInst>(user)) {
+        if (load->getPointerOperand()!=value || load->isAtomic())return false;
+        auto *type=load->getType();
+        if (type->isPointerTy()) {
+          if (type->getPointerAddressSpace()!=0)return false;
+          pointerLoad=true;pending.push_back(load);
+        } else if (!type->isIntegerTy(8) && !type->isIntegerTy(16) &&
+                   !type->isIntegerTy(32) && !type->isIntegerTy(64))return false;
+        if (load->getFunction()==argument.getParent())reads.push_back(load);
+        continue;
+      }
+      if (auto *gep=dyn_cast<GetElementPtrInst>(user)) {
+        if (gep->getPointerOperand()!=value)return false;
+        pending.push_back(gep);continue;
+      }
+      if (auto *cast=dyn_cast<BitCastInst>(user)) {
+        if (!cast->getType()->isPointerTy())return false;
+        pending.push_back(cast);continue;
+      }
+      if (isa<PHINode>(user) || isa<SelectInst>(user)) {
+        pending.push_back(cast<Instruction>(user));continue;
+      }
+      auto *call=dyn_cast<CallBase>(user);
+      if (!call || !call->isArgOperand(&use) || call->hasOperandBundles())return false;
+      auto *callee=call->getCalledFunction();unsigned index=call->getArgOperandNo(&use);
+      if (!callee || callee->isDeclaration() || callee->isInterposable() || index>=callee->arg_size())return false;
+      pending.push_back(callee->getArg(index));
+    }
+  }
+  return pointerLoad && !reads.empty();
+}
+
+static unsigned readonlyChains(Module &module) {
+  if (!Triple(module.getTargetTriple()).isBPF() ||
+      module.getDataLayout().getPointerSizeInBits(0)!=64)return 0;
+  SmallPtrSet<LoadInst *,32> selected;
+  auto unqualified=[](DIType *type) {
+    while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+      if (!derived->getAnnotations().empty())return static_cast<DIType *>(nullptr);
+      unsigned tag=derived->getTag();
+      if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+      type=derived->getBaseType();
+    }
+    return type;
+  };
+  for (Function &function:module) {
+    auto *scope=function.getSubprogram();
+    if (function.isDeclaration() || !scope || !scope->getType())continue;
+    auto signature=scope->getType()->getTypeArray();
+    if (signature.size()!=function.arg_size()+1)continue;
+    for (Argument &argument:function.args()) {
+      if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()!=0 ||
+          !argument.onlyReadsMemory())continue;
+      auto *source=dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1]);
+      auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(source));
+      if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+          !pointer->getAnnotations().empty())continue;
+      auto *record=dyn_cast_or_null<DICompositeType>(unqualified(pointer->getBaseType()));
+      if (!record || !record->getAnnotations().empty())continue;
+      bool described=false,conflict=false;
+      auto inspect=[&](DILocalVariable *variable) {
+        if(variable->getScope()!=scope || variable->getArg()!=argument.getArgNo()+1)return;
+        described=true;conflict|=variable->getType()!=source || !variable->getAnnotations().empty();
+      };
+      for (DINode *node:scope->getRetainedNodes())if(auto *v=dyn_cast<DILocalVariable>(node))inspect(v);
+      for (Instruction &i:instructions(function)) {
+        if(auto *v=dyn_cast<DbgVariableIntrinsic>(&i))inspect(v->getVariable());
+        for(DPValue &v:i.getDbgValueRange())inspect(v.getVariable());
+      }
+      if (!described || conflict)continue;
+      SmallVector<LoadInst *,8> reads;
+      if (chainReads(argument,reads))selected.insert(reads.begin(),reads.end());
+    }
+  }
+  if(selected.empty())return 0;
+  // Use source order, not pointer-set iteration order, for stable helper names
+  // and debug inventories. Identical ODR helpers merge across compilation units.
+  SmallVector<LoadInst *,16> loads;
+  for(Function &f:module)for(Instruction &i:instructions(f))
+    if(auto *load=dyn_cast<LoadInst>(&i);load && selected.contains(load))loads.push_back(load);
+  auto &context=module.getContext();DIBuilder debug(module,true);
+  auto *file=debug.createFile("readonly-chain-loads",".");
+  auto *unit=debug.createCompileUnit(dwarf::DW_LANG_C,file,"eBPFOS read lowering",true,"",0);
+  auto *word=debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned);
+  auto *address=debug.createPointerType(nullptr,64);
+  auto signature=debug.getOrCreateTypeArray({word,address});
+  auto annotations=debug.getOrCreateArray({MDTuple::get(context,{
+      MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:untrusted")})});
+  std::map<std::tuple<unsigned,uint64_t,bool>,Function *> helpers;
+  for(LoadInst *load:loads) {
+    unsigned bits=load->getType()->isPointerTy() ? 64 : load->getType()->getIntegerBitWidth();
+    auto key=std::make_tuple(bits,load->getAlign().value(),load->isVolatile());
+    auto [found,inserted]=helpers.try_emplace(key,nullptr);
+    if(inserted) {
+      std::string name="__ebpfos_read_"+std::to_string(bits)+"_a"+
+          std::to_string(load->getAlign().value())+(load->isVolatile() ? "_volatile" : "");
+      auto *helper=Function::Create(FunctionType::get(Type::getInt64Ty(context),
+          {PointerType::get(context,0)},false),GlobalValue::LinkOnceODRLinkage,name,module);
+      helper->setDSOLocal(true);helper->addFnAttr(Attribute::NoInline);
+      helper->addFnAttr(Attribute::NoUnwind);helper->addFnAttr(Attribute::NullPointerIsValid);
+      helper->getArg(0)->addAttr(Attribute::NoCapture);
+      auto *scope=debug.createFunction(file,helper->getName(),helper->getName(),file,1,
+          debug.createSubroutineType(signature),1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+      scope->replaceUnit(unit);helper->setSubprogram(scope);
+      debug.createParameterVariable(scope,"address",1,file,1,address,
+          true,DINode::FlagArtificial,annotations);
+      IRBuilder<> builder(BasicBlock::Create(context,"entry",helper));
+      auto *read=builder.CreateAlignedLoad(IntegerType::get(context,bits),helper->getArg(0),
+          load->getAlign(),load->isVolatile());
+      builder.CreateRet(builder.CreateZExt(read,Type::getInt64Ty(context)));
+      for(Instruction &i:instructions(helper))i.setDebugLoc(DILocation::get(context,1,0,scope));
+      found->second=helper;
+    }
+    IRBuilder<> builder(load);
+    // LLVM permits source loads without locations, but newly introduced
+    // calls in a described body require one. Line zero marks generated code.
+    builder.SetCurrentDebugLocation(load->getDebugLoc() ? load->getDebugLoc() :
+        DebugLoc(DILocation::get(context,0,0,load->getFunction()->getSubprogram())));
+    auto *call=builder.CreateCall(found->second,{load->getPointerOperand()});
+    Value *value=load->getType()->isPointerTy() ? builder.CreateIntToPtr(call,load->getType()) :
+        builder.CreateTruncOrBitCast(call,load->getType());
+    load->replaceAllUsesWith(value);load->eraseFromParent();
+  }
+  debug.finalize();return loads.size();
+}
+struct ReadChains : PassInfoMixin<ReadChains> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    unsigned count=readonlyChains(module);
+    if(verifyModule(module,&errs()))report_fatal_error("invalid read-chain lowering");
+    outs()<<json::Value(json::Object{{"read_chain_loads",count}})<<'\n';
+    return count ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
+
 }
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"ebpfos-btf-types",LLVM_VERSION_STRING,
@@ -1230,6 +1380,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
       [](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
         if (name=="ebpfos-btf-types")passes.addPass(TypeRecovery());
         else if (name=="ebpfos-btf-call-types")passes.addPass(CallTypes());
+        else if (name=="ebpfos-btf-read-chains")passes.addPass(ReadChains());
         else return false;
         return true;
       });}};

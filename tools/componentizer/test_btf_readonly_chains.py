@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Loaded addresses remain untrusted across explicit read-only BPF calls."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import struct
+import subprocess
+from test_abi_frame_types import btf_types
+
+SOURCE = r'''
+typedef unsigned long word;
+struct node { const struct node *next; word value; unsigned char byte; unsigned short half; unsigned int integer; };
+struct __attribute__((packed)) packed { char pad; const word *next; };
+struct __attribute__((btf_decl_tag("owner"))) annotated { const word *next; };
+word chain(const struct node *p) { return p->next->value; }
+word guarded(const struct node *p) { return p && p->next ? p->next->value : 9; }
+word volatile_chain(const struct node *p) { return *(const volatile word *)&p->next->value; }
+word widths(const struct node *p) { const struct node *q=p->next; return q->byte + q->half + q->integer; }
+word unaligned(const struct packed *p) { return *p->next; }
+const struct node *address_result(const struct node *p) { return p->next; }
+word encoded(const struct node *p) { return (word)p->next; }
+word atomic_read(const struct node *p) { return __atomic_load_n(&p->next->value, __ATOMIC_RELAXED); }
+void write_chain(const struct node *p, word v) { ((struct node *)p->next)->value=v; }
+const struct node *saved;
+word escape(const struct node *p) { saved=p->next; return p->next->value; }
+word tagged(const struct node __attribute__((btf_type_tag("user"))) *p) { return p->next->value; }
+word declared(const struct node *p __attribute__((btf_decl_tag("arg:ctx")))) { return p->next->value; }
+word record_tag(const struct annotated *p) { return *p->next; }
+extern word unknown(const struct node *) __attribute__((pure));
+word unknown_call(const struct node *p) { return unknown(p->next); }
+'''
+
+
+def main():
+    p = argparse.ArgumentParser(__doc__)
+    p.add_argument('--plugin', type=Path, required=True)
+    p.add_argument('--out', type=Path, required=True)
+    a = p.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def run(label, argv, env=None):
+        argv = list(map(str, argv))
+        r = subprocess.run(argv, text=True, capture_output=True, env=env)
+        (a.out / (label + '.log')).write_text(r.stdout + r.stderr)
+        commands.append(dict(argv=argv, returncode=r.returncode))
+        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        r.check_returncode()
+        return r.stdout
+
+    (a.out / 'source.c').write_text(SOURCE)
+    (a.out / 'image.c').write_text('unsigned long unrelated(unsigned long v) { return v; }\n')
+    run('image', ['clang-18', '-target', 'bpf', '-O2', '-g', '-c', a.out / 'image.c', '-o', a.out / 'image.o'])
+    compile_source = ['clang-18', '-O2', '-g', '-fno-delete-null-pointer-checks', '-emit-llvm', '-c']
+    run('source', [*compile_source, '-target', 'bpf', a.out / 'source.c', '-o', a.out / 'source.bc'])
+    lower = ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
+             '-passes=ebpfos-btf-read-chains,verify']
+    first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'chains.bc']))
+    repeat = json.loads(run('repeat', [*lower, a.out / 'chains.bc', '-o', a.out / 'repeat.bc']))
+    assert first['read_chain_loads'] == 12, first
+    assert repeat['read_chain_loads'] == 0, repeat
+    assert (a.out / 'chains.bc').read_bytes() == (a.out / 'repeat.bc').read_bytes()
+    ir = run('chains-ir', ['llvm-dis-18', a.out / 'chains.bc', '-o', '-'])
+    bodies = {m[0]: m[1] for m in re.findall(r'^define[^\n]*@([^ (]+)[^\n]*\{\n(.*?)^}', ir, re.M | re.S)}
+    lowered = ('chain', 'guarded', 'volatile_chain', 'widths', 'unaligned')
+    for name in lowered:
+        assert '@__ebpfos_read_' in bodies[name], name
+        assert not re.search(r'\bload\b', bodies[name]), name
+    for name in ('address_result', 'encoded', 'atomic_read', 'write_chain', 'escape',
+                 'tagged', 'declared', 'record_tag', 'unknown_call'):
+        assert '@__ebpfos_read_' not in bodies[name], name
+    assert 'load volatile i64, ptr' in bodies['__ebpfos_read_64_a8_volatile']
+    assert re.search(r'load i64, ptr .*align 1', bodies['__ebpfos_read_64_a1'])
+    for bits in (8, 16, 32):
+        assert any(re.search(r'load i' + str(bits) + r', ptr', body) for name, body in bodies.items()
+                   if name.startswith('__ebpfos_read_'))
+    assert all('inttoptr i64' in bodies[name] for name in lowered)
+
+    # Some optimized whole-image loads have no source location. Introducing a
+    # call there still requires a valid location in the enclosing debug scope.
+    source_ir = run('source-ir', ['llvm-dis-18', a.out / 'source.bc', '-o', '-'])
+    (a.out / 'no-load-locations.ll').write_text('\n'.join(
+        re.sub(r', !dbg !\d+', '', line) if re.search(r'\bload\b', line) else line
+        for line in source_ir.splitlines()) + '\n')
+    missing = json.loads(run('missing-locations', [*lower, a.out / 'no-load-locations.ll',
+        '-o', a.out / 'located.bc']))
+    assert missing['read_chain_loads'] == first['read_chain_loads']
+
+    env = {**os.environ, 'EBPFOS_TYPE_BTF': str((a.out / 'image.o').resolve())}
+    run('contracts', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
+        '-passes=ebpfos-btf-call-types,verify', a.out / 'chains.bc', '-o', a.out / 'typed.bc'], env)
+    typed = run('typed-ir', ['llvm-dis-18', a.out / 'typed.bc', '-o', '-'])
+    assert typed.count('!ebpfos.source.value-abi') >= len(lowered)
+    # Atomic-read exclusion is an IR check; that unchanged negative control
+    # uses an opcode the BPF backend does not implement.
+    run('emitted-controls', ['opt-18', '-passes=internalize,globaldce',
+        '-internalize-public-api-list=' + ','.join((*lowered,
+            *[name for name in bodies if name.startswith('__ebpfos_read_')])),
+        a.out / 'typed.bc', '-o', a.out / 'emitted.bc'])
+    run('object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+        a.out / 'emitted.bc', '-o', a.out / 'program.o'])
+    types = btf_types(a.out / 'program.o')
+    functions = {t['name']: (i, t, types[t['target']]) for i, t in types.items() if t['kind'] == 12}
+    tags = {(t['target'], t['name'], struct.unpack('<i', t['payload'])[0])
+            for t in types.values() if t['kind'] == 17}
+    for name in (*lowered, *[name for name in bodies if name.startswith('__ebpfos_read_')]):
+        index, function, proto = functions[name]
+        assert function['count'] == 1, (name, function)
+        assert (index, 'arg:untrusted', 0) in tags, name
+        _, param = struct.unpack('<II', proto['payload'][:8])
+        assert types[param]['kind'] == 2 and types[param]['target'] == 0, name
+        if name.startswith('__ebpfos_read_'):
+            assert types[proto['target']]['kind'] == 1 and types[proto['target']]['target'] == 8
+    assert not any(t['name'] in ('arg:trusted', 'arg:nonnull') for t in types.values() if t['kind'] == 17)
+
+    # Generated reads from different units must merge through the ordinary
+    # LLVM linker and keep their independent argument contracts.
+    (a.out / 'other.c').write_text(SOURCE.split('word chain(')[0] +
+        'word other_chain(const struct node *p) { return p->next->value; }\n')
+    run('other-source', [*compile_source, '-target', 'bpf', a.out / 'other.c', '-o', a.out / 'other.bc'])
+    run('other-lower', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
+        '-passes=ebpfos-btf-types,verify', a.out / 'other.bc', '-o', a.out / 'other-typed.bc'], env)
+    run('link', ['llvm-link-18', a.out / 'emitted.bc', a.out / 'other-typed.bc', '-o', a.out / 'linked.bc'])
+    linked = run('linked-ir', ['llvm-dis-18', a.out / 'linked.bc', '-o', '-'])
+    assert len(re.findall(r'^define[^\n]*@__ebpfos_read_64_a8\(', linked, re.M)) == 1
+    run('linked-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+        a.out / 'linked.bc', '-o', a.out / 'linked.o'])
+    linked_types = btf_types(a.out / 'linked.o')
+    helper_ids = [i for i, t in linked_types.items() if t['kind'] == 12 and t['name'] == '__ebpfos_read_64_a8']
+    assert len(helper_ids) == 1
+    assert any(t['kind'] == 17 and t['name'] == 'arg:untrusted' and t['target'] == helper_ids[0]
+               for t in linked_types.values())
+
+    # The rule is BPF-specific: native Linux retains its source loads.
+    run('native-source', [*compile_source, a.out / 'source.c', '-o', a.out / 'native.bc'])
+    native = json.loads(run('native-lower', [*lower, a.out / 'native.bc', '-o', a.out / 'native-after.bc']))
+    assert native['read_chain_loads'] == 0
+    run('native-unchanged', ['llvm-diff-18', a.out / 'native.bc', a.out / 'native-after.bc'])
+    summary = dict(loads_outlined=first['read_chain_loads'], widths=[8, 16, 32, 64],
+        volatile_and_alignment_preserved=True, global_untrusted_void_contracts=True,
+        writes_atomic_reads_escapes_encodings_and_annotations_excluded=True,
+        source_signatures_retained=True, odr_reads_merged=True, idempotent=True, native_unchanged=True,
+        stock_admission_claim=False)
+    (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    print(json.dumps(summary))
+
+
+if __name__ == '__main__':
+    main()
