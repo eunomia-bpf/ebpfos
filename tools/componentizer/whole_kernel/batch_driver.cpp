@@ -53,6 +53,18 @@ int main(int argc, char **argv) {
   }
   auto *root = m->getFunction(Entry);
   if (!root || root->isDeclaration()) { errs() << "missing compiled root\n"; return 1; }
+  // Native placement labels such as .init.text/.init.data are not BPF
+  // program or map sections. Keep the actual bodies and initializers, but
+  // place subprograms in .text and let the BPF backend place ordinary state in
+  // .data/.rodata/.bss so libbpf can resolve their relocations.
+  for (Function &function : *m)
+    // Explicit .text also prevents cold exports from being emitted into an
+    // unrecognized .text.unlikely section. Their cold attribute remains.
+    if (!function.isDeclaration()) function.setSection(".text");
+  for (GlobalVariable &global : m->globals())
+    if (!global.isDeclaration() && global.hasSection() &&
+        global.getSection() != "license" && global.getSection() != ".maps" &&
+        global.getSection() != "maps") global.setSection("");
   // Stock checks globals in instruction order and stops at the first failure.
   // Put this root before its real callees so its independent body verdict is
   // observable even when a later callee rejects the complete load. This only

@@ -315,6 +315,17 @@ processed 2 insns (limit 1000000)
             self.assertEqual(classify("unexpected failure in '"+name+"'"), 'other')
         self.assertEqual(classify('invalid BTF metadata'), 'btf_metadata')
 
+    def test_native_section_relocation_is_not_a_missing_callee(self):
+        for message in [
+            "libbpf: prog '__wk_load_test': bad call relo against 'set_reset_devices' in section '.init.text'",
+            "libbpf: prog 'rdinit_setup': bad map relo against 'ramdisk_execute_command_set' in section '.init.data'",
+        ]:
+            self.assertEqual(classify(message),'elf_section')
+            row=dict(compiled=True,verification='libbpf_failure',verifier_class=classify(message),verifier_message=message)
+            self.assertEqual(cause(row),'elf_section: function or data section cannot be linked by libbpf')
+            self.assertEqual(owner(cause(row),[]),'V')
+        self.assertEqual(classify("libbpf: failed to find BTF for extern 'wk_missing_source': -2"),'unresolved_symbol')
+
     def test_prohibited_pointer_operation_is_the_terminal_failure(self):
         # Recorded is_free_buddy_page, WK 20261007T223250Z, 12445.verifier.
         raw = """arg#0 reference type('UNKNOWN ') size cannot be determined: -22
@@ -403,12 +414,13 @@ __attribute__((noinline)) void wk_empty(void) { }
     inventory = list(csv.DictReader((work/'units/functions-0.tsv').open(),delimiter='\t'))
     indices = run.assemble_all(build,out,work/'source.bc',inventory,rows,4)
     assert sorted(indices) == [0,1,2,3], rows
-    # Stock load succeeds for a hidden root using caller facts, with another
+    # Stock load succeeds for a static root using caller facts, with another
     # global subprogram admitted independently. Aggregate global counts cannot
     # establish independent admission of this named root.
     hidden = work/'hidden'; hidden.mkdir(exist_ok=True)
     (hidden/'source.c').write_text('''__attribute__((noinline)) long wk_control_global(long n) { return n + 1; }
-__attribute__((noinline,visibility("hidden"))) long wk_hidden(long n) { return wk_control_global(n); }
+__attribute__((noinline)) static long wk_hidden(long n) { return wk_control_global(n); }
+long wk_hidden_anchor(long n) { return wk_hidden(n); }
 ''')
     subprocess.run(['clang-18','-g','-O1','-emit-llvm','-c',hidden/'source.c','-o',hidden/'source.bc'],check=True)
     subprocess.run([build/'driver','--input',hidden/'source.bc','--entry','wk_hidden',
@@ -452,7 +464,25 @@ __attribute__((noinline)) long wk_passing_caller(long n) { return wk_failing_cal
     assert 'load volatile i64' in text and 'nobuiltin' in text, text
     subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',builtin/'driver.bc','-o',builtin/'test.o'],check=True)
     run.packed(out/'load-objects/7.o.gz',(builtin/'test.o').read_bytes())
-    measured = run.guest(build,out,[0,1,2,3,4,5,6,7],999,4)
+    # Compiled native init sections are real bodies/data, not absent externs.
+    # libbpf needs their ordinary BPF section placement to resolve calls/maps.
+    sections=work/'sections';sections.mkdir(exist_ok=True)
+    (sections/'source.c').write_text('''__attribute__((section(".init.data"))) long wk_init_state = 7;
+__attribute__((noinline,section(".meminit.text"))) long wk_init_callee(long n) { return wk_init_state + n; }
+__attribute__((noinline,cold,section(".init.text"))) long wk_init_root(long n) { return wk_init_callee(n) + 1; }
+''')
+    subprocess.run(['clang-18','-g','-O1','-emit-llvm','-c',sections/'source.c','-o',sections/'source.bc'],check=True)
+    subprocess.run([build/'driver','--input',sections/'source.bc','--entry','wk_init_root',
+        '--btf',run.CANONICAL/'vmlinux.btf','--out',sections/'driver.bc'],check=True)
+    text=subprocess.check_output(['llvm-dis-18',sections/'driver.bc','-o','-'],text=True)
+    assert 'section ".init.' not in text and 'section ".meminit.' not in text,text
+    stage,text,obj=run.lower(build,sections/'driver.bc',sections,out/'compile/8')
+    assert obj,(stage,text)
+    run.packed(out/'load-objects/8.o.gz',obj.read_bytes())
+    measured = run.guest(build,out,[0,1,2,3,4,5,6,7,8],999,4)
+    assert measured[8]['rc'] == 0,measured[8]
+    assert global_root_verified(measured[8]['verifier_log'],'wk_init_root'),measured[8]
+    assert global_root_verified(measured[8]['verifier_log'],'wk_init_callee'),measured[8]
     assert measured[7]['load_instructions'] > 2, measured[7]
     assert global_root_verified(measured[7]['verifier_log'],'memcmp'), measured[7]
     collision=dict(id=7,function='wk_duplicate',compiled=True)
@@ -485,7 +515,7 @@ __attribute__((noinline)) long wk_passing_caller(long n) { return wk_failing_cal
     assert not complete_functions([caller,callee],graph)
     run.packed(out/'pair-verdicts.json.gz',json.dumps(dict(caller=caller,callee=callee,evidence=evidence)).encode())
     run.packed(out/'controls.json.gz',json.dumps(measured).encode())
-    print('Canonical KVM controls: global admission, bounds rejection, unresolved callee rejection, pure void retained, hidden root withheld, caller admitted despite failing real global callee, libc-named body retained with unknown scalar input; closure withheld.')
+    print('Canonical KVM controls: global admission, bounds rejection, unresolved callee rejection, pure void retained, static root withheld, caller admitted despite failing real global callee, libc-named body retained with unknown scalar input, native init sections placed for libbpf; closure withheld.')
 
 
 if __name__ == '__main__':

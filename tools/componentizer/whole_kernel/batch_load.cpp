@@ -12,7 +12,10 @@ int main(int argc, char **argv) {
   if (argc != 3) return 2;
   std::vector<char> buffer(8 * 1024 * 1024);
   LIBBPF_OPTS(bpf_object_open_opts, opts,
-      .kernel_log_buf = buffer.data(), .kernel_log_size = buffer.size(), .kernel_log_level = 1);
+      // Stock level 1 resets earlier successful subprogram diagnostics.
+      // Level 2 retains each named check for per-function attribution.
+      // This changes diagnostics only; the verifier and its limits are intact.
+      .kernel_log_buf = buffer.data(), .kernel_log_size = buffer.size(), .kernel_log_level = 2);
   bpf_object *object = bpf_object__open_file(argv[1], &opts);
   int rc = libbpf_get_error(object), saved = errno;
   const char *stage = "open";

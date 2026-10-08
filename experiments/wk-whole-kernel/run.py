@@ -24,6 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 TOOLS = ROOT / 'tools/componentizer'
 CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
+DEFAULT_KERNEL_BUILD = ROOT/'.build/u-minimal-local-kernel'
+KERNEL_BUILD = None
 TOTAL = 20965
 PLUGINS = [
     ('bindings', 'static_calls/pass.cpp', 'core analysis passes transformutils'),
@@ -59,12 +61,35 @@ def digest(path):
     return h.hexdigest()
 
 
+def image_btf():
+    return KERNEL_BUILD/'vmlinux' if KERNEL_BUILD else CANONICAL/'vmlinux.btf'
+
+
+def image_binary():
+    return KERNEL_BUILD/'arch/x86/boot/bzImage' if KERNEL_BUILD else CANONICAL/'image.bzImage'
+
+
+def configure_image(args, identity=None):
+    global KERNEL_BUILD
+    selected = args.kernel_build
+    if selected is None:
+        selected = identity.get('kernel_build') if identity is not None else DEFAULT_KERNEL_BUILD
+    KERNEL_BUILD = Path(selected).resolve() if selected else None
+    if identity is not None:
+        # Numeric KOperation IDs in completed objects belong to this BTF/image.
+        # Changing the image requires compilation, not replaying stale objects.
+        for name, path in [('vmlinux.btf', image_btf()), ('image.bzImage', image_binary())]:
+            if digest(path) != identity['input'][name]:
+                raise RuntimeError('resume requires the recorded descriptor BTF and image; recompile for a different kernel')
+
+
 def source_key():
     h = hashlib.sha256()
     for p in sorted(TOOLS.rglob('*')):
         if p.suffix in {'.cpp', '.h'}:
             h.update(str(p.relative_to(ROOT)).encode()); h.update(p.read_bytes())
     for p in sorted(HERE.glob('*.py')): h.update(p.read_bytes())
+    for p in [image_btf(), image_binary()]: h.update(digest(p).encode())
     return h.hexdigest()
 
 
@@ -124,7 +149,7 @@ def build_all(build, run, jobs):
 
 def environment():
     return dict(os.environ, EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
-                EBPFOS_TYPE_BTF=str(CANONICAL/'vmlinux.btf'),
+                EBPFOS_TYPE_BTF=str(image_btf()),
                 EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
                 P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
 
@@ -325,7 +350,7 @@ while :; do /bin/busybox sleep 1; done
         input=listing, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True).stdout
     with (folder/'initramfs.gz').open('wb') as stream: stream.write(gzip.compress(cpio, compresslevel=1))
     argv = ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', str(cpus), '-m', '2048',
-        '-kernel', CANONICAL/'image.bzImage', '-initrd', folder/'initramfs.gz', '-append',
+        '-kernel', image_binary(), '-initrd', folder/'initramfs.gz', '-append',
         'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot']
     serial = folder/'serial.log'
     with serial.open('wb') as stream:
@@ -419,6 +444,8 @@ def classify(text):
     text = re.sub(r'__wk_btf_[0-9a-f]+', '<function>', text)
     if text.startswith('no terminating verifier diagnostic'):
         return 'no_diagnostic_store' if 'memory store' in text else 'no_diagnostic'
+    if re.search(r"^libbpf:.*bad (?:call|map) relo.*in section '",text,re.I):
+        return 'elf_section'
     if re.search(r'^libbpf:.*(?:find BTF for extern|bad .*relo|undefined symbol|failed to resolve)',text,re.I):
         return 'unresolved_symbol'
     if re.search(r'unknown opcode (?:0x)?8d\b',text,re.I): return 'unresolved_indirect_call'
@@ -495,6 +522,7 @@ def publish_status(run):
 
 
 def run_once(args):
+    configure_image(args)
     key = source_key(); stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     run = ROOT/'results'/('wk-'+stamp); run.mkdir(parents=True)
     build = ROOT/'.build/wk-whole-kernel'/stamp; build.mkdir(parents=True)
@@ -504,11 +532,15 @@ def run_once(args):
     if rc: raise RuntimeError('source debug names: '+names[-2000:])
     packed(run/'function-debug-names.tsv.gz', names.encode())
     identities = {name: digest(CANONICAL/name) for name in ['linked-ir.bc', 'vmlinux.btf', 'image.bzImage', 'p-source-table.tsv']}
+    identities['source_btf'] = identities['vmlinux.btf']
+    identities.update({'vmlinux.btf': digest(image_btf()), 'image.bzImage': digest(image_binary())})
     compiler = {p.name: digest(p) for p in build.iterdir() if p.is_file()}
     for p in build.iterdir():
         if p.is_file(): packed(run/'compiler'/(p.name+'.gz'), p.read_bytes())
     packed(run/'identity.json.gz', json.dumps(dict(source_key=key, input=identities, compiler=compiler,
-        llvm=subprocess.check_output(['llc-18', '--version'], text=True), git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip())).encode())
+        kernel_build=str(KERNEL_BUILD) if KERNEL_BUILD else None,
+        llvm=subprocess.check_output(['llc-18', '--version'], text=True), git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+        measurement_protocol=dict(verifier_log_level=2,section_layout='ordinary BPF sections'))).encode())
     # Inventory before compiler-generated binding/dispatch helpers: denominator.
     rc, text = invoke([build/'units', '--input', CANONICAL/'linked-ir.bc', '--out', build/'original', '--inventory'], run/'inventory.gz')
     if rc: raise RuntimeError(text)
@@ -576,6 +608,7 @@ def resume_loads(args):
     run = args.resume.resolve()
     build = ROOT/'.build/wk-whole-kernel'/run.name.removeprefix('wk-')
     with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
+    configure_image(args, identity)
     with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
         inventory = list(csv.DictReader(stream, delimiter='\t'))
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
@@ -605,6 +638,7 @@ def resume_loads(args):
         old_driver=identity['compiler']['driver'], new_driver=digest(build/'driver'),
         git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(), raw=str(partial.relative_to(ROOT))))
     identity['compiler']['driver'] = digest(build/'driver')
+    identity.setdefault('measurement_protocol',dict(verifier_log_level=1))['section_layout'] = 'ordinary BPF sections'
     packed(run/'identity.json.gz', json.dumps(identity).encode())
     print(f'resume {run}; completed compiler rows {len(rows)}', flush=True)
     return finish_run(args, run, build, build/'prepared/linked.bc', original, inventory, rows, identity['source_key'])
@@ -615,6 +649,7 @@ def resume_verification(args):
     run = args.resume_verification.resolve()
     build = ROOT/'.build/wk-whole-kernel'/run.name.removeprefix('wk-')
     with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
+    configure_image(args, identity)
     with gzip.open(run/'functions.tsv.gz', 'rt') as stream: inventory = list(csv.DictReader(stream, delimiter='\t'))
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
     rows = {}
@@ -674,6 +709,7 @@ def resume_verification(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--kernel-build', type=Path, help='matching L1 build for descriptor BTF and stock KVM; fresh runs default to .build/u-minimal-local-kernel, resumes retain their recorded image')
     p.add_argument('--jobs', type=int, default=os.cpu_count())
     p.add_argument('--batch-size', type=int, default=128)
     p.add_argument('--limit', type=int, default=0, help='diagnostic prefix, never a whole-image result')
@@ -695,6 +731,7 @@ def main():
         argv = [sys.executable, str(Path(__file__).resolve()), '--jobs', str(args.jobs), '--batch-size', str(args.batch_size), '--watch']
         if args.limit: argv.extend(['--limit', str(args.limit)])
         if args.publish: argv.append('--publish')
+        if args.kernel_build: argv.extend(['--kernel-build', str(args.kernel_build.resolve())])
         os.execv(sys.executable, argv)
 
 

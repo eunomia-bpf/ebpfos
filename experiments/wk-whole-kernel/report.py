@@ -11,6 +11,16 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 
 
+def verifier_image_label(run):
+    path = run/'identity.json.gz'
+    if path.exists():
+        with gzip.open(path, 'rt') as stream: identity = json.load(stream)
+        if identity.get('kernel_build'):
+            image = identity['input']['image.bzImage']
+            return f'Canonical LLVM 18.1.3 IR; stock verifier on L1 image SHA256 `{image[:12]}` KVM, limits unchanged. '
+    return 'Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. '
+
+
 def refresh_failure_diagnostics(run, rows):
     """Reparse saved load logs so a report never keeps an older parser's error."""
     from run import apply_verdict
@@ -117,7 +127,8 @@ def cause(row):
     elif 'inline asm' in text.lower() or 'inline assembly' in text.lower(): text = 'unsupported inline assembly'
     elif stage == 'unresolved_indirect_call': text = 'CALLX opcode 8d' if 'opcode 8d' in text else ''
     elif stage in {'uncompiled_callee', 'unavailable_body'}: text = ''
-    elif stage == 'unresolved_symbol': text = 'callee bodies or call bindings unavailable for this load'
+    elif stage == 'elf_section': text = 'function or data section cannot be linked by libbpf'
+    elif stage == 'unresolved_symbol': text = 'unresolved extern or call binding'
     else:
         text = re.sub(r'0x[0-9a-fA-F]+|\b\d+\b|R\d+|r\d+', '#', text)
         semantic_types = {'scalar','mem_or_null','map_value_or_null','map_value','fp','ctx','UNKNOWN'}
@@ -132,7 +143,7 @@ def owner(cause, candidates):
     if category == 'no_diagnostic_store': return 'U'
     if 'Named registers not implemented for this target' in cause: return 'P'
     if 'unimplemented opcode' in cause or 'unsupported LLVM opcode' in cause: return 'U'
-    if category in {'pointer_provenance','memory_bounds','offset_bounds','btf_prototype','btf_metadata','global_linkage','btf_failure'}: return 'V'
+    if category in {'pointer_provenance','memory_bounds','offset_bounds','btf_prototype','btf_metadata','global_linkage','btf_failure','elf_section'}: return 'V'
     if category in {'unresolved_symbol','unresolved_indirect_call','uncompiled_callee','unavailable_body','call_structure'}: return 'SC'
     if re.search(r'CTTZ|CTLZ|CTPOP', cause, re.I): return 'U'
     if 'abi' in cause.lower(): return 'V'
@@ -292,6 +303,8 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     summary['measurement'] = 'per-subprogram'
     summary['name_attribution'] = 'encoded LLVM names; ambiguous legacy source names withheld'
     summary['own_body_statuses'] = dict(Counter(r['own_body_verdict'] for r in rows))
+    with gzip.open(run/'identity.json.gz','rt') as stream: identity = json.load(stream)
+    summary['measurement_protocol'] = identity.get('measurement_protocol',dict(verifier_log_level=1,section_layout='native labels retained'))
     repair = run/'measurement-driver-repair.json.gz'
     if repair.exists():
         with gzip.open(repair,'rt') as stream: summary['measurement_repair'] = json.load(stream)['reason']
@@ -305,6 +318,14 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         old = previous[-1]
         summary['delta'] = {key:summary[key]-old[key] for key in ['compiled', 'admitted', 'closure_complete']}
         summary['previous'] = old['raw']
+        old_protocol = old.get('measurement_protocol',dict(verifier_log_level=1,section_layout='native labels retained'))
+        if summary['measurement_protocol'] != old_protocol:
+            changes = []
+            if summary['measurement_protocol']['verifier_log_level'] != old_protocol['verifier_log_level']:
+                changes.append('Stock log level '+str(summary['measurement_protocol']['verifier_log_level'])+' retains earlier successful global checks')
+            if summary['measurement_protocol']['section_layout'] != old_protocol['section_layout']:
+                changes.append('ordinary BPF sections let libbpf link native init/function/data sections')
+            summary['measurement_repair'] = '; '.join(changes)+'. Source bodies and prototypes are unchanged'
     if prior_report and prior_report.get('measurement') != 'per-subprogram':
         summary['attribution_delta'] = {key:summary[key]-prior_report[key]
                                        for key in ['admitted','closure_complete']}
@@ -333,7 +354,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
                    'These counts describe that compiler output; the next full run preserves shared-state visibility.\n\n')
     elif previous and not previous[-1].get('shared_state_external',False) and not limit:
         header += 'The delta also includes the batch repair preserving shared-state visibility; it cannot be attributed to one owner rule.\n\n'
-    header += ('Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. '
+    header += (verifier_image_label(run) +
         'Own-body admission is the stock named global-function success, even when a later callee rejects the load. '
         'Real callee bodies remain global, except compiler-kept static helpers checked in caller context. '
         'Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. '

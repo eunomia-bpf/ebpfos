@@ -57,6 +57,17 @@ admission. The canonical KVM control admits a scalar caller's own global body,
 rejects its actual global callee's scalar-to-pointer load, and withholds
 closure-complete (`results/wk-subprogram-controls-20261008/`).
 
+The loader requests stock log level 2, which retains each named global check;
+level 1 resets earlier successful checks and can leave only the last success.
+The measurement driver clears native function/data placement labels in IR,
+allowing libbpf to link ordinary `.text`/`.data`/`.rodata`/`.bss` sections while
+preserving bodies, initializers and prototypes. Genuine BPF map/license sections
+remain. Canonical KVM controls cover real callees and mutable state originally
+in `.init.text`, `.meminit.text` and `.init.data`
+(`results/wk-section-controls-20261008/`). The full-run delta states when its
+measurement protocol changes; completed older logs cannot recover discarded
+success messages.
+
 `per-function.jsonl.gz` records codegen success/failure and stage, global
 function instruction count, load result, the first terminating verifier
 diagnostic and instruction, error class, candidate idioms and closure-complete.
