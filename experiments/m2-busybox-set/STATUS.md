@@ -28,7 +28,7 @@ The changed persistent ELF is not recounted.
 | --- | ---: | --- |
 | libbpf_failure | 9,372 | unresolved_symbol: 9,372 |
 | codegen | 7,342 | —: 7,342 |
-| verifier_failure | 2,013 | pointer_provenance: 656 |
+| verifier_failure | 2,013 | pointer_provenance: 712 |
 | not_global | 1,811 | global_linkage: 1,811 |
 | link_failure | 36 | linked_codegen: 24 |
 
@@ -49,8 +49,8 @@ WK/M2 closure count agreement: True. Historical fixtures add no coverage.
 | M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
 | Compiler-rule delta | Not established: needs two comparable full batches. | Owner's representative native/BPF KVM test required |
 
-Recovered 13627/13627 prepared stock outcomes; 20 serial frames repaired, 0 outcomes with recorded diagnostic gaps. Raw WK rows/graph/KVM logs:`results/wk-20261007T223250Z`; M2 join:`results/m2-wk-diagnostic-join-20261008.tar.gz`.
-Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261007T223250Z --out results/m2-wk-diagnostic-join-20261008 --recover-saved --publish`.
+Recovered 13627/13627 prepared stock outcomes; 20 serial frames repaired, 0 outcomes with recorded diagnostic gaps. Raw WK rows/graph/KVM logs:`results/wk-20261007T223250Z`; M2 join:`results/m2-wk-pointer-join-20261008.tar.gz`.
+Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261007T223250Z --out results/m2-wk-pointer-join-20261008 --recover-saved --publish`.
 [Historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
