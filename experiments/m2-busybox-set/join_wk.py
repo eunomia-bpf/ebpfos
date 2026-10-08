@@ -11,7 +11,7 @@ import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-CORE_ARCHIVE = ROOT/'results/m2-core-current-wk-20261008.tar.gz'
+CORE_ARCHIVE = ROOT/'results/m2-core-wk-014152-20261008.tar.gz'
 
 
 def admitted_functions(rows):
@@ -95,6 +95,7 @@ def measure(rows, inventory, summary, core_names, auxiliary=(), image_names=None
             'unmeasured_graph_nodes': len(set(graph)-set(all_names)),
             'wk_delta': summary.get('delta'), 'previous': summary.get('previous'),
             'measurement': summary.get('measurement', 'whole-load'),
+            'measurement_repair': summary.get('measurement_repair'),
             'attribution_delta': summary.get('attribution_delta')}
 
 
@@ -157,6 +158,9 @@ def status(result, run):
     if comparison and comparison['shared_state_visibility_changed']:
         state_limitation = ('Current run preserves shared-state visibility; the prior private-global baseline '
                             'and multiple compiler changes prevent per-rule attribution.\n')
+    if result.get('measurement_repair'):
+        state_limitation += ('WK changed verification order to check the root first; '
+                             'this delta includes that measurement repair.\n')
     admission_label = 'Stock own-body admitted' if result['measurement'] == 'per-subprogram' else 'WK stock-admitted'
     metric_label = 'Own-body admitted' if result['measurement'] == 'per-subprogram' else 'Stock-admitted'
     change_row = f'| Whole-batch change | {delta} | Owner\'s representative native/BPF KVM test required |'
@@ -182,11 +186,10 @@ over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
 Canonical: `{result.get('llvm_identity', 'see raw identity')}`, Linux `2d3e88d9f`,
 stock KVM verifier with unchanged limits. IR/BTF/image remain at
 `/workspaces/canonical/20261006-2d3e88d9f/`; [WK report](../wk-whole-kernel/STATUS.md).
-The saved configured-image denominator is 21,462 ELF functions (497 lack original
-IR bodies). Its measured closure-complete share, including auxiliary image bodies,
-is {image['closure_complete']:,}/{image['total']:,} ({100*image['closure_complete']/image['total']:.2f}%);
-{image['measured']:,} image names measured. Other bodies remain unmeasured.
-The changed persistent ELF is not recounted.
+Frozen configured image: 21,462 ELF functions (497 lack original IR);
+closure-complete {image['closure_complete']:,}/{image['total']:,} ({100*image['closure_complete']/image['total']:.2f}%),
+including auxiliaries. {image['measured']:,} image names measured; other bodies
+remain unmeasured. The changed persistent ELF is not recounted.
 
 ## Main failure stages
 
@@ -194,17 +197,16 @@ The changed persistent ELF is not recounted.
 | --- | ---: | --- |
 {stages}
 
-Stock loads need compiled callee bodies. Link/libbpf failures are separate from
-stock rejections; class names are diagnostic clusters, not idiom proofs.
-Admission requires named global-root prototype verification. A body can pass
-before a later callee rejects its load; unchecked bodies add no admission.
-No load-test entry is executed; source execution equivalence remains untested.
+Loads require compiled callees. Classes are diagnostic observations.
+Stock checks a named global body even if a later callee rejects its load.
+Unchecked bodies add no admission. Load entries are never executed;
+source equivalence remains untested.
 
 ## Core and closure join
 
 [CORE.md](CORE.md) tracks current dependencies; this batch uses {c['total']:,} core functions.
-Coverage conjoins current admissions over every reachable member, including
-auxiliaries and cycles; missing bodies and open targets block callers.
+Coverage conjoins all reachable source and auxiliary bodies through cycles;
+missing bodies and open targets block callers.
 WK/M2 closure count agreement: {agreement}. Historical fixtures add no coverage.
 
 | Rule | Functions newly admitted | Differential test |
