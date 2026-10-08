@@ -226,6 +226,15 @@ int main(int argc,char **argv) {
   if(dataEffects.reads || dataEffects.writes || codeEffects.reads || !codeEffects.writes ||
      copyEffects.reads || copyEffects.writes || !unknownEffects.reads || unknownEffects.writes ||
      spans.nonCodeSpan(UndefValue::get(linked->getType()),8))return 1;
+  auto *reg=MetadataAsValue::get(context,MDNode::get(context,MDString::get(context,"rsp")));
+  for(auto id:{Intrinsic::read_register,Intrinsic::write_register,Intrinsic::read_volatile_register}) {
+    auto *declaration=Intrinsic::getDeclaration(module.get(),id,{builder.getInt64Ty()});
+    auto attributes=declaration->getAttributes();SmallVector<Value *> arguments{reg};
+    if(id==Intrinsic::write_register)arguments.push_back(builder.getInt64(1));
+    auto *call=builder.CreateCall(declaration,arguments);auto effect=spans.callEffects(call);
+    if(effect.reads || effect.writes || declaration->getAttributes()!=attributes)return 1;
+    if(id==Intrinsic::write_register && !call->mayWriteToMemory())return 1;
+  }
   auto assemblyEffect=[&](StringRef text,StringRef constraints,Value *address) {
     auto *signature=FunctionType::get(builder.getVoidTy(),{address->getType()},false);
     auto *call=builder.CreateCall(InlineAsm::get(signature,text,constraints,true),{address});
@@ -288,4 +297,5 @@ int main(int argc,char **argv) {
   outs()<<"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass\n";
   outs()<<"MC memory operands retain callback reads/writes, actual widths and source identities; native data/per-CPU spans excluded without changing assembly: pass\n";
   outs()<<"Complete zeroed callback slots produce NULL; arrays/nested records resolved, partial/nonzero/unknown/erased/overrun clears leave no partial producer: pass\n";
+  outs()<<"Named register reads/writes have no addressable callback effect; instructions and conservative LLVM attributes retained: pass\n";
 }

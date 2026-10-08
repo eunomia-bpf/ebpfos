@@ -50,8 +50,24 @@ struct IndirectAnalysis {
   unsigned assemblyNoMemory=0,assemblyReadOnly=0,assemblyWrites=0;
   std::map<Function *,std::array<unsigned,3>> assemblyEffectOwners;
   std::map<Function *,std::array<unsigned,2>> assemblyDataOwners;
+  std::map<Function *,std::array<unsigned,3>> registerEffectOwners;
   explicit IndirectAnalysis(Analysis &analysis):a(analysis) {}
+  static int registerEffect(CallBase *call) {
+    auto *callee=function(call->getCalledOperand());
+    if(!callee)return -1;
+    switch(callee->getIntrinsicID()) {
+      case Intrinsic::read_register:return 0;
+      case Intrinsic::write_register:return 1;
+      case Intrinsic::read_volatile_register:return 2;
+      default:return -1;
+    }
+  }
   ebpfos::AssemblyMemoryEffects callEffects(CallBase *call) {
+    // These intrinsics operate on named registers, not addressable callback
+    // storage. LLVM's conservative memory attributes also keep their order
+    // relative to other state changes. Retain those attributes and the call;
+    // this effect summary grants no register/stack/continuation authority.
+    if(registerEffect(call)>=0)return {false,false,{}};
     if(auto *copy=dyn_cast<MemIntrinsic>(call)) {
       auto *length=dyn_cast<ConstantInt>(copy->getLength());
       if(length && length->getValue().getActiveBits()<=64) {
@@ -642,6 +658,7 @@ struct IndirectAnalysis {
         }
       }
       if(auto *c=dyn_cast<CallBase>(&i)) {
+        if(int reg=registerEffect(c);reg>=0)++registerEffectOwners[&f][reg];
         // Unavailable code and assembly can write callback storage too. A
         // lifetime/debug intrinsic does not change the stored source value.
         bool opaque=opaqueCall(c) && !transfers.count(dyn_cast<MemTransferInst>(c)) &&

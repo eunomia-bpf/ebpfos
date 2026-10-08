@@ -606,6 +606,12 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
           {"field",analysis.name(field)}});
         row["fields"]=std::move(written);clearOwners.push_back(std::move(row));
       }
+      json::Array registerOwners;std::array<unsigned,3> registerCounts{};
+      for(auto &[function,count]:analysis.registerEffectOwners) {
+        for(unsigned i=0;i<3;++i)registerCounts[i]+=count[i];
+        registerOwners.push_back(json::Object{{"function",function->getName()},
+          {"reads",count[0]},{"writes",count[1]},{"volatile_reads",count[2]}});
+      }
       json::Object writeEffects{{"private_data_writes",analysis.privateDataWrites},
         {"private_data_reads",analysis.privateDataReads},
         {"non_code_writes",analysis.nonCodeWrites},{"non_code_reads",analysis.nonCodeReads},
@@ -613,6 +619,10 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         {"callback_memory_transfers",analysis.transfers.size()},
         {"callback_memory_clears",analysis.clears.size()},
         {"callback_memory_clear_sites",std::move(clearOwners)},
+        {"register_state_reads",registerCounts[0]},
+        {"register_state_writes",registerCounts[1]},
+        {"register_state_volatile_reads",registerCounts[2]},
+        {"register_state_owners",std::move(registerOwners)},
         {"source_data_owners",std::move(dataOwners)},
         {"mc_assembly_no_memory",analysis.assemblyNoMemory},
         {"mc_assembly_read_only",analysis.assemblyReadOnly},

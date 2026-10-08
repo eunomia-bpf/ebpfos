@@ -71,6 +71,54 @@ def main():
             assert not counts['mc_assembly_writes'] and counts['unattributed_writes']
         else:
             assert counts['mc_assembly_no_memory'] and not counts['unattributed_writes']
+    # LLVM keeps conservative memory effects on named-register intrinsics for
+    # ordering. These calls do not observe or overwrite callback slots. The
+    # register value itself remains unknown as a call target, and ordinary
+    # unavailable code still has its ordinary opaque memory effects.
+    for kind in ('register-only','opaque-writer','register-target','register-store','register-observer'):
+        declarations=('declare i64 @llvm.read_register.i64(metadata)\n'
+                      'declare void @llvm.write_register.i64(metadata, i64)\n'
+                      'declare i64 @llvm.read_volatile_register.i64(metadata)\n')
+        extra=''
+        if kind=='opaque-writer':
+            declarations+='declare void @write_physical_register(i64)\n'
+            extra='  call void @write_physical_register(i64 %value)\n'
+        elif kind=='register-target':
+            extra='  %callback = inttoptr i64 %value to ptr\n  %result = call i64 %callback(i64 1)\n'
+        elif kind in {'register-store','register-observer'}:
+            declarations+='@add_operations = external global {ptr}\n'
+            if kind=='register-store':
+                extra='  %callback = inttoptr i64 %value to ptr\n  store ptr %callback, ptr @add_operations\n'
+            else:
+                extra=('  %callback = load ptr, ptr @add_operations\n'
+                       '  %address = ptrtoint ptr %callback to i64\n'
+                       '  call void @llvm.write_register.i64(metadata !0, i64 %address)\n')
+        (out/(kind+'.ll')).write_text(
+            'target triple = "x86_64-pc-linux-gnu"\n'+declarations+
+            'define void @register_effects() {\n'
+            '  %value = call i64 @llvm.read_register.i64(metadata !0)\n'
+            '  call void @llvm.write_register.i64(metadata !0, i64 %value)\n'
+            '  %volatile = call i64 @llvm.read_volatile_register.i64(metadata !0)\n'+extra+
+            '  ret void\n}\n!0 = !{!"rsp"}\n')
+        run(['llvm-link',out/'fixture.bc',out/(kind+'.ll'),'-o',out/(kind+'.bc')])
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-indirect-lower,verify',out/(kind+'.bc'),'-S','-o',out/(kind+'-lowered.ll')],
+            env={**os.environ,'EBPFOS_STATIC_CALL_BTF':str(out/'fixture.o'),
+                 'EBPFOS_FIELD_BINDINGS_OUT':str(out/(kind+'.json'))})
+        registered=json.loads((out/(kind+'.json')).read_text())
+        field=next(r for r in registered['fields'] if r['field']=='struct operations.run')
+        assert field['closed']==(kind in {'register-only','register-observer'}) and field['encoded']==(kind=='register-only')
+        counts=registered['write_effects']
+        assert counts['register_state_reads']==counts['register_state_volatile_reads']==1
+        assert counts['register_state_writes']==(2 if kind=='register-observer' else 1)
+        text=(out/(kind+'-lowered.ll')).read_text()
+        assert 'call i64 @llvm.read_register.i64(metadata' in text
+        assert 'call void @llvm.write_register.i64(metadata' in text and ', i64 %value)' in text
+        assert 'call i64 @llvm.read_volatile_register.i64(metadata' in text
+        if kind=='register-target':
+            assert any(r['function']=='register_effects' and not r['targets'] for r in registered['unresolved_calls'])
+        if kind=='register-store':
+            assert any('struct operations.run' in r['fields'] and r['unknown'] for r in registered['unresolved_calls'])
     # A uniqued InlineAsm template with two immediate values must not share a
     # summary. The first call assembles a nop; the second stores to memory.
     (out/'constant-effects.ll').write_text(
