@@ -36,6 +36,7 @@ PLUGINS = [
     ('cttz', 'whole_kernel/lower_cttz.cpp', 'core passes'),
     ('types', 'btf_type_pass.cpp', 'core analysis passes'),
     ('abi', 'abi_debug_pass.cpp', 'core passes'),
+    ('arg-packets', 'idioms/scalar_arg_packets.cpp', 'core analysis passes transformutils'),
     ('subprograms', 'component_link/subprograms.cpp', 'core analysis passes transformutils ipo'),
     ('returns', 'source_return_types.cpp', 'core passes'),
     ('induction', 'idioms/pointer_induction.cpp', 'core analysis passes'),
@@ -133,7 +134,7 @@ def stages(build, source, work):
         ('optimize', ['memory', 'bounds', 'cttz', 'returns', 'induction', 'loop-counts', 'offsets', 'scaled', 'rounded', 'identities', 'roundtrips'],
             'ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,'
             'function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts),ebpfos-rounded-indices,verify'),
-        ('types', ['types', 'abi', 'subprograms', 'fences'], 'ebpfos-bpf-fences,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-component-subprograms,verify'),
+        ('types', ['types', 'abi', 'arg-packets', 'subprograms', 'fences'], 'ebpfos-bpf-fences,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify'),
     ]
 
 

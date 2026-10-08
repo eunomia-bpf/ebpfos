@@ -64,21 +64,10 @@ public:
   }
 };
 
-inline bool normalizeDebugLinkage(llvm::Function &function) {
+inline void rebaseDebugSubprogram(llvm::Function &function,
+    llvm::DISubprogram *revised) {
   using namespace llvm;
   auto *scope = function.getSubprogram();
-  if (function.isDeclaration() || !scope || !scope->getType() ||
-      scope->isLocalToUnit() == function.hasLocalLinkage()) return false;
-  auto flags = DISubprogram::DISPFlags(function.hasLocalLinkage() ?
-      scope->getSPFlags() | DISubprogram::SPFlagLocalToUnit :
-      scope->getSPFlags() & ~DISubprogram::SPFlagLocalToUnit);
-  auto *revised = DISubprogram::getDistinct(function.getContext(),
-      scope->getScope(), scope->getName(), scope->getLinkageName(), scope->getFile(),
-      scope->getLine(), scope->getType(), scope->getScopeLine(),
-      scope->getContainingType(), scope->getVirtualIndex(), scope->getThisAdjustment(),
-      scope->getFlags(), flags, scope->getUnit(), scope->getTemplateParams(),
-      scope->getDeclaration(), nullptr, scope->getThrownTypes(), scope->getAnnotations(),
-      scope->getTargetFuncName());
   DebugLinkageScopes scopes(scope, revised);
   SmallVector<Metadata *, 8> retained;
   for (DINode *node : scope->getRetainedNodes()) retained.push_back(scopes.map(node));
@@ -100,6 +89,24 @@ inline bool normalizeDebugLinkage(llvm::Function &function) {
     }
   }
   function.setSubprogram(revised);
+}
+
+inline bool normalizeDebugLinkage(llvm::Function &function) {
+  using namespace llvm;
+  auto *scope = function.getSubprogram();
+  if (function.isDeclaration() || !scope || !scope->getType() ||
+      scope->isLocalToUnit() == function.hasLocalLinkage()) return false;
+  auto flags = DISubprogram::DISPFlags(function.hasLocalLinkage() ?
+      scope->getSPFlags() | DISubprogram::SPFlagLocalToUnit :
+      scope->getSPFlags() & ~DISubprogram::SPFlagLocalToUnit);
+  auto *revised = DISubprogram::getDistinct(function.getContext(),
+      scope->getScope(), scope->getName(), scope->getLinkageName(), scope->getFile(),
+      scope->getLine(), scope->getType(), scope->getScopeLine(),
+      scope->getContainingType(), scope->getVirtualIndex(), scope->getThisAdjustment(),
+      scope->getFlags(), flags, scope->getUnit(), scope->getTemplateParams(),
+      scope->getDeclaration(), nullptr, scope->getThrownTypes(), scope->getAnnotations(),
+      scope->getTargetFuncName());
+  rebaseDebugSubprogram(function, revised);
   return true;
 }
 } // namespace ebpfos

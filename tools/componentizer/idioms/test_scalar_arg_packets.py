@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Argument-ABI regression controls; admission counts belong to WK."""
+import argparse
+import json
+from pathlib import Path
+import resource
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument('--plugin', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--linker', type=Path, required=True)
+    a = parser.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    commands = []
+
+    def run(label, argv, failure=False):
+        argv = list(map(str, argv))
+        r = subprocess.run(argv, capture_output=True, text=True)
+        (a.out / (label + '.log')).write_text(r.stdout + r.stderr)
+        commands.append({'label': label, 'argv': argv, 'rc': r.returncode})
+        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        if failure:
+            assert r.returncode and 'stack arguments are not supported' in r.stderr
+        else:
+            r.check_returncode()
+        return r.stdout
+
+    opt = ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
+           '-passes=ebpfos-scalar-arg-packets,verify']
+    source, fixed, twice = [a.out / (s + '.bc') for s in ('source', 'fixed', 'twice')]
+    run('source', ['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c',
+        HERE / 'fixtures/scalar_arg_packets.c', '-o', source])
+    run('baseline', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', source,
+        '-o', a.out / 'baseline.o'], failure=True)
+    run('lower', [*opt, source, '-o', fixed])
+    run('repeat', [*opt, fixed, '-o', twice])
+    assert fixed.read_bytes() == twice.read_bytes()
+    text = run('ir', ['llvm-dis-18', fixed, '-o', '-'])
+    prototype = next(line for line in text.splitlines() if line.startswith('define') and '@seven(' in line)
+    assert prototype.count(',') == 4 and 'ptr nocapture readonly %scalar_tail' in prototype
+    assert 'arg:nonnull' not in text and 'arg:untrusted' not in text
+    assert 'scalar.args.missing' in text and '[3 x i64]' in text
+    run('bpf-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', fixed,
+        '-o', a.out / 'fixed.o'])
+
+    # Pointer tails, varargs and musttail cannot use this scalar ABI rule.
+    arguments = ', '.join('i64 %a' + str(i) for i in range(7))
+    values = arguments
+    unsupported = a.out / 'unsupported.ll'
+    unsupported.write_text('target triple = "bpf"\n' +
+        'define i64 @pointer_tail(i64 %a, i64 %b, i64 %c, i64 %d, i64 %e, ptr %p) { ret i64 %a }\n' +
+        'declare i64 @varargs(i64, ...)\n' +
+        'declare i64 @cast_target(i64, i64, i64, i64, i64, ptr)\n' +
+        'define i64 @cast_caller(i64 %a) {\n' +
+        ' %n = call i64 @cast_target(i64 %a, i64 0, i64 0, i64 0, i64 0, i64 0)\n ret i64 %n\n}\n' +
+        'declare i64 @target(i64, i64, i64, i64, i64, i64, i64)\n' +
+        'define i64 @tail(' + arguments + ') {\n' +
+        ' %n = musttail call i64 @target(' + values + ')\n ret i64 %n\n}\n')
+    run('unsupported-before', ['opt-18', '-passes=verify', unsupported, '-o', a.out / 'unsupported-before.bc'])
+    run('unsupported-after', [*opt, unsupported, '-o', a.out / 'unsupported-after.bc'])
+    assert (a.out / 'unsupported-before.bc').read_bytes() == (a.out / 'unsupported-after.bc').read_bytes()
+
+    # Native compilation and its seven-register/stack ABI are unchanged.
+    native = a.out / 'native.bc'
+    run('native', ['clang-18', '-O2', '-g', '-emit-llvm', '-c',
+        HERE / 'fixtures/scalar_arg_packets.c', '-o', native])
+    run('native-before', ['opt-18', '-passes=verify', native, '-o', a.out / 'native-before.bc'])
+    run('native-after', [*opt, native, '-o', a.out / 'native-after.bc'])
+    assert (a.out / 'native-before.bc').read_bytes() == (a.out / 'native-after.bc').read_bytes()
+
+    # A declaration's uniqued debug scope cannot be mutated like a definition.
+    declaration = a.out / 'declaration.ll'
+    declaration.write_text('''target triple = "bpf"
+declare !dbg !3 i64 @external(i64, i64, i64, i64, i64, i64, i64)
+!llvm.dbg.cu = !{!0}
+!llvm.module.flags = !{!8}
+!0 = distinct !DICompileUnit(language: DW_LANG_C, file: !1, producer: "control", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug)
+!1 = !DIFile(filename: "control", directory: ".")
+!2 = !DIBasicType(name: "u64", size: 64, encoding: DW_ATE_unsigned)
+!3 = !DISubprogram(name: "external", scope: !1, file: !1, line: 1, type: !4, flags: DIFlagPrototyped, spFlags: 0)
+!4 = !DISubroutineType(types: !5)
+!5 = !{!2, !2, !2, !2, !2, !2, !2, !2}
+!8 = !{i32 2, !"Debug Info Version", i32 3}
+''')
+    run('declaration', [*opt, declaration, '-o', a.out / 'declaration.bc'])
+    # Packing erases the physical tail types. The real component linker must
+    # still refuse incompatible widths/extensions, even without debug records.
+    caller = a.out / 'caller.ll'
+    caller.write_text('''target triple = "bpf"
+declare i64 @shared(i64, i64, i64, i64, i8 signext, i64)
+define i64 @root(i64 %x) {
+ %n = call i64 @shared(i64 0, i64 0, i64 0, i64 0, i8 signext -1, i64 %x)
+ ret i64 %n
+}
+''')
+    run('caller-packet', [*opt, caller, '-o', a.out / 'caller.bc'])
+    (a.out / 'members').write_text('root\nshared\n')
+    for name, tail in [('good', 'i8 signext'), ('width', 'i64'), ('extension', 'i8 zeroext')]:
+        callee = a.out / (name + '.ll')
+        callee.write_text('target triple = "bpf"\n' +
+            'define i64 @shared(i64 %a, i64 %b, i64 %c, i64 %d, ' + tail + ' %e, i64 %f) { ret i64 %f }\n')
+        run(name + '-packet', [*opt, callee, '-o', a.out / (name + '.bc')])
+        table = a.out / 'units.tsv'
+        table.write_text('function\tunit\nroot\tcaller.bc\nshared\t' + name + '.bc\n')
+        argv = [a.linker.resolve(), '--members', (a.out / 'members').resolve(),
+            '--units', table.resolve(), '--out', (a.out / ('linked-' + name + '.bc')).resolve(),
+            '--graph', (a.out / ('linked-' + name + '.tsv')).resolve()]
+        r = subprocess.run(list(map(str, argv)), capture_output=True, text=True)
+        (a.out / (name + '-link.log')).write_text(r.stdout + r.stderr)
+        commands.append({'label': name + '-link', 'argv': list(map(str, argv)), 'rc': r.returncode})
+        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        if name == 'good':
+            r.check_returncode()
+        else:
+            assert r.returncode and 'component unit ABI mismatch: shared' in r.stderr
+    summary = {'mixed_width_tail': True, 'nullable_packet_guard': True,
+        'idempotent': True, 'unsupported_shapes_unchanged': True,
+        'native_unchanged': True, 'declaration_debug_scope': True,
+        'typed_linker_refuses_tail_width_and_extension_mismatches': True,
+        'stock_admission_claim': False}
+    (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    print(json.dumps(summary))
+
+
+if __name__ == '__main__':
+    main()

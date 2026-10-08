@@ -24,7 +24,7 @@ static uint64_t edge(unsigned n) {
   return n < 32 ? n : special[(n - 32) & 31];
 }
 int main(int argc, char **argv) {
-  if (argc != 4) return 2;
+  if (argc != 5) return 2;
   unsigned count = strtoul(argv[1], NULL, 0);
   uint64_t first_min = strtoull(argv[2], NULL, 0), first_max = strtoull(argv[3], NULL, 0);
   if (!count || first_min > first_max || first_max - first_min == UINT64_MAX) return 2;
@@ -54,6 +54,12 @@ int main(int argc, char **argv) {
   // Catch both disappearing measurement calls and libbpf's observed
   // hidden-export-to-static conversion, rather than crediting their load.
   if (!info.btf_id || info.nr_func_info < 2 || globals < 2) return 1;
+  char root_success[256];
+  int length = snprintf(root_success, sizeof(root_success),
+      "('%s') is safe for any args that match its prototype", argv[4]);
+  if (length < 0 || length >= sizeof(root_success) || !strstr(log_buffer, root_success)) {
+    printf("MISSING_GLOBAL_ROOT %s\n", argv[4]); return 1;
+  }
 #endif
   for (unsigned seed = 0; seed < count; ++seed) {
     struct input input = {};

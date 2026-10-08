@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import shlex
 import subprocess
 import time
 
@@ -16,15 +17,21 @@ HERE = Path(__file__).resolve().parent
 
 def main():
     parser = argparse.ArgumentParser(__doc__)
-    for name in ('canonical', 'bpf-unit', 'plugin', 'image', 'build', 'out'):
+    for name in ('canonical', 'plugin', 'image', 'build', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--bpf-unit', type=Path)
+    parser.add_argument('--control-source', type=Path)
+    parser.add_argument('--packet-plugin', type=Path)
     parser.add_argument('--entry', required=True)
     parser.add_argument('--cases', type=int, default=4096)
     parser.add_argument('--first-min', type=int, default=1)
     parser.add_argument('--first-max', type=int, default=64)
     a = parser.parse_args()
-    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out'):
-        setattr(a, name, getattr(a, name).resolve())
+    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin'):
+        if getattr(a, name) is not None:
+            setattr(a, name, getattr(a, name).resolve())
+    if bool(a.bpf_unit) == bool(a.control_source):
+        parser.error('provide either a WK unit or a generic C ABI control')
     a.build.mkdir(parents=True, exist_ok=True)
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
@@ -43,19 +50,30 @@ def main():
     def flags(*parts):
         return subprocess.check_output(['llvm-config-18', *parts], text=True).split()
 
-    command('build-driver', ['clang++-18', *flags('--cxxflags'), '-O2',
-        ROOT / 'tools/componentizer/whole_kernel/scalar_test_driver.cpp',
-        *flags('--ldflags', '--system-libs', '--libs', 'core', 'irreader',
-               'bitwriter', 'transformutils'), '-o', a.build / 'driver'])
-    # Read canonical IR in place. Only a derived WK unit is decompressed here.
-    source = a.build / 'bpf-source.bc'
-    source.write_bytes(gzip.decompress(a.bpf_unit.read_bytes()))
-    command('native-source', [a.build / 'driver', '--native', '--input',
-        a.canonical / 'linked-ir.bc', '--entry', a.entry, '--out', a.build / 'native.bc'])
-    command('bpf-source', [a.build / 'driver', '--input', source, '--entry', a.entry,
-        '--out', a.build / 'bpf.bc'])
+    if a.control_source:
+        command('native-source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c',
+            a.control_source, '-o', a.build / 'native.bc'])
+        command('bpf-source', ['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+            '-c', a.control_source, '-o', a.build / 'bpf.bc'])
+    else:
+        command('build-driver', ['clang++-18', *flags('--cxxflags'), '-O2',
+            ROOT / 'tools/componentizer/whole_kernel/scalar_test_driver.cpp',
+            *flags('--ldflags', '--system-libs', '--libs', 'core', 'irreader',
+                   'bitwriter', 'transformutils'), '-o', a.build / 'driver'])
+        # Read canonical IR in place. Only a derived WK unit is decompressed here.
+        source = a.build / 'bpf-source.bc'
+        source.write_bytes(gzip.decompress(a.bpf_unit.read_bytes()))
+        command('native-source', [a.build / 'driver', '--native', '--input',
+            a.canonical / 'linked-ir.bc', '--entry', a.entry, '--out', a.build / 'native.bc'])
+        command('bpf-source', [a.build / 'driver', '--input', source, '--entry', a.entry,
+            '--out', a.build / 'bpf.bc'])
+    current = a.build / 'bpf.bc'
+    if a.packet_plugin:
+        command('bpf-scalar-packets', ['opt-18', '-load-pass-plugin', a.packet_plugin,
+            '-passes=ebpfos-scalar-arg-packets,verify', current, '-o', a.build / 'packets.bc'])
+        current = a.build / 'packets.bc'
     command('bpf-export-linkage', ['opt-18', '-load-pass-plugin', a.plugin,
-        '-passes=ebpfos-component-subprograms,verify', a.build / 'bpf.bc',
+        '-passes=ebpfos-component-subprograms,verify', current,
         '-o', a.build / 'fixed.bc'])
     command('bpf-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         a.build / 'fixed.bc', '-o', a.build / 'program.o'])
@@ -80,7 +98,7 @@ def main():
 /bin/busybox mount -t proc proc /proc
 /bin/busybox uname -a
 echo V_CPUS=$(/bin/busybox nproc)
-''' + f'/run {a.cases} {a.first_min} {a.first_max}\n' + '''status=$?
+''' + shlex.join(['/run', str(a.cases), str(a.first_min), str(a.first_max), a.entry]) + '\n' + '''status=$?
 if [ -f /verifier.log ]; then
   echo VERIFIER_GZIP_BASE64_BEGIN
   /bin/busybox gzip -c /verifier.log | /bin/busybox base64
@@ -138,12 +156,14 @@ while true; do /bin/busybox sleep 60; done
     result = {'entry': a.entry, 'paired_cases': a.cases, 'differences': differences,
         'distinct_results': sorted({line.split()[-1] for line in native}),
         'first_argument_range': [a.first_min, a.first_max], 'vcpus': 4,
-        'native_ir': str(a.canonical / 'linked-ir.bc'), 'bpf_unit': str(a.bpf_unit),
+        'native_source': str(a.control_source or (a.canonical / 'linked-ir.bc')),
+        'bpf_unit': str(a.bpf_unit) if a.bpf_unit else None,
         'image': str(a.image), 'image_sha256': hashlib.sha256(a.image.read_bytes()).hexdigest(),
         'compiler': subprocess.check_output(['llc-18', '--version'], text=True),
         'plugin_sha256': hashlib.sha256(a.plugin.read_bytes()).hexdigest()}
     (a.out / 'comparison.json').write_text(json.dumps(result, indent=2) + '\n')
-    print(json.dumps(result))
+    print(json.dumps({'entry': a.entry, 'paired_cases': a.cases, 'differences': differences,
+                      'distinct_results': len(result['distinct_results'])}))
     if differences:
         raise RuntimeError('native/BPF results differ')
 
