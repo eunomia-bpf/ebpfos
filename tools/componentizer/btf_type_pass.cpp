@@ -2,6 +2,7 @@
 // Recover source type descriptions from matching-image BTF. These descriptions
 // are not verifier provenance, allocation bounds, ownership or pointer trust.
 #include "btf_image_types.h"
+#include "debug_linkage.h"
 #include "plan/koperation_result.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
@@ -914,6 +915,91 @@ static bool unobservedPrimitivePointer(Function &function, unsigned index,
     return primitive && !observesArgument(*argument);
 }
 
+// An unused record or function pointer has no pointee operations to describe.
+// Its source type may be incomplete or unsupported as a global BTF argument.
+// Emit void* for that register, retaining the source signature for component
+// linking and the source variable as a local. The ordinary zero-extent contract
+// below still checks callers and grants neither readable memory nor trust.
+static unsigned unobservedPointeeABI(Function &function) {
+    auto *scope=function.getSubprogram();
+    auto signature=scope->getType()->getTypeArray();
+    SmallVector<unsigned,4> changed;
+    auto unqualified=[](DIType *type) {
+      while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+        unsigned tag=derived->getTag();
+        if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+            tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+        type=derived->getBaseType();
+      }
+      return type;
+    };
+    for (Argument &argument:function.args()) {
+      unsigned index=argument.getArgNo()+1;
+      if (!argument.getType()->isPointerTy() ||
+          argument.getType()->getPointerAddressSpace()!=0)continue;
+      auto *source=dyn_cast_or_null<DIType>(signature[index]);
+      auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(source));
+      if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+          pointer->getSizeInBits()!=function.getParent()->getDataLayout().getPointerSizeInBits(0) ||
+          !ImageTypes::pointerTags(pointer).empty())continue;
+      auto *base=unqualified(pointer->getBaseType());
+      auto *record=dyn_cast_or_null<DICompositeType>(base);
+      if (!isa_and_nonnull<DISubroutineType>(base) &&
+          (!record || (record->getTag()!=dwarf::DW_TAG_structure_type &&
+                       record->getTag()!=dwarf::DW_TAG_class_type &&
+                       record->getTag()!=dwarf::DW_TAG_union_type)))continue;
+      bool described=false,conflict=false;
+      auto inspect=[&](DILocalVariable *variable) {
+        if (variable->getScope()!=scope || variable->getArg()!=index)return;
+        described=true;
+        conflict|=variable->getType()!=source || !variable->getAnnotations().empty();
+      };
+      for (DINode *node:scope->getRetainedNodes())
+        if (auto *variable=dyn_cast<DILocalVariable>(node))inspect(variable);
+      for (Instruction &instruction:instructions(function)) {
+        if (auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))inspect(value->getVariable());
+        for (DPValue &value:instruction.getDbgValueRange())inspect(value.getVariable());
+      }
+      if (described && !conflict && !observesArgument(argument))changed.push_back(index);
+    }
+    if (changed.empty())return 0;
+    auto &context=function.getContext();
+    if (!function.getMetadata("ebpfos.source.value-abi"))
+      function.setMetadata("ebpfos.source.value-abi",MDNode::get(context,{scope->getType()}));
+    auto *revised=MDNode::replaceWithDistinct(scope->clone());
+    ebpfos::rebaseDebugSubprogram(function,revised);scope=revised;
+    DIBuilder debug(*function.getParent(),true);
+    auto *pointer=debug.createPointerType(nullptr,
+        function.getParent()->getDataLayout().getPointerSizeInBits(0));
+    SmallVector<Metadata *,8> types;
+    for (unsigned i=0;i<signature.size();++i)
+      types.push_back(is_contained(changed,i) ? pointer : signature[i]);
+    DenseMap<DILocalVariable *,DILocalVariable *> variables;
+    auto remap=[&](DILocalVariable *variable) {
+      if (variable->getScope()!=scope || !is_contained(changed,variable->getArg()))return variable;
+      auto [found,inserted]=variables.try_emplace(variable,nullptr);
+      if (inserted)found->second=DILocalVariable::get(context,scope,variable->getName(),
+          variable->getFile(),variable->getLine(),variable->getType(),0,
+          variable->getFlags(),variable->getAlignInBits(),variable->getAnnotations());
+      return found->second;
+    };
+    SmallVector<Metadata *,8> retained;
+    for (DINode *node:scope->getRetainedNodes())
+      retained.push_back(isa<DILocalVariable>(node) ? remap(cast<DILocalVariable>(node)) : node);
+    for (Instruction &instruction:instructions(function)) {
+      if (auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))value->setVariable(remap(value->getVariable()));
+      for (DPValue &value:instruction.getDbgValueRange())value.setVariable(remap(value.getVariable()));
+    }
+    for (unsigned index:changed)
+      retained.push_back(debug.createParameterVariable(scope,"ebpfos_unused_arg"+std::to_string(index),
+          index,scope->getFile(),scope->getLine(),pointer,false,DINode::FlagArtificial));
+    scope->replaceType(DISubroutineType::get(context,scope->getType()->getFlags(),
+        scope->getType()->getCC(),debug.getOrCreateTypeArray(types).get()));
+    scope->replaceRetainedNodes(debug.getOrCreateArray(retained));
+    debug.finalize();
+    return changed.size();
+}
+
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused) {
     auto &context=module.getContext();unsigned tagged=0;
     auto uniqueRecord=[&](unsigned id) {
@@ -945,6 +1031,8 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
       if (scope->getName()!=name && !proto)continue;
       auto signature=scope->getType()->getTypeArray();
       if (signature.size()!=function.arg_size()+1)continue;
+      unobservedPointeeABI(function);
+      scope=function.getSubprogram();signature=scope->getType()->getTypeArray();
       SmallVector<Metadata *,8> retained;
       DenseMap<DILocalVariable *,DILocalVariable *> replacements;
       for (DINode *node:scope->getRetainedNodes()) {
@@ -993,9 +1081,9 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
           }
         if (existing) {retained.push_back(node);continue;}
         // An unobserved pointer value can be replaced by NULL at direct
-        // compiled calls. Unused record pointers keep their source contract;
-        // unused primitive pointers also receive the zero-extent contract
-        // needed for independent global verification. This eliminates dead
+        // compiled calls. Erased pointees retain their source contract in
+        // source.value-abi; primitive registers receive the zero-extent
+        // contract needed for independent global verification. This eliminates dead
         // address computations without changing an observable source value.
         if (unobserved || !observesArgument(*function.getArg(index-1))) {
           for (User *user:function.users()) {

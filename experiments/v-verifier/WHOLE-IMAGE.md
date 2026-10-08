@@ -14,6 +14,15 @@
 | Pack valid direct-only targets independently of unrelated unrecoverable prototypes with the same LLVM shape; keep indirect groups consistent | Pending WK's next full run; whole-image LLVM verification packs 571 functions versus 568, not admission counts | C-derived ABI collision control: 4,096 paired KVM cases, zero differences, 4,086 results; independently accepted global. The old compiler leaves the unchanged C body unable to codegen when the unrelated declaration is present |
 | Describe one-field integer records with their actual integer register BTF; retain original record layout for linking | Pending WK's next full run; whole-image LLVM verification corrected 128 descriptions in 101 functions, not admission counts | Original `pgprot2cachemode`: 4,096 paired KVM cases, zero differences, three results; independently accepted global |
 | Resolve native types and stock argument contracts by executable symbol after debug-name changes; retain layout checks | Pending WK's next full run; full-image LLVM recovery retains 6,080 parameter contracts, not admissions | Original `__bpf_prog_ret1` with a renamed debug scope: 4,096 paired KVM cases, zero differences; independently accepted global |
+| Emit zero-extent BTF for unobserved record/function pointers; preserve source types for linking | Pending WK's next full run; whole-image LLVM verification changes 2,418 argument descriptions in 1,978 exported bodies, not admissions | Original core `alloc_rt_sched_group`: 4,096 paired KVM cases, zero differences; independently accepted global. This configuration returns one |
+
+Unused-pointee raw: `results/v-unused-pointee-20261008.tar.gz`
+(`host-final/`, `existing/`, `renamed/`, `differential-bpf/`, `baseline-kvm/`,
+`diagnostics/`, `whole-image-*.log`, `image-control.cpp`, `build-*.log`,
+`alloc-rt-bpf.bc.gz`, `program.o`, `final-object.sha256`, `wk-observation.json`).
+The previous compiler rejects the same scheduler body because its argument
+reference size is unknown. Source-layout mismatches remain rejected at linking;
+observed pointers, type tags and explicit argument contracts remain excluded.
 
 WK's completed `20261008T030431Z` table records 12,957/20,965 compiled,
 1,444 independently admitted bodies and 1,394 closure-complete functions:
