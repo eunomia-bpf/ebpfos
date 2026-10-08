@@ -5,6 +5,7 @@ import base64
 import gzip
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import shlex
@@ -22,12 +23,13 @@ def main():
     parser.add_argument('--bpf-unit', type=Path)
     parser.add_argument('--control-source', type=Path)
     parser.add_argument('--packet-plugin', type=Path)
+    parser.add_argument('--type-plugin', type=Path)
     parser.add_argument('--entry', required=True)
     parser.add_argument('--cases', type=int, default=4096)
     parser.add_argument('--first-min', type=int, default=1)
     parser.add_argument('--first-max', type=int, default=64)
     a = parser.parse_args()
-    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin'):
+    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin'):
         if getattr(a, name) is not None:
             setattr(a, name, getattr(a, name).resolve())
     if bool(a.bpf_unit) == bool(a.control_source):
@@ -36,13 +38,13 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
 
-    def command(label, argv):
+    def command(label, argv, env=None):
         argv = list(map(str, argv))
         row = {'label': label, 'argv': argv}
         commands.append(row)
         with (a.out / (label + '.log')).open('w') as log:
             row['returncode'] = subprocess.run(argv, cwd=ROOT, stdout=log,
-                                              stderr=subprocess.STDOUT).returncode
+                                              stderr=subprocess.STDOUT, env=env).returncode
         (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         if row['returncode']:
             raise RuntimeError(label + ' failed; see raw log')
@@ -68,6 +70,11 @@ def main():
         command('bpf-source', [a.build / 'driver', '--input', source, '--entry', a.entry,
             '--out', a.build / 'bpf.bc'])
     current = a.build / 'bpf.bc'
+    if a.type_plugin:
+        command('bpf-argument-types', ['opt-18', '-load-pass-plugin', a.type_plugin,
+            '-passes=ebpfos-btf-call-types,verify', current, '-o', a.build / 'argument-types.bc'],
+            env={**os.environ, 'EBPFOS_TYPE_BTF': str(a.canonical / 'vmlinux.btf')})
+        current = a.build / 'argument-types.bc'
     if a.packet_plugin:
         command('bpf-scalar-packets', ['opt-18', '-load-pass-plugin', a.packet_plugin,
             '-passes=ebpfos-scalar-arg-packets,verify', current, '-o', a.build / 'packets.bc'])

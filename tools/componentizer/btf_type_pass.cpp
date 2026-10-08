@@ -1281,6 +1281,40 @@ static bool observesArgument(Argument &argument) {
     return false;
 }
 
+// A void or primitive pointer whose value is never observed needs no readable
+// extent. Stock arg:untrusted describes that zero-extent, read-only argument,
+// accepts the original caller's value (including NULL), and grants no trust.
+// Do not use readnone alone: pointer comparisons, casts and escapes also
+// observe the value even when they access no memory.
+static bool unobservedPrimitivePointer(Function &function, unsigned index,
+                                      DIType *source) {
+    auto *argument=function.getArg(index);
+    if (!argument->getType()->isPointerTy() ||
+        argument->getType()->getPointerAddressSpace()!=0)return false;
+    auto unqualified=[](DIType *type) {
+      while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+        unsigned tag=derived->getTag();
+        if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+            tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+        type=derived->getBaseType();
+      }
+      return type;
+    };
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(source));
+    if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+        pointer->getSizeInBits()!=function.getParent()->getDataLayout().getPointerSizeInBits(0) ||
+        !ImageTypes::pointerTags(pointer).empty())return false;
+    auto *base=unqualified(pointer->getBaseType());
+    // BTF floats are not primitive memory arguments in the stock contract.
+    bool primitive=!base;
+    if (auto *basic=dyn_cast_or_null<DIBasicType>(base))
+      primitive=basic->getEncoding()!=dwarf::DW_ATE_float &&
+                basic->getEncoding()!=dwarf::DW_ATE_complex_float;
+    if (auto *record=dyn_cast_or_null<DICompositeType>(base))
+      primitive=record->getTag()==dwarf::DW_TAG_enumeration_type;
+    return primitive && !observesArgument(*argument);
+}
+
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused) {
     auto &context=module.getContext();unsigned tagged=0;
     auto uniqueRecord=[&](unsigned id) {
@@ -1303,9 +1337,10 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
       // checking must still establish the caller's pointer type and lifetime.
       if (scope->getName()!=name)continue;
       auto ids=types.image.find(BTF_KIND_FUNC,name);
-      if (ids.size()!=1 || types.functionSignatureTags.count(ids.front()))continue;
-      auto *proto=types.image.type(types.image.type(ids.front())->type);
-      if (!proto || !btf_is_func_proto(proto) || !matches(types,function,proto))continue;
+      if (ids.size()==1 && types.functionSignatureTags.count(ids.front()))continue;
+      auto *proto=ids.size()==1 ?
+          types.image.type(types.image.type(ids.front())->type) : nullptr;
+      if (proto && (!btf_is_func_proto(proto) || !matches(types,function,proto)))proto=nullptr;
       auto signature=scope->getType()->getTypeArray();
       if (signature.size()!=function.arg_size()+1)continue;
       SmallVector<Metadata *,8> retained;
@@ -1316,18 +1351,20 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         if (!index || index>function.arg_size() || variable->getScope()!=scope) {
           retained.push_back(node);continue;
         }
-        unsigned id=btf_params(proto)[index-1].type;
-        auto *pointer=types.image.type(types.image.strip(id));
         auto *source=dyn_cast_or_null<DIType>(signature[index]);
+        bool unobserved=variable->getType()==source &&
+            unobservedPrimitivePointer(function,index-1,source);
+        unsigned id=proto ? btf_params(proto)[index-1].type : 0;
+        auto *pointer=types.image.type(types.image.strip(id));
         auto *record=pointer && btf_is_ptr(pointer) ?
             types.image.type(types.image.strip(pointer->type)) : nullptr;
-        if (!record || !btf_is_struct(record) || !record->size ||
+        if (!unobserved && (!record || !btf_is_struct(record) || !record->size ||
             types.image.name(types.image.strip(pointer->type)).empty() ||
             variable->getType()!=source ||
-            (!contract && !uniqueRecord(types.image.strip(pointer->type)))) {
+            (!contract && !uniqueRecord(types.image.strip(pointer->type))))) {
           retained.push_back(node);continue;
         }
-        if (!types.describes(id,source)) {
+        if (!unobserved && !types.describes(id,source)) {
           auto *outer=source;
           while (auto *derived=dyn_cast_or_null<DIDerivedType>(outer))
             outer=derived->getBaseType();
@@ -1350,15 +1387,15 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
             auto *kind=dyn_cast<MDString>(annotation->getOperand(0));
             auto *value=dyn_cast<MDString>(annotation->getOperand(1));
             existing |= kind && value && kind->getString()=="btf_decl_tag" &&
-                value->getString().starts_with("arg:");
+                (unobserved || value->getString().starts_with("arg:"));
           }
         if (existing) {retained.push_back(node);continue;}
-        // Stock arg:untrusted excludes NULL. An unused pointer needs no
-        // record access contract. Keep the published source signature, but
-        // canonicalize direct compiled-call operands to NULL so stock's
-        // generic memory-argument check need not read the unused record.
-        // Source contracts and all observable uses remain unchanged.
-        if (!observesArgument(*function.getArg(index-1))) {
+        // An unobserved pointer value can be replaced by NULL at direct
+        // compiled calls. Unused record pointers keep their source contract;
+        // unused primitive pointers also receive the zero-extent contract
+        // needed for independent global verification. This eliminates dead
+        // address computations without changing an observable source value.
+        if (unobserved || !observesArgument(*function.getArg(index-1))) {
           for (User *user:function.users()) {
             auto *call=dyn_cast<CallBase>(user);
             if (!call || call->getCalledFunction()!=&function)continue;
@@ -1371,7 +1408,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
               call->setArgOperand(argument,value);++unused;
             }
           }
-          retained.push_back(node);continue;
+          if (!unobserved) {retained.push_back(node);continue;}
         }
         annotations.push_back(MDTuple::get(context,{
           MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:untrusted")}));

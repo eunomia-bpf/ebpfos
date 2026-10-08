@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Signature-based differential driver. Source bodies and storage are cloned;
-// the driver only supplies scalar arguments and records the complete result.
+// the driver supplies scalar values or unobserved pointers and records results.
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfo.h"
@@ -52,8 +52,15 @@ int main(int argc, char **argv) {
   if (!original || original->isDeclaration() || original->isVarArg() ||
       original->arg_size() > 5 || !original->getReturnType()->isIntegerTy() ||
       original->getReturnType()->getIntegerBitWidth() > 64) return 2;
-  for (Argument &arg : original->args())
-    if (!arg.getType()->isIntegerTy(32) && !arg.getType()->isIntegerTy(64)) return 2;
+  for (Argument &arg : original->args()) {
+    if (arg.getType()->isIntegerTy(32) || arg.getType()->isIntegerTy(64)) continue;
+    // An ignored pointer needs no fixture pointee. Test NULL and an aligned
+    // caller frame, without fabricating data for an observed source argument.
+    if (!arg.getType()->isPointerTy() || arg.getType()->getPointerAddressSpace()!=0 ||
+        arg.hasNonNullAttr() || arg.getDereferenceableBytes() ||
+        arg.getDereferenceableOrNullBytes() || arg.hasByValAttr()) return 2;
+    for (User *user : arg.users()) if (!isa<DbgVariableIntrinsic>(user)) return 2;
+  }
   // This reusable scalar test does not supply a stand-in for another body.
   // Non-leaves need their actual compiled component, not a test replacement.
   for (Instruction &i : instructions(original)) if (auto *call = dyn_cast<CallBase>(&i)) {
@@ -100,7 +107,10 @@ int main(int argc, char **argv) {
   for (Argument &arg : root->args()) {
     auto *slot = b.CreateConstInBoundsGEP2_32(storage, entry->getArg(0), 0, arg.getArgNo());
     auto *word = b.CreateAlignedLoad(b.getInt64Ty(), slot, Align(8));
-    args.push_back(b.CreateZExtOrTrunc(word, arg.getType()));
+    if (arg.getType()->isPointerTy())
+      args.push_back(b.CreateSelect(b.CreateICmpEQ(b.CreateAnd(word,b.getInt64(1)),b.getInt64(0)),
+          ConstantPointerNull::get(cast<PointerType>(arg.getType())),entry->getArg(0)));
+    else args.push_back(b.CreateZExtOrTrunc(word, arg.getType()));
   }
   auto *call = b.CreateCall(root, args); call->setCallingConv(root->getCallingConv());
   auto *result = b.CreateZExtOrTrunc(call, b.getInt64Ty());

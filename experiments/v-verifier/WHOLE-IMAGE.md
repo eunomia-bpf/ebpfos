@@ -5,6 +5,7 @@
 | Full x86 barriers to system SC fences; late BPF exchange uses one initialized four-byte word per function (374 barriers in 223 functions) | Pending full-run comparison | Original `rcu_segcblist_init` / `rcu_segcblist_add_len`: 2,048 paired KVM cases, zero return or forty-word state differences |
 | Give global BPF exports default ELF visibility so libbpf retains independent argument checking | Pending WK full-run comparison | Original core `siginfo_layout`: **4,096** paired cases in separate four-vCPU KVM boots, **zero differences**, eleven layout results |
 | Carry extra integer arguments in a caller-owned array after four register arguments; retain logical scalar types for linking | Pending WK full-run comparison | Generic seven-argument ABI control, mixed scalar widths: **4,096** paired cases in separate four-vCPU KVM boots, **zero differences**; named global independently accepted |
+| Give unobserved void/primitive pointer parameters a stock zero-extent, read-only argument contract; replace unobserved direct-call operands with NULL | Pending WK full-run comparison | Original `__bpf_prog_ret1`: **4,096** paired cases in separate four-vCPU KVM boots, **zero differences**; named global independently accepted; constant result |
 
 Hidden exports became static in libbpf; the compiler preserves their global
 BPF argument contract. Native visibility and local helper linkage stay intact.
@@ -12,6 +13,15 @@ Admission counts and failure clusters come solely from WK's per-function
 table and full-run comparison. Earlier lane load-loop measurements remain
 archived as historical diagnostics; they are not WK admission counts.
 **No whole-image increase is credited yet.**
+
+Current WK objects (`20261008T002802Z`) retain default ELF visibility and
+global BTF linkage for `siginfo_layout` and core `__printk_cpu_sync_put`.
+The unused-pointer rule excludes comparisons, casts, captures, reads,
+explicit source contracts and observed callee arguments; it grants no
+memory extent or pointer trust. Existing BTF controls and whole-image LLVM
+verification pass. Raw: `results/v-zero-extent-arguments-20261008.tar.gz`
+(`unused-host/summary.json`, `unused-differential/comparison.json`,
+`unused-differential/stock-verifier.log`, `visibility-in-current-wk.json`).
 
 WK's first full table (`20261007T223250Z`) admits 391/20,965 functions
 and records 1,811 global-linkage failures; the earlier visibility rule
