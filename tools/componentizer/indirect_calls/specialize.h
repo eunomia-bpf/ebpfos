@@ -358,6 +358,21 @@ struct CallbackSpecialize {
               clone->dropAllReferences();clone->eraseFromParent();clone=nullptr;break;
             }
             ebpfos::normalizeDebugLinkage(*clone);
+            // This is the original IR argument map, not the reduced BTF map.
+            // Source store/registration summaries must keep the original
+            // actual inputs after the last physical caller is redirected.
+            SmallVector<Metadata *> inputs;unsigned retained=0;
+            auto mdInt=[&](unsigned value)->Metadata * {
+              return ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),value));
+            };
+            for(auto &argument:plan.source->args()) {
+              auto bound=plan.arguments.find(argument.getArgNo());
+              inputs.push_back(bound==plan.arguments.end() ?
+                MDNode::get(module.getContext(),{mdInt(0),mdInt(retained++)}) :
+                MDNode::get(module.getContext(),{mdInt(1),ValueAsMetadata::get(bound->second)}));
+            }
+            clone->setMetadata("ebpfos.specialization.inputs",MDNode::get(module.getContext(),
+              {ValueAsMetadata::get(plan.source),MDNode::get(module.getContext(),inputs)}));
             SmallVector<Metadata *> objects;
             for(auto &[index,value]:plan.arguments)if(auto *global=dyn_cast<GlobalVariable>(value))
               objects.push_back(ValueAsMetadata::get(global));

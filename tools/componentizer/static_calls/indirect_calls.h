@@ -116,9 +116,8 @@ struct IndirectAnalysis {
     address=address->stripPointerCastsAndAliases();
     if(auto *global=dyn_cast<GlobalVariable>(address))return global;
     if(auto *arg=dyn_cast<Argument>(address)) {
-      if(context && function(context->call->getCalledOperand())==arg->getParent() &&
-         arg->getArgNo()<context->call->arg_size())
-        return sourceObject(context->call->getArgOperand(arg->getArgNo()),context->parent,depth+1);
+      if(auto *actual=context ? a.actualArgument(context->call,arg) : nullptr)
+        return sourceObject(actual,context->parent,depth+1);
     }
     if(auto *gep=dyn_cast<GEPOperator>(address)) {
       APInt offset(a.m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);

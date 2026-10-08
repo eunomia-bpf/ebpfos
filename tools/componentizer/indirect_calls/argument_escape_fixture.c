@@ -17,6 +17,14 @@ static __attribute__((noinline)) long store_and_invoke(callback fn,long x) {
     return fn(x);
 }
 long stored_caller(long x) { return store_and_invoke(target,x); }
+/* All physical calls are redirected, but the retained private definition's
+ * source registration inputs are still target and other. */
+static __attribute__((noinline)) long private_saved_and_invoke(callback fn,long x) {
+    saved.fn=fn;
+    return fn(x);
+}
+long private_stored_target(long x) { return private_saved_and_invoke(target,x); }
+long private_stored_other(long x) { return private_saved_and_invoke(other,x); }
 __attribute__((noinline)) long optional_invoke(callback fn,callback condition,long x) {
     saved.fn=condition;
     if(condition && !condition(x))return -2;

@@ -73,9 +73,15 @@ struct Analysis {
   std::string btfPath;
   bool recordFlows;
   unsigned sourceParameterKind=~0U;
+  unsigned sourceInputsKind=~0U;
   std::map<GlobalVariable *,Binding> bindings;
   std::map<Function *,Binding *> trampolines;
   std::map<Function *,std::vector<CallBase *>> callers;
+  // Physical callers are used when rewriting the callback representation.
+  // Source inputs also retain calls redirected to specializations: otherwise
+  // the retained private definition gains spurious unknown registration inputs.
+  std::map<Function *,std::vector<CallBase *>> effectCallers;
+  std::map<std::pair<CallBase *,Function *>,SmallVector<Value *>> sourceInputs;
   std::map<Function *,unsigned> prototypes;
   std::unique_ptr<ImageTypes> sourceTypes;
   std::map<Value *,Flow> flows;
@@ -106,11 +112,15 @@ struct Analysis {
     ImageTypes storage(path,mod.getDataLayout());
     sourceStorageRoots(mod,storage,sourceStorage,true);
     SmallVector<StringRef> metadataKinds;mod.getContext().getMDKindNames(metadataKinds);
-    for(unsigned i=0;i<metadataKinds.size();++i)
+    for(unsigned i=0;i<metadataKinds.size();++i) {
       if(metadataKinds[i]=="ebpfos.source.parameters")sourceParameterKind=i;
+      if(metadataKinds[i]=="ebpfos.specialization.inputs")sourceInputsKind=i;
+    }
     for(auto &f:m) { unsigned index=0;
       for(auto &i:instructions(f)) {positions[&i]=++index;
-        if(auto *c=dyn_cast<CallBase>(&i))if(auto *f=function(c->getCalledOperand()))callers[f].push_back(c);
+        if(auto *c=dyn_cast<CallBase>(&i))if(auto *f=function(c->getCalledOperand())) {
+          callers[f].push_back(c);indexSourceInputs(c,f);
+        }
       }
     }
     indexSourceViews(storage);
@@ -556,6 +566,31 @@ struct Analysis {
   }
   struct CallContext { CallBase *call; const CallContext *parent; };
   using LoadEffect=std::function<bool(LoadInst *,Flow &,const CallContext *)>;
+  void indexSourceInputs(CallBase *call,Function *callee) {
+    SmallVector<Value *> actuals(call->args());std::set<Function *> seen;
+    while(seen.insert(callee).second) {
+      effectCallers[callee].push_back(call);sourceInputs[{call,callee}]=actuals;
+      auto *inputs=sourceInputsKind==~0U ? nullptr : callee->getMetadata(sourceInputsKind);if(!inputs)break;
+      auto *original=cast<Function>(cast<ValueAsMetadata>(inputs->getOperand(0))->getValue());
+      auto *mapping=cast<MDNode>(inputs->getOperand(1));SmallVector<Value *> restored;
+      for(auto &operand:mapping->operands()) {
+        auto *entry=cast<MDNode>(operand);
+        bool bound=cast<ConstantInt>(cast<ConstantAsMetadata>(entry->getOperand(0))->getValue())->isOne();
+        if(bound)restored.push_back(cast<ValueAsMetadata>(entry->getOperand(1))->getValue());
+        else {
+          unsigned index=cast<ConstantInt>(cast<ConstantAsMetadata>(entry->getOperand(1))->getValue())->getZExtValue();
+          assert(index<actuals.size() && "specialization input outside reduced ABI");
+          restored.push_back(actuals[index]);
+        }
+      }
+      actuals=std::move(restored);callee=original;
+    }
+  }
+  Value *actualArgument(CallBase *call,Argument *argument) {
+    auto found=sourceInputs.find({call,argument->getParent()});
+    return found!=sourceInputs.end() && argument->getArgNo()<found->second.size() ?
+      found->second[argument->getArgNo()] : nullptr;
+  }
   bool constantStorage(GlobalVariable *global) {
     return global->isConstant() && global->hasDefinitiveInitializer() &&
       !global->isExternallyInitialized() && !global->isThreadLocal();
@@ -567,9 +602,8 @@ struct Analysis {
     v=v->stripPointerCastsAndAliases();
     if(auto *global=dyn_cast<GlobalVariable>(v))return {global,0};
     if(auto *arg=dyn_cast<Argument>(v)) {
-      if(context && function(context->call->getCalledOperand())==arg->getParent() &&
-         arg->getArgNo()<context->call->arg_size())
-        return constantAddress(context->call->getArgOperand(arg->getArgNo()),context->parent,depth+1);
+      if(auto *actual=context ? actualArgument(context->call,arg) : nullptr)
+        return constantAddress(actual,context->parent,depth+1);
     } else if(auto *gep=dyn_cast<GEPOperator>(v)) {
       APInt offset(m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
       if(gep->accumulateConstantOffset(m.getDataLayout(),offset)) {
@@ -586,8 +620,8 @@ struct Analysis {
   Constant *literal(Value *v,const CallContext *context,unsigned depth=0) {
     if(depth>24)return nullptr;
     if(auto *c=dyn_cast<Constant>(v))return c;
-    if(auto *arg=dyn_cast<Argument>(v))if(context && function(context->call->getCalledOperand())==arg->getParent())
-      return literal(context->call->getArgOperand(arg->getArgNo()),context->parent,depth+1);
+    if(auto *arg=dyn_cast<Argument>(v))if(auto *actual=context ? actualArgument(context->call,arg) : nullptr)
+      return literal(actual,context->parent,depth+1);
     if(auto *compare=dyn_cast<ICmpInst>(v)) {
       auto *left=literal(compare->getOperand(0),context,depth+1),*right=literal(compare->getOperand(1),context,depth+1);
       if(left && right)return ConstantFoldCompareInstOperands(compare->getPredicate(),left,right,m.getDataLayout());
@@ -613,12 +647,12 @@ struct Analysis {
     return nullptr;
   }
   bool closedInputs(Function *f) {
-    return f->hasLocalLinkage() && !f->hasAddressTaken(nullptr,false,false,false,false,false) && !callers[f].empty();
+    return f->hasLocalLinkage() && !f->hasAddressTaken(nullptr,false,false,false,false,false) && !effectCallers[f].empty();
   }
   void contexts(Function *f,std::set<Function *> &path,unsigned &count,
                 const std::function<void(const CallContext *)> &emit) {
     if(++count>4096 || !closedInputs(f) || !path.insert(f).second) {emit(nullptr);return;}
-    for(auto *call:callers[f])contexts(call->getFunction(),path,count,[&](const CallContext *outer) {
+    for(auto *call:effectCallers[f])contexts(call->getFunction(),path,count,[&](const CallContext *outer) {
       CallContext frame{call,outer};emit(&frame);
     });
     path.erase(f);
@@ -646,18 +680,18 @@ struct Analysis {
     else if(auto *freeze=dyn_cast<FreezeInst>(bare))flow(freeze->getOperand(0),r,active,depth+1,context,loads);
     else if(auto *a=dyn_cast<Argument>(bare)) {
       if(recordFlows)r.origins.push_back(json::Object{{"kind","argument"},{"function",a->getParent()->getName()},{"argument",a->getArgNo()}});
-      if(context && function(context->call->getCalledOperand())==a->getParent() && a->getArgNo()<context->call->arg_size()) {
+      if(auto *actual=context ? actualArgument(context->call,a) : nullptr) {
         auto source=site(context->call);source["kind"]="actual_argument";source["argument"]=a->getArgNo();
-        source["value"]=operand(context->call->getArgOperand(a->getArgNo()));if(recordFlows)r.origins.push_back(std::move(source));
-        flow(context->call->getArgOperand(a->getArgNo()),r,active,depth+1,context->parent,loads);
+        source["value"]=operand(actual);if(recordFlows)r.origins.push_back(std::move(source));
+        flow(actual,r,active,depth+1,context->parent,loads);
       } else {
         // A private, non-address-taken helper has exactly these direct IR
         // callers. Other entry paths retain an externally supplied value.
         bool closed=closedInputs(a->getParent());if(!closed)r.unknown.insert("parameter_flow");
-        for(auto *c:callers[a->getParent()])if(a->getArgNo()<c->arg_size()) {
+        for(auto *c:effectCallers[a->getParent()])if(auto *actual=actualArgument(c,a)) {
           auto source=site(c);source["kind"]="actual_argument";source["argument"]=a->getArgNo();
-          source["closed_caller_set"]=closed;source["value"]=operand(c->getArgOperand(a->getArgNo()));
-          if(recordFlows)r.origins.push_back(std::move(source));flow(c->getArgOperand(a->getArgNo()),r,active,depth+1,nullptr,loads);
+          source["closed_caller_set"]=closed;source["value"]=operand(actual);
+          if(recordFlows)r.origins.push_back(std::move(source));flow(actual,r,active,depth+1,nullptr,loads);
         }
       }
     } else if(auto *call=dyn_cast<CallBase>(bare)) {
@@ -781,13 +815,12 @@ struct Analysis {
       }
     } else if(auto *freeze=dyn_cast<FreezeInst>(bare))follow(freeze->getOperand(0),context);
     else if(auto *argument=dyn_cast<Argument>(bare)) {
-      if(context && function(context->call->getCalledOperand())==argument->getParent() &&
-         argument->getArgNo()<context->call->arg_size())
-        follow(context->call->getArgOperand(argument->getArgNo()),context->parent);
+      if(auto *actual=context ? actualArgument(context->call,argument) : nullptr)
+        follow(actual,context->parent);
       else {
         if(!closedInputs(argument->getParent()))out.unknown.insert("parameter_key_flow");
-        for(auto *call:callers[argument->getParent()])if(argument->getArgNo()<call->arg_size())
-          follow(call->getArgOperand(argument->getArgNo()),nullptr);
+        for(auto *call:effectCallers[argument->getParent()])if(auto *actual=actualArgument(call,argument))
+          follow(actual,nullptr);
       }
     } else if(auto *call=dyn_cast<CallBase>(bare)) {
       auto *callee=function(call->getCalledOperand());

@@ -233,8 +233,11 @@ def main():
     optional={r['function']:r for r in observed['specializations']}
     assert {'argument':1,'kind':'null','target':None} in optional[observed_sites['null_condition']['specialization']]['bound_arguments']
     assert all(r['kind']!='null' for r in optional[observed_sites['dynamic_condition']['specialization']]['bound_arguments'])
-    run(['clang++', '-O1', here/'test_callback_values.cpp', '-o', out/'callback-values', *flags])
-    run([out/'callback-values',out/'argument_escape_fixture-lowered.bc',out/'argument_escape_fixture.bc'])
+    run(['clang++', '-O1', here/'test_callback_values.cpp',
+         '-I', here.parents[2]/'kernel/tools/lib', '-o', out/'callback-values', *flags,
+         '-l:libbpf.so.1', '-lelf', '-lz'])
+    run([out/'callback-values',out/'argument_escape_fixture-lowered.bc',
+         out/'argument_escape_fixture.bc',out/'argument_escape_fixture.o'])
     if args.subprograms:
         # Exercise the actual final BPF compiler path on both resolved
         # dispatches and an open source field; native diagnostics still work.
