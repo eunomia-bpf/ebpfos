@@ -506,6 +506,10 @@ struct Analysis {
   }
   struct CallContext { CallBase *call; const CallContext *parent; };
   using LoadEffect=std::function<bool(LoadInst *,Flow &,const CallContext *)>;
+  bool constantStorage(GlobalVariable *global) {
+    return global->isConstant() && global->hasDefinitiveInitializer() &&
+      !global->isExternallyInitialized() && !global->isThreadLocal();
+  }
   // Resolve an address only when its actual value is one constant object
   // projection. This does not treat mutable fields as constant definitions.
   std::pair<GlobalVariable *,int64_t> constantAddress(Value *v,const CallContext *context,unsigned depth=0) {
@@ -542,7 +546,7 @@ struct Analysis {
       return literal(condition->isZero() ? select->getFalseValue() : select->getTrueValue(),context,depth+1);
     if(auto *load=dyn_cast<LoadInst>(v)) {
       auto address=constantAddress(load->getPointerOperand(),context,depth+1);
-      if(address.first && address.first->isConstant() && !load->isAtomic() && !load->isVolatile())
+      if(address.first && constantStorage(address.first) && !load->isAtomic() && !load->isVolatile())
         if(auto *initial=initialAt(address.first,address.second))
           if(initial->getType()==load->getType())return literal(initial,context,depth+1);
     }
@@ -629,13 +633,13 @@ struct Analysis {
       unsigned type=addressType(l->getPointerOperand());
       auto source=site(l);source["kind"]="load";source["address"]=operand(l->getPointerOperand());source["base"]=operand(base);source["byte_offset"]=off;source["btf_type"]=type;
       if(recordFlows)r.origins.push_back(std::move(source));
-      if(exact.first && exact.first->isConstant() && !l->isAtomic() && !l->isVolatile())
+      if(exact.first && constantStorage(exact.first) && !l->isAtomic() && !l->isVolatile())
         if(auto *value=initialAt(exact.first,exact.second);value && value->getType()==l->getType()) {
           flow(value,r,active,depth+1,context,loads);active.erase(v);return;
         }
       if(auto *g=dyn_cast<GlobalVariable>(base)) {
         if(auto *value=initialAt(g,off))flow(value,r,active,depth+1,context,loads);
-        if(!g->isConstant())r.unknown.insert("mutable_memory");
+        if(!constantStorage(g))r.unknown.insert("mutable_memory");
       } else r.unknown.insert("memory_flow");
       auto field=addressField(l->getPointerOperand());
       auto *object=dyn_cast<GlobalVariable>(base);
@@ -680,35 +684,110 @@ struct Analysis {
     return json::Object{{"operand",operand(v)},{"constant",isa<Constant>(v)},{"known_functions",strings(targets)},{"allows_null",r.null},{"unknown",strings(r.unknown)},{"origins",std::move(r.origins)}};
   }
   json::Object flowJSON(Value *v) {return flowJSON(v,flow(v));}
-  std::set<GlobalVariable *> keyFlow(Value *v,std::set<Value *> &active,const CallContext *context=nullptr) {
-    std::set<GlobalVariable *> out;v=v->stripPointerCastsAndAliases();if(!active.insert(v).second)return out;
-    if(auto *constant=literal(v,context);constant && constant!=v) {
-      out=keyFlow(constant,active,context);active.erase(v);return out;
+  struct KeySet {
+    std::set<GlobalVariable *> keys;
+    std::set<std::string> unknown;
+    unsigned visits=0;
+  };
+  bool privateKeySlot(GlobalVariable *global,std::vector<StoreInst *> &stores) {
+    // As with private callback tables, all writers of nonescaping scalar
+    // pointer storage are explicit IR stores. Escaped records need an effect
+    // summary; an initializer alone cannot close their destination values.
+    if(!global->hasLocalLinkage() || !global->hasDefinitiveInitializer() ||
+       global->isExternallyInitialized() || global->isThreadLocal() ||
+       !global->getValueType()->isPointerTy() || global->getAddressSpace()!=0 ||
+       global->getValueType()->getPointerAddressSpace()!=0)return false;
+    GlobalStatus status;
+    if(GlobalStatus::analyzeGlobal(global,status))return false;
+    for(auto *user:global->users()) {
+      if(auto *load=dyn_cast<LoadInst>(user)) {
+        if(load->getPointerOperand()!=global || load->isAtomic() || load->isVolatile() ||
+           load->getType()!=global->getValueType())return false;
+      } else if(auto *store=dyn_cast<StoreInst>(user)) {
+        if(store->getPointerOperand()!=global || store->getValueOperand()->getType()!=global->getValueType())return false;
+        stores.push_back(store);
+      } else return false;
     }
-    if(auto *g=dyn_cast<GlobalVariable>(v)){if(bindings.count(g))out.insert(g);}
-    else if(auto *p=dyn_cast<PHINode>(v))for(auto &a:p->incoming_values()){auto s=keyFlow(a,active,context);out.insert(s.begin(),s.end());}
-    else if(auto *s=dyn_cast<SelectInst>(v)) {
-      auto *condition=dyn_cast_or_null<ConstantInt>(literal(s->getCondition(),context));
-      for(auto *a:{s->getTrueValue(),s->getFalseValue()}) {
-        if(condition && a!=(condition->isZero()?s->getFalseValue():s->getTrueValue()))continue;
-        auto keys=keyFlow(a,active,context);out.insert(keys.begin(),keys.end());
+    return true;
+  }
+  void keyFlow(Value *v,KeySet &out,std::set<Value *> &active,unsigned depth=0,
+               const CallContext *context=nullptr) {
+    if(depth>24 || ++out.visits>512 || !active.insert(v).second) {
+      out.unknown.insert("cyclic_or_deep_key_flow");return;
+    }
+    auto *bare=v->stripPointerCastsAndAliases();
+    auto follow=[&](Value *value,const CallContext *frame) {keyFlow(value,out,active,depth+1,frame);};
+    if(auto *constant=literal(bare,context);constant && constant!=bare)follow(constant,context);
+    else if(auto *global=dyn_cast<GlobalVariable>(bare)) {
+      if(bindings.count(global))out.keys.insert(global);
+      else out.unknown.insert("unresolved_key_global");
+    } else if(auto *phi=dyn_cast<PHINode>(bare))
+      for(auto &value:phi->incoming_values())follow(value,context);
+    else if(auto *select=dyn_cast<SelectInst>(bare)) {
+      auto *condition=dyn_cast_or_null<ConstantInt>(literal(select->getCondition(),context));
+      for(auto *value:{select->getTrueValue(),select->getFalseValue()}) {
+        if(condition && value!=(condition->isZero()?select->getFalseValue():select->getTrueValue()))continue;
+        follow(value,context);
       }
-    } else if(auto *a=dyn_cast<Argument>(v)) {
-      if(context && function(context->call->getCalledOperand())==a->getParent())
-        out=keyFlow(context->call->getArgOperand(a->getArgNo()),active,context->parent);
-      else for(auto *c:callers[a->getParent()])if(a->getArgNo()<c->arg_size()){auto s=keyFlow(c->getArgOperand(a->getArgNo()),active);out.insert(s.begin(),s.end());}
-    }
-    else if(auto *l=dyn_cast<LoadInst>(v)) {
-      int64_t off=0;auto *base=GetPointerBaseWithConstantOffset(l->getPointerOperand(),off,m.getDataLayout());
-      if(auto *g=dyn_cast<GlobalVariable>(base)){if(auto *init=initialAt(g,off)){auto s=keyFlow(init,active,context);out.insert(s.begin(),s.end());}}
-      else {auto field=addressField(l->getPointerOperand());auto type=field.first;
-        if(!type){active.erase(v);return out;}
-        off=field.second;
-        for(auto [g,offset]:initializerObjects(l->getPointerOperand(),field))
-          if(auto *init=initialAt(g,offset)){auto s=keyFlow(init,active,context);out.insert(s.begin(),s.end());}
+    } else if(auto *freeze=dyn_cast<FreezeInst>(bare))follow(freeze->getOperand(0),context);
+    else if(auto *argument=dyn_cast<Argument>(bare)) {
+      if(context && function(context->call->getCalledOperand())==argument->getParent() &&
+         argument->getArgNo()<context->call->arg_size())
+        follow(context->call->getArgOperand(argument->getArgNo()),context->parent);
+      else {
+        if(!closedInputs(argument->getParent()))out.unknown.insert("parameter_key_flow");
+        for(auto *call:callers[argument->getParent()])if(argument->getArgNo()<call->arg_size())
+          follow(call->getArgOperand(argument->getArgNo()),nullptr);
       }
-    }
-    return out;
+    } else if(auto *call=dyn_cast<CallBase>(bare)) {
+      auto *callee=function(call->getCalledOperand());
+      if(!callee || callee->isDeclaration() || (!callee->hasLocalLinkage() && !callee->isDSOLocal()))
+        out.unknown.insert("unavailable_key_return");
+      else {
+        CallContext frame{call,context};bool returned=false;
+        for(auto &block:*callee)if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
+          if(auto *value=ret->getReturnValue()){returned=true;follow(value,&frame);}
+        if(!returned)out.unknown.insert("no_key_return");
+      }
+    } else if(auto *load=dyn_cast<LoadInst>(bare)) {
+      if(!load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace()!=0 ||
+         m.getDataLayout().getTypeStoreSize(load->getType())!=8)out.unknown.insert("partial_key_load");
+      else {
+        int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,m.getDataLayout());
+        auto exact=constantAddress(load->getPointerOperand(),context);
+        if(exact.first){base=exact.first;offset=exact.second;}
+        auto *object=dyn_cast<GlobalVariable>(base);
+        bool readonly=object && constantStorage(object) && !load->isAtomic() && !load->isVolatile();
+        std::vector<StoreInst *> stores;
+        bool privateSlot=object && !offset && privateKeySlot(object,stores);
+        if(object) {
+          if(auto *initial=initialAt(object,offset);initial && initial->getType()==load->getType())follow(initial,context);
+          else out.unknown.insert("missing_key_initializer");
+        }
+        if(privateSlot)for(auto *store:stores) {
+          std::set<Function *> path;unsigned count=0;
+          contexts(store->getFunction(),path,count,[&](const CallContext *frame) {follow(store->getValueOperand(),frame);});
+        }
+        else if(!readonly) {
+          out.unknown.insert(object ? "mutable_key_memory" : "key_memory_flow");
+          auto field=addressField(load->getPointerOperand());
+          if(field.first) {
+            if(!object)for(auto [global,at]:initializerObjects(load->getPointerOperand(),field))
+              if(auto *initial=initialAt(global,at);initial && initial->getType()==load->getType())follow(initial,context);
+            for(auto stored:fieldStores[field]) {
+              if(object && stored.object && object!=stored.object)continue;
+              std::set<Function *> path;unsigned count=0;
+              contexts(stored.instruction->getFunction(),path,count,[&](const CallContext *frame) {
+                auto destination=constantAddress(stored.instruction->getPointerOperand(),frame);
+                if(object && destination.first && object!=destination.first)return;
+                follow(stored.instruction->getValueOperand(),frame);
+              });
+            }
+          }
+        }
+      }
+    } else out.unknown.insert("unresolved_key_value");
+    active.erase(v);
   }
   void discover() {
     // Macro prefixes identify declared Linux symbols; no source/assembly text is parsed.
@@ -738,10 +817,15 @@ struct Analysis {
         if(target->getName()=="__static_call_update" && c->arg_size()==3) {
           updateSites.push_back(c);std::set<Function *> path;unsigned count=0;
           contexts(&f,path,count,[&](const CallContext *context) {
-            std::set<Value *> active;auto keys=keyFlow(c->getArgOperand(0),active,context);
+            std::set<Value *> active;KeySet destination;keyFlow(c->getArgOperand(0),destination,active,0,context);
             auto value=effectFlow(c->getArgOperand(2),context);
-            if(keys.empty()) {auto r=site(c);r["key"]=flowJSON(c->getArgOperand(0));r["value"]=flowJSON(c->getArgOperand(2),value);unassociated.push_back(std::move(r));}
-            for(auto *key:keys){auto &b=bindings.at(key);
+            if(destination.keys.empty() || !destination.unknown.empty()) {
+              auto r=site(c);r["key"]=flowJSON(c->getArgOperand(0));r["value"]=flowJSON(c->getArgOperand(2),value);
+              std::set<std::string> names;for(auto *key:destination.keys)names.insert(key->getName().str());
+              r["destination"]=json::Object{{"known_keys",strings(names)},{"closed",false},{"unknown",strings(destination.unknown)}};
+              unassociated.push_back(std::move(r));
+            }
+            for(auto *key:destination.keys){auto &b=bindings.at(key);
               if(std::find(b.updates.begin(),b.updates.end(),c)==b.updates.end())b.updates.push_back(c);
               b.updateEffects.emplace_back(c,value);merge(b,value);
             }

@@ -152,6 +152,45 @@ def main():
         assert effects[key]['probe_registration_sites']
         assert all(s['probe']['known_functions']==[target] for s in effects[key]['probe_registration_sites'])
     print('Actual argument/return effects preserve paired keys, probes and targets through private wrappers: pass')
+    for flag in ('KEY_MIXED_CONTROL','KEY_STORE_CONTROL','KEY_PRIVATE_CONTROL','KEY_WEAK_CONTROL'):
+        stem=flag.lower()
+        run(['clang','-O1','-g','-D'+flag,'-emit-llvm','-c',effect_fixture,'-o',out/(stem+'.bc')])
+        run(['clang','-target','bpf','-O1','-g','-D'+flag,'-c',effect_fixture,'-o',out/(stem+'.o')])
+        key_env={**env,'EBPFOS_STATIC_CALL_BTF':str(out/(stem+'.o')),
+                 'EBPFOS_STATIC_CALL_OUT':str(out/(stem+'.json')),
+                 'EBPFOS_STATIC_BINDINGS_OUT':str(out/(stem+'-bindings.json'))}
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-static-call-discovery,verify',
+             out/(stem+'.bc'),'-disable-output'],env=key_env)
+        report=json.loads((out/(stem+'.json')).read_text())
+        rows={r['key']:r for r in report['bindings']}
+        if flag=='KEY_MIXED_CONTROL':
+            unknown=report['unassociated_updates'][0]['destination']
+            assert unknown['known_keys']==['__SCK__red'] and not unknown['closed']
+            assert 'parameter_key_flow' in unknown['unknown']
+        elif flag!='KEY_WEAK_CONTROL':
+            assert {r['function'] for r in rows['__SCK__blue']['known_targets']}=={'blue_target','red_target'}
+        if flag=='KEY_STORE_CONTROL':
+            unknown=report['unassociated_updates'][0]['destination']
+            assert set(unknown['known_keys'])=={'__SCK__red','__SCK__blue'}
+            assert not unknown['closed'] and 'mutable_key_memory' in unknown['unknown']
+        if flag=='KEY_WEAK_CONTROL':
+            assert 'mutable_key_memory' in report['unassociated_updates'][0]['destination']['unknown']
+        if flag=='KEY_PRIVATE_CONTROL':
+            assert not report['unassociated_updates'] and all(not r['unknown'] for r in rows.values())
+        else:
+            assert all('unassociated_update_sites' in r['unknown'] for r in rows.values())
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-static-call-lower,verify',
+             out/(stem+'.bc'),'-o',out/(stem+'-lowered.bc')],env=key_env)
+        entries=json.loads((out/(stem+'-bindings.json')).read_text())['bindings']
+        assert all(r['complete']==(flag=='KEY_PRIVATE_CONTROL') for r in entries)
+        selection=out/(stem+'-selection.json')
+        selection.write_text(json.dumps({'__SCK__blue':'red_target' if flag=='KEY_PRIVATE_CONTROL' else 'blue_target'}))
+        result=subprocess.run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+            '-passes=ebpfos-static-call-bind,verify',str(out/(stem+'-lowered.bc')),'-disable-output'],
+            env={**key_env,'EBPFOS_STATIC_CALL_SELECTION':str(selection)},stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        (out/(stem+'-selection.log')).write_bytes(result.stderr)
+        assert (result.returncode==0)==(flag=='KEY_PRIVATE_CONTROL')
+    print('Mixed/externally writable key destinations stay open; private nonescaping key slots include every stored key: pass')
     for stem in ('constant_effect_fixture','mutable_effect_fixture'):
         fixture=Path(__file__).with_name(stem+'.c')
         run(['clang','-O1','-g','-emit-llvm','-c',fixture,'-o',out/(stem+'.bc')])

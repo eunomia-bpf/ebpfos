@@ -30,3 +30,33 @@ void register_both(void) {
     register_pair(&red_tracepoint,red_target);
     register_pair(&blue_tracepoint,blue_target);
 }
+/* Compile these independently: incomplete destinations must not suppress
+ * uncertainty, and mutable destination storage includes every source write. */
+#ifdef KEY_MIXED_CONTROL
+void partial_destination(unsigned choose,struct static_call_key *unknown) {
+    __static_call_update(choose ? &__SCK__red : unknown,__SCT__red,red_target);
+}
+#endif
+#ifdef KEY_WEAK_CONTROL
+struct static_call_key *const weak_destination __attribute__((weak))=&__SCK__red;
+void weak_destination_update(void) {
+    __static_call_update(weak_destination,__SCT__red,red_target);
+}
+#endif
+#ifdef KEY_STORE_CONTROL
+struct key_holder { struct static_call_key *key; };
+struct key_holder destination_holder={&__SCK__red};
+void change_destination(void) { destination_holder.key=&__SCK__blue; }
+void stored_destination(void) {
+    __static_call_update(destination_holder.key,__SCT__red,red_target);
+}
+#endif
+#ifdef KEY_PRIVATE_CONTROL
+static struct static_call_key *destination_slot=&__SCK__red;
+void change_private_destination(unsigned choose) {
+    destination_slot=choose ? &__SCK__blue : &__SCK__red;
+}
+void private_destination(void) {
+    __static_call_update(destination_slot,__SCT__red,red_target);
+}
+#endif
