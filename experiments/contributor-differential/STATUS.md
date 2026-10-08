@@ -71,6 +71,80 @@ python3 experiments/u-imports/run-write-closures.py --pilot refcount32 \
   --results results/omp-sweep-refcount32-20261007
 ```
 
+## 2026-10-08 type-closure differential sweep and two admission regressions
+
+All 18 `experiments/v-verifier` type-closure fixtures run against a separate
+four-vCPU native Linux guest on the same logical inputs, compared value-by-
+value and byte-by-byte, and reloaded with the stock verifier in a real KVM
+guest: **18/18 match native, 0 differences each.** Raw runs are
+`results/omp-v*`; each holds `native-kvm.log`, `bpf-kvm.log`, `summary.json`,
+`commands.json`. Two admission failures first appeared as load rejections and
+were traced to recent commits, not to the fixtures.
+
+| fixture | functions | admitted | running | cases | diffs | results |
+|---|---:|---:|---:|---:|---:|---|
+| containers | 2 | 2 | 2 | 2048 | 0 | contributor-vf-containers / contributor-vh-containers |
+| page-address | 2 | 2 | 2 | 2048 | 0 | contributor-vf-page-address |
+| percpu-capacity | 2 | 2 | 2 | 2048 | 0 | contributor-vf-percpu-capacity |
+| percpu-update | 2 | 2 | 2 | 2048 | 0 | contributor-vf-percpu-update |
+| dynptr-access | 2 | 2 | 2 | 2048 | 0 | contributor-vf-dynptr-access |
+| lists | 2 | 2 | 2 | 768 | 0 | contributor-vf-lists |
+| flags | 2 | 2 | 2 | 2048 | 0 | contributor-vf-flags |
+| bitfields | 3 | 3 | 3 | 1024 | 0 | contributor-vf-bitfields |
+| tagged | 2 | 2 | 2 | 64 | 0 | contributor-vg-tagged |
+| events | 5 | 5 | 5 | 16384 | 0 | contributor-vf-events |
+| record-iterator | 2 | 2 | 2 | 1024 | 0 | contributor-vg-record-iterator |
+| tree-first | 1 | 1 | 1 | 1024 | 0 | contributor-vh-tree-first |
+| tree-next | 1 | 1 | 1 | 1024 | 0 | contributor-vh-tree-next |
+| rcu-callback-lists | 4 | 4 | 4 | 2048 | 0 | contributor-vh-rcu-callback-lists |
+| rcu-ordered-count | 2 | 2 | 2 | 2048 | 0 | contributor-vh-rcu-ordered-count |
+| alps-alias-updates | 4 | 4 | 4 | 4352 | 0 | contributor-vf-alps-alias-updates |
+| dynptr-views | 4 | 4 | 4 | 2048 | 0 | contributor-vf-dynptr-views |
+| vma-notify | 3 | 3 | 3 | 4096 | 0 | contributor-vf-vma-notify |
+
+Each fixture also needs its documented flags; the naive flagless run fails
+six of them for missing flags (`tagged` needs `--pointer-low-bits
+--private-tag-facts`, `record-iterator --memory-loops`, `tree-*`
+`--pointer-low-bits`, `rcu-* --hardware-fences`/`--allow-root-inlining`), none
+of which is a differential mismatch.
+
+### Regression 1 — `private_scalar_ranges` tainted every dynptr context
+
+`dynptr-access` rejected with `R0 unbounded memory access`. Commit `767bb03b`
+added an undefined-context taint: `containsUndefined()` returned true on any
+`isa<PoisonValue>` operand before checking intrinsic-ness. The dynptr fixture
+builds a constant vector with `insertelement <N x i8> poison, x, 0` then
+`shufflevector ..., poison, zeroinitializer`; the poison is a **vector lane
+erased by the shuffle**, not scalar source data. Every dynptr context was
+therefore tainted (`excluded_undefined_context=<all>`, `recovered=0` vs the
+archived `recovered=6`; the archived `.so` byte-matches the archived
+`final.bc` on today's input). Fix: refuse vector-typed values first in
+`containsUndefined`. After the fix `recovered=6` with no exclusions, and
+`test_finite_scalar_domains.py` still passes (9 controls, 1028 host cases).
+
+### Regression 2 — unconditional `-fno-delete-null-pointer-checks` on the BPF driver
+
+`containers` rejected with `cannot return stack pointer to the caller`. Commit
+`63448dd1` added `-fno-delete-null-pointer-checks` to the BPF `build-driver`
+command; on the BPF driver it carries `nonnull` into the linked module, which
+lets O2 SLP-vectorize a pointer select in `container_closure_driver.c` into a
+stack-returning form (95 vs 67 vector ops). The archived passing run had no
+such flag on the BPF driver. The tree and RCU drivers do require it — their
+documented passing archives use it and fail without it. Fix: apply the flag
+only to `tree_closure_driver.c`, `rcu_callback_list_driver.c` and
+`rcu_ordered_count_driver.c`; the native oracle keeps the kernel-style flag.
+
+### Other differentials
+
+- m2 pipe-limits: 2048 paired cases, 0 differences and 0 post-state
+  differences over 2048×40 words; `compiled 2, admitted 2, running 2`
+  (`results/omp-m2-pipe-limits-kvm-20261007`,
+  `results/omp-m2-pipe-limits-canonical-20261007`).
+- sc-static-calls: `run-closure.py` 1024 cases / 0 diffs; `run-ops.py` 7168
+  cases / 0 diffs (commit `22cae35e` dropped brittle compiler-generated
+  dispatcher-name assertions from `ops_runner.cpp`, keeping only the source
+  bodies that are the closure contract).
+
 ## Scope
 
 Each pilot proves only its documented subset (private borrowed storage,
