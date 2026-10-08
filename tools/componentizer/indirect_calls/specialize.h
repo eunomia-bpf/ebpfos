@@ -132,6 +132,48 @@ struct CallbackSpecialize {
     bool called=false;std::set<Argument *> seen;
     return callableUses(argument,target,source,seen,called) && called;
   }
+  bool constantCallableUses(Value &value,Function *target,Analysis &source,
+                            std::set<Value *> &seen,bool &called) {
+    if(!seen.insert(&value).second)return true;
+    for(auto *user:value.users()) {
+      if(auto *call=dyn_cast<CallBase>(user)) {
+        if(call->getCalledOperand()==&value) {
+          if(call->getFunctionType()!=target->getFunctionType() ||
+             call->getCallingConv()!=target->getCallingConv())return false;
+          called=true;
+        } else {
+          auto *callee=function(call->getCalledOperand());
+          // A constant pointer passed to unavailable code is still the same
+          // source value. It supplies no resolved callback invocation here.
+          if(!callee || callee->isDeclaration())continue;
+          if(callee->isVarArg() || call->getFunctionType()!=callee->getFunctionType() ||
+             call->getCallingConv()!=callee->getCallingConv())return false;
+          auto *prototype=source.btf.type(source.prototype(callee));
+          for(unsigned index=0;index<call->arg_size();++index)if(call->getArgOperand(index)==&value) {
+            auto *formal=callee->getArg(index);int parameter=source.sourceParameter(formal);
+            auto *pointer=prototype && btf_is_func_proto(prototype) && parameter>=0 ?
+              source.btf.type(source.btf.strip(btf_params(prototype)[parameter].type)) : nullptr;
+            auto *callback=pointer && btf_is_ptr(pointer) ? source.btf.type(source.btf.strip(pointer->type)) : nullptr;
+            if(!callback || !btf_is_func_proto(callback))continue;
+            std::set<std::pair<unsigned,unsigned>> checked;
+            if(!sameType(source.btf,pointer->type,source.prototype(target),checked) ||
+               !constantCallableUses(*formal,target,source,seen,called))return false;
+          }
+        }
+      } else if(isa<PHINode>(user) || isa<SelectInst>(user) || isa<FreezeInst>(user) ||
+                isa<CastInst>(user) || isa<GetElementPtrInst>(user) || isa<BinaryOperator>(user)) {
+        if(!constantCallableUses(*user,target,source,seen,called))return false;
+      }
+      // Stores, returns and observations keep the supplied code pointer.
+      // This is ordinary constant substitution, not entry-ID encoding. The
+      // field-effect analysis still checks stored targets and open writers.
+    }
+    return true;
+  }
+  bool constantCallableArgument(Argument &argument,Function *target,Analysis &source) {
+    bool called=false;std::set<Value *> seen;
+    return constantCallableUses(argument,target,source,seen,called) && called;
+  }
   void run(Module &module,const char *btf) {
     ebpfos::BTF recordBtf(btf);
     bool changed=true;
@@ -210,7 +252,7 @@ struct CallbackSpecialize {
             if(!sameType(source.btf,pointer->type,source.prototype(target),seen)) {
               refusals.emplace(callee,argument.getArgNo(),target,"callback_prototype_mismatch");continue;
             }
-            if(!callableArgument(argument,target,source)) {
+            if(!constantCallableArgument(argument,target,source)) {
               refusals.emplace(callee,argument.getArgNo(),target,"unsupported_callback_uses");continue;
             }
             // A private entry can still receive an open value from an outer

@@ -215,7 +215,14 @@ def main():
     assert fallback['bound_arguments']==[{'argument':1,'kind':'function','target':'target'}]
     record=next(r for r in specialized['fields'] if r['field']=='struct immutable_operations.run')
     assert {sites['record_caller']['specialization'],sites['record_other']['specialization']}<=set(record['readers'])
-    assert not json.loads((out/'argument_escape_fixture-bindings.json').read_text())['specializations']
+    observed=json.loads((out/'argument_escape_fixture-bindings.json').read_text())
+    observed_sites={r['caller']:r for r in observed['specialized_call_sites']}
+    assert {'constant_caller','forwarded_caller','stored_caller'}<=set(observed_sites)
+    assert 'caller' not in observed_sites
+    saved=next(r for r in observed['fields'] if r['field']=='struct saved_callback.fn')
+    assert not saved['closed'] and not saved['encoded']
+    run(['clang++', '-O1', here/'test_callback_values.cpp', '-o', out/'callback-values', *flags])
+    run([out/'callback-values',out/'argument_escape_fixture-lowered.bc'])
     if args.subprograms:
         # Exercise the actual final BPF compiler path on both resolved
         # dispatches and an open source field; native diagnostics still work.
@@ -349,6 +356,13 @@ def main():
         assert specialized_graph['selected_open']['callees']==['public_invoke']
         assert not specialized_graph[sites['fallback_caller']['specialization']]['indirect_sites']
         assert graph(out/'argument_escape_fixture-lowered.bc')['invoke']['indirect_sites']==1
+        observed_graph=graph(out/'argument_escape_fixture-lowered.bc')
+        for caller in ('constant_caller','forwarded_caller','stored_caller'):
+            clone=observed_sites[caller]['specialization']
+            assert not observed_graph[clone]['indirect_sites']
+        stored=observed_sites['stored_caller']['specialization']
+        assert observed_graph[stored]['callees']==['target']
+        assert observed_graph['store_and_invoke']['indirect_sites']==1
     print('Direct dispatch/singleton; both target closures; singleton preserves address observation; open writes refused: pass')
 
 
