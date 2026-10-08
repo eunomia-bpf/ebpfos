@@ -182,11 +182,14 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     SmallVector<CallInst *, 32> calls;
     // Invoke/callbr, musttail and operand bundles need their own ABI rules.
     SmallPtrSet<FunctionType *, 8> excluded;
+    SmallPtrSet<Function *, 16> badPrototypes;
+    SmallPtrSet<FunctionType *, 8> badPrototypeTypes;
     for (Function &f : module) {
       auto *scope = f.getSubprogram();
-      if (f.hasFnAttribute(Attribute::AllocSize) || f.hasFnAttribute(Attribute::Naked) ||
-          (scope && (!scope->getType() || scope->getType()->getTypeArray().size() != f.arg_size() + 1)))
+      if (f.hasFnAttribute(Attribute::AllocSize) || f.hasFnAttribute(Attribute::Naked))
         excluded.insert(f.getFunctionType());
+      bool bad = scope && (!scope->getType() ||
+          scope->getType()->getTypeArray().size() != f.arg_size() + 1);
       if (eligible(f.getFunctionType()) && scope && scope->getType() &&
           scope->getType()->getTypeArray().size() == f.arg_size() + 1) {
         // Register types also reach the emitted BTF prototype. A failed
@@ -195,11 +198,15 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
           if (!component_link::parameterTypeMatches(
                   scope->getType()->getTypeArray()[argument.getArgNo() + 1],
                   argument.getType(), module.getDataLayout()))
-            excluded.insert(f.getFunctionType());
+            bad = true;
         for (unsigned i : shape(f.getFunctionType()).tail)
           if (sourceWidth(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[i + 1])) !=
               ((f.getArg(i)->getType()->getIntegerBitWidth() + 7) / 8) * 8)
-            excluded.insert(f.getFunctionType());
+            bad = true;
+      }
+      if (bad) {
+        badPrototypes.insert(&f);
+        badPrototypeTypes.insert(f.getFunctionType());
       }
     }
     for (Function &f : module) for (Instruction &i : instructions(f))
@@ -212,13 +219,32 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
           excluded.insert(call->getFunctionType());
         }
       }
+    auto directUsesOnly = [](Function &function) {
+      return llvm::all_of(function.users(), [&](User *user) {
+        auto *call = dyn_cast<CallInst>(user);
+        return call && call->getCalledFunction() == &function &&
+            call->getFunctionType() == function.getFunctionType();
+      });
+    };
+    SmallPtrSet<Function *, 32> selected;
     for (Function &f : module)
-      if (!f.isIntrinsic() && eligible(f.getFunctionType()) && !excluded.contains(f.getFunctionType()))
+      if (!f.isIntrinsic() && eligible(f.getFunctionType()) &&
+          !excluded.contains(f.getFunctionType()) && !badPrototypes.contains(&f) &&
+          (!badPrototypeTypes.contains(f.getFunctionType()) || directUsesOnly(f))) {
         functions.push_back(&f);
+        selected.insert(&f);
+      }
     for (Function &f : module) for (Instruction &i : instructions(f))
       if (auto *call = dyn_cast<CallInst>(&i))
         if (!call->isInlineAsm() && !isa<IntrinsicInst>(call) && eligible(call->getFunctionType()) &&
-            !excluded.contains(call->getFunctionType())) calls.push_back(call);
+            !excluded.contains(call->getFunctionType())) {
+          auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+          // A bad source description belongs to that callable, not to every
+          // function with the same opaque LLVM shape. Direct-only targets can
+          // be packed independently; an indirect group must still agree.
+          if (callee ? selected.contains(callee) : !badPrototypeTypes.contains(call->getFunctionType()))
+            calls.push_back(call);
+        }
     for (Function *old : functions) {
       auto *original = old->getFunctionType();
       auto plan = shape(original);

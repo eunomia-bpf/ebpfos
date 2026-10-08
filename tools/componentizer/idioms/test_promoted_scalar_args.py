@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 import subprocess
 
 HERE = Path(__file__).resolve().parent
@@ -92,11 +93,103 @@ def main():
             run(name + '-before', ['opt-18', '-passes=verify', source,
                 '-o', a.out / (name + '-before.bc')])
             assert (a.out / (name + '.bc')).read_bytes() == (a.out / (name + '-before.bc')).read_bytes()
+    # Two unrelated C contracts can have the same opaque LLVM signature. One
+    # unrecoverable declaration must not disable a valid direct-only target;
+    # escaped targets and indirect calls still require one consistent ABI.
+    for escaped in (False, True):
+        name = 'collision-escaped' if escaped else 'collision-direct'
+        source = a.out / (name + '.ll')
+        source.write_text('''target triple = "bpf"
+target datalayout = "e-p:64:64-i64:64-n32:64"
+declare !dbg !3 i64 @unrecoverable(i16, i64, i64, i64, i64, i64, i64)
+define i64 @independent(i16 %a, i64 %b, i64 %c, i64 %d, i64 %e, i64 %f, i64 %g) !dbg !4 {
+ %x = zext i16 %a to i64
+ %n = add i64 %g, %x
+ ret i64 %n
+}
+define i64 @caller(i64 %x) {
+ %a = call i64 @independent(i16 7, i64 1, i64 2, i64 3, i64 4, i64 5, i64 %x)
+ %b = call i64 @unrecoverable(i16 7, i64 1, i64 2, i64 3, i64 4, i64 5, i64 %a)
+ ret i64 %b
+}
+!llvm.dbg.cu = !{!0}
+!llvm.module.flags = !{!8}
+!0 = distinct !DICompileUnit(language: DW_LANG_C, file: !1, producer: "control", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug)
+!1 = !DIFile(filename: "control", directory: ".")
+!2 = !DIBasicType(name: "u64", size: 64, encoding: DW_ATE_unsigned)
+!3 = !DISubprogram(name: "unrecoverable", scope: !1, file: !1, line: 1, type: !5, flags: DIFlagPrototyped, spFlags: 0)
+!4 = distinct !DISubprogram(name: "independent", scope: !1, file: !1, line: 1, type: !6, spFlags: DISPFlagDefinition, unit: !0)
+!5 = !DISubroutineType(types: !9)
+!6 = !DISubroutineType(types: !10)
+!7 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !2, size: 64)
+!8 = !{i32 2, !"Debug Info Version", i32 3}
+!9 = !{!2, !7, !2, !2, !2, !2, !2, !2}
+!10 = !{!2, !11, !2, !2, !2, !2, !2, !2}
+!11 = !DIBasicType(name: "u16", size: 16, encoding: DW_ATE_unsigned)
+''')
+        if escaped:
+            source.write_text(source.read_text() + '''@held = global ptr @independent
+define i64 @indirect(ptr %target, i64 %x) {
+ %n = call i64 %target(i16 7, i64 1, i64 2, i64 3, i64 4, i64 5, i64 %x)
+ ret i64 %n
+}
+''')
+        run(name, [*lower, source, '-o', a.out / (name + '.bc')])
+        text = run(name + '-ir', ['llvm-dis-18', a.out / (name + '.bc'), '-o', '-'])
+        assert ('%scalar_tail' in text) != escaped
+        assert 'declare !dbg' in text and '@unrecoverable(i16, i64, i64, i64, i64, i64, i64)' in text
+        assert 'call i64 @unrecoverable(i16 7, i64 1, i64 2, i64 3, i64 4, i64 5, i64 %a)' in text
+        if escaped:
+            assert 'call i64 %target(i16 7, i64 1, i64 2, i64 3, i64 4, i64 5, i64 %x)' in text
+        else:
+            assert 'functions=1 calls=1 parameter_projections=0' in (a.out / (name + '.log')).read_text()
+        run(name + '-repeat', [*lower, a.out / (name + '.bc'), '-o', a.out / (name + '-twice.bc')])
+        repeated = run(name + '-repeat-ir', ['llvm-dis-18', a.out / (name + '-twice.bc'), '-o', '-'])
+        assert text.splitlines()[1:] == repeated.splitlines()[1:]
+
+    # Keep an unrelated declaration of the same physical shape beside the
+    # existing C ABI control. This reproduces the whole-image collision without
+    # changing any executed C body, and is also the differential-test input.
+    run('collision-control-source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c',
+        HERE / 'fixtures/scalar_arg_packets.c', '-o', a.out / 'collision-control-source.bc'])
+    run('collision-control-attributes', ['opt-18', '-passes=forceattrs,verify',
+        *['-force-remove-attribute=' + function + ':' + attr
+          for function in ('seven', '__v_scalar_driver')
+          for attr in ('target-cpu', 'target-features', 'tune-cpu')],
+        a.out / 'collision-control-source.bc', '-o', a.out / 'collision-control-clean.bc'])
+    control = run('collision-control-ir', ['llvm-dis-18', a.out / 'collision-control-clean.bc', '-o', '-'])
+    nodes = dict(re.findall(r'^!(\d+) = (.*)$', control, re.MULTILINE))
+    definition = next(line for line in control.splitlines() if line.startswith('define ') and '@seven(' in line)
+    scope = nodes[re.search(r'!dbg !(\d+)', definition)[1]]
+    file = re.search(r'file: !(\d+)', scope)[1]
+    signature = nodes[re.search(r'type: !(\d+)', scope)[1]]
+    types = re.findall(r'!(\d+)', nodes[re.search(r'types: !(\d+)', signature)[1]])
+    first = max(map(int, nodes)) + 1
+    types[1] = str(first)
+    control += '''
+@llvm.used = appending global [1 x ptr] [ptr @unused_contract], section ".llvm.metadata"
+declare !dbg !SCOPE i64 @unused_contract(i64, i32, i64, i32, i8, i16, i64)
+!POINTER = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !RESULT, size: 64)
+!SCOPE = !DISubprogram(name: "unused_contract", scope: !FILE, file: !FILE, line: 1, type: !SIGNATURE, flags: DIFlagPrototyped, spFlags: 0)
+!SIGNATURE = !DISubroutineType(types: !TYPES)
+!TYPES = !{CONTENTS}
+'''.replace('!POINTER', '!' + str(first)).replace('!SCOPE', '!' + str(first + 1)).replace(
+        '!SIGNATURE', '!' + str(first + 2)).replace('!TYPES', '!' + str(first + 3)).replace(
+        '!RESULT', '!' + types[0]).replace('!FILE', '!' + file).replace(
+        'CONTENTS', ', '.join('!' + node for node in types))
+    (a.out / 'collision-control.ll').write_text(control)
+    run('collision-control-lower', [*lower, a.out / 'collision-control.ll', '-o', a.out / 'collision-control.bc'])
+    assert 'functions=1 calls=1 parameter_projections=0' in (a.out / 'collision-control-lower.log').read_text()
+    run('collision-control-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+        a.out / 'collision-control.bc', '-o', a.out / 'collision-control.o'])
+
     summary = {'real_argument_promotion': True, 'dead_argument_projection': True,
         'fixed_entry_alloca_preserved': True, 'idempotent': True,
         'exported_private_clone': True, 'public_source_untouched': True,
         'unknown_pointer_untouched': True, 'identified_width_mismatch_untouched': True,
         'shared_source_signature_preserved': True,
+        'unrelated_declaration_does_not_block_direct_target': True,
+        'escaped_and_indirect_collision_group_unchanged': True,
         'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

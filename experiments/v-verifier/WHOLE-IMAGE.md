@@ -11,6 +11,7 @@
 | Complete empty forward enum descriptions from one unannotated matching-image definition, including enum64 | Pending next WK full comparison; whole-image LLVM verification passed (four descriptions completed, not an admission count) | Generic nested-enum control: 4,096 paired KVM cases, zero differences, 1,236 results; independently accepted global |
 | Project private prototypes after LLVM argument promotion/deletion before lowering wide signatures; retain fixed allocas in the new entry block | Pending next WK full comparison; whole-image LLVM verification passed (15 prototypes projected, not an admission count) | Generic promoted/deleted-argument control: 4,096 paired KVM cases, zero differences, 3,460 results; independently accepted global |
 | Lower native SysV integer/pointer varargs to caller-owned GP/overflow storage; keep copied list offsets as separate scalar fields | Pending WK's next full run; whole-image LLVM verification passed (20 functions, 371 calls, 25 late list copies; not admission counts) | Generic native-ABI control: 4,096 paired KVM cases, zero differences, 3,968 results; independently accepted global. Covers signed integers, pointer dereference/equality, GP-to-overflow transition, observed GP offset, repeated start and copy |
+| Pack valid direct-only targets independently of unrelated unrecoverable prototypes with the same LLVM shape; keep indirect groups consistent | Pending WK's next full run; whole-image LLVM verification packs 571 functions versus 568, not admission counts | C-derived ABI collision control: 4,096 paired KVM cases, zero differences, 4,086 results; independently accepted global. The old compiler leaves the unchanged C body unable to codegen when the unrelated declaration is present |
 
 WK's corrected `20261008T014152Z` table records 1,445/20,965 independently
 admitted bodies and 1,377 closure-complete functions: +390 and +389.
@@ -20,6 +21,15 @@ previous run's prototype failures, 361 now have independent admission.
 The largest remaining type cluster is unsupported argument ABI (708),
 including core printk/trace callers. Whole-image admission comes only from
 WK, with stock verifier semantics and limits unchanged.
+
+Prototype isolation raw: `results/v-abi-isolation-20261008.tar.gz`
+(`host/`, `existing/`, `collision-differential/`, `whole-image-*.log`,
+`unrelated-prototypes.log`, `collision-baseline*.log`, `wk-observation.json`,
+`program.o`, `final-object.sha256`, `rule-checks.json`,
+`measurement-name-mismatch/`). Escaped targets and indirect calls with a
+conflicting prototype remain unchanged. The differential is a compiler
+control, not Linux-source coverage; the measurement-plugin diagnostic
+loaded successfully but failed the harness's source-name match.
 
 Varargs raw: `results/v-native-varargs-20261008.tar.gz`
 (`host-product2/`, `barrier-ssa2/`, `differential-product2/`,
