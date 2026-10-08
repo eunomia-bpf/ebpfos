@@ -100,6 +100,15 @@ steps and scalarized addresses need separate proofs. Read-only selection
 does not grant mutable access. Stock kinds alone do not establish an
 all-eBPF allocator/export implementation.
 
+For closed read graphs, `btf_type_pass.cpp` follows integral 64-bit address
+casts, addition/subtraction and SSA joins through ordinary checked readers.
+These operations retain the source's address bits modulo 64 bits; induction
+over loop edges preserves the same address at each read. Source CPU selection,
+offset-table reads, alignment, volatility and ordering remain unchanged.
+Address masks, narrowing, writes, atomics and escapes exclude this lowering.
+The stock untrusted-memory readers grant neither writable access nor a
+per-CPU/RCU kind; this rule supplies no missing CPU or lifetime contract.
+
 ## Closure pilots
 
 `irq_fpu_usable` and `rcu_is_cpu_rrupt_from_idle` are cohort candidates.

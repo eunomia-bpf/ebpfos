@@ -1278,18 +1278,49 @@ struct CallTypes : PassInfoMixin<CallTypes> {
 // Follow the complete read-only address graph, including loaded pointers.
 // Returns of addresses, writes, atomics and unknown calls exclude the graph.
 // Explicit numeric conversions are leaves only when their entire use graph
-// stays numeric. Integer results do not supply pointer authority.
+// stays numeric. Full-width add/subtract, joins and casts may carry an address
+// to further checked reads. Integer results do not supply pointer authority.
 static bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &reads,
                        bool scalarView=false) {
   SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
-  bool pointerLoad=isa<LoadInst>(root);
+  bool pointerLoad=isa<LoadInst>(root),wordAddress=false;
   while (!pending.empty()) {
     auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
     for (Use &use:value->uses()) {
       auto *user=use.getUser();
       if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
+      if (value->getType()->isIntegerTy(64)) {
+        // Integral 64-bit round trips retain the original address bits. Do
+        // not reconstruct a capability: every downstream load is separately
+        // checked through the ordinary untrusted-memory reader. Restrict the
+        // address path to full-width offsets/joins; masks, truncations, writes
+        // and escapes keep their existing obligations.
+        if (auto *pointer=dyn_cast<IntToPtrInst>(user)) {
+          if (pointer->getAddressSpace()!=0)return false;
+          pending.push_back(pointer);continue;
+        }
+        auto *instruction=dyn_cast<Instruction>(user);
+        if (instruction && instruction->getType()->isIntegerTy(64)) {
+          auto *binary=dyn_cast<BinaryOperator>(instruction);
+          bool offset=binary && (binary->getOpcode()==Instruction::Add ||
+              (binary->getOpcode()==Instruction::Sub && binary->getOperand(0)==value));
+          if (offset || isa<PHINode>(instruction) || isa<SelectInst>(instruction)) {
+            pending.push_back(instruction);continue;
+          }
+        }
+        if (auto *ret=dyn_cast<ReturnInst>(user)) {
+          if (ret->getReturnValue()==value && ret->getFunction()->getReturnType()->isIntegerTy())continue;
+        }
+        if (instruction && ebpfos::numericAddressOperation(*instruction) &&
+            ebpfos::numericAddressUses(*instruction))continue;
+        return false;
+      }
       if (auto *integer=dyn_cast<PtrToIntInst>(user)) {
-        if (integer->getPointerOperand()!=value || !ebpfos::numericAddressUses(*integer))return false;
+        if (integer->getPointerOperand()!=value)return false;
+        if (!ebpfos::numericAddressUses(*integer)) {
+          if (!integer->getType()->isIntegerTy(64))return false;
+          wordAddress=true;pending.push_back(integer);
+        }
         continue;
       }
       if (auto *load=dyn_cast<LoadInst>(user)) {
@@ -1321,7 +1352,7 @@ static bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
       pending.push_back(callee->getArg(index));
     }
   }
-  return (pointerLoad || scalarView) && !reads.empty();
+  return (pointerLoad || scalarView || wordAddress) && !reads.empty();
 }
 
 static unsigned readonlyChains(Module &module) {

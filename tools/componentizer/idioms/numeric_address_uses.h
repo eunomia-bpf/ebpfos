@@ -5,6 +5,25 @@
 #include "llvm/IR/IntrinsicInst.h"
 
 namespace ebpfos {
+inline bool numericAddressOperation(llvm::Instruction &instruction) {
+  using namespace llvm;
+  if (!instruction.getType()->isIntegerTy())return false;
+  if (isa<BinaryOperator>(instruction) || isa<ICmpInst>(instruction) ||
+      isa<PHINode>(instruction) || isa<SelectInst>(instruction) ||
+      isa<FreezeInst>(instruction) ||
+      ((isa<TruncInst>(instruction) || isa<ZExtInst>(instruction) ||
+        isa<SExtInst>(instruction) || isa<BitCastInst>(instruction)) &&
+       instruction.getOperand(0)->getType()->isIntegerTy()))return true;
+  auto *intrinsic=dyn_cast<IntrinsicInst>(&instruction);
+  if (!intrinsic || intrinsic->hasOperandBundles())return false;
+  switch (intrinsic->getIntrinsicID()) {
+  case Intrinsic::bswap:case Intrinsic::bitreverse:case Intrinsic::ctpop:
+  case Intrinsic::ctlz:case Intrinsic::cttz:case Intrinsic::fshl:
+  case Intrinsic::fshr:case Intrinsic::smax:case Intrinsic::smin:
+  case Intrinsic::umax:case Intrinsic::umin:case Intrinsic::expect:return true;
+  default:return false;
+  }
+}
 // A loaded pointer may be a boxed integer, as in irq_domain.host_data.
 // Follow every use of the explicit integer conversion. The representation
 // can be read as integer bits when those bits never acquire pointer authority
@@ -30,25 +49,8 @@ inline bool numericAddressUses(llvm::Value &root) {
         continue;
       }
       auto *instruction=dyn_cast<Instruction>(user);
-      if (!instruction || !instruction->getType()->isIntegerTy())return false;
-      if (isa<BinaryOperator>(instruction) || isa<ICmpInst>(instruction) ||
-          isa<PHINode>(instruction) || isa<SelectInst>(instruction) ||
-          isa<FreezeInst>(instruction) ||
-          ((isa<TruncInst>(instruction) || isa<ZExtInst>(instruction) ||
-            isa<SExtInst>(instruction) || isa<BitCastInst>(instruction)) &&
-           instruction->getOperand(0)->getType()->isIntegerTy())) {
-        pending.push_back(instruction);continue;
-      }
-      auto *intrinsic=dyn_cast<IntrinsicInst>(instruction);
-      if (!intrinsic || intrinsic->hasOperandBundles())return false;
-      switch (intrinsic->getIntrinsicID()) {
-      case Intrinsic::bswap:case Intrinsic::bitreverse:case Intrinsic::ctpop:
-      case Intrinsic::ctlz:case Intrinsic::cttz:case Intrinsic::fshl:
-      case Intrinsic::fshr:case Intrinsic::smax:case Intrinsic::smin:
-      case Intrinsic::umax:case Intrinsic::umin:case Intrinsic::expect:
-        pending.push_back(intrinsic);break;
-      default:return false;
-      }
+      if (!instruction || !numericAddressOperation(*instruction))return false;
+      pending.push_back(instruction);
     }
   }
   return true;

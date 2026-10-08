@@ -54,6 +54,25 @@ word store_bits(const struct node *p) { return saved_bits=(word)p->next; }
 extern word unknown_bits(word);
 word unknown_bits_call(const struct node *p) { return unknown_bits((word)p->next); }
 word assembly_bits(const struct node *p) { word v=(word)p->next; __asm__("" : "+r"(v)); return v; }
+word offset_read(const struct node *p, word bytes) { return *(const word *)((word)p->next + bytes); }
+word subtract_read(const struct node *p, word bytes) { return *(const word *)((word)p->next - bytes); }
+word volatile_offset(const struct node *p, word bytes) { return *(const volatile word *)((word)p->next + bytes); }
+word offset_merge(const struct node *p, word bytes, int choose) {
+    word address=(word)p->next; address=choose ? address+bytes : address-bytes;
+    return *(const word *)address;
+}
+volatile word address_stride;
+word offset_loop(const struct node *p, word count) {
+    word address=(word)p->next; count &= 7;
+    while(count--)address+=address_stride;
+    return *(const word *)address;
+}
+word narrowed_address(const struct node *p, word bytes) {
+    return *(const word *)((word)(unsigned int)(word)p->next + bytes);
+}
+void offset_write(const struct node *p, word bytes, word value) {
+    *(word *)((word)p->next+bytes)=value;
+}
 word atomic_read(const struct node *p) { return __atomic_load_n(&p->next->value, __ATOMIC_RELAXED); }
 void write_chain(const struct node *p, word v) { ((struct node *)p->next)->value=v; }
 const struct node *saved;
@@ -114,7 +133,7 @@ def main():
              '-passes=ebpfos-btf-read-chains,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'chains.bc']))
     repeat = json.loads(run('repeat', [*lower, a.out / 'chains.bc', '-o', a.out / 'repeat.bc']))
-    assert first['read_chain_loads'] == 36, first
+    assert first['read_chain_loads'] == 46, first
     assert repeat['read_chain_loads'] == 0, repeat
     assert (a.out / 'chains.bc').read_bytes() == (a.out / 'repeat.bc').read_bytes()
     ir = run('chains-ir', ['llvm-dis-18', a.out / 'chains.bc', '-o', '-'])
@@ -123,12 +142,17 @@ def main():
                'barrier_chain', 'widths', 'unaligned', 'void_chain',
                'volatile_void_chain', 'indirect_chain', 'array_chain',
                'encoded', 'boxed_mask', 'boxed_trunc', 'volatile_box',
-               'boxed_count', 'numeric_choice')
+               'boxed_count', 'numeric_choice', 'offset_read', 'subtract_read',
+               'volatile_offset', 'offset_merge', 'offset_loop')
     for name in lowered:
         assert '@__ebpfos_read_' in bodies[name], name
-        assert not re.search(r'\bload\b', bodies[name]), name
+        if name=='offset_loop':
+            assert len(re.findall(r'\bload\b', bodies[name]))==1, name
+        else:
+            assert not re.search(r'\bload\b', bodies[name]), name
     for name in ('address_result', 'reinterpreted', 'store_bits', 'unknown_bits_call',
-                 'assembly_bits', 'atomic_read', 'write_chain', 'escape',
+                 'assembly_bits', 'narrowed_address', 'offset_write',
+                 'atomic_read', 'write_chain', 'escape',
                  'tagged', 'declared', 'record_tag', 'unknown_call',
                  'global_write', 'global_escape', 'global_unknown', 'global_atomic',
                  'global_tagged', 'global_annotated', 'indirect_tagged',
@@ -146,6 +170,8 @@ def main():
         assert any(re.search(r'load i' + str(bits) + r', ptr', body) for name, body in bodies.items()
                    if name.startswith('__ebpfos_read_'))
     assert all('inttoptr i64' in bodies[name] for name in lowered)
+    assert 'phi i64' in bodies['offset_loop']
+    assert 'load volatile i64, ptr @address_stride' in bodies['offset_loop']
     assert bodies['barrier_chain'].count('asm sideeffect') == 2
 
     # Some optimized whole-image loads have no source location. Introducing a
@@ -166,7 +192,7 @@ def main():
         for line in source_ir.splitlines()) + '\n')
     untyped = json.loads(run('missing-global-descriptions', [*lower,
         a.out / 'no-global-descriptions.ll', '-o', a.out / 'untyped.bc']))
-    assert untyped['read_chain_loads'] == 31, untyped
+    assert untyped['read_chain_loads'] == 41, untyped
 
     env = {**os.environ, 'EBPFOS_TYPE_BTF': str((a.out / 'image.o').resolve())}
     run('contracts', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
@@ -231,6 +257,7 @@ def main():
         source_global_cell_loads_retained=True, global_descendant_reads_outlined=True,
         void_indirect_and_array_source_inputs=True, inner_type_tags_retained=True,
         numeric_pointer_field_conversions=True, integer_casts_masks_and_intrinsics=True,
+        full_width_read_only_address_offsets_and_joins=True,
         numeric_pointer_reinterpretation_stores_and_unknown_calls_excluded=True,
         writes_atomic_reads_escapes_and_annotations_excluded=True,
         source_signatures_retained=True, odr_reads_merged=True, idempotent=True, native_unchanged=True,

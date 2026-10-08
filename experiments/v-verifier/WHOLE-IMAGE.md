@@ -28,6 +28,20 @@
 | Outline closed read graphs from void, indirect and array inputs; describe read-only indirect/array arguments as zero-extent memory | Pending WK's next full run | Generic volatile/indirect/indexed-array control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all three readers independently accepted. Previous compiler rejects the unknown BTF pointee size |
 | Check read-only enclosing-record views beyond the declared member through ordinary global readers; retain source address choices and linking types | Pending WK's next full run | Original core `ns_cmp`: 4,096 cases in separate native/eBPF KVM boots, zero differences; all three results exercised; root and reader independently accepted. Previous compiler rejects the negative member access |
 | Read pointer fields used only as boxed integers through checked integer readers; retain source casts, masks and volatility | Pending WK's next full run | Original core `mp_irqdomain_ioapic_idx`: 4,096 cases in separate native/eBPF KVM boots, zero differences, 60 results; root and reader independently accepted. Previous compiler reproduces WK's non-scalar return rejection |
+| Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
+
+Read-address raw: `results/v-read-addresses-20261008.tar.gz`
+(`host/`, `differential/`, `baseline/`, `diagnostics/`, `whole-image*.log`,
+`core-*.log`, `srcu*.ll.gz`, `srcu.o`, `rule-checks.json`,
+`wk-observation.json`, `program.o`, `source-abi.cpp`, `source-abi.log`,
+`compiler-rule.patch`, `*-types.cpp`, `product-subprograms.cpp`,
+`build-*.log`, `extract*.log`, `extract-commands.json`, `*.log`).
+Whole-image LLVM verification outlines 4,093 reads versus 3,964, not
+admissions. Original core `srcu_readers_active` now emits BPF with five
+checked reads and its source linking signature retained; execution is untested.
+Masks used as addresses, narrowing, writes, atomics, unknown calls and assembly
+remain excluded. The first exclusion-test failure and its corrected run are
+retained. Stock verifier rules and limits unchanged.
 
 Numeric-field raw: `results/v-numeric-fields-20261008.tar.gz`
 (`host/`, `differential/`, `baseline/`, `whole-image*.log`,
