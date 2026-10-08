@@ -144,14 +144,23 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
       [](uint64_t,uint64_t) {return false;},
       [&](CallBase &call,Use &use,int64_t offset)->Argument * {
         auto *callee=call.getCalledFunction();
-        if(offset || !call.isArgOperand(&use) || call.hasOperandBundles() || !callee ||
+        if(offset<0 || !call.isArgOperand(&use) || call.hasOperandBundles() || !callee ||
             callee->isDeclaration() || callee->isInterposable() || callee->isVarArg())return nullptr;
         unsigned index=call.getArgOperandNo(&use);if(index>=callee->arg_size())return nullptr;
         auto *formal=callee->getArg(index);
         // Exact source record identity and zero offset retain the same fields,
         // qualifiers and extent. Analyze every callee use in the same graph;
         // NULL guards, unknown calls, escapes and pointer fields still fail.
-        return writableSourceRecordType(*formal,scalarArgumentSource(*formal))==record ? formal : nullptr;
+        auto *source=scalarArgumentSource(*formal);
+        if(!offset && writableSourceRecordType(*formal,source)==record)return formal;
+        // A scalar member remains part of the caller's complete record. The
+        // real callee must independently have a closed one-scalar writer
+        // graph; its exact extent must fit mutable scalar storage here. Do
+        // not grant this view to pointer slots, bitfields, optional outputs,
+        // escapes, unresolved calls or accesses outside that scalar object.
+        uint64_t extent=writableScalarExtent(*formal,source);
+        return extent && scalarSourceSpan(record,uint64_t(offset),extent) &&
+            writableScalarArgument(*formal,source) ? formal : nullptr;
       });
 }
 inline unsigned markRecordWriterContracts(llvm::Module &module) {

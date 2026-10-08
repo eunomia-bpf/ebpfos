@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Carry complete writable record contracts through closed scalar-member calls; preserve non-null member addresses at calls | Pending next WK full run; seven source parameters gain the writer profile. Core `event_trigger_parse_num` has identical code with a writable output-record contract; its previous WK check stops at a callee prototype | Generic record/scalar-call control: 4,096 paired KVM cases, zero differences across six words; 2,048 writing and 2,048 unchanged paths, 320 wrapping updates. Wrapper independently accepted; previous compiler refuses its missing non-null contract |
 | Describe integer bitfield storage units as required writable bytes; retain masks, access widths and source layouts | Pending next WK full run; twelve source parameters satisfy the writer profile. Core `ptrace_fill_bp_fields` changes from nullable untrusted memory to a non-null writable object with identical code | Generic bitfield-output control: 4,096 paired KVM cases, zero differences across six words; 2,048 conditional writes and 2,048 unchanged high-field paths. Previous compiler rejects nullable storage |
 | Describe fixed scalar/void output buffers by their required writable byte extent; retain source pointer types and instructions | Pending next WK full run; +10 parameter descriptions, not admissions. Core `get_avenrun` keeps identical code with a 24-byte output contract | Generic array-output control: 4,096 paired KVM cases, zero differences across six words; 2,048 conditional writes and 2,048 unchanged paths. Previous compiler rejects nullable output memory |
 | Preserve scalar-record write contracts through closed calls and whole-image extraction; keep source record identity, offsets and calls | Pending next WK full run; +8 parameter descriptions, not admissions. WK currently rejects `radix_tree_iter_tag_clear` for nullable memory; core accounting/signal targets remain compilation-blocked | Generic record-output control: 4,096 paired KVM cases, zero differences across six words; 2,048 write and 2,048 unchanged paths, including 320 wrapping additions. Both record globals independently accepted; previous compiler refuses the wrapper’s missing non-null contract |
@@ -41,6 +42,13 @@
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
 
 
+
+Scalar-member raw: `results/v-scalar-member-calls-20261008.tar.gz`
+(`host-final/`, `record-regression/`, `byte-regression/`, `differential/`,
+`differential-coverage.json`, `core-*`, `whole-*.log`, `baseline-*.log`,
+`wk-observation.json`, compiler snapshots/patch, `initial-static-check-failure/`).
+Whole-image LLVM verification passed; tag counts are unchanged and do not
+measure contract strength. Original core admission/execution remain unmeasured.
 
 Bitfield-storage raw: `results/v-type-writer-spans-20261008.tar.gz`
 (`host-*`, `record-regression-current/`, `differential*/`, `baseline/`, `core-*`, `whole-*.log`,

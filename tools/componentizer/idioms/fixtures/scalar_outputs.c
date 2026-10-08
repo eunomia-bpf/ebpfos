@@ -74,8 +74,30 @@ __attribute__((noinline)) word v_bitfield_outputs(struct bitfields *p,word n,wor
     return p->low|((word)p->high<<3)|((word)p->middle<<8)|((word)p->tail<<16);
 }
 
+__attribute__((noinline)) unsigned int v_scalar_member_update(unsigned int *p,word n)
+{
+    if(n&1)
+        *p+=(unsigned int)n;
+    return *p;
+}
+
+__attribute__((noinline)) word v_record_scalar_members(struct scalar_record *p,word n,word value)
+{
+    word count=v_scalar_member_update(&p->count,n);
+    word written=v_scalar_conditional(&p->value,n,value);
+    return count^p->value^written;
+}
+
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+    if (input[0]&1024) {
+        word n=input[0],old_count=(unsigned int)input[1],old_value=input[2];
+        record.count=old_count;record.value=old_value;
+        word result=v_record_scalar_members(&record,n,input[4]);
+        input[0]=result;input[1]=record.count;input[2]=record.value;
+        input[3]=old_count;input[4]=old_value;input[5]=n&1;
+        return 0;
+    }
     if (input[0]&512) {
         word n=input[0],old=input[1],value=input[2];
         flags.low=old;flags.high=old>>3;

@@ -14,6 +14,16 @@ remain rejected rather than receiving a runtime guard or invented storage.
 This ABI also requires the object on paths that perform no write: a source-valid
 NULL call on such a path is outside this compiled interface and is rejected.
 
+The same contract follows a scalar member passed to a defined, non-interposable
+writer. The compiler checks the callee's complete scalar access graph and
+requires its exact extent to fit mutable scalar storage in the enclosing
+source record. Pointer slots, padding, const or tagged fields and optional
+outputs grant no such view. Preparation retains the required record extent
+when extraction removes callee bodies. The static call check follows constant
+in-bounds member addresses within an incoming non-null object's declared
+extent; the stock verifier still checks the actual callee range. Source
+signatures, calls, instructions and LLVM null-pointer semantics remain.
+
 ## Linear FIFO tail outputs: pilot design
 
 Link the original `__kfifo_out_linear` and `__kfifo_out_linear_r` exports
