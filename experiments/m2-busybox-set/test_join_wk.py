@@ -16,6 +16,23 @@ def node(name, callees='', indirect=0):
 
 
 class JoinTests(unittest.TestCase):
+    def test_named_body_success_survives_a_later_callee_failure(self):
+        caller=dict(row('caller'),rc=-13,own_body_verdict='admitted')
+        callee=dict(row('callee',False),own_body_verdict='rejected')
+        result=measure([caller,callee],[node('caller','callee'),node('callee')],
+                       dict(denominator=2,measured=2,diagnostic=False,
+                            closure_complete=0,measurement='per-subprogram',
+                            attribution_delta=dict(admitted=1,closure_complete=0)),set())
+        self.assertEqual(result['admitted'],1)
+        self.assertEqual(result['closure_complete'],0)
+        self.assertIn('Stock own-body admitted',status(result,Path('/recorded')))
+        self.assertIn('No compiler gain.',status(result,Path('/recorded')))
+
+    def test_a_stopped_body_is_not_named_body_admission(self):
+        stopped=dict(row('caller'),rc=-13,own_body_verdict='not_checked')
+        with self.assertRaisesRegex(ValueError,'named global-root verification'):
+            closure_complete([stopped],{'caller':node('caller')})
+
     def test_private_mutable_baseline_limitation_survives_join(self):
         for external in [False,True]:
             rows=[dict(row('leaf'),shared_state_external=external)]

@@ -21,8 +21,13 @@ def admitted_functions(rows):
         # WK's real hidden-root control loaded alongside another global without
         # independently verifying the named root. Program success alone is not
         # evidence for the image's per-function admission metric.
-        if row.get('global_root_verified') is not True or row.get('rc') != 0:
-            raise ValueError('admitted function lacks successful named global-root verification: '+row['function'])
+        body_checked = row.get('own_body_verdict') == 'admitted'
+        legacy_loaded = 'own_body_verdict' not in row and row.get('rc') == 0
+        # A later callee can reject BPF_PROG_LOAD after the stock verifier
+        # independently accepted this named global body. Keep that gradient
+        # separate from the conjunction over all callees below.
+        if row.get('global_root_verified') is not True or not (body_checked or legacy_loaded):
+            raise ValueError('admitted function lacks named global-root verification: '+row['function'])
         admitted.add(row['function'])
     return admitted
 
@@ -61,7 +66,8 @@ def measure(rows, inventory, summary, core_names, auxiliary=(), image_names=None
     complete = all_complete & set(names)
     image_names = set(names) if image_names is None else image_names
     failures = Counter((r['compiler_stage'] if not r['compiled'] else r['verification'],
-                        '' if not r['compiled'] else r.get('verifier_class', ''))
+                        r.get('compiler_cause', '').removeprefix(r['compiler_stage']+': ')
+                        if not r['compiled'] else r.get('verifier_class', ''))
                        for r in rows if not r['admitted'])
     return {'full_batch': full, 'denominator': summary['denominator'], 'measured': len(rows),
             'compiled': len(compiled & set(names)), 'admitted': len(admitted & set(names)),
@@ -87,7 +93,9 @@ def measure(rows, inventory, summary, core_names, auxiliary=(), image_names=None
                      'closure_complete': len(core_names & all_complete),
                      'unmeasured': sorted(core_names - set(all_names))},
             'unmeasured_graph_nodes': len(set(graph)-set(all_names)),
-            'wk_delta': summary.get('delta'), 'previous': summary.get('previous')}
+            'wk_delta': summary.get('delta'), 'previous': summary.get('previous'),
+            'measurement': summary.get('measurement', 'whole-load'),
+            'attribution_delta': summary.get('attribution_delta')}
 
 
 def json_gz(path):
@@ -149,9 +157,17 @@ def status(result, run):
     if comparison and comparison['shared_state_visibility_changed']:
         state_limitation = ('Current run preserves shared-state visibility; the prior private-global baseline '
                             'and multiple compiler changes prevent per-rule attribution.\n')
+    admission_label = 'Stock own-body admitted' if result['measurement'] == 'per-subprogram' else 'WK stock-admitted'
+    metric_label = 'Own-body admitted' if result['measurement'] == 'per-subprogram' else 'Stock-admitted'
+    change_row = f'| Whole-batch change | {delta} | Owner\'s representative native/BPF KVM test required |'
+    if result.get('attribution_delta'):
+        correction = result['attribution_delta']
+        change_row = (f"| Saved-log attribution correction | {correction['admitted']:+d} recorded bodies; "
+                      f"{correction['closure_complete']:+d} closures. No compiler gain. "
+                      "| Saved stock named-body checks; no new execution |")
     return f'''# BusyBox kernel: whole-image measurement
 
-**WK stock-admitted {result['admitted']:,}/{n:,} ({100*result['admitted']/n:.2f}%);
+**{admission_label} {result['admitted']:,}/{n:,} ({100*result['admitted']/n:.2f}%);
 closure-complete {result['closure_complete']:,}/{n:,} ({100*result['closure_complete']/n:.2f}%)
 over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
 {state_limitation}
@@ -159,7 +175,7 @@ over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
 | Metric | Current full batch |
 | --- | ---: |
 | Original IR functions measured / compiled | {result['measured']:,} / {result['compiled']:,} |
-| Stock-admitted / closure-complete | {result['admitted']} / {result['closure_complete']} |
+| {metric_label} / closure-complete | {result['admitted']} / {result['closure_complete']} |
 | Auxiliary measured / compiled / admitted | {a['measured']} / {a['compiled']} / {a['admitted']} |
 | Common-core measured / compiled / admitted / closure-complete (of {c['total']}) | {c['measured']} / {c['compiled']} / {c['admitted']} / {c['closure_complete']} |
 
@@ -180,7 +196,8 @@ The changed persistent ELF is not recounted.
 
 Stock loads need compiled callee bodies. Link/libbpf failures are separate from
 stock rejections; class names are diagnostic clusters, not idiom proofs.
-Admission requires successful named global-root prototype verification.
+Admission requires named global-root prototype verification. A body can pass
+before a later callee rejects its load; unchecked bodies add no admission.
 No load-test entry is executed; source execution equivalence remains untested.
 
 ## Core and closure join
@@ -193,7 +210,7 @@ WK/M2 closure count agreement: {agreement}. Historical fixtures add no coverage.
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
-| Whole-batch change | {delta} | Owner's representative native/BPF KVM test required |
+{change_row}
 
 {recovery}Raw WK rows/graph/KVM logs:`{raw}`; M2 join:`{result.get('join_archive', 'results/m2-wk-join-20261007.tar.gz')}`.
 Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run {raw} --out {output}{recovery_option} --publish`.
