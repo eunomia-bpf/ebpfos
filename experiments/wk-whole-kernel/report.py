@@ -359,6 +359,8 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         'Real callee bodies remain global, except compiler-kept static helpers checked in caller context. '
         'Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. '
         'Test entries are never executed.\n\n')
+    if summary['measurement_protocol']['verifier_log_level'] == 1:
+        header += 'Stock log level 1 discards earlier successful checks; missing named verdicts remain unmeasured.\n\n'
     if summary['statuses'].get('not_checked') and any(c['cause'].startswith('btf_name_ambiguous') for c in clusters):
         header += 'Legacy BTF source names can collide between distinct IR bodies; ambiguous saved verdicts are withheld. The active run uses distinct measurement names.\n\n'
     header += '| Normalized cause | Functions | Owner | Largest M2 candidate set (breakdown only) | Three examples |\n|---|---:|---|---|---|\n'

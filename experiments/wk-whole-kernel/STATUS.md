@@ -8,6 +8,8 @@ This run also repairs measurement: Distinct BTF function names resolve the obser
 
 Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
+Stock log level 1 discards earlier successful checks; missing named verdicts remain unmeasured.
+
 | Normalized cause | Functions | Owner | Largest M2 candidate set (breakdown only) | Three examples |
 |---|---:|---|---|---|
 | dependency not compiled | 8312 | P/U/V/SC (callees) | possible write: 1536 | `HUF_decompress1X1_DCtx_wksp`, `HUF_decompress1X2_DCtx_wksp`, `HUF_decompress1X_DCtx_wksp` |
