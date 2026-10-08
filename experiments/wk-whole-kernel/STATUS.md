@@ -8,8 +8,9 @@ Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own
 
 | Normalized cause | Functions | Owner | Largest M2 candidate set (breakdown only) | Three examples |
 |---|---:|---|---|---|
-| unresolved_symbol: callee bodies or call bindings unavailable for this load | 9628 | SC | possible write: 1527 | `FSE_readNCount`, `IO_APIC_get_PCI_irq_vector`, `MP_bus_info` |
+| dependency not compiled | 8536 | P/U/V (callees) | possible write: 1498 | `FSE_readNCount`, `IO_APIC_get_PCI_irq_vector`, `MP_bus_info` |
 | codegen: x86 inline assembly reached BPF backend (invalid register/token name: 3606, flag constraint {@cc..}: 1085, register constraint {ax}: 370, register constraint {cx}: 201, invalid operand: 157, register constraint q: 47) | 5481 | P | field write, possible write, unknown effects…: 288 | `BUG_func`, `ZSTD_initDCtx_internal`, `___d_drop` |
+| unresolved_symbol: callee bodies or call bindings unavailable for this load | 1092 | SC | indirect call, unknown loop bound, pointer walk: 303 | `ZSTD_DCtx_refDDict`, `ZSTD_DCtx_selectFrameDDict`, `ZSTD_decodeFrameHeader` |
 | codegen: unsupported argument ABI | 1086 | V | possible write: 256 | `FSE_buildDTable_wksp`, `HUF_decompress1X1_DCtx_wksp`, `HUF_decompress1X2_DCtx_wksp` |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 617 | V | none: 475 | `LZ4_decompress_fast_extDict`, `ZSTD_DDictHashSet_emplaceDDict`, `ZSTD_checkContinuity` |
 | pointer_provenance: # invalid mem access 'mem_or_null' | 542 | V | none: 231 | `FSE_initDState`, `HUF_fillDTableX2ForWeight`, `LZ4_decompress_fast_continue` |
@@ -27,7 +28,6 @@ Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own
 | codegen: only small returns supported | 39 | V | field write, list or tree, lock acquire…: 7 | `__arg_track_join`, `__simple_recursive_removal`, `__simple_unlink` |
 | codegen: unsupported dynamic stack allocation | 36 | U | free, possible write, per CPU: 12 | `HUF_readDTableX1_wksp`, `HUF_readDTableX2_wksp`, `__bpf_core_types_match` |
 | codegen: aggregate returns are not supported | 35 | V | none: 26 | `ZSTD_dParam_getBounds`, `arg_merge_offsets`, `build_open_how` |
-| global_linkage: load succeeded without independent global-root prototype verification | 26 | V | none: 15 | `amd_branches_is_visible`, `amd_get_event_constraints_f17h`, `amd_get_event_constraints_f19h` |
 
 Blocking callees ranked by compiled functions blocked (overlapping sets): `native_sched_clock` 8218 (not compiled, P); `sched_clock` 8207 (not compiled, P); `bpf_trace_run1` 8037 (not compiled, P); `bpf_trace_run2` 8036 (not compiled, P); `bpf_trace_run3` 8027 (not compiled, P).
 

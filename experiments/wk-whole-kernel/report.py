@@ -85,6 +85,7 @@ def complete_functions(rows, graph):
 
 def cause(row):
     if not row['compiled'] and row.get('compiler_cause'): return row['compiler_cause']
+    if row.get('dependency_status') == 'dependency not compiled': return 'dependency not compiled'
     stage = row['compiler_stage'] if not row['compiled'] else row.get('verifier_class', row['verification'])
     text = row.get('compiler_message', '') if not row['compiled'] else row.get('verifier_message', '')
     if stage == 'load_entry':
@@ -174,6 +175,8 @@ def dependency_rank(rows, graph):
     by_name = {r['function']:r for r in rows}
     groups = defaultdict(set)
     for row in rows:
+        row.pop('dependency_status', None)
+        row.pop('uncompiled_callees', None)
         if not row['compiled'] or row['admitted']: continue
         symbols = re.findall(r"(?:find BTF for extern|bad call relo against|undefined symbol|resolve extern) '([^']+)'",
                              row.get('load_verifier_message', row.get('verifier_message', '')))
@@ -185,7 +188,16 @@ def dependency_rank(rows, graph):
             members, external, _ = reachable(row['function'], graph)
             blockers = sorted(n for n in members if n in by_name and not by_name[n]['compiled']) + sorted(external)
             row['blocking_callees'] = blockers
-        for callee in blockers: groups[callee].add(row['function'])
+        missing = sorted(n for n in blockers if n in by_name and not by_name[n]['compiled'])
+        row['uncompiled_callees'] = missing
+        # Keep the real load error and the absence of an own-body verdict. A
+        # missing graph member is not itself a rejection of the caller body.
+        stage = row.get('load_verifier_class') or row.get('verifier_class')
+        if missing and row.get('own_body_verdict', 'not_checked') == 'not_checked' and stage == 'unresolved_symbol':
+            row['dependency_status'] = 'dependency not compiled'
+        for callee in blockers:
+            if callee not in by_name or not by_name[callee]['compiled']:
+                groups[callee].add(row['function'])
         for symbol in symbols:
             if symbol not in by_name or not by_name[symbol]['compiled']: groups[symbol].add(row['function'])
     return [dict(callee=name, functions=len(callers), examples=sorted(callers)[:3],
@@ -224,10 +236,15 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         row['own_body_admitted'] = row['admitted']
         if not row['admitted']: groups[cause(row)].append(row)
     clusters = []
+    callee_lanes = {r['function']:owner(r.get('compiler_cause',''),[]) for r in [*rows,*auxiliary] if not r['compiled']}
     for normalized, members in sorted(groups.items(), key=lambda pair:(-len(pair[1]),pair[0])):
         breakdown = Counter(tuple(r['idiom_candidates']) for r in members)
         diagnostics = Counter(r.get('compiler_diagnostic',r.get('verifier_message','')) for r in members)
-        clusters.append(dict(cause=normalized, functions=len(members), owner=owner(normalized,[]),
+        lane = owner(normalized,[])
+        if normalized == 'dependency not compiled':
+            lanes = {callee_lanes[n] for r in members for n in r['uncompiled_callees']}
+            lane = '/'.join(n for n in ['P','U','V','SC'] if n in lanes)+' (callees)'
+        clusters.append(dict(cause=normalized, functions=len(members), owner=lane,
             examples=sorted(r['function'] for r in members)[:3],
             idiom_breakdown=[dict(idioms=list(i),functions=n) for i,n in breakdown.most_common()],
             diagnostic_breakdown=[dict(message=m,functions=n) for m,n in diagnostics.most_common()]))

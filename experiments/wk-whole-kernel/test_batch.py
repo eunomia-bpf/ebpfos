@@ -101,6 +101,7 @@ processed 12 insns (limit 1000000)
 
     def test_named_uncompiled_callee_ranking(self):
         rows = [dict(function=n,compiled=True,admitted=False,blocking_callees=['bad'],
+                     verifier_class='unresolved_symbol',verification='libbpf_failure',
                      load_verifier_message="libbpf: failed to find BTF for extern 'bad'") for n in ['a','b']]
         rows += [dict(function='bad',compiled=False,admitted=False,compiler_cause='codegen: unimplemented opcode')]
         ranked = dependency_rank(rows,{})
@@ -108,6 +109,20 @@ processed 12 insns (limit 1000000)
         self.assertEqual(ranked[0]['functions'],2)
         self.assertEqual(ranked[0]['owner'],'U')
         self.assertEqual(rows[0]['unresolved_load_symbols'],['bad'])
+        self.assertEqual(rows[0]['uncompiled_callees'],['bad'])
+        self.assertEqual(cause(rows[0]),'dependency not compiled')
+        # The missing ELF symbol can be a compiled function omitted because its
+        # real closure cannot be loaded. Name the uncompiled graph member.
+        rows[0]['load_verifier_message']="libbpf: failed to find BTF for extern 'b'"
+        ranked = dependency_rank(rows,{})
+        self.assertEqual([r['callee'] for r in ranked],['bad'])
+        self.assertEqual(rows[0]['unresolved_load_symbols'],['b'])
+        rows[0]['own_body_verdict']='rejected'
+        rows[0]['verifier_class']='pointer_provenance'
+        rows[0]['verifier_message']='R1 invalid mem access scalar'
+        dependency_rank(rows,{})
+        self.assertNotIn('dependency_status',rows[0])
+        self.assertTrue(cause(rows[0]).startswith('pointer_provenance:'))
 
     def test_retention_keeps_two_full_raw_runs_and_active_units(self):
         with tempfile.TemporaryDirectory() as tmp:
