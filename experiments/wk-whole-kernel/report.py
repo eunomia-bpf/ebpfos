@@ -145,7 +145,18 @@ def compiler_cause(row, text):
             return stage+': x86 inline assembly reached BPF backend', label
     if 'Cannot select' in text:
         return stage+': unsupported LLVM opcode', 'Cannot select'
-    return cause(row), row.get('compiler_message', '')
+    diagnostic = next((line.strip() for line in text.splitlines()
+                       if re.search(r'LLVM ERROR:|error:|BATCH_TIMEOUT', line)), text.strip())
+    if 'stack limit is exceeded' in diagnostic:
+        return stage+': BPF stack limit exceeded', 'BPF stack limit exceeded'
+    if re.search(r'too many arg(?:ument)?s|stack arguments are not supported', diagnostic):
+        return stage+': unsupported argument ABI', 'too many arguments or unsupported stack arguments'
+    # Source path, function and LLVM signature are diagnostic context, not a
+    # distinct failure cause. Keep the complete log; normalize the final reason.
+    if 'in function ' in diagnostic: diagnostic = diagnostic.rsplit(': ',1)[-1]
+    normalized = dict(row, compiler_message=diagnostic)
+    normalized.pop('compiler_cause',None)
+    return cause(normalized), diagnostic
 
 
 def enrich_compiler_failures(run, rows):

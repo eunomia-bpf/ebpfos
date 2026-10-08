@@ -89,6 +89,15 @@ processed 12 insns (limit 1000000)
                  load_verifier_class='unresolved_indirect_call',load_verifier_message='unknown opcode 8d')
         self.assertEqual(cause(row),'unresolved_indirect_call: CALLX opcode 8d')
         self.assertEqual(owner(cause(row),[]),'SC')
+        row=dict(compiled=False,compiler_stage='codegen')
+        for name in ['parse_early_options','parse_early_param']:
+            text='error: kernel-src/init/main.c:738:2: in function '+name+' void (ptr): 0x123: i64 = GlobalAddress<ptr @__ebpfos_callback_0> 0, kernel-src/init/main.c:738:2 too many arguments'
+            normalized,_=compiler_cause(row,text)
+            self.assertEqual(normalized,'codegen: unsupported argument ABI')
+            self.assertEqual(owner(normalized,[]),'V')
+        normalized,_=compiler_cause(row,'error: kernel-src/lib/string_helpers.c:989:9: in function initcall_blacklisted i1 (ptr): Looks like the BPF stack limit is exceeded.')
+        self.assertEqual(normalized,'codegen: BPF stack limit exceeded')
+        self.assertEqual(owner(normalized,[]),'U')
 
     def test_named_uncompiled_callee_ranking(self):
         rows = [dict(function=n,compiled=True,admitted=False,blocking_callees=['bad'],
