@@ -74,8 +74,8 @@ def main():
             a.out/(name+'-memory.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('clear','conditional','slot_array','nested_clear','pointer_portion')
-    excluded=('nonzero','dynamic','partial','crossed','padding','owned_fields','tagged_null','const_fields',
+    accepted=('clear','conditional','slot_array','nested_clear','pointer_portion','padding')
+    excluded=('nonzero','dynamic','partial','crossed','owned_fields','tagged_null','const_fields',
               'const_slot','const_null','pointer_union','pointer_copy','outside','nullable','empty')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name

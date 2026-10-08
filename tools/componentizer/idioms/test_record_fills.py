@@ -34,6 +34,10 @@ void qualified_padding(struct qualified *p) { __builtin_memset(p,0,sizeof(*p)); 
 void floating_padding(struct floating *p) { __builtin_memset(p,0,sizeof(*p)); }
 void bitfield_padding(struct bitfield *p) { __builtin_memset(p,0,sizeof(*p)); }
 void mixed_padding(struct mixed_padding *p) { __builtin_memset((char *)p+1,0,7); }
+void mixed_prefix(struct mixed_padding *p) { __builtin_memset(p,0x5a,8); }
+void mixed_zero(struct mixed_padding *p) { __builtin_memset(p,0,sizeof(*p)); }
+void partial_pointer(struct mixed_padding *p) { __builtin_memset((char *)p+1,0,8); }
+void mixed_pointer_bits(struct mixed_padding *p) { __builtin_memset(p,0x5a,sizeof(*p)); }
 void owned_fields(struct owned *p) { __builtin_memset(p,0,sizeof(*p)); }
 void const_fields(const struct record *p) { __builtin_memset((void *)p,0,sizeof(*p)); }
 void outside(struct record *p) { __builtin_memset(&p->words[4],0,32); }
@@ -71,9 +75,9 @@ def main():
             a.out/(name+'-memory.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('clear','conditional','portion','nonzero','padding','nested_padding','array_padding','union_padding')
+    accepted=('clear','conditional','portion','nonzero','padding','nested_padding','array_padding','union_padding','mixed_padding','mixed_prefix','mixed_zero')
     excluded=('dynamic','pointer_bits','owned_fields','const_fields','outside','nullable','empty',
-              'qualified_padding','floating_padding','bitfield_padding','mixed_padding')
+              'qualified_padding','floating_padding','bitfield_padding','partial_pointer','mixed_pointer_bits')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
     before=sections((a.out/'source.o').read_bytes())[1]

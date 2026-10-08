@@ -61,7 +61,24 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
     if(size && !(size%8) && offset>=start && offset-start<size/8 &&
         bytes<=size/8-(offset-start) && scalarSourceSpan(member->getBaseType(),offset-start,bytes))return true;
   }
-  return false; // Mixed-record padding and pointer representations grant none.
+  // A gap in a complete source struct is numeric padding. Check every
+  // intersected member independently: padding cannot grant access to a
+  // pointer representation, qualified storage or an unknown/overlapping view.
+  uint64_t begin=offset*8,end=begin+bytes*8;
+  for(DINode *node:record->getElements()) {
+    auto *member=dyn_cast<DIDerivedType>(node);
+    if(!member || member->getTag()!=dwarf::DW_TAG_member)return false;
+    if(member->isStaticMember())continue;
+    uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
+    auto *base=mutableStorageType(member->getBaseType());
+    if(member->isBitField() || !base || !size || base->getSizeInBits()!=size ||
+        start>bits || size>bits-start)return false;
+    if(start>=end || begin>=start+size)continue;
+    if(!member->getAnnotations().empty() || start%8 || size%8)return false;
+    uint64_t first=std::max(begin,start),last=std::min(end,start+size);
+    if(!scalarSourceSpan(member->getBaseType(),(first-start)/8,(last-first)/8))return false;
+  }
+  return true;
 }
 // C bitfield reads and masked writes address their integer storage unit. The
 // source metadata records that unit separately from the field's bit width.

@@ -77,8 +77,8 @@ def main():
             a.out/(name+'-memory.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('head_link','volatile_link','scalar_target','nested_link','conditional','forwarded')
-    excluded=('other_argument','external','stack_escape','one_past','outside','padding_target','partial_slot','tagged_slot','const_slot','const_record','atomic_link','integer_address','union_slot','nullable','dereference','escape','release','source_only','forward_offset')
+    accepted=('head_link','volatile_link','scalar_target','nested_link','conditional','forwarded','padding_target')
+    excluded=('other_argument','external','stack_escape','one_past','outside','partial_slot','tagged_slot','const_slot','const_record','atomic_link','integer_address','union_slot','nullable','dereference','escape','release','source_only','forward_offset')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
     before=sections((a.out/'source.o').read_bytes())[1]

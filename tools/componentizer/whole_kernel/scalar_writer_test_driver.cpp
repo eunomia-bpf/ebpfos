@@ -24,7 +24,7 @@ static cl::opt<std::string> Control("writer-control",cl::init("valid"));
 static cl::opt<unsigned> ObservationStart("observation-start",cl::init(0));
 static cl::opt<uint64_t> ScalarInputLimit("scalar-input-limit",cl::init(0));
 static cl::opt<bool> InstructionEffects("instruction-effects",cl::init(false));
-struct WriterField {int64_t offset;IntegerType *type;std::optional<int64_t> selfTarget=std::nullopt;};
+struct WriterField {int64_t offset;IntegerType *type;std::optional<int64_t> selfTarget=std::nullopt;bool zeroWrite=false;};
 class WriterReferences : public ValueMaterializer {
   Module &module;
   Function &original;
@@ -151,9 +151,18 @@ static std::optional<WriterView> writerView(Argument &argument) {
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
   SmallVector<std::pair<Value *,int64_t>,16> pending{{&argument,0}};
   DenseMap<Value *,int64_t> seen;
-  auto append=[](auto &fields,WriterField field) {
-    for(auto old:fields)if(old.offset==field.offset && old.type==field.type)
-      return old.selfTarget==field.selfTarget;
+  auto append=[](auto &fields,WriterField field,bool writing=false) {
+    for(auto &old:fields)if(old.offset==field.offset && old.type==field.type) {
+      if(old.selfTarget==field.selfTarget) {old.zeroWrite&=field.zeroWrite;return true;}
+      // A pointer observation has two possible source values: NULL or the
+      // same fixed within-record target. Reject arbitrary integer stores and
+      // different targets; a boolean identity comparison would hide those.
+      if(old.selfTarget && !field.selfTarget && (!writing || field.zeroWrite))return true;
+      if(field.selfTarget && !old.selfTarget && (!writing || old.zeroWrite)) {
+        old.selfTarget=field.selfTarget;old.zeroWrite=false;return true;
+      }
+      return false;
+    }
     fields.push_back(field);return true;
   };
   while(!pending.empty()) {
@@ -181,8 +190,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
           // Observe topology, not relocated address bits. The original root
           // and its pointer stores remain unchanged on both sides.
           WriterField field{to,IntegerType::get(argument.getContext(),layout.getPointerSizeInBits(0)),from};
-          for(auto old:view.fields)if(old.offset==to && old.selfTarget!=field.selfTarget)return std::nullopt;
-          if(!append(view.fields,field) || !append(view.writes,field))return std::nullopt;continue;
+          if(!append(view.fields,field) || !append(view.writes,field,true))return std::nullopt;continue;
         }
       }
       if(auto *memory=dyn_cast<MemIntrinsic>(user)) {
@@ -198,7 +206,10 @@ static std::optional<WriterView> writerView(Argument &argument) {
         for(uint64_t at=0;at<count;) {
           uint64_t width=count-at>=8 ? 8 : count-at>=4 ? 4 : count-at>=2 ? 2 : 1;
           WriterField field{offset+int64_t(at),IntegerType::get(argument.getContext(),width*8)};
-          if(!append(view.fields,field) || (write && !append(view.writes,field)))return std::nullopt;at+=width;
+          auto *fill=dyn_cast<MemSetInst>(memory);
+          auto *byte=fill ? dyn_cast<ConstantInt>(fill->getValue()) : nullptr;
+          field.zeroWrite=write && byte && byte->isZero();
+          if(!append(view.fields,field) || (write && !append(view.writes,field,true)))return std::nullopt;at+=width;
         }
         continue;
       }
@@ -230,9 +241,18 @@ static std::optional<WriterView> writerView(Argument &argument) {
           uint64_t(offset)>=view.bytes ||
           layout.getTypeStoreSize(integer).getFixedValue()>view.bytes-uint64_t(offset))return std::nullopt;
       WriterField field{offset,integer};
-      if(!append(view.fields,field) || (write && !append(view.writes,field)))return std::nullopt;
+      auto *store=dyn_cast<StoreInst>(user);
+      auto *constant=store ? dyn_cast<Constant>(store->getValueOperand()) : nullptr;
+      field.zeroWrite=write && constant && constant->isNullValue();
+      if(!append(view.fields,field) || (write && !append(view.writes,field,true)))return std::nullopt;
     }
   }
+  // A relocated link must not also be observed as overlapping raw bits.
+  for(auto field:view.fields)if(field.selfTarget)
+    for(auto other:view.fields)if(other.offset!=field.offset || other.type!=field.type) {
+      uint64_t width=layout.getTypeStoreSize(field.type),size=layout.getTypeStoreSize(other.type);
+      if(field.offset<other.offset+int64_t(size) && other.offset<field.offset+int64_t(width))return std::nullopt;
+    }
   // Use physical field order on both sides. LLVM user iteration order can
   // change during lowering and must not permute inputs and observations.
   auto physicalOrder=[](WriterField a,WriterField b) {
@@ -321,7 +341,11 @@ int main(int argc,char **argv) {
       auto *slot=b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,(arg.getArgNo()+1+i++)%5);
       auto *word=b.CreateAlignedLoad(b.getInt64Ty(),slot,Align(8));
       auto *address=b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)});
-      b.CreateAlignedStore(b.CreateZExtOrTrunc(word,field.type),address,Align(1));
+      // A path with no store must also stay in the NULL-or-fixed-link domain.
+      // Ordinary scalar observations still receive varying input words.
+      Value *initial=field.selfTarget ? ConstantInt::get(field.type,0) :
+          b.CreateZExtOrTrunc(word,field.type);
+      b.CreateAlignedStore(initial,address,Align(1));
     }
     for(auto field:view.fields)observations.push_back({
         b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)}),field.type,

@@ -32,6 +32,22 @@
 | Within-record pointer links in bounded writer contracts; no loaded-pointer or reference authority | **41 self stores in 14 additional whole-image interfaces**; 12 were WK store failures, including worker, wait-queue and RCU initialization | `rcu_cblist_init`: **1 → 1 compiled / 0 → 1 stock-admitted**. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs × three original views including tail-to-own-head identity, zero mismatches** |
 | Complete mutable scalar-only storage includes numeric padding in bounded writer proofs; original instructions stay intact | **Six additional whole-image interfaces**; three still stop at stores in WK `151701`, including scheduler `init_entity_runnable_average` | Representative **1 → 1 compiled / 0 → 1 stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs across all nine original views, zero mismatches** |
 | Forwarded writes to exact declared mutable record subobjects, including nested arrays; original caller and helper bodies stay intact | **Six additional whole-image interfaces**; four currently stop at nonnull call linking, two at unresolved dependencies | `acpi_decode_space` plus its real helper: baseline stops before verification → both global bodies admitted. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs covering all four written resource fields and return value, zero mismatches** |
+| Exact numeric byte spans include padding between known mutable source members; pointer slots remain separate | **Three additional whole-image interfaces**, all WK store failures: core `rcu_sync_init` and two trace-event initializers | Core representative **1 → 1 compiled / 0 → 1 stock-admitted** on the canonical image. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all six initialized chunks and both list-link identities, zero mismatches** |
+
+- Mixed-padding raw: `results/u-mixed-padding-20261008.tar.gz`; retained
+  summary: `results/u-mixed-padding-20261008/summary.json`. Original accesses,
+  clear, volatile links and layout stay intact. Member extents must match their
+  source types; intersected pointers, qualifiers, tags and unknown layouts
+  remain excluded. Zero fills retain the separate complete-pointer-slot proof.
+  The diagnostic starts observed link slots as NULL and accepts only NULL or one
+  fixed self-link per pointer output; arbitrary, differing-target and overlapping
+  writes are refused (4/5 controls, plus four host input-domain checks).
+  Final integration emits the identical canonical-stock-loaded object. The
+  canonical guest cannot execute test-run (`-524`); the existing NET=y image
+  supplies execution, with native Linux run separately. Wrong-name and unsupported
+  test-run attempts remain recorded. Initialization is tested, not RCU concurrency.
+  Latest full WK remains **13,750 / 2,255 / 2,095** (compiled/admitted/closure);
+  active `191144` predates this rule and has no new admission result yet.
 
 - Nested-writer raw: `results/u-nested-writers-20261008.tar.gz`; retained
   summary: `results/u-nested-writers-20261008/summary.json`. Exact source record
