@@ -45,6 +45,7 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  put(416,(value>>17)|(value<<47),8);
  unsigned low=(unsigned)value;put(424,(low>>31)|(low<<1),8);
  put(432,1UL|(value==0?4UL:0UL)|((long)value<0?8UL:0UL),8);put(440,value,8);
+ put(32,word(a+28,4),4);
  avx2_state(a,b,output,value,mode);
  avx2_shuffle(a,b,output);
  closure_answer.result=0;closure_answer.untouched=0;

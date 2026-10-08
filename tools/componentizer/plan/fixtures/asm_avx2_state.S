@@ -93,6 +93,11 @@ avx2_state:
  movq $0,%r10
 .Lflags_done:
  movq %r10,432(%rdx)
+ /* A four-byte displacement on the caller's aligned output must remain
+  * pointer arithmetic after LLVM optimization. The later byte shuffle
+  * overwrites bytes 0..31, leaving the last word of this store observable. */
+ vmovdqu (%rdi),%ymm0
+ vmovdqu %ymm0,4(%rdx)
  vzeroupper
  movq %rbp,%rsp
  popq %rbp
