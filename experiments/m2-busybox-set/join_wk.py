@@ -69,6 +69,7 @@ def measure(rows, inventory, summary, core_names, auxiliary=(), image_names=None
             'wk_closure_count_agrees': (summary['closure_complete'] == len(complete)
                                        if summary['closure_complete'] is not None else None),
             'recovered_collection': summary.get('recovered_collection'),
+            'shared_state_external': all(r.get('shared_state_external', False) for r in all_rows),
             'complete_functions': sorted(complete),
             'auxiliary': {'measured': len(auxiliary),
                           'compiled': sum(r['compiled'] for r in auxiliary),
@@ -131,11 +132,15 @@ def status(result, run):
                 if collection else '')
     recovery_option = ' --recover-saved' if collection else ''
     output = result.get('join_archive', 'results/m2-wk-join-20261007.tar.gz').removesuffix('.tar.gz')
+    state_limitation = ('' if result['shared_state_external'] else
+                        'Baseline limitation: isolated mutable globals could be folded during O2. '
+                        'Counts describe this compiler output; source-equivalent admission is not established.\n')
     return f'''# BusyBox kernel: whole-image measurement
 
 **WK stock-admitted {result['admitted']}/{n} ({100*result['admitted']/n:.2f}%);
 closure-complete {result['closure_complete']}/{n} ({100*result['closure_complete']/n:.2f}%)
 over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
+{state_limitation}
 
 | Metric | Current full batch |
 | --- | ---: |

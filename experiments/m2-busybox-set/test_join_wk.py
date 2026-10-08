@@ -16,6 +16,15 @@ def node(name, callees='', indirect=0):
 
 
 class JoinTests(unittest.TestCase):
+    def test_private_mutable_baseline_limitation_survives_join(self):
+        for external in [False,True]:
+            rows=[dict(row('leaf'),shared_state_external=external)]
+            result=measure(rows,[node('leaf')],
+                           dict(denominator=1,measured=1,diagnostic=False,closure_complete=1),set())
+            self.assertEqual(result['admitted'],1)
+            self.assertEqual(result['shared_state_external'],external)
+            self.assertEqual('Baseline limitation:' in status(result,Path('/recorded')),not external)
+
     def test_pending_stock_collection_cannot_be_published(self):
         result=measure([row('leaf')],[node('leaf')],
                        dict(denominator=1,measured=1,diagnostic=False,closure_complete=None,collection_complete=False),set())
