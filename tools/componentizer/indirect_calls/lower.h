@@ -612,6 +612,14 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         registerOwners.push_back(json::Object{{"function",function->getName()},
           {"reads",count[0]},{"writes",count[1]},{"volatile_reads",count[2]}});
       }
+      json::Array stackObjects;unsigned stackRejected=0;
+      for(auto &[local,type]:a.localStorage) {
+        if(!type){++stackRejected;continue;}
+        auto row=a.site(local);row["object"]=a.operand(local);row["type"]=type;
+        row["bytes"]=btf__resolve_size(a.btf.data,type);
+        row["contains_callbacks"]=analysis.containsCodeStorage(type);
+        stackObjects.push_back(std::move(row));
+      }
       json::Object writeEffects{{"private_data_writes",analysis.privateDataWrites},
         {"private_data_reads",analysis.privateDataReads},
         {"non_code_writes",analysis.nonCodeWrites},{"non_code_reads",analysis.nonCodeReads},
@@ -623,6 +631,8 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         {"register_state_writes",registerCounts[1]},
         {"register_state_volatile_reads",registerCounts[2]},
         {"register_state_owners",std::move(registerOwners)},
+        {"source_stack_objects",std::move(stackObjects)},
+        {"source_stack_rejected",stackRejected},
         {"source_data_owners",std::move(dataOwners)},
         {"mc_assembly_no_memory",analysis.assemblyNoMemory},
         {"mc_assembly_read_only",analysis.assemblyReadOnly},

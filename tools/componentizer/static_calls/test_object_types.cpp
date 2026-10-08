@@ -288,6 +288,69 @@ int main(int argc,char **argv) {
   auto &cleared=spans.fields.at({unsigned(container),1}).sources.back();
   if(!isa<ConstantPointerNull>(cleared.value) || cleared.destinationAddress!=codeAddress ||
      !spans.sourceValues(cleared,nullptr,nullptr).null)return 1;
+  // Complete stack declarations recover native storage independently of
+  // LLVM record names. No declaration grants a larger object or a callback
+  // prototype for bytes whose native storage does not contain that slot.
+  DIBuilder localDebug(*module);auto *localFile=localDebug.createFile("stack_storage","compiler");
+  localDebug.createCompileUnit(dwarf::DW_LANG_C,localFile,"compiler control",true,"",0);
+  auto *localScope=localDebug.createFunction(localFile,function->getName(),function->getName(),localFile,0,
+    localDebug.createSubroutineType(localDebug.getOrCreateTypeArray({nullptr,
+      localDebug.createBasicType("condition",1,dwarf::DW_ATE_boolean)})),0,DINode::FlagPrototyped,
+    DISubprogram::SPFlagDefinition|DISubprogram::SPFlagLocalToUnit);
+  function->setSubprogram(localScope);
+  auto *numberType=dyn_cast<DIType>(target->getSubprogram()->getType()->getTypeArray()[1]);
+  SmallVector<DIGlobalVariableExpression *> linkedDescriptions;linked->getDebugInfo(linkedDescriptions);
+  if(!numberType || linkedDescriptions.size()!=1)return 2;
+  auto *linkedType=linkedDescriptions.front()->getVariable()->getType();
+  auto declare=[&](AllocaInst *storage,DIType *type,DIExpression *expression) {
+    auto *variable=localDebug.createAutoVariable(localScope,storage->getName(),localFile,0,type);
+    localDebug.insertDeclare(storage,variable,expression,DILocation::get(context,0,0,localScope),exit->getTerminator());
+  };
+  auto *stackNumber=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"stack_number");
+  auto *stackFragment=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"stack_fragment");
+  auto *stackWrong=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"stack_wrong");
+  auto *stackMany=builder.CreateAlloca(builder.getInt64Ty(),builder.getInt64(2),"stack_many");
+  auto *stackDynamic=builder.CreateAlloca(builder.getInt64Ty(),unknownIndex,"stack_dynamic");
+  auto *stackErased=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"stack_erased");
+  auto *nativeRecord=cast<StructType>(linked->getValueType());
+  auto *literalRecord=StructType::get(context,nativeRecord->elements(),nativeRecord->isPacked());
+  auto *stackRecord=builder.CreateAlloca(literalRecord,nullptr,"stack_record");
+  auto *stackConflict=builder.CreateAlloca(literalRecord,nullptr,"stack_conflict");
+  auto *stackNamedConflict=builder.CreateAlloca(nativeRecord,nullptr,"stack_named_conflict");
+  auto *stackNamedFragment=builder.CreateAlloca(nativeRecord,nullptr,"stack_named_fragment");
+  declare(stackNumber,numberType,localDebug.createExpression());
+  declare(stackFragment,numberType,localDebug.createExpression({dwarf::DW_OP_LLVM_fragment,0,32}));
+  declare(stackWrong,linkedType,localDebug.createExpression());
+  declare(stackMany,numberType,localDebug.createExpression());
+  declare(stackDynamic,numberType,localDebug.createExpression());
+  declare(stackRecord,linkedType,localDebug.createExpression());
+  declare(stackConflict,linkedType,localDebug.createExpression());
+  declare(stackNamedConflict,linkedType,localDebug.createExpression());
+  declare(stackNamedFragment,linkedType,localDebug.createExpression({dwarf::DW_OP_LLVM_fragment,0,64}));
+  // Both nominal records have the same physical fields. They must not merge.
+  SmallVector<DIGlobalVariableExpression *> otherDescriptions;
+  module->getNamedGlobal("other_linked_object")->getDebugInfo(otherDescriptions);
+  if(otherDescriptions.size()!=1)return 2;
+  declare(stackConflict,otherDescriptions.front()->getVariable()->getType(),localDebug.createExpression());
+  declare(stackNamedConflict,otherDescriptions.front()->getVariable()->getType(),localDebug.createExpression());
+  localDebug.finalize();
+  Analysis stackSource(*module,argv[2],false);IndirectAnalysis stackEffects(stackSource);
+  if(!stackSource.objectType(stackNumber) || stackSource.objectType(stackRecord)!=stackSource.objectType(linked) ||
+     stackSource.objectType(stackFragment) || stackSource.objectType(stackWrong) ||
+     stackSource.objectType(stackMany) || stackSource.objectType(stackDynamic) ||
+     stackSource.objectType(stackErased) || stackSource.objectType(stackConflict) ||
+     stackSource.objectType(stackNamedConflict) ||
+     stackSource.objectType(stackNamedFragment)!=stackSource.objectType(linked))return 1;
+  if(!stackEffects.nonCodeSpan(stackNumber,8) || stackEffects.nonCodeSpan(stackNumber,9) ||
+     stackEffects.nonCodeSpan(stackNumber,8,1) || stackEffects.nonCodeSpan(stackNumber,1,-1) ||
+     stackEffects.nonCodeSpan(stackErased,8) || stackEffects.nonCodeSpan(stackFragment,8) ||
+     stackEffects.nonCodeSpan(stackConflict,8) || !stackEffects.nonCodeSpan(stackRecord,8) ||
+     stackEffects.nonCodeSpan(stackRecord,16))return 1;
+  auto *stackCode=builder.CreateStructGEP(literalRecord,stackRecord,1);
+  if(!stackEffects.residence(stackCode).first || stackEffects.nonCodeSpan(stackCode,8))return 1;
+  auto *conflictIndex=builder.CreateGEP(nativeRecord,stackNamedConflict,unknownIndex);
+  auto *conflictCode=builder.CreateStructGEP(nativeRecord,conflictIndex,1);
+  if(stackEffects.residence(conflictCode).first || stackEffects.nonCodeSpan(conflictCode,8))return 1;
   if(verifyModule(*module,&errs()))return 1;
   outs()<<"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass\n";
   outs()<<"Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass\n";
@@ -298,4 +361,5 @@ int main(int argc,char **argv) {
   outs()<<"MC memory operands retain callback reads/writes, actual widths and source identities; native data/per-CPU spans excluded without changing assembly: pass\n";
   outs()<<"Complete zeroed callback slots produce NULL; arrays/nested records resolved, partial/nonzero/unknown/erased/overrun clears leave no partial producer: pass\n";
   outs()<<"Named register reads/writes have no addressable callback effect; instructions and conservative LLVM attributes retained: pass\n";
+  outs()<<"Complete native stack declarations recover scalar and unnamed record storage; callbacks retained, fragments/size drift/multiple/dynamic/conflicting/erased objects refused: pass\n";
 }

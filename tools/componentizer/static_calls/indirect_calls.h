@@ -232,6 +232,7 @@ struct IndirectAnalysis {
     return record && dataSpan(root,uint64_t(low),uint64_t(high-low)+bytes);
   }
   bool nonCodeSpan(Value *address,uint64_t bytes,int64_t displacement=0) {
+    if(a.conflictingLocal(address))return false;
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
     unsigned root=a.objectType(base);
@@ -257,6 +258,15 @@ struct IndirectAnalysis {
         if(!native.isScalable() && size>0 && uint64_t(size)==native.getFixedValue())
           return offset>=0 && dataSpan(root,offset,bytes);
       }
+    if(auto *local=dyn_cast<AllocaInst>(base)) {
+      auto found=a.localStorage.find(local);
+      if(found!=a.localStorage.end() && found->second) {
+        auto native=a.m.getDataLayout().getTypeAllocSize(local->getAllocatedType());
+        auto size=btf__resolve_size(a.btf.data,root);
+        if(!native.isScalable() && size>0 && uint64_t(size)==native.getFixedValue())
+          return offset>=0 && dataSpan(root,offset,bytes);
+      }
+    }
     if(auto *gep=dyn_cast<GEPOperator>(address)) {
       APInt delta(a.m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
       root=a.storageType(gep->getSourceElementType());

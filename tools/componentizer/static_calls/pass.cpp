@@ -89,6 +89,8 @@ struct Analysis {
   std::unique_ptr<ImageTypes> sourceTypes;
   std::map<Value *,Flow> flows;
   DenseMap<GlobalVariable *,Address> sourceStorage;
+  DenseMap<AllocaInst *,unsigned> localStorage;
+  std::set<AllocaInst *> localConflicts;
   std::map<Value *,unsigned> objectAssumptions;
   std::set<Value *> objectTypePath;
   struct SourceView { Value *root; int64_t offset; unsigned record; };
@@ -114,6 +116,7 @@ struct Analysis {
     if(!btf.data)report_fatal_error(Twine(btf.error));
     ImageTypes storage(path,mod.getDataLayout());
     sourceStorageRoots(mod,storage,sourceStorage,true);
+    indexLocalStorage(storage);
     SmallVector<StringRef> metadataKinds;mod.getContext().getMDKindNames(metadataKinds);
     for(unsigned i=0;i<metadataKinds.size();++i) {
       if(metadataKinds[i]=="ebpfos.source.parameters")sourceParameterKind=i;
@@ -306,6 +309,45 @@ struct Analysis {
     }
     return 0;
   }
+  void indexLocalStorage(ImageTypes &types) {
+    // A debug declaration describes this allocation's contents, not a
+    // pointer cast or a register ABI. Require the whole native storage
+    // graph and LLVM allocation to agree. Fragments, variable/multiple
+    // objects and contradictory descriptions cannot supply an object type.
+    std::set<AllocaInst *> rejected;std::map<AllocaInst *,unsigned> matched;
+    for(auto &f:m)for(auto &i:instructions(f))if(auto *decl=dyn_cast<DbgDeclareInst>(&i)) {
+      if(decl->getNumVariableLocationOps()!=1)continue;
+      auto *address=decl->getAddress();
+      auto *local=address ? dyn_cast<AllocaInst>(address->stripPointerCasts()) : nullptr;
+      if(!local)continue;
+      auto *count=dyn_cast<ConstantInt>(local->getArraySize());
+      unsigned candidate=types.debugStorageRecord(decl->getVariable()->getType());
+      if(!candidate)candidate=types.fromDebug(decl->getVariable()->getType());
+      bool valid=decl->getExpression()->getNumElements()==0 && local->getAddressSpace()==0 &&
+        count && count->isOne() && candidate && matchesStorage(types,local->getAllocatedType(),candidate);
+      candidate=btf.strip(candidate);
+      if(!valid)rejected.insert(local);
+      else {
+        auto found=matched.find(local);
+        if(found!=matched.end() && found->second!=candidate) {
+          rejected.insert(local);localConflicts.insert(local);
+        }
+        matched[local]=candidate;
+      }
+      localStorage[local]=candidate;
+    }
+    for(auto *local:rejected)localStorage[local]=0;
+  }
+  bool conflictingLocal(Value *address) {
+    std::set<Value *> seen;
+    while(seen.insert(address).second) {
+      address=address->stripPointerCastsAndAliases();
+      if(auto *local=dyn_cast<AllocaInst>(address))return localConflicts.count(local);
+      auto *gep=dyn_cast<GEPOperator>(address);if(!gep)return false;
+      address=gep->getPointerOperand();
+    }
+    return false;
+  }
   int sourceParameter(Argument *arg) {
     auto *parent=arg->getParent();auto *p=btf.type(prototype(parent));
     if(!p || !btf_is_func_proto(p))return -1;
@@ -376,7 +418,11 @@ struct Analysis {
       auto id=variable(g);if(id)return btf.strip(btf.type(id)->type);
       auto source=sourceStorage.find(g);return source!=sourceStorage.end() ? btf.strip(source->second.object) : 0;
     }
-    if(auto *local=dyn_cast<AllocaInst>(v))return storageType(local->getAllocatedType());
+    if(auto *local=dyn_cast<AllocaInst>(v)) {
+      if(localConflicts.count(local))return 0;
+      auto found=localStorage.find(local);
+      return found!=localStorage.end() && found->second ? found->second : storageType(local->getAllocatedType());
+    }
     if(auto *a=dyn_cast<Argument>(v)) {auto id=prototype(a->getParent());auto *p=btf.type(id);
       int parameter=sourceParameter(a);
       if(parameter>=0) {
@@ -408,6 +454,7 @@ struct Analysis {
   }
   Field addressField(Value *address,unsigned depth=0) {
     if(depth>24)return {0,0};
+    if(conflictingLocal(address))return {0,0};
     int64_t offset=0;Value *base=GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout());
     unsigned id=objectType(base,depth+1);
     if(!id)if(auto *gep=dyn_cast<GEPOperator>(address)) {
