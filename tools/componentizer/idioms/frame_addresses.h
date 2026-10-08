@@ -34,7 +34,8 @@ inline unsigned lowerFrameAddresses(llvm::Module &module) {
     unsigned id = koperation_data::descriptorId(module, operation);
     if (!id) continue;
     IRBuilder<> builder(call); builder.SetCurrentDebugLocation(call->getDebugLoc());
-    Value *bits = koperation_data::emitKoperation(builder, id, id, {}, 64);
+    // Both emitted MOV instructions preserve the source direction flag.
+    Value *bits = koperation_data::emitKoperation(builder, id, id, {}, 64, true);
     call->replaceAllUsesWith(builder.CreateIntToPtr(bits, call->getType()));
     changedFunctions.insert(call->getFunction());
     call->eraseFromParent(); ++changed;
