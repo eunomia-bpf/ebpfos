@@ -23,6 +23,17 @@
 | Outline read-only pointer-chain loads into ordinary global BPF functions with stock untrusted-memory arguments; return loaded bits as integers | `srcu_batches_completed` admitted in WK `060838`; comparable total unavailable (different L1 guest image) | Original core `srcu_batches_completed`: 4,096 paired cases in separate native/eBPF KVM boots, zero differences; root and both generated readers independently accepted. Previous compiler rejects nullable memory |
 | Establish read-only pointer-chain contracts from address uses when volatile loads prevent LLVM attributes; preserve barriers | Pending WK's next full run | Generic volatile-link/full-barrier control: 4,096 paired cases in separate native/eBPF KVM boots, zero stored-result differences; both readers independently accepted. Previous compiler rejects nullable memory |
 | Give equality-only incomplete-record and callback arguments zero-extent stock BTF; preserve address values and source types | Pending WK's next full run | Generic address-identity control: 4,096 cases in separate native/eBPF KVM boots, zero differences; both comparison globals independently accepted. Previous compiler rejects the unknown pointee size |
+| Outline closed read graphs through pointers loaded from source globals; retain the global cell loads, guards and ordering | Pending WK's next full run | Generic global-table/nested-chain control: 4,096 cases in separate native/eBPF KVM boots, zero stored-result differences; both globals independently accepted. Previous compiler rejects a scalar memory access |
+
+Global-read raw: `results/v-global-read-roots-20261008.tar.gz`
+(`host/`, `differential/`, `baseline/`, `core/`, `whole-image.log`,
+`rule-checks.json`, `wk-observation.json`, `program.o`, `build-*.log`,
+`image-control.cpp`). Original core `trace_find_tgid` now emits one checked
+reader call; its volatile global cell load and acquire compiler barrier remain.
+This core result is compiler-only. Whole-image LLVM verification passed with
+424 additional reads outlined, not admissions. The KVM control exercises
+NULL roots, nested NULL links, variable indices and the source range guard.
+No pointer trust or extent is created; verifier rules and limits are unchanged.
 
 Address-equality raw: `results/v-address-equality-20261008.tar.gz`
 (`host/`, `memory/`, `records/`, `differential-called/`, `baseline-called/`,

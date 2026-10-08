@@ -15,6 +15,9 @@ untrusted pointers, preserving their actual addresses and logical source types.
 Comparisons grant no dereference authority; explicit contracts, encodings,
 ordering, calls and escapes are excluded. A generic address-identity control
 matches in 4,096 separate native/eBPF KVM pairs.
+The same closed read graphs now cover pointers loaded from source global
+cells, retaining their loads and ordering; a global-table/chain control also
+matches native in 4,096 KVM pairs.
 The whole-image admission delta is pending WK's next full run.
 
 M2's [source census](../../experiments/m2-busybox-set/IDIOMS.md) ranks direct

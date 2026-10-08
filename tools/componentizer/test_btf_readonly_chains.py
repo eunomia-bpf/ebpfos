@@ -41,6 +41,28 @@ word declared(const struct node *p __attribute__((btf_decl_tag("arg:ctx")))) { r
 word record_tag(const struct annotated *p) { return *p->next; }
 extern word unknown(const struct node *) __attribute__((pure));
 word unknown_call(const struct node *p) { return unknown(p->next); }
+const struct node *global_root;
+const struct node *volatile ordered_root;
+const word *word_root;
+word global_chain(void) { return global_root->next->value; }
+word global_volatile_chain(void) {
+    const struct node *p=ordered_root;
+    __asm__ volatile("" : : : "memory");
+    return *(const volatile word *)&p->next->value;
+}
+word global_word(word n) { return word_root[n & 15]; }
+void global_write(word n) { ((struct node *)global_root->next)->value=n; }
+void global_escape(void) { saved=global_root->next; }
+word global_unknown(void) { return unknown(global_root->next); }
+const struct node *atomic_root;
+word global_atomic(void) {
+    const struct node *p=__atomic_load_n(&atomic_root, __ATOMIC_RELAXED);
+    return p->next->value;
+}
+const struct node __attribute__((btf_type_tag("user"))) *tagged_root;
+word global_tagged(void) { return tagged_root->next->value; }
+const struct annotated *annotated_root;
+word global_annotated(void) { return *annotated_root->next; }
 '''
 
 
@@ -70,7 +92,7 @@ def main():
              '-passes=ebpfos-btf-read-chains,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'chains.bc']))
     repeat = json.loads(run('repeat', [*lower, a.out / 'chains.bc', '-o', a.out / 'repeat.bc']))
-    assert first['read_chain_loads'] == 16, first
+    assert first['read_chain_loads'] == 21, first
     assert repeat['read_chain_loads'] == 0, repeat
     assert (a.out / 'chains.bc').read_bytes() == (a.out / 'repeat.bc').read_bytes()
     ir = run('chains-ir', ['llvm-dis-18', a.out / 'chains.bc', '-o', '-'])
@@ -81,8 +103,16 @@ def main():
         assert '@__ebpfos_read_' in bodies[name], name
         assert not re.search(r'\bload\b', bodies[name]), name
     for name in ('address_result', 'encoded', 'atomic_read', 'write_chain', 'escape',
-                 'tagged', 'declared', 'record_tag', 'unknown_call'):
+                 'tagged', 'declared', 'record_tag', 'unknown_call',
+                 'global_write', 'global_escape', 'global_unknown', 'global_atomic',
+                 'global_tagged', 'global_annotated'):
         assert '@__ebpfos_read_' not in bodies[name], name
+    globals_lowered = ('global_chain', 'global_volatile_chain', 'global_word')
+    for name in globals_lowered:
+        assert '@__ebpfos_read_' in bodies[name], name
+        assert len(re.findall(r'\bload\b', bodies[name])) == 1, name  # The global cell stays.
+    assert 'load volatile ptr, ptr @ordered_root' in bodies['global_volatile_chain']
+    assert bodies['global_volatile_chain'].count('asm sideeffect') == 1
     assert 'load volatile i64, ptr' in bodies['__ebpfos_read_64_a8_volatile']
     assert re.search(r'load i64, ptr .*align 1', bodies['__ebpfos_read_64_a1'])
     for bits in (8, 16, 32):
@@ -103,6 +133,13 @@ def main():
     missing = json.loads(run('missing-locations', [*lower, a.out / 'no-load-locations.ll',
         '-o', a.out / 'located.bc']))
     assert missing['read_chain_loads'] == first['read_chain_loads']
+    # A global pointer without a source declaration is not a typed read root.
+    (a.out / 'no-global-descriptions.ll').write_text('\n'.join(
+        re.sub(r', !dbg !\d+', '', line) if line.startswith('@') else line
+        for line in source_ir.splitlines()) + '\n')
+    untyped = json.loads(run('missing-global-descriptions', [*lower,
+        a.out / 'no-global-descriptions.ll', '-o', a.out / 'untyped.bc']))
+    assert untyped['read_chain_loads'] == 16, untyped
 
     env = {**os.environ, 'EBPFOS_TYPE_BTF': str((a.out / 'image.o').resolve())}
     run('contracts', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
@@ -112,7 +149,7 @@ def main():
     # Atomic-read exclusion is an IR check; that unchanged negative control
     # uses an opcode the BPF backend does not implement.
     run('emitted-controls', ['opt-18', '-passes=internalize,globaldce',
-        '-internalize-public-api-list=' + ','.join((*lowered,
+        '-internalize-public-api-list=' + ','.join((*lowered, *globals_lowered,
             *[name for name in bodies if name.startswith('__ebpfos_read_')])),
         a.out / 'typed.bc', '-o', a.out / 'emitted.bc'])
     run('object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
@@ -157,6 +194,7 @@ def main():
     summary = dict(loads_outlined=first['read_chain_loads'], widths=[8, 16, 32, 64],
         volatile_and_alignment_preserved=True, barriers_preserved=True,
         no_readonly_attribute_required=True, global_untrusted_void_contracts=True,
+        source_global_cell_loads_retained=True, global_descendant_reads_outlined=True,
         writes_atomic_reads_escapes_encodings_and_annotations_excluded=True,
         source_signatures_retained=True, odr_reads_merged=True, idempotent=True, native_unchanged=True,
         stock_admission_claim=False)

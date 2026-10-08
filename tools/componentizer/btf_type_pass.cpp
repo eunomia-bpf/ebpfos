@@ -1248,9 +1248,9 @@ struct CallTypes : PassInfoMixin<CallTypes> {
 // Follow the complete read-only address graph, including loaded pointers.
 // Returns of addresses, writes, atomics, unknown calls and pointer encodings
 // exclude the graph. Integer results do not supply pointer authority.
-static bool chainReads(Argument &argument,SmallVectorImpl<LoadInst *> &reads) {
-  SmallVector<Value *,16> pending{&argument};SmallPtrSet<Value *,32> seen;
-  bool pointerLoad=false;
+static bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &reads) {
+  SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
+  bool pointerLoad=isa<LoadInst>(root);
   while (!pending.empty()) {
     auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
     for (Use &use:value->uses()) {
@@ -1264,7 +1264,7 @@ static bool chainReads(Argument &argument,SmallVectorImpl<LoadInst *> &reads) {
           pointerLoad=true;pending.push_back(load);
         } else if (!type->isIntegerTy(8) && !type->isIntegerTy(16) &&
                    !type->isIntegerTy(32) && !type->isIntegerTy(64))return false;
-        if (load->getFunction()==argument.getParent())reads.push_back(load);
+        if (load->getFunction()==&owner)reads.push_back(load);
         continue;
       }
       if (auto *gep=dyn_cast<GetElementPtrInst>(user)) {
@@ -1330,7 +1330,37 @@ static unsigned readonlyChains(Module &module) {
       // Volatile loads and barriers suppress LLVM's readonly inference.
       // The complete address-use graph establishes this read-only contract
       // directly, without adding an LLVM attribute or dropping an effect.
-      if (chainReads(argument,reads))selected.insert(reads.begin(),reads.end());
+      if (chainReads(argument,function,reads))selected.insert(reads.begin(),reads.end());
+    }
+    // A pointer cell in mapped source globals supplies address bits, not
+    // authority for the object it points at. Keep that cell load unchanged;
+    // outline only the closed read graph reached through its loaded value.
+    for (Instruction &instruction:instructions(function)) {
+      auto *load=dyn_cast<LoadInst>(&instruction);
+      if (!load || load->isAtomic() || !load->getType()->isPointerTy() ||
+          load->getType()->getPointerAddressSpace()!=0)continue;
+      auto *global=dyn_cast<GlobalVariable>(load->getPointerOperand()->stripPointerCasts());
+      if (!global || !global->hasInitializer() || !global->getValueType()->isPointerTy() ||
+          global->getAddressSpace()!=0)continue;
+      SmallVector<DIGlobalVariableExpression *,2> descriptions;
+      global->getDebugInfo(descriptions);
+      if (descriptions.empty())continue;
+      bool described=true;
+      for (auto *description:descriptions) {
+        auto *pointer=dyn_cast_or_null<DIDerivedType>(
+            unqualified(description->getVariable()->getType()));
+        described &= pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+            pointer->getSizeInBits()==64 && pointer->getAnnotations().empty() &&
+            ImageTypes::pointerTags(pointer).empty();
+        if (pointer && pointer->getBaseType()) {
+          auto *pointee=unqualified(pointer->getBaseType());
+          auto *record=dyn_cast_or_null<DICompositeType>(pointee);
+          described &= pointee && (!record || record->getAnnotations().empty());
+        }
+      }
+      if (!described)continue;
+      SmallVector<LoadInst *,8> reads;
+      if (chainReads(*load,function,reads))selected.insert(reads.begin(),reads.end());
     }
   }
   if(selected.empty())return 0;
