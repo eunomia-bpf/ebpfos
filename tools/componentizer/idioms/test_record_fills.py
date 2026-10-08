@@ -17,7 +17,7 @@ void conditional(struct record *p,unsigned n) { if(n)__builtin_memset(p,0,sizeof
 void portion(struct record *p) { __builtin_memset(&p->words[2],0,16); }
 void nonzero(struct record *p) { __builtin_memset(p,0x5a,sizeof(*p)); }
 void dynamic(struct record *p,word n) { __builtin_memset(p,0,n); }
-void pointer_bits(struct pointer_record *p) { __builtin_memset(p,0,sizeof(*p)); }
+void pointer_bits(struct pointer_record *p) { __builtin_memset(p,1,sizeof(*p)); }
 void padding(struct padded *p) { __builtin_memset(p,0,sizeof(*p)); }
 void owned_fields(struct owned *p) { __builtin_memset(p,0,sizeof(*p)); }
 void const_fields(const struct record *p) { __builtin_memset((void *)p,0,sizeof(*p)); }

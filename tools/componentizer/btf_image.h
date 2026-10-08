@@ -13,6 +13,7 @@ struct BTF {
   struct btf *data = nullptr;
   std::string error;
   std::map<std::pair<unsigned, std::string>, std::vector<unsigned>> index;
+  std::set<std::pair<unsigned,int32_t>> storageTags;
   explicit BTF(const char *path) {
     data = btf__parse(path, nullptr);
     long err = libbpf_get_error(data);
@@ -21,8 +22,11 @@ struct BTF {
       error = "cannot parse source BTF: " + std::to_string(err);
       return;
     }
-    for (unsigned id = 1; id < btf__type_cnt(data); ++id)
+    for (unsigned id = 1; id < btf__type_cnt(data); ++id) {
       index[{btf_kind(type(id)), name(id)}].push_back(id);
+      if(btf_is_decl_tag(type(id)))
+        storageTags.insert({type(id)->type,btf_decl_tag(type(id))->component_idx});
+    }
   }
   BTF(const BTF &) = delete;
   BTF &operator=(const BTF &) = delete;

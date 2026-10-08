@@ -6,12 +6,25 @@
 #include "llvm/IR/Operator.h"
 
 namespace ebpfos {
+// Storage writes cannot erase const or declared ownership/type annotations.
+// Qualifiers on a pointer's pointee do not qualify the pointer slot itself.
+inline unsigned mutableRecordStorageId(const BTF &image,unsigned id) {
+  std::set<unsigned> seen;
+  while(id && seen.insert(id).second) {
+    auto *type=image.type(id);
+    if(!type || image.storageTags.count({id,-1}) || btf_is_const(type) ||
+        btf_is_type_tag(type))return 0;
+    if(!btf_is_typedef(type) && !btf_is_volatile(type) && !btf_is_restrict(type))return id;
+    id=type->type;
+  }
+  return 0;
+}
 // Numeric union alternatives share storage, not pointer authority. Reject the
 // entire union if any alternative can carry an address, bitfield or opaque
 // representation. No active-member assumption is needed for scalar bytes.
 inline bool scalarOnlyUnionStorage(const BTF &image, unsigned id,
                                    std::set<unsigned> active = {}) {
-  id = image.strip(id);
+  id = mutableRecordStorageId(image,id);
   auto *type = image.type(id);
   if (!type || !active.insert(id).second) return false;
   if (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type)) return true;
@@ -19,7 +32,7 @@ inline bool scalarOnlyUnionStorage(const BTF &image, unsigned id,
     return scalarOnlyUnionStorage(image, btf_array(type)->type, active);
   if (!btf_is_struct(type) && !btf_is_union(type)) return false;
   for (unsigned i = 0; i < btf_vlen(type); ++i)
-    if (btf_member_bitfield_size(type, i) ||
+    if (image.storageTags.count({id,int32_t(i)}) || btf_member_bitfield_size(type, i) ||
         !scalarOnlyUnionStorage(image, btf_members(type)[i].type, active)) return false;
   return true;
 }
@@ -28,7 +41,7 @@ inline bool scalarOnlyUnionStorage(const BTF &image, unsigned id,
 // no kernel identity, reference, pointee access or additional lifetime.
 inline bool scalarRecordSpan(const BTF &image, unsigned id, uint64_t offset,
                              uint64_t bytes, std::set<unsigned> active = {}) {
-  id = image.strip(id);
+  id = mutableRecordStorageId(image,id);
   auto *type = image.type(id);
   int64_t size = type ? btf__resolve_size(image.data, id) : -1;
   if (!bytes || size <= 0 || offset >= uint64_t(size) ||
@@ -39,7 +52,8 @@ inline bool scalarRecordSpan(const BTF &image, unsigned id, uint64_t offset,
     // At least one declared scalar view must cover the exact access, including
     // its width. Tail padding or an access crossing scalar members grants none.
     for (unsigned i = 0; i < btf_vlen(type); ++i)
-      if (scalarRecordSpan(image, btf_members(type)[i].type, offset, bytes, active)) return true;
+      if (!image.storageTags.count({id,int32_t(i)}) &&
+          scalarRecordSpan(image, btf_members(type)[i].type, offset, bytes, active)) return true;
     return false;
   }
   if (btf_is_array(type)) {
@@ -51,7 +65,7 @@ inline bool scalarRecordSpan(const BTF &image, unsigned id, uint64_t offset,
   if (!btf_is_struct(type)) return false; // No pointer representation.
   for (unsigned i = 0; i < btf_vlen(type); ++i) {
     unsigned bits = btf_member_bit_offset(type, i);
-    if (bits % 8 || btf_member_bitfield_size(type, i)) continue;
+    if (image.storageTags.count({id,int32_t(i)}) || bits % 8 || btf_member_bitfield_size(type, i)) continue;
     uint64_t start = bits / 8;
     if (offset >= start && scalarRecordSpan(image, btf_members(type)[i].type,
                                            offset - start, bytes, active)) return true;
@@ -64,7 +78,7 @@ inline bool scalarRecordSpan(const BTF &image, unsigned id, uint64_t offset,
 // accesses crossing slots remain excluded. This never grants pointee access.
 inline bool pointerRecordSpan(const BTF &image, unsigned id, uint64_t offset,
                               uint64_t bytes, std::set<unsigned> active = {}) {
-  id = image.strip(id);
+  id = mutableRecordStorageId(image,id);
   auto *type = image.type(id);
   int64_t size = type ? btf__resolve_size(image.data, id) : -1;
   if (!bytes || size <= 0 || offset >= uint64_t(size) ||
@@ -79,7 +93,7 @@ inline bool pointerRecordSpan(const BTF &image, unsigned id, uint64_t offset,
   if (!btf_is_struct(type)) return false;
   for (unsigned i = 0; i < btf_vlen(type); ++i) {
     unsigned bits = btf_member_bit_offset(type, i);
-    if (bits % 8 || btf_member_bitfield_size(type, i)) continue;
+    if (image.storageTags.count({id,int32_t(i)}) || bits % 8 || btf_member_bitfield_size(type, i)) continue;
     uint64_t start = bits / 8;
     if (offset >= start && pointerRecordSpan(image, btf_members(type)[i].type,
                                             offset - start, bytes, active)) return true;
@@ -123,10 +137,23 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
             length->getValue().getActiveBits()>64)return false;
         uint64_t bytes=length->getZExtValue();
         if(!bytes)return false;
-        if(!scalarSpan(offset,bytes))
-          for(uint64_t byte=0;byte<bytes;++byte) {
-            if(byte>UINT64_MAX-uint64_t(offset) || !scalarSpan(uint64_t(offset)+byte,1))return false;
+        if(!scalarSpan(offset,bytes)) {
+          auto *fill=dyn_cast<MemSetInst>(memory);
+          auto *constant=fill ? dyn_cast<ConstantInt>(fill->getValue()) : nullptr;
+          bool zero=constant && constant->isZero();
+          uint64_t pointerBytes=layout.getPointerSize(0);
+          for(uint64_t byte=0;byte<bytes;) {
+            if(byte>UINT64_MAX-uint64_t(offset))return false;
+            uint64_t at=uint64_t(offset)+byte;
+            if(scalarSpan(at,1)) {++byte;continue;}
+            // A zero fill may erase an entire pointer representation, just
+            // like the full-slot NULL stores below. Partial slots, padding,
+            // nonzero fills and transferred pointers grant no contract.
+            // Erasure never discharges the caller's reference obligations.
+            if(!zero || pointerBytes>bytes-byte || !pointerSpan(at,pointerBytes))return false;
+            byte+=pointerBytes;
           }
+        }
         // Only the destination contributes a write. Each use of this record
         // still needs declared scalar coverage; source bounds/initialization
         // are checked independently by the verifier. Preserve the transfer,

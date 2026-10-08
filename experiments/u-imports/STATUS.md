@@ -28,6 +28,17 @@
 | Prove adjacent scalar byte spans in writer ABI analysis; replace the byte-splitting rule | **41 accesses in 14 whole-image writer interfaces**, including CPU detection and printk; source instructions remain intact, including volatile/atomic width and ordering | `cpu_detect` remains stock-admitted with its original coalesced accesses. **Full WK admission delta pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all nine original views, zero mismatches**; source-sized objects and fixed CPU 0 |
 | Fixed scalar `memset` ranges contribute to bounded record-writer contracts | **14 fill sites in 11 whole-image interfaces**, including memory reporting; source clear and layout stay intact; dynamic lengths, pointer storage and padding excluded | Core `si_meminfo`: **1 → 1 compiled / 0 → 1 stock-admitted**, same compilers except this rule. **Full WK admission delta pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs covering all seven original written views, zero mismatches** |
 | Fixed scalar `memcpy`/`memmove` ranges contribute to bounded record-writer contracts; source uses do not themselves grant writes | **13 transfer sites in 12 whole-image writer interfaces**; five previously stopped at stores, including verifier-core `coerce_reg_to_size_sx`; original transfers/layout preserved | `coerce_reg_to_size_sx`: **1 → 1 compiled / 0 → 1 stock-admitted**, only this rule changes. **Full WK admission delta pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs covering all ten original scalar views, zero mismatches** |
+| Fixed zero fills may erase complete pointer slots; BTF storage proofs retain const and declaration tags | **12 fills in ten additional whole-image writer interfaces**, including scheduler and lock initialization; six previously stopped at stores; padding, partial slots, nonzero fills and pointer transfers remain excluded | `rt_mutex_base_init`: **1 → 1 compiled / 0 → 1 stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs × four original initialized views, zero mismatches** |
+
+- Zero-slot raw: `results/u-store-remaining-20261008.tar.gz`; retained summary:
+  `results/u-store-remaining-20261008/summary.json`. Five contracts/15 exclusions,
+  record/fill/transfer/adjacent and seven caller controls pass; instructions and
+  executable bytes stay intact. Controls reproduced the old BTF path's const
+  and tagged NULL-store acceptance; both now refuse a writable contract. Erasing
+  address bits releases no reference and grants no pointer authority. The final
+  current integration was stock-loaded and rerun; this tests initialization,
+  not lock contention. Latest completed WK remains **13,756 compiled / 2,009
+  admitted / 1,845 closure-complete**; active full rounds predate this rule.
 
 - Transfer raw: `results/u-record-transfers-20261008.tar.gz`; retained summary:
   `results/u-record-transfers-20261008/summary.json`. Six contracts/ten exclusions,
