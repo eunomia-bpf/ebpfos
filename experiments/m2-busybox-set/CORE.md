@@ -4,7 +4,7 @@
 nodes: 2,133 image functions and 122 other nodes. Every member is reached by
 14,343/21,462 image roots (66.83%).** This is a dependency priority, not admission.
 
-Input: `results/wk-20261008T091942Z/functions.tsv.gz` (21,283 prepared bodies).
+Input: `results/wk-20261008T070628Z/functions.tsv.gz` (21,283 prepared bodies).
 Canonical LLVM 18.1.3 IR stays at `/workspaces/canonical/20261006-2d3e88d9f/`.
 Saved image membership supplies 21,462 roots, including bodies absent from WK.
 Each root counts once, including itself, through cycles and repeated paths.
@@ -28,17 +28,17 @@ recorded dependencies requires the whole 2,255-node set. Its 2,133 image members
 are exactly the image functions with majority (>50%) reach. A highly reached
 leaf alone is insufficient to admit callers with other rejected dependencies.
 
-**Open obligations:** 556 core bodies have unresolved indirect sites and 1,196
+**Open obligations:** 548 core bodies have unresolved indirect sites and 1,196
 have recorded assembly sites (overlapping). Of the core nodes, 103 lack bodies
 in WK's graph, including binding entries and `copy_mc_enhanced_fast_string` /
 `__switch_to_asm`; no historical binding targets are injected. Assembly-site
 presence is not a lowering failure. Missing targets can enlarge the closure.
 These counts are neither BusyBox call frequency nor predicted admission gains.
 
-Raw: `results/m2-core-wk-091942-20261008.tar.gz`: full `ranked-functions.tsv` (22,097
+Raw: `results/m2-core-wk-070628-20261008.tar.gz`: full `ranked-functions.tsv` (22,097
 names), `majority-core.tsv`, `common-core.tsv`, summary and report script.
 SCC bitsets agree with independent traversal of 31 actual image roots.
-The previous WK ranking remains in `results/m2-core-wk-055751-20261008.tar.gz`;
+The previous WK ranking remains in `results/m2-core-wk-091942-20261008.tar.gz`;
 graph changes do not establish compiler progress.
 
 | Rule | Functions newly admitted | Differential test |
