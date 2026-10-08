@@ -33,6 +33,8 @@ parser.add_argument('--link-bitcode', type=Path, action='append', default=[])
 parser.add_argument('--family', default='CPUID and PUSHF64 IF/fixed-bit reads')
 parser.add_argument('--readonly-control', type=Path,
     help='Optional source control whose memory effect must reject a read-only map')
+parser.add_argument('--scalar-control', type=Path,
+    help='Optional source control whose raw address must not become a memory capability')
 args = parser.parse_args()
 build, out = args.build.resolve(), args.out.resolve()
 build.mkdir(parents=True, exist_ok=True)
@@ -52,7 +54,7 @@ def digest(path):
         for block in iter(lambda: stream.read(1 << 20), b''): h.update(block)
     return h.hexdigest()
 
-def guest(mode, image, readonly_rejection=False):
+def guest(mode, image, readonly_rejection=False, scalar_rejection=False):
     fs = build/('fs-'+mode)
     for directory in ('bin','dev','proc','sys'): (fs/directory).mkdir(parents=True, exist_ok=True)
     shutil.copy2('/bin/busybox', fs/'bin/busybox')
@@ -106,10 +108,11 @@ while true; do /bin/busybox sleep 60; done
         if kind+'_END' in text:
             data = gzip.decompress(base64.b64decode(text.split(kind+'_BEGIN',1)[1].split(kind+'_END',1)[0]))
             (out/(mode+'-'+kind.lower()+'.log')).write_bytes(data)
-    if readonly_rejection:
+    if readonly_rejection or scalar_rejection:
         verdict = (out/(mode+'-verifier.log')).read_text()
-        if 'U_CPUS=4' not in text or 'U_DIFF_RC=1' not in text or 'write into map forbidden' not in verdict:
-            raise RuntimeError('read-only memory was not rejected for its write: '+str(path))
+        expected = "invalid mem access 'scalar'" if scalar_rejection else 'write into map forbidden'
+        if 'U_CPUS=4' not in text or 'U_DIFF_RC=1' not in text or expected not in verdict:
+            raise RuntimeError('memory capability control did not reject as expected: '+str(path))
         return []
     if 'U_CPUS=4' not in text or 'U_DIFF_RC=0' not in text:
         raise RuntimeError(mode+' guest failed: '+str(path))
@@ -151,9 +154,12 @@ try:
     bpf = guest('bpf', args.test_kernel/'arch/x86/boot/bzImage')
     cases = 1024*args.cpu_instances
     if len(native)!=cases or native!=bpf: raise RuntimeError(args.family+' differential mismatch')
-    if args.readonly_control:
+    if args.readonly_control or args.scalar_control:
+        if args.readonly_control and args.scalar_control:
+            raise ValueError('choose one memory capability control per invocation')
+        control = args.readonly_control or args.scalar_control
         run('readonly-driver', ['clang-18','-O2','-g','-emit-llvm','-c',
-            args.readonly_control.resolve(),'-o',build/'readonly.bc'])
+            control.resolve(),'-o',build/'readonly.bc'])
         env = dict(os.environ, EBPFOS_TYPE_BTF=str(admission_btf),
             P_X86_TABLE=str(args.canonical/'p-source-table.tsv'))
         run('readonly-lift', ['opt-18','-load-pass-plugin='+str(args.bindings.resolve()),
@@ -162,8 +168,9 @@ try:
             '-passes='+args.passes,build/'readonly.bc','-o',build/'readonly-lowered.bc'], env=env)
         run('readonly-codegen', ['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
             build/'readonly-lowered.bc','-o',build/'readonly.o'])
-        guest('readonly', admission_image, readonly_rejection=True)
-        shutil.copy2(args.readonly_control, out/args.readonly_control.name)
+        guest('readonly', admission_image, readonly_rejection=bool(args.readonly_control),
+            scalar_rejection=bool(args.scalar_control))
+        shutil.copy2(control, out/control.name)
         shutil.copy2(build/'readonly.o', out/'readonly.o')
     inputs = dict(canonical_btf=args.canonical/'vmlinux.btf', canonical_image=args.canonical/'image.bzImage',
         admission_btf=admission_btf, admission_image=admission_image,
@@ -173,6 +180,7 @@ try:
         family=args.family, kvm_cpus=4, canonical_stock_admission=not bool(args.admission_kernel),
         matching_image_stock_admission=True,
         readonly_write_rejected=bool(args.readonly_control),
+        scalar_dereference_rejected=bool(args.scalar_control),
         whole_image_admission_delta=None,
         inputs={k:dict(path=str(v),sha256=digest(v)) for k,v in inputs.items()}), indent=2)+'\n')
     for path in (source, build/'canonical.o', build/'bpf.o'):
