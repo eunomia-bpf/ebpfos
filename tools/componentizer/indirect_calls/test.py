@@ -136,7 +136,8 @@ def main():
     taken=discover('argument_taken_fixture')
     assert taken['calls'] and not taken['calls'][0]['closed']
     escaping=discover('argument_escape_fixture')
-    assert escaping['calls'] and escaping['calls'][0]['closed']
+    assert escaping['calls'] and not escaping['calls'][0]['closed']
+    assert 'parameter_flow' in escaping['calls'][0]['unknown']
     print('Read-only discovery; nominal fields; two/single target sets; null; open parameter and erased-store refusals: pass')
     for stem in ('fixture', 'open_fixture', 'clobber_fixture', 'integer_fixture', 'escape_fixture',
                  'opaque_fixture', 'indirect_effect_fixture','argument_fixture','argument_taken_fixture',
@@ -190,7 +191,7 @@ def main():
     assert {r['function'] for r in parameters}=={'invoke','relay'}
     assert all(set(r['targets'])=={'target_add','target_xor'} for r in parameters)
     specialized=json.loads((out/'argument_taken_fixture-bindings.json').read_text())
-    assert specialized['specialized_calls']==4 and len(specialized['specializations'])==3
+    assert specialized['specialized_calls']==9 and len(specialized['specializations'])==7
     public={r['bound_arguments'][0]['target']:r['function'] for r in specialized['specializations']
             if r['source']=='public_invoke'}
     assert set(public)=={'target','other'}
@@ -291,6 +292,16 @@ def main():
             assert not specialized_graph[entry]['indirect_sites']
             assert specialized_graph[entry]['callees']==[next(target for target,clone in public.items() if clone==entry)]
         assert specialized_graph['incompatible_caller']['callees']==['public_invoke']
+        forwarded=sites['forwarded_caller']['specialization']
+        leaf=specialized_graph[forwarded]['callees'][0]
+        assert specialized_graph[leaf]['callees']==['target']
+        assert not specialized_graph[leaf]['indirect_sites']
+        assert specialized_graph['private_leaf']['indirect_sites']==1
+        assert specialized_graph['public_relay']['callees']==['private_leaf']
+        other_leaf=sites['leaf_caller']['specialization']
+        assert specialized_graph[other_leaf]['callees']==['other']
+        boolean=sites['bool_caller']['specialization']
+        assert specialized_graph[boolean]['callees']==[leaf]
         assert graph(out/'argument_escape_fixture-lowered.bc')['invoke']['indirect_sites']==1
     print('Direct dispatch/singleton; both target closures; singleton preserves address observation; open writes refused: pass')
 

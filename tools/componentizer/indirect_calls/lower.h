@@ -547,6 +547,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       if(error)report_fatal_error("cannot write field publication report");
       out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"specializations",std::move(specialization.records)},
         {"specialized_calls",specialization.rewritten},{"specialized_call_sites",std::move(specialization.sites)},
+        {"callback_refusals",specialization.refusalReport()},
         {"fields",std::move(publication)},
         {"parameters",std::move(parameters)},{"globals",std::move(globalPublication)}}));
     }

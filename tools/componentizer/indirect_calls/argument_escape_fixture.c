@@ -6,3 +6,5 @@ static __attribute__((noinline)) long invoke(callback fn,long x) {
 }
 long caller(unsigned which,long x) { return invoke(which ? other : target,x); }
 long constant_caller(long x) { return invoke(target,x); }
+__attribute__((noinline)) long observe_relay(callback fn,long x) { return invoke(fn,x); }
+long forwarded_caller(long x) { return observe_relay(target,x); }

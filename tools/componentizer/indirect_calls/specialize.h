@@ -5,20 +5,51 @@ struct CallbackSpecialize {
   using Key=std::pair<Function *,Arguments>;
   std::map<Key,Function *> clones;
   json::Array records, sites;
+  std::set<std::tuple<Function *,unsigned,Function *,std::string>> refusals;
   unsigned rewritten=0;
-  bool callableArgument(Argument &argument,Function *target) {
-    bool called=false;
+  bool callableUses(Argument &argument,Function *target,Analysis &source,
+                    std::set<Argument *> &seen,bool &called) {
+    if(!seen.insert(&argument).second)return true;
     for(auto *user:argument.users()) {
       if(auto *call=dyn_cast<CallBase>(user)) {
-        if(call->getCalledOperand()!=&argument || call->getFunctionType()!=target->getFunctionType() ||
-           call->getCallingConv()!=target->getCallingConv() || call->hasOperandBundles())return false;
-        called=true;
+        if(call->hasOperandBundles())return false;
+        if(call->getCalledOperand()==&argument) {
+          if(call->getFunctionType()!=target->getFunctionType() ||
+             call->getCallingConv()!=target->getCallingConv())return false;
+          called=true;
+        } else {
+          // Preserve a callback across ordinary source wrappers. Each formal
+          // must have the same source BTF contract and only supported uses;
+          // no address escape, unavailable forwarding body or prototype pool.
+          auto *callee=function(call->getCalledOperand());
+          if(!callee || callee->isDeclaration() || callee->isVarArg() ||
+             call->getFunctionType()!=callee->getFunctionType() ||
+             call->getCallingConv()!=callee->getCallingConv())return false;
+          auto *prototype=source.btf.type(source.prototype(callee));
+          if(!prototype || !btf_is_func_proto(prototype))return false;
+          bool forwarded=false;
+          for(unsigned index=0;index<call->arg_size();++index)if(call->getArgOperand(index)==&argument) {
+            auto *formal=callee->getArg(index);int parameter=source.sourceParameter(formal);
+            auto *pointer=parameter>=0 ? source.btf.type(source.btf.strip(btf_params(prototype)[parameter].type)) : nullptr;
+            auto *callback=pointer && btf_is_ptr(pointer) ? source.btf.type(source.btf.strip(pointer->type)) : nullptr;
+            std::set<std::pair<unsigned,unsigned>> checked;
+            if(!callback || !btf_is_func_proto(callback) ||
+               !sameType(source.btf,pointer->type,source.prototype(target),checked) ||
+               !callableUses(*formal,target,source,seen,called))return false;
+            forwarded=true;
+          }
+          if(!forwarded)return false;
+        }
       } else if(auto *compare=dyn_cast<ICmpInst>(user)) {
         auto *other=compare->getOperand(compare->getOperand(0)==&argument ? 1 : 0);
         if(!compare->isEquality() || (!function(other) && !isa<ConstantPointerNull>(other)))return false;
       } else return false;
     }
-    return called;
+    return true;
+  }
+  bool callableArgument(Argument &argument,Function *target,Analysis &source) {
+    bool called=false;std::set<Argument *> seen;
+    return callableUses(argument,target,source,seen,called) && called;
   }
   void run(Module &module,const char *btf) {
     bool changed=true;
@@ -36,27 +67,47 @@ struct CallbackSpecialize {
           if(!callee || callee->isDeclaration() || callee->isIntrinsic() || callee->isVarArg() ||
              callee->hasFnAttribute("ebpfos.generated") || call->isMustTailCall() || call->hasOperandBundles() ||
              call->getFunctionType()!=callee->getFunctionType() || call->getCallingConv()!=callee->getCallingConv() ||
-             callee->hasFnAttribute(Attribute::AllocSize))continue;
-          // Private entries with no address use already have their direct
-          // caller set. Specialization is for the otherwise open interface.
-          if(source.closedInputs(callee))continue;
+             callee->hasFnAttribute(Attribute::AllocSize)) {
+            if(callee && !callee->isDeclaration() && !callee->isIntrinsic() && !callee->hasFnAttribute("ebpfos.generated"))
+              for(unsigned index=0;index<call->arg_size() && index<callee->arg_size();++index)
+                if(auto *target=function(call->getArgOperand(index)))
+                  refusals.emplace(callee,index,target,call->getCallingConv()!=callee->getCallingConv() ?
+                    "call_convention_mismatch" : "unsupported_call_abi");
+            continue;
+          }
           bool musttail=false;
           for(auto &i:instructions(callee))if(auto *c=dyn_cast<CallInst>(&i))musttail |= c->isMustTailCall();
-          if(musttail || !callee->getSubprogram())continue;
+          if(musttail || !callee->getSubprogram()) {
+            for(auto &argument:callee->args())if(auto *target=function(call->getArgOperand(argument.getArgNo())))
+              refusals.emplace(callee,argument.getArgNo(),target,musttail ? "musttail_body" : "missing_function_debug");
+            continue;
+          }
           auto *prototype=source.btf.type(source.prototype(callee));
-          if(!prototype || !btf_is_func_proto(prototype))continue;
+          if(!prototype || !btf_is_func_proto(prototype)) {
+            for(auto &argument:callee->args())if(auto *target=function(call->getArgOperand(argument.getArgNo())))
+              refusals.emplace(callee,argument.getArgNo(),target,"missing_source_prototype");
+            continue;
+          }
           Arguments arguments;
           for(auto &argument:callee->args()) {
             auto *target=function(call->getArgOperand(argument.getArgNo()));
             int index=source.sourceParameter(&argument);
-            if(!target || index<0 || !argument.getType()->isPointerTy() ||
-               argument.getType()->getPointerAddressSpace()!=0)continue;
+            if(!target || !argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()!=0)continue;
+            if(index<0) {refusals.emplace(callee,argument.getArgNo(),target,"missing_source_parameter");continue;}
             auto *pointer=source.btf.type(source.btf.strip(btf_params(prototype)[index].type));
             auto *callback=pointer && btf_is_ptr(pointer) ? source.btf.type(source.btf.strip(pointer->type)) : nullptr;
             if(!callback || !btf_is_func_proto(callback))continue;
             std::set<std::pair<unsigned,unsigned>> seen;
-            if(!sameType(source.btf,pointer->type,source.prototype(target),seen) ||
-               !callableArgument(argument,target))continue;
+            if(!sameType(source.btf,pointer->type,source.prototype(target),seen)) {
+              refusals.emplace(callee,argument.getArgNo(),target,"callback_prototype_mismatch");continue;
+            }
+            if(!callableArgument(argument,target,source)) {
+              refusals.emplace(callee,argument.getArgNo(),target,"unsupported_callback_uses");continue;
+            }
+            // A private entry can still receive an open value from an outer
+            // wrapper. Keep ordinary closed private dispatches shared, but
+            // specialize this actual constant when its other inputs are open.
+            if(source.closedInputs(callee) && source.flow(&argument).unknown.empty())continue;
             arguments.emplace(argument.getArgNo(),target);
           }
           if(!arguments.empty()) {
@@ -90,6 +141,7 @@ struct CallbackSpecialize {
           component_link::normalizePrivateParameters(*clone);
           if(!clone->getSubprogram()->getType() ||
              clone->getSubprogram()->getType()->getTypeArray().size()!=clone->arg_size()+1) {
+            for(auto &[index,target]:plan.arguments)refusals.emplace(plan.source,index,target,"incomplete_reduced_debug_signature");
             clone->dropAllReferences();clone->eraseFromParent();continue;
           }
           ebpfos::normalizeDebugLinkage(*clone);
@@ -114,5 +166,16 @@ struct CallbackSpecialize {
         ++rewritten;changed=true;
       }
     }
+  }
+  json::Array refusalReport() {
+    json::Array report;
+    for(auto &[source,index,target,reason]:refusals) {
+      std::set<std::string> uses;
+      for(auto *user:source->getArg(index)->users())if(auto *instruction=dyn_cast<Instruction>(user))
+        uses.insert(instruction->getOpcodeName());
+      report.push_back(json::Object{{"source",source->getName()},{"argument",index},
+        {"target",target->getName()},{"reason",reason},{"uses",strings(uses)}});
+    }
+    return report;
   }
 };

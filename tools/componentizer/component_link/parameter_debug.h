@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
@@ -22,8 +23,14 @@ inline bool normalizePrivateParameters(llvm::Function &function) {
   bool conflict = false;
   auto observe = [&](DILocalVariable *variable, DIExpression *expression, Value *value) {
     auto *argument = dyn_cast_or_null<Argument>(value);
+    // Clang's unsigned i1-to-byte description is the same whole bool value;
+    // fragments, signed conversions and other expressions remain unresolved.
+    const uint64_t boolean[] = {dwarf::DW_OP_LLVM_convert, 1, dwarf::DW_ATE_unsigned,
+        dwarf::DW_OP_LLVM_convert, 8, dwarf::DW_ATE_unsigned, dwarf::DW_OP_stack_value};
+    bool boolValue = argument && argument->getType()->isIntegerTy(1) &&
+        expression->getElements() == ArrayRef<uint64_t>(boolean);
     if (!argument || argument->getParent() != &function || !variable->getArg() ||
-        variable->getScope() != scope || expression->getNumElements()) return;
+        variable->getScope() != scope || (expression->getNumElements() && !boolValue)) return;
     auto [found, inserted] = identities.try_emplace(variable, argument);
     if (!inserted && found->second != argument) conflict = true;
     auto *&previous = parameters[argument->getArgNo()];
@@ -47,6 +54,12 @@ inline bool normalizePrivateParameters(llvm::Function &function) {
           tag != dwarf::DW_TAG_volatile_type && tag != dwarf::DW_TAG_restrict_type) break;
       physical = derived->getBaseType();
     }
+    // C bool has one logical SSA bit but occupies one byte in its source
+    // debug/BTF type. Retain that type when projecting a callable signature.
+    if (auto *boolean = dyn_cast_or_null<DIBasicType>(physical))
+      if (valueType->isIntegerTy(1) && boolean->getEncoding() == dwarf::DW_ATE_boolean &&
+          boolean->getSizeInBits() == function.getParent()->getDataLayout().getTypeStoreSize(valueType) * 8)
+        return true;
     return physical && (valueType->isIntegerTy() || valueType->isPointerTy()) &&
         physical->getSizeInBits() == function.getParent()->getDataLayout().getTypeSizeInBits(valueType) &&
         (valueType->isPointerTy() == (physical->getTag() == dwarf::DW_TAG_pointer_type));
