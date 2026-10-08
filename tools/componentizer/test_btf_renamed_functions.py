@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Debug names must not erase actual-symbol pointer contracts."""
+"""Generic memory contracts survive LLVM symbol renaming; native identities stay exact."""
 import argparse
 import json
 import os
@@ -36,19 +36,29 @@ def main():
     for label, text, renamed, expected in [
         ('plain', native.read_text(), False, 1),
         ('renamed', native.read_text(), True, 1),
-        ('wrong-field', native.read_text().replace('value', 'other'), True, 0),
+        ('wrong-field', native.read_text().replace('value', 'other'), True, 1),
         ('forward', 'struct record; unsigned long read_record(const struct record *p) { return p != 0; }\n', True, 1),
-        ('no-native-symbol', native.read_text().replace('read_record', 'unrelated'), True, 0),
+        ('no-native-symbol', native.read_text().replace('read_record', 'unrelated'), True, 1),
+        ('linked-symbol', native.read_text(), False, 1),
+        ('linked-void', 'unsigned long read_record(const void *p) { return *(const unsigned long *)p; }\n', False, 1),
+        ('linked-writer', 'struct record { unsigned long value; }; void read_record(struct record *p,unsigned long n) { p->value+=n; }\n', False, 1),
+        ('linked-optional-writer', 'struct record { unsigned long value; }; void read_record(struct record *p,unsigned long n) { if(p)p->value+=n; }\n', False, 0),
+        ('linked-tagged', 'unsigned long read_record(const unsigned long __attribute__((btf_type_tag("user"))) *p) { return *p; }\n', False, 0),
+        ('linked-escape', 'const void *saved; unsigned long read_record(const void *p) { saved=p; return *(const unsigned long *)p; }\n', False, 0),
     ]:
         source = a.out / (label + '.c')
         source.write_text(text)
-        run(label + '-source', ['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-S', source, '-o', a.out / (label + '.ll')])
+        run(label + '-source', ['clang-18', '-target', 'bpf', '-O1', '-g', '-fno-delete-null-pointer-checks', '-emit-llvm', '-S', source, '-o', a.out / (label + '.ll')])
         ir = (a.out / (label + '.ll')).read_text()
         if renamed:
             # Test input only: retain the real LLVM symbol and type graph,
             # as a debug-name producer does, while changing its display name.
             name = 'unrelated' if label == 'no-native-symbol' else 'read_record'
             ir = ir.replace('!DISubprogram(name: "' + name + '"', '!DISubprogram(name: "renamed_' + name + '"')
+            (a.out / (label + '.ll')).write_text(ir)
+        if label.startswith('linked-'):
+            # LLVM linking renames a private body while leaving its source scope.
+            ir=ir.replace('@read_record(', '@read_record.7(')
             (a.out / (label + '.ll')).write_text(ir)
         lower = ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()), '-passes=ebpfos-btf-types,verify']
         result = json.loads(run(label + '-lower', [*lower, a.out / (label + '.ll'), '-o', a.out / (label + '.bc')], env))
@@ -57,20 +67,30 @@ def main():
         assert repeat['call_parameters'] == 0, (label, repeat)
         run(label + '-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', a.out / (label + '.bc'), '-o', a.out / (label + '.o')])
         types = btf_types(a.out / (label + '.o'))
-        tags = [entry for entry in types.values() if entry['kind'] == 17 and entry['name'] == 'arg:untrusted']
+        profile='arg:nonnull' if label=='linked-writer' else 'arg:untrusted'
+        tags = [entry for entry in types.values() if entry['kind'] == 17 and entry['name'] == profile]
         assert len(tags) == expected and all(struct.unpack('<i', t['payload'])[0] == 0 for t in tags)
-        assert not any(t['name'] in ('arg:trusted', 'arg:nonnull') for t in types.values() if t['kind'] == 17)
+        assert not any(t['name']=='arg:trusted' or
+            (t['name']=='arg:nonnull' and label!='linked-writer')
+            for t in types.values() if t['kind']==17)
         run(label + '-before-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', a.out / (label + '.ll'), '-o', a.out / (label + '-before.o')])
         before = sections((a.out / (label + '-before.o')).read_bytes())[1]
         after = sections((a.out / (label + '.o')).read_bytes())[1]
         assert all(data == after[name][1] for name, (header, data) in before.items() if header[2] & 4), label
-        if a.baseline_plugin and label in ('renamed', 'forward'):
+        if label in ('wrong-field','no-native-symbol','linked-symbol'):
+            function=next(t for t in types.values() if t['kind']==12)
+            prototype=types[function['target']]
+            pointer=types[struct.unpack_from('<II',prototype['payload'])[1]]
+            assert pointer['kind']==2 and pointer['target']==0, (label,pointer)
+            assert 'ebpfos.source.value-abi' in run(label+'-source-contract',['llvm-dis-18',a.out/(label+'.bc'),'-o','-'])
+        if a.baseline_plugin and (label in ('wrong-field','no-native-symbol') or label.startswith('linked-')):
             previous = json.loads(run(label + '-baseline', ['opt-18', '-load-pass-plugin=' + str(a.baseline_plugin.resolve()),
                 '-passes=ebpfos-btf-types,verify', a.out / (label + '.ll'), '-disable-output'], env))
-            assert previous['call_parameters'] == 0, previous
+            assert previous['call_parameters'] == (1 if label=='wrong-field' else 0), (label,previous)
         reports.append({'case': label, 'call_parameters': result['call_parameters'], 'prototypes_recovered': result['prototypes']})
-    summary = {'cases': reports, 'executable_bytes_unchanged': True, 'no_trust_or_nonnull_added': True,
-        'wrong_layout_and_missing_symbol_excluded': True, 'forward_record_completed': True, 'idempotent_contracts': True,
+    summary = {'cases': reports, 'executable_bytes_unchanged': True, 'no_native_trust_added': True, 'writer_nonnull_requirement_preserved': True,
+        'optional_qualified_and_escaping_views_excluded': True,
+        'unmatched_records_gain_no_native_identity': True, 'linked_private_spellings_supported': True, 'forward_record_completed': True, 'idempotent_contracts': True,
         'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

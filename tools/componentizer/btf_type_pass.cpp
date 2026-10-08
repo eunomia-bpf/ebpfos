@@ -1206,10 +1206,11 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
       auto *proto=ids.size()==1 ?
           types.image.type(types.image.type(ids.front())->type) : nullptr;
       if (proto && (!btf_is_func_proto(proto) || !matches(types,function,proto)))proto=nullptr;
-      // A different debug spelling is not a different callable interface.
-      // Accept it only with the actual symbol's matching native prototype;
-      // each record parameter still needs the source layout checks below.
-      if (scope->getName()!=name && !proto)continue;
+      // LLVM gives linked private bodies unique symbols while retaining their
+      // original debug spelling. Generic memory contracts depend on the source
+      // argument descriptions and complete access graph, not that spelling.
+      // Native record identity still requires this actual symbol's matching
+      // prototype and the source layout checks below.
       auto signature=scope->getType()->getTypeArray();
       if (signature.size()!=function.arg_size()+1)continue;
       auto nativeRecordParameter=[&](unsigned index,DIType *source) {

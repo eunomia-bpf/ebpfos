@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Infer generic memory contracts from source arguments and access graphs when LLVM symbols differ from debug names; keep native BTF matching on the actual symbol | Pending next WK full run; core `btf_id_cmp_func.10397` gains two read-only untrusted arguments with identical executable bytes and source signature. WK `151701` stops at its unknown pointee size | Existing read-only control with a renamed LLVM symbol: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 each NULL/live paths, all eight byte-window offsets. Global independently accepted; previous compiler reproduces the unknown-size rejection |
 | Describe union intervals that are mutable scalar storage in every alternative; preserve all accesses and ordering | Pending next WK full run; core `noop_dirty_folio` gains its writable record contract with identical executable bytes and source signature. WK `151701` rejects its nullable access at instruction 7 | Existing union/atomic control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 1,920 atomic sets, 2,176 already-dirty paths, guard and pointer words unchanged. Global independently accepted; previous compiler reproduces nullable-memory rejection |
 | Keep bounded scalar-record writer contracts while outlining closed nested pointer reads | Pending next WK full run; core `vfs_setpos` keeps its source signature, gains its 168-byte writer contract and emits BPF through WK's normal compiler stages. WK `151701` rejects its nullable access at instruction 13 | Existing mixed record control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 1,760 writes, 2,336 unchanged paths, 2,048 each NULL/live links. Writer and both readers independently accepted; previous compiler reproduces nullable-memory rejection |
 | Describe closed copies of loaded address representations through complete unowned output slots; retain output requirements across checked integer reads | Pending next WK full run; core `in_task_stack` gains its checked input reader and non-null output-record contract, preserving its source signature, comparisons and stores | Existing address-range control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 1,512 inside, 2,584 outside, 64 wrapped ends. Root and integer reader independently accepted; previous compiler reproduces nullable-memory rejection |
@@ -49,6 +50,13 @@
 | Read pointer fields used only as boxed integers through checked integer readers; retain source casts, masks and volatility | Pending WK's next full run | Original core `mp_irqdomain_ioapic_idx`: 4,096 cases in separate native/eBPF KVM boots, zero differences, 60 results; root and reader independently accepted. Previous compiler reproduces WK's non-scalar return rejection |
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
 
+
+
+Source-name raw: `results/v-source-names-20261008.tar.gz` (host and renamed
+read/write regressions, separate KVM differential/baseline, verifier logs,
+core source/code checks, coverage audit, whole-image LLVM verification,
+compiler snapshots/plugins and initial test diagnostics). Core execution and
+WK admission delta remain unmeasured; stock rules and limits unchanged.
 
 
 Common-union raw: `results/v-common-union-20261008.tar.gz`
