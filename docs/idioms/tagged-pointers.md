@@ -321,3 +321,12 @@ unknown writers, escaped graphs, missing dominating initialization, dynamic
 addresses, cyclic address PHIs, public/unknown bases and cross-call decoded
 returns remain excluded. Closure construction supplies lifetime; this creates
 neither `MEM_RCU` nor a reference, allocator, ownership or reclamation protocol.
+
+When an excess pointer argument is used only by explicit integral `ptrtoint`
+operations, its compiled argument can be its 64-bit address value. Caller
+conversion followed by the original conversion or truncation gives the same
+bits on every defined source call. Preparation retains this requirement across
+extraction; bodies are rechecked and the original source prototype still governs
+component linking. Pointer memory uses, forwarding, special ABI slots and tagged
+types are excluded. The integer supplies no pointer authority; the stock verifier
+still checks every consumer and the existing scalar argument array.

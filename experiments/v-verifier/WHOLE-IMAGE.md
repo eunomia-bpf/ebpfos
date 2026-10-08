@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Pass numeric-only excess pointer arguments as their scalar address values; retain source pointer types across extracted declarations and ordinary scalar packing | Pending next WK full run; core `__bpf_trace_devres` now emits BPF with one original pointer, three scalar registers and two scalar slots. Preparation retains its native executable bytes | Existing address-argument control: 4,096 paired native/eBPF KVM cases, zero differences; global independently accepted. Previous compiler reproduces stack-argument codegen failure; linker still rejects different source pointer records |
 | Describe private LTO argument promotion/removal before whole-image extraction exports each body; retain source-sized scalar types and existing pointer identities | Pending next WK full run; core `__perf_tp_event_target_task` now emits BPF with four pointer registers and two scalar slots. Preparation leaves its executable instructions and physical source signature unchanged | Existing promoted-argument control: 4,096 paired native/eBPF KVM cases, zero differences; promoted global independently accepted. Unprepared control reproduces the stack-argument codegen failure |
 | Describe source enclosing-record suffixes as required writable bytes; retain scalar accesses and check nested reads through word readers. Size WK test inputs from the compiled contract | Pending next WK full run; core `min_vruntime_cb_rotate` gains two 240-byte suffixes, preserves all ten store operations and its source signature. WK `191144` still rejects its old 24-byte member view | Existing enclosing-record control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 each writing/inactive and NULL/live child paths. Global independently accepted; previous compiler reproduces nullable-memory rejection |
 | Infer generic memory contracts from source arguments and access graphs when LLVM symbols differ from debug names; keep native BTF matching on the actual symbol | Pending next WK full run; core `btf_id_cmp_func.10397` gains two read-only untrusted arguments with identical executable bytes and source signature. WK `151701` stops at its unknown pointee size | Existing read-only control with a renamed LLVM symbol: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 each NULL/live paths, all eight byte-window offsets. Global independently accepted; previous compiler reproduces the unknown-size rejection |
@@ -461,6 +462,13 @@ Private-preparation raw: `results/v-packet-bools-20261008.tar.gz`
 Whole-image preparation projects 396 debug signatures and passes LLVM verification;
 this is not admission. Public mismatches and unidentified pointers remain excluded.
 Core execution/admission is unmeasured; initial diagnostics are retained.
+
+Address-argument raw: `results/v-register-addresses-20261008.tar.gz`
+(`host-final-passed/`, `existing-passed/`, `promoted-passed/`, `differential-prepared/`,
+`baseline/`, `core/`, snapshots, compiler artefacts/diagnostics, coverage/observation
+JSON and whole-image logs).
+Four argument descriptions in whole-image preparation are not admissions;
+LLVM verification passes. Core execution/admission is unmeasured.
 
 Earlier raw: `results/v-whole-fences-20261007.tar.gz`,
 `results/v-wk-type-diagnosis-20261007.tar.gz`,

@@ -2,6 +2,7 @@
 // Carry scalar arguments beyond BPF's register ABI in caller-owned storage.
 #include "../debug_linkage.h"
 #include "../component_link/parameter_debug.h"
+#include "address_value_arguments.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
@@ -178,6 +179,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     for (Function &f : module)
       if (!f.isIntrinsic() && eligible(f.getFunctionType()))
         parameters += component_link::normalizePrivateParameters(f);
+    unsigned addressValues = ebpfos::lowerAddressValueArguments(module);
     SmallVector<Function *, 32> functions;
     SmallVector<CallInst *, 32> calls;
     // Invoke/callbr, musttail and operand bundles need their own ABI rules.
@@ -333,8 +335,8 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     }
     if (verifyModule(module, &errs())) report_fatal_error("invalid scalar packet ABI");
     errs() << "SCALAR_ARG_PACKETS functions=" << functions.size() << " calls=" << calls.size()
-           << " parameter_projections=" << parameters << '\n';
-    return functions.empty() && calls.empty() && !parameters ? PreservedAnalyses::all() : PreservedAnalyses::none();
+           << " parameter_projections=" << parameters << " address_values=" << addressValues << '\n';
+    return functions.empty() && calls.empty() && !parameters && !addressValues ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };
 }

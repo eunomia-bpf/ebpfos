@@ -79,7 +79,14 @@ def main():
     for name, argument in [('p', 1), ('q', 2), ('x', 3), ('y', 4)]:
         assert f'!DILocalVariable(name: "{name}", arg: {argument},' in text
     assert 'r4,7,0,1,;' in text
-    assert 'store ptr' not in text and 'ptrtoint' not in text
+    nine_body = text.split('@nine(', 1)[1].split('\n}', 1)[0]
+    assert 'store ptr' not in text and 'ptrtoint' not in nine_body
+    # Extra numeric-only address arguments no longer consume pointer slots;
+    # the remaining real memory pointer stays in a register.
+    address_prototype = next(line for line in text.splitlines()
+                             if line.startswith('define') and '@five_addresses(' in line)
+    assert address_prototype.count('ptr ') == 2
+    assert 'ebpfos.source.value-abi' in text and '__ebpfos_address_bits' in text
     run('pointer-repeat', [*opt, pointer_fixed, '-o', a.out / 'pointers-twice.bc'])
     assert pointer_fixed.read_bytes() == (a.out / 'pointers-twice.bc').read_bytes()
     run('pointer-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', pointer_fixed,

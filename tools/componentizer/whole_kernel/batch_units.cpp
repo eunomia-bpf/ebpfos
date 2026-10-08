@@ -5,6 +5,7 @@
 #include "../component_link/parameter_debug.h"
 #include "../static_calls/binding.h"
 #include "../idioms/percpu_sources.h"
+#include "../idioms/address_value_arguments.h"
 #include "../idioms/writable_scalar_arguments.h"
 #include "../idioms/writable_source_record_arguments.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -41,6 +42,19 @@ public:
           f->getAddressSpace(), f->getName(), &unit);
       copy->copyAttributesFrom(f); copy->setLinkage(GlobalValue::ExternalLinkage);
       copy->setComdat(nullptr); copy->setSection("");
+      // A physical scalar ABI still carries the callable's logical source
+      // types for component linking. Keep both on extracted declarations.
+      if (auto *original = f->getMetadata("ebpfos.source.value-abi")) {
+        copy->setMetadata("ebpfos.source.value-abi", original);
+        if (auto *scope = f->getSubprogram())
+          copy->setSubprogram(DISubprogram::get(unit.getContext(), scope->getScope(),
+              scope->getName(), scope->getLinkageName(), scope->getFile(), scope->getLine(),
+              scope->getType(), scope->getScopeLine(), scope->getContainingType(),
+              scope->getVirtualIndex(), scope->getThisAdjustment(), scope->getFlags(),
+              DISubprogram::SPFlagZero, nullptr, scope->getTemplateParams(),
+              scope->getDeclaration(), nullptr, scope->getThrownTypes(), scope->getAnnotations(),
+              scope->getTargetFuncName()));
+      }
       return copy;
     }
     if (auto *g = dyn_cast<GlobalVariable>(value)) {
@@ -91,6 +105,7 @@ int main(int argc, char **argv) {
       if (!function.isIntrinsic())
         projections += component_link::normalizePrivateParameters(function);
     errs() << "PRIVATE_PARAMETER_PROJECTIONS functions=" << projections << '\n';
+    errs() << "ADDRESS_VALUE_ABI arguments=" << ebpfos::lowerAddressValueArguments(*source, true) << '\n';
   }
   // Aliases are escaping interfaces for this analysis; retain that evidence
   // until after contracts have been inferred on the original private symbols.
@@ -150,6 +165,9 @@ int main(int argc, char **argv) {
       for (MDNode *node : count->operands()) unit->getOrInsertNamedMetadata("ebpfos.cpu.instances")->addOperand(node);
     ValueToValueMapTy mapping; References references(*unit);
     auto *copy = cast<Function>(references.materialize(&root)); mapping[&root] = copy;
+    // CloneFunctionInto supplies the root's definition scope; the materializer
+    // above supplies declaration scopes only for its callable references.
+    copy->setSubprogram(nullptr);
     auto dest = copy->arg_begin();
     for (const Argument &arg : root.args()) { dest->setName(arg.getName()); mapping[&arg] = &*dest++; }
     SmallVector<ReturnInst *, 8> returns;

@@ -1,6 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generic ABI control: pointers occur after the original register arguments.
 typedef unsigned long word;
+__attribute__((noinline)) word address_words(word a, word b, word c, word d) {
+  return (a & 7) + (b >> 32) * 17 + (c ^ d) * 257;
+}
+// Four source pointers carry only address values to an integer observer;
+// the remaining pointer keeps its ordinary checked memory contract.
+__attribute__((noinline)) word five_addresses(const word *p, void *a, void *b,
+    void *c, void *d, word seed) {
+  word bits = address_words((word)a, (word)b, (word)c, (word)d);
+  return bits + seed + (p ? *p : 0);
+}
 __attribute__((noinline)) word nine(word x, int y, word a, unsigned b,
     const word *p, signed char c, unsigned short d, const word *q, word seed) {
   if (!p || !q) return seed ^ x;
@@ -10,6 +20,12 @@ __attribute__((noinline)) word nine(word x, int y, word a, unsigned b,
 struct context { word args[5]; word result; };
 __attribute__((section("syscall"))) int __v_scalar_driver(struct context *ctx) {
   word p = ctx->args[2] ^ ctx->args[4], q = ctx->args[3] + ctx->args[1];
+  if (ctx->args[0] & 128) {
+    ctx->result = five_addresses((ctx->args[0] & 7) == 0 ? (const word *)0 : &p,
+        (void *)ctx->args[1], (void *)ctx->args[2], (void *)ctx->args[3],
+        (void *)ctx->args[4], ctx->args[0]);
+    return 0;
+  }
   ctx->result = nine(ctx->args[0], (int)ctx->args[1], ctx->args[2],
       (unsigned)ctx->args[3], (ctx->args[0] & 7) == 0 ? (const word *)0 : &p,
       (signed char)ctx->args[3], (unsigned short)ctx->args[4],
