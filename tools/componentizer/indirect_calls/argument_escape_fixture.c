@@ -5,3 +5,4 @@ static __attribute__((noinline)) long invoke(callback fn,long x) {
     return fn(x)+(long)(unsigned long)fn;
 }
 long caller(unsigned which,long x) { return invoke(which ? other : target,x); }
+long constant_caller(long x) { return invoke(target,x); }

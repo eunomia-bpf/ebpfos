@@ -17,6 +17,8 @@ site. Core roots are the 1,821 image members of `CORE.md`; the image has
 | `regex.match` | 1,178 | 13,676 | 6 |
 | `fwnode_operations.get` | 1,177 | 13,678 | 3 |
 | `event_command.count_func` / `trigger` | 1,177 each | 13,675 each | 3 each |
+| `__rb_insert_augmented` callback parameter | 1,176 | 13,680 | 4 |
+| `__rb_erase_color` callback parameter | 1,176 | 13,678 | 6 |
 | Static contention tracepoints | 1,174 each | 13,672 each | 8 each |
 
 `clocksource.read` has five recorded targets but unresolved write effects;

@@ -20,8 +20,10 @@ def main():
     def run(argv, **kwargs):
         subprocess.run(list(map(str, argv)), check=True, **kwargs)
     def discover(stem):
-        run(['clang', '-O1', '-g', '-emit-llvm', '-c', here/(stem+'.c'), '-o', out/(stem+'.bc')])
-        run(['clang', '-target', 'bpf', '-O1', '-g', '-c', here/(stem+'.c'), '-o', out/(stem+'.o')])
+        # Exercise this pass before LLVM's own callback specialization.
+        flags=['-mllvm','-funcspec-max-iters=0']
+        run(['clang', '-O1', '-g', *flags, '-emit-llvm', '-c', here/(stem+'.c'), '-o', out/(stem+'.bc')])
+        run(['clang', '-target', 'bpf', '-O1', '-g', *flags, '-c', here/(stem+'.c'), '-o', out/(stem+'.o')])
         env = {**os.environ, 'EBPFOS_STATIC_CALL_BTF': str(out/(stem+'.o')),
                'EBPFOS_INDIRECT_OUT': str(out/(stem+'.json'))}
         run(['opt', '-passes=verify', out/(stem+'.bc'), '-o', out/'before.bc'])
@@ -187,6 +189,27 @@ def main():
     parameters=json.loads((out/'argument_fixture-bindings.json').read_text())['parameters']
     assert {r['function'] for r in parameters}=={'invoke','relay'}
     assert all(set(r['targets'])=={'target_add','target_xor'} for r in parameters)
+    specialized=json.loads((out/'argument_taken_fixture-bindings.json').read_text())
+    assert specialized['specialized_calls']==4 and len(specialized['specializations'])==3
+    public={r['bound_arguments'][0]['target']:r['function'] for r in specialized['specializations']
+            if r['source']=='public_invoke'}
+    assert set(public)=={'target','other'}
+    sites={r['caller']:r for r in specialized['specialized_call_sites']}
+    assert sites['public_caller']['specialization']==sites['public_again']['specialization']==public['target']
+    assert 'incompatible_caller' not in sites
+    assert not json.loads((out/'argument_escape_fixture-bindings.json').read_text())['specializations']
+    # Reduced signatures retain the real debug ABI and the original BTF
+    # positions. Rediscovery must still identify the typed record argument.
+    env={**os.environ,'EBPFOS_STATIC_CALL_BTF':str(out/'argument_taken_fixture.o'),
+         'EBPFOS_INDIRECT_OUT':str(out/'argument_taken-specialized.json')}
+    run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=ebpfos-indirect-discovery,verify',out/'argument_taken_fixture-lowered.bc','-disable-output'],env=env)
+    rediscovered=json.loads((out/'argument_taken-specialized.json').read_text())
+    cloned={r['function'] for r in specialized['specializations']}
+    assert not any(r['function'] in cloned and r['reason']=='erased_pointer_store'
+                   for r in rediscovered['unattributed_writes'])
+    ir=subprocess.check_output(['llvm-dis',str(out/'argument_taken_fixture-lowered.bc'),'-o','-'],text=True)
+    assert '!ebpfos.source.parameters' in ir
     if args.census:
         (out/'cohort').write_text('ops_caller\nsingleton_caller\nopen_caller\ncaller\n')
         (out/'symbols').write_text('')
@@ -259,7 +282,15 @@ def main():
         assert graph(out/'object_copy_prototype_fixture-lowered.bc')['caller']['indirect_sites']==1
         assert not g['copy_ops_caller']['indirect_sites']
         assert not graph(out/'argument_fixture-lowered.bc')['invoke']['indirect_sites']
-        assert graph(out/'argument_taken_fixture-lowered.bc')['invoke']['indirect_sites']==1
+        specialized_graph=graph(out/'argument_taken_fixture-lowered.bc')
+        assert specialized_graph['invoke']['indirect_sites']==1
+        assert specialized_graph['public_invoke']['indirect_sites']==1
+        for name in ('public_caller','public_again','other_caller'):
+            entry=sites[name]['specialization']
+            assert specialized_graph[name]['callees']==[entry]
+            assert not specialized_graph[entry]['indirect_sites']
+            assert specialized_graph[entry]['callees']==[next(target for target,clone in public.items() if clone==entry)]
+        assert specialized_graph['incompatible_caller']['callees']==['public_invoke']
         assert graph(out/'argument_escape_fixture-lowered.bc')['invoke']['indirect_sites']==1
     print('Direct dispatch/singleton; both target closures; singleton preserves address observation; open writes refused: pass')
 

@@ -6,9 +6,13 @@
 | Single-target direct calls and typed record-array members | Pending next full WK run | Compiler controls pass |
 | Read-only callback arrays: initializer set and dispatch | Pending next full WK run | Compiler controls pass; differential pending admission |
 | Private mutable callback storage: initializer/store set, SSA equality, writer dependencies | Pending next full WK barrier table and closure count | Compiler controls pass; differential pending admission |
+| Constant callbacks at open helper entries: specialize the real body against the source BTF prototype | Pending next full WK barrier table and closure count | Compiler controls and whole-image LLVM verification pass; differential pending admission |
 
 Whole-image LLVM verification passes: **602 static calls / 374 bindings;
-34 indirect calls lowered (previously 28), 3,434 unresolved or unsupported**.
+35 indirect calls lowered, 3,445 unresolved or unsupported**, including copied
+helper bodies. Callback specialization retargets **124 calls to 33 helpers**,
+using 79 compiled specializations; 25 calls use the two red-black-tree helpers
+(ranked at 1,176 core / 13,680 and 13,678 image roots). Open entries remain open.
 Eight globals are encoded: six read-only arrays and two private mutable cells.
 All 1,561 nominal field target sets and closed flags are unchanged.
 These compiler counts grant no stock-verifier admission or closure credit.
@@ -31,3 +35,11 @@ Raw: `results/sc-call-priority-20261007.tar.gz` (`ranked-bindings.tsv`,
 Lowering now omits diagnostic flow histories while retaining compact BTF
 storage types, targets and unknowns; discovery still records histories.
 The verified full run peaked at 1.7 GiB. No new closure fixture or KVM run.
+
+Raw: `results/sc-core-callback-specialization-20261008.tar.gz`
+(`summary.json`, `bindings.json`, `lower-result.json`, `verified-lower.log`,
+`controls.log`, `static-controls.log`, `build.log`, `pass.so`, `census.so`,
+`controls/argument_taken_fixture*`, `controls/argument_taken-specialized.json`,
+`controls/argument_escape_fixture*`). Controls check real helper-body edges,
+reuse, incompatible prototypes, address observation and typed writes after
+removing a callback parameter. Discovery remains byte-for-byte read-only.

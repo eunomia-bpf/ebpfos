@@ -2,6 +2,10 @@
 // Linux static-call definitions and updates are compiler/runtime bindings.
 #include "../btf_image.h"
 #include "binding.h"
+#include "llvm/BinaryFormat/Dwarf.h"
+#include "../component_link/parameter_debug.h"
+#include "../debug_linkage.h"
+#include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "llvm/Transforms/Utils/GlobalStatus.h"
 #include "llvm/Support/MemoryBuffer.h"
@@ -14,7 +18,6 @@
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/DIBuilder.h"
-#include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -62,6 +65,7 @@ struct Analysis {
   Module &m;
   ebpfos::BTF btf;
   bool recordFlows;
+  unsigned sourceParameterKind=~0U;
   std::map<GlobalVariable *,Binding> bindings;
   std::map<Function *,Binding *> trampolines;
   std::map<Function *,std::vector<CallBase *>> callers;
@@ -85,6 +89,9 @@ struct Analysis {
   json::Array unassociated,registrationEffects;
   explicit Analysis(Module &mod,const char *path,bool records=true):m(mod),btf(path),recordFlows(records) {
     if(!btf.data)report_fatal_error(Twine(btf.error));
+    SmallVector<StringRef> metadataKinds;mod.getContext().getMDKindNames(metadataKinds);
+    for(unsigned i=0;i<metadataKinds.size();++i)
+      if(metadataKinds[i]=="ebpfos.source.parameters")sourceParameterKind=i;
     for(auto &f:m) { unsigned index=0;
       for(auto &i:instructions(f)) {positions[&i]=++index;
         if(auto *c=dyn_cast<CallBase>(&i))if(auto *f=function(c->getCalledOperand()))callers[f].push_back(c);
@@ -255,6 +262,13 @@ struct Analysis {
     auto *parent=arg->getParent();auto *p=btf.type(prototype(parent));
     if(!p || !btf_is_func_proto(p))return -1;
     unsigned parameter=arg->getArgNo();
+    if(auto *map=sourceParameterKind!=~0U ? parent->getMetadata(sourceParameterKind) : nullptr) {
+      if(map->getNumOperands()!=parent->arg_size())return -1;
+      auto *position=mdconst::dyn_extract<ConstantInt>(map->getOperand(parameter));
+      if(!position || position->getValue().getActiveBits()>32)return -1;
+      parameter=position->getZExtValue();
+      return parameter<btf_vlen(p) ? int(parameter) : -1;
+    }
     if(btf_vlen(p)!=parent->arg_size()) {
       // Reduced signatures retain the source parameter's debug value mapping.
       // Do not use the reduced IR index to index the original BTF contract.
@@ -754,6 +768,7 @@ bool abiPrototype(Analysis &a,Binding &b) {
   return true;
 }
 #include "indirect_calls.h"
+#include "../indirect_calls/specialize.h"
 #include "../indirect_calls/lower.h"
 struct Lower:PassInfoMixin<Lower> {
   PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {

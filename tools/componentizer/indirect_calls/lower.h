@@ -224,6 +224,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     const char *path=std::getenv("EBPFOS_STATIC_CALL_BTF");if(!path)report_fatal_error("indirect lowering needs source BTF");
     if(m.getDataLayout().getPointerSizeInBits()!=64)report_fatal_error("entry identities need 64-bit source pointer slots");
     if(m.getNamedMetadata("ebpfos.field.bindings"))report_fatal_error("indirect fields already lowered");
+    CallbackSpecialize specialization;specialization.run(m,path);
     Analysis a(m,path,false);IndirectAnalysis analysis(a);analysis.discover();
     sourceAnalysis=&analysis;
     std::map<Field,std::set<Function *>> readers,dispatchers;
@@ -544,12 +545,15 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     if(const char *report=std::getenv("EBPFOS_FIELD_BINDINGS_OUT")) {
       std::error_code error;raw_fd_ostream out(report,error);
       if(error)report_fatal_error("cannot write field publication report");
-      out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"fields",std::move(publication)},
+      out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"specializations",std::move(specialization.records)},
+        {"specialized_calls",specialization.rewritten},{"specialized_call_sites",std::move(specialization.sites)},
+        {"fields",std::move(publication)},
         {"parameters",std::move(parameters)},{"globals",std::move(globalPublication)}}));
     }
     errs()<<"indirect_calls_lowered="<<lowered<<" unresolved_or_unsupported="<<blocked<<" encoded_fields="<<selected.size()
       <<" field_binding_entries="<<rows.size()<<" encoded_parameters="<<encodedArguments.size()
-      <<" encoded_tables="<<encodedTables.size()<<"\n";
+      <<" encoded_tables="<<encodedTables.size()<<" callback_specializations="<<specialization.clones.size()
+      <<" specialized_calls="<<specialization.rewritten<<"\n";
     return PreservedAnalyses::none();
   }
 };
