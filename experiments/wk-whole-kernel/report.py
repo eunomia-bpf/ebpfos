@@ -114,7 +114,18 @@ def owner(cause, candidates):
     return 'V'
 
 
+def idiom_label(name):
+    labels = {'kernel_field_write':'field write','kernel_global_write':'global write',
+              'loop_no_static_bound':'unknown loop bound','pointer_traversal_candidate':'pointer walk',
+              'rcu_pointer_load_candidate':'RCU pointer load','indirect_call':'indirect call',
+              'per_cpu':'per CPU','may_write':'possible write','lock_acquire':'lock acquire',
+              'lock_release':'lock release','lock_interrupt_state':'IRQ state','unknown':'unknown effects'}
+    short = name.removeprefix('native_effect:')
+    return labels.get(short, short.replace('_',' '))
+
+
 def publish(run, rows, inventory, limit, auxiliary=()):
+    run = run.resolve()
     candidates = idioms(); graph = {r['function']: r for r in inventory}
     if not auxiliary: auxiliary = recover_auxiliary(run, rows, inventory)
     refresh_failure_diagnostics(run, [*rows, *auxiliary])
@@ -165,7 +176,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         'The load test entry is never executed; globals use BTF entry typing, static helpers use caller context.\n\n')
     header += '| Cause × M2 idiom candidates | Functions | Owner | Three examples |\n|---|---:|---|---|\n'
     for c in clusters[:20]:
-        label = (c['cause']+' × '+(', '.join(c['idioms']) or 'none')).replace('|','/').replace('\n',' ')
+        label = (c['cause']+' × '+(', '.join(idiom_label(i) for i in c['idioms']) or 'none')).replace('|','/').replace('\n',' ')
         header += f'| {label} | {c["functions"]} | {c["owner"]} | '+', '.join('`'+n+'`' for n in c['examples'])+' |\n'
     header += (f'\nU effects; V types; P assembly; SC call bindings. Candidates are M2 observations, not diagnosed proofs. '
         f'Closure-complete is the conjunction of current batch admissions over the recorded call graph; '
