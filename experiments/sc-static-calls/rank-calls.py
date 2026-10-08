@@ -2,6 +2,9 @@
 """Rank recorded call obligations using M2's existing SCC reachability code."""
 import argparse
 import csv
+import gzip
+import hashlib
+import io
 import json
 from pathlib import Path
 import tarfile
@@ -17,6 +20,8 @@ def member(archive, name, binary=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--wk-run', type=Path)
+    parser.add_argument('--core-archive', type=Path, default=Path('results/m2-core-20261007.tar.gz'))
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     if not (args.out/'indirect-sites.json').exists():
@@ -36,19 +41,29 @@ def main():
                                    for r in discovery['bindings']]}
         (args.out/'static-sites.json').write_text(json.dumps(projection)+'\n')
         del discovery, projection
-    core_archive = Path('results/m2-core-20261007.tar.gz')
+    core_archive = args.core_archive
+    core_prefix = core_archive.name.removesuffix('.tar.gz')+'/'
     graph_archive = Path('results/m2-linear-sha-round-20261007.tar.gz')
     core = types.ModuleType('m2_core')
-    exec(compile(member(core_archive, 'm2-core-20261007/core.py', True),
-                 'm2-core-20261007/core.py', 'exec'), core.__dict__)
+    exec(compile(member(core_archive, core_prefix+'core.py', True),
+                 core_prefix+'core.py', 'exec'), core.__dict__)
     graph, roots, graph_hash = core.read_graph(
         graph_archive, 'm2-linear-sha-round-20261007/compiled-census.json')
+    if args.wk_run:
+        data = gzip.decompress((args.wk_run/'functions.tsv.gz').read_bytes())
+        records = list(csv.DictReader(io.StringIO(data.decode()), delimiter='\t'))
+        graph = {r['function']: {'callees':list(filter(None,r['callees'].split(','))),
+                  'indirect_sites':int(r['indirect'])} for r in records}
+        graph_hash = hashlib.sha256(data).hexdigest()
     masks, _ = core.reachability(graph, roots)
-    common = member(core_archive, 'm2-core-20261007/common-core.tsv', True).decode()
+    common = member(core_archive, core_prefix+'common-core.tsv', True).decode()
     core_roots = {r['function'] for r in csv.DictReader(common.splitlines(), delimiter='\t')
                   if r['image_function'] == '1'}
     core_mask = sum(1 << index for index, name in enumerate(roots) if name in core_roots)
-    assert core_mask.bit_count() == 1821 and len(roots) == 21462
+    core_summary = member(core_archive, core_prefix+'summary.json')
+    assert core_mask.bit_count() == core_summary['common_core']['image_functions']
+    assert len(roots) == core_summary['image_functions']
+    assert graph_hash == core_summary['compiled_graph_sha256']
 
     # These are projections of already recorded C++ discovery outputs; no new
     # census, IR copies, or independent closure measurement implementation.
@@ -69,7 +84,7 @@ def main():
     for call in indirect['calls']:
         # Closed value flows whose source function has no unresolved calls in
         # M2's graph are no longer call barriers in this frozen graph.
-        if call['closed'] and not graph.get(call['function'], {}).get('indirect_sites', 0):
+        if not graph.get(call['function'], {}).get('indirect_sites', 0):
             continue
         if call['fields']:
             for field in call['fields']:
@@ -92,6 +107,8 @@ def main():
                 [t['function'] for t in call['targets']], call['unknown'], call['closed'])
     for binding in static['bindings']:
         for site in binding['call_sites']:
+            if args.wk_run and not graph.get(site['function'], {}).get('indirect_sites', 0):
+                continue
             add('static', binding['key'], binding['key'], site,
                 [t['function'] for t in binding['known_targets']], binding['unknown'],
                 not binding['unknown'])
@@ -138,11 +155,14 @@ def main():
     summary = {'image_roots': len(roots), 'core_roots': len(core_roots),
                'bindings': len(rows), 'membership_checks': checked,
                'graph_archive': str(graph_archive), 'graph_sha256': graph_hash,
+               'wk_graph':str(args.wk_run/'functions.tsv.gz') if args.wk_run else None,
+               'core_archive':str(core_archive),
                'indirect_archive': 'results/sc-indirect-20261007.tar.gz',
                'static_archive': 'results/sc-registration-effects-20261007.tar.gz',
                'scope': 'Known paths to recorded unresolved sites, counting each root once; '
                         'not newly admitted functions. Frozen graph matches CORE.md. '
-                        'Indirect locations predate the seven read-only-array lowerings.',
+                        'Recorded locations precede recent lowering; owners without open calls '
+                        'are excluded. Mixed open/closed owners may still overcount sites.',
                'top': rows[:20]}
     (args.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     for row in rows[:20]:

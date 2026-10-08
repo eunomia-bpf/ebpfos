@@ -1,39 +1,42 @@
 # SC call barriers, ranked against CORE.md
 
-Each count is a distinct root whose known M2 graph reaches a recorded call
-site. Core roots are the 1,821 image members of `CORE.md`; the image has
-21,462 roots. Counts overlap and are priorities, not admission gains.
+Counts are distinct roots reaching recorded unresolved call owners in WK's
+20261007T223250Z graph: **2,118 core image members / 21,462 image roots**.
+Counts overlap; they are priorities, not admission gains. Owners with no
+remaining indirect calls are excluded. Recorded sites predate recent lowering;
+mixed open/closed owners can still overcount individual sites.
 
 | Binding / value source | Core roots | Image roots | Sites |
 | --- | ---: | ---: | ---: |
-| `clocksource.read` | 1,180 | 13,723 | 26 |
-| `delay_fn` | 1,180 | 13,709 | 5 |
-| `fwnode_operations.get_parent` | 1,179 | 13,694 | 10 |
-| `pmu.pmu_enable` | 1,179 | 13,683 | 16 |
-| Unrecovered value in `fwnode_get_next_parent` | 1,179 | 13,682 | 1 |
-| `pmu.pmu_disable` | 1,179 | 13,681 | 14 |
-| Static `apic_call_read` | 1,178 | 13,714 | 79 |
-| `pmu.del` | 1,178 | 13,677 | 1 |
-| `regex.match` | 1,178 | 13,676 | 6 |
-| `fwnode_operations.get` | 1,177 | 13,678 | 3 |
-| `event_command.count_func` / `trigger` | 1,177 each | 13,675 each | 3 each |
-| `__rb_insert_augmented` callback parameter | 1,176 | 13,680 | 4 |
-| `__rb_erase_color` callback parameter | 1,176 | 13,678 | 6 |
-| Static contention tracepoints | 1,174 each | 13,672 each | 8 each |
+| `struct bpf_prog.bpf_func` | 1,410 | 13,912 | 42 |
+| `struct clocksource.read` | 1,180 | 13,725 | 26 |
+| `@delay_fn+0` | 1,180 | 13,711 | 5 |
+| `struct fwnode_operations.get_parent` | 1,179 | 13,696 | 10 |
+| `struct pmu.pmu_enable` | 1,179 | 13,685 | 16 |
+| `fwnode_get_next_parent:30` | 1,179 | 13,684 | 1 |
+| `struct pmu.pmu_disable` | 1,179 | 13,683 | 14 |
+| `__SCK__apic_call_read` | 1,178 | 13,716 | 79 |
+| `struct pmu.del` | 1,178 | 13,679 | 1 |
+| `struct regex.match` | 1,178 | 13,678 | 6 |
+| `struct fwnode_operations.get` | 1,177 | 13,680 | 3 |
+| `struct event_command.count_func` | 1,177 | 13,677 | 3 |
+| `struct event_command.trigger` | 1,177 | 13,677 | 3 |
+| `__rb_insert_augmented:argument:2` | 1,176 | 13,682 | 4 |
+| `__rb_erase_color:argument:2` | 1,176 | 13,680 | 6 |
+| `struct pmu.event_idx` | 1,176 | 13,677 | 1 |
+| `struct sched_class.put_prev_task` | 1,176 | 13,676 | 4 |
 
-`clocksource.read` has five recorded targets but unresolved write effects;
-`delay_fn` has three targets and a mutable-global value flow. APIC bindings
-retain unresolved updates; contention tracepoints retain dynamic registration
-flows. These lead the work queue ahead of subsystem-only tables.
+`bpf_prog.bpf_func` retains dynamic program values; its two recorded functions
+are not a closed set. `clocksource.read` has five recorded functions but
+unattributed write effects. APIC updates and tracepoint registrations also
+retain unresolved value flows. Constant callback specialization addresses
+known actual operands in the core helper queue without discarding these
+obligations. Admission and differential execution await corrected WK results.
 
-Raw: `results/sc-call-priority-20261007.tar.gz`: `ranked-bindings.tsv`,
+Raw: `results/sc-call-priority-wk-20261008.tar.gz`: `ranked-bindings.tsv`,
 `ranked-bindings.json`, `summary.json`, `indirect-sites.json`,
 `static-sites.json`, `report.log`. `rank-calls.py` reuses M2's archived SCC
-reachability implementation and existing C++ outputs; no new census or
-canonical input copy. Independent traversal checks membership for 30 real
-roots. The frozen graph matches `CORE.md`; indirect locations predate the
-seven read-only-array lowerings, which do not change these leading entries.
-
-| Rule | Functions newly admitted | Differential test |
-| --- | ---: | --- |
-| Priority measurement only | 0 | No execution claimed |
+reachability code and existing C++ discovery outputs. Graph and membership
+match `results/m2-core-wk-20261008.tar.gz`; independent traversal checks
+70,650 memberships across 30 real roots. Canonical inputs are referenced,
+not copied.
