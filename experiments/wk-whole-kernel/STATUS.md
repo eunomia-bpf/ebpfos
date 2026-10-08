@@ -1,36 +1,38 @@
 # Whole-image batch
 
-Compiled **13778/20,965**; own-body admitted **1056/20,965**; closure-complete **989/20,965**. All-eBPF boot/BusyBox untested.
+Compiled **12902/20,965**; own-body admitted **1448/20,965**; closure-complete **1380/20,965**. All-eBPF boot/BusyBox untested.
 
-Saved-log attribution correction in this same run: admitted +67, closure_complete +0; no new compiler run.
+Delta from previous full run: compiled -876, admitted +392, closure_complete +391.
+
+This run also repairs measurement: Root first in LLVM function order; retain own global success before a real callee failure. Admission changes include this repair, not just compiler rules.
 
 Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
 | Normalized cause | Functions | Owner | Largest M2 candidate set (breakdown only) | Three examples |
 |---|---:|---|---|---|
-| dependency not compiled | 8536 | P/U/V (callees) | possible write: 1498 | `FSE_readNCount`, `IO_APIC_get_PCI_irq_vector`, `MP_bus_info` |
-| codegen: x86 inline assembly reached BPF backend (invalid register/token name: 3606, flag constraint {@cc..}: 1085, register constraint {ax}: 370, register constraint {cx}: 201, invalid operand: 157, register constraint q: 47) | 5481 | P | field write, possible write, unknown effects…: 288 | `BUG_func`, `ZSTD_initDCtx_internal`, `___d_drop` |
-| unresolved_symbol: callee bodies or call bindings unavailable for this load | 1092 | SC | indirect call, unknown loop bound, pointer walk: 303 | `ZSTD_DCtx_refDDict`, `ZSTD_DCtx_selectFrameDDict`, `ZSTD_decodeFrameHeader` |
-| codegen: unsupported argument ABI | 1086 | V | possible write: 256 | `FSE_buildDTable_wksp`, `HUF_decompress1X1_DCtx_wksp`, `HUF_decompress1X2_DCtx_wksp` |
-| btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 617 | V | none: 475 | `LZ4_decompress_fast_extDict`, `ZSTD_DDictHashSet_emplaceDDict`, `ZSTD_checkContinuity` |
-| pointer_provenance: # invalid mem access 'mem_or_null' | 542 | V | none: 231 | `FSE_initDState`, `HUF_fillDTableX2ForWeight`, `LZ4_decompress_fast_continue` |
-| codegen: unimplemented opcode | 364 | U | field write, global write, list or tree…: 162 | `__devm_ioremap`, `__devres_alloc_node`, `__get_wchan` |
-| no_diagnostic_store | 333 | U | field write: 161 | `ZSTD_DCtx_setFormat`, `ZSTD_DCtx_setMaxWindowSize`, `ZSTD_DCtx_setParameter` |
-| unresolved_indirect_call: CALLX opcode 8d | 276 | SC | indirect call: 191 | `ZSTD_DCtx_reset`, `ZSTD_freeDCtx`, `ZSTD_freeDDict` |
-| codegen: unsupported LLVM opcode | 119 | U | possible write: 28 | `BIT_initDStream`, `BIT_initDStream.16695`, `FSE_buildDTable_internal` |
-| pointer_provenance: # invalid mem access 'scalar' | 84 | V | none: 27 | `__device_links_queue_sync_state`, `__pause_named_trigger`, `__tick_broadcast_oneshot_control` |
-| memory_bounds: access beyond BTF type bounds | 82 | V | none: 20 | `__anon_vma_interval_tree_augment_rotate`, `__bpf_lru_list_rotate`, `__range_it_augment_rotate` |
-| pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first | 75 | V | none: 20 | `LZ4_decompress_fast`, `LZ4_decompress_fast_usingDict`, `ZSTD_safecopy` |
-| memory_bounds: invalid access to map value, value_size=# off=# size=# | 61 | V | none: 28 | `__x64_sys_ni_syscall`, `acpi_duplicate_processor_id`, `acr_is_visible` |
-| other: Caller passes invalid args into func## ('<symbol>') | 50 | V | global write, read only: 20 | `__control_devkmsg`, `__show_smap`, `acpi_enforce_resources_setup` |
-| offset_bounds: # unbounded memory access, make sure to bounds check any such access | 44 | V | none: 18 | `HUF_selectDecoder`, `acpi_get_cpu_uid`, `acpi_get_psd_map` |
-| offset_bounds: math between map_value pointer and register with unbounded min value is not allowed | 44 | V | per CPU: 19 | `acpi_cpc_valid`, `acpi_map_cpuid`, `acpi_processor_get_bios_limit` |
-| codegen: only small returns supported | 39 | V | field write, list or tree, lock acquire…: 7 | `__arg_track_join`, `__simple_recursive_removal`, `__simple_unlink` |
-| codegen: unsupported dynamic stack allocation | 36 | U | free, possible write, per CPU: 12 | `HUF_readDTableX1_wksp`, `HUF_readDTableX2_wksp`, `__bpf_core_types_match` |
-| codegen: aggregate returns are not supported | 35 | V | none: 26 | `ZSTD_dParam_getBounds`, `arg_merge_offsets`, `build_open_how` |
+| dependency not compiled | 8268 | P/U/V/SC (callees) | possible write: 1535 | `FSE_readNCount`, `FSE_readNCount_body_bmi2`, `HUF_decompress1X1_DCtx_wksp` |
+| codegen: x86 inline assembly reached BPF backend (invalid register/token name: 2998, flag constraint {@cc..}: 943, register constraint {ax}: 223, register constraint {cx}: 176, invalid operand: 116, register constraint q: 50) | 4522 | P | field write, possible write, unknown effects…: 288 | `BUG_func`, `ZSTD_initDCtx_internal`, `___d_drop` |
+| types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC | indirect call, unknown loop bound, pointer walk: 317 | `ZSTD_DCtx_loadDictionary_advanced`, `ZSTD_DCtx_refDDict`, `ZSTD_DCtx_reset` |
+| codegen: unsupported argument ABI | 708 | V | possible write: 223 | `HUF_readStats`, `HUF_readStats_body_bmi2`, `HUF_readStats_wksp` |
+| unresolved_symbol: callee bodies or call bindings unavailable for this load | 682 | SC | none: 253 | `__absent_pages_in_range`, `__alt_reloc_selftest`, `__bpf_arch_ibpb` |
+| pointer_provenance: # invalid mem access 'mem_or_null' | 560 | V | none: 239 | `FSE_initDState`, `HUF_fillDTableX2ForWeight`, `LZ4_decompress_fast_continue` |
+| no_diagnostic_store | 345 | U | field write: 169 | `ZSTD_DCtx_setFormat`, `ZSTD_DCtx_setMaxWindowSize`, `ZSTD_DCtx_setParameter` |
+| codegen: unimplemented opcode | 340 | U | field write, global write, list or tree…: 162 | `__devres_alloc_node`, `__get_wchan`, `__irq_work_queue_local` |
+| btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 249 | V | none: 108 | `BIT_initDStream`, `BIT_initDStream.16695`, `FSE_buildDTable_internal` |
+| pointer_provenance: # invalid mem access 'scalar' | 98 | V | none: 35 | `__device_links_queue_sync_state`, `__pause_named_trigger`, `__tick_broadcast_oneshot_control` |
+| codegen: unsupported LLVM opcode | 90 | U | possible write: 28 | `SEQ_printf`, `__btf_verifier_log`, `__dev_probe_failed` |
+| memory_bounds: access beyond BTF type bounds | 86 | V | none: 24 | `__anon_vma_interval_tree_augment_rotate`, `__bpf_lru_list_rotate`, `__range_it_augment_rotate` |
+| pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first | 78 | V | none: 20 | `LZ4_decompress_fast`, `LZ4_decompress_fast_usingDict`, `LZ4_decompress_safe_usingDict` |
+| codegen: unsupported dynamic stack allocation | 71 | U | free, possible write, per CPU: 12 | `FSE_decompress_wksp_bmi2`, `FSE_decompress_wksp_body_bmi2`, `FSE_readNCount_bmi2` |
+| codegen: LLVM ERROR: Named registers not implemented for this target | 65 | V | none: 10 | `__bitmap_weight`, `__bitmap_weight_and`, `__bitmap_weight_andnot` |
+| memory_bounds: invalid access to map value, value_size=# off=# size=# | 65 | V | none: 29 | `__probestub_cap_capable`, `__probestub_xdp_devmap_xmit`, `__probestub_xdp_redirect` |
+| other: Caller passes invalid args into func## ('<symbol>') | 51 | V | global write, read only: 20 | `HUF_decompress4X1_usingDTable_internal_fast`, `__control_devkmsg`, `__show_smap` |
+| offset_bounds: # unbounded memory access, make sure to bounds check any such access | 41 | V | none: 16 | `HUF_selectDecoder`, `acpi_get_cpu_uid`, `acpi_get_psd_map` |
+| offset_bounds: math between map_value pointer and register with unbounded min value is not allowed | 41 | V | per CPU: 19 | `acpi_cpc_valid`, `acpi_map_cpuid`, `acpi_processor_get_bios_limit` |
+| codegen: only small returns supported | 36 | V | field write, list or tree, lock acquire…: 7 | `__arg_track_join`, `__simple_unlink`, `adjust_scalar_min_max_vals` |
 
-Blocking callees ranked by compiled functions blocked (overlapping sets): `native_sched_clock` 8218 (not compiled, P); `sched_clock` 8207 (not compiled, P); `bpf_trace_run1` 8037 (not compiled, P); `bpf_trace_run2` 8036 (not compiled, P); `bpf_trace_run3` 8027 (not compiled, P).
+Blocking callees ranked by compiled functions blocked (overlapping sets): `native_sched_clock` 7888 (not compiled, P); `sched_clock` 7880 (not compiled, P); `bpf_trace_run1` 7710 (not compiled, SC); `bpf_trace_run2` 7709 (not compiled, SC); `bpf_trace_run3` 7700 (not compiled, SC).
 
-U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261008T002802Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed compiler/KVM logs. Completed runs discard load objects/units; only two full raw directories remain.
+U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261008T014152Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed compiler/KVM logs. Completed runs discard load objects/units; only two full raw directories remain.
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
