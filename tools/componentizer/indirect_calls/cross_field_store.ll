@@ -35,3 +35,39 @@ define void @data_record_unknown_read(ptr %source) {
   call void @llvm.memcpy.p0.p0.i64(ptr %data, ptr %source, i64 16, i1 false)
   ret void
 }
+; Both possible eight-byte slots stay inside the native data subobject.
+define void @bounded_data_write(i64 %index, i64 %bits) {
+  %bounded = and i64 %index, 1
+  %data = getelementptr i8, ptr @linked_object, i64 16
+  %slot = getelementptr i64, ptr %data, i64 %bounded
+  store i64 %bits, ptr %slot
+  ret void
+}
+define i64 @bounded_data_read(i64 %index) {
+  %bounded = and i64 %index, 1
+  %data = getelementptr i8, ptr @linked_object, i64 16
+  %slot = getelementptr i64, ptr %data, i64 %bounded
+  %bits = load i64, ptr %slot
+  ret i64 %bits
+}
+define void @bounded_data_copy(i64 %index) {
+  %bounded = and i64 %index, 1
+  %data = getelementptr i8, ptr @linked_object, i64 16
+  %slot = getelementptr i64, ptr %data, i64 %bounded
+  call void @llvm.memcpy.p0.p0.i64(ptr %data, ptr %slot, i64 8, i1 false)
+  ret void
+}
+; A bounded index can still reach code storage or leave the native object.
+define void @bounded_cross_field_write(i64 %index, i64 %bits) {
+  %bounded = and i64 %index, 1
+  %slot = getelementptr i64, ptr @linked_object, i64 %bounded
+  store i64 %bits, ptr %slot
+  ret void
+}
+define void @bounded_overrun_write(i64 %index, i64 %bits) {
+  %bounded = and i64 %index, 1
+  %data = getelementptr i8, ptr @linked_object, i64 24
+  %slot = getelementptr i64, ptr %data, i64 %bounded
+  store i64 %bits, ptr %slot
+  ret void
+}

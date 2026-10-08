@@ -252,6 +252,24 @@ def main():
         assert entry['closed'] and entry['encoded']==encoded
         assert not spans['write_effects']['unattributed_writes']
         assert spans['write_effects']['data_intrinsic_writes']==(2 if encoded else 1)
+    for stem,functions,closed in [
+        ('bounded-data',['bounded_data_write','bounded_data_read','bounded_data_copy'],True),
+        ('bounded-code',['bounded_cross_field_write'],False),
+        ('bounded-overrun',['bounded_overrun_write'],False)]:
+        run(['llvm-extract',*['--func='+f for f in functions],out/'cross_field_store.bc','-o',out/(stem+'.bc')])
+        run(['llvm-link',out/'fixture.bc',out/(stem+'.bc'),'-o',out/(stem+'-fixture.bc')])
+        env['EBPFOS_FIELD_BINDINGS_OUT']=str(out/(stem+'-bindings.json'))
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-indirect-lower,verify',out/(stem+'-fixture.bc'),'-S','-o',out/(stem+'-lowered.ll')],env=env)
+        spans=json.loads((out/(stem+'-bindings.json')).read_text())
+        entry=next(r for r in spans['fields'] if r['field']=='struct linked_methods.run')
+        assert entry['closed']==closed and entry['encoded']==closed
+        assert bool(spans['write_effects']['unattributed_writes']) != closed
+        if closed:
+            text=(out/(stem+'-lowered.ll')).read_text()
+            assert 'store i64 %bits, ptr %slot' in text and 'load i64, ptr %slot' in text
+            assert '@llvm.memcpy.p0.p0.i64(ptr %data, ptr %slot, i64 8, i1 false)' in text
+            assert spans['write_effects']['data_intrinsic_writes']==1
     env['EBPFOS_INDIRECT_OUT']=str(out/'masked_fixture.json')
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
          '-passes=ebpfos-indirect-lower,verify', out/'masked_fixture.bc', '-o',

@@ -144,6 +144,44 @@ struct IndirectAnalysis {
     }
     return btf_is_int(t) || btf_is_enum(t) || btf_is_enum64(t) || btf_is_float(t);
   }
+  bool boundedDataSpan(Value *address,uint64_t bytes) {
+    // Enclose every possible byte offset of the GEP chain. A bounded index
+    // is not enough: the whole access interval must avoid all code slots and
+    // fit the complete native object. This proves an effect, not allocation
+    // authority or bounds for the generated program.
+    const auto &layout=a.m.getDataLayout();int64_t low=0,high=0;
+    Value *base=address;bool variable=false;
+    for(unsigned depth=0;depth<=24;++depth) {
+      base=base->stripPointerCasts();auto *gep=dyn_cast<GEPOperator>(base);
+      if(!gep)break;
+      if(depth==24 || gep->getPointerAddressSpace()!=0 ||
+         layout.getIndexTypeSizeInBits(gep->getType())!=64)return false;
+      MapVector<Value *,APInt> indices;APInt constant(64,0);
+      if(!gep->collectOffset(layout,64,indices,constant) ||
+         __builtin_add_overflow(low,constant.getSExtValue(),&low) ||
+         __builtin_add_overflow(high,constant.getSExtValue(),&high))return false;
+      for(auto &[index,scale]:indices) {
+        if(!index->getType()->isIntegerTy() || index->getType()->getIntegerBitWidth()>64)return false;
+        auto range=computeConstantRange(index,true);if(range.isEmptySet())return false;
+        int64_t first,last;
+        if(__builtin_mul_overflow(range.getSignedMin().getSExtValue(),scale.getSExtValue(),&first) ||
+           __builtin_mul_overflow(range.getSignedMax().getSExtValue(),scale.getSExtValue(),&last))return false;
+        if(first>last)std::swap(first,last);
+        if(__builtin_add_overflow(low,first,&low) || __builtin_add_overflow(high,last,&high))return false;
+        variable=true;
+      }
+      base=gep->getPointerOperand();
+    }
+    if(!variable || low<0 || high<low || bytes>UINT64_MAX-uint64_t(high-low))return false;
+    unsigned root=a.objectType(base),type=root;bool record=false;
+    for(unsigned depth=0;depth<=24;++depth) {
+      auto *t=a.btf.type(a.btf.strip(type));if(!t)return false;
+      if(btf_is_struct(t) || btf_is_union(t)){record=true;break;}
+      if(!btf_is_array(t))break;
+      type=btf_array(t)->type;
+    }
+    return record && dataSpan(root,uint64_t(low),uint64_t(high-low)+bytes);
+  }
   bool nonCodeSpan(Value *address,uint64_t bytes) {
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     unsigned root=a.objectType(base);
@@ -174,7 +212,7 @@ struct IndirectAnalysis {
       if(view && *view!=span)return false;
       view=span;
     }
-    return view && dataSpan(view->first,view->second,bytes);
+    return (view && dataSpan(view->first,view->second,bytes)) || boundedDataSpan(address,bytes);
   }
   bool nonCodeAccess(Value *address,Type *valueType) {
     auto bytes=a.m.getDataLayout().getTypeStoreSize(valueType);

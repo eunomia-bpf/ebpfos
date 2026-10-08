@@ -179,6 +179,25 @@ int main(int argc,char **argv) {
   // alone is insufficient to erase a read from an unknown source.
   auto *linked=module->getNamedGlobal("linked_object");if(!linked)return 2;
   builder.SetInsertPoint(exit->getTerminator());
+  auto *unknownIndex=builder.CreateLoad(builder.getInt64Ty(),recordArray);
+  auto *boundedIndex=builder.CreateAnd(unknownIndex,builder.getInt64(3));
+  auto *boundedWords=builder.CreateGEP(builder.getInt64Ty(),recordArray,boundedIndex);
+  auto *crossingWords=builder.CreateGEP(builder.getInt64Ty(),recordArray,
+    builder.CreateAdd(boundedIndex,builder.getInt64(3)));
+  auto *overrunWords=builder.CreateGEP(builder.getInt64Ty(),recordArray,
+    builder.CreateAdd(boundedIndex,builder.getInt64(20)));
+  auto *negativeWords=builder.CreateGEP(builder.getInt64Ty(),recordArray,
+    builder.CreateSub(boundedIndex,builder.getInt64(1)));
+  auto *unboundedWords=builder.CreateGEP(builder.getInt64Ty(),recordArray,unknownIndex);
+  auto *partialCode=builder.CreateGEP(builder.getInt8Ty(),boundedWords,builder.getInt64(40));
+  auto *erasedWords=builder.CreateGEP(builder.getInt64Ty(),
+    UndefValue::get(recordArray->getType()),boundedIndex);
+  auto *boundedNested=builder.CreateGEP(builder.getInt8Ty(),boundedWords,builder.getInt64(8));
+  if(!spans.nonCodeSpan(boundedWords,8) || !spans.nonCodeSpan(boundedNested,8) ||
+     spans.nonCodeSpan(crossingWords,8) || spans.nonCodeSpan(overrunWords,8) ||
+     spans.nonCodeSpan(negativeWords,8) || spans.nonCodeSpan(unboundedWords,8) ||
+     spans.nonCodeSpan(partialCode,1) || spans.nonCodeSpan(erasedWords,8) ||
+     spans.nonCodeSpan(boundedWords,17))return 1;
   auto *linksAddress=builder.CreateConstGEP1_64(Type::getInt8Ty(context),linked,16);
   auto *eraseData=builder.CreateMemSet(linksAddress,builder.getInt8(0),16,MaybeAlign());
   auto *eraseCode=builder.CreateMemSet(linked,builder.getInt8(0),16,MaybeAlign());
@@ -212,5 +231,6 @@ int main(int argc,char **argv) {
   outs()<<"Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass\n";
   outs()<<"Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass\n";
   outs()<<"Array/nested data spans and memory intrinsics distinguished; crossing, union callback and unknown-source effects retained: pass\n";
+  outs()<<"Bounded variable GEP spans avoid callback slots; crossing, partial code, negative, overrun, unbounded and erased-root accesses refused: pass\n";
   outs()<<"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass\n";
 }
