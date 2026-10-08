@@ -2,10 +2,11 @@
 #pragma once
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/Instructions.h"
+#include "../idioms/bounded_writer_offsets.h"
 #include <optional>
 
 namespace writer_diagnostic {
-// Enumerate the actual constant-offset alternatives for observations. This
+// Enumerate fixed alternatives and bounded induction offsets for observations. This
 // describes the diagnostic's private input domain, not a production contract.
 // Cyclic, NULL, integer, loaded and mixed-object addresses remain unsupported.
 struct Addresses {llvm::Argument *root;llvm::SmallVector<int64_t,4> offsets;};
@@ -24,10 +25,31 @@ inline std::optional<Addresses> fixedAddresses(llvm::Value *value) {
       auto base=self(self,gep->getPointerOperand());
       const auto &layout=gep->getModule()->getDataLayout();
       APInt displacement(layout.getIndexSizeInBits(0),0);
-      if(!base || !gep->accumulateConstantOffset(layout,displacement) ||
-          !displacement.isSignedIntN(64))return {};
+      if(!base || layout.getIndexSizeInBits(0)!=64)return {};
+      MapVector<Value *,APInt> indices;
+      if(!gep->collectOffset(layout,64,indices,displacement))return {};
       for(auto &offset:base->offsets)
         if(__builtin_add_overflow(offset,displacement.getSExtValue(),&offset))return {};
+      for(auto &[index,scale]:indices) {
+        if(!index->getType()->isIntegerTy() || index->getType()->getIntegerBitWidth()>64)return {};
+        auto range=ebpfos::writerIndexRange(index,*gep);
+        if(range.isEmptySet() || range.isFullSet())return {};
+        int64_t low=range.getSignedMin().getSExtValue(),high=range.getSignedMax().getSExtValue();
+        if(low>high || __int128(high)-low>=64)return {};
+        SmallVector<int64_t,4> offsets;
+        for(int64_t step=low;;++step) {
+          int64_t delta;
+          if(__builtin_mul_overflow(step,scale.getSExtValue(),&delta))return {};
+          for(int64_t prior:base->offsets) {
+            int64_t next;
+            if(__builtin_add_overflow(prior,delta,&next))return {};
+            if(!is_contained(offsets,next))offsets.push_back(next);
+            if(offsets.size()>64)return {};
+          }
+          if(step==high)break;
+        }
+        base->offsets=std::move(offsets);
+      }
       return base;
     }
     SmallVector<Value *,4> alternatives;

@@ -87,6 +87,14 @@ loaded/integer addresses, overflow and cyclic joins grant no contract.
 Branches and accesses remain unchanged; the caller supplies the same complete
 writable extent, without gaining pointee or reference authority.
 
+LLVM ScalarEvolution also encloses induction indices in the original loops.
+For NULL clearing or fixed within-record links, variable destinations must
+preserve eight-byte slot boundaries and every possible slot must be declared
+mutable pointer storage. Scalar gaps, partial slots and unknown ranges fail.
+This proves storage coverage, not hardware alignment, ownership or permission
+to follow a stored pointer. Loops, indices, stores and caller reference
+obligations remain unchanged; the stock verifier checks the real body.
+
 ## Linear FIFO tail outputs: pilot design
 
 Link the original `__kfifo_out_linear` and `__kfifo_out_linear_r` exports

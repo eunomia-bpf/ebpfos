@@ -34,6 +34,18 @@
 | Forwarded writes to exact declared mutable record subobjects, including nested arrays; original caller and helper bodies stay intact | **Six additional whole-image interfaces**; four currently stop at nonnull call linking, two at unresolved dependencies | `acpi_decode_space` plus its real helper: baseline stops before verification → both global bodies admitted. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs covering all four written resource fields and return value, zero mismatches** |
 | Exact numeric byte spans include padding between known mutable source members; pointer slots remain separate | **Three additional whole-image interfaces**, all WK store failures: core `rcu_sync_init` and two trace-event initializers | Core representative **1 → 1 compiled / 0 → 1 stock-admitted** on the canonical image. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all six initialized chunks and both list-link identities, zero mismatches** |
 | Bounded PHI/select writer addresses retain one source record and every alternative's scalar span | **Seven additional whole-image interfaces**, including scheduler `place_entity` and core allocator `pcpu_chunk_refresh_hint`; no profile losses | Representative `gotoxy`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all ten accessed fields, zero mismatches**; original bytecode unchanged |
+| Original loop induction ranges and complete pointer-slot destinations contribute to writer contracts | **Six additional whole-image interfaces**, including core `rcu_segcblist_init` and `drain_zonestat`; no profile losses | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **3,072 pairs covering all eleven original views, zero mismatches**; executable bytes unchanged |
+
+- Induction-slot raw: `results/u-slot-inductions-20261008.tar.gz`; retained
+  `results/u-slot-inductions-20261008/summary.json`. Six contracts/fourteen
+  exclusions, exact observation checks and existing writer/caller controls pass.
+  All scalar fields and fixed self-link identities are observed; no ownership
+  or concurrent RCU claim. Original canonical stock admission consumes 374
+  instructions against the unchanged 1,000,000 limit. The identical object
+  executes on the existing NET=y image; canonical test-run returns `-524`.
+  WK `191144` now reports **13,758 / 2,347 / 2,194** (compiled/admitted/closure;
+  **+8 / +92 / +99**), and stores **243 → 203**; it predates this rule.
+  Variable-length transfer probes had no useful core gains and were dropped.
 
 - Joined-writer raw: `results/u-writer-joins-20261008.tar.gz`; retained summary:
   `results/u-writer-joins-20261008/summary.json`. Frozen before/after sources

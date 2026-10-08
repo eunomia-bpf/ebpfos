@@ -5,6 +5,7 @@
 #include "checked_pointer_reads.h"
 #include "bounded_writer_offsets.h"
 #include "joined_writer_offsets.h"
+#include "writer_pointer_slots.h"
 #include "required_writer_declarations.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Operator.h"
@@ -213,18 +214,19 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         if(!store->isAtomic() && store->getValueOperand()->getType()->isPointerTy() &&
             !store->getValueOperand()->getType()->getPointerAddressSpace() &&
             !store->getPointerOperand()->getType()->getPointerAddressSpace()) {
-          int64_t from=0,to=0;
+          int64_t from=0;
           auto *source=GetPointerBaseWithConstantOffset(store->getValueOperand(),from,layout);
-          auto *dest=GetPointerBaseWithConstantOffset(store->getPointerOperand(),to,layout);
+          auto dest=joinedWriterOffsets(store->getPointerOperand());
           auto root=seen.find(source);
-          if(source==dest && isa<Argument>(source) && root!=seen.end() &&
-              root->second.low==root->second.high &&
-              from>=0 && to>=0 && root->second.low>=0 &&
-              uint64_t(from)<=UINT64_MAX-uint64_t(root->second.low) &&
-              uint64_t(to)<=UINT64_MAX-uint64_t(root->second.low)) {
-            uint64_t src=uint64_t(root->second.low)+from,dst=uint64_t(root->second.low)+to;
-            uint64_t width=layout.getPointerSize(0);
-            if(pointerSpan(dst,width) && (scalarSpan(src,1) || pointerSpan(src,width))) {
+          if(dest && source==dest->root && isa<Argument>(source) && root!=seen.end() &&
+              root->second.low==root->second.high && from>=0 && root->second.low>=0 &&
+              uint64_t(from)<=UINT64_MAX-uint64_t(root->second.low)) {
+            auto target=dest->offsets;
+            uint64_t width=layout.getPointerSize(0),src=uint64_t(root->second.low)+from;
+            if(!__builtin_add_overflow(target.low,root->second.low,&target.low) &&
+                !__builtin_add_overflow(target.high,root->second.low,&target.high) &&
+                writerPointerSlots(target,store->getPointerOperand(),width,layout,pointerSpan) &&
+                (scalarSpan(src,1) || pointerSpan(src,width))) {
               writes=true;continue;
             }
           }
@@ -250,14 +252,14 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       // Preserve the source write; no live reference is acquired, released or
       // transferred by this ABI. Caller reference obligations remain live,
       // independently of erasing an address representation from this storage.
-      bool nullSlot = range.low==range.high && store && !store->isAtomic() && constant && constant->isNullValue() &&
-          pointerSpan(offset, bytes.getFixedValue());
+      bool nullSlot = store && !store->isAtomic() && constant && constant->isNullValue() &&
+          writerPointerSlots(range,value,bytes.getFixedValue(),layout,pointerSpan);
       bool copiedSlot = range.low==range.high && store && !store->isAtomic() &&
           scalar->isPointerTy() && pointerSpan(offset,bytes.getFixedValue()) &&
           loadedPointerRepresentation(*store->getValueOperand());
       if (scalar->isPointerTy()) {
         auto *load = dyn_cast<LoadInst>(user);
-        if (range.low!=range.high || (!nullSlot && !copiedSlot && (!load || load->isAtomic() || (!numericPointerRead(*load) && !checkedPointerRead(*load)) ||
+        if ((!nullSlot && range.low!=range.high) || (!nullSlot && !copiedSlot && (!load || load->isAtomic() || (!numericPointerRead(*load) && !checkedPointerRead(*load)) ||
             !pointerSpan(offset, bytes.getFixedValue())))) return false;
       } else if (!nullSlot && !scalarInterval(range, bytes.getFixedValue())) {
         if(range.low!=range.high)return false;

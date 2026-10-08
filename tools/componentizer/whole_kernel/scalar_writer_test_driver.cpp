@@ -187,25 +187,35 @@ static std::optional<WriterView> writerView(Argument &argument) {
         continue;
       }
       if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
-        APInt next(layout.getIndexSizeInBits(0),offset,true);
-        if(gep->getPointerOperand()!=value || !gep->accumulateConstantOffset(layout,next) ||
-            !next.isSignedIntN(64))return std::nullopt;
-        pending.push_back({gep,next.getSExtValue()});continue;
+        if(gep->getPointerOperand()!=value)return std::nullopt;
+        auto addresses=writer_diagnostic::fixedAddresses(gep);
+        auto root=addresses ? seen.find(addresses->root) : seen.end();
+        if(!addresses || root==seen.end() || root->second.size()!=1)return std::nullopt;
+        for(int64_t alternative:addresses->offsets) {
+          int64_t next;
+          if(__builtin_add_overflow(root->second.front(),alternative,&next))return std::nullopt;
+          pending.push_back({gep,next});
+        }
+        continue;
       }
       if(auto *cast=dyn_cast<BitCastInst>(user)) {pending.push_back({cast,offset});continue;}
       if(auto *store=dyn_cast<StoreInst>(user)) {
         if(!store->isAtomic() && store->getValueOperand()->getType()->isPointerTy() &&
             !isa<ConstantPointerNull>(store->getValueOperand())) {
-          int64_t from=0,to=0;
+          int64_t from=0;
           auto *source=GetPointerBaseWithConstantOffset(store->getValueOperand(),from,layout);
-          auto *dest=GetPointerBaseWithConstantOffset(store->getPointerOperand(),to,layout);
-          if(source!=&argument || dest!=&argument || from<0 || to<0 ||
-              uint64_t(from)>=view.bytes || uint64_t(to)>=view.bytes ||
-              layout.getPointerSize(0)>view.bytes-uint64_t(to))return std::nullopt;
+          auto dest=writer_diagnostic::fixedAddresses(store->getPointerOperand());
+          if(source!=&argument || !dest || dest->root!=&argument || from<0 ||
+              uint64_t(from)>=view.bytes)return std::nullopt;
           // Observe topology, not relocated address bits. The original root
           // and its pointer stores remain unchanged on both sides.
-          WriterField field{to,IntegerType::get(argument.getContext(),layout.getPointerSizeInBits(0)),from};
-          if(!append(view.fields,field) || !append(view.writes,field,true))return std::nullopt;continue;
+          for(int64_t to:dest->offsets) {
+            if(to<0 || uint64_t(to)>=view.bytes ||
+                layout.getPointerSize(0)>view.bytes-uint64_t(to))return std::nullopt;
+            WriterField field{to,IntegerType::get(argument.getContext(),layout.getPointerSizeInBits(0)),from};
+            if(!append(view.fields,field) || !append(view.writes,field,true))return std::nullopt;
+          }
+          continue;
         }
       }
       if(auto *memory=dyn_cast<MemIntrinsic>(user)) {

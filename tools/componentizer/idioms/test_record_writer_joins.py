@@ -71,9 +71,9 @@ def main():
             a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('select_write','select_read_write','nested_write','phi_write','volatile_write','atomic_write','bounded_write')
+    accepted=('select_write','select_read_write','nested_write','phi_write','volatile_write','atomic_write','bounded_write','pointer_slots')
     excluded=('null_arm','mixed_objects','outside','negative','unknown_index','escape','const_view',
-        'owned_view','crossed_pointer','pointer_slots','nullable_root','cyclic')
+        'owned_view','crossed_pointer','nullable_root','cyclic')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
     before=sections((a.out/'source.o').read_bytes())[1]
@@ -82,7 +82,7 @@ def main():
         assert all(data==after[section][1] for section,(header,data) in before.items() if header[2]&4)
     assert sections((a.out/'typed.o').read_bytes())[1]['.BTF'][1]==sections((a.out/'twice.o').read_bytes())[1]['.BTF'][1]
     observed={}
-    for name,fields in [('select_write',2),('select_read_write',2),('nested_write',2),('volatile_write',2)]:
+    for name,fields in [('select_write',2),('select_read_write',2),('nested_write',2),('volatile_write',2),('pointer_slots',2)]:
         log=run(name,[a.driver.resolve(),'--input',a.out/'source.bc','--entry',name,
             '--memory-input','--observation-start','0','--out',a.out/(name+'.bc')])
         assert 'WRITER_OBSERVATIONS fields='+str(fields)+' ' in (a.out/(name+'.log')).read_text(),name
