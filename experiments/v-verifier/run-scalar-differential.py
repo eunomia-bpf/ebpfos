@@ -24,12 +24,13 @@ def main():
     parser.add_argument('--control-source', type=Path)
     parser.add_argument('--packet-plugin', type=Path)
     parser.add_argument('--type-plugin', type=Path)
+    parser.add_argument('--table-plugin', type=Path)
     parser.add_argument('--entry', required=True)
     parser.add_argument('--cases', type=int, default=4096)
     parser.add_argument('--first-min', type=int, default=1)
     parser.add_argument('--first-max', type=int, default=64)
     a = parser.parse_args()
-    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin'):
+    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin', 'table_plugin'):
         if getattr(a, name) is not None:
             setattr(a, name, getattr(a, name).resolve())
     if bool(a.bpf_unit) == bool(a.control_source):
@@ -70,6 +71,10 @@ def main():
         command('bpf-source', [a.build / 'driver', '--input', source, '--entry', a.entry,
             '--out', a.build / 'bpf.bc'])
     current = a.build / 'bpf.bc'
+    if a.table_plugin:
+        command('bpf-constant-tables', ['opt-18', '-load-pass-plugin', a.table_plugin,
+            '-passes=ebpfos-constant-table-loads,verify', current, '-o', a.build / 'tables.bc'])
+        current = a.build / 'tables.bc'
     if a.type_plugin:
         command('bpf-argument-types', ['opt-18', '-load-pass-plugin', a.type_plugin,
             '-passes=ebpfos-btf-call-types,verify', current, '-o', a.build / 'argument-types.bc'],
