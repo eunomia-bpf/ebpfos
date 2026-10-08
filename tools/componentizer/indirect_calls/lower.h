@@ -620,6 +620,10 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         row["contains_callbacks"]=analysis.containsCodeStorage(type);
         stackObjects.push_back(std::move(row));
       }
+      json::Array erasedCodeFields;
+      for(auto field:analysis.erasedCodeFields)
+        erasedCodeFields.push_back(json::Object{{"record",field.first},{"member",field.second},
+          {"field",analysis.name(field)}});
       json::Object writeEffects{{"private_data_writes",analysis.privateDataWrites},
         {"private_data_reads",analysis.privateDataReads},
         {"non_code_writes",analysis.nonCodeWrites},{"non_code_reads",analysis.nonCodeReads},
@@ -633,6 +637,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         {"register_state_owners",std::move(registerOwners)},
         {"source_stack_objects",std::move(stackObjects)},
         {"source_stack_rejected",stackRejected},
+        {"erased_callable_fields",std::move(erasedCodeFields)},
         {"source_data_owners",std::move(dataOwners)},
         {"mc_assembly_no_memory",analysis.assemblyNoMemory},
         {"mc_assembly_read_only",analysis.assemblyReadOnly},

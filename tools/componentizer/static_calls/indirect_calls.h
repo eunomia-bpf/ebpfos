@@ -52,7 +52,58 @@ struct IndirectAnalysis {
   std::map<Function *,std::array<unsigned,2>> assemblyDataOwners;
   std::map<Function *,std::array<unsigned,3>> registerEffectOwners;
   std::set<Argument *> spanArguments;
-  explicit IndirectAnalysis(Analysis &analysis):a(analysis) {}
+  std::set<Field> erasedCodeFields;
+  explicit IndirectAnalysis(Analysis &analysis):a(analysis) {
+    // Some source slots erase a callback to void*. Their native pointer
+    // spelling cannot establish a data-only effect once IR calls through
+    // that slot. This records storage effects, not a guessed prototype.
+    Analysis::LoadEffect loads=[&](LoadInst *load,Flow &,const Analysis::CallContext *) {
+      markErasedCode(load->getPointerOperand());return false;
+    };
+    for(auto &g:a.m.globals())if(g.hasInitializer())
+      erasedInitializer(&g,g.getInitializer(),g.getValueType(),0);
+    for(auto &f:a.m)for(auto &i:instructions(f)) {
+      if(auto *call=dyn_cast<CallBase>(&i))
+        if(!call->isInlineAsm() && !function(call->getCalledOperand()))
+          a.effectFlow(call->getCalledOperand(),nullptr,&loads);
+      if(auto *store=dyn_cast<StoreInst>(&i)) {
+        auto *value=store->getValueOperand()->stripPointerCastsAndAliases();
+        if(function(value))markErasedCode(store->getPointerOperand());
+      }
+    }
+  }
+  void erasedInitializer(GlobalVariable *object,Constant *value,Type *type,uint64_t offset) {
+    if(function(value)) {
+      unsigned root=a.objectType(object);
+      if(offset<=INT64_MAX && a.atOffset(root,offset))markErasedCode(a.leafField(root,offset));
+      return;
+    }
+    if(value->isNullValue())return;
+    if(auto *record=dyn_cast<StructType>(type)) {
+      auto *layout=a.m.getDataLayout().getStructLayout(record);
+      for(unsigned i=0;i<record->getNumElements();++i)if(auto *element=value->getAggregateElement(i))
+        erasedInitializer(object,element,record->getElementType(i),offset+layout->getElementOffset(i));
+    } else if(auto *array=dyn_cast<ArrayType>(type)) {
+      auto bytes=a.m.getDataLayout().getTypeAllocSize(array->getElementType());
+      if(bytes.isScalable())return;
+      for(unsigned i=0;i<array->getNumElements();++i)if(auto *element=value->getAggregateElement(i))
+        erasedInitializer(object,element,array->getElementType(),offset+i*bytes.getFixedValue());
+    }
+  }
+  void markErasedCode(Value *address) {
+    markErasedCode(a.addressField(address));
+  }
+  void markErasedCode(Analysis::Field field) {
+    auto *record=a.btf.type(field.first);
+    if(!record || (!btf_is_struct(record) && !btf_is_union(record)))return;
+    for(unsigned i=0;i<btf_vlen(record);++i) {
+      auto &member=btf_members(record)[i];
+      if(btf_member_bitfield_size(record,i) || btf_member_bit_offset(record,i)%8 ||
+         int64_t(btf_member_bit_offset(record,i)/8)!=field.second)continue;
+      auto *type=a.btf.type(a.btf.strip(member.type));
+      if(type && btf_is_ptr(type) && !codePrototype(member.type))erasedCodeFields.insert({field.first,i});
+    }
+  }
   static int registerEffect(CallBase *call) {
     auto *callee=function(call->getCalledOperand());
     if(!callee)return -1;
@@ -147,7 +198,7 @@ struct IndirectAnalysis {
     if(btf_is_array(t))return containsCodeStorage(btf_array(t)->type,depth+1);
     if(btf_is_struct(t) || btf_is_union(t)) {
       for(unsigned i=0;i<btf_vlen(t);++i)
-        if(containsCodeStorage(btf_members(t)[i].type,depth+1))return true;
+        if(erasedCodeFields.count({type,i}) || containsCodeStorage(btf_members(t)[i].type,depth+1))return true;
       return false;
     }
     return !btf_is_int(t) && !btf_is_enum(t) && !btf_is_enum64(t) && !btf_is_float(t);
@@ -185,6 +236,7 @@ struct IndirectAnalysis {
         }
         if(end>uint64_t(size))return false;
         if(offset>=end || offset+bytes<=start)continue;
+        if(erasedCodeFields.count({type,i}))return false;
         if(!width && !dataSpan(member.type,std::max(offset,start)-start,
             std::min(offset+bytes,end)-std::max(offset,start),depth+1))return false;
       }

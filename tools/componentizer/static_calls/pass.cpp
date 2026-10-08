@@ -409,7 +409,14 @@ struct Analysis {
       }
       if(!result)return 0;
       objectAssumptions[v]=result;bool valid=true;
-      for(auto *input:leaves)valid &= objectType(input,depth+1)==result;
+      for(auto *input:leaves) {
+        // A query can start at a backedge rather than its merge. Recheck
+        // that leaf under the independently established seed; the merge's
+        // assumption terminates the cycle and every leaf still must agree.
+        bool active=objectTypePath.erase(input);
+        valid &= objectType(input,depth+1)==result;
+        if(active)objectTypePath.insert(input);
+      }
       objectAssumptions.erase(v);
       if(!valid)return 0;
       return result;
@@ -422,6 +429,18 @@ struct Analysis {
       if(localConflicts.count(local))return 0;
       auto found=localStorage.find(local);
       return found!=localStorage.end() && found->second ? found->second : storageType(local->getAllocatedType());
+    }
+    if(auto *gep=dyn_cast<GEPOperator>(v)) {
+      // Advancing a record pointer selects another instance of its native
+      // type. Use the actual seed, not the name of a merged LLVM record.
+      // Member/byte arithmetic and changed physical strides supply no fact.
+      if(gep->getNumIndices()!=1 || gep->getPointerAddressSpace()!=0 ||
+         !isa<StructType>(gep->getSourceElementType()))return 0;
+      unsigned root=objectType(gep->getPointerOperand(),depth+1);
+      auto *native=btf.type(root);
+      if(!native || (!btf_is_struct(native) && !btf_is_union(native)))return 0;
+      if(!sourceTypes)sourceTypes=std::make_unique<ImageTypes>(btfPath.c_str(),m.getDataLayout());
+      return matchesStorage(*sourceTypes,gep->getSourceElementType(),root) ? root : 0;
     }
     if(auto *a=dyn_cast<Argument>(v)) {auto id=prototype(a->getParent());auto *p=btf.type(id);
       int parameter=sourceParameter(a);

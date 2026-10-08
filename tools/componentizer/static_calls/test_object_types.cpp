@@ -34,6 +34,14 @@ int main(int argc,char **argv) {
   if(!links || !changing)return 2;
   auto *loaded=builder.CreatePHI(links->getType(),2);
   auto *mismatched=builder.CreatePHI(changing->getType(),2);
+  auto *strided=builder.CreatePHI(add->getType(),2);
+  auto *badStride=builder.CreatePHI(add->getType(),2);
+  auto *nextRecord=builder.CreateGEP(add->getValueType(),strided,builder.getInt64(1));
+  strided->addIncoming(add,entry);strided->addIncoming(nextRecord,loop);
+  auto *wrongStrideRecord=StructType::get(builder.getInt64Ty(),builder.getInt64Ty());
+  auto *wrongNext=builder.CreateGEP(wrongStrideRecord,badStride,builder.getInt64(1));
+  badStride->addIncoming(add,entry);badStride->addIncoming(wrongNext,loop);
+  auto *byteStride=builder.CreateGEP(builder.getInt8Ty(),add,builder.getInt64(8));
   auto *next=builder.CreateLoad(links->getType(),builder.CreateStructGEP(links->getValueType(),loaded,0));
   loaded->addIncoming(links,entry);loaded->addIncoming(next,loop);
   auto *changed=builder.CreateLoad(changing->getType(),builder.CreateStructGEP(changing->getValueType(),mismatched,0));
@@ -49,6 +57,8 @@ int main(int argc,char **argv) {
   if(source.objectType(same)!=expected || source.objectType(frozen)!=expected ||
      source.objectType(seeded)!=expected || source.objectType(seedless) ||
      source.objectType(different) || source.objectType(erased) || source.objectType(nullable))return 1;
+  if(source.objectType(strided)!=expected || source.objectType(nextRecord)!=expected ||
+     source.objectType(badStride) || source.objectType(byteStride))return 1;
   if(!source.objectType(links) || source.objectType(loaded)!=source.objectType(links) ||
      source.objectType(mismatched))return 1;
   auto *reader=module->getFunction("linked_reader");auto *otherView=module->getNamedGlobal("other_linked_pointer");
@@ -156,6 +166,47 @@ int main(int argc,char **argv) {
   if(records<0 || overlap<0 || btf__add_field(types.data,"bits",word,0,0)<0 ||
      btf__add_field(types.data,"run",code,0,0)<0)return 2;
   IndirectAnalysis spans(recovered);
+  // A native void* slot used as a callee is code storage even though BTF
+  // erases its prototype. Leave its call unresolved; never summarize a read
+  // or partial write to that slot as data-only.
+  int erasedPointer=btf__add_ptr(types.data,0);
+  int erasedRecord=btf__add_struct(types.data,"erased_code_storage",16);
+  if(erasedPointer<0 || erasedRecord<0 ||
+     btf__add_field(types.data,"value",erasedPointer,0,0)<0 ||
+     btf__add_field(types.data,"data",word,64,0)<0)return 2;
+  auto *erasedLayout=StructType::get(add->getType(),builder.getInt64Ty());
+  auto *erasedCode=new GlobalVariable(*module,erasedLayout,false,GlobalValue::ExternalLinkage,
+    ConstantAggregateZero::get(erasedLayout),"erased_code_storage");
+  recovered.sourceStorage[erasedCode]={unsigned(erasedRecord),0};
+  builder.SetInsertPoint(exit->getTerminator());
+  auto *erasedCall=builder.CreateLoad(add->getType(),erasedCode);
+  builder.CreateCall(target->getFunctionType(),erasedCall,{builder.getInt64(0)});
+  IndirectAnalysis erasedEffects(recovered);
+  if(!erasedEffects.erasedCodeFields.count({unsigned(erasedRecord),0}) ||
+     erasedEffects.dataSpan(erasedRecord,0,1) || erasedEffects.nonCodeSpan(erasedCode,8) ||
+     !erasedEffects.dataSpan(erasedRecord,8,8))return 1;
+  // A function-valued store also identifies an erased slot before any call
+  // is discovered. No native prototype is invented for it.
+  auto *storedCode=new GlobalVariable(*module,erasedLayout,false,GlobalValue::ExternalLinkage,
+    ConstantAggregateZero::get(erasedLayout),"stored_erased_code");
+  int storedRecord=btf__add_struct(types.data,"stored_erased_code_storage",16);
+  if(storedRecord<0 || btf__add_field(types.data,"value",erasedPointer,0,0)<0 ||
+     btf__add_field(types.data,"data",word,64,0)<0)return 2;
+  recovered.sourceStorage[storedCode]={unsigned(storedRecord),0};
+  builder.CreateStore(target,storedCode);
+  int initializedRecord=btf__add_struct(types.data,"initialized_erased_code_storage",16);
+  if(initializedRecord<0 || btf__add_field(types.data,"value",erasedPointer,0,0)<0 ||
+     btf__add_field(types.data,"data",word,64,0)<0)return 2;
+  auto *initializedCode=new GlobalVariable(*module,erasedLayout,false,GlobalValue::InternalLinkage,
+    ConstantStruct::get(erasedLayout,{target,builder.getInt64(0)}),"initialized_erased_code");
+  recovered.sourceStorage[initializedCode]={unsigned(initializedRecord),0};
+  std::map<GlobalVariable *,unsigned> storageUsers;
+  for(auto &global:module->globals())storageUsers[&global]=global.getNumUses();
+  IndirectAnalysis storedEffects(recovered);
+  for(auto [global,users]:storageUsers)if(global->getNumUses()!=users)return 1;
+  if(storedEffects.nonCodeSpan(storedCode,8) || storedEffects.codePrototype(erasedPointer) ||
+     storedEffects.nonCodeSpan(initializedCode,1) || !storedEffects.containsCodeStorage(initializedRecord) ||
+     storedEffects.privateDataAccess(initializedCode,builder.getInt64Ty()))return 1;
   if(!spans.dataSpan(container,0,40) || !spans.dataSpan(container,3,34) ||
      !spans.dataSpan(container,48,8) || spans.dataSpan(container,32,16) ||
      spans.dataSpan(container,39,2) || spans.dataSpan(container,48,9) ||
@@ -410,4 +461,5 @@ int main(int argc,char **argv) {
   outs()<<"Named register reads/writes have no addressable callback effect; instructions and conservative LLVM attributes retained: pass\n";
   outs()<<"Complete native stack declarations recover scalar and unnamed record storage; callbacks retained, fragments/size drift/multiple/dynamic/conflicting/erased objects refused: pass\n";
   outs()<<"Private address parameters retain every actual object/span; mixed, unknown, public, address-taken, recursive and crossing flows stay unresolved; callback fields retained: pass\n";
+  outs()<<"Seeded native record strides preserve nominal types; changed and byte strides refused; erased callee/store slots retain code effects without guessed prototypes: pass\n";
 }

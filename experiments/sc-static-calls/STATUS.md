@@ -3,30 +3,25 @@
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | Typed bindings/dispatch and source initializer, store, registration, copy, clear, assembly, register and stack effects | 0 credited; WK acceptance pending | Compiler controls pass; KVM pending |
-| Private address parameters inherit every retained actual object's type and byte-span proof | 0 credited; next WK full run pending | Complete canonical LLVM pipeline and compiler controls pass; KVM pending |
+| Preserve seeded BTF records through pointer strides; retain erased pointer fields carrying code addresses as code effects | 0 credited; next WK full run pending | Complete canonical LLVM pipeline and both compiler suites pass; KVM pending |
 
-Latest rule classifies another **153 stores / 171 reads / 7 memory intrinsics**
-as data effects; core **24 stores / 17 reads**, including printk and RCU.
-An erased private parameter recovers a nominal type only when all inputs agree.
-Public, address-taken, missing, mixed and unproved recursive inputs remain open;
-callback slots still require their ordinary source and prototype analysis.
+The rule preserves the actual nominal record across a loop backedge with a
+matching record layout; changed and byte strides remain unresolved. It also
+retains code effects for **26 erased pointer fields**, including tracepoint
+probe storage, without inventing prototypes. Unclassified writes increase
+**35,016 → 40,119**: those effects were previously classified as data.
+Static discovery adds a missing stub candidate to **310 tracepoint bindings**.
+No additional set closes: **36 indirect calls lowered / 3,514 unresolved**.
 
-Unclassified writes fall **35,176 → 35,016**. Three field reader rows narrow;
-function target sets and static binding rows are unchanged. **36 indirect calls
-lowered / 3,514 unresolved**; no additional binding set closes.
-WK reference: **2,009 admitted / 1,845 closure-complete** (canonical 093152).
-This rule is not credited with that run's gains; newer full batches are running.
-
-The [ranked queue](PRIORITY.md) remains clocksource reads (**1,481 core /
-14,371 image roots**) and core callbacks. WK 093152 reports APIC read blocking
-**8,801 compiled functions**. Counts overlap and measure priority, not admission;
+The [ranked queue](PRIORITY.md) uses WK 093152 and current CORE membership:
+clocksource reads **1,483 core / 14,387 image roots**, then core ops tables and
+callbacks. APIC read blocks **8,801 compiled functions**. Counts overlap;
 unknown writers and update destinations remain open.
 
-Raw: `results/sc-private-addresses-20261008.tar.gz`: `summary.json`,
-`classified-effects.json`, `changed-fields.json`, `compare.py`, before/after
-binding reports, compiler controls, verification logs, frozen sources and
-`source.diff`. Logs retain repaired test-harness path/fixture failures and a
-control setup that omitted its native object description. Baseline outputs are
-cached from `results/sc-stack-storage-20261008.tar.gz`; shared compiler headers
-and assembly plugins are frozen identically. CORE membership uses M2's current
-070628 archive. Canonical IR/BTF/image paths are referenced, never copied.
+WK reference: **2,009 admitted / 1,845 closure-complete**; this change has no
+credited admission gain. Raw: `results/sc-record-strides-20261008.tar.gz`:
+`summary.json`, before/final binding reports, `static-target-deltas.json`,
+compiler controls, `source.diff`, frozen sources, verification logs and
+`priority/`. Earlier control/LLVM failures and a clang frontend crash are
+retained. Baseline is cached `87f5e69a` with identical shared compiler headers;
+canonical IR/BTF/image files are referenced without copies.
