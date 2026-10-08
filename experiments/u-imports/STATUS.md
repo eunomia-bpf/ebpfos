@@ -15,6 +15,7 @@
 | Unlocked GS INC/DEC/ADD/SUB, same-operation ZF/SF, coherent storage through linker metadata | Whole IR: 3,461 arithmetic sites / 1,439 functions, including `__schedule`, `vprintk_emit`, `_raw_spin_lock_irqsave`; 57 coherent objects and 83 explicit CPU selections | Pending full WK on updated L1 pin; candidate, no admission-gain claim | Separate four-vCPU native/BPF KVM: 4,096 pairs × 24 values, zero mismatches; stock matching-image admission; ordinary load/store proof, one unlocked native XADD |
 | Source-call lifetime markers for generated SysV GP varargs storage | Largest U stack cluster: 418/430 rows use this lowering (397 have ≥3 calls); exact unchanged `__add_used_map` changes stack failure → emitted BPF | Pending full WK `055751`, whose compiler includes the rule | Separate four-vCPU native/BPF KVM: 4,096 four-call pairs, zero mismatches; same object admitted on canonical stock image |
 | MC-decoded unlocked XADD32/64 using existing local-add KOperations | Whole IR: **13 new sites in 12 core functions** (NMI, trace and perf); LOCK stays distinct; ordinary unlocked XADD no longer gains LOCK semantics | Pending next matching-image full WK run; current `060838` predates this rule | Separate four-vCPU native/BPF KVM: **4,096 pairs × 32 values, zero mismatches**; old/new GS and ordinary values; stock matching-image admission |
+| GP-only SysV varargs save area: 48 bytes instead of 176 | Frozen WK replay: **3 more emitted** (`kmem_dump_obj`, `dump_page`, `acpi_ns_lookup`); whole-IR diagnostic: 20 functions / 371 call profiles | Pending next full WK; emitted is not admitted | Separate four-vCPU native/BPF KVM: **4,096 four-call pairs, zero mismatches**; same object admitted on original canonical stock image |
 
 - Memory rule: [compiler](../../tools/componentizer/idioms/memory_loops.cpp),
   [host controls](../../tools/componentizer/idioms/test_memory_loops.py).
@@ -130,3 +131,15 @@
   instance selection and operation. This tests the instruction family, not NMI
   execution or kernel boot. Interrupted matching round `060515` has no result;
   its raw output was archived and its unused build removed.
+
+- Compact GP raw: results/u-varargs-gp-20261008.tar.gz; summary:
+  results/u-varargs-gp-20261008/summary.json. GP offsets 0..47, overflow slots,
+  fp_offset and the 24-byte list stay unchanged; unsupported FP, aggregate,
+  foreign-ABI and escaping profiles retain their source form. Canonical `055751`
+  compilation clears 413/430 old stack rows (concurrent changes); the remaining
+  17 were replayed with its frozen plugins, changing only the save-area rule.
+  Three emit and 14 still exceed the stock stack limit. Failed diagnostic
+  attempts retain their missing-plugin and BTF-name mismatches. No verifier
+  change, scratch storage or allocation helper. Matching round `060838` keeps
+  all compiled rows and resumes with WK’s committed load-preparation repair;
+  its successor includes the XADD and compact GP rules.

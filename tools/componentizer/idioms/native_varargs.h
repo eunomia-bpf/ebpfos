@@ -256,8 +256,11 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
       for (unsigned i = 0; i < 6; ++i)
         registers.push_back(i < old->arg_size() && old->getArgOperand(i)->getType()->isPointerTy()
             ? static_cast<Type *>(pointer) : i64);
-      // Native FP save slots exist but are uninitialized for these profiles.
-      registers.push_back(ArrayType::get(i64, 16));
+      // This ABI admits only integer/pointer call profiles and no FP
+      // consumers. SysV GP arguments occupy offsets 0..47; overflow starts
+      // when gp_offset reaches 48. Do not reserve 128 never-supplied FP bytes
+      // in every caller's stack frame. Keep the native offsets and va_list
+      // representation, including fp_offset, unchanged.
       auto *registerType = StructType::get(context, registers);
       auto *saved = allocation.CreateAlloca(registerType, nullptr, "va.registers"); saved->setAlignment(Align(8));
       for (unsigned i = firstOverflow; i < old->arg_size(); ++i)
