@@ -148,6 +148,45 @@ def main():
     scoped=next(r for r in objects['object_effects'] if r['source_object']=='source_add')
     assert scoped['closed'] and {r['function'] for r in scoped['targets']}=={'add'}
     assert {r['function'] for r in next(c for c in objects['calls'] if c['function']=='source_caller')['targets']}=={'add','xor_value'}
+    # Bulk source assignments contribute the actual copied object's values.
+    # Keep the memory operation intact and encode both callback slots together.
+    for kind,intrinsic,length in [('copy','memcpy',8),('move','memmove',8),('observed','memcpy',8),
+                                  ('partial','memcpy',4),('overrun','memcpy',9)]:
+        (out/(kind+'-callback-copy.ll')).write_text(
+            'target triple = "x86_64-pc-linux-gnu"\n'
+            '@source_xor = external global {ptr}\n@destination = external global {ptr}\n'
+            'declare void @llvm.'+intrinsic+'.p0.p0.i64(ptr, ptr, i64, i1 immarg)\n'
+            'define void @bulk_assignment() {\n  call void @llvm.'+intrinsic+
+            '.p0.p0.i64(ptr @destination, ptr @source_xor, i64 '+str(length)+', i1 false)\n  ret void\n}\n'+
+            ('define ptr @observe_copy() { %value = load ptr, ptr @destination\n ret ptr %value\n}\n' if kind=='observed' else ''))
+        run(['llvm-link',out/'object_copy_fixture.bc',out/(kind+'-callback-copy.ll'),
+             '-o',out/(kind+'-callback-copy.bc')])
+        env={**os.environ,'EBPFOS_STATIC_CALL_BTF':str(out/'object_copy_fixture.o'),
+             'EBPFOS_INDIRECT_OUT':str(out/(kind+'-callback-discovery.json'))}
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-indirect-discovery,verify',out/(kind+'-callback-copy.bc'),'-disable-output'],env=env)
+        copied=json.loads((out/(kind+'-callback-discovery.json')).read_text())
+        entry=next(r for r in copied['fields'] if r['name']=='struct destination_methods.invoke')
+        assert entry['closed']==(length==8)
+        if length==8:
+            assert {r['function'] for r in entry['targets']}=={'add','xor_value'}
+            produced=next(r for r in entry['sources'] if r['kind']=='memory_transfer')
+            assert produced['value']['known_functions']==['xor_value']
+            assert any(r.get('source_object')=='source_xor' for r in produced['value']['origins'])
+            env['EBPFOS_FIELD_BINDINGS_OUT']=str(out/(kind+'-callback-bindings.json'))
+            run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+                 '-passes=ebpfos-indirect-lower,verify',out/(kind+'-callback-copy.bc'),
+                 '-S','-o',out/(kind+'-callback-lowered.ll')],env=env)
+            lowered=json.loads((out/(kind+'-callback-bindings.json')).read_text())
+            entry=next(r for r in lowered['fields'] if r['field']=='struct destination_methods.invoke')
+            assert entry['closed'] and entry['encoded']==(kind!='observed') and 'bulk_assignment' in entry['writers']
+            source=next(r for r in lowered['fields'] if r['field']=='struct source_methods.run')
+            assert source['encoded']==entry['encoded'] and 'bulk_assignment' in source['readers']
+            assert lowered['write_effects']['callback_memory_transfers']==1
+            text=(out/(kind+'-callback-lowered.ll')).read_text()
+            assert '@llvm.'+intrinsic+'.p0.p0.i64(ptr @destination, ptr @source_xor, i64 8, i1 false)' in text
+        else:
+            assert any(r['reason']=='memory_intrinsic' for r in copied['unattributed_writes'])
     object_open=discover('object_copy_open_fixture')
     assert all(not r['closed'] and 'parameter_flow' in r['unknown'] for r in object_open['fields'])
     object_prototype=discover('object_copy_prototype_fixture')

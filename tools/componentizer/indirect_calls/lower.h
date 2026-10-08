@@ -228,6 +228,8 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     Analysis a(m,path,false);IndirectAnalysis analysis(a);analysis.discover();
     sourceAnalysis=&analysis;
     std::map<Field,std::set<Function *>> readers,dispatchers;
+    for(auto &[copy,pairs]:analysis.transfers)for(auto [output,input]:pairs)
+      readers[input].insert(copy->getFunction());
     for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i)) {
       auto field=analysis.residence(load->getPointerOperand());
       if(field.first)readers[field].insert(&f);
@@ -257,7 +259,9 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       std::set<Value *> path;argumentSources(s.call->getCalledOperand(),a,s.prototype,path);
     }
     for(auto field:selected)for(auto &source:analysis.fields[field].sources) {
-      std::set<Value *> path;argumentSources(source.value,a,analysis.fields[field].prototype,path);
+      if(source.value) {
+        std::set<Value *> path;argumentSources(source.value,a,analysis.fields[field].prototype,path);
+      }
     }
     for(auto &[g,table]:a.callbackTables)if(table.values.unknown.empty())for(auto *store:table.stores) {
       std::set<Value *> path;argumentSources(store->getValueOperand(),a,table.prototype,path);
@@ -268,7 +272,8 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     for(auto &f:m)for(auto &i:instructions(f)) {
       if(auto *call=dyn_cast<CallBase>(&i)) {
         auto memory=analysis.callEffects(call);
-        if(IndirectAnalysis::opaqueCall(call) && (memory.reads || memory.writes))selected.clear();
+        if(IndirectAnalysis::opaqueCall(call) && !analysis.transfers.count(dyn_cast<MemTransferInst>(call)) &&
+           (memory.reads || memory.writes))selected.clear();
       }
       if(auto *load=dyn_cast<LoadInst>(&i))if(!analysis.residence(load->getPointerOperand()).first) {
         if(a.callbackTable(load->getPointerOperand()))continue;
@@ -310,8 +315,14 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     }
     for(auto it=selected.begin();it!=selected.end();) {
       auto field=*it;auto &r=analysis.fields[field];bool okay=true;
+      // A bulk copy keeps its bytes and ordering. Every copied code slot
+      // must have the same representation at both ends, including destinations
+      // with raw pointer observers which cannot be encoded.
+      for(auto &[copy,pairs]:analysis.transfers)for(auto [output,input]:pairs)
+        if(output==field || input==field)okay &= selected.count(output) && selected.count(input);
       for(auto &source:r.sources) {
-        if(source.instruction)okay &= isa<StoreInst>(source.instruction) && scalarFlow(source.value);
+        if(source.copied.first)okay &= selected.count(source.copied);
+        else if(source.instruction)okay &= isa<StoreInst>(source.instruction) && scalarFlow(source.value);
         else okay &= isa<Constant>(source.value) &&
           (function(source.value) || isa<ConstantPointerNull>(source.value));
       }
@@ -584,6 +595,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         {"private_data_reads",analysis.privateDataReads},
         {"non_code_writes",analysis.nonCodeWrites},{"non_code_reads",analysis.nonCodeReads},
         {"data_intrinsic_writes",analysis.dataIntrinsicWrites},
+        {"callback_memory_transfers",analysis.transfers.size()},
         {"source_data_owners",std::move(dataOwners)},
         {"mc_assembly_no_memory",analysis.assemblyNoMemory},
         {"mc_assembly_read_only",analysis.assemblyReadOnly},

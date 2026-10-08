@@ -3,7 +3,10 @@
 struct IndirectAnalysis {
   Analysis &a;
   using Field = std::pair<unsigned,unsigned>; // nominal BTF record/member
-  struct Source { Value *value; Instruction *instruction; GlobalVariable *global; uint64_t offset; };
+  struct Source {
+    Value *value; Instruction *instruction; GlobalVariable *global; uint64_t offset;
+    Field copied={0,0}; Value *copyAddress=nullptr,*destinationAddress=nullptr;
+  };
   struct FieldInfo {
     unsigned prototype=0;
     std::vector<Source> sources;
@@ -32,6 +35,7 @@ struct IndirectAnalysis {
   };
   std::map<Residence,Effects> effects;
   std::vector<Site> sites;
+  std::map<MemTransferInst *,std::vector<std::pair<Field,Field>>> transfers;
   json::Array unattributedWrites,registrations;
   bool opaqueWrites=false,opaqueReads=false;
   std::map<GlobalVariable *,bool> privateData;
@@ -236,6 +240,71 @@ struct IndirectAnalysis {
     if(!r.prototype)r.prototype=codePrototype(btf_members(a.btf.type(field.first))[field.second].type);
     return r;
   }
+  bool copiedSlots(unsigned type,uint64_t base,uint64_t begin,uint64_t end,
+                   std::map<uint64_t,Field> &slots,unsigned depth=0) {
+    if(depth>24)return false;
+    type=a.btf.strip(type);auto *t=a.btf.type(type);
+    auto size=t ? btf__resolve_size(a.btf.data,type) : -1;
+    if(size<0 || uint64_t(size)>UINT64_MAX-base)return false;
+    if(base>=end || base+uint64_t(size)<=begin)return true;
+    if(btf_is_array(t)) {
+      auto *array=btf_array(t);auto bytes=btf__resolve_size(a.btf.data,array->type);
+      if(bytes<=0 || !array->nelems)return false;
+      uint64_t first=begin>base ? (begin-base)/bytes : 0;
+      uint64_t last=std::min<uint64_t>(array->nelems,(end-base-1)/bytes+1);
+      // Keep the same finite analysis discipline as value-flow discovery.
+      if(last-first>4096)return false;
+      for(uint64_t i=first;i<last;++i)
+        if(!copiedSlots(array->type,base+i*bytes,begin,end,slots,depth+1))return false;
+      return true;
+    }
+    if(btf_is_struct(t)) {
+      for(unsigned i=0;i<btf_vlen(t);++i) {
+        auto &member=btf_members(t)[i];uint64_t bit=btf_member_bit_offset(t,i);
+        if(btf_member_bitfield_size(t,i))continue;
+        if(bit%8)return false;
+        uint64_t at=base+bit/8;
+        if(codePrototype(member.type)) {
+          if(at>=end || at+8<=begin)continue;
+          if(at<begin || at+8>end || at+8>base+uint64_t(size))return false;
+          slots.emplace(at,Field{type,i});
+        } else if(!copiedSlots(member.type,at,begin,end,slots,depth+1))return false;
+      }
+      return true;
+    }
+    // Overlapping union views and erased code slots need a separate model.
+    return !containsCodeStorage(type);
+  }
+  bool transferEffects(MemTransferInst *copy) {
+    auto *length=dyn_cast<ConstantInt>(copy->getLength());
+    if(!length || length->getValue().getActiveBits()>64)return false;
+    uint64_t bytes=length->getZExtValue();if(!bytes)return false;
+    auto span=[&](Value *address,std::map<uint64_t,Field> &slots,int64_t &offset) {
+      auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+      unsigned root=a.objectType(base);auto size=btf__resolve_size(a.btf.data,root);
+      return offset>=0 && size>0 && uint64_t(offset)<=uint64_t(size) &&
+        bytes<=uint64_t(size)-uint64_t(offset) &&
+        copiedSlots(root,0,offset,uint64_t(offset)+bytes,slots);
+    };
+    int64_t destination=0,source=0;std::map<uint64_t,Field> writes,reads;
+    if(!span(copy->getRawDest(),writes,destination) ||
+       !span(copy->getRawSource(),reads,source) || writes.empty() || writes.size()!=reads.size())return false;
+    std::vector<std::pair<Field,Field>> pairs;
+    for(auto [at,field]:writes) {
+      auto found=reads.find(uint64_t(source)+at-uint64_t(destination));
+      if(found==reads.end())return false;
+      std::set<std::pair<unsigned,unsigned>> seen;
+      if(!sameType(a.btf,codePrototype(btf_members(a.btf.type(field.first))[field.second].type),
+          codePrototype(btf_members(a.btf.type(found->second.first))[found->second.second].type),seen))return false;
+      pairs.push_back({field,found->second});
+    }
+    for(auto [field,input]:pairs) {
+      auto &output=info(field);info(input);
+      output.sources.push_back({nullptr,copy,nullptr,0,input,copy->getRawSource(),copy->getRawDest()});
+      output.writers.insert(copy->getFunction());
+    }
+    transfers.emplace(copy,std::move(pairs));return true;
+  }
   std::string name(Field field) {
     auto *t=a.btf.type(field.first);
     return "struct "+a.btf.name(field.first)+"."+
@@ -318,11 +387,29 @@ struct IndirectAnalysis {
     if(!source.instruction)return sourceFlow(source.value);
     Flow out;std::set<Function *> path;unsigned count=0;
     a.contexts(source.instruction->getFunction(),path,count,[&](const Analysis::CallContext *context) {
-      auto values=sourceFlow(source.value,nullptr,context);
+      auto values=sourceValues(source,nullptr,context);
       out.targets.insert(values.targets.begin(),values.targets.end());
       out.unknown.insert(values.unknown.begin(),values.unknown.end());out.null|=values.null;
       for(auto &origin:values.origins)out.origins.push_back(std::move(origin));
     });
+    return out;
+  }
+  Flow sourceValues(Source &source,std::set<Residence> *dependencies,
+                    const Analysis::CallContext *context) {
+    if(!source.copied.first)return sourceFlow(source.value,dependencies,context);
+    Flow out;Residence input{source.copied,sourceObject(source.copyAddress,context)};
+    if(dependencies)dependencies->insert(input);
+    else {
+      auto found=effects.find(input);
+      auto &values=found==effects.end() ? effects.at({input.first,nullptr}) : found->second;
+      out.targets=values.targets;out.unknown=values.unknown;out.null=values.nullable;
+    }
+    if(a.recordFlows) {
+      auto row=a.site(source.instruction);row["kind"]="memory_transfer";
+      row["name"]=name(input.first);
+      if(input.second)row["source_object"]=input.second->getName();
+      out.origins.push_back(std::move(row));
+    }
     return out;
   }
   void solveFields() {
@@ -348,9 +435,10 @@ struct IndirectAnalysis {
           GlobalVariable *destination=source.global;
           if(auto *store=dyn_cast_or_null<StoreInst>(source.instruction))
             destination=sourceObject(store->getPointerOperand(),context);
+          if(source.destinationAddress)destination=sourceObject(source.destinationAddress,context);
           // Atomic destinations stay conservative when not an initializer.
           if(node.second && destination && node.second!=destination)return;
-          auto values=sourceFlow(source.value,&out.dependencies,context);
+          auto values=sourceValues(source,&out.dependencies,context);
           out.targets.insert(values.targets.begin(),values.targets.end());
           out.nullable|=values.null;out.unknown.insert(values.unknown.begin(),values.unknown.end());
         };
@@ -422,6 +510,9 @@ struct IndirectAnalysis {
       }
       if(auto *copy=dyn_cast<MemIntrinsic>(&i)) {
         if(!callEffects(copy).writes){++dataIntrinsicWrites;++dataEffectOwners[&f][2];}
+        else if(auto *transfer=dyn_cast<MemTransferInst>(copy);transfer && transferEffects(transfer)) {
+          // Full source callback slots are producers, not unknown byte writes.
+        }
         else {
           auto r=a.site(copy);r["address"]=a.operand(copy->getRawDest());r["reason"]="memory_intrinsic";
           unattributedWrites.push_back(std::move(r));opaqueWrites=true;
@@ -430,7 +521,7 @@ struct IndirectAnalysis {
       if(auto *c=dyn_cast<CallBase>(&i)) {
         // Unavailable code and assembly can write callback storage too. A
         // lifetime/debug intrinsic does not change the stored source value.
-        bool opaque=opaqueCall(c);
+        bool opaque=opaqueCall(c) && !transfers.count(dyn_cast<MemTransferInst>(c));
         auto memory=callEffects(c);
         if(c->isInlineAsm() && ebpfos::assemblyMemoryEffectsEligible(*c))
           if(auto &summary=assemblyEffects.at(c);summary) {
@@ -529,7 +620,8 @@ struct IndirectAnalysis {
       json::Array sources,dependencies;std::set<std::string> writers;
       for(auto &s:r.sources) {
         auto row=s.instruction ? a.site(s.instruction) : json::Object{{"global",s.global->getName()},{"byte_offset",s.offset}};
-        row["kind"]=s.instruction ? "store" : "initializer";row["value"]=a.flowJSON(s.value,sourceEffects(s));sources.push_back(std::move(row));
+        row["kind"]=s.copied.first ? "memory_transfer" : s.instruction ? "store" : "initializer";
+        row["value"]=a.flowJSON(s.value ? s.value : s.copyAddress,sourceEffects(s));sources.push_back(std::move(row));
       }
       for(auto *writer:r.writers)writers.insert(writer->getName().str());
       for(auto input:r.dependencies)dependencies.push_back(json::Object{{"record",input.first},{"member",input.second},{"name",name(input)}});

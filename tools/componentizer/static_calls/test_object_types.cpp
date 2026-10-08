@@ -165,6 +165,14 @@ int main(int argc,char **argv) {
     GlobalValue::ExternalLinkage,ConstantAggregateZero::get(ArrayType::get(builder.getInt8Ty(),168)),
     "span_record_array");
   recovered.sourceStorage[recordArray]={unsigned(records),0};
+  std::map<uint64_t,IndirectAnalysis::Field> copiedSlots;
+  if(!spans.copiedSlots(records,0,0,168,copiedSlots) || copiedSlots.size()!=3 ||
+     copiedSlots.at(40)!=IndirectAnalysis::Field{unsigned(container),1} ||
+     copiedSlots.at(96)!=copiedSlots.at(40) || copiedSlots.at(152)!=copiedSlots.at(40))return 1;
+  copiedSlots.clear();
+  if(spans.copiedSlots(container,0,0,41,copiedSlots))return 1;
+  copiedSlots.clear();
+  if(spans.copiedSlots(overlap,0,0,8,copiedSlots))return 1;
   auto *recordData=ConstantExpr::getGetElementPtr(builder.getInt8Ty(),recordArray,builder.getInt64(56));
   if(!spans.nonCodeSpan(recordData,40) || spans.nonCodeSpan(recordData,48))return 1;
   // Use existing typed storage for memory intrinsics. A data destination
@@ -176,6 +184,24 @@ int main(int argc,char **argv) {
   auto *eraseCode=builder.CreateMemSet(linked,builder.getInt8(0),16,MaybeAlign());
   auto *copyData=builder.CreateMemCpy(linksAddress,MaybeAlign(),linksAddress,MaybeAlign(),16);
   auto *copyUnknown=builder.CreateMemCpy(linksAddress,MaybeAlign(),UndefValue::get(linked->getType()),MaybeAlign(),16);
+  auto *copyCallbacks=cast<MemTransferInst>(builder.CreateMemCpy(recordArray,MaybeAlign(),recordArray,MaybeAlign(),168));
+  if(!spans.transferEffects(copyCallbacks) || spans.transfers.at(copyCallbacks).size()!=3)return 1;
+  auto *copyPartial=builder.CreateMemCpy(recordArray,MaybeAlign(),recordArray,MaybeAlign(),41);
+  if(spans.transferEffects(cast<MemTransferInst>(copyPartial)))return 1;
+  int wordPointer=btf__add_ptr(types.data,word);
+  int wrongPrototype=btf__add_func_proto(types.data,word);
+  if(wordPointer<0 || wrongPrototype<0 || btf__add_func_param(types.data,"argument",wordPointer)<0)return 2;
+  int wrongCode=btf__add_ptr(types.data,wrongPrototype);
+  int wrongRecord=btf__add_struct(types.data,"span_incompatible",8);
+  if(wrongCode<0 || wrongRecord<0 || btf__add_field(types.data,"run",wrongCode,0,0)<0)return 2;
+  auto *incompatible=new GlobalVariable(*module,ArrayType::get(builder.getInt8Ty(),8),false,
+    GlobalValue::ExternalLinkage,ConstantAggregateZero::get(ArrayType::get(builder.getInt8Ty(),8)),"span_incompatible");
+  recovered.sourceStorage[incompatible]={unsigned(wrongRecord),0};
+  auto *codeAddress=builder.CreateConstGEP1_64(builder.getInt8Ty(),recordArray,40);
+  auto *wrongCopy=builder.CreateMemCpy(codeAddress,MaybeAlign(),incompatible,MaybeAlign(),8);
+  auto *erasedCopy=builder.CreateMemCpy(codeAddress,MaybeAlign(),UndefValue::get(codeAddress->getType()),MaybeAlign(),8);
+  if(spans.transferEffects(cast<MemTransferInst>(wrongCopy)) ||
+     spans.transferEffects(cast<MemTransferInst>(erasedCopy)))return 1;
   auto dataEffects=spans.callEffects(eraseData),codeEffects=spans.callEffects(eraseCode);
   auto copyEffects=spans.callEffects(copyData),unknownEffects=spans.callEffects(copyUnknown);
   if(dataEffects.reads || dataEffects.writes || codeEffects.reads || !codeEffects.writes ||
@@ -186,4 +212,5 @@ int main(int argc,char **argv) {
   outs()<<"Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass\n";
   outs()<<"Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass\n";
   outs()<<"Array/nested data spans and memory intrinsics distinguished; crossing, union callback and unknown-source effects retained: pass\n";
+  outs()<<"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass\n";
 }
