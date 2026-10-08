@@ -3,6 +3,7 @@
 // are not verifier provenance, allocation bounds, ownership or pointer trust.
 #include "btf_image_types.h"
 #include "debug_linkage.h"
+#include "idioms/readonly_source_types.h"
 #include "plan/koperation_result.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
@@ -1019,7 +1020,12 @@ static unsigned memoryPointeeABI(Function &function,
           !ImageTypes::pointerTags(pointer).empty())continue;
       auto *base=unqualified(pointer->getBaseType());
       auto *record=dyn_cast_or_null<DICompositeType>(base);
+      auto *indirect=dyn_cast_or_null<DIDerivedType>(base);
+      bool memoryShape=ebpfos::readonlySourcePointee(pointer->getBaseType()) &&
+          ((indirect && indirect->getTag()==dwarf::DW_TAG_pointer_type) ||
+           (record && record->getTag()==dwarf::DW_TAG_array_type));
       if (!isa_and_nonnull<DISubroutineType>(base) &&
+          !memoryShape &&
           (!record || (record->getTag()!=dwarf::DW_TAG_structure_type &&
                        record->getTag()!=dwarf::DW_TAG_class_type &&
                        record->getTag()!=dwarf::DW_TAG_union_type)))continue;
@@ -1036,7 +1042,7 @@ static unsigned memoryPointeeABI(Function &function,
         for (DPValue &value:instruction.getDbgValueRange())inspect(value.getVariable());
       }
       bool unobserved=!observesArgument(argument);
-      bool scalarMemory=record && record->getAnnotations().empty() &&
+      bool scalarMemory=(memoryShape || (record && record->getAnnotations().empty())) &&
           scalarMemoryReads(argument) && !nativeRecord(index-1,source);
       bool addressOnly=(!record || record->getAnnotations().empty()) &&
           addressEquality(argument) && !nativeRecord(index-1,source);
@@ -1313,8 +1319,8 @@ static unsigned readonlyChains(Module &module) {
       auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(source));
       if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
           !pointer->getAnnotations().empty())continue;
-      auto *record=dyn_cast_or_null<DICompositeType>(unqualified(pointer->getBaseType()));
-      if (!record || !record->getAnnotations().empty())continue;
+      if (pointer->getSizeInBits()!=64 || !ImageTypes::pointerTags(pointer).empty() ||
+          !ebpfos::readonlySourcePointee(pointer->getBaseType()))continue;
       bool described=false,conflict=false;
       auto inspect=[&](DILocalVariable *variable) {
         if(variable->getScope()!=scope || variable->getArg()!=argument.getArgNo()+1)return;

@@ -30,6 +30,17 @@ word barrier_chain(const struct node *p) {
 }
 word widths(const struct node *p) { const struct node *q=p->next; return q->byte + q->half + q->integer; }
 word unaligned(const struct packed *p) { return *p->next; }
+word void_chain(const void *p) { return ((const struct node *)p)->next->value; }
+word volatile_void_chain(const void *p) {
+    const struct node *q=*(const struct node * const volatile *)p;
+    return *(const volatile word *)&q->value;
+}
+word indirect_chain(const struct node *const *p) { return (*p)->value; }
+word array_chain(const struct node *const (*p)[2], word n) { return (*p)[n & 1]->value; }
+word array_read(const word (*p)[2], word n) { return (*p)[n & 1]; }
+word indirect_tagged(const struct node __attribute__((btf_type_tag("user"))) *const *p) { return (*p)->value; }
+word indirect_write(struct node **p, word n) { (*p)->value=n; return n; }
+const struct node *indirect_escape(const struct node *const *p) { return *p; }
 const struct node *address_result(const struct node *p) { return p->next; }
 word encoded(const struct node *p) { return (word)p->next; }
 word atomic_read(const struct node *p) { return __atomic_load_n(&p->next->value, __ATOMIC_RELAXED); }
@@ -92,20 +103,22 @@ def main():
              '-passes=ebpfos-btf-read-chains,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'chains.bc']))
     repeat = json.loads(run('repeat', [*lower, a.out / 'chains.bc', '-o', a.out / 'repeat.bc']))
-    assert first['read_chain_loads'] == 21, first
+    assert first['read_chain_loads'] == 29, first
     assert repeat['read_chain_loads'] == 0, repeat
     assert (a.out / 'chains.bc').read_bytes() == (a.out / 'repeat.bc').read_bytes()
     ir = run('chains-ir', ['llvm-dis-18', a.out / 'chains.bc', '-o', '-'])
     bodies = {m[0]: m[1] for m in re.findall(r'^define[^\n]*@([^ (]+)[^\n]*\{\n(.*?)^}', ir, re.M | re.S)}
     lowered = ('chain', 'guarded', 'volatile_chain', 'volatile_pointer_chain',
-               'barrier_chain', 'widths', 'unaligned')
+               'barrier_chain', 'widths', 'unaligned', 'void_chain',
+               'volatile_void_chain', 'indirect_chain', 'array_chain')
     for name in lowered:
         assert '@__ebpfos_read_' in bodies[name], name
         assert not re.search(r'\bload\b', bodies[name]), name
     for name in ('address_result', 'encoded', 'atomic_read', 'write_chain', 'escape',
                  'tagged', 'declared', 'record_tag', 'unknown_call',
                  'global_write', 'global_escape', 'global_unknown', 'global_atomic',
-                 'global_tagged', 'global_annotated'):
+                 'global_tagged', 'global_annotated', 'indirect_tagged',
+                 'indirect_write', 'indirect_escape', 'array_read'):
         assert '@__ebpfos_read_' not in bodies[name], name
     globals_lowered = ('global_chain', 'global_volatile_chain', 'global_word')
     for name in globals_lowered:
@@ -139,17 +152,20 @@ def main():
         for line in source_ir.splitlines()) + '\n')
     untyped = json.loads(run('missing-global-descriptions', [*lower,
         a.out / 'no-global-descriptions.ll', '-o', a.out / 'untyped.bc']))
-    assert untyped['read_chain_loads'] == 16, untyped
+    assert untyped['read_chain_loads'] == 24, untyped
 
     env = {**os.environ, 'EBPFOS_TYPE_BTF': str((a.out / 'image.o').resolve())}
     run('contracts', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
         '-passes=ebpfos-btf-call-types,verify', a.out / 'chains.bc', '-o', a.out / 'typed.bc'], env)
     typed = run('typed-ir', ['llvm-dis-18', a.out / 'typed.bc', '-o', '-'])
-    assert typed.count('!ebpfos.source.value-abi') >= len(lowered)
+    # void roots already have their physical source signature. Erased record,
+    # indirect and array pointees retain their original linking descriptions.
+    for name in (*[n for n in lowered if 'void' not in n], 'array_read'):
+        assert re.search(r'^define[^\n]*@' + name + r'\([^\n]*!ebpfos.source.value-abi', typed, re.M), name
     # Atomic-read exclusion is an IR check; that unchanged negative control
     # uses an opcode the BPF backend does not implement.
     run('emitted-controls', ['opt-18', '-passes=internalize,globaldce',
-        '-internalize-public-api-list=' + ','.join((*lowered, *globals_lowered,
+        '-internalize-public-api-list=' + ','.join((*lowered, *globals_lowered, 'array_read',
             *[name for name in bodies if name.startswith('__ebpfos_read_')])),
         a.out / 'typed.bc', '-o', a.out / 'emitted.bc'])
     run('object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
@@ -158,12 +174,16 @@ def main():
     functions = {t['name']: (i, t, types[t['target']]) for i, t in types.items() if t['kind'] == 12}
     tags = {(t['target'], t['name'], struct.unpack('<i', t['payload'])[0])
             for t in types.values() if t['kind'] == 17}
-    for name in (*lowered, *[name for name in bodies if name.startswith('__ebpfos_read_')]):
+    for name in (*lowered, 'array_read', *[name for name in bodies if name.startswith('__ebpfos_read_')]):
         index, function, proto = functions[name]
         assert function['count'] == 1, (name, function)
         assert (index, 'arg:untrusted', 0) in tags, name
         _, param = struct.unpack('<II', proto['payload'][:8])
-        assert types[param]['kind'] == 2 and types[param]['target'] == 0, name
+        assert types[param]['kind'] == 2, name
+        pointee = types[param]['target']
+        while pointee and types[pointee]['kind'] in (8, 9, 10, 11):
+            pointee = types[pointee]['target']
+        assert pointee == 0, name
         if name.startswith('__ebpfos_read_'):
             assert types[proto['target']]['kind'] == 1 and types[proto['target']]['target'] == 8
     assert not any(t['name'] in ('arg:trusted', 'arg:nonnull') for t in types.values() if t['kind'] == 17)
@@ -195,6 +215,7 @@ def main():
         volatile_and_alignment_preserved=True, barriers_preserved=True,
         no_readonly_attribute_required=True, global_untrusted_void_contracts=True,
         source_global_cell_loads_retained=True, global_descendant_reads_outlined=True,
+        void_indirect_and_array_source_inputs=True, inner_type_tags_retained=True,
         writes_atomic_reads_escapes_encodings_and_annotations_excluded=True,
         source_signatures_retained=True, odr_reads_merged=True, idempotent=True, native_unchanged=True,
         stock_admission_claim=False)

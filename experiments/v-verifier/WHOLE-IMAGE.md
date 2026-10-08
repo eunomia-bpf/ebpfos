@@ -25,6 +25,20 @@
 | Give equality-only incomplete-record and callback arguments zero-extent stock BTF; preserve address values and source types | Pending WK's next full run | Generic address-identity control: 4,096 cases in separate native/eBPF KVM boots, zero differences; both comparison globals independently accepted. Previous compiler rejects the unknown pointee size |
 | Outline closed read graphs through pointers loaded from source globals; retain the global cell loads, guards and ordering | Pending WK's next full run | Generic global-table/nested-chain control: 4,096 cases in separate native/eBPF KVM boots, zero stored-result differences; both globals independently accepted. Previous compiler rejects a scalar memory access |
 | Carry dominating NULL guards at every direct call into private input contracts; preserve the caller branches | Pending WK's next full run | Generic guarded read/write control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-field differences; update and caller independently accepted. Previous rule rejects nullable memory |
+| Outline closed read graphs from void, indirect and array inputs; describe read-only indirect/array arguments as zero-extent memory | Pending WK's next full run | Generic volatile/indirect/indexed-array control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all three readers independently accepted. Previous compiler rejects the unknown BTF pointee size |
+
+Read-root raw: `results/v-read-root-types-20261008.tar.gz`
+(`host-product/`, `unobserved-product/`, `records-product/`,
+`differential-product/`, `baseline-product/`, `core/`, `diagnostics/`,
+`whole-image*.log`, `rule-checks.json`, `wk-observation.json`, `program.o`,
+`build-*.log`, `compiler-rule.patch`, `product-types.cpp`, `before-types.cpp`).
+Whole-image LLVM verification outlines 3,487 reads versus 3,377; these are not
+admissions. Original core tracing comparator `cmp_instances` now emits six
+reader calls; this is compiler-only evidence. Explicit inner tags, writes,
+escapes and atomics remain excluded. Source widths, alignment, volatile reads,
+indices and linking signatures remain; no trust or extent is added. The first
+control load succeeded but its runner used the wrong encoded BTF root name;
+that diagnostic is retained. Stock verifier rules and limits are unchanged.
 
 Guarded-contract raw: `results/v-guarded-contracts-20261008.tar.gz`
 (`host/`, `differential/`, `baseline/`, `whole-image*.log`, `rule-checks.json`,
