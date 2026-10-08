@@ -3,6 +3,7 @@
 #include "../plan/koperation_data.h"
 #include "../plan/koperation_binding.h"
 #include "../plan/koperation_emitter.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/IntrinsicInst.h"
 
 namespace x86_effects {
@@ -12,10 +13,15 @@ namespace x86_effects {
 inline unsigned lowerFrameAddresses(llvm::Module &module) {
   using namespace llvm;
   SmallVector<IntrinsicInst *, 32> calls;
-  for (auto &function : module) for (auto &block : function) for (auto &instruction : block)
+  DenseMap<Function *, SmallVector<CallBase *, 4>> incoming;
+  for (auto &function : module) for (auto &block : function) for (auto &instruction : block) {
+    if (auto *call = dyn_cast<CallBase>(&instruction))
+      if (auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases()))
+        incoming[callee].push_back(call);
     if (auto *call = dyn_cast<IntrinsicInst>(&instruction))
       if (call->getIntrinsicID() == Intrinsic::returnaddress ||
           call->getIntrinsicID() == Intrinsic::frameaddress) calls.push_back(call);
+  }
   unsigned changed = 0;
   SmallPtrSet<Function *, 32> changedFunctions;
   for (auto *call : calls) {
@@ -36,12 +42,15 @@ inline unsigned lowerFrameAddresses(llvm::Module &module) {
   // The source intrinsic is memory(none), but its implementation observes
   // this invocation. Do not retain an inferred pure-call contract around the
   // opaque architecture snapshot and let a later pass merge call sites.
-  for (auto *function : changedFunctions) {
+  SmallVector<Function *, 32> affected(changedFunctions.begin(), changedFunctions.end());
+  for (unsigned i = 0; i < affected.size(); ++i) {
+    auto *function = affected[i];
     function->setMemoryEffects(MemoryEffects::unknown());
-    for (auto *user : function->users())
-      if (auto *call = dyn_cast<CallBase>(user))
-        if (call->getCalledFunction() == function)
-          call->setMemoryEffects(MemoryEffects::unknown());
+    for (auto *call : incoming[function]) {
+      call->setMemoryEffects(MemoryEffects::unknown());
+      if (changedFunctions.insert(call->getFunction()).second)
+        affected.push_back(call->getFunction());
+    }
   }
   errs() << "U_FRAME_ADDRESSES sites=" << changed << '\n'; return changed;
 }

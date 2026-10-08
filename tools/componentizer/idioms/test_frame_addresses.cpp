@@ -22,10 +22,18 @@ int main() {
       function->setMemoryEffects(MemoryEffects::none());
       auto *caller = Function::Create(function->getFunctionType(),
           GlobalValue::ExternalLinkage, "caller", module);
+      caller->setMemoryEffects(MemoryEffects::none());
       IRBuilder<> callerBuilder(BasicBlock::Create(context, "entry", caller));
       auto *site = callerBuilder.CreateCall(function);
       site->setMemoryEffects(MemoryEffects::none());
       callerBuilder.CreateRet(site);
+      auto *outer = Function::Create(function->getFunctionType(),
+          GlobalValue::ExternalLinkage, "outer", module);
+      outer->setMemoryEffects(MemoryEffects::none());
+      IRBuilder<> outerBuilder(BasicBlock::Create(context, "entry", outer));
+      auto *outerSite = outerBuilder.CreateCall(caller);
+      outerSite->setMemoryEffects(MemoryEffects::none());
+      outerBuilder.CreateRet(outerSite);
       auto *table = module.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
       if (form != 2) table->addOperand(MDNode::get(context, {
           MDString::get(context, intrinsic == Intrinsic::returnaddress ? "return_address0" : "frame_address0"),
@@ -34,6 +42,12 @@ int main() {
       expect(function->getMemoryEffects() == (form == 0 ?
           MemoryEffects::unknown() : MemoryEffects::none()));
       expect(site->getMemoryEffects() == (form == 0 ?
+          MemoryEffects::unknown() : MemoryEffects::none()));
+      expect(caller->getMemoryEffects() == (form == 0 ?
+          MemoryEffects::unknown() : MemoryEffects::none()));
+      expect(outer->getMemoryEffects() == (form == 0 ?
+          MemoryEffects::unknown() : MemoryEffects::none()));
+      expect(outerSite->getMemoryEffects() == (form == 0 ?
           MemoryEffects::unknown() : MemoryEffects::none()));
       expect(!verifyModule(module, &errs()));
       unsigned operations = 0, conversions = 0;
