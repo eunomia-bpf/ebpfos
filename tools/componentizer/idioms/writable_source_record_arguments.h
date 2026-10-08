@@ -68,6 +68,35 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
   }
   return false; // Padding, crossed fields and pointer representations grant none.
 }
+// A full mutable pointer slot can hold NULL or supply opaque numeric bits.
+// Source layout establishes only that slot's storage, never its pointee,
+// native identity, lifetime or reference ownership. Mixed unions grant none.
+inline bool pointerSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes,
+                              uint64_t pointerBytes) {
+  using namespace llvm;
+  type=mutableStorageType(type);
+  uint64_t bits=type ? type->getSizeInBits() : 0;
+  if(!bytes || !bits || bits%8 || offset>=bits/8 || bytes>bits/8-offset)return false;
+  if(auto *pointer=dyn_cast<DIDerivedType>(type))
+    return pointer->getTag()==dwarf::DW_TAG_pointer_type && pointer->getAnnotations().empty() &&
+        !pointer->getDWARFAddressSpace() && !offset && bytes==pointerBytes && bits/8==pointerBytes;
+  auto *record=dyn_cast<DICompositeType>(type);
+  if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return false;
+  if(record->getTag()==dwarf::DW_TAG_array_type) {
+    auto *element=mutableStorageType(record->getBaseType());uint64_t width=element ? element->getSizeInBits() : 0;
+    return width && !(width%8) && pointerSourceSpan(element,offset%(width/8),bytes,pointerBytes);
+  }
+  if(record->getTag()!=dwarf::DW_TAG_structure_type)return false;
+  for(DINode *node:record->getElements()) {
+    auto *member=dyn_cast<DIDerivedType>(node);
+    if(!member || member->getTag()!=dwarf::DW_TAG_member || member->isStaticMember() ||
+        member->isBitField() || !member->getAnnotations().empty() || member->getOffsetInBits()%8)continue;
+    uint64_t start=member->getOffsetInBits()/8,size=member->getSizeInBits();
+    if(size && !(size%8) && offset>=start && offset-start<size/8 && bytes<=size/8-(offset-start) &&
+        pointerSourceSpan(member->getBaseType(),offset-start,bytes,pointerBytes))return true;
+  }
+  return false;
+}
 // C bitfield reads and masked writes address their integer storage unit. The
 // source metadata records that unit separately from the field's bit width.
 // Keep the access and mask intact; unused bits in the unit carry no pointer
@@ -141,7 +170,10 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
       [&](uint64_t offset,uint64_t bytes) {
         return scalarSourceSpan(record,offset,bytes) || scalarBitfieldStorageSpan(record,offset,bytes);
       },
-      [](uint64_t,uint64_t) {return false;},
+      [&](uint64_t offset,uint64_t bytes) {
+        return pointerSourceSpan(record,offset,bytes,
+            argument.getParent()->getParent()->getDataLayout().getPointerSize(0));
+      },
       [&](CallBase &call,Use &use,int64_t offset)->Argument * {
         auto *callee=call.getCalledFunction();
         if(offset<0 || !call.isArgOperand(&use) || call.hasOperandBundles() || !callee ||

@@ -96,11 +96,10 @@ def main():
  run('source-layout-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'source-layout.bc','-o',a.out/'source-layout.o'])
  source_types=btf_types(a.out/'source-layout.o');source_functions={t['name']:i for i,t in source_types.items() if t['kind']==12}
  source_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in source_types.values() if t['kind']==17}
- source_accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','forwarded','other_layout','bitfield_writer')
+ source_accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','forwarded','other_layout','bitfield_writer','pointer_read','pointer_null_test','pointer_clear','pointer_word_clear')
  for name in source_accepted:assert (source_functions[name],'arg:nonnull',0) in source_tags,name
  assert (source_functions['crossed_fields'],'arg:nonnull',0) in source_tags
- for name in (*excluded,'pointer_read','pointer_null_test','pointer_clear','pointer_word_clear',
-              'const_record','owned_writer','annotated_member'):
+ for name in (*excluded,'const_record','owned_writer','annotated_member'):
   assert (source_functions[name],'arg:nonnull',0) not in source_tags,name
  run('source-layout-repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
      '-passes=ebpfos-btf-types,verify',a.out/'source-layout.bc','-o',a.out/'source-layout-twice.bc'],source_env)

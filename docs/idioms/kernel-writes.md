@@ -24,6 +24,13 @@ in-bounds member addresses within an incoming non-null object's declared
 extent; the stock verifier still checks the actual callee range. Source
 signatures, calls, instructions and LLVM null-pointer semantics remain.
 
+Complete source pointer slots can also supply opaque numeric reads or receive
+full-width NULL stores and zero fills. Their exact layout grants no pointee
+access, native identity or reference ownership; erasure does not discharge
+the caller's reference obligations. Partial slots, mixed unions, const and
+tagged storage remain excluded. Original accesses and source linking types
+remain; verified callers provide the entire non-null writable object.
+
 ## Linear FIFO tail outputs: pilot design
 
 Link the original `__kfifo_out_linear` and `__kfifo_out_linear_r` exports

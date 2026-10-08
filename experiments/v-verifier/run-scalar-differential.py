@@ -191,7 +191,7 @@ def main():
         command('bpf-scalar-packets', ['opt-18', '-load-pass-plugin', a.packet_plugin,
             '-passes=ebpfos-scalar-arg-packets,verify', current, '-o', a.build / 'packets.bc'])
         current = a.build / 'packets.bc'
-    command('bpf-export-linkage', ['opt-18', '-load-pass-plugin', a.plugin,
+    command('bpf-export-linkage', ['opt-18', '-mtriple=bpf', '-load-pass-plugin', a.plugin,
         '-passes=ebpfos-component-subprograms,verify', current,
         '-o', a.build / 'fixed.bc'])
     command('bpf-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
