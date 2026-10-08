@@ -355,6 +355,9 @@ int main(int argc,char **argv) {
   builder.CreateCall(observer,{localEscape});
   builder.CreateStore(codeBits,localCode);
   auto *viewCode=builder.CreateStructGEP(add->getValueType(),localView,0);
+  // This is a retained native source cast of byte storage to an ops record.
+  // LLVM's record spelling alone no longer supplies that source view.
+  recovered.sourceViews[localView].push_back({localView,0,expected,{localView}});
   builder.CreateLoad(target->getType(),viewCode);
   auto *prefixLength=builder.CreateSelect(condition,builder.getInt64(4),builder.getInt64(12));
   auto *boundedClear=builder.CreateMemSet(prefixBytes,builder.getInt8(0),prefixLength,Align(1));
@@ -761,8 +764,7 @@ int main(int argc,char **argv) {
      stackSource.objectType(stackFragment) || stackSource.objectType(stackWrong) ||
      stackSource.objectType(stackMany) || stackSource.objectType(stackDynamic) ||
      stackSource.objectType(stackErased) || stackSource.objectType(stackConflict) ||
-     stackSource.objectType(stackNamedConflict) ||
-     stackSource.objectType(stackNamedFragment)!=stackSource.objectType(linked))return 1;
+     stackSource.objectType(stackNamedConflict) || stackSource.objectType(stackNamedFragment))return 1;
   if(!stackEffects.nonCodeSpan(stackNumber,8) || stackEffects.nonCodeSpan(stackNumber,9) ||
      stackEffects.nonCodeSpan(stackNumber,8,1) || stackEffects.nonCodeSpan(stackNumber,1,-1) ||
      stackEffects.nonCodeSpan(stackErased,8) || stackEffects.nonCodeSpan(stackFragment,8) ||
@@ -807,6 +809,53 @@ int main(int argc,char **argv) {
      privateSource.objectType(mixedHelper->getArg(0)) || privateSource.objectType(unknownHelper->getArg(0)) ||
      privateSource.objectType(publicHelper->getArg(0)) || privateSource.objectType(takenHelper->getArg(0)) ||
      privateSource.objectType(recursiveHelper->getArg(0)))return 1;
+  // Equal LLVM records can carry different native ops tables after LTO.
+  // A dynamic array GEP retains its actual source element, while a bare
+  // LLVM record name on an unknown address supplies no nominal producer set.
+  auto *arrayLayout=ArrayType::get(unrelated->getValueType(),2);
+  auto *arrayObject=new GlobalVariable(*module,arrayLayout,true,GlobalValue::InternalLinkage,
+    ConstantArray::get(arrayLayout,{
+      ConstantStruct::get(cast<StructType>(unrelated->getValueType()),{firstCallback}),
+      ConstantStruct::get(cast<StructType>(unrelated->getValueType()),{secondCallback})}),"indexed_source_operations");
+  int indexType=btf__add_int(privateSource.btf.data,"indexed_source_index",8,BTF_INT_SIGNED);
+  int arrayType=btf__add_array(privateSource.btf.data,indexType,expected,2);
+  if(indexType<0 || arrayType<0 ||
+     btf__add_var(privateSource.btf.data,arrayObject->getName().str().c_str(),BTF_VAR_STATIC,arrayType)<0)return 2;
+  auto *nestedLayout=StructType::get(arrayLayout);
+  auto *nestedObject=new GlobalVariable(*module,nestedLayout,true,GlobalValue::InternalLinkage,
+    ConstantStruct::get(nestedLayout,{arrayObject->getInitializer()}),"nested_indexed_source_operations");
+  int nestedType=btf__add_struct(privateSource.btf.data,"nested_indexed_source_storage",16);
+  if(nestedType<0 || btf__add_field(privateSource.btf.data,"operations",arrayType,0,0)<0 ||
+     btf__add_var(privateSource.btf.data,nestedObject->getName().str().c_str(),BTF_VAR_STATIC,nestedType)<0)return 2;
+  uint32_t indexedSize=0;auto *indexedRaw=btf__raw_data(privateSource.btf.data,&indexedSize);if(!indexedRaw)return 2;
+  auto indexedPath=std::string(argv[2])+".indexed.btf";
+  raw_fd_ostream indexedOutput(indexedPath,error);if(error)return 2;
+  indexedOutput.write(static_cast<const char *>(indexedRaw),indexedSize);indexedOutput.close();
+  Analysis indexedSource(*module,indexedPath.c_str(),false);
+  auto *arrayAddress=builder.CreateGEP(arrayLayout,arrayObject,
+    {builder.getInt64(0),unknownIndex,builder.getInt32(0)});
+  auto nativeArrayField=indexedSource.addressField(arrayAddress);
+  auto *nestedAddress=builder.CreateGEP(nestedLayout,nestedObject,
+    {builder.getInt64(0),builder.getInt32(0),unknownIndex,builder.getInt32(0)});
+  IRBuilder<> unknownBody(unknownHelper->getEntryBlock().getTerminator());
+  auto *unknownField=unknownBody.CreateStructGEP(add->getValueType(),unknownHelper->getArg(0),0);
+  IRBuilder<> publicBody(publicHelper->getEntryBlock().getTerminator());
+  auto *unknownDataField=publicBody.CreateStructGEP(linked->getValueType(),publicHelper->getArg(0),0);
+  // The scalar index does not authorize a span or an allocation. A GEP
+  // whose physical element has drifted cannot supply the field identity.
+  auto *driftLayout=ArrayType::get(builder.getInt64Ty(),2);
+  auto *driftAddress=builder.CreateGEP(driftLayout,arrayObject,{builder.getInt64(0),unknownIndex});
+  IndirectAnalysis arrayEffects(indexedSource);
+  auto arrayInitializers=indexedSource.initializerObjects(arrayAddress,nativeArrayField);
+  if(nativeArrayField!=Analysis::Field{expected,0} ||
+     indexedSource.addressField(nestedAddress)!=Analysis::Field{expected,0} ||
+     indexedSource.addressField(unknownField).first ||
+     indexedSource.addressField(driftAddress).first ||
+     arrayEffects.nonCodeSpan(unknownDataField,8) ||
+     !arrayInitializers.count({arrayObject,0}) || !arrayInitializers.count({arrayObject,8}) ||
+     arrayInitializers.count({unrelated,0})) {
+    errs()<<"native indexed field / layout-only refusal control failed\n";return 1;
+  }
   IRBuilder<> privateBody(recordHelper->getEntryBlock().getTerminator());
   auto *privateCode=privateBody.CreateConstGEP1_64(builder.getInt8Ty(),recordArgument,8);
   if(!privateEffects.nonCodeSpan(recordArgument,8) ||
@@ -832,4 +881,5 @@ int main(int argc,char **argv) {
   outs()<<"Private address parameters retain every actual object/span; mixed, unknown, public, address-taken, recursive and crossing flows stay unresolved; callback fields retained: pass\n";
   outs()<<"Seeded native record strides preserve nominal types; changed and byte strides refused; erased callee/store slots retain code effects without guessed prototypes: pass\n";
   outs()<<"Local callback/key merge backedges retain all finite inputs; undefined seeds and mutable memory remain unresolved: pass\n";
+  outs()<<"Indexed aggregate fields retain native BTF identity; layout-only producer guesses and changed physical storage refused: pass\n";
 }

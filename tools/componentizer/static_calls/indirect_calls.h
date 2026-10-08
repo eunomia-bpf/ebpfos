@@ -468,13 +468,6 @@ struct IndirectAnalysis {
       for(auto *input:leaves)if(data)data=nonCodeSpan(input,bytes,offset,use);
       spanMerges.erase(base);return data;
     }
-    if(auto *gep=dyn_cast<GEPOperator>(address)) {
-      APInt delta(a.m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
-      root=a.storageType(gep->getSourceElementType());
-      if(record(root) && gep->accumulateConstantOffset(a.m.getDataLayout(),delta))
-        {bool overflow=false;delta=delta.sadd_ov(APInt(delta.getBitWidth(),displacement),overflow);
-          return !overflow && delta.isNonNegative() && dataSpan(root,delta.getZExtValue(),bytes);}
-    }
     return boundedDataSpan(address,bytes,displacement,use);
   }
   bool nonCodeAccess(Value *address,Type *valueType,Instruction *use=nullptr) {
@@ -877,7 +870,7 @@ struct IndirectAnalysis {
   }
   void discover() {
     for(auto &g:a.m.globals())if(g.hasInitializer() && !g.getName().starts_with("llvm.")) {
-      auto root=a.objectType(&g);if(!root)root=a.storageType(g.getValueType());
+      auto root=a.objectType(&g);
       if(root)initializer(g,g.getInitializer(),g.getValueType(),0,root);
     }
     for(auto &f:a.m)for(auto &i:instructions(f)) {

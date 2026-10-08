@@ -411,7 +411,11 @@ def main():
          out/'partial_fixture.bc','-disable-output'],env=env)
     partial=json.loads((out/'partial_fixture.json').read_text())
     r=next(r for r in partial['fields'] if r['name']=='struct operations.run')
-    assert not r['closed'] and {'partial_callback_store','partial_callback_load'}<=set(r['unknown'])
+    # This IR-only helper has no native parameter contract. Its LLVM record
+    # name cannot assign a partial write to a nominal callback field; the
+    # unknown write must still keep the field's target set open.
+    assert not r['closed'] and 'unattributed_memory_writes' in r['unknown']
+    assert 'partial_callback_write' not in r['writers']
     run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-indirect-lower,verify',
          out/'partial_fixture.bc','-o',out/'partial_fixture-lowered.bc'],env=env)
     arguments=discover('argument_fixture')

@@ -110,7 +110,6 @@ struct Analysis {
   struct FieldStore { StoreInst *instruction; GlobalVariable *object; };
   struct FieldObject { GlobalVariable *object; int64_t offset; };
   std::map<unsigned,std::vector<FieldObject>> fieldObjects;
-  std::map<Type *,std::vector<GlobalVariable *>> layoutObjects;
   std::map<Field,std::vector<FieldStore>> fieldStores;
   std::vector<CallBase *> updateSites;
   struct CallbackTable {
@@ -142,8 +141,7 @@ struct Analysis {
     // Index source storage, not function prototypes: two fields with the
     // same function type need not carry the same functions.
     for(auto &g:m.globals()) {
-      layoutObjects[g.getValueType()].push_back(&g);
-      unsigned type=objectType(&g);if(!type)type=storageType(g.getValueType());
+      unsigned type=objectType(&g);
       if(type)indexObject(&g,type,0);
     }
     for(auto &f:m)for(auto &i:instructions(f))if(auto *s=dyn_cast<StoreInst>(&i))
@@ -310,29 +308,30 @@ struct Analysis {
       if(size>0 && offset<size*a->nelems)return atOffset(a->type,offset%size);}
     return offset==0 ? id : 0;
   }
-  unsigned storageType(Type *type) {
-    if(auto *s=dyn_cast<StructType>(type)) {
-      StringRef n=s->getName();if(n.consume_front("struct.")) {
-        auto ids=btf.find(BTF_KIND_STRUCT,n);if(ids.size()==1)return ids[0];
-      }
-    }
-    return 0;
-  }
   void indexLocalStorage(ImageTypes &types) {
     // A debug declaration describes this allocation's contents, not a
     // pointer cast or a register ABI. Require the whole native storage
     // graph and LLVM allocation to agree. Fragments, variable/multiple
     // objects and contradictory descriptions cannot supply an object type.
     std::set<AllocaInst *> rejected;std::map<AllocaInst *,unsigned> matched;
-    for(auto &f:m)for(auto &i:instructions(f))if(auto *decl=dyn_cast<DbgDeclareInst>(&i)) {
-      if(decl->getNumVariableLocationOps()!=1)continue;
-      auto *address=decl->getAddress();
+    for(auto &f:m)for(auto &i:instructions(f)) {
+      Value *address=nullptr;DILocalVariable *variable=nullptr;DIExpression *expression=nullptr;
+      if(auto *decl=dyn_cast<DbgDeclareInst>(&i)) {
+        if(decl->getNumVariableLocationOps()!=1)continue;
+        address=decl->getAddress();variable=decl->getVariable();expression=decl->getExpression();
+      } else if(auto *assignment=dyn_cast<DbgAssignIntrinsic>(&i)) {
+        // Assignment tracking also records the source object at an alloca.
+        // A fragment or an address adjustment does not describe its whole
+        // storage, just as for a debug declaration.
+        if(assignment->getAddressExpression()->getNumElements()!=0)continue;
+        address=assignment->getAddress();variable=assignment->getVariable();expression=assignment->getExpression();
+      } else continue;
       auto *local=address ? dyn_cast<AllocaInst>(address->stripPointerCasts()) : nullptr;
       if(!local)continue;
       auto *count=dyn_cast<ConstantInt>(local->getArraySize());
-      unsigned candidate=types.debugStorageRecord(decl->getVariable()->getType());
-      if(!candidate)candidate=types.fromDebug(decl->getVariable()->getType());
-      bool valid=decl->getExpression()->getNumElements()==0 && local->getAddressSpace()==0 &&
+      unsigned candidate=types.debugStorageRecord(variable->getType());
+      if(!candidate)candidate=types.fromDebug(variable->getType());
+      bool valid=expression->getNumElements()==0 && local->getAddressSpace()==0 &&
         count && count->isOne() && candidate && matchesStorage(types,local->getAllocatedType(),candidate);
       candidate=btf.strip(candidate);
       if(!valid)rejected.insert(local);
@@ -457,7 +456,7 @@ struct Analysis {
     if(auto *local=dyn_cast<AllocaInst>(v)) {
       if(localConflicts.count(local))return 0;
       auto found=localStorage.find(local);
-      return found!=localStorage.end() && found->second ? found->second : storageType(local->getAllocatedType());
+      return found!=localStorage.end() ? found->second : 0;
     }
     if(auto *gep=dyn_cast<GEPOperator>(v)) {
       // Advancing a record pointer selects another instance of its native
@@ -542,39 +541,50 @@ struct Analysis {
       selected=field;
     }
     if(selected)return *selected;
-    if(!id)if(auto *gep=dyn_cast<GEPOperator>(address)) {
-      APInt localOffset(m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
-      if(gep->accumulateConstantOffset(m.getDataLayout(),localOffset)) {
-        id=storageType(gep->getSourceElementType());offset=localOffset.getSExtValue();
-      } else {
-        // A record/record-array index chooses an instance, not a member.
-        // Walk the typed GEP so a later constant member keeps its own
-        // nominal field. Never treat a variable byte/scalar index as zero.
-        Type *type=gep->getSourceElementType();id=storageType(type);offset=0;
-        if(!isa<StructType>(type) && !isa<ArrayType>(type))return {0,0};
-        bool first=true;
-        for(auto &index:gep->indices()) {
-          if(first){first=false;continue;}
-          if(auto *record=dyn_cast<StructType>(type)) {
-            auto *member=dyn_cast<ConstantInt>(index);
-            if(!member || member->getValue().getActiveBits()>32 ||
-               member->getZExtValue()>=record->getNumElements())return {0,0};
-            unsigned number=member->getZExtValue();
-            auto bytes=m.getDataLayout().getStructLayout(record)->getElementOffset(number);
-            if(bytes>uint64_t(INT64_MAX-offset))return {0,0};
-            offset+=bytes;type=record->getElementType(number);
-          } else if(auto *array=dyn_cast<ArrayType>(type)) {
-            type=array->getElementType();
-            // Only aggregate instance selection can forget an index. Scalar
-            // indexing could cross fields and has no such nominal identity.
-            if(!isa<StructType>(type) && !isa<ArrayType>(type))return {0,0};
-            id=0;offset=0;
-          } else return {0,0};
-          if(auto child=storageType(type)){id=child;offset=0;}
-        }
+    if(auto *gep=dyn_cast<GEPOperator>(address)) {
+      // LTO's record name describes physical storage, not source identity.
+      // Follow an indexed aggregate only from its actual native object and
+      // check the complete LLVM representation before selecting a member.
+      unsigned native=objectType(gep->getPointerOperand(),depth+1);
+      if(!native || gep->getPointerAddressSpace())return {0,0};
+      if(!sourceTypes)sourceTypes=std::make_unique<ImageTypes>(btfPath.c_str(),m.getDataLayout());
+      Type *physical=gep->getSourceElementType();
+      if(!matchesStorage(*sourceTypes,physical,native))return {0,0};
+      bool first=true;
+      for(auto &index:gep->indices()) {
+        if(first){first=false;continue;}
+        native=btf.strip(native);auto *record=btf.type(native);
+        if(auto *array=dyn_cast<ArrayType>(physical)) {
+          if(!record || !btf_is_array(record) || array->getNumElements()!=btf_array(record)->nelems)return {0,0};
+          native=btf_array(record)->type;physical=array->getElementType();
+          // The instance index changes neither the element's native fields
+          // nor their producer sets. Scalar arrays have no record field.
+          if(!isa<StructType>(physical) && !isa<ArrayType>(physical))return {0,0};
+        } else if(auto *layout=dyn_cast<StructType>(physical)) {
+          auto *member=dyn_cast<ConstantInt>(index);
+          if(!record || !btf_is_struct(record) || !member ||
+             member->getValue().getActiveBits()>32 || member->getZExtValue()>=layout->getNumElements())return {0,0};
+          unsigned number=member->getZExtValue();
+          uint64_t bytes=m.getDataLayout().getStructLayout(layout)->getElementOffset(number);
+          auto field=leafField(native,bytes);unsigned leaf=0;
+          physical=layout->getElementType(number);
+          for(unsigned i=0;i<btf_vlen(record);++i) {
+            auto &source=btf_members(record)[i];
+            if(btf_member_bitfield_size(record,i) || btf_member_bit_offset(record,i)!=bytes*8 ||
+               !matchesStorage(*sourceTypes,physical,source.type))continue;
+            if(leaf)return {0,0};
+            leaf=source.type;
+          }
+          if(!leaf)return {0,0};
+          // A scalar member is the final native field. Further arithmetic
+          // cannot be reinterpreted as an aggregate instance selection.
+          if(!isa<StructType>(physical) && !isa<ArrayType>(physical))
+            return &index==&*std::prev(gep->idx_end()) ? field : Field{0,0};
+          native=leaf;
+        } else return {0,0};
       }
+      return leafField(native,0);
     }
-    if(id && atOffset(id,offset))return leafField(id,offset);
     return {0,0};
   }
   bool viewApplies(const SourceView &view,Instruction *use) {
@@ -739,12 +749,8 @@ struct Analysis {
   std::set<std::pair<GlobalVariable *,int64_t>> initializerObjects(Value *address,Field field) {
     std::set<std::pair<GlobalVariable *,int64_t>> out;
     for(auto object:fieldObjects[field.first])out.insert({object.object,object.offset+field.second});
-    // Missing/duplicated image VAR records must not erase an initializer.
-    // A constant GEP proves the exact LLVM storage type and leaf offset.
-    auto *gep=dyn_cast<GEPOperator>(address);
-    APInt offset(m.getDataLayout().getIndexTypeSizeInBits(address->getType()),0);
-    if(gep && gep->accumulateConstantOffset(m.getDataLayout(),offset))
-      for(auto *g:layoutObjects[gep->getSourceElementType()])out.insert({g,offset.getSExtValue()});
+    // Equal physical layouts can belong to different native records. Only
+    // objects indexed under this source field supply its initializers.
     return out;
   }
   Value *initialAt(GlobalVariable *g,int64_t offset) {
