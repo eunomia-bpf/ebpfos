@@ -945,7 +945,9 @@ static bool addressEquality(Argument &argument) {
 // LLVM 18 conservatively treats pointer comparisons as capture, including a
 // NULL guard. Such comparisons preserve the address without exporting it.
 // Follow derived pointers and closed forwarding calls; stores, returns of the
-// address, integer encodings and unknown callees keep their normal contracts.
+// address and unknown callees keep their normal contracts. A scalar-read
+// profile can additionally retain explicit numeric address observations and
+// calls whose formal contracts establish read-only access without capture.
 static bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false,
                             bool *sawLoad=nullptr) {
     SmallVector<Value *,16> pending{&argument};
@@ -956,6 +958,11 @@ static bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false,
       for (Use &use:value->uses()) {
         auto *user=use.getUser();
         if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
+        if (auto *integer=dyn_cast<PtrToIntInst>(user)) {
+          if (!scalarLoadsOnly || integer->getPointerOperand()!=value ||
+              !ebpfos::numericAddressUses(*integer))return false;
+          continue;
+        }
         if (auto *load=dyn_cast<LoadInst>(user)) {
           if (load->getPointerOperand()!=value)return false;
           if (scalarLoadsOnly && !load->getType()->isIntegerTy())return false;
@@ -977,6 +984,16 @@ static bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false,
         if (!call || !call->isArgOperand(&use) || call->hasOperandBundles())return false;
         unsigned index=call->getArgOperandNo(&use);
         if (!scalarLoadsOnly && call->paramHasAttr(index,Attribute::NoCapture))continue;
+        if (scalarLoadsOnly && call->paramHasAttr(index,Attribute::NoCapture) &&
+            (call->paramHasAttr(index,Attribute::ReadOnly) ||
+             call->paramHasAttr(index,Attribute::ReadNone) || call->onlyReadsMemory())) {
+          // These are existing LLVM callee promises, including builtin memory
+          // comparisons. They do not provide bounds, pointer identity or a
+          // replacement body; ordinary stock call checking remains required.
+          if (sawLoad && !call->paramHasAttr(index,Attribute::ReadNone) &&
+              !call->doesNotAccessMemory())*sawLoad=true;
+          continue;
+        }
         auto *callee=call->getCalledFunction();
         if (!callee || callee->isDeclaration() || index>=callee->arg_size())return false;
         if (scalarLoadsOnly && callee->isInterposable())return false;
@@ -987,8 +1004,9 @@ static bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false,
 }
 // Volatile loads deliberately prevent LLVM from inferring readonly. Establish
 // that profile from all derived-address uses instead, including closed callees.
-// Require a real integer read; comparison-only and unobserved inputs keep their
-// existing rules. Stores, atomics that write, pointer loads and escapes fail.
+// Require an integer load or an existing read-only/no-capture call contract;
+// comparison-only and unobserved inputs keep their existing rules. Stores,
+// atomics that write, pointer loads and escapes fail.
 static bool scalarMemoryReads(Argument &argument) {
     bool read=false;
     return noPointerEscape(argument,true,&read) && read;

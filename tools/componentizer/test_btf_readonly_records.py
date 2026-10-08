@@ -22,6 +22,13 @@ word escape_view(const struct member *p) { return (word)((const char *)p - 8); }
 word declared_view(const struct member *p __attribute__((btf_decl_tag("arg:ctx")))) { return *(const word *)((const char *)p - 8); }
 struct __attribute__((btf_decl_tag("owner"))) declared_record { word value; };
 union choice { word value; unsigned char bytes[8]; };
+struct opaque;
+word address_guard(const struct opaque *p) {
+    if(!p || ((word)p&7) || (word)p >= (word)-4095L)return 17;
+    return *(const volatile word *)&((const struct record *)p)->value;
+}
+extern int memcmp(const void *,const void *,word);
+word described_forward(const struct record *p,const struct record *q,word n) { return memcmp(p,q,n)==0; }
 word read_record(const struct record *p) { return p ? p->value + p->signed_flag : 9; }
 word read_union(const union choice *p) { return p ? p->value : 17; }
 __attribute__((noinline)) word read_leaf(const struct record *p) { return p->value; }
@@ -84,12 +91,13 @@ word declared_view(const struct member *p) { return p->value; }
              '-passes=ebpfos-btf-call-types,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'typed.bc'], env))
     second = json.loads(run('repeat', [*lower, a.out / 'typed.bc', '-o', a.out / 'twice.bc'], env))
-    assert first['call_parameters'] == 13 and first['unused_pointer_operands'] == 0, first
+    assert first['call_parameters'] == 17 and first['unused_pointer_operands'] == 0, first
     assert second['call_parameters'] == 0 and second['unused_pointer_operands'] == 0, second
     assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
     run('unchanged-bodies', ['llvm-diff-18', a.out / 'source.bc', a.out / 'typed.bc'])
     ir = run('typed-ir', ['llvm-dis-18', a.out / 'typed.bc', '-o', '-'])
-    assert ir.count('!ebpfos.source.value-abi') == 9
+    assert ir.count('!ebpfos.source.value-abi') == 11
+    assert 'ptrtoint' in ir and 'and i64' in ir
     run('after', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         a.out / 'typed.bc', '-o', a.out / 'after.o'])
     types = btf_types(a.out / 'after.o')
@@ -98,11 +106,15 @@ word declared_view(const struct member *p) { return p->value; }
             for t in types.values() if t['kind'] == 17}
     for name in ('read_record', 'read_union', 'read_leaf', 'read_forward',
                  'read_volatile_record', 'volatile_leaf', 'volatile_forward',
-                 'view_before', 'view_after'):
+                 'view_before', 'view_after', 'address_guard', 'described_forward'):
         assert (functions[name][0], 'arg:untrusted', 0) in tags, name
         proto = functions[name][1]
         _, parameter = struct.unpack('<II', proto['payload'][:8])
         assert types[parameter]['kind'] == 2 and types[parameter]['target'] == 0, name
+    for offset in (0,8):
+        _, parameter=struct.unpack_from('<II',functions['described_forward'][1]['payload'],offset)
+        assert types[parameter]['kind']==2 and types[parameter]['target']==0
+    assert (functions['described_forward'][0],'arg:untrusted',1) in tags
     assert (functions['read_volatile_primitive'][0], 'arg:untrusted', 0) in tags
     # A matching native record remains usable for reads within that member.
     _, inside_param = struct.unpack('<II', functions['view_inside'][1]['payload'][:8])
@@ -121,7 +133,9 @@ word declared_view(const struct member *p) { return p->value; }
                  'atomic_rmw', 'escape_record', 'encode_record',
                  'tagged', 'explicit_contract', 'record_contract', 'unknown_forward'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
-    assert not any(t['name'] in ('arg:trusted', 'arg:nonnull') for t in types.values() if t['kind'] == 17)
+    assert (functions['volatile_rmw'][0], 'arg:nonnull', 0) in tags  # Existing writable-scalar rule.
+    assert not any(t['name']=='arg:trusted' for t in types.values() if t['kind']==17)
+    assert {t['target'] for t in types.values() if t['kind']==17 and t['name']=='arg:nonnull'} == {functions['volatile_rmw'][0]}
     before = sections((a.out / 'before.o').read_bytes())[1]
     after = sections((a.out / 'after.o').read_bytes())[1]
     assert all(data == after[name][1] for name, (header, data) in before.items() if header[2] & 4)
@@ -151,10 +165,11 @@ int main(int argc, char **argv) {
   auto before=parseIRFile(argv[1],error,context), after=parseIRFile(argv[2],error,context), wrong=parseIRFile(argv[3],error,context);
   if (!before || !after || !wrong)return 1;
   for (auto name:{"read_record","read_union","read_leaf","read_forward",
-                  "read_volatile_record","volatile_leaf","volatile_forward", "view_before", "view_after"}) {
+                  "read_volatile_record","volatile_leaf","volatile_forward", "view_before", "view_after", "described_forward"}) {
     if (!component_link::sameUnitSourceTypes(*before->getFunction(name),*after->getFunction(name)))return 2;
     if (component_link::sameUnitSourceTypes(*wrong->getFunction(name),*after->getFunction(name)))return 3;
   }
+  if (!component_link::sameUnitSourceTypes(*before->getFunction("address_guard"),*after->getFunction("address_guard")))return 4;
   return 0;
 }
 ''')
@@ -162,11 +177,11 @@ int main(int argc, char **argv) {
         '--libs', 'core', 'irreader'], text=True).split()
     run('build-check', ['clang++-18', *flags, '-std=c++17', a.out / 'check.cpp', '-o', a.out / 'check'])
     run('source-contracts', [a.out.resolve() / 'check', a.out / 'source.bc', a.out / 'typed.bc', a.out / 'wrong.bc'])
-    summary = dict(readonly_scalar_record_inputs=7, readonly_volatile_primitive_inputs=1,
+    summary = dict(numeric_address_guards_preserved=True, readonly_nocapture_callee_contracts=True, readonly_scalar_record_inputs=10, readonly_volatile_primitive_inputs=1,
         executable_bytes_unchanged=True, volatile_instructions_preserved=True,
         source_signatures_retained=True, pointer_loads_writes_escapes_and_tags_excluded=True,
         incompatible_source_layout_rejected=True,
-        no_native_identity_trust_extent_or_nonnull_granted=True, idempotent=True,
+        readonly_inputs_gain_no_native_identity_trust_extent_or_nonnull=True, idempotent=True,
         incompatible_native_member_views_erased=2, compatible_native_member_retained=True,
         stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
