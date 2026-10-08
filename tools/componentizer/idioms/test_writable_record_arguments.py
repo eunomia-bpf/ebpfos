@@ -30,8 +30,8 @@ void pointer_word_nonzero(struct record *p) { *(word *)&p->opaque=1; }
 void pointer_union_clear(struct pointer_union *p) { p->value.pointer=0; }
 word pointer_read(struct record *p) { p->values[0]=1; return (word)p->opaque; }
 unsigned pointer_null_test(struct record *p) { p->values[0]=p->opaque!=0; return p->values[0]; }
-unsigned pointer_dereference(struct record *p) { p->values[0]=1; return *(unsigned *)p->opaque; }
-unsigned pointer_roundtrip(struct record *p) { p->values[0]=1; return *(unsigned *)((word)p->opaque+4); }
+unsigned pointer_dereference_write(struct record *p) { p->values[0]=1; return ++*(unsigned *)p->opaque; }
+unsigned pointer_roundtrip_write(struct record *p) { p->values[0]=1; return ++*(unsigned *)((word)p->opaque+4); }
 void pointer_escape(struct record *p) { saved=p->opaque; p->values[0]=1; }
 unsigned pointer_comparison(struct record *p,void *q) { p->values[0]=1; return p->opaque==q; }
 void union_writer(union overlap *p) { p->word=1; }
@@ -86,7 +86,7 @@ def main():
  accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','pointer_read','pointer_null_test','pointer_comparison','pointer_clear','pointer_word_clear','forwarded','bitfield_writer','bounded_record','bounded_atomic','guarded_record')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  assert (functions['crossed_fields'],'arg:nonnull',0) in tags
- excluded=('nullable','escape','pointer_write','union_writer','outside','unknown_call','tagged','hidden_pointer','hidden_float','pointer_dereference','pointer_roundtrip','pointer_escape','pointer_partial_clear','pointer_word_nonzero','pointer_union_clear','forward_nullable','forward_escape','forward_offset','forward_tagged','forward_incompatible','bounded_pointer_overlap','unbounded_record','negative_record','bounded_gapped')
+ excluded=('nullable','escape','pointer_write','union_writer','outside','unknown_call','tagged','hidden_pointer','hidden_float','pointer_dereference_write','pointer_roundtrip_write','pointer_escape','pointer_partial_clear','pointer_word_nonzero','pointer_union_clear','forward_nullable','forward_escape','forward_offset','forward_tagged','forward_incompatible','bounded_pointer_overlap','unbounded_record','negative_record','bounded_gapped')
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  assert (functions['tagged'],'arg:untrusted',0) in tags
  before=sections((a.out/'source.o').read_bytes())[1]

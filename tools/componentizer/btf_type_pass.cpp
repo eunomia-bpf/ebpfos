@@ -6,6 +6,7 @@
 #include "idioms/readonly_source_types.h"
 #include "idioms/readonly_record_views.h"
 #include "idioms/numeric_address_uses.h"
+#include "idioms/checked_pointer_reads.h"
 #include "idioms/writable_record_arguments.h"
 #include "idioms/writable_source_record_arguments.h"
 #include "idioms/writable_scalar_arguments.h"
@@ -1371,113 +1372,6 @@ struct CallTypes : PassInfoMixin<CallTypes> {
   }
 };
 
-// Follow the complete read-only address graph, including loaded pointers.
-// Returns of addresses, writes, atomics and unknown calls exclude the graph.
-// Explicit numeric conversions are leaves only when their entire use graph
-// stays numeric. Full-width add/subtract, joins and casts may carry an address
-// to further checked reads. Integer results do not supply pointer authority.
-// Follow an encoded integer field only when its integer users reconstruct an
-// address. Ordinary counter/value loads remain leaves of the memory-use graph.
-static bool integerAddressUse(Value &root) {
-  SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
-  while(!pending.empty()) {
-    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
-    for(User *user:value->users()) {
-      if(isa<IntToPtrInst>(user))return true;
-      auto *instruction=dyn_cast<Instruction>(user);
-      if(instruction && ebpfos::numericAddressOperation(*instruction))pending.push_back(instruction);
-    }
-  }
-  return false;
-}
-static bool readAddressWordStep(Instruction &instruction,Value &address) {
-  if(!instruction.getType()->isIntegerTy(64))return false;
-  if(isa<PHINode>(instruction) || isa<SelectInst>(instruction))return true;
-  auto *binary=dyn_cast<BinaryOperator>(&instruction);
-  if(!binary)return false;
-  if(binary->getOpcode()==Instruction::Add ||
-      (binary->getOpcode()==Instruction::Sub && binary->getOperand(0)==&address))return true;
-  if(binary->getOpcode()!=Instruction::And)return false;
-  auto *mask=dyn_cast<ConstantInt>(binary->getOperand(binary->getOperand(0)==&address ? 1 : 0));
-  // Keep the source mask itself. Clearing low tag bits supplies no allocation,
-  // alignment, lifetime or pointer authority; each read is checked separately.
-  return mask && mask->getValue().isNegatedPowerOf2();
-}
-static bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &reads,
-                       bool scalarView=false) {
-  SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
-  bool pointerLoad=isa<LoadInst>(root),wordAddress=false;
-  while (!pending.empty()) {
-    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
-    for (Use &use:value->uses()) {
-      auto *user=use.getUser();
-      if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
-      if(auto *store=dyn_cast<StoreInst>(user);store &&
-          store->getValueOperand()==value && ebpfos::pointerRepresentationStore(*store) &&
-          ebpfos::loadedPointerRepresentation(*value))continue;
-      if (value->getType()->isIntegerTy(64)) {
-        // Integral 64-bit round trips retain the original address bits. Do
-        // not reconstruct a capability: every downstream load is separately
-        // checked through the ordinary untrusted-memory reader. Restrict the
-        // address path to full-width offsets/joins and source low-tag masks;
-        // truncations, writes and escapes keep their existing obligations.
-        if (auto *pointer=dyn_cast<IntToPtrInst>(user)) {
-          if (pointer->getAddressSpace()!=0)return false;
-          pending.push_back(pointer);continue;
-        }
-        auto *instruction=dyn_cast<Instruction>(user);
-        if (instruction && readAddressWordStep(*instruction,*value)) {
-          pending.push_back(instruction);continue;
-        }
-        if (auto *ret=dyn_cast<ReturnInst>(user)) {
-          if (ret->getReturnValue()==value && ret->getFunction()->getReturnType()->isIntegerTy())continue;
-        }
-        if (instruction && ebpfos::numericAddressOperation(*instruction) &&
-            ebpfos::numericAddressUses(*instruction))continue;
-        return false;
-      }
-      if (auto *integer=dyn_cast<PtrToIntInst>(user)) {
-        if (integer->getPointerOperand()!=value)return false;
-        if (!ebpfos::numericAddressUses(*integer)) {
-          if (!integer->getType()->isIntegerTy(64))return false;
-          wordAddress=true;pending.push_back(integer);
-        }
-        continue;
-      }
-      if (auto *load=dyn_cast<LoadInst>(user)) {
-        if (load->getPointerOperand()!=value || load->isAtomic())return false;
-        auto *type=load->getType();
-        if (type->isPointerTy()) {
-          if (type->getPointerAddressSpace()!=0)return false;
-          pointerLoad=true;pending.push_back(load);
-        } else if (!type->isIntegerTy(8) && !type->isIntegerTy(16) &&
-                   !type->isIntegerTy(32) && !type->isIntegerTy(64))return false;
-        else if(type->isIntegerTy(64) && integerAddressUse(*load)) {
-          wordAddress=true;pending.push_back(load);
-        }
-        if (load->getFunction()==&owner)reads.push_back(load);
-        continue;
-      }
-      if (auto *gep=dyn_cast<GetElementPtrInst>(user)) {
-        if (gep->getPointerOperand()!=value)return false;
-        pending.push_back(gep);continue;
-      }
-      if (auto *cast=dyn_cast<BitCastInst>(user)) {
-        if (!cast->getType()->isPointerTy())return false;
-        pending.push_back(cast);continue;
-      }
-      if (isa<PHINode>(user) || isa<SelectInst>(user)) {
-        pending.push_back(cast<Instruction>(user));continue;
-      }
-      auto *call=dyn_cast<CallBase>(user);
-      if (!call || !call->isArgOperand(&use) || call->hasOperandBundles())return false;
-      auto *callee=call->getCalledFunction();unsigned index=call->getArgOperandNo(&use);
-      if (!callee || callee->isDeclaration() || callee->isInterposable() || index>=callee->arg_size())return false;
-      pending.push_back(callee->getArg(index));
-    }
-  }
-  return (pointerLoad || scalarView || wordAddress) && !reads.empty();
-}
 
 static unsigned readonlyChains(Module &module) {
   if (!Triple(module.getTargetTriple()).isBPF() ||
@@ -1527,7 +1421,31 @@ static unsigned readonlyChains(Module &module) {
       // A NULL-preserving member view can produce scalar address bits even
       // without a pointer-valued load. Keep that calculation and check each
       // scalar read through the same independently verified memory ABI.
-      if (chainReads(argument,function,reads,adjusted))selected.insert(reads.begin(),reads.end());
+      if (ebpfos::chainReads(argument,function,reads,adjusted))selected.insert(reads.begin(),reads.end());
+    }
+    // A bounded writer can also read a pointer field whose complete use
+    // graph is read-only. Keep the required input extent established before
+    // outlining; no loaded address becomes writable or trusted. Include the
+    // slot load itself so its result crosses the ordinary reader ABI as bits.
+    for (Instruction &instruction:instructions(function)) {
+      auto *load=dyn_cast<LoadInst>(&instruction);
+      if(!load || !load->getType()->isPointerTy() || load->isAtomic() ||
+          load->getType()->getPointerAddressSpace())continue;
+      int64_t offset=0;
+      auto *argument=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
+          load->getPointerOperand(),offset,module.getDataLayout()));
+      if(!argument || offset<0)continue;
+      auto contract=function.getAttributes().getParamAttr(
+          argument->getArgNo(),"ebpfos.record.writer.extent");
+      auto *record=ebpfos::writableSourceRecordType(*argument,
+          ebpfos::scalarArgumentSource(*argument));
+      if(!record || !contract.isStringAttribute() ||
+          contract.getValueAsString()!=std::to_string(record->getSizeInBits()/8) ||
+          !ebpfos::pointerSourceSpan(record,offset,8,8))continue;
+      SmallVector<LoadInst *,8> reads;
+      if(ebpfos::chainReads(*load,function,reads)) {
+        selected.insert(load);selected.insert(reads.begin(),reads.end());
+      }
     }
     // A pointer cell in mapped source globals supplies address bits, not
     // authority for the object it points at. Keep that cell load unchanged;
@@ -1557,7 +1475,7 @@ static unsigned readonlyChains(Module &module) {
       }
       if (!described)continue;
       SmallVector<LoadInst *,8> reads;
-      if (chainReads(*load,function,reads))selected.insert(reads.begin(),reads.end());
+      if (ebpfos::chainReads(*load,function,reads))selected.insert(reads.begin(),reads.end());
     }
   }
   if(selected.empty())return 0;

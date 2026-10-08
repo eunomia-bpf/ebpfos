@@ -117,8 +117,31 @@ __attribute__((noinline)) word v_bounded_record_atomic(struct indexed_record *p,
     return __atomic_fetch_add(&p->values[(n+2)&3],(unsigned int)n,__ATOMIC_SEQ_CST);
 }
 
+// Mixed record updates retain writable scalar bytes; nested links only read.
+struct linked_flags { volatile unsigned int flags; };
+struct linked_writer { word value; const struct linked_flags *link; };
+static struct linked_flags linked_flags;
+static struct linked_writer linked_writer;
+__attribute__((noinline)) word v_record_nested_read(struct linked_writer *p,word n,word value)
+{
+    word flag=p->link ? p->link->flags : 0;
+    if ((n&1) && !(flag&32))
+        p->value+=value;
+    return p->value^flag;
+}
+
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+    if (input[0]&8192) {
+        word n=input[0],old=input[2];
+        linked_flags.flags=(unsigned int)input[3];
+        linked_writer.link=(n&2) ? &linked_flags : 0;
+        linked_writer.value=old;
+        word result=v_record_nested_read(&linked_writer,n,input[4]);
+        input[0]=result;input[1]=linked_writer.value;input[2]=old;
+        input[3]=linked_flags.flags;input[4]=n&3;input[5]=input[4]&2 ? linked_flags.flags : 0;
+        return 0;
+    }
     if (input[0]&4096) {
         word n=input[0],value=input[4];
         indexed.values[0]=input[1];indexed.values[1]=input[2];

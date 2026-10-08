@@ -43,6 +43,15 @@ the caller's reference obligations. Partial slots, mixed unions, const and
 tagged storage remain excluded. Original accesses and source linking types
 remain; verified callers provide the entire non-null writable object.
 
+A bounded record writer may also read an unowned pointer field whose complete
+use graph contains only nested reads. Establish the original record extent
+before outlining the slot load and its downstream reads through ordinary
+integer-returning globals. The incoming object stays writable within its
+original bounds; loaded addresses acquire no writable extent or pointer
+identity. Pointee writes, atomics, unknown calls, escapes, optional root objects
+and qualified slots remain excluded. Preserve NULL branches, load widths,
+alignment, volatility, scalar writes and source linking types.
+
 Fixed-size memcpy, memmove and memset accesses through mutable scalar or void
 buffer arguments contribute their entire byte interval to the required
 writable extent. Only destinations establish a writer; reads also contribute

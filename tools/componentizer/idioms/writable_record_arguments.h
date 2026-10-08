@@ -2,6 +2,7 @@
 #pragma once
 #include "../btf_image_types.h"
 #include "numeric_pointer_reads.h"
+#include "checked_pointer_reads.h"
 #include "bounded_writer_offsets.h"
 #include "required_writer_declarations.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -245,7 +246,7 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
           loadedPointerRepresentation(*store->getValueOperand());
       if (scalar->isPointerTy()) {
         auto *load = dyn_cast<LoadInst>(user);
-        if (range.low!=range.high || (!nullSlot && !copiedSlot && (!load || load->isAtomic() || !numericPointerRead(*load) ||
+        if (range.low!=range.high || (!nullSlot && !copiedSlot && (!load || load->isAtomic() || (!numericPointerRead(*load) && !checkedPointerRead(*load)) ||
             !pointerSpan(offset, bytes.getFixedValue())))) return false;
       } else if (!nullSlot && !scalarInterval(range, bytes.getFixedValue())) {
         if(range.low!=range.high)return false;
