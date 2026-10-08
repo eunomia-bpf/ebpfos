@@ -32,7 +32,8 @@ inline bool numericAddressOperation(llvm::Instruction &instruction) {
 // Follow every use of the explicit integer conversion. The representation
 // can be read as integer bits when those bits never acquire pointer authority
 // or escape to a use whose meaning this analysis cannot establish.
-inline bool numericAddressUses(llvm::Value &root) {
+template<class Terminal>
+inline bool numericAddressUses(llvm::Value &root,Terminal terminal) {
   using namespace llvm;
   if (!root.getType()->isIntegerTy())return false;
   SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
@@ -41,6 +42,9 @@ inline bool numericAddressUses(llvm::Value &root) {
     for (Use &use:value->uses()) {
       User *user=use.getUser();
       if (isa<DbgVariableIntrinsic>(user))continue;
+      // A caller may prove an additional numeric observation (for example a
+      // store into its own declared scalar bytes). No default escape is added.
+      if(terminal(*user,*value,use))continue;
       // A discriminator controls an address choice without carrying its bits
       // into that address. Inspect value operands separately, even when the
       // same SSA value is both the condition and a selected Boolean value.
@@ -64,5 +68,8 @@ inline bool numericAddressUses(llvm::Value &root) {
     }
   }
   return true;
+}
+inline bool numericAddressUses(llvm::Value &root) {
+  return numericAddressUses(root,[](llvm::User &,llvm::Value &,llvm::Use &) {return false;});
 }
 }

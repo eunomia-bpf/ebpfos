@@ -35,6 +35,7 @@
 | Exact numeric byte spans include padding between known mutable source members; pointer slots remain separate | **Three additional whole-image interfaces**, all WK store failures: core `rcu_sync_init` and two trace-event initializers | Core representative **1 → 1 compiled / 0 → 1 stock-admitted** on the canonical image. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all six initialized chunks and both list-link identities, zero mismatches** |
 | Bounded PHI/select writer addresses retain one source record and every alternative's scalar span | **Seven additional whole-image interfaces**, including scheduler `place_entity` and core allocator `pcpu_chunk_refresh_hint`; no profile losses | Representative `gotoxy`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all ten accessed fields, zero mismatches**; original bytecode unchanged |
 | Original loop induction ranges and complete pointer-slot destinations contribute to writer contracts | **Six additional whole-image interfaces**, including core `rcu_segcblist_init` and `drain_zonestat`; no profile losses | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **3,072 pairs covering all eleven original views, zero mismatches**; executable bytes unchanged |
+| Closed numeric address observations written to declared scalar bytes of the same record | **One additional whole-image interface**, core `ns_tree_node_init`; zero losses; targets the **203 silent store** rows | Representative **1 → 1 compiled / 0 → 1 stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: original initializer, **1,024 pairs × three written views, zero mismatches**; encoded parent and both self-link identities |
 
 - Induction-slot raw: `results/u-slot-inductions-20261008.tar.gz`; retained
   `results/u-slot-inductions-20261008/summary.json`. Six contracts/fourteen
@@ -383,3 +384,15 @@
 - Frame-address raw: `results/u-frame-address-20261008-pilot.tar.gz`; **104 LLVM/MC controls** (including transitive pure-call contracts). L1 `b2d4ace48` emits one MOV for each descriptor; unsigned proof results grant no pointer authority. Depths above zero, tail-call-reachable programs and exception callbacks remain unsupported. Code/stack addresses relocate: the differential compares identity and ordering, not numeric addresses across guests. The first load exposed a missing proof-service binding; the fixed registration passes. The final transitive-contract rule was rerun with the same 1,024 zero-mismatch pairs and scalar rejection; raw: `results/u-frame-address-20261008-chain.tar.gz`. Whole-image A/B orchestration and results: `results/u-frame-address-20261008/`. Latest canonical WK is **13,736 compiled / 1,759 admitted / 1,648 closure-complete**; this rule is still a candidate until the paired full-image admission delta is known.
 
   Both snapshot MOVs carry P's source-DF preservation fact. The regenerated differential object is byte-identical to the stock-loaded, executed chain pilot (`de8f112ffe30…`); final 104 controls pass. Raw: `results/u-frame-address-20261008-direction.tar.gz`.
+
+- Numeric address raw: `results/u-address-writers-20261008.tar.gz`; summary:
+  `results/u-address-writers-20261008/summary.json`. **Seven contracts / 14
+  exclusions** pass against source and image layouts; atomic address stores
+  remain excluded in LLVM. Original instructions and executable bytes stay
+  unchanged. The initializer's same object (`ac80796669fd…`) is admitted on
+  the original canonical stock image and executed on the unchanged-checker
+  NET=y variant; canonical NET=n test-run returns **-524** after admission.
+  Its three observations compare relocated identities, not raw addresses.
+  This establishes private initialization, not tree traversal or ownership.
+  Latest completed WK **13,758 compiled / 2,347 admitted / 2,194
+  closure-complete** predates this rule; the full-run gain remains pending.

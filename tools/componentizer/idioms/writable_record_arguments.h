@@ -139,6 +139,27 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
     for (Use &use : value->uses()) {
       User *user=use.getUser();
       if (isa<DbgVariableIntrinsic>(user)) continue;
+      if(auto *integer=dyn_cast<PtrToIntInst>(user)) {
+        if(integer->getPointerOperand()!=value || !numericAddressUses(*integer,
+            [&](User &terminal,Value &bits,Use &) {
+              auto *store=dyn_cast<StoreInst>(&terminal);
+              if(!store || store->isAtomic() || store->getValueOperand()!=&bits ||
+                  !bits.getType()->isIntegerTy() || bits.getType()->getIntegerBitWidth()>64)return false;
+              auto destination=joinedWriterOffsets(store->getPointerOperand());
+              if(!destination)return false;
+              auto source=joinedWriterOffsets(integer->getPointerOperand());
+              if(!source || destination->root!=source->root)return false;
+              auto root=seen.find(destination->root);
+              if(root==seen.end() || root->second.low!=root->second.high)return false;
+              auto target=destination->offsets;
+              return !__builtin_add_overflow(target.low,root->second.low,&target.low) &&
+                  !__builtin_add_overflow(target.high,root->second.low,&target.high) &&
+                  scalarInterval(target,layout.getTypeStoreSize(bits.getType()).getFixedValue());
+            }))return false;
+        // Address bits remain numeric observations. The original conversion,
+        // arithmetic and store stay intact; no pointee or reference is gained.
+        continue;
+      }
       // Keep NULL-sensitive interfaces and address comparisons unchanged.
       if (isa<ICmpInst>(user)) return false;
       if(isa<PHINode>(user) || isa<SelectInst>(user)) {

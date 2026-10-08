@@ -199,11 +199,27 @@ static std::optional<WriterView> writerView(Argument &argument) {
         continue;
       }
       if(auto *cast=dyn_cast<BitCastInst>(user)) {pending.push_back({cast,offset});continue;}
+      if(auto *integer=dyn_cast<PtrToIntInst>(user)) {
+        if(integer->getPointerOperand()!=value || integer->getType()->getIntegerBitWidth()!=64)return std::nullopt;
+        for(User *observation:integer->users()) {
+          if(isa<DbgVariableIntrinsic>(observation))continue;
+          auto *store=dyn_cast<StoreInst>(observation);
+          auto destination=store ? writer_diagnostic::fixedAddresses(store->getPointerOperand()) : std::nullopt;
+          if(!store || store->isAtomic() || store->getValueOperand()!=integer ||
+              !destination || destination->root!=&argument)return std::nullopt;
+        }
+        continue;
+      }
       if(auto *store=dyn_cast<StoreInst>(user)) {
-        if(!store->isAtomic() && store->getValueOperand()->getType()->isPointerTy() &&
-            !isa<ConstantPointerNull>(store->getValueOperand())) {
+        auto *sourceValue=store->getValueOperand();
+        if(auto *integer=dyn_cast<PtrToIntInst>(sourceValue)) {
+          if(integer->getType()->getIntegerBitWidth()!=64)return std::nullopt;
+          sourceValue=integer->getPointerOperand();
+        }
+        if(!store->isAtomic() && sourceValue->getType()->isPointerTy() &&
+            !isa<ConstantPointerNull>(sourceValue)) {
           int64_t from=0;
-          auto *source=GetPointerBaseWithConstantOffset(store->getValueOperand(),from,layout);
+          auto *source=GetPointerBaseWithConstantOffset(sourceValue,from,layout);
           auto dest=writer_diagnostic::fixedAddresses(store->getPointerOperand());
           if(source!=&argument || !dest || dest->root!=&argument || from<0 ||
               uint64_t(from)>=view.bytes)return std::nullopt;

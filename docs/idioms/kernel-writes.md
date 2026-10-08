@@ -95,6 +95,13 @@ This proves storage coverage, not hardware alignment, ownership or permission
 to follow a stored pointer. Loops, indices, stores and caller reference
 obligations remain unchanged; the stock verifier checks the real body.
 
+Explicit pointer-to-integer observations may store their numeric result in
+proved mutable scalar bytes of the same record. Follow every numeric use;
+reconstructed addresses, unknown escapes, atomic stores and pointer-slot
+overwrites grant no contract. Preserve the conversion and all original
+instructions. Stored bits grant no pointee, lifetime or reference authority;
+the stock verifier still checks later consumers and the caller's full extent.
+
 ## Linear FIFO tail outputs: pilot design
 
 Link the original `__kfifo_out_linear` and `__kfifo_out_linear_r` exports
