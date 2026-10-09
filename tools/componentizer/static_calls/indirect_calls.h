@@ -47,6 +47,8 @@ struct IndirectAnalysis {
   // uniqued template. Never reuse another call's expansion or refusal.
   std::map<CallBase *,std::optional<ebpfos::AssemblyMemoryEffects>> assemblyEffects;
   std::map<std::pair<std::string,unsigned>,std::optional<ebpfos::AssemblyMemoryEffects>> assemblySources;
+  std::map<std::string,std::optional<std::string>> assemblyCallSources;
+  std::map<CallBase *,Function *> assemblyBodyCalls;
   unsigned assemblyNoMemory=0,assemblyReadOnly=0,assemblyWrites=0;
   std::map<Function *,std::array<unsigned,3>> assemblyEffectOwners;
   std::map<Function *,std::array<unsigned,2>> assemblyDataOwners;
@@ -194,6 +196,43 @@ struct IndirectAnalysis {
     bool unknownReads=false,unknownWrites=false;
     std::vector<AssemblySpan> accesses;
   };
+  Function *assemblyBodyCall(CallBase *call) {
+    auto cached=assemblyBodyCalls.find(call);
+    if(cached!=assemblyBodyCalls.end())return cached->second;
+    auto refuse=[&]() -> Function * {assemblyBodyCalls.emplace(call,nullptr);return nullptr;};
+    if(!isa<CallInst>(call) || !call->isInlineAsm() || call->hasOperandBundles() ||
+       !call->getFunction()->hasFnAttribute(Attribute::NoRedZone) ||
+       call->getFunction()->hasFnAttribute(Attribute::Naked) ||
+       call->getFunction()->hasFnAttribute("ebpfos.asm.register-abi"))return refuse();
+    asm_lifter::InlineBindings inputs;
+    if(!inputs.bind(*call,*cast<InlineAsm>(call->getCalledOperand())))return refuse();
+    // CALL's implicit return-address store belongs to the normal caller
+    // stack. An explicit stack input must be the immediately preceding read
+    // of that stack, never an arbitrary integer/address loaded into RSP.
+    for(auto &input:inputs.operands) {
+      if(input.reg!="R4" || input.text!="%rsp" || !input.address.empty() || input.label)return refuse();
+      if(!input.value)continue;
+      auto *read=dyn_cast<CallInst>(input.value);
+      if(!read || read->getIntrinsicID()!=Intrinsic::read_register ||
+         !read->getType()->isIntegerTy(64) || read!=call->getPrevNonDebugInstruction() ||
+         read->hasOperandBundles() || read->arg_size()!=1)return refuse();
+      auto *metadata=dyn_cast<MetadataAsValue>(read->getArgOperand(0));
+      auto *node=metadata ? dyn_cast<MDNode>(metadata->getMetadata()) : nullptr;
+      auto *name=node && node->getNumOperands()==1 ? dyn_cast<MDString>(node->getOperand(0)) : nullptr;
+      auto reg=name ? asm_lifter::machineRegister(name->getString().upper()) : std::nullopt;
+      if(!reg || reg->index!=4 || reg->bits!=64 || reg->shift)return refuse();
+    }
+    auto source=ebpfos::assemblyMemoryEffectsSource(*call);if(!source)return refuse();
+    auto found=assemblyCallSources.find(*source);
+    if(found==assemblyCallSources.end())found=assemblyCallSources.emplace(
+      *source,ebpfos::assemblyBodyCallSymbol(*source)).first;
+    auto *callee=found->second ? a.m.getFunction(*found->second) : nullptr;
+    auto *prototype=callee ? a.btf.type(a.prototype(callee)) : nullptr;
+    if(!callee || callee->isDeclaration() || callee->isVarArg() || callee->arg_size() ||
+       callee->getCallingConv()!=CallingConv::C || !prototype || !btf_is_func_proto(prototype) ||
+       btf_vlen(prototype) || !abiType(a.btf,callee->getReturnType(),prototype->type))return refuse();
+    assemblyBodyCalls.emplace(call,callee);return callee;
+  }
   std::optional<ResolvedAssembly> resolvedAssembly(CallBase *call) {
     if(!call->isInlineAsm() || !ebpfos::assemblyMemoryEffectsEligible(*call))return {};
     auto found=assemblyEffects.find(call);
@@ -279,7 +318,12 @@ struct IndirectAnalysis {
       }
     }
     if(call->isInlineAsm() && ebpfos::assemblyMemoryEffectsEligible(*call)) {
-      if(auto summary=resolvedAssembly(call)) {
+      auto summary=resolvedAssembly(call);
+      // The full-image scan already records every effect of a known body.
+      // Do not add a second, unknown writer for the CALL instruction itself.
+      // Keep reads opaque: this grants no callback representation authority.
+      if(assemblyBodyCall(call))return {true,false,{}};
+      if(summary) {
         ebpfos::AssemblyMemoryEffects relevant{summary->unknownReads,summary->unknownWrites,{}};
         for(auto &span:summary->accesses)
           if(!span.resolved || !nonCodeSpan(span.address,span.bytes,span.offset,call)) {
@@ -287,8 +331,8 @@ struct IndirectAnalysis {
           }
         return relevant;
       }
-      auto &summary=assemblyEffects.at(call);
-      if(summary)return {summary->reads,summary->writes,{}};
+      auto &encoded=assemblyEffects.at(call);
+      if(encoded)return {encoded->reads,encoded->writes,{}};
     }
     return {call->mayReadFromMemory(),call->mayWriteToMemory(),{}};
   }
@@ -1293,6 +1337,15 @@ struct IndirectAnalysis {
     }
     return rows;
   }
+  json::Array assemblyBodyCallRows() {
+    json::Array rows;
+    for(auto &[call,callee]:assemblyBodyCalls)if(callee) {
+      auto row=a.site(call);row["callee"]=callee->getName();
+      row["prototype"]=a.protoJSON(a.prototype(callee));
+      row["body_effects_recorded"]=true;rows.push_back(std::move(row));
+    }
+    return rows;
+  }
   json::Object report() {
     json::Array fieldRows,callRows,objectRows;
     for(auto &[field,r]:fields) {
@@ -1333,6 +1386,7 @@ struct IndirectAnalysis {
     return json::Object{{"schema",1},{"llvm",LLVM_VERSION_STRING},{"fields",std::move(fieldRows)},
       {"object_effects",std::move(objectRows)},
       {"calls",std::move(callRows)},{"callback_arguments",std::move(registrations)},
+      {"assembly_body_calls",assemblyBodyCallRows()},
       {"scoped_unknown_writes",std::move(scopedWrites)},
       {"unattributed_writes",std::move(unattributedWrites)}};
   }

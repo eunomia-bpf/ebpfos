@@ -37,7 +37,8 @@ Graph: `results/wk-20261009T035116Z/functions.tsv.gz`;
 CORE membership: `results/m2-core-wk-035116-20261009.tar.gz`.
 No new census or canonical copy.
 
-Read-only stack observer effects preserve the call-owner/field/target projection and
-static report; no set closes. Unknown incoming storage and remaining writer
-effects keep the core callback sets open. Comparison:
-`results/sc-readonly-stack-effects-20261009.tar.gz:priority-projection.json`.
+Direct assembly call body effects preserve the call-owner/field/target projection
+and static report; this ranking is unchanged. The rule removes 133 duplicate
+unknown writer effects (34 CORE sites) while preserving real callee effects;
+remaining writers keep the core sets open. Comparison:
+`results/sc-asm-call-effects-20261009.tar.gz:priority-projection.json`.

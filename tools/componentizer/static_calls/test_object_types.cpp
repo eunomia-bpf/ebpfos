@@ -1537,7 +1537,92 @@ int main(int argc,char **argv) {
   if(!openScopedEffects.opaqueWrites || openScopedEffects.unattributedWrites.size()!=4 || openScopedEffects.scopedWrites.size()!=5 ||
      !openScopedEffects.fields.at({expected,0}).unknown.count("unattributed_memory_writes") ||
      verifyModule(scopedModule,&errs()))return 1;
+  // A direct assembly CALL delegates to its complete zero-argument body,
+  // including real stores and opaque effects in that body. It cannot erase
+  // those effects by looking like a register-only outer instruction.
+  Module bodyModule("assembly_body_effect_controls",context);
+  bodyModule.setDataLayout(module->getDataLayout());
+  bodyModule.setTargetTriple(module->getTargetTriple());
+  auto *noArguments=FunctionType::get(builder.getVoidTy(),false);
+  auto defineBody=[&](StringRef name) {
+    auto *result=Function::Create(noArguments,GlobalValue::InternalLinkage,name,bodyModule);
+    IRBuilder<>(BasicBlock::Create(context,"entry",result)).CreateRetVoid();return result;
+  };
+  auto *initialBody=defineBody("assembly_callback_initial");
+  auto *writtenBody=defineBody("assembly_callback_written");
+  auto *calledBody=defineBody("assembly_effect_writer");
+  auto *bodySlot=new GlobalVariable(bodyModule,initialBody->getType(),false,
+    GlobalValue::InternalLinkage,initialBody,"assembly_callback_slot");
+  auto *externalBody=Function::Create(noArguments,GlobalValue::ExternalLinkage,
+    "assembly_unavailable_body",bodyModule);
+  IRBuilder<> bodyWriter(calledBody->getEntryBlock().getTerminator());
+  bodyWriter.CreateStore(writtenBody,bodySlot);auto *retainedOpaque=bodyWriter.CreateCall(externalBody);
+  auto *bodyCaller=defineBody("assembly_body_caller");
+  bodyCaller->addFnAttr(Attribute::NoRedZone);
+  IRBuilder<> bodyBuilder(bodyCaller->getEntryBlock().getTerminator());
+  auto *readStack=Intrinsic::getDeclaration(&bodyModule,Intrinsic::read_register,{builder.getInt64Ty()});
+  auto *stackRegister=MetadataAsValue::get(context,MDNode::get(context,MDString::get(context,"rsp")));
+  auto makeBodyCall=[&](StringRef text,Value *input=nullptr,ArrayRef<OperandBundleDef> bundles={}) {
+    SmallVector<Value *> arguments;if(input)arguments.push_back(input);
+    auto *type=FunctionType::get(builder.getInt64Ty(),input ? ArrayRef<Type *>{input->getType()} : ArrayRef<Type *>{},false);
+    return bodyBuilder.CreateCall(InlineAsm::get(type,text,
+      input ? "={rsp},{rsp},~{memory}" : "={rsp},~{memory}",true),arguments,bundles);
+  };
+  auto *stackRead=bodyBuilder.CreateCall(readStack,{stackRegister});
+  auto *delegated=makeBodyCall("call assembly_effect_writer",stackRead);
+  auto *badStack=makeBodyCall("call assembly_effect_writer",bodyBuilder.getInt64(0));
+  auto *missingBody=makeBodyCall("call assembly_unavailable_body");
+  auto *mixedBody=makeBodyCall("call assembly_effect_writer; movq %rax,(%rdi)");
+  auto *offsetBody=makeBodyCall("call assembly_effect_writer+1");
+  auto *literalBody=makeBodyCall(".byte 0xe8; .long assembly_effect_writer - . - 4");
+  SmallVector<OperandBundleDef> bodyBundles{OperandBundleDef("deopt",ArrayRef<Value *>{bodyBuilder.getInt64(0)})};
+  auto *bundledBody=makeBodyCall("call assembly_effect_writer",nullptr,bodyBundles);
+  auto *argumentBody=Function::Create(FunctionType::get(builder.getVoidTy(),{builder.getInt64Ty()},false),
+    GlobalValue::InternalLinkage,"assembly_argument_body",bodyModule);
+  IRBuilder<>(BasicBlock::Create(context,"entry",argumentBody)).CreateRetVoid();
+  auto *argumentCall=makeBodyCall("call assembly_argument_body");
+  auto *untypedBody=defineBody("assembly_untyped_body");
+  auto *untypedCall=makeBodyCall("call assembly_untyped_body");
+  auto *wrongContractBody=defineBody("assembly_wrong_contract");
+  auto *wrongContractCall=makeBodyCall("call assembly_wrong_contract");
+  auto *fastBody=defineBody("assembly_fast_body");fastBody->setCallingConv(CallingConv::Fast);
+  auto *fastCall=makeBodyCall("call assembly_fast_body");
+  Analysis bodySource(bodyModule,argv[2],false);
+  int bodyPrototype=btf__add_func_proto(bodySource.btf.data,0);
+  if(bodyPrototype<0)return 2;
+  for(auto *target:{initialBody,writtenBody,calledBody,externalBody,argumentBody,fastBody})
+    bodySource.prototypes[target]=bodyPrototype;
+  int argumentInteger=btf__add_int(bodySource.btf.data,"assembly_argument_integer",8,BTF_INT_SIGNED);
+  int argumentPrototype=btf__add_func_proto(bodySource.btf.data,0);
+  if(argumentPrototype<0 || argumentInteger<0 ||
+     btf__add_func_param(bodySource.btf.data,"argument",argumentInteger)<0)return 2;
+  bodySource.prototypes[wrongContractBody]=argumentPrototype;
+  int bodyPointer=btf__add_ptr(bodySource.btf.data,bodyPrototype);
+  int bodyRecord=btf__add_struct(bodySource.btf.data,"assembly_effect_operations",8);
+  if(bodyPointer<0 || bodyRecord<0 || btf__add_field(bodySource.btf.data,"run",bodyPointer,0,0)<0)return 2;
+  bodySource.sourceStorage[bodySlot]={unsigned(bodyRecord),0};
+  IndirectAnalysis bodyEffects(bodySource);
+  auto delegatedEffects=bodyEffects.callEffects(delegated);
+  errs()<<"assembly_body_call reads="<<delegatedEffects.reads<<" writes="<<delegatedEffects.writes<<"\n";
+  if(!delegatedEffects.reads || delegatedEffects.writes || !retainedOpaque->mayWriteToMemory() ||
+     bodyEffects.callEffects(retainedOpaque).writes!=true)return 1;
+  for(auto *refused:{badStack,missingBody,mixedBody,offsetBody,literalBody,bundledBody,argumentCall,untypedCall,wrongContractCall,fastCall})
+    if(!bodyEffects.callEffects(refused).writes)return 1;
+  bodyCaller->removeFnAttr(Attribute::NoRedZone);IndirectAnalysis redZoneEffects(bodySource);
+  if(!redZoneEffects.callEffects(delegated).writes)return 1;
+  bodyCaller->addFnAttr(Attribute::NoRedZone);bodyCaller->addFnAttr(Attribute::Naked);
+  IndirectAnalysis nakedEffects(bodySource);
+  if(!nakedEffects.callEffects(delegated).writes)return 1;
+  bodyCaller->removeFnAttr(Attribute::Naked);
+  bodyEffects.discover();
+  auto &bodyField=bodyEffects.fields.at({unsigned(bodyRecord),0});
+  if(bodyField.targets!=std::set<Function *>{initialBody,writtenBody} ||
+     !bodyField.writers.count(calledBody) || !bodyEffects.opaqueWrites ||
+     !bodyField.unknown.count("unattributed_memory_writes") ||
+     bodyEffects.assemblyBodyCalls.at(delegated)!=calledBody ||
+     bodyEffects.assemblyBodyCalls.at(missingBody) || verifyModule(bodyModule,&errs()))return 1;
   if(verifyModule(*module,&errs()))return 1;
+  outs()<<"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass\n";
   outs()<<"Closed private pointer inputs preserve every actual native parent's callback overlays and formal declarations; unknown/cyclic/external inputs remain open: pass\n";
   outs()<<"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass\n";
   outs()<<"Decoded MC writes retain unknown values on every native callback span; multiple operands, union overlays and read effects preserved, mixed overruns/changed addresses remain global: pass\n";

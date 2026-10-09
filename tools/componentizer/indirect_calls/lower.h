@@ -649,6 +649,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         {"mc_assembly_writes",analysis.assemblyWrites},
         {"mc_assembly_owners",std::move(assemblyOwners)},
         {"mc_assembly_data_owners",std::move(assemblyDataOwners)},
+        {"assembly_body_calls",analysis.assemblyBodyCallRows()},
         {"scoped_unknown_writes",std::move(analysis.scopedWrites)},
         {"unattributed_writes",analysis.unattributedWrites.size()},
         {"unattributed_by_reason",std::move(counts)}};
