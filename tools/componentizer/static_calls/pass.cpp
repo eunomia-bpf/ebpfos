@@ -165,10 +165,19 @@ struct Analysis {
           fieldStores[field].push_back({s,dyn_cast<GlobalVariable>(base)});
         }
       }
+    auto arrayInputs=immutableCallbackArrayInputs();
     for(auto &g:m.globals()) {
       if(!g.hasDefinitiveInitializer() || g.isExternallyInitialized() || g.isThreadLocal())continue;
-      auto var=variable(&g);if(!var)continue;
-      unsigned source=btf.strip(btf.type(var)->type);Type *type=g.getValueType();
+      auto var=variable(&g);
+      unsigned source=var ? btf.strip(btf.type(var)->type) : 0;Type *type=g.getValueType();
+      // Optimized automatic callback arrays can have no BTF VAR. Their
+      // retained source actual/formal pair supplies the element contract;
+      // the immutable LLVM array supplies its storage extent, not a guessed
+      // native record or a pool of functions with matching prototypes.
+      if(!var) {
+        auto input=arrayInputs.find(&g);if(input==arrayInputs.end())continue;
+        source=input->second;type=cast<ArrayType>(type)->getElementType();
+      }
       while(auto *array=dyn_cast<ArrayType>(type)) {
         auto *record=btf.type(source);
         if(!record || !btf_is_array(record) || btf_array(record)->nelems!=array->getNumElements())break;
@@ -235,6 +244,36 @@ struct Analysis {
         }
       }
     }
+  }
+  std::map<GlobalVariable *,unsigned> immutableCallbackArrayInputs() {
+    std::map<GlobalVariable *,unsigned> inputs;std::set<GlobalVariable *> conflicts;
+    for(auto &[callee,calls]:effectCallers) {
+      auto *proto=btf.type(prototype(callee));if(!proto || !btf_is_func_proto(proto))continue;
+      for(auto &argument:callee->args()) {
+        int index=sourceParameter(&argument);if(index<0)continue;
+        auto *outer=btf.type(btf.strip(btf_params(proto)[index].type));
+        unsigned element=outer && btf_is_ptr(outer) ? btf.strip(outer->type) : 0;
+        auto *pointer=btf.type(element);
+        auto *callback=pointer && btf_is_ptr(pointer) ? btf.type(btf.strip(pointer->type)) : nullptr;
+        if(!callback || !btf_is_func_proto(callback) || !argument.getType()->isPointerTy() ||
+           argument.getType()->getPointerAddressSpace()!=0)continue;
+        for(auto *call:calls) {
+          auto *actual=actualArgument(call,&argument);
+          auto *global=actual ? dyn_cast<GlobalVariable>(actual->stripPointerCastsAndAliases()) : nullptr;
+          auto *array=global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
+          if(!array || !array->getNumElements() || !array->getElementType()->isPointerTy() ||
+             array->getElementType()->getPointerAddressSpace()!=0 || global->getAddressSpace()!=0 ||
+             !global->isConstant() || !global->hasDefinitiveInitializer() ||
+             global->isExternallyInitialized() || global->isThreadLocal() ||
+             m.getDataLayout().getTypeStoreSize(array->getElementType())!=8)continue;
+          auto previous=inputs.find(global);std::set<std::pair<unsigned,unsigned>> checked;
+          if(previous!=inputs.end() && !sameType(btf,previous->second,element,checked))conflicts.insert(global);
+          else inputs[global]=element;
+        }
+      }
+    }
+    for(auto *global:conflicts)inputs.erase(global);
+    return inputs;
   }
   std::string operand(Value *v) {
     if(auto *i=dyn_cast<Instruction>(v))return i->getFunction()->getName().str()+":instruction:"+std::to_string(positions[i]);

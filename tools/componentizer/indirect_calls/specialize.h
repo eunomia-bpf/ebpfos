@@ -3,6 +3,7 @@
 struct CallbackSpecialize {
   using Arguments=std::map<unsigned,Constant *>;
   using Finite=std::map<unsigned,std::set<Function *>>;
+  using Arrays=std::map<GlobalVariable *,std::pair<unsigned,std::set<Function *>>>;
   using Key=std::tuple<Function *,Arguments,Finite>;
   std::map<Key,Function *> clones;
   json::Array records, sites;
@@ -39,6 +40,16 @@ struct CallbackSpecialize {
     if(!pointer || !btf_is_ptr(pointer))return nullptr;
     unsigned record=source.btf.strip(pointer->type),storage=source.objectType(global);
     auto *layout=source.btf.type(record);
+    if(layout && btf_is_ptr(layout)) {
+      auto *callback=source.btf.type(source.btf.strip(layout->type));
+      auto table=source.callbackTables.find(global);std::set<std::pair<unsigned,unsigned>> checked;
+      auto *array=dyn_cast<ArrayType>(global->getValueType());
+      return callback && btf_is_func_proto(callback) && array && array->getNumElements() &&
+        array->getElementType()->isPointerTy() && array->getElementType()->getPointerAddressSpace()==0 &&
+        table!=source.callbackTables.end() && table->second.readonly &&
+        table->second.values.unknown.empty() && !table->second.values.targets.empty() &&
+        !table->second.values.null && sameType(source.btf,layout->type,table->second.prototype,checked) ? global : nullptr;
+    }
     if(!layout || (!btf_is_struct(layout) && !btf_is_union(layout) && !btf_is_array(layout)))return nullptr;
     std::set<unsigned> visited;std::set<std::pair<unsigned,unsigned>> checked;
     if(!storage || !callbackRecord(source,record,visited) ||
@@ -48,7 +59,8 @@ struct CallbackSpecialize {
     return !bytes.isScalable() && native>=0 && bytes.getFixedValue()==uint64_t(native) ? global : nullptr;
   }
   bool foldRecordCalls(Function &original,Function &clone,ValueToValueMapTy &mapping,ebpfos::BTF &btf,
-                       const std::map<CallBase *,unsigned> &contracts,const std::map<Function *,unsigned> &prototypes) {
+                       const std::map<CallBase *,unsigned> &contracts,const std::map<Function *,unsigned> &prototypes,
+                       const Arrays &arrays) {
     // Substitute the immutable object, not all functions of a matching type.
     // Ordinary constant folding keeps other object readers/observers intact.
     bool changed=true;
@@ -69,7 +81,32 @@ struct CallbackSpecialize {
       if(old->isInlineAsm() || function(old->getCalledOperand()))continue;
       auto *call=dyn_cast_or_null<CallBase>(mapping.lookup(old));
       auto *target=call ? function(call->getCalledOperand()) : nullptr;
-      if(!target)continue;
+      if(!target) {
+        // A variable index retains its load and comparisons. Admit this
+        // specialization only against the original native load contract;
+        // IndirectLower then checks every reader before encoding the table
+        // and building a dispatch over all of its initializer targets.
+        auto *load=call ? dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCastsAndAliases()) : nullptr;
+        if(!load || !load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace()!=0)continue;
+        Value *address=load->getPointerOperand()->stripPointerCastsAndAliases();
+        while(auto *gep=dyn_cast<GEPOperator>(address)) {
+          Type *element=gep->getSourceElementType();
+          while(auto *array=dyn_cast<ArrayType>(element))element=array->getElementType();
+          if(!element->isPointerTy() || element->getPointerAddressSpace()!=0)break;
+          address=gep->getPointerOperand()->stripPointerCastsAndAliases();
+        }
+        auto *global=dyn_cast<GlobalVariable>(address);
+        auto array=arrays.find(global);auto contract=contracts.find(old);
+        if(array==arrays.end() || contract==contracts.end())continue;
+        std::set<std::pair<unsigned,unsigned>> checked;
+        if(!sameType(btf,contract->second,array->second.first,checked))return false;
+        for(auto *member:array->second.second) {
+          auto native=prototypes.find(member);checked.clear();
+          if(member->getFunctionType()!=call->getFunctionType() || member->getCallingConv()!=call->getCallingConv() ||
+             native==prototypes.end() || !sameType(btf,contract->second,native->second,checked))return false;
+        }
+        resolved=true;continue;
+      }
       if(target->getFunctionType()!=call->getFunctionType() || target->getCallingConv()!=call->getCallingConv())return false;
       auto *load=dyn_cast<LoadInst>(old->getCalledOperand()->stripPointerCastsAndAliases());
       if(!load) {
@@ -206,8 +243,13 @@ struct CallbackSpecialize {
                     std::map<CallBase *,unsigned> contracts; };
       std::vector<Plan> plans;
       std::map<Function *,unsigned> prototypes;
+      Arrays arrays;
       {
         Analysis source(module,btf,false);
+        for(auto &[global,table]:source.callbackTables)
+          if(global->isConstant() && isa<ArrayType>(global->getValueType()) &&
+             table.values.unknown.empty() && !table.values.null && !table.values.targets.empty())
+            arrays.emplace(global,std::make_pair(table.prototype,table.values.targets));
         for(auto &caller:module)for(auto &instruction:instructions(caller)) {
           auto *call=dyn_cast<CallInst>(&instruction);
           auto *callee=call ? function(call->getCalledOperand()) : nullptr;
@@ -340,7 +382,7 @@ struct CallbackSpecialize {
             clone->setMetadata("ebpfos.source.parameters",MDNode::get(module.getContext(),parameters));
             bool record=false;for(auto &[index,value]:plan.arguments)record |= isa<GlobalVariable>(value);
             if(record) {
-              if(!foldRecordCalls(*plan.source,*clone,mapping,recordBtf,plan.contracts,prototypes)) {
+              if(!foldRecordCalls(*plan.source,*clone,mapping,recordBtf,plan.contracts,prototypes,arrays)) {
                 clone->dropAllReferences();clone->eraseFromParent();clone=nullptr;
                 // A record without a foldable method must not suppress an
                 // independently supported constant callback specialization.

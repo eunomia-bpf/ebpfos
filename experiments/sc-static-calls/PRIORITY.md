@@ -25,6 +25,15 @@ refresh the ranking after source-object pairing; these are not admission gains.
 Clocksource has five observed targets; uncertain writes keep both bindings
 open. WK reports no SC admission regressions.
 
+The same saved WK graph places `__wait_rcu_gp` behind **1,485 core /
+14,345 image roots**. Its known immutable callback-array input now compiles
+to a dispatch over both initializer targets in a focused check; native
+prototype **5517**, no guessed BTF VAR. Source inputs and initializer/reader
+publication dependencies remain. Admission and closure gains await WK; the
+public source body and the two leading bindings remain open. Raw:
+`results/sc-private-callback-dependencies-20261009.tar.gz` (`priority.json`,
+`summary.json`, focused check and compiler controls).
+
 The leading inspected allocation/scheduler writers are
 `get_page_from_freelist` (26 unresolved stores) and `__dequeue_entity` (19). Their child-node
 loads need containing object provenance on every incoming path. A parent

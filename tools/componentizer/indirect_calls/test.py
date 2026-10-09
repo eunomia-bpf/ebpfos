@@ -493,8 +493,8 @@ def main():
     assert {r['function'] for r in parameters}=={'invoke','relay'}
     assert all(set(r['targets'])=={'target_add','target_xor'} for r in parameters)
     specialized=json.loads((out/'argument_taken_fixture-bindings.json').read_text())
-    assert specialized['specialized_calls']==17 and len(specialized['specializations'])==13
-    assert specialized['constant_record_calls']==3 and specialized['constant_record_specializations']==2
+    assert specialized['specialized_calls']==21 and len(specialized['specializations'])==17
+    assert specialized['constant_record_calls']==7 and specialized['constant_record_specializations']==6
     assert specialized['finite_callback_calls']==4 and specialized['finite_callback_specializations']==3
     public={r['bound_arguments'][0]['target']:r['function'] for r in specialized['specializations']
             if r['source']=='public_invoke' and r['bound_arguments']}
@@ -506,6 +506,15 @@ def main():
     assert 'record_wrong' not in sites and 'record_mutable' not in sites
     assert sites['selected_caller']['specialization']==sites['selected_again']['specialization']
     assert 'selected_wrong' not in sites and 'selected_open' not in sites
+    assert {'array_caller','array_again','array_singleton','array_observed'}<=set(sites)
+    assert not {'array_wrong','array_mutable','array_null','array_erased'} & set(sites)
+    array_entries={r['object']:r for r in specialized['globals']}
+    for name in ('array_caller.ops','array_again.ops'):
+        assert array_entries[name]['closed'] and array_entries[name]['encoded']
+        assert set(array_entries[name]['targets'])=={'target','other'}
+    assert array_entries['array_singleton.ops']['targets']==['target']
+    assert not array_entries['observed_array']['encoded']
+    assert set(array_entries['observed_array']['readers'])=={'array_observe',sites['array_observed']['specialization']}
     fallback=next(r for r in specialized['specializations'] if r['source']=='public_unused_record')
     assert fallback['bound_arguments']==[{'argument':1,'kind':'function','target':'target'}]
     record=next(r for r in specialized['fields'] if r['field']=='struct immutable_operations.run')
@@ -525,7 +534,8 @@ def main():
          '-I', here.parents[2]/'kernel/tools/lib', '-o', out/'callback-values', *flags,
          '-l:libbpf.so.1', '-lelf', '-lz'])
     run([out/'callback-values',out/'argument_escape_fixture-lowered.bc',
-         out/'argument_escape_fixture.bc',out/'argument_escape_fixture.o'])
+         out/'argument_escape_fixture.bc',out/'argument_escape_fixture.o',
+         out/'argument_taken_fixture.bc',out/'argument_taken_fixture.o'])
     if args.subprograms:
         # Exercise the actual final BPF compiler path on both resolved
         # dispatches and an open source field; native diagnostics still work.
@@ -650,6 +660,18 @@ def main():
         assert specialized_graph['public_record']['indirect_sites']==1
         assert specialized_graph['record_wrong']['callees']==['public_record']
         assert specialized_graph['record_mutable']['callees']==['public_record']
+        for caller in ('array_caller','array_again'):
+            entry=sites[caller]['specialization']
+            assert not specialized_graph[entry]['indirect_sites']
+            dispatcher=specialized_graph[entry]['callees'][0]
+            assert set(specialized_graph[dispatcher]['callees'])=={'target','other'}
+        entry=sites['array_singleton']['specialization']
+        assert specialized_graph[entry]['callees']==['target'] and not specialized_graph[entry]['indirect_sites']
+        assert specialized_graph[sites['array_observed']['specialization']]['indirect_sites']==1
+        assert specialized_graph['public_array']['indirect_sites']==1
+        for caller in ('array_wrong','array_mutable','array_null'):
+            assert specialized_graph[caller]['callees']==['public_array']
+        assert specialized_graph['array_erased']['callees']==['erased_array']
         selection=sites['selected_caller']['specialization']
         assert not specialized_graph[selection]['indirect_sites']
         dispatcher=specialized_graph[selection]['callees'][0]

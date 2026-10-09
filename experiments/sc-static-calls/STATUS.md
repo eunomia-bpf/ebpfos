@@ -3,33 +3,28 @@
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | Pair static-call key and callback reads by source object | No per-rule credit | Not executed |
-| Retain source input bounds and checked unit-increment intervals for native write spans | Pending next full WK run | Not executed |
-| Forward core pointer loads from available stored/loaded values (not installed) | 0; no compiler change | Not executed |
+| Retain source input bounds and checked unit-increment write intervals | Pending WK | Not executed |
+| Specialize immutable callback-array inputs using their native element contract | Pending next full WK run | Not executed |
 
-Focused canonical comparison: **4 allocation stores** cease to be globally
-unattributed. All **96 stores** in the two leading allocation/scheduler writers
-retain their prior classifications or improve; native pointer identities are
-unchanged. **45 stores remain unresolved**, including all 19 scheduler sites.
-The rule preserves callback crossings, unknown/public/address-taken inputs,
-missing source operands, negative/endpoint seeds and skipped endpoints.
-Compiler controls and LLVM verification pass; the earlier compiler fails the
-new positive interval control. No separate whole-image round was launched.
+Focused canonical check: the known `bpf_struct_ops_map_free` call to
+`__wait_rcu_gp` uses a specialized body with **one indirect call replaced by
+a dispatch to `call_rcu` and `call_rcu_tasks`**. Indexed loads, equality
+comparisons, source inputs and initializer ownership remain. The array has
+no BTF VAR; its actual/formal source pair supplies BTF prototype **5517**.
+The public source body remains open. LLVM verification and existing compiler
+controls pass; the earlier compiler misses these array inputs. Conflicting
+native contracts, incompatible targets, mutable/nullable arrays and erased
+inputs stay unresolved; code-address observers prevent table encoding.
 
-APIC read (**8,923 compiled closures blocked**) and clock read (**8,918**)
-remain first in [the ranking](PRIORITY.md). Both bindings remain open; this
-step narrows source write effects. WK 181325: **2,809 own-body / 2,584
-closure-complete**, no SC-owned admission losses. Acceptance of this change
-and differential execution await WK's subsequent full run.
+The saved WK graph reaches this core hub from **1,485 core / 14,345 image
+roots**, not predicted admission gains. APIC read (**8,923 compiled closures
+blocked**) and clock read (**8,918**) remain open and first in
+[the ranking](PRIORITY.md). WK 181325: **2,809 own-body / 2,584
+closure-complete**, no SC-owned admission losses. No separate full run or
+KVM execution was launched.
 
-Raw: `results/sc-hub-key-uses-20261009.tar.gz`: `summary.json`, matched
-selected-function classifications, source-call intervals, frozen C++ sources,
-compiler/control logs and suite logs. Canonical IR/BTF stay in place.
-Earlier pairing: `results/sc-paired-source-updates-20261009.tar.gz`.
-
-Focused C++ check: **0/79 pointer loads** in the two writers and APIC/clock
-read paths can be forwarded within a block or through a single-predecessor
-chain. All four functions remain unchanged and pass LLVM verification.
-Matching tree/list node types does not establish their containing objects;
-public inputs and opaque writes remain open. Raw:
-`results/sc-core-load-producers-20261009.tar.gz` (`summary.json`,
-`verified-producers.jsonl`, C++ query, frozen dependencies and logs).
+Raw: `results/sc-private-callback-dependencies-20261009.tar.gz`:
+`summary.json`, `priority.json`, focused C++ check and generated IR,
+frozen compiler sources, compiler controls and baseline comparison.
+Earlier write effects: `results/sc-hub-key-uses-20261009.tar.gz`;
+pairing: `results/sc-paired-source-updates-20261009.tar.gz`.

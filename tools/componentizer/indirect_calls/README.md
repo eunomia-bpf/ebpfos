@@ -87,6 +87,14 @@ at each call; constant conditions choose the corresponding value. Exported
 or address-taken helper inputs remain open. [Source-effect discovery](../../../experiments/sc-static-calls/SOURCE-EFFECTS.md)
 now closes 23 canonical sites, including 19 private parameter calls.
 
+Immutable callback arrays supplied to a typed pointer-to-callback parameter
+retain every initializer target. The native formal supplies the element
+prototype even when an optimized automatic array has no BTF VAR; conflicting
+contracts stay unresolved. A specialized reader keeps its indexed loads and
+comparisons, uses the ordinary table dispatch, and is published with the
+array's initializer owner. Mutable, nullable or incompatible arrays are not
+specialized; unsupported code-address observers prevent table encoding.
+
 Callback-argument reports record the physical IR argument and its original
 BTF source argument separately, plus the source callback prototype and each
 known target's BTF compatibility. Reduced signatures use debug parameter
