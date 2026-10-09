@@ -35,6 +35,6 @@ U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
 
-Audit: 13,735 complete KVM loads; five missing records retried. Raw named verdicts, first failures, closure and rankings match (`whole-run-audit.json.gz`). Gains/losses: compiled 162/0, own-body 24/0, closure 23/0. Compiler gains previously failed return-type carriers (70), argument ABI (63), assembly (29). Retry failures preceded global checks; bodies remain unchecked. No per-rule attribution; owner differential tests required.
+Audit: 13,735 complete KVM loads; five missing records retried. Raw named verdicts, first failures, closure and rankings match (`whole-run-audit.json.gz`). Gains/losses: compiled 162/0, own-body 24/0, closure 23/0. Retry failures preceded global checks; bodies remain unchecked. No per-rule attribution; owner differential tests required.
 
-Active `wk-20261009T091650Z` recompiles updated compiler sources; no new counts yet.
+Active `wk-20261009T091650Z`: compiler-only **13572/20,965**, 18 gained/31 lost (net −13 versus completed run). Losses: assembly 26 (P), argument ABI 3 (V), stack limit 2 (U); none previously admitted. Load preparation continues; own-body/closure counts pending. Compressed evidence: `compilation-coverage-audit.json.gz`, `compiler-delta-check.json.gz`.
