@@ -7,6 +7,38 @@ static const word *volatile current;
 static struct node head, tail;
 static const struct node *volatile current_node;
 
+#ifdef GLOBAL_RECORD_ADDRESS_CONTROL
+struct global_entry { word guard; const word *volatile values; word limit; };
+struct global_directory {
+    word prefix;
+    struct global_entry entries[2];
+    const struct node *volatile current;
+    volatile word encoded;
+    word suffix;
+};
+struct global_directory directory;
+__attribute__((noinline)) word v_global_record_lookup(word index)
+{
+    const word *map=directory.entries[1].values;
+    __asm__ volatile("" : : : "memory");
+    if (!map || index>=directory.entries[1].limit) return 0;
+    return map[index];
+}
+__attribute__((noinline)) word v_global_record_chain(void)
+{
+    const struct node *p=directory.current;
+    if (!p) return 0;
+    const struct node *next=p->next;
+    return next ? *(const volatile word *)&next->value ^ p->value : p->value;
+}
+__attribute__((noinline)) word v_global_record_encoded(word index)
+{
+    word bits=directory.encoded;
+    if (!bits) return 0x13579UL;
+    return *(const word *)((bits&~7UL)+(index&15)*sizeof(word));
+}
+#endif
+
 __attribute__((noinline)) word v_global_lookup(word index)
 {
     const word *map = current;
@@ -41,8 +73,25 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     head.next = &tail;
     if (input[0] & 2)
         head.next = (void *)0;
+#ifdef GLOBAL_RECORD_ADDRESS_CONTROL
+    directory.prefix=input[3];
+    directory.entries[0].guard=input[4];
+    directory.entries[0].values=values+1;
+    directory.entries[0].limit=15;
+    directory.entries[1].guard=input[5];
+    directory.entries[1].values=current;
+    directory.entries[1].limit=limit;
+    directory.current=current_node;
+    directory.encoded=current ? (word)current | (input[0]&7) : 0;
+    directory.suffix=input[1];
+    input[2]=v_global_record_lookup(input[1]&15);
+    input[3]=v_global_record_chain();
+    input[4]=v_global_record_encoded(input[1]);
+    input[5]=directory.prefix^directory.entries[1].guard^directory.suffix;
+#else
     input[3] = v_global_lookup(input[1] & 15);
     input[4] = v_global_chain();
     input[5] = v_global_lookup(~0UL);
+#endif
     return 0;
 }

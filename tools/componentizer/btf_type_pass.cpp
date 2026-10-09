@@ -7,6 +7,7 @@
 #include "idioms/readonly_record_views.h"
 #include "idioms/numeric_address_uses.h"
 #include "idioms/checked_pointer_reads.h"
+#include "idioms/global_read_address_cells.h"
 #include "idioms/writable_record_arguments.h"
 #include "idioms/writable_source_record_arguments.h"
 #include "idioms/writable_scalar_arguments.h"
@@ -1556,37 +1557,39 @@ static unsigned readonlyChains(Module &module) {
           !load->getType()->getPointerAddressSpace();
       bool integerCell=load->getType()->isIntegerTy(64) && ebpfos::integerAddressUse(*load);
       if(!pointerCell && !integerCell)continue;
-      auto *global=dyn_cast<GlobalVariable>(load->getPointerOperand()->stripPointerCasts());
-      if (!global || !global->hasInitializer() || global->getValueType()!=load->getType() ||
-          global->getAddressSpace()!=0)continue;
-      SmallVector<DIGlobalVariableExpression *,2> descriptions;
-      global->getDebugInfo(descriptions);
-      if (descriptions.empty())continue;
-      bool described=true;
-      for (auto *description:descriptions) {
-        auto *source=unqualified(description->getVariable()->getType());
-        if(integerCell) {
-          // Only complete unannotated integer words describe this address
-          // representation. Keep the cell load, casts and source arithmetic;
-          // the closed use graph checks every reconstructed-address read.
-          auto *word=dyn_cast_or_null<DIBasicType>(source);
-          described &= word && word->getSizeInBits()==64 &&
-              (word->getEncoding()==dwarf::DW_ATE_signed ||
-               word->getEncoding()==dwarf::DW_ATE_unsigned);
-          continue;
+      if (!ebpfos::globalReadAddressCell(*load)) {
+        auto *global=dyn_cast<GlobalVariable>(load->getPointerOperand()->stripPointerCasts());
+        if (!global || !global->hasInitializer() || global->getValueType()!=load->getType() ||
+            global->getAddressSpace()!=0)continue;
+        SmallVector<DIGlobalVariableExpression *,2> descriptions;
+        global->getDebugInfo(descriptions);
+        if (descriptions.empty())continue;
+        bool described=true;
+        for (auto *description:descriptions) {
+          auto *source=unqualified(description->getVariable()->getType());
+          if(integerCell) {
+            // Only complete unannotated integer words describe this address
+            // representation. Keep the cell load, casts and source arithmetic;
+            // the closed use graph checks every reconstructed-address read.
+            auto *word=dyn_cast_or_null<DIBasicType>(source);
+            described &= word && word->getSizeInBits()==64 &&
+                (word->getEncoding()==dwarf::DW_ATE_signed ||
+                 word->getEncoding()==dwarf::DW_ATE_unsigned);
+            continue;
+          }
+          auto *pointer=dyn_cast_or_null<DIDerivedType>(
+              source);
+          described &= pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+              pointer->getSizeInBits()==64 && pointer->getAnnotations().empty() &&
+              ImageTypes::pointerTags(pointer).empty();
+          if (pointer && pointer->getBaseType()) {
+            auto *pointee=unqualified(pointer->getBaseType());
+            auto *record=dyn_cast_or_null<DICompositeType>(pointee);
+            described &= pointee && (!record || record->getAnnotations().empty());
+          }
         }
-        auto *pointer=dyn_cast_or_null<DIDerivedType>(
-            source);
-        described &= pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
-            pointer->getSizeInBits()==64 && pointer->getAnnotations().empty() &&
-            ImageTypes::pointerTags(pointer).empty();
-        if (pointer && pointer->getBaseType()) {
-          auto *pointee=unqualified(pointer->getBaseType());
-          auto *record=dyn_cast_or_null<DICompositeType>(pointee);
-          described &= pointee && (!record || record->getAnnotations().empty());
-        }
+        if (!described)continue;
       }
-      if (!described)continue;
       SmallVector<LoadInst *,8> reads;
       if (ebpfos::chainReads(*load,function,reads))selected.insert(reads.begin(),reads.end());
     }
