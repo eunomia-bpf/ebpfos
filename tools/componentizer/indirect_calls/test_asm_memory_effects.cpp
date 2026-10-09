@@ -19,6 +19,25 @@ int main() {
   for(StringRef text:{"cli","sti","stac","clac","pause","lfence","mfence","sfence"}) {
     auto value=effects(text);assert(value && !value->reads && !value->writes && !value->requiresNoRedZone);
   }
+  // Architectural register queries do not access source callback storage.
+  // Their implicit output registers still invalidate later address uses.
+  for(StringRef text:{"cpuid","rdtsc","rdtscp","rdpmc"}) {
+    auto value=effects(text);
+    assert(value && !value->reads && !value->writes && !value->pointerRead &&
+      !value->unknownReads && !value->unknownWrites && !value->requiresNoRedZone);
+  }
+  for(StringRef text:{"cpuid; movq %rax, (%rbx)","rdtscp; movq %rax, (%rcx)",
+      "rdpmc; movq %rdx, (%rax)"}) {
+    auto value=effects(text);
+    assert(value && value->writes && value->unknownWrites && value->accesses.empty());
+  }
+  auto queryRead=effects("rdtsc; movq (%rax), %rbx");
+  assert(queryRead && queryRead->reads && queryRead->unknownReads && queryRead->accesses.empty());
+  auto independentWrite=effects("cpuid; movq %rax, (%r8)");
+  assert(independentWrite && independentWrite->writes && !independentWrite->unknownWrites &&
+    independentWrite->accesses.size()==1 && independentWrite->accesses[0].bank==8);
+  for(StringRef text:{"cpuid; callq target","rdtsc; jmpq *%rax","rdpmc; .byte 0x90"})
+    assert(!effects(text));
   auto flags=effects("pushfq; popq %rax");
   assert(flags && flags->reads && flags->writes && flags->requiresNoRedZone &&
     !flags->unknownReads && !flags->unknownWrites && flags->accesses.empty());
@@ -60,6 +79,11 @@ int main() {
     auto value=effects(alternative("nop; nop; nop",replacement));
     assert(value && !value->reads && !value->writes);
   }
+  for(StringRef replacement:{"cpuid","rdtsc","rdtscp","rdpmc"}) {
+    auto value=effects(alternative("nop; nop; nop",replacement));
+    assert(value && !value->reads && !value->writes && !value->pointerRead);
+  }
+  assert(!effects(alternative("cpuid; nop","movq %rax, (%rbx)")));
   auto padded=effects(alternative(".skip 3,0x90","stac",1U<<16));
   assert(padded && !padded->reads && !padded->writes);
   auto alternativeRead=effects(alternative("nop; nop; nop","movq (%rbx), %rax"));

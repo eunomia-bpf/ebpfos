@@ -7,7 +7,8 @@
 namespace ebpfos {
 inline bool assemblyAddresslessState(llvm::StringRef opcode) {
   return opcode=="CLI" || opcode=="STI" || opcode=="STAC" || opcode=="CLAC" ||
-    opcode=="PAUSE" || opcode=="LFENCE" || opcode=="MFENCE" || opcode=="SFENCE";
+    opcode=="PAUSE" || opcode=="LFENCE" || opcode=="MFENCE" || opcode=="SFENCE" ||
+    opcode=="CPUID" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="RDPMC";
 }
 
 // Instructions and layout directives have different meanings. Literal code
