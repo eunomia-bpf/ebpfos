@@ -25,6 +25,8 @@ Corrected configured-image WK run `p-mc-configured-20261009T055520Z`
 admission pending; raw outputs stay in that run until completion, then
 `results/p-mc-configured-20261009T055520Z.tar.gz`. Publisher regression control:
 `results/p-configured-report-20261009.tar.gz`.
+Partial compilation resumed with 5,234 saved rows; 41 host recovery controls
+pass. Complete compilation/admission counts remain pending.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |

@@ -203,8 +203,9 @@ def message(text):
     return next((l.strip()[:1000] for l in reversed(lines) if l.strip()), '')
 
 
-def compile_all(build, run, prepared, inventory, jobs, limit):
-    rows = {}; lock = threading.Lock()
+def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
+    rows = dict(completed or {}); lock = threading.Lock()
+    cached = frozenset(rows)
     work = build/'source-units'; work.mkdir(exist_ok=True)
     names = {int(r['id']): r['function'] for r in inventory}
     def compile_one(index):
@@ -243,8 +244,12 @@ def compile_all(build, run, prepared, inventory, jobs, limit):
                 with image_parse_slot(ROOT/'.build/wk-whole-kernel/parse-slots'), logpath.open('wb') as log:
                     p = subprocess.Popen(list(map(str, argv)), stdout=subprocess.PIPE, stderr=log, text=True)
                     for line in p.stdout:
+                        unit_id = int(line.strip())
+                        if unit_id in cached:
+                            (work/f'{unit_id}.bc').unlink(missing_ok=True)
+                            continue
                         semaphore.acquire()
-                        f = compilers.submit(compile_one, int(line.strip()))
+                        f = compilers.submit(compile_one, unit_id)
                         f.add_done_callback(lambda _: semaphore.release())
                         with lock: futures.append(f)
                     rc = p.wait()

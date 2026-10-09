@@ -116,7 +116,15 @@ def finish(args, wk, build, run, original, inventory, rows):
 def resume(args):
     run = args.resume.resolve()
     build = ROOT/'.build/p-mc-configured'/run.name.removeprefix('p-mc-configured-')
-    sys.path.insert(0, str(build/'source/experiments/wk-whole-kernel'))
+    # Keep the compiled plugins and pass recipe frozen. The repaired batch
+    # controller can resume compilation as well as load preparation.
+    controller = build/'resume-controller'
+    shutil.copytree(ROOT/'experiments/wk-whole-kernel', controller,
+                    ignore=shutil.ignore_patterns('__pycache__'), dirs_exist_ok=True)
+    with tarfile.open(run/('resume-controller-'+datetime.now(timezone.utc).strftime('%H%M%S%f')+'.tar.gz'), 'w:gz') as archive:
+        archive.add(controller, arcname='wk-whole-kernel')
+        archive.add(__file__, arcname='run-configured-image.py')
+    sys.path.insert(0, str(controller))
     wk = importlib.import_module('run')
     wk.ROOT = ROOT; wk.TOOLS = build/'source/tools/componentizer'
     with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
@@ -128,10 +136,30 @@ def resume(args):
         inventory = list(csv.DictReader(stream, delimiter='\t'))
     rows = {}
     for record in inventory:
-        with gzip.open(run/'rows'/(record['id']+'.json.gz'), 'rt') as stream:
-            row = json.load(stream)
+        try:
+            with gzip.open(run/'rows'/(record['id']+'.json.gz'), 'rt') as stream:
+                row = json.load(stream)
+            if row['function'] != record['function']: continue
+            if row['compiled']:
+                # A killed writer may have saved a row without both artifacts.
+                for kind, suffix in [('objects', '.o.gz'), ('units', '.bc.gz')]:
+                    with gzip.open(run/kind/(record['id']+suffix), 'rb') as stream:
+                        while stream.read(1 << 20): pass
+        except (OSError, EOFError, ValueError, KeyError): continue
         row.update(admitted=False, verification='pending')
         rows[int(record['id'])] = row
+    if len(rows) != len(inventory):
+        # Preserve interrupted diagnostics before retrying their source units.
+        missing = [record['id'] for record in inventory if int(record['id']) not in rows]
+        saved = run/('interrupted-compilation-'+datetime.now(timezone.utc).strftime('%H%M%S%f')+'.tar.gz')
+        with tarfile.open(saved, 'w:gz') as archive:
+            for index in missing:
+                for relative in ['compile/'+index, 'rows/'+index+'.json.gz',
+                                 'objects/'+index+'.o.gz', 'units/'+index+'.bc.gz']:
+                    if (run/relative).exists(): archive.add(run/relative, arcname=relative)
+        print(f'resume compilation: reuse {len(rows)}/{len(inventory)} completed rows', flush=True)
+        rows = wk.compile_all(build, run, build/'prepared/linked.bc', inventory,
+                              args.jobs, 0, completed=rows)
     reused = sum(wk.recover_preparation(run, row) for row in rows.values() if row['compiled'])
     print(f'resume {run}; {len(rows)} completed compiler rows; '
           f'{reused} completed load preparations', flush=True)
