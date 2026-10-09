@@ -13,6 +13,43 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_lock_incdec_descriptor_keeps_scalar_flags_and_clobbers(self):
+        for bits,suffix in ((32,'l'),(64,'q')):
+            for opcode in ('inc','dec'):
+                for flag in ('s','z'):
+                    source=f'''define i8 @update(ptr %p) {{
+%r=call i8 asm sideeffect "lock; {opcode}{suffix} $0", "=*m,={{@cc{flag}}},*m,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %p,ptr elementtype(i{bits}) %p)
+ret i8 %r
+}}
+!ebpfos.koperation.bindings = !{{!0}}
+!0 = !{{!"atomic{bits}",i32 101}}
+'''
+                    lifted,_=self.lower(source)
+                    self.assertNotIn('lock;',lifted)
+                    self.assertNotIn('atomicrmw',lifted)
+                    self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+                    self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+                    precise,_=self.lower(source.replace('~{memory},',''))
+                    self.assertNotIn('asm sideeffect "", "~{memory}"',precise)
+                    self.assertEqual(precise.count('!ebpfos.koperation.func !'),1)
+                    aligned,_=self.lower(source.replace('ptr %p',f'ptr align {bits//8} %p'))
+                    self.assertIn('atomicrmw volatile '+('add' if opcode=='inc' else 'sub'),aligned)
+                    self.assertNotIn('!ebpfos.koperation.func !',aligned)
+                    for control in (source.replace(f'atomic{bits}',f'atomic{96-bits}'),
+                                    source.replace('i32 101','i32 0'),
+                                    source.replace('ptr %p','ptr addrspace(1) %p').replace('ptr elementtype','ptr addrspace(1) elementtype'),
+                                    source.replace('asm sideeffect','asm sideeffect unwind'),
+                                    source.replace('asm sideeffect','asm sideeffect inteldialect'),
+                                    source.replace(f'elementtype(i{bits})','elementtype(ptr)'),
+                                    source.replace(f'{{@cc{flag}}}','{@cco}')):
+                        retained,_=self.lower(control)
+                        self.assertIn('lock;',retained)
+                        self.assertNotIn('!ebpfos.koperation.func !',retained)
+                void=source.replace('define i8','define void').replace('%r=call i8','call void').replace(',={@ccz}','').replace('ret i8 %r','ret void')
+                lifted,_=self.lower(void)
+                self.assertNotIn('lock;',lifted)
+                self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+
     def test_unproved_scalar_xchg_uses_the_implicit_lock_descriptor(self):
         for bits,suffix,modifier in ((32,'l','k'),(64,'q','q')):
             for prefix in ('','lock; '):
@@ -804,9 +841,16 @@ ret i8 %flag
                     self.assertNotIn('lock;',late)
                     self.assertIn('atomicrmw volatile',late)
                     self.assertNotIn('load volatile',late)
-                    for control in (body.replace(f'align {bits//8}','align 1'),
-                                    body.replace('~{memory},',''),
-                                    body.replace(f'{operation}{suffix} {operand}',f'{operation}{suffix} {operand}; .byte 0x90')):
+                    controls=[body.replace(f'align {bits//8}','align 1'),
+                              body.replace(f'{operation}{suffix} {operand}',f'{operation}{suffix} {operand}; .byte 0x90')]
+                    if operation in ('add','sub'):
+                        controls.append(body.replace('~{memory},',''))
+                    else:
+                        precise,_=self.lower(body.replace('~{memory},',''),passes='p-x86-lower,default<O2>,p-x86-memory-lower,verify')
+                        self.assertNotIn('lock;',precise)
+                        self.assertIn('atomicrmw volatile',precise)
+                        self.assertNotIn('asm sideeffect "", "~{memory}"',precise)
+                    for control in controls:
                         retained,_=self.lower(control,passes='p-x86-lower,default<O2>,p-x86-memory-lower,verify')
                         self.assertIn('lock;',retained)
                         self.assertNotIn('atomicrmw',retained)

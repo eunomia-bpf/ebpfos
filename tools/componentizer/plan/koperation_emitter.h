@@ -93,4 +93,13 @@ inline Value *emitAtomicExchange(IRBuilder<> &builder, unsigned btfId,
       {memory, replacement, builder.getIntN(bits, 0)}, bits, true);
 }
 
+// Recipes 4/5 return the word before an atomic increment/decrement. The
+// unused scalar arguments retain the registered descriptor's ABI.
+inline Value *emitAtomicIncDec(IRBuilder<> &builder, unsigned btfId,
+                               Value *memory, unsigned bits, bool decrement) {
+  return emitKoperation(builder, btfId,
+      (uint64_t(btfId) << 8) | (decrement ? 5 : 4),
+      {memory, builder.getIntN(bits, 0), builder.getIntN(bits, 0)}, bits, true);
+}
+
 } // namespace koperation_data

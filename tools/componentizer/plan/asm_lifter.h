@@ -1509,12 +1509,19 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   if (gs && StringRef(registerInfo->getName(
           instruction.getOperand(4).getReg())) != "GS")
     return false;
-  // This rule consumes the source's full memory clobber; returned flags
-  // describe this same atomic effect.
   // A LOCK operation is one atomic effect, never a volatile load/store pair.
-  if (locked && (!memoryClobber ||
-      memory->getType()->getPointerAddressSpace() != 0 ||
-      sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8))
+  bool nativeIncDec = locked && (increment || decrement) &&
+      sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
+  if (nativeIncDec && (call->getNumOperandBundles() || assembly->canThrow() ||
+      assembly->getDialect() != InlineAsm::AD_ATT)) return false;
+  unsigned incDecDescriptor = nativeIncDec ?
+      koperation_data::descriptorId(*call->getModule(),
+          bits == 32 ? "atomic32" : "atomic64") : 0;
+  if (nativeIncDec && !incDecDescriptor) return false;
+  if (locked && (memory->getType()->getPointerAddressSpace() != 0 ||
+      (!(increment || decrement) && !memoryClobber) ||
+      (!nativeIncDec &&
+       sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8)))
     return false;
   if (!locked && (logical || !koperation_data::descriptorId(*call->getModule(),
           bits == 32 ? "local_add32" : "local_add64") ||
@@ -1527,7 +1534,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   Value *memoryBase = memory->stripPointerCasts();
   while (auto *ge = dyn_cast<GEPOperator>(memoryBase))
     memoryBase = ge->getPointerOperand()->stripPointerCasts();
-  if (gs && isa<GlobalVariable>(memoryBase) && (
+  if (gs && !nativeIncDec && isa<GlobalVariable>(memoryBase) && (
       sourceMemoryAlignment(memory, call, bits / 8).value()
           < bits / 8))
     return false;
@@ -1544,7 +1551,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
   if (gs) {
-    memory = gsCurrentCpuPointer(builder, memory, bits, locked ?
+    memory = gsCurrentCpuPointer(builder, memory, bits, locked && !nativeIncDec ?
         x86_effects::CpuAccess::LockedRmw : x86_effects::CpuAccess::Read);
     if (!memory) return false;
   }
@@ -1561,7 +1568,12 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
       amount = builder.CreateZExtOrTrunc(source, integer);
   }
   Value *updated;
-  if (locked) {
+  if (nativeIncDec) {
+    Value *old = koperation_data::emitAtomicIncDec(builder, incDecDescriptor,
+                                                  memory, bits, decrement);
+    updated = decrement ? builder.CreateSub(old, amount) :
+                          builder.CreateAdd(old, amount);
+  } else if (locked) {
     updated = x86_effects::emitLockedArithmetic(builder,
         (decrement || sub) ? AtomicRMWInst::Sub : bitOr ? AtomicRMWInst::Or :
             bitAnd ? AtomicRMWInst::And : bitXor ? AtomicRMWInst::Xor :
