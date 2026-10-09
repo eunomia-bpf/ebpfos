@@ -4,12 +4,12 @@
 
 namespace ebpfos {
 inline bool scalarSourceSpan(llvm::DIType *,uint64_t,uint64_t);
-// A declared numeric union view may overlap complete unowned representations.
+// A declared numeric union view may overlap unowned representations.
 // These are storage bits, not references: no active-member fact, pointee type,
 // dereference authority or reference consumption follows. The writer retains
 // its pointer-use checks; scalar bits cannot satisfy stock pointer checks.
-// Calls require the original complete object. Partial pointer slots and qualified or
-// ownership-tagged overlaps cannot use this view.
+// Calls require the original complete object. A narrower numeric view preserves
+// untouched bytes; qualified/ownership-tagged overlaps cannot use this view.
 inline bool numericUnionStorageSpan(llvm::DIType *source,uint64_t offset,uint64_t bytes) {
   using namespace llvm;
   auto *type=mutableStorageType(source);
@@ -46,10 +46,14 @@ inline bool numericUnionStorageSpan(llvm::DIType *source,uint64_t offset,uint64_
     // alternatives may contribute padding but cannot invent a numeric view.
     if(begin>=start && end<=start+size && scalarSourceSpan(base,(begin-start)/8,bytes))numeric=true;
     uint64_t first=std::max(begin,start),last=std::min(end,start+size);
-    // zeroRepresentationSpan checks storage shape only; its complete unowned
-    // pointer-slot test is equally necessary for opaque numeric union bits.
+    // A real numeric member may update only part of an overlapping unowned
+    // representation. Require the whole alternative to be unowned in that
+    // case; never turn the updated bits into a pointer or consume a reference.
+    // No store is split, widened or replaced and untouched bytes stay intact.
+    SmallPtrSet<DIType *,16> active;
     if(!scalarSourceSpan(base,(first-start)/8,(last-first)/8) &&
-        !zeroRepresentationSpan(base,(first-start)/8,(last-first)/8))return false;
+        !zeroRepresentationSpan(base,(first-start)/8,(last-first)/8) &&
+        !unownedRecordRepresentation(base,active))return false;
   }
   return unionView && numeric;
 }

@@ -2,6 +2,7 @@
 
 | Rule / step | Whole-image output | Newly admitted | Differential test |
 | --- | --- | --- | --- |
+| Narrow declared numeric union views may update an overlapping unowned representation; retain untouched bytes and grant no pointer authority | All **170** latest WK writer failures paired: **167 → 167 compiled / 13 → 15 admitted**, no losses; executable bytes unchanged | `pe_prog_is_valid_access` and core BPF `set_user_ringbuf_callback_state`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged callback-state body, **4,096 pairs, 121 fields across 25 windows, zero mismatches**; exact execution object also canonical stock-admitted |
 | Declared numeric union views may overlap complete unowned representations; no pointer interpretation or ownership transfer | All **170** latest WK writer failures paired: **167 → 167 compiled / 9 → 13 admitted**, no losses; executable bytes unchanged | Core `intel_pebs_aliases_core2`, `intel_pebs_aliases_snb`, `intel_pebs_aliases_ivb`, `intel_pebs_aliases_skl`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged Core 2 body, **4,096 pairs, zero mismatches**; **64 rewritten / 4,032 unchanged** outcomes; exact execution object also canonical stock-admitted |
 | Complete non-atomic NULL writes to non-owning RCU slots contribute to bounded writer contracts | All **170** latest WK writer failures paired with identical bodies and compiler stages: **167 → 167 compiled / 7 → 9 admitted**, no losses; executable bytes unchanged | Core `freq_constraints_init` and `simple_offset_init`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged `freq_constraints_init`, **4,096 pairs across six windows covering 26 original views, zero mismatches**; exact execution object also canonical stock-admitted |
 | Immutable record walks expose their actual integer field values; one-record recurrence with a mandatory nonempty header read | Whole-image scan: **28 record-walk functions**; all 28 paired: **17 → 17 compiled / 2 → 3 admitted**, no admission losses | Core `init_scattered_cpuid_features`: **0 → 1 admitted**; original atomic capability write and CPUID operations retained. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, three observation windows covering 11 scalar slots, zero mismatches**; original native body unchanged |
@@ -50,6 +51,19 @@
 | Acyclic PHI/select writers retain every same-layout argument and close each argument's full use graph | Whole-image interfaces **605 → 607**, zero losses; all **187** WK store rows analyzed after the lifter: **31 → 33**, both arguments of verifier-core `regs_refine_cond_op` | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **482-instruction** object. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **22 original views** through five windows; exact execution object also canonical stock-admitted |
 | Complete embedded same-layout copies retain unowned representations; closed copy sources declare required bounded memory | Whole-image writer interfaces **607 → 616**, zero losses; all **187** WK store rows: **33 → 34**, verifier-core `set_loop_callback_state` | Representative with valid calling entry **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **107-instruction** body and executable input bytes. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **87 original views** through 18 windows; exact execution object also canonical stock-admitted |
 | Union scalar spans intersect each alternative's actual extent; shorter alternatives contribute padding without extending pointer, const or owned fields | Whole-image writer interfaces **616 → 623**, zero losses; all **187** WK store rows: **34 → 36**, core `fpstate_init_user` and `amd_pmu_lbr_hw_config` | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **10-instruction** body and executable input bytes. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs × four original views, zero mismatches**; native body and feature-test assembly unchanged; exact execution object also canonical stock-admitted |
+
+- Narrow-union raw: `results/u-narrow-union-20261009.tar.gz`; summary:
+  `results/u-narrow-union-20261009/summary.json`. Seventeen host contracts and
+  nineteen exclusions pass; atomic/volatile widths, stores and executable bytes
+  remain unchanged. A declared numeric view must cover the actual access;
+  qualified, owned, RCU and uncovered spans remain excluded. No pointer
+  authority or reference consumption follows from the representation write.
+  The differential uses private objects, retaining copied input values and the
+  original initializer; no concurrent publication claim. The attempted address
+  join extension moved **zero** admissions across all 170 rows and was reverted;
+  its raw diagnostics are archived. Latest full WK remains
+  **13,794 compiled / 2,495 admitted / 2,338 closure-complete**; full-run gain
+  remains pending.
 
 - Numeric-union raw: `results/u-numeric-union-20261009.tar.gz`; summary:
   `results/u-numeric-union-20261009/summary.json`. Thirteen host contracts and

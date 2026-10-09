@@ -25,6 +25,7 @@ struct fraction { union { struct left left; struct float_alt right; } data; };
 struct owned_pointer { union { word number; void *pointer __attribute__((btf_decl_tag("owner"))); } data; };
 struct tagged_pointer { union { word number; void __attribute__((btf_type_tag("kptr"))) *pointer; } data; };
 struct rcu_pointer { union { word number; void __attribute__((btf_type_tag("rcu"))) *pointer; } data; };
+struct narrow_pointer { union { unsigned number; void *pointer; } data; };
 struct short_alt { union { struct left left; unsigned right; } data; };
 struct long_numeric { word words[2]; };
 struct short_pointer { union { struct long_numeric wide; void *short_view; } data; };
@@ -41,6 +42,13 @@ void different_alt(struct address *p) { p->data.left.flags=1; }
 word atomic_address(struct address *p,word n) { return __atomic_fetch_xor(&p->data.left.flags,n,__ATOMIC_SEQ_CST); }
 word volatile_address(volatile struct address *p,word n) { p->data.left.flags^=n;return p->data.left.flags; }
 void partial_address(struct address *p,unsigned n) { *(unsigned *)&p->data.left.flags=n; }
+unsigned partial_atomic(struct narrow_pointer *p,unsigned n) { return __atomic_fetch_add(&p->data.number,n,__ATOMIC_SEQ_CST); }
+unsigned partial_volatile(volatile struct narrow_pointer *p,unsigned n) { p->data.number^=n;return p->data.number; }
+void beyond_numeric(struct narrow_pointer *p,unsigned n) { *(unsigned *)((char *)&p->data+4)=n; }
+void partial_owned(struct owned_pointer *p,unsigned n) { *(unsigned *)&p->data.number=n; }
+void partial_tagged(struct tagged_pointer *p,unsigned n) { *(unsigned *)&p->data.number=n; }
+void partial_rcu(struct rcu_pointer *p,unsigned n) { *(unsigned *)&p->data.number=n; }
+void partial_dereferenced(struct narrow_pointer *p,unsigned n) { p->data.number=n;*(unsigned *)*(void *volatile *)&p->data.pointer=1; }
 void owned_pointer_alias(struct owned_pointer *p,word n) { p->data.number=n; }
 void tagged_pointer_alias(struct tagged_pointer *p,word n) { p->data.number=n; }
 void rcu_pointer_alias(struct rcu_pointer *p,word n) { p->data.number=n; }
@@ -74,10 +82,11 @@ def main():
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12};tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
  accepted=('common_word','common_half','common_atomic','common_volatile','nested_word','bitfield_alt',
            'short_view','short_pointer_tail','short_const_tail','short_owned_tail',
-           'different_alt','atomic_address','volatile_address')
+           'different_alt','atomic_address','volatile_address','partial_address',
+           'partial_atomic','partial_volatile','short_pointer_crossing')
  excluded=('pointer_bytes','crossing','frozen_alt','owned_alt','float_alt',
            'optional','const_root','short_const_touched','short_owned_touched',
-           'short_pointer_crossing','short_one_past','partial_address',
+           'short_one_past','beyond_numeric','partial_owned','partial_tagged','partial_rcu','partial_dereferenced',
            'owned_pointer_alias','tagged_pointer_alias','rcu_pointer_alias','dereferenced_address')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
