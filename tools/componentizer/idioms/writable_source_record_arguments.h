@@ -114,6 +114,26 @@ inline bool scalarBitfieldStorageSpan(llvm::DIType *type,uint64_t offset,uint64_
     auto *element=mutableStorageType(record->getBaseType());uint64_t width=element ? element->getSizeInBits() : 0;
     return width && !(width%8) && scalarBitfieldStorageSpan(element,offset%(width/8),bytes);
   }
+  if(record->getTag()==dwarf::DW_TAG_union_type) {
+    // A masked integer storage unit is numeric only when every alternative
+    // covers the same bytes with mutable scalar fields or bitfield units.
+    // Keep all source masks and accesses; infer no active union member.
+    bool alternative=false;
+    for(DINode *node:record->getElements()) {
+      auto *member=dyn_cast<DIDerivedType>(node);
+      if(!member || member->getTag()!=dwarf::DW_TAG_member)return false;
+      if(member->isStaticMember())continue;
+      uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
+      if(member->isBitField() || !member->getAnnotations().empty() ||
+          start%8 || !size || size%8 || offset<start/8 ||
+          offset-start/8>=size/8 || bytes>size/8-(offset-start/8))return false;
+      uint64_t within=offset-start/8;
+      if(!scalarSourceSpan(member->getBaseType(),within,bytes) &&
+          !scalarBitfieldStorageSpan(member->getBaseType(),within,bytes))return false;
+      alternative=true;
+    }
+    return alternative;
+  }
   if(record->getTag()!=dwarf::DW_TAG_structure_type)return false;
   uint64_t begin=offset*8,end=(offset+bytes)*8;bool covered=false;
   for(DINode *node:record->getElements()) {

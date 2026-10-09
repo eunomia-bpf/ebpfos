@@ -37,10 +37,17 @@
 | Original loop induction ranges and complete pointer-slot destinations contribute to writer contracts | **Six additional whole-image interfaces**, including core `rcu_segcblist_init` and `drain_zonestat`; no profile losses | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **3,072 pairs covering all eleven original views, zero mismatches**; executable bytes unchanged |
 | Closed numeric address observations written to declared scalar bytes of the same record | **One additional whole-image interface**, core `ns_tree_node_init`; zero losses; targets the **203 silent store** rows | Representative **1 → 1 compiled / 0 → 1 stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: original initializer, **1,024 pairs × three written views, zero mismatches**; encoded parent and both self-link identities |
 | Complete mutable pointer slots accept literal marker bits and constant-only PHI/select choices | **Two whole-image interfaces**, including locking-core `rt_mutex_proxy_unlock`; no losses; arbitrary addresses, live pointers, tags, partial slots and atomics remain excluded | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: original function, **1,024 pairs × two views, zero mismatches**; both NULL and marker-one outcomes |
-
 | Closed pointer arguments supply opaque address bits to complete mutable unowned output slots | **19 additional whole-image writer interfaces**, including printk buffer, device, allocator, trace and scheduling initialization; zero losses | `cdev_set_parent`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs, zero mismatches**, including NULL and source-object identity; executable bytes unchanged |
-
 | Complete unowned same-layout record copies and zero initialization retain bounded byte representations | **Four additional whole-image writer interfaces**, including core `copy_irq_alloc_info` and `init_irq_alloc_info`; zero losses | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all 72 destination bytes, zero mismatches**; NULL clear and non-NULL copy; executable bytes unchanged |
+| Union writer spans intersect numeric fields and masked bitfield storage units across every declared alternative | **13 additional whole-image interfaces**, including interrupt, printk context and perf writers; zero losses | `ioapic_set_alloc_attr`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all 72 output bytes, zero mismatches**; all four flag values; executable bytes unchanged |
+
+- Union-bitfield raw: `results/u-writer-values-20261009.tar.gz`; summary:
+  `results/u-writer-values-20261009/summary.json`. **20 writer contracts / 21
+  source-layout contracts / 26 exclusions** pass, including pointer, const,
+  ownership and short-alternative controls. Same object (`5eb9a38fc18f…`) is
+  canonical stock-admitted: 333 processed instructions, limit 1,000,000; NET=n
+  test-run returns `-524`. Execution uses the existing NET=y stock-checker image.
+  No active-member assumption, ownership or boot claim; full WK remains pending.
 
 - Representation-transfer raw: `results/u-writer-guards-20261008.tar.gz`; summary:
   `results/u-writer-guards-20261008/summary.json`. Transfer **11 contracts/12
