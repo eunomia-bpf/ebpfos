@@ -129,6 +129,8 @@ int main(int argc, char **argv) {
     errs() << "PRIVATE_PARAMETER_PROJECTIONS functions=" << projections << '\n';
     errs() << "BYVAL_SOURCE_PROTOTYPES arguments=" << ebpfos::explicitByvalArguments(*source, true) << '\n';
     errs() << "CURSOR_RESULT_CONTRACTS functions=" << ebpfos::lowerCursorResultOffsets(*source) << '\n';
+    errs() << "NUMERIC_GRAPH_CONTRACTS arguments="
+           << ebpfos::markNumericGraphContracts(*source) << '\n';
     unsigned addresses = 0;
     while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
     unsigned specializations = ebpfos::specializeNullPointerArguments(*source);

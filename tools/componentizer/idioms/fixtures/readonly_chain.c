@@ -4,6 +4,28 @@ typedef unsigned long word;
 struct node { struct node *volatile next; word value; };
 static struct node head, tail;
 
+
+#ifdef LENGTH_OBSERVATION_CONTROL
+static unsigned char span_bytes[32], comparison_bytes[32];
+__attribute__((noinline)) int v_read_length_compare(const unsigned char *a,
+    const unsigned char *b,word length)
+{
+    length &= 31;
+    while (length--) {
+        int difference=(int)*a++-(int)*b++;
+        if (difference) return difference;
+    }
+    return 0;
+}
+__attribute__((noinline)) const unsigned char *v_read_span_select(const unsigned char *p,
+    const unsigned char *end,const unsigned char *other)
+{
+    word length=((word)end-(word)p)&31;
+    return v_read_length_compare(p,other,length) ? end : p;
+}
+__attribute__((noinline)) word v_read_span_byte(const unsigned char *p) { return *p; }
+#endif
+
 #ifdef INTEGER_INPUT_READ_CONTROL
 static word integer_words[8];
 volatile word integer_input_bits;
@@ -231,7 +253,19 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     head.value = input[2];
     tail.next = (void *)0;
     tail.value = input[1];
-#if defined(INTEGER_INPUT_READ_CONTROL)
+#if defined(LENGTH_OBSERVATION_CONTROL)
+    for (word i=0;i<32;++i) {
+        span_bytes[i]=(input[1]+input[2]+i*17)&255;
+        comparison_bytes[i]=span_bytes[i];
+    }
+    word length=input[0]&31;
+    if (input[0]&32) comparison_bytes[(input[0]>>6)&31]^=input[3]|1;
+    const unsigned char *view=v_read_span_select(span_bytes,span_bytes+length,comparison_bytes);
+    input[2]=v_read_span_byte(view);
+    input[3]=v_read_length_compare(span_bytes,comparison_bytes,length);
+    input[4]=view==span_bytes;
+    input[5]=length;
+#elif defined(INTEGER_INPUT_READ_CONTROL)
     for (word i=0;i<8;++i)integer_words[i]=input[1]^(input[2]+i*0x1020304050607UL);
     integer_input_bits=(word)&integer_words[0];
     word base=integer_input_bits;

@@ -3,6 +3,7 @@
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/Module.h"
 #include "llvm/IR/IntrinsicsBPF.h"
 
 namespace ebpfos {
@@ -62,6 +63,24 @@ inline bool numericAddressUses(llvm::Value &root,Terminal terminal) {
         if (choice->getCondition()!=value)return false;
         continue;
       }
+      if (auto *call=dyn_cast<CallInst>(user);call && !isa<IntrinsicInst>(call)) {
+        auto *callee=call->getCalledFunction();
+        if (!callee || !call->isArgOperand(&use) || call->hasOperandBundles() ||
+            call->isMustTailCall() || callee->isInterposable() ||
+            call->getFunctionType()!=callee->getFunctionType())return false;
+        unsigned index=call->getArgOperandNo(&use);
+        if (index>=callee->arg_size() || !callee->getArg(index)->getType()->isIntegerTy() ||
+            callee->getArg(index)->getType()->getIntegerBitWidth()>64 ||
+            (!call->getType()->isVoidTy() && !call->getType()->isIntegerTy()))return false;
+        if (callee->isDeclaration()) {
+          auto profile=callee->getAttributes().getParamAttr(index,"ebpfos.numeric.graph");
+          if (!profile.isStringAttribute() || profile.getValueAsString()!="numeric")return false;
+        } else pending.push_back(callee->getArg(index));
+        // A scalar-return wrapper can reconstruct an address at its caller.
+        // Close result uses too; integer formals never authorize a pointer use.
+        if (!call->getType()->isVoidTy())pending.push_back(call);
+        continue;
+      }
       auto *instruction=dyn_cast<Instruction>(user);
       if (!instruction || !numericAddressOperation(*instruction))return false;
       pending.push_back(instruction);
@@ -72,4 +91,30 @@ inline bool numericAddressUses(llvm::Value &root,Terminal terminal) {
 inline bool numericAddressUses(llvm::Value &root) {
   return numericAddressUses(root,[](llvm::User &,llvm::Value &,llvm::Use &) {return false;});
 }
+// Retain closed integer-use graphs before extraction removes callee bodies.
+// A pointer-difference length passed to memcmp remains a numeric observation;
+// this profile supplies no bounds or memory capability. Available definitions
+// recheck their real uses, including reconstructed addresses at their callers.
+inline unsigned markNumericGraphContracts(llvm::Module &module) {
+  using namespace llvm;
+  unsigned changed=0;
+  for (Function &function:module) {
+    if (function.isDeclaration() || function.isInterposable())continue;
+    for (Argument &argument:function.args()) {
+      auto profile=function.getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.numeric.graph");
+      bool numeric=argument.getType()->isIntegerTy() &&
+          argument.getType()->getIntegerBitWidth()<=64 && numericAddressUses(argument);
+      if (!numeric) {
+        if (profile.isStringAttribute()) {
+          function.removeParamAttr(argument.getArgNo(),"ebpfos.numeric.graph");++changed;
+        }
+        continue;
+      }
+      if (profile.isStringAttribute() && profile.getValueAsString()=="numeric")continue;
+      argument.addAttr(Attribute::get(module.getContext(),"ebpfos.numeric.graph","numeric"));++changed;
+    }
+  }
+  return changed;
+}
+
 }
