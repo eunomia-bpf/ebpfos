@@ -464,7 +464,8 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     header += '| Normalized cause | Functions | Owner | Largest M2 candidate set (breakdown only) | Three examples |\n|---|---:|---|---|---|\n'
     for c in clusters[:20]:
         label = c['cause'].replace('|','/').replace('\n',' ')
-        if label == 'no_diagnostic_store': label = 'verifier stopped at memory store without diagnostic'
+        if label.startswith('assembly: '): label = 'inline assembly: '+label.removeprefix('assembly: ')
+        elif label == 'no_diagnostic_store': label = 'verifier stopped at memory store without diagnostic'
         elif label == 'no_diagnostic': label = 'verifier stopped without diagnostic'
         if 'x86 inline assembly' in label:
             label += ' ('+', '.join(d['message']+': '+str(d['functions']) for d in c['diagnostic_breakdown'][:6])+')'
