@@ -97,15 +97,19 @@ def main():
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
     accepted=('copy_bits','compared_bits','volatile_bits','incoming','returned_bits',
-              'indexed_bits','indexed_volatile_bits','loop_bits')
+              'indexed_bits','indexed_volatile_bits','loop_bits','followed_bits','followed_sequence')
     excluded=('incoming_owned','incoming_type_owned','type_owned_bits','incoming_followed','incoming_returned','incoming_escaped','incoming_unknown','owned_bits','frozen_bits','const_record','union_bits','partial_bits',
-              'optional_bits','followed_bits','escaped_bits','unknown_bits',
+              'optional_bits','escaped_bits','unknown_bits',
               'unbounded_slots','partial_slots','owned_sequence','const_sequence',
-              'mixed_sequence','followed_sequence','escaped_sequence')
+              'mixed_sequence','escaped_sequence')
     for name in accepted:assert (functions[name],'arg:nonnull',1) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',1) not in tags,name
     ir=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-'])
     assert 'load volatile i64' in ir and 'store volatile ptr' in ir
+    for name in ('followed_bits','followed_sequence'):
+        body=ir.split('@'+name+'(',1)[1].split('\n}',1)[0]
+        assert 'call i64 @__ebpfos_read_' in body and 'store ptr' in body,name
+        assert 'load ptr,' not in body,name
     for line in ir.splitlines():
         if line.startswith('define ') and any('@'+name+'(' in line for name in accepted):
             assert 'nonnull' not in line and 'dereferenceable' not in line,line

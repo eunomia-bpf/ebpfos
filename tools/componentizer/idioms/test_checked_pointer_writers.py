@@ -14,6 +14,7 @@ union mixed { struct child *link; word bits; };
 struct overlay { word value; union mixed link; };
 struct child *saved;
 extern word unknown(struct child *);
+extern struct child *unknown_node(void);
 word read_write(struct record *p,word n) { p->value+=n;return p->link->value^p->value; }
 word guarded(struct record *p,word n) { word v=p->link ? p->link->value : 0;if(n&1)p->value=v;return p->value; }
 word nested(struct record *p) { p->value=3;return p->link->next->value; }
@@ -25,6 +26,17 @@ word split_write(struct record *p,word high) { p->value=7;return ++*(word *)(((w
 word keyed_atomic(struct record *p,word key) { p->value=7;return __atomic_fetch_add((word *)((word)p->link^key),1,__ATOMIC_RELAXED); }
 word keyed_unknown(struct record *p,word key) { p->value=7;return unknown((struct child *)((word)p->link^key)); }
 word narrow_address(struct record *p,word high,unsigned delta) { p->value=7;unsigned bits=(unsigned)(word)p->link+delta;return *(word *)((word)bits|high); }
+
+word saved_cursor(struct record *p) { struct child *q=p->link;word v=q->value;p->link=q->next;p->value=v;return v; }
+word decoded_cursor(struct record *p) { struct child *q=(struct child *)((word)p->link&~7UL);p->link=q;p->value=q->value;return p->value; }
+word joined_cursor(struct record *p,word n) { struct child *q=p->link;struct child *r=n&1?q:q->next;p->link=r;p->value=r?r->value:0;return p->value; }
+word looping_cursor(struct record *p) { word sum=0;for(word i=0;i<4;++i){struct child *q=p->link;if(!q)break;sum+=q->value;p->link=q->next;}p->value=sum;return sum; }
+struct child *saved_returned(struct record *p) { struct child *q=(struct child *)((word)p->link&~7UL);p->link=q;p->value=q?q->value:0;return q; }
+word call_cursor(struct record *p) { struct child *q=unknown_node();p->link=q;p->value=q->value;return p->value; }
+word saved_write(struct record *p) { struct child *q=p->link;p->link=q;return ++q->value; }
+word saved_unknown(struct record *p) { struct child *q=p->link;p->link=q;return unknown(q); }
+word incoming_join(struct record *p,struct child *input,word n) { struct child *q=n&1?p->link:input;p->link=q;p->value=q->value;return p->value; }
+word saved_narrow(struct record *p,word high,unsigned delta) { unsigned bits=(unsigned)(word)p->link+delta;struct child *q=(struct child *)((word)bits|high);p->link=q;p->value=q->value;return p->value; }
 
 word volatile_slot(volatile struct record *p) { p->value=9;return p->link->value; }
 word pointee_write(struct record *p) { p->value=1;return ++p->link->value; }
@@ -54,7 +66,7 @@ def main():
   run(after,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/(before+'.bc'),'-o',a.out/(after+'.bc')],env)
   run(after+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(after+'.bc'),'-o',a.out/(after+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12};tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
- accepted=('read_write','guarded','nested','roundtrip','volatile_slot','overlay','returned','returned_nested','returned_join','split_bits','keyed_bits','dynamic_mask');excluded=('pointee_write','pointee_atomic','escaped','unknown_call','optional','owned','frozen','tagged_result','type_owned_result','split_write','keyed_atomic','keyed_unknown','narrow_address')
+ accepted=('read_write','guarded','nested','roundtrip','volatile_slot','overlay','returned','returned_nested','returned_join','split_bits','keyed_bits','dynamic_mask','saved_cursor','decoded_cursor','joined_cursor','looping_cursor','saved_returned');excluded=('pointee_write','pointee_atomic','escaped','unknown_call','optional','owned','frozen','tagged_result','type_owned_result','split_write','keyed_atomic','keyed_unknown','narrow_address','saved_write','saved_unknown','incoming_join','saved_narrow','call_cursor')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  ir=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-']);original=run('source-ir',['llvm-dis-18',a.out/'source.bc','-o','-'])

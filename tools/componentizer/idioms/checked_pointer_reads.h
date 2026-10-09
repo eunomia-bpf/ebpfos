@@ -39,6 +39,64 @@ inline bool readAddressWordStep(Instruction &instruction,Value &address) {
   return binary->getOpcode()==Instruction::And ||
       binary->getOpcode()==Instruction::Or || binary->getOpcode()==Instruction::Xor;
 }
+// A saved read cursor contains loaded address representations. Establish its
+// SSA origins separately from its uses so saving a cursor and reading through
+// it do not recursively depend on one another. Every origin must be a
+// non-atomic word/pointer load or a source numeric offset; incoming pointer
+// arguments, globals, narrow address steps and unknown call results fail.
+// This establishes bits only, never a pointee, reference or writable address.
+inline bool loadedReadAddress(Value &root) {
+  if (!root.getType()->isPointerTy() || root.getType()->getPointerAddressSpace())return false;
+  auto *owner=dyn_cast<Instruction>(&root);
+  if (!owner)return false;
+  const auto &layout=owner->getModule()->getDataLayout();
+  if (layout.getPointerSizeInBits(0)!=64 || layout.isNonIntegralAddressSpace(0))return false;
+  SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;bool loaded=false;
+  while (!pending.empty()) {
+    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    auto *type=value->getType();
+    if ((!type->isPointerTy() || type->getPointerAddressSpace()) && !type->isIntegerTy(64))return false;
+    if (auto *load=dyn_cast<LoadInst>(value)) {
+      if(load->isAtomic())return false;
+      loaded=true;continue;
+    }
+    if(isa<ConstantPointerNull>(value) || isa<ConstantInt>(value))continue;
+    if(auto *literal=dyn_cast<ConstantExpr>(value)) {
+      if(literal->getOpcode()!=Instruction::IntToPtr ||
+          !literal->getOperand(0)->getType()->isIntegerTy(64) ||
+          !isa<ConstantInt>(literal->getOperand(0)))return false;
+      continue;
+    }
+    if(auto *argument=dyn_cast<Argument>(value)) {
+      auto *source=mutableStorageType(scalarArgumentSource(*argument,true));
+      auto *basic=dyn_cast_or_null<DIBasicType>(source);
+      if(!type->isIntegerTy(64) || !basic || basic->getSizeInBits()>64 ||
+          (basic->getEncoding()!=dwarf::DW_ATE_signed && basic->getEncoding()!=dwarf::DW_ATE_unsigned))return false;
+      continue;
+    }
+    if(auto *gep=dyn_cast<GetElementPtrInst>(value)) {
+      pending.push_back(gep->getPointerOperand());continue;
+    }
+    if(auto *cast=dyn_cast<CastInst>(value)) {
+      if(!isa<BitCastInst>(cast) && !isa<PtrToIntInst>(cast) && !isa<IntToPtrInst>(cast))return false;
+      pending.push_back(cast->getOperand(0));continue;
+    }
+    if(auto *phi=dyn_cast<PHINode>(value)) {
+      for(Value *input:phi->incoming_values())pending.push_back(input);
+      continue;
+    }
+    if(auto *select=dyn_cast<SelectInst>(value)) {
+      pending.push_back(select->getTrueValue());pending.push_back(select->getFalseValue());continue;
+    }
+    if(auto *binary=dyn_cast<BinaryOperator>(value)) {
+      if(!readAddressWordStep(*binary,*binary->getOperand(0)))return false;
+      pending.push_back(binary->getOperand(0));pending.push_back(binary->getOperand(1));continue;
+    }
+    return false;
+  }
+  return loaded;
+}
+
 inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &reads,
                        bool scalarView=false,bool describe=false) {
   SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
@@ -50,12 +108,12 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
       if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
       if (auto *ret=dyn_cast<ReturnInst>(user);ret && value->getType()->isPointerTy() &&
           ret->getReturnValue()==value && addressRepresentationResult(*ret->getFunction())) {
-        if (describe && !loadedPointerRepresentation(*value))return false;
+        if (describe && !loadedReadAddress(*value))return false;
         returnedPointer=true;continue;
       }
       if(auto *store=dyn_cast<StoreInst>(user);store &&
           store->getValueOperand()==value && ebpfos::pointerRepresentationStore(*store) &&
-          ebpfos::loadedPointerRepresentation(*value))continue;
+          ebpfos::loadedReadAddress(*value))continue;
       if (value->getType()->isIntegerTy(64)) {
         // Integral 64-bit round trips retain the original address bits. Do
         // not reconstruct a capability: every downstream load is separately
@@ -135,6 +193,16 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
   if (describe)return observed;
   return (pointerLoad || scalarView || wordAddress) &&
       (!reads.empty() || (returnedPointer && isa<LoadInst>(root)));
+}
+
+// A complete unowned output slot may save a cursor that is also read here.
+// The data-flow check supplies only loaded bits; the complete use graph must
+// still exclude writes through the cursor, atomics, escapes and unknown calls.
+inline bool checkedReadAddressRepresentation(Value &root) {
+  auto *value=dyn_cast<Instruction>(&root);
+  if(!value || !loadedReadAddress(root))return false;
+  SmallVector<LoadInst *,8> reads;
+  return chainReads(root,*value->getFunction(),reads,true);
 }
 
 // A source formal can describe only the compiler's ordinary read ABI.

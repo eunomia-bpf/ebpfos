@@ -22,6 +22,10 @@ Whole-image preparation retains complete read graphs and source prototypes on
 extracted callee declarations, including non-first pointer inputs. Available
 bodies are rechecked; preparation removes stale profiles after a body changes.
 The profile supplies neither memory authority nor a replacement callee.
+Loaded read cursors may also be saved in complete, mutable, unowned source
+slots. A separate SSA-origin check excludes incoming pointers, unknown call
+results and narrow address steps; the complete use graph still excludes pointee
+writes, atomic reads and escapes. Every dereference uses the ordinary reader.
 The whole-image admission delta is pending WK's next full run.
 
 M2's [source census](../../experiments/m2-busybox-set/IDIOMS.md) ranks direct

@@ -4,6 +4,27 @@ typedef unsigned long word;
 struct node { struct node *volatile next; word value; };
 static struct node head, tail;
 
+
+#ifdef SAVED_READ_CONTROL
+struct cursor { word total; struct node *volatile node; };
+__attribute__((noinline)) word v_read_cursor_bits(const struct cursor *p)
+{
+    return (word)p->node;
+}
+__attribute__((noinline)) word v_read_saved_cursor(struct cursor *p,word limit)
+{
+    for (word i=0;i<4 && i<limit;++i) {
+        struct node *q=(struct node *)((word)p->node & ~7UL);
+        // Keep the decoded cursor observable before reading its fields.
+        p->node=q;
+        if (!q) break;
+        p->total+=q->value;
+        p->node=q->next;
+    }
+    return p->total;
+}
+#endif
+
 #ifdef FORWARDED_READ_CONTROL
 __attribute__((noinline)) word v_read_forwarded_leaf(word salt,const struct node *p)
 {
@@ -53,7 +74,18 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     head.value = input[2];
     tail.next = (void *)0;
     tail.value = input[1];
-#ifdef FORWARDED_READ_CONTROL
+#ifdef SAVED_READ_CONTROL
+    struct cursor state={input[3],&head};
+    if (input[0] & 8) state.node=(void *)0;
+    // Obtain address bits through the same compiled field-reader export.
+    word bits=v_read_cursor_bits(&state) | (input[0] & 7);
+    state.node=(struct node *)bits;
+    input[2]=v_read_saved_cursor(&state,(input[0] >> 4) & 3);
+    input[3]=state.total;
+    bits=v_read_cursor_bits(&state);
+    input[4]=bits==0;
+    input[5]=bits & 7;
+#elif defined(FORWARDED_READ_CONTROL)
     input[2] = v_read_forwarded_chain(&head,input[3]);
     input[3] = v_read_forwarded_leaf(input[4],&tail);
     input[4] = head.value;

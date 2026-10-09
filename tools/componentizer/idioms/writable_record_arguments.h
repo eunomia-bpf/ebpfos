@@ -327,6 +327,7 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       bool copiedSlot = store && !store->isAtomic() && scalar->isPointerTy() &&
           writerPointerSlots(range,value,bytes.getFixedValue(),layout,pointerSpan) &&
           (loadedPointerRepresentation(*store->getValueOperand()) ||
+           checkedReadAddressRepresentation(*store->getValueOperand()) ||
            argumentPointerRepresentation(*store->getValueOperand()));
       // Compare a complete unowned address slot as integer bits only when
       // every use stays numeric. Reconstructing/dereferencing an address,
