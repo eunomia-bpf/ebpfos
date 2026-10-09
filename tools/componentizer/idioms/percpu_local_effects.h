@@ -106,7 +106,7 @@ inline bool lowerGsLocalArithmetic(CallBase &call) {
   if (!selected) return false;
   Value *delta = amount ? amount : builder.getIntN(bits,1);
   if (dec || sub) delta = builder.CreateNeg(delta);
-  Value *old = koperation_data::emitKoperation(builder,descriptor,descriptor,{selected,delta},bits,true);
+  Value *old = koperation_data::emitKoperation(builder,descriptor,descriptor,{selected,delta},bits,true,bits/8,true);
   if (sign || zero) {
     Value *updated = builder.CreateAdd(old,delta);
     Value *flag = sign ? builder.CreateICmpSLT(updated,builder.getIntN(bits,0)) :

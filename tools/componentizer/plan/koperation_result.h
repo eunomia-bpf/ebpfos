@@ -30,7 +30,7 @@ inline unsigned koperationFunction(llvm::Instruction &value) {
   return id && id->getType()->isIntegerTy(32) ? id->getZExtValue() : 0;
 }
 // Retain the decoded source instruction's fixed scalar memory footprint when
-// the instruction is implemented by a native atomic operation. This describes
+// the instruction is implemented by a single-instruction KOperation. This describes
 // an access, not incoming pointer authority; callers still need the object.
 inline void describeKoperationMemory(llvm::CallInst &call, unsigned argument,
                                      unsigned bytes, bool writes) {
@@ -56,7 +56,8 @@ inline std::optional<KoperationMemoryAccess> koperationMemoryAccess(
   auto *argument = number(0, 32), *bytes = number(1, 32), *writes = number(2, 1);
   if (!argument || !bytes || !writes ||
       argument->getZExtValue() != call.getArgOperandNo(&use) ||
-      (bytes->getZExtValue() != 4 && bytes->getZExtValue() != 8) ||
+      (bytes->getZExtValue() != 1 && bytes->getZExtValue() != 2 &&
+       bytes->getZExtValue() != 4 && bytes->getZExtValue() != 8) ||
       !use->getType()->isPointerTy() || use->getType()->getPointerAddressSpace()) return {};
   return KoperationMemoryAccess{unsigned(bytes->getZExtValue()), !writes->isZero()};
 }

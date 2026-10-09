@@ -106,7 +106,9 @@ inline bool lowerLocalBits(llvm::CallBase &call) {
   // Narrow masks use the scalar u32 ABI; the checked store span retains the
   // original byte/halfword width, including neighboring fields.
   Value *input = bits < 32 ? builder.CreateZExt(mask, builder.getInt32Ty()) : mask;
-  koperation_data::emitKoperation(builder, id, id, {selected, input}, 32, true);
+  // The descriptor returns i32 even for byte/halfword updates. Describe the
+  // decoded memory width, not that return width, for source access checks.
+  koperation_data::emitKoperation(builder, id, id, {selected, input}, 32, true, bits / 8, true);
   call.eraseFromParent(); return true;
 }
 inline unsigned lowerLocalBits(llvm::Module &module) {

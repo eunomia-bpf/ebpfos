@@ -4,6 +4,7 @@
 #include "../idioms/x86_locked_effects.h"
 #include "../idioms/x86_local_effects.h"
 #include "../idioms/percpu_effects.h"
+#include "../idioms/wide_divide.h"
 #include "asm_immediate_constraints.h"
 
 #include "llvm/ADT/SmallPtrSet.h"
@@ -811,6 +812,17 @@ static bool liftWideDivide(CallBase *call, InlineAsm *assembly,
       StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) !=
           "R12") return false;
   if (liftedOpcode) *liftedOpcode = "DIV64r";
+
+  IRBuilder<> wordBuilder(call);
+  wordBuilder.SetCurrentDebugLocation(call->getDebugLoc());
+  if (Value *words = x86_effects::divideWideByWord(wordBuilder,
+      call->getArgOperand(0), call->getArgOperand(1),
+      call->getArgOperand(2), resultType)) {
+    errs() << "U_DIV64_WORD_LIMBS\t" << call->getFunction()->getName() << '\n';
+    call->replaceAllUsesWith(words);
+    call->eraseFromParent();
+    return true;
+  }
 
   // Build a private subprogram instead of changing the caller's CFG while
   // the outer lowering pass is iterating that caller's instructions.

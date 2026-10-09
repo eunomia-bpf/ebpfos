@@ -481,6 +481,23 @@ static std::optional<WriterView> writerView(Argument &argument) {
         continue;
       }
       if(auto *call=dyn_cast<CallBase>(user)) {
+        // The compiler retains a decoded instruction's fixed footprint even
+        // when its proof is an opaque inline-asm call. Observe that original
+        // scalar slot; both guests still execute their unchanged source body.
+        // The diagnostic description supplies neither storage nor authority
+        // to the production compiler or verifier.
+        bool operation = false;
+        for (Use &use : call->args()) if (use.get() == value) {
+          auto memory = ebpfos::koperationMemoryAccess(*call, use);
+          if (!memory) continue;
+          if (offset < 0 || uint64_t(offset) >= view.bytes ||
+              memory->bytes > view.bytes - uint64_t(offset)) return std::nullopt;
+          WriterField field{offset, IntegerType::get(argument.getContext(), memory->bytes * 8)};
+          if (!append(view.fields, field) ||
+              (memory->writes && !append(view.writes, field, true))) return std::nullopt;
+          operation = true;
+        }
+        if (operation) continue;
         auto *callee=call->getCalledFunction();
         if(!callee || callee->isDeclaration() || callee->isVarArg() || call->hasOperandBundles())return std::nullopt;
         bool forwarded=false;
