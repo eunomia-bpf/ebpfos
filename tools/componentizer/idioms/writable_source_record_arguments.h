@@ -90,7 +90,23 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
     if(member->isStaticMember())continue;
     uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
     auto *base=mutableStorageType(member->getBaseType());
-    if(member->isBitField() || !base || !size || base->getSizeInBits()!=size ||
+    if(member->isBitField()) {
+      // A byte span can cross numeric bitfield units and adjacent padding.
+      // Protect the entire declared storage unit, including shared bits:
+      // qualified or annotated fields cannot become writable through padding.
+      auto *storage=dyn_cast_or_null<ConstantInt>(member->getStorageOffsetInBits());
+      uint64_t width=base ? base->getSizeInBits() : 0;
+      if(!storage || storage->getValue().getActiveBits()>64 || !size ||
+          (width!=8 && width!=16 && width!=32 && width!=64))return false;
+      uint64_t unit=storage->getZExtValue();
+      if(unit>bits || unit%8)return false;
+      width=std::min(width,bits-unit);
+      if(start<unit || start-unit>=width || size>width-(start-unit))return false;
+      if(unit>=end || begin>=unit+width)continue;
+      if(!member->getAnnotations().empty() || !scalarSourceStorage(base))return false;
+      continue;
+    }
+    if(!base || !size || base->getSizeInBits()!=size ||
         start>bits || size>bits-start)return false;
     if(start>=end || begin>=start+size)continue;
     if(!member->getAnnotations().empty() || start%8 || size%8)return false;

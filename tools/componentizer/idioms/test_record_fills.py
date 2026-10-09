@@ -20,6 +20,11 @@ struct qualified { const unsigned char first; word rest[3]; };
 struct floating { unsigned char first; double rest[3]; };
 struct bitfield { unsigned first:1; word rest[3]; };
 struct mixed_padding { unsigned char first; void *p; };
+struct flag_tail { unsigned prefix; unsigned char low:1, high:1; word tail; };
+struct const_flag_tail { unsigned prefix; const unsigned char flag:1; word tail; };
+struct owner_flag_tail { unsigned prefix; unsigned char flag:1 __attribute__((btf_decl_tag("owner"))); word tail; };
+struct shared_owner_flags { unsigned prefix; unsigned char flag:1, owner:1 __attribute__((btf_decl_tag("owner"))); word tail; };
+struct pointer_flag_tail { unsigned prefix; unsigned char flag:1; void *tail; };
 void clear(struct record *p) { __builtin_memset(p,0,sizeof(*p)); }
 void conditional(struct record *p,unsigned n) { if(n)__builtin_memset(p,0,sizeof(*p)); }
 void portion(struct record *p) { __builtin_memset(&p->words[2],0,16); }
@@ -43,6 +48,14 @@ void const_fields(const struct record *p) { __builtin_memset((void *)p,0,sizeof(
 void outside(struct record *p) { __builtin_memset(&p->words[4],0,32); }
 void nullable(struct record *p) { if(p)__builtin_memset(p,0,sizeof(*p)); }
 void empty(struct record *p) { __builtin_memset(p,0,0); }
+void tail_flags(struct flag_tail *p) { __builtin_memset((char *)p+4,0x5a,sizeof(*p)-4); }
+void partial_unit(struct flag_tail *p) { *((unsigned char *)p+4)=0x5a; }
+void untouched_flag(struct owner_flag_tail *p) { p->tail=1; }
+void const_flag_fill(struct const_flag_tail *p) { __builtin_memset((char *)p+4,0x5a,sizeof(*p)-4); }
+void owner_flag_fill(struct owner_flag_tail *p) { __builtin_memset((char *)p+4,0x5a,sizeof(*p)-4); }
+void shared_owner_fill(struct shared_owner_flags *p) { *((unsigned char *)p+4)=0x5a; }
+void pointer_flag_fill(struct pointer_flag_tail *p) { __builtin_memset((char *)p+4,0x5a,sizeof(*p)-4); }
+void outside_flag_fill(struct flag_tail *p) { __builtin_memset((char *)p+4,0x5a,sizeof(*p)); }
 '''
 
 def main():
@@ -75,9 +88,11 @@ def main():
             a.out/(name+'-memory.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('clear','conditional','portion','nonzero','padding','nested_padding','array_padding','union_padding','mixed_padding','mixed_prefix','mixed_zero')
+    accepted=('clear','conditional','portion','nonzero','padding','nested_padding','array_padding','union_padding','mixed_padding','mixed_prefix','mixed_zero',
+              'bitfield_padding','tail_flags','partial_unit','untouched_flag')
     excluded=('dynamic','pointer_bits','owned_fields','const_fields','outside','nullable','empty',
-              'qualified_padding','floating_padding','bitfield_padding','partial_pointer','mixed_pointer_bits')
+              'qualified_padding','floating_padding','partial_pointer','mixed_pointer_bits',
+              'const_flag_fill','owner_flag_fill','shared_owner_fill','pointer_flag_fill','outside_flag_fill')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
     before=sections((a.out/'source.o').read_bytes())[1]
