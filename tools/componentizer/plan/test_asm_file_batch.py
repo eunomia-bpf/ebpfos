@@ -12,6 +12,39 @@ BUILD = Path(os.environ.get('ASM_FILE_BATCH_BUILD', '.build/p-asm-batch')).resol
 
 
 class AssemblyBatch(unittest.TestCase):
+    def test_missing_module_object_uses_original_module_assembly(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            source='target triple = "x86_64-pc-linux-gnu"\n'
+            assembly=".text\n.globl original\n.type original,@function\noriginal: leaq 7(%rdi),%rax\nretq\n.size original,.-original\n"
+            for line in assembly.splitlines():
+                source+='module asm "'+line+'"\n'
+            source+='declare i64 @original(i64)\n'
+            (work/'input.ll').write_text(source)
+            (work/'features.tsv').write_text('7 0\n')
+            (work/'catalog.json').write_text(json.dumps(dict(functions=[dict(function='original',size=1,
+                source_candidates=[dict(object=str(work/'deleted.o'),nonrelocated_bytes_match=True)])])))
+            def run(text):
+                (work/'input.ll').write_text(text)
+                subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv',
+                    'none',work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+                return json.loads((work/'report.json').read_text())['functions'][0]
+            row=run(source)
+            self.assertTrue(row['lifted'],row)
+            self.assertEqual(row['object'],'LLVM module assembly')
+            subprocess.run(['llvm-dis-18',work/'overlay.bc','-o',work/'output.ll'],check=True,capture_output=True)
+            self.assertIn('add i64',(work/'output.ll').read_text())
+            # A declaration or unrelated label supplies no missing body.
+            for text in ('target triple = "x86_64-pc-linux-gnu"\ndeclare i64 @original(i64)\n',
+                         source.replace('module asm "','; module asm "')):
+                row=run(text)
+                self.assertFalse(row['lifted'],row)
+                self.assertIn('No such file',row['failure'])
+            # A corrupt existing object remains a compiler failure.
+            (work/'deleted.o').write_bytes(b'not an ELF object')
+            row=run(source)
+            self.assertFalse(row['lifted'],row)
+
     def test_computational_opcode_helper_is_defined_in_overlay(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)

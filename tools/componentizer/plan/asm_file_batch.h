@@ -254,6 +254,9 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   }
   ObjectDecoder decoder;
   std::map<std::string,object::OwningBinary<object::ObjectFile>> objects;
+  std::optional<object::OwningBinary<object::ObjectFile>> moduleObject;
+  bool assembledModule=false;
+  std::string moduleFailure;
   std::set<const object::ObjectFile *> indexedOriginalTails;
   AssemblyBatchResult result;
   std::set<std::string> reboundOwners;
@@ -292,6 +295,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     const object::ObjectFile *object=nullptr;
     std::optional<object::SymbolRef> symbol;
     std::string path,decodeFailure;
+    bool missingObject=false;
     if (auto *sources=row->getArray("source_candidates")) for (auto &value:*sources) {
       auto *source=value.getAsObject();
       if (source && source->getBoolean("nonrelocated_bytes_match").value_or(false)) {
@@ -303,7 +307,13 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       auto found=objects.find(path);
       if (found==objects.end()) {
         auto input=object::ObjectFile::createObjectFile(path);
-        if (!input) decodeFailure=toString(input.takeError());
+        if (!input) {
+          auto error=input.takeError();
+          handleAllErrors(std::move(error),[&](const ErrorInfoBase &info) {
+            missingObject=info.convertToErrorCode()==std::errc::no_such_file_or_directory;
+            decodeFailure=info.message();
+          });
+        }
         else found=objects.emplace(path,std::move(*input)).first;
       }
       if (decodeFailure.empty()) {
@@ -315,6 +325,26 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         if (!symbol) decodeFailure="function missing from matched assembled object";
       }
     } else {object=image;outcome["object"]="linked image extent";}
+    // Census-time objects for module assembly can be temporary. The original
+    // source is still part of this LLVM module: assemble it with MC rather
+    // than requiring that old file or discarding its metadata sections.
+    if (missingObject && !module.getModuleInlineAsm().empty()) {
+      if (!assembledModule) {
+        assembledModule=true;
+        auto assembled=assembleTemplate(module.getModuleInlineAsm());
+        if (assembled) moduleObject.emplace(std::move(*assembled));
+        else moduleFailure=toString(assembled.takeError());
+      }
+      if (!moduleFailure.empty()) outcome["module_assembly_failure"]=moduleFailure;
+      if (moduleObject) for (auto candidate:moduleObject->getBinary()->symbols())
+        if (cantFail(candidate.getName())==name &&
+            cantFail(candidate.getType())==object::SymbolRef::ST_Function) {
+          object=moduleObject->getBinary();symbol=candidate;decodeFailure.clear();
+          outcome["object"]="LLVM module assembly";
+          outcome["missing_source_object"]=path;
+          break;
+        }
+    }
     if (object && symbol && indexedOriginalTails.insert(object).second) {
       // Collect every source prototype before creating any declaration: two
       // entry jumps with different C signatures cannot choose an ABI by row

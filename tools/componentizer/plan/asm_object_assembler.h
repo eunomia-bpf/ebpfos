@@ -11,6 +11,7 @@ namespace asm_lifter {
 // memory. The resulting bytes/relocations, not template spelling, establish
 // the instructions executed around a literal call.
 inline Expected<object::OwningBinary<object::ObjectFile>> assembleTemplate(StringRef text) {
+  InitializeAllTargetInfos();InitializeAllTargetMCs();InitializeAllAsmParsers();
   Triple triple("x86_64-pc-linux-gnu");MCTargetOptions options;std::string error;
   auto *target=TargetRegistry::lookupTarget(triple.str(),error);
   if (!target) return createStringError(inconvertibleErrorCode(),error);
