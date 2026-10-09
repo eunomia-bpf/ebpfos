@@ -922,6 +922,79 @@ int main(int argc,char **argv) {
      privateEffects.nonCodeSpan(publicHelper->getArg(0),8) ||
      privateEffects.nonCodeSpan(takenHelper->getArg(0),8) ||
      privateEffects.nonCodeSpan(recursiveHelper->getArg(0),8))return 1;
+  // A union can reuse an ordinary data subobject as a callback record.
+  // Follow the actual enclosing source view, not its merged LLVM spelling,
+  // and protect that object's overlay without erasing the data field globally.
+  int unionData=btf__add_struct(types.data,"union_native_data",16);
+  if(unionData<0 || btf__add_field(types.data,"first",erasedPointer,0,0)<0 ||
+     btf__add_field(types.data,"second",erasedPointer,64,0)<0)return 2;
+  int unionCallback=btf__add_struct(types.data,"union_native_callback",16);
+  if(unionCallback<0 || btf__add_field(types.data,"next",erasedPointer,0,0)<0 ||
+     btf__add_field(types.data,"run",code,64,0)<0)return 2;
+  int unionAlternative=btf__add_struct(types.data,"union_other_callback",16);
+  if(unionAlternative<0 || btf__add_field(types.data,"next",erasedPointer,0,0)<0 ||
+     btf__add_field(types.data,"run",wrongCode,64,0)<0)return 2;
+  int unionCodeArray=btf__add_array(types.data,word,code,2);
+  if(unionCodeArray<0)return 2;
+  auto overlayParent=[&](const char *name,unsigned callback,bool ambiguous=false,bool arrayAlternative=false) {
+    int overlay=btf__add_union(types.data,(std::string(name)+"_storage").c_str(),16);
+    if(overlay<0 || btf__add_field(types.data,"data",unionData,0,0)<0 ||
+       btf__add_field(types.data,"callback",callback,0,0)<0 ||
+       (ambiguous && btf__add_field(types.data,"other",unionAlternative,0,0)<0) ||
+       (arrayAlternative && btf__add_field(types.data,"array",unionCodeArray,0,0)<0))return -1;
+    int parent=btf__add_struct(types.data,name,24);
+    if(parent<0 || btf__add_field(types.data,"prefix",word,0,0)<0 ||
+       btf__add_field(types.data,"storage",overlay,64,0)<0)return -1;
+    return parent;
+  };
+  int unionParent=overlayParent("union_native_parent",unionCallback);
+  int badUnionParent=overlayParent("union_incompatible_parent",unionAlternative);
+  int ambiguousUnionParent=overlayParent("union_ambiguous_parent",unionCallback,true);
+  int arrayUnionParent=overlayParent("union_callback_array_parent",unionCallback,false,true);
+  if(unionParent<0 || badUnionParent<0 || ambiguousUnionParent<0 || arrayUnionParent<0)return 2;
+  auto *unionControl=Function::Create(FunctionType::get(builder.getVoidTy(),{add->getType()},false),
+    GlobalValue::InternalLinkage,"native_union_code_store_controls",*module);
+  IRBuilder<> unionBuilder(BasicBlock::Create(context,"entry",unionControl));
+  auto *unionBase=unionControl->getArg(0);
+  auto *unionDefinition=cast<Instruction>(unionBuilder.CreateConstGEP1_64(builder.getInt8Ty(),unionBase,-8));
+  auto *unionAddress=unionBuilder.CreateConstGEP1_64(builder.getInt8Ty(),unionBase,8);
+  auto *unionStore=unionBuilder.CreateStore(target,unionAddress);unionBuilder.CreateRetVoid();
+  recovered.objectAssumptions[unionBase]=unionData;
+  recovered.sourceViews[unionBase]={{unionBase,-8,unsigned(unionParent),{unionDefinition}}};
+  auto projected=recovered.addressField(unionAddress,0,unionStore);
+  IndirectAnalysis unionEffects(recovered);
+  if(projected!=Analysis::Field{unsigned(unionCallback),8} ||
+     unionEffects.erasedCodeFields.count({unsigned(unionData),1}) ||
+     unionEffects.residence(unionAddress,unionStore)!=IndirectAnalysis::Field{unsigned(unionCallback),1} ||
+     !unionEffects.nonCodeSpan(unionBase,8,0,unionStore) ||
+     unionEffects.nonCodeSpan(unionAddress,8,0,unionStore) ||
+     unionEffects.nonCodeSpan(unionBase,16,0,unionStore)) {
+    errs()<<"native union callback projection/span controls failed\n";return 1;
+  }
+  for(unsigned parent:{unsigned(badUnionParent),unsigned(ambiguousUnionParent),unsigned(arrayUnionParent)}) {
+    recovered.sourceViews[unionBase][0].record=parent;
+    if(recovered.addressField(unionAddress,0,unionStore)!=Analysis::Field{unsigned(unionData),8})return 1;
+  }
+  recovered.sourceViews[unionBase][0].record=unionParent;
+  recovered.sourceViews[unionBase][0].offset=-16; // no actual embedding at this offset
+  if(recovered.addressField(unionAddress,0,unionStore)!=Analysis::Field{unsigned(unionData),8})return 1;
+  recovered.sourceViews[unionBase][0].offset=-8;
+  recovered.sourceViews[unionBase][0].definitions={unionControl->getEntryBlock().getTerminator()};
+  if(recovered.addressField(unionAddress,0,unionStore)!=Analysis::Field{unsigned(unionData),8} ||
+     !unionEffects.nonCodeSpan(unionAddress,8,0,unionStore))return 1;
+  recovered.sourceViews[unionBase][0].definitions={unionDefinition};
+  auto *unionReturn=unionControl->getEntryBlock().getTerminator();
+  unionBuilder.SetInsertPoint(unionReturn);
+  auto *unionExchange=unionBuilder.CreateAtomicRMW(AtomicRMWInst::Xchg,unionAddress,target,
+    MaybeAlign(8),AtomicOrdering::SequentiallyConsistent);
+  auto *unionCompare=unionBuilder.CreateAtomicCmpXchg(unionAddress,
+    ConstantPointerNull::get(cast<PointerType>(target->getType())),target,MaybeAlign(8),
+    AtomicOrdering::SequentiallyConsistent,AtomicOrdering::SequentiallyConsistent);
+  auto *unionBitUpdate=unionBuilder.CreateAtomicRMW(AtomicRMWInst::And,unionAddress,
+    ConstantExpr::getPtrToInt(target,builder.getInt64Ty()),MaybeAlign(8),AtomicOrdering::SequentiallyConsistent);
+  if(recovered.addressField(unionAddress,0,unionExchange)!=projected ||
+     recovered.addressField(unionAddress,0,unionCompare)!=projected ||
+     recovered.addressField(unionAddress,0,unionBitUpdate)!=Analysis::Field{unsigned(unionData),8})return 1;
   // Native bitfields can share one physical integer element. Their bit
   // intervals must fit it without overlapping each other or a code slot;
   // equal byte size and an unrelated pointer/byte-array layout prove nothing.
@@ -973,6 +1046,7 @@ int main(int argc,char **argv) {
     errs()<<"native bitfield current CPU span controls failed\n";return 1;
   }
   if(verifyModule(*module,&errs()))return 1;
+  outs()<<"Union code stores use the unique overlapping native callback field; data spans check every applicable parent; ambiguous/incompatible/non-dominating/unembedded views refused: pass\n";
   outs()<<"Complete native bitfield storage retains per-CPU data/callback spans; overlapping bits/code, narrow integers and pointer/byte-array replacements refused: pass\n";
   outs()<<"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass\n";
   outs()<<"Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass\n";

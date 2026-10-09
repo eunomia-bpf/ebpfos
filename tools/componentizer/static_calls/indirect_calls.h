@@ -379,7 +379,21 @@ struct IndirectAnalysis {
     if(record(root)) {
       auto extent=btf__resolve_size(a.btf.data,root);
       if(extent>=0 && offset>=0 && uint64_t(offset)<=uint64_t(extent) &&
-         bytes<=uint64_t(extent)-uint64_t(offset))return dataSpan(root,offset,bytes);
+         bytes<=uint64_t(extent)-uint64_t(offset)) {
+        if(!dataSpan(root,offset,bytes))return false;
+        // An enclosing union may overlay this native data subobject with
+        // a callback. All applicable parents must exclude code for the full
+        // span, even when it fits entirely inside the original data view.
+        for(auto &view:a.sourceViews[base]) {
+          int64_t embedding,delta;
+          if(!a.viewApplies(view,use ? use : dyn_cast<Instruction>(address)) ||
+             __builtin_sub_overflow(int64_t(0),view.offset,&embedding) ||
+             !a.embeddedRecord(view.record,root,embedding))continue;
+          if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+             !dataSpan(view.record,delta,bytes))return false;
+        }
+        return true;
+      }
       // container_of keeps the interior pointer's native type. An access
       // outside that subobject can still name data in its enclosing record,
       // but only through a dominating native view with the exact embedding.

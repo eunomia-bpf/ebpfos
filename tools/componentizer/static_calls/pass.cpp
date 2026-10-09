@@ -558,6 +558,7 @@ struct Analysis {
   Field addressField(Value *address,unsigned depth=0,Instruction *use=nullptr) {
     if(depth>24)return {0,0};
     if(conflictingLocal(address))return {0,0};
+    if(auto field=unionCodeStore(address,use))return *field;
     int64_t offset=0;Value *base=GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout());
     if(auto cpu=currentCpuSource(base,depth)) {
       if(__builtin_add_overflow(offset,cpu->offset,&offset))return {0,0};
@@ -625,6 +626,85 @@ struct Analysis {
       return leafField(native,0);
     }
     return {0,0};
+  }
+  bool unionCodeSlots(unsigned type,int64_t offset,std::map<Field,std::set<unsigned>> &slots,
+                      bool overlay=false,unsigned depth=0) {
+    if(depth>24 || offset<0)return false;
+    type=btf.strip(type);auto *record=btf.type(type);
+    auto extent=record ? btf__resolve_size(btf.data,type) : -1;
+    if(extent<0 || offset>extent || m.getDataLayout().getPointerSize()>uint64_t(extent-offset))return false;
+    if(btf_is_array(record)) {
+      auto *array=btf_array(record);auto bytes=btf__resolve_size(btf.data,array->type);
+      return bytes>0 && unionCodeSlots(array->type,offset%bytes,slots,overlay,depth+1);
+    }
+    if(!btf_is_struct(record) && !btf_is_union(record)) {
+      // A callback array element has no supported nominal record/member
+      // here. Do not ignore it and select another overlapping alternative.
+      auto *proto=btf_is_ptr(record) ? btf.type(btf.strip(record->type)) : nullptr;
+      return !overlay || !proto || !btf_is_func_proto(proto);
+    }
+    overlay |= btf_is_union(record);
+    for(unsigned i=0;i<btf_vlen(record);++i) {
+      auto &member=btf_members(record)[i];
+      if(btf_member_bitfield_size(record,i) || btf_member_bit_offset(record,i)%8)continue;
+      int64_t start=btf_member_bit_offset(record,i)/8;
+      auto bytes=btf__resolve_size(btf.data,member.type);
+      if(bytes<0)return false;
+      if(!bytes || offset<start || offset-start>=bytes)continue;
+      if(m.getDataLayout().getPointerSize()>uint64_t(bytes-(offset-start)))return false;
+      auto *pointer=btf.type(btf.strip(member.type));
+      auto *proto=pointer && btf_is_ptr(pointer) ? btf.type(btf.strip(pointer->type)) : nullptr;
+      if(overlay && offset==start && bytes==m.getDataLayout().getPointerSize() &&
+         proto && btf_is_func_proto(proto))
+        slots[{type,start}].insert(btf.strip(pointer->type));
+      else if(!unionCodeSlots(member.type,offset-start,slots,overlay,depth+1))return false;
+    }
+    return true;
+  }
+  std::optional<Field> unionCodeStore(Value *address,Instruction *use) {
+    // A code-address store can change a union from an ordinary data view
+    // to its callback view. Attribute it to that actual native code slot,
+    // rather than making the unrelated data member code storage everywhere.
+    Value *value=nullptr,*destination=nullptr;
+    if(auto *store=dyn_cast_or_null<StoreInst>(use)) {
+      value=store->getValueOperand();destination=store->getPointerOperand();
+    } else if(auto *store=dyn_cast_or_null<AtomicRMWInst>(use)) {
+      if(store->getOperation()!=AtomicRMWInst::Xchg)return {};
+      value=store->getValOperand();destination=store->getPointerOperand();
+    } else if(auto *store=dyn_cast_or_null<AtomicCmpXchgInst>(use)) {
+      value=store->getNewValOperand();destination=store->getPointerOperand();
+    }
+    if(destination!=address || !value || !address->getType()->isPointerTy() ||
+       address->getType()->getPointerAddressSpace())return {};
+    auto *target=function(value);
+    if(!target)if(auto *cast=dyn_cast<Operator>(value);
+       cast && cast->getOpcode()==Instruction::PtrToInt)target=function(cast->getOperand(0));
+    auto width=m.getDataLayout().getTypeStoreSize(value->getType());
+    if(!target || width.isScalable() || width.getFixedValue()!=m.getDataLayout().getPointerSize())return {};
+    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout());
+    unsigned root=objectType(base);
+    if(!root)return {};
+    // A directly typed callback already supplies its own field identity.
+    auto *pointer=btf.type(btf.strip(atOffset(root,offset)));
+    auto *proto=pointer && btf_is_ptr(pointer) ? btf.type(btf.strip(pointer->type)) : nullptr;
+    if(proto && btf_is_func_proto(proto))return {};
+    std::map<Field,std::set<unsigned>> slots;
+    if(!unionCodeSlots(root,offset,slots))return {};
+    for(auto &view:sourceViews[base]) {
+      int64_t embedding,delta;
+      if(!viewApplies(view,use) || __builtin_sub_overflow(int64_t(0),view.offset,&embedding) ||
+         !embeddedRecord(view.record,root,embedding) ||
+         __builtin_sub_overflow(offset,view.offset,&delta))continue;
+      if(!unionCodeSlots(view.record,delta,slots))return {};
+    }
+    // Select storage before checking the prototype. Multiple alternatives
+    // are ambiguous even if only one happens to fit the stored function.
+    if(slots.size()!=1 || slots.begin()->second.size()!=1)return {};
+    auto field=slots.begin()->first;auto *record=btf.type(field.first);
+    if(!record || !btf_is_struct(record))return {};
+    std::set<std::pair<unsigned,unsigned>> seen;
+    if(!sameType(btf,*slots.begin()->second.begin(),prototype(target),seen))return {};
+    return field;
   }
   bool viewApplies(const SourceView &view,Instruction *use) {
     // The same SSA allocation can be cast differently on separate branches.
