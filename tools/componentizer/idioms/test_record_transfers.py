@@ -12,6 +12,11 @@ struct record { unsigned words[8]; };
 struct pointer_record { void *p; word words[3]; };
 struct padded { unsigned char first; word rest[3]; };
 struct owned { word first __attribute__((btf_decl_tag("owner"))); word rest[3]; };
+union mixed { void *pointer; word bits; };
+struct mixed_record { union mixed value; word state; };
+struct other_layout { word words[4]; };
+struct type_owned { char __attribute__((btf_type_tag("owner"))) *pointer; word state; };
+struct const_member { const word state; void *pointer; };
 void copy(struct record *p,const struct record *q) { __builtin_memcpy(p,q,sizeof(*p)); }
 void conditional(struct record *p,const struct record *q,unsigned n) { if(n)__builtin_memcpy(p,q,sizeof(*p)); }
 void portion(struct record *p,const struct record *q) { __builtin_memcpy(&p->words[2],&q->words[1],16); }
@@ -20,6 +25,13 @@ void overlap_down(struct record *p) { __builtin_memmove(p,&p->words[2],24); }
 void copy_then_write(struct record *p,struct record *q) { __builtin_memcpy(p,q,32); q->words[0]=1; }
 void dynamic(struct record *p,const struct record *q,word n) { __builtin_memcpy(p,q,n); }
 void pointer_bits(struct pointer_record *p,const struct pointer_record *q) { __builtin_memcpy(p,q,sizeof(*p)); }
+void union_bits(struct mixed_record *p,const struct mixed_record *q) { __builtin_memcpy(p,q,sizeof(*p)); }
+void move_bits(struct pointer_record *p,const struct pointer_record *q) { __builtin_memmove(p,q,sizeof(*p)); }
+void partial_pointer_bits(struct pointer_record *p,const struct pointer_record *q) { __builtin_memcpy(p,q,16); }
+void union_portion(struct mixed_record *p,const struct mixed_record *q) { __builtin_memcpy(p,q,8); }
+void mismatched_bits(struct pointer_record *p,const struct other_layout *q) { __builtin_memcpy(p,q,sizeof(*p)); }
+void owned_pointer_bits(struct type_owned *p,const struct type_owned *q) { __builtin_memcpy(p,q,sizeof(*p)); }
+void immutable_member_bits(struct const_member *p,const struct const_member *q) { __builtin_memcpy(p,q,sizeof(*p)); }
 void pointer_source(struct pointer_record *p) { __builtin_memmove(p->words,&p->p,sizeof(p->p)); }
 void padding(struct padded *p,const struct padded *q) { __builtin_memcpy(p,q,sizeof(*p)); }
 void padding_source(struct padded *p) { __builtin_memmove(p->rest,(char *)p+1,4); }
@@ -60,8 +72,10 @@ def main():
             a.out/(name+'-memory.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('copy','conditional','portion','overlap_up','overlap_down','copy_then_write','padding','padding_source')
-    excluded=('dynamic','pointer_bits','pointer_source','owned_fields','const_fields','outside','nullable','empty')
+    accepted=('copy','conditional','portion','overlap_up','overlap_down','copy_then_write','padding','padding_source',
+        'pointer_bits','union_bits','move_bits')
+    excluded=('dynamic','pointer_source','owned_fields','const_fields','outside','nullable','empty',
+        'partial_pointer_bits','union_portion','mismatched_bits','owned_pointer_bits','immutable_member_bits')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
     for name in ('copy','conditional','portion','padding'):

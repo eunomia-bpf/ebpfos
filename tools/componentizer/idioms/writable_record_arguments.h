@@ -7,6 +7,7 @@
 #include "joined_writer_offsets.h"
 #include "writer_pointer_slots.h"
 #include "literal_pointer_storage.h"
+#include "record_representation_transfers.h"
 #include "required_writer_declarations.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Operator.h"
@@ -192,7 +193,18 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         if(!bytes)return false;
         if(!scalarInterval(range,bytes)) {
           if(range.low!=range.high)return false;
+          // Exact same-layout, complete unowned records can preserve opaque
+          // pointer/union representations. This grants no copied reference or
+          // pointee access; source bounds remain an independent stock check.
+          if(transfer && completeRecordRepresentationTransfer(*transfer)) {
+            writes|=write;continue;
+          }
           auto *fill=dyn_cast<MemSetInst>(memory);
+          // Whole-object zero initialization is also representation-only on
+          // this integral 64-bit pointer target. It consumes no reference.
+          if(fill && completeRecordRepresentationClear(*fill)) {
+            writes|=write;continue;
+          }
           auto *constant=fill ? dyn_cast<ConstantInt>(fill->getValue()) : nullptr;
           bool zero=constant && constant->isZero();
           uint64_t pointerBytes=layout.getPointerSize(0);

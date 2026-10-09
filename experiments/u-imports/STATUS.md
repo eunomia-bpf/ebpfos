@@ -40,6 +40,19 @@
 
 | Closed pointer arguments supply opaque address bits to complete mutable unowned output slots | **19 additional whole-image writer interfaces**, including printk buffer, device, allocator, trace and scheduling initialization; zero losses | `cdev_set_parent`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs, zero mismatches**, including NULL and source-object identity; executable bytes unchanged |
 
+| Complete unowned same-layout record copies and zero initialization retain bounded byte representations | **Four additional whole-image writer interfaces**, including core `copy_irq_alloc_info` and `init_irq_alloc_info`; zero losses | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all 72 destination bytes, zero mismatches**; NULL clear and non-NULL copy; executable bytes unchanged |
+
+- Representation-transfer raw: `results/u-writer-guards-20261008.tar.gz`; summary:
+  `results/u-writer-guards-20261008/summary.json`. Transfer **11 contracts/12
+  exclusions**, clear **eight/14**, and seven compiled-caller controls pass.
+  Original source tags must establish mutability even when image BTF omits them;
+  ownership, const, partial and mismatched-layout cases stay excluded. The same
+  object (`4d914e092d22…`) passes canonical stock admission (558 instructions,
+  limit 1,000,000); NET=n test-run returns `-524`, while the existing NET=y
+  stock-checker image executes it. Private representation bits confer no
+  pointee access or ownership transfer. Latest full WK **13,758 / 2,347 / 2,194**
+  predates this rule; its successor is still preparing loads.
+
 - Argument-bits raw: `results/u-storage-shapes-20261008.tar.gz`; summary:
   `results/u-storage-shapes-20261008/summary.json`. Four contracts/seventeen
   exclusions and two atomic exclusions pass; ownership declaration/type tags,

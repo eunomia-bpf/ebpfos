@@ -16,6 +16,7 @@ struct owned { void *pointer __attribute__((btf_decl_tag("owner"))); word state;
 struct constant_slot { void *const pointer; word state; };
 union mixed { void *pointer; word bits; };
 struct union_record { union mixed value; word state; };
+struct type_owned { char __attribute__((btf_type_tag("owner"))) *pointer; word state; };
 void clear(struct record *p) { __builtin_memset(p,0,sizeof(*p)); }
 void conditional(struct record *p,unsigned n) { if(n)__builtin_memset(p,0,sizeof(*p)); }
 void slot_array(struct slots *p) { __builtin_memset(p,0,sizeof(*p)); }
@@ -32,6 +33,8 @@ void const_fields(const struct record *p) { __builtin_memset((void *)p,0,sizeof(
 void const_slot(struct constant_slot *p) { __builtin_memset(p,0,sizeof(*p)); }
 void const_null(struct constant_slot *p) { *(void **)p=0; }
 void pointer_union(struct union_record *p) { __builtin_memset(p,0,sizeof(*p)); }
+void union_part(struct union_record *p) { __builtin_memset(p,0,8); }
+void type_owned_clear(struct type_owned *p) { __builtin_memset(p,0,sizeof(*p)); }
 void pointer_copy(struct record *p,const struct record *q) { __builtin_memcpy(p,q,sizeof(*p)); }
 void outside(struct record *p) { __builtin_memset(&p->state,0,16); }
 void nullable(struct record *p) { if(p)__builtin_memset(p,0,sizeof(*p)); }
@@ -74,9 +77,9 @@ def main():
             a.out/(name+'-memory.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('clear','conditional','slot_array','nested_clear','pointer_portion','padding')
+    accepted=('clear','conditional','slot_array','nested_clear','pointer_portion','padding','pointer_union','pointer_copy')
     excluded=('nonzero','dynamic','partial','crossed','owned_fields','tagged_null','const_fields',
-              'const_slot','const_null','pointer_union','pointer_copy','outside','nullable','empty')
+              'const_slot','const_null','union_part','type_owned_clear','outside','nullable','empty')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
     before=sections((a.out/'source.o').read_bytes())[1]

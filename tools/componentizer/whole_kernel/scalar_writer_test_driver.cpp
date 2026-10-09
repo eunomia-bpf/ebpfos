@@ -11,6 +11,7 @@
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/SourceMgr.h"
@@ -180,6 +181,11 @@ static std::optional<WriterView> writerView(Argument &argument) {
     visited.push_back(offset);
     for(User *user:value->users()) {
       if(isa<DbgVariableIntrinsic>(user))continue;
+      if(auto *compare=dyn_cast<ICmpInst>(user)) {
+        if(value!=&argument || offset || !compare->isEquality() ||
+            !isa<ConstantPointerNull>(compare->getOperand(compare->getOperand(0)==value ? 1 : 0)))return std::nullopt;
+        continue;
+      }
       if(isa<PHINode>(user) || isa<SelectInst>(user)) {
         auto join=writer_diagnostic::fixedAddresses(cast<Value>(user));
         if(!join)return std::nullopt;
@@ -427,7 +433,21 @@ int main(int argc,char **argv) {
           auto *store=dyn_cast<StoreInst>(user);
           return store && store->getValueOperand()==&arg;
         });
-    if(nullableBits) {
+    // A read-only source object may be optional when every original transfer
+    // is dominated by its non-null branch. Exercise that branch and NULL;
+    // parameter promises alone are not evidence for a NULL test domain.
+    DominatorTree dominators(*root);
+    bool optionalSource=view.writes.empty() && !arg.hasNonNullAttr() &&
+        !arg.getDereferenceableBytes() && llvm::all_of(arg.users(),[&](User *user) {
+          if(isa<DbgVariableIntrinsic>(user))return true;
+          if(auto *compare=dyn_cast<ICmpInst>(user))
+            return compare->isEquality() && isa<ConstantPointerNull>(
+                compare->getOperand(compare->getOperand(0)==&arg ? 1 : 0));
+          auto *copy=dyn_cast<MemTransferInst>(user);
+          return copy && copy->getSource()==&arg && copy->getDest()!=&arg &&
+              isKnownNonZero(&arg,source->getDataLayout(),0,nullptr,copy,&dominators,false);
+        });
+    if(nullableBits || optionalSource) {
       auto *slot=b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,arg.getArgNo()%5);
       auto *word=b.CreateAlignedLoad(b.getInt64Ty(),slot,Align(8));
       args.push_back(b.CreateSelect(b.CreateICmpEQ(word,b.getInt64(0)),

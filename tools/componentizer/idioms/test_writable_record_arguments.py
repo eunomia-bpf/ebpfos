@@ -83,10 +83,10 @@ def main():
   run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
  tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
- accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','pointer_read','pointer_null_test','pointer_comparison','pointer_clear','pointer_word_clear','forwarded','bitfield_writer','bounded_record','bounded_atomic','guarded_record')
+ accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','pointer_read','pointer_null_test','pointer_comparison','pointer_clear','pointer_word_clear','pointer_word_nonzero','pointer_write','forwarded','bitfield_writer','bounded_record','bounded_atomic','guarded_record')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  assert (functions['crossed_fields'],'arg:nonnull',0) in tags
- excluded=('nullable','escape','pointer_write','union_writer','outside','unknown_call','tagged','hidden_pointer','hidden_float','pointer_dereference_write','pointer_roundtrip_write','pointer_escape','pointer_partial_clear','pointer_word_nonzero','pointer_union_clear','forward_nullable','forward_escape','forward_offset','forward_tagged','forward_incompatible','bounded_pointer_overlap','unbounded_record','negative_record','bounded_gapped')
+ excluded=('nullable','escape','union_writer','outside','unknown_call','tagged','hidden_pointer','hidden_float','pointer_dereference_write','pointer_roundtrip_write','pointer_escape','pointer_partial_clear','pointer_union_clear','forward_nullable','forward_escape','forward_offset','forward_tagged','forward_incompatible','bounded_pointer_overlap','unbounded_record','negative_record','bounded_gapped')
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  assert (functions['tagged'],'arg:untrusted',0) in tags
  before=sections((a.out/'source.o').read_bytes())[1]
@@ -105,7 +105,7 @@ def main():
  run('source-layout-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'source-layout.bc','-o',a.out/'source-layout.o'])
  source_types=btf_types(a.out/'source-layout.o');source_functions={t['name']:i for i,t in source_types.items() if t['kind']==12}
  source_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in source_types.values() if t['kind']==17}
- source_accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','forwarded','other_layout','bitfield_writer','pointer_read','pointer_null_test','pointer_comparison','pointer_clear','pointer_word_clear','bounded_record','bounded_atomic','guarded_record')
+ source_accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','forwarded','other_layout','bitfield_writer','pointer_read','pointer_null_test','pointer_comparison','pointer_clear','pointer_word_clear','pointer_word_nonzero','pointer_write','bounded_record','bounded_atomic','guarded_record')
  for name in source_accepted:assert (source_functions[name],'arg:nonnull',0) in source_tags,name
  assert (source_functions['crossed_fields'],'arg:nonnull',0) in source_tags
  for name in (*excluded,'const_record','owned_writer','annotated_member'):

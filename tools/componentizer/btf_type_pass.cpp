@@ -1042,6 +1042,9 @@ static unsigned memoryPointeeABI(Function &function,
       unsigned index=argument.getArgNo()+1;
       if (!argument.getType()->isPointerTy() ||
           argument.getType()->getPointerAddressSpace()!=0)continue;
+      // Complete representation readers need their original byte extent in
+      // the stock memory prototype; erasing it to void would lose that bound.
+      if(ebpfos::recordRepresentationReader(argument))continue;
       auto *source=dyn_cast_or_null<DIType>(signature[index]);
       auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(source));
       if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
@@ -1177,15 +1180,19 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
     // Analyze the original source descriptions before annotating any callee.
     // Otherwise module order could turn a newly emitted callee contract into
     // an apparent source annotation and suppress its caller's closed graph.
-    SmallPtrSet<Argument *,32> scalarWriters,sourceRecordWriters;
+    SmallPtrSet<Argument *,32> scalarWriters,sourceRecordWriters,representationReaders;
     for(Function &function:module) {
       if(function.isDeclaration() || function.hasLocalLinkage())continue;
       for(Argument &argument:function.args()) {
         auto *source=ebpfos::scalarArgumentSource(argument);
         if(ebpfos::writableScalarArgument(argument,source))scalarWriters.insert(&argument);
         if(ebpfos::writableSourceRecordArgument(argument,source))sourceRecordWriters.insert(&argument);
+        if(ebpfos::recordRepresentationReader(argument))representationReaders.insert(&argument);
       }
     }
+    for(Argument *reader:representationReaders)
+      reader->addAttr(Attribute::get(context,"ebpfos.record.representation.reader.extent",
+          std::to_string(ebpfos::representationRecord(reader,true)->getSizeInBits()/8)));
     auto uniqueRecord=[&](unsigned id) {
       std::string name=types.image.name(id);
       auto essential=[](StringRef name) {return name.split("___").first;};
@@ -1274,7 +1281,9 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
           auto *pointer=types.image.type(types.image.strip(btf_params(proto)[index-1].type, false));
           auto *record=pointer && btf_is_ptr(pointer) ?
               types.image.type(types.image.strip(pointer->type, false)) : nullptr;
-          if (record && btf_is_struct(record) &&
+          // Image BTF may omit source type tags. It cannot override the
+          // original closed mutable-field proof or grant ownership writes.
+          if (record && btf_is_struct(record) && sourceRecordWriters.contains(function.getArg(index-1)) &&
               ebpfos::boundedRecordWriter(*function.getArg(index-1), types.image, pointer->type)) {
             writableRecord=true;
           }
@@ -1284,6 +1293,13 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         // and instructions when the native graph is unavailable or differs.
         if(!writableRecord && variable->getType()==source && variable->getAnnotations().empty())
           writableRecord=sourceRecordWriters.contains(function.getArg(index-1));
+        // Full unowned representation reads use stock generic nullable memory
+        // with the complete source extent. No native field interpretation or
+        // writable producer promise is needed; guards and accesses stay intact.
+        if(variable->getType()==source && variable->getAnnotations().empty() &&
+            representationReaders.contains(function.getArg(index-1))) {
+          retained.push_back(node);continue;
+        }
         // LLVM nonnull is a producer contract, including the whole-image
         // all-callsite inference for private interfaces. Carry it to stock
         // generic memory arguments only when their source extent is complete.
