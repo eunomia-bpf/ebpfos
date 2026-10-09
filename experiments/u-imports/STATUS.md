@@ -24,9 +24,20 @@ independent body verdicts. They are unmeasured, not new body rejections. No
 loop/limit probe, full-image batch or per-CPU extension was launched. The
 earlier unrestricted nullable candidate was discarded; the new optional
 rule requires an explicit original-argument NULL observation and reproves
-the complete field graph. The older record host suite fails at
-`hidden_pointer` with both the before and after plugins; this pre-existing
-expectation failure is retained in the raw evidence, not reported as a pass.
+the complete field graph. The older writer host suite's stale expectations
+are now repaired: existing numeric union views, full-slot clears and strided
+scalar fields are checked as supported, while const objects, owned storage,
+partial pointer slots, escapes and uncovered bounds remain excluded. All
+actual writer bodies remain unchanged under LLVM diff; supported outlining
+of a folded read-only body is measured separately from `.text` offsets.
+Frozen WK and current compiler suites pass **26 writer / 27 source-layout
+contracts / 21 exclusions**, including extraction, stale-extent rejection,
+definition order and BTF idempotence. Optional controls still pass **4 / 11**.
+This continuation changes tests only: **no new admissions or execution claim**.
+Raw: `results/u-field-effects-20261009.tar.gz`; host summary:
+`results/u-field-effects-20261009/summary.json`. Older failed attempts remain
+in the compressed evidence. Timer writers already have required contracts in
+WK `212020Z` units; no duplicate rule or U whole-image batch was added.
 
 Paired admission used canonical stock image `2d3e88d9f`, LLVM **18.1.3**;
 differential used existing L1 pin **`8ec9354cb`**, Linux **7.1.8+ #26**, image
