@@ -20,8 +20,9 @@ using namespace llvm;
 namespace {
 struct FiniteEffectCleanup : PassInfoMixin<FiniteEffectCleanup> {
   PreservedAnalyses run(Function &function, FunctionAnalysisManager &analyses) {
-    auto preserved = ebpfos::FiniteEffectLoops().run(function, analyses);
-    if (preserved.areAllPreserved()) return preserved;
+    ebpfos::FiniteEffectLoops effects;
+    auto preserved = effects.run(function, analyses);
+    if (!effects.unrolled) return preserved;
     analyses.invalidate(function, preserved);
     // Only simplify effects we actually exposed. Running InstCombine on
     // unrelated functions after late zero-count lowering recreates ctpop
@@ -126,8 +127,10 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"constant-loop-counts",LLVM_VERSION_STRING,[](PassBuilder &builder) {
     builder.registerPipelineParsingCallback([](StringRef name,FunctionPassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
       if (name=="ebpfos-finite-effect-loops") {
-        passes.addPass(LoopSimplifyPass());
-        passes.addPass(LCSSAPass());
+        // Late source-field proofs also consume pointer SSA. Canonicalizing
+        // every unrelated loop into LCSSA can introduce pointer PHIs that
+        // invalidate those proofs even when no effect loop is unrolled.
+        // The effect pass canonicalizes only an exact, selected loop.
         passes.addPass(FiniteEffectCleanup());
         return true;
       }

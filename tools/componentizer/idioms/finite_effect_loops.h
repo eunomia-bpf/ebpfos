@@ -10,12 +10,16 @@
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/Transforms/Utils/UnrollLoop.h"
+#include "llvm/Transforms/Utils/LoopUtils.h"
+#include "llvm/Transforms/Utils/LoopSimplify.h"
 
 namespace ebpfos {
 struct FiniteEffectLoops : llvm::PassInfoMixin<FiniteEffectLoops> {
+  bool unrolled=false;
   llvm::PreservedAnalyses run(llvm::Function &function,
                               llvm::FunctionAnalysisManager &analyses) {
     using namespace llvm;
+    unrolled=false;
     auto &loops = analyses.getResult<LoopAnalysis>(function);
     auto &evolution = analyses.getResult<ScalarEvolutionAnalysis>(function);
     auto &dominators = analyses.getResult<DominatorTreeAnalysis>(function);
@@ -27,7 +31,7 @@ struct FiniteEffectLoops : llvm::PassInfoMixin<FiniteEffectLoops> {
     for (Loop *loop : loops.getLoopsInPreorder()) {
       // Single exiting latch and an exact backedge count: no guessed bound,
       // runtime remainder, early-exit peeling, or nested-loop duplication.
-      if (!loop->getSubLoops().empty() || !loop->isLoopSimplifyForm() ||
+      if (!loop->getSubLoops().empty() ||
           loop->getExitingBlock() != loop->getLoopLatch()) continue;
       auto *count = dyn_cast<SCEVConstant>(evolution.getBackedgeTakenCount(loop));
       if (!count || count->getAPInt().getActiveBits() > 4) continue;
@@ -50,11 +54,19 @@ struct FiniteEffectLoops : llvm::PassInfoMixin<FiniteEffectLoops> {
     }
     bool changed = false;
     for (auto plan : plans) {
+      // Canonicalize only a loop with an established exact effect plan. A
+      // whole-function LoopSimplify/LCSSA run changed unrelated pointer SSA
+      // and broke the late source-field writer proof in rcu_segcblist_advance.
+      changed |= simplifyLoop(plan.loop,&dominators,&loops,&evolution,
+                              &assumptions,nullptr,false);
+      if(!plan.loop->isLoopSimplifyForm())continue;
+      changed |= formLCSSARecursively(*plan.loop, dominators, &loops, &evolution);
       auto result = UnrollLoop(plan.loop,
           {plan.trips, true, false, false, false, false}, &loops, &evolution,
           &dominators, &assumptions, &target, &remarks, true);
       if (result != LoopUnrollResult::Unmodified) {
         changed = true;
+        unrolled = true;
         errs() << "finite_effect_loop " << function.getName()
                << " trips=" << plan.trips << '\n';
       }

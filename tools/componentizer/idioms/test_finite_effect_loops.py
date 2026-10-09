@@ -45,6 +45,28 @@ entry:
                 '-passes=function(ebpfos-finite-effect-loops),verify', work/'untouched.ll',
                 '-o', work/'untouched.bc'], check=True)
             subprocess.run(['llvm-diff-18', work/'untouched.ll', work/'untouched.bc'], check=True)
+            # An unselected loop can still need pointer LCSSA. Adding
+            # those PHIs without unrolling it broke the RCU writer's closed
+            # field/read proof. Preserve such bodies exactly, not just scans
+            # without a loop.
+            (work/'pointer-loop.ll').write_text('''define ptr @pointer_loop(ptr %p, i64 %n) {
+entry:
+  br label %loop
+loop:
+  %i = phi i64 [0, %entry], [%next, %loop]
+  %slot = getelementptr ptr, ptr %p, i64 %i
+  %value = load ptr, ptr %slot
+  %next = add i64 %i, 1
+  %again = icmp ult i64 %next, %n
+  br i1 %again, label %loop, label %exit
+exit:
+  ret ptr %value
+}
+''')
+            subprocess.run(['opt-18', '-load-pass-plugin='+str(work/'pass.so'),
+                '-passes=function(ebpfos-finite-effect-loops),verify', work/'pointer-loop.ll',
+                '-o', work/'pointer-loop.bc'], check=True)
+            subprocess.run(['llvm-diff-18', work/'pointer-loop.ll', work/'pointer-loop.bc'], check=True)
             libraries = []
             for name in ('original', 'lowered'):
                 subprocess.run(['clang-18', '-shared', '-fPIC', '-O0', work/(name+'.bc'),
