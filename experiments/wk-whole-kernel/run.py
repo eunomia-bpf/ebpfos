@@ -270,7 +270,7 @@ def reachable(root, graph):
     return seen, external, indirect
 
 
-def assemble_all(build, run, prepared, inventory, rows, jobs):
+def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retry_resources=True):
     graph = {r['function']: r for r in inventory}; ids = {r['function']: int(r['id']) for r in inventory}
     out = build/'loads'; out.mkdir(exist_ok=True)
     def assemble(index):
@@ -324,10 +324,38 @@ def assemble_all(build, run, prepared, inventory, rows, jobs):
             else: row.update(verification='link_failure', verifier_class='linked_'+stage, verifier_message=message(text))
         shutil.rmtree(folder)
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        for count, f in enumerate(as_completed([pool.submit(assemble, i) for i in rows]), 1):
+        for count, f in enumerate(as_completed([pool.submit(assemble, i) for i in (rows if indices is None else indices)]), 1):
             f.result()
             if count % 100 == 0: print(f'load preparation {count}/{len(rows)}', flush=True)
+    if retry_resources:
+        failed = preparation_resource_failures(run, rows)
+        if failed: retry_preparations(build, run, prepared, inventory, rows, failed)
     return [i for i, r in rows.items() if r['verification'] == 'ready']
+
+
+def preparation_resource_failures(run, rows):
+    """Find killed or timed-out preparations; compiler diagnostics stay final."""
+    failed = {}
+    for index, row in rows.items():
+        if row['verification'] != 'link_failure': continue
+        for path in (run/'link'/str(index)).glob('*.gz'):
+            with gzip.open(path, 'rt') as stream: command = json.loads(stream.readline())
+            if command['rc'] in {-9, 124}:
+                failed[index] = dict(stage=path.stem, rc=command['rc'])
+                break
+    return failed
+
+
+def retry_preparations(build, run, prepared, inventory, rows, failed):
+    """Retry host execution failures once, preserving the original gzip logs."""
+    archive = run/'preparation-retries'/datetime.now(timezone.utc).strftime('%H%M%S%f')
+    archive.mkdir(parents=True)
+    for index in failed:
+        shutil.move(str(run/'link'/str(index)), str(archive/str(index)))
+        rows[index].update(verification='pending', verifier_class=None, verifier_message='')
+    packed(archive/'failures.json.gz', json.dumps(failed).encode())
+    print(f'retry {len(failed)} killed/timed-out preparations with the saved compiler', flush=True)
+    assemble_all(build, run, prepared, inventory, rows, 1, indices=list(failed), retry_resources=False)
 
 
 def guest(build, run, indices, number, cpus):

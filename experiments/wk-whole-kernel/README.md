@@ -15,6 +15,9 @@ Load preparation also defaults to `--jobs`; `--load-jobs N` sets its worker
 count separately. Resuming with an
 unchanged measurement driver reuses completed compressed load objects and
 recorded preparation failures. A changed driver rebuilds those objects.
+Killed or timed-out preparation processes retry once after the parallel workers
+join, with the same compiler and timeout. Original gzip logs remain under
+`preparation-retries/`; compiler diagnostic failures are not retried.
 Resumes keep the original lowering pass list, recovered from saved compiler
 commands for older runs. Preparations made with later pass wiring are archived
 and retried with the original binaries and recipe; new rules enter the next

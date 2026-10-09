@@ -221,6 +221,26 @@ class Results(unittest.TestCase):
             self.assertFalse(damaged.exists())
             self.assertEqual(row['verification'],'pending')
 
+    def test_preparation_retry_preserves_killed_logs_and_keeps_compiler_failures(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp); rows={}
+            for index,rc,text in [(1,-9,''),(2,124,'BATCH_TIMEOUT'),(3,1,'LLVM ERROR: nonnull memory ABI')]:
+                logs=folder/'link'/str(index); logs.mkdir(parents=True)
+                with gzip.open(logs/'source.gz','wt') as stream:
+                    stream.write(json.dumps(dict(rc=rc))+'\n'+text)
+                rows[index]=dict(id=index,verification='link_failure',verifier_message=text)
+            failed=run.preparation_resource_failures(folder,rows)
+            self.assertEqual(set(failed),{1,2})
+            original=(folder/'link/1/source.gz').read_bytes()
+            with patch.object(run,'assemble_all') as retry, redirect_stdout(io.StringIO()):
+                run.retry_preparations(folder,folder,folder/'prepared.bc',[],rows,failed)
+            retry.assert_called_once_with(folder,folder,folder/'prepared.bc',[],rows,1,
+                                          indices=[1,2],retry_resources=False)
+            self.assertEqual(rows[1]['verification'],'pending')
+            self.assertEqual(rows[3]['verification'],'link_failure')
+            self.assertEqual(next((folder/'preparation-retries').glob('*/1/source.gz')).read_bytes(),original)
+            self.assertTrue((folder/'link/3/source.gz').exists())
+
     def test_watch_survives_preparation_failure_and_reloads_changed_compiler(self):
         class Reload(Exception): pass
         with patch('sys.argv',['run.py','--watch','--jobs','1']), \
