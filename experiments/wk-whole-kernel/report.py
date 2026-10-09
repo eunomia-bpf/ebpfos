@@ -152,7 +152,8 @@ def owner(cause, candidates):
     if 'unimplemented opcode' in cause or 'unsupported LLVM opcode' in cause: return 'U'
     if category in {'pointer_provenance','memory_bounds','offset_bounds','btf_prototype','btf_metadata','global_linkage','btf_failure','elf_section'}: return 'V'
     if category in {'unresolved_symbol','unresolved_indirect_call','uncompiled_callee','unavailable_body','call_structure','dependency binding unresolved'}: return 'SC'
-    if 'typed CPU/context storage' in cause: return 'U'
+    # This is an assembly-lowering requirement; U supplies effect semantics.
+    if 'typed CPU/context storage' in cause: return 'P'
     if re.search(r'CTTZ|CTLZ|CTPOP', cause, re.I): return 'U'
     if 'abi' in cause.lower(): return 'V'
     if any(s in cause for s in ['assembly', 'inline asm', 'inline assembly', 'Cannot select', 'instruction']): return 'P'
