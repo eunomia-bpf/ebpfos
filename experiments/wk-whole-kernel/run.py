@@ -381,13 +381,25 @@ while :; do /bin/busybox sleep 1; done
     results = {}
     with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
         contents = {m.name.removeprefix('./'): archive.extractfile(m).read() for m in archive if m.isfile()}
-        for index in indices:
-            raw = contents[f'{index}.verifier'].decode(errors='replace')
-            libbpf = contents[f'{index}.libbpf'].decode(errors='replace')
-            row = json.loads(contents[f'{index}.json'])
-            row.update(verifier_log=raw, libbpf_log=libbpf)
-            results[index] = row
+        results = completed_load_records(contents, indices)
+    missing = sorted(set(indices)-results.keys())
+    if missing:
+        packed(run/'kvm'/f'{number}.missing.json.gz', json.dumps(dict(
+            missing_ids=missing, reason='loader produced no complete measurement record')).encode())
     shutil.rmtree(folder)
+    return results
+
+
+def completed_load_records(contents, indices):
+    """A killed loader can leave only its libbpf output; keep other records."""
+    results = {}
+    for index in indices:
+        if not all(f'{index}.{kind}' in contents for kind in ['json','verifier','libbpf']): continue
+        try: row = json.loads(contents[f'{index}.json'])
+        except json.JSONDecodeError: continue
+        row.update(verifier_log=contents[f'{index}.verifier'].decode(errors='replace'),
+                   libbpf_log=contents[f'{index}.libbpf'].decode(errors='replace'))
+        results[index] = row
     return results
 
 
@@ -405,15 +417,25 @@ def decode_results(text):
 
 
 def verify_all(build, run, indices, rows, jobs, batch_size):
-    batches = [indices[i:i+batch_size] for i in range(0, len(indices), batch_size)]
-    guests = min(4, jobs); cpus = max(1, jobs//guests)
-    with ThreadPoolExecutor(max_workers=guests) as pool:
-        futures = [pool.submit(guest, build, run, b, n, cpus) for n, b in enumerate(batches)]
-        for f in as_completed(futures):
-            for index, measured in f.result().items():
-                raw = measured.pop('verifier_log'); libbpf = measured.pop('libbpf_log')
-                apply_verdict(rows[index], measured, raw, libbpf)
-            print(f'KVM batch complete; admitted {sum(r["admitted"] for r in rows.values())}', flush=True)
+    pending = list(indices)
+    for attempt in range(2):
+        size = batch_size if not attempt else 1
+        batches = [pending[i:i+size] for i in range(0, len(pending), size)]
+        guests = min(4, jobs); cpus = max(1, jobs//guests) if not attempt else 1
+        completed = set()
+        with ThreadPoolExecutor(max_workers=guests) as pool:
+            futures = [pool.submit(guest, build, run, b,
+                n if not attempt else f'retry-{attempt}-{n}', cpus) for n, b in enumerate(batches)]
+            for f in as_completed(futures):
+                for index, measured in f.result().items():
+                    raw = measured.pop('verifier_log'); libbpf = measured.pop('libbpf_log')
+                    apply_verdict(rows[index], measured, raw, libbpf)
+                    completed.add(index)
+                print(f'KVM batch complete; admitted {sum(r["admitted"] for r in rows.values())}', flush=True)
+        pending = [index for index in pending if index not in completed]
+        if not pending: return
+        if not attempt: print(f'retry {len(pending)} loaders missing records in individual guests', flush=True)
+    raise RuntimeError(f'loaders still missing records after individual guest retry: {pending}')
 
 
 def global_root_verified(raw, name):
@@ -706,7 +728,7 @@ def resume_loads(args):
 
 
 def resume_verification(args):
-    """Recover complete KVM records and retry only transport-lost loads."""
+    """Recover complete KVM records and retry only loads missing records."""
     run = args.resume_verification.resolve()
     build = ROOT/'.build/wk-whole-kernel'/run.name.removeprefix('wk-')
     with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
@@ -747,16 +769,14 @@ def resume_verification(args):
                 contents = {m.name.removeprefix('./'):saved.extractfile(m).read() for m in saved if m.isfile()}
         except (ValueError,tarfile.TarError,EOFError,OSError): continue
         identifiers = {int(name.removesuffix('.json')) for name in contents if name.endswith('.json')}
-        if not identifiers-recovered: continue
-        if any(f'{i}.{kind}' not in contents for i in identifiers for kind in ['verifier','libbpf']): continue
+        measured_records = completed_load_records(contents, identifiers-recovered)
+        if not measured_records: continue
         destination = run/'kvm'/f'recovered-{number}.tar.gz'; destination.write_bytes(data)
-        for index in identifiers-recovered:
-            measured = json.loads(contents[f'{index}.json'])
-            apply_verdict(rows[index],measured,contents[f'{index}.verifier'].decode(errors='replace'),
-                          contents[f'{index}.libbpf'].decode(errors='replace'))
+        for index, measured in measured_records.items():
+            apply_verdict(rows[index],measured,measured.pop('verifier_log'),measured.pop('libbpf_log'))
             recovered.add(index)
     remaining = [i for i,r in rows.items() if r['verification']=='ready' and i not in recovered]
-    print(f'recovered {len(recovered)} real KVM records; retry {len(remaining)} transport-lost loads',flush=True)
+    print(f'recovered {len(recovered)} real KVM records; retry {len(remaining)} loads missing records',flush=True)
     verify_all(build,run,remaining,rows,args.jobs,args.batch_size)
     original_names = {o['function'] for o in original}
     final = [r for r in rows.values() if r['function'] in original_names]
@@ -764,6 +784,9 @@ def resume_verification(args):
     from report import publish
     publish(run,final,inventory,args.limit,auxiliary)
     if not args.limit and (args.watch or args.publish): publish_status(run)
+    if not args.limit:
+        from retention import prune
+        for path in prune(ROOT/'results'): print(f'removed completed batch artifact {path}',flush=True)
     print(f'complete {run}',flush=True); shutil.rmtree(build)
     return identity['source_key']
 

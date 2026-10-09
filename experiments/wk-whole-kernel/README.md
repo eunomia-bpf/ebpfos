@@ -116,7 +116,14 @@ repair as well as owner compiler changes.
 The guest leaves shutdown to the host after sending `WK_COMPLETE`. Canonical
 poweroff could interleave printk into the archive or halt before queued serial
 bytes drained. `--resume-verification results/wk-<UTC>` preserves interrupted
-streams, recovers complete archives and repeats only transport-lost loads.
+streams, recovers complete records and repeats only loads missing records.
+Three bitmap loaders were killed before writing their result in the canonical
+whole-image run. Complete records in those guest archives remain usable;
+missing records are retried individually in one-CPU guests with the same
+image, real compiled bodies and stock verifier limits. Original partial
+archives and loader output remain compressed. A missing result never becomes
+a verifier rejection or an admission. Verification recovery also applies
+completed-run cleanup and retention.
 The five KVM controls also pass with this transport and state repair
 (`results/wk-transport-state-controls-20261008/`).
 

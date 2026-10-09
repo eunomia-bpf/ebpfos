@@ -22,6 +22,40 @@ from report import compiler_cause, dependency_rank, compiled_binding_rank, previ
 
 
 class Results(unittest.TestCase):
+    def test_killed_loader_does_not_discard_other_stock_records(self):
+        contents = {'1.json':b'{"rc":0}', '1.verifier':b'actual named success',
+                    '1.libbpf':b'actual loader output', '2.libbpf':b'Killed\n',
+                    '3.json':b'{"rc":0}', '3.libbpf':b'Killed\n'}
+        records = run.completed_load_records(contents,[1,2,3])
+        self.assertEqual(set(records),{1})
+        self.assertEqual(records[1]['verifier_log'],'actual named success')
+        self.assertEqual(contents['2.libbpf'],b'Killed\n')
+
+    def test_missing_loader_is_retried_alone_without_repeating_completed_body(self):
+        rows = {i:dict(id=i,function=name,compiled=True,admitted=False,verification='ready')
+                for i,name in [(1,'one'),(2,'two')]}
+        def measured(name):
+            return dict(rc=0,errno=0,stage='load',load_instructions=2,global_functions=1,
+                verifier_log=f"Validating {name}() func#1...\nFunc#1 ('{name}') is safe for any args that match its prototype\n",
+                libbpf_log='')
+        calls=[]
+        def partial_guest(build,folder,indices,number,cpus):
+            calls.append((list(indices),number,cpus))
+            return {1:measured('one')} if len(calls)==1 else {2:measured('two')}
+        with patch('run.guest',side_effect=partial_guest), redirect_stdout(io.StringIO()):
+            run.verify_all(None,None,[1,2],rows,16,128)
+        self.assertEqual(calls,[([1,2],0,4),([2],'retry-1-0',1)])
+        self.assertTrue(all(row['admitted'] for row in rows.values()))
+
+    def test_still_missing_individual_loader_never_becomes_a_verifier_rejection(self):
+        row=dict(id=2,function='two',compiled=True,admitted=False,verification='ready')
+        with patch('run.guest',return_value={}), redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(RuntimeError,'still missing records'):
+                run.verify_all(None,None,[2],{2:row},16,128)
+        self.assertFalse(row['admitted'])
+        self.assertEqual(row['verification'],'ready')
+        self.assertNotIn('verifier_class',row)
+
     def test_completed_bundles_preserve_raw_compiler_diagnostic_and_auxiliary_row(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
