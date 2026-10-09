@@ -424,22 +424,31 @@ struct Analysis {
       return effectCandidates.try_emplace(source,std::move(candidates)).first->second;
     };
     for(auto &f:m)for(auto &i:instructions(f)) {
-      Value *address=nullptr;DILocalVariable *variable=nullptr;DIExpression *expression=nullptr;
+      Value *address=nullptr;DILocalVariable *variable=nullptr;DIExpression *expression=nullptr;bool wholeStorage=false;
       if(auto *decl=dyn_cast<DbgDeclareInst>(&i)) {
         if(decl->getNumVariableLocationOps()!=1)continue;
-        address=decl->getAddress();variable=decl->getVariable();expression=decl->getExpression();
+        address=decl->getAddress();variable=decl->getVariable();expression=decl->getExpression();wholeStorage=expression->getNumElements()==0;
       } else if(auto *assignment=dyn_cast<DbgAssignIntrinsic>(&i)) {
         // Assignment tracking also records the source object at an alloca.
         // A fragment or an address adjustment does not describe its whole
         // storage, just as for a debug declaration.
         if(assignment->getAddressExpression()->getNumElements()!=0)continue;
-        address=assignment->getAddress();variable=assignment->getVariable();expression=assignment->getExpression();
+        address=assignment->getAddress();variable=assignment->getVariable();expression=assignment->getExpression();wholeStorage=expression->getNumElements()==0;
+      } else if(auto *value=dyn_cast<DbgValueInst>(&i)) {
+        // Optimized debug values describe the allocation's contents only
+        // when their complete expression dereferences that exact address.
+        // An ordinary pointer value is not a declaration of its pointee.
+        if(value->getNumVariableLocationOps()!=1)continue;
+        expression=value->getExpression();
+        if(expression->getNumElements()==0 || expression->getElement(0)!=dwarf::DW_OP_deref)continue;
+        address=value->getValue();variable=value->getVariable();
+        wholeStorage=expression->getNumElements()==1;
       } else continue;
       auto *local=address ? dyn_cast<AllocaInst>(address->stripPointerCasts()) : nullptr;
       if(!local)continue;
       auto *count=dyn_cast<ConstantInt>(local->getArraySize());
       auto &records=recordCandidates(variable->getType());
-      bool effectValid=expression->getNumElements()==0 && local->getAddressSpace()==0 &&
+      bool effectValid=wholeStorage && local->getAddressSpace()==0 &&
         count && count->isOne() && !records.empty();
       for(auto record:records)effectValid &= matchesStorage(types,local->getAllocatedType(),record);
       if(!effectValid)effectRejected.insert(local);
@@ -449,7 +458,7 @@ struct Analysis {
       }
       unsigned candidate=types.debugStorageRecord(variable->getType());
       if(!candidate)candidate=types.fromDebug(variable->getType());
-      bool valid=expression->getNumElements()==0 && local->getAddressSpace()==0 &&
+      bool valid=wholeStorage && local->getAddressSpace()==0 &&
         count && count->isOne() && candidate && matchesStorage(types,local->getAllocatedType(),candidate);
       candidate=btf.strip(candidate);
       if(!valid)rejected.insert(local);

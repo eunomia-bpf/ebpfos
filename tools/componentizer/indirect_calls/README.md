@@ -212,6 +212,12 @@ Bounds, callback overlays and
 declaration dominance remain required; no field, prototype or callee is
 selected from these effect views, and no pointer authority is supplied.
 
+Optimized `dbg.value` records with exactly `DW_OP_deref` also describe a local
+allocation's complete contents. They use the same native type and allocation
+checks as `dbg.declare`; ordinary pointer values, fragments, adjusted addresses,
+width mismatches and contradictory records cannot supply that storage identity.
+Code bits and callback fields remain protected.
+
 Fixed stack records can also describe memory effects when their complete field
 layout matches BTF but pointer members' pointee graphs differ. Pointer tags,
 qualifiers, nominal pointee names and code/data distinctions remain checked;

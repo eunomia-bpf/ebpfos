@@ -968,6 +968,24 @@ int main(int argc,char **argv) {
     auto *variable=localDebug.createAutoVariable(localScope,storage->getName(),localFile,0,type);
     localDebug.insertDeclare(storage,variable,expression,DILocation::get(context,0,0,localScope),exit->getTerminator());
   };
+  auto describeAddress=[&](AllocaInst *storage,DIType *type,DIExpression *expression) {
+    auto *variable=localDebug.createAutoVariable(localScope,storage->getName(),localFile,0,type);
+    localDebug.insertDbgValueIntrinsic(storage,variable,expression,
+      DILocation::get(context,0,0,localScope),exit->getTerminator());
+  };
+  auto *optimizedNumber=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"optimized_number");
+  auto *pointerValueOnly=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"pointer_value_only");
+  auto *optimizedErased=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"optimized_erased");
+  auto *optimizedFragment=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"optimized_fragment");
+  auto *optimizedAdjusted=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"optimized_adjusted");
+  auto *optimizedWrongWidth=builder.CreateAlloca(builder.getInt32Ty(),nullptr,"optimized_wrong_width");
+  describeAddress(optimizedNumber,numberType,localDebug.createExpression({dwarf::DW_OP_deref}));
+  describeAddress(pointerValueOnly,numberType,localDebug.createExpression());
+  describeAddress(optimizedErased,numberType,localDebug.createExpression({dwarf::DW_OP_deref}));
+  builder.CreateStore(builder.CreatePtrToInt(firstCallback,builder.getInt64Ty()),optimizedErased);
+  describeAddress(optimizedFragment,numberType,localDebug.createExpression({dwarf::DW_OP_deref,dwarf::DW_OP_LLVM_fragment,0,32}));
+  describeAddress(optimizedAdjusted,numberType,localDebug.createExpression({dwarf::DW_OP_deref,dwarf::DW_OP_plus_uconst,1}));
+  describeAddress(optimizedWrongWidth,numberType,localDebug.createExpression({dwarf::DW_OP_deref}));
   auto *stackNumber=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"stack_number");
   auto *stackNumberOther=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"stack_number_other");
   auto *stackFragment=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"stack_fragment");
@@ -977,6 +995,13 @@ int main(int argc,char **argv) {
   auto *stackErased=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"stack_erased");
   auto *nativeRecord=cast<StructType>(linked->getValueType());
   auto *literalRecord=StructType::get(context,nativeRecord->elements(),nativeRecord->isPacked());
+  auto *optimizedRecord=builder.CreateAlloca(literalRecord,nullptr,"optimized_record");
+  auto *optimizedConflict=builder.CreateAlloca(literalRecord,nullptr,"optimized_conflict");
+  auto *optimizedMixedFragment=builder.CreateAlloca(literalRecord,nullptr,"optimized_mixed_fragment");
+  describeAddress(optimizedRecord,linkedType,localDebug.createExpression({dwarf::DW_OP_deref}));
+  describeAddress(optimizedConflict,linkedType,localDebug.createExpression({dwarf::DW_OP_deref}));
+  declare(optimizedMixedFragment,linkedType,localDebug.createExpression());
+  describeAddress(optimizedMixedFragment,linkedType,localDebug.createExpression({dwarf::DW_OP_deref,dwarf::DW_OP_LLVM_fragment,0,64}));
   auto *stackRecord=builder.CreateAlloca(literalRecord,nullptr,"stack_record");
   auto *stackConflict=builder.CreateAlloca(literalRecord,nullptr,"stack_conflict");
   auto *stackNamedConflict=builder.CreateAlloca(nativeRecord,nullptr,"stack_named_conflict");
@@ -997,6 +1022,7 @@ int main(int argc,char **argv) {
   if(otherDescriptions.size()!=1)return 2;
   declare(stackConflict,otherDescriptions.front()->getVariable()->getType(),localDebug.createExpression());
   declare(stackNamedConflict,otherDescriptions.front()->getVariable()->getType(),localDebug.createExpression());
+  describeAddress(optimizedConflict,otherDescriptions.front()->getVariable()->getType(),localDebug.createExpression({dwarf::DW_OP_deref}));
   // The core's xa_state allocation has a complete matching storage layout,
   // but its pointer members' pointee graphs do not match the native graph.
   // Storage effects can retain callback bytes without selecting that graph
@@ -1042,6 +1068,20 @@ int main(int argc,char **argv) {
   json::Object storageWrite=stackSource.site(cast<Instruction>(localStorageOnlyCode));
   if(!stackEffects.scopeUnknownWrite(localStorageOnlyCode,1,cast<Instruction>(localStorageOnlyCode),storageWrite))return 1;
   outs()<<"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass\n";
+  auto *optimizedCode=builder.CreateStructGEP(literalRecord,optimizedRecord,1);
+  errs()<<"optimized_storage_number="<<stackSource.objectType(optimizedNumber)
+    <<" record="<<stackSource.objectType(optimizedRecord)<<" code="<<stackEffects.residence(optimizedCode).first<<"\n";
+  if(!stackSource.objectType(optimizedNumber) || !stackSource.objectType(optimizedRecord) ||
+     stackSource.objectType(pointerValueOnly) || stackSource.objectType(optimizedFragment) ||
+     stackSource.objectType(optimizedAdjusted) || stackSource.objectType(optimizedWrongWidth) ||
+     stackSource.objectType(optimizedConflict) || stackSource.objectType(optimizedMixedFragment) ||
+     !stackEffects.nonCodeSpan(optimizedNumber,8) || stackEffects.nonCodeSpan(optimizedNumber,9) ||
+     !stackEffects.nonCodeSpan(optimizedRecord,8) || stackEffects.nonCodeSpan(optimizedRecord,16) ||
+     !stackEffects.residence(optimizedCode).first || stackEffects.nonCodeSpan(optimizedCode,1) ||
+     stackEffects.nonCodeSpan(optimizedErased,8) ||
+     stackEffects.nonCodeSpan(pointerValueOnly,8) || stackEffects.nonCodeSpan(optimizedMixedFragment,8)) {
+    errs()<<"optimized storage address lost native callback identity or admitted an incomplete description\n";return 1;
+  }
   if(!stackSource.objectType(stackNumber) || stackSource.objectType(stackRecord)!=stackSource.objectType(linked) ||
      stackSource.objectType(stackFragment) || stackSource.objectType(stackWrong) ||
      stackSource.objectType(stackMany) || stackSource.objectType(stackDynamic) ||
