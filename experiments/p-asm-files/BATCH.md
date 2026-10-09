@@ -5,9 +5,10 @@ are attempted together: **29 lifted / 47 weak C-body alias obligations /
 44 unavailable**. Static-call trampolines belong to SC.
 
 Configured-image full WK run **`p-mc-configured-20261008T233556Z` is active**:
-39 matching KOperation descriptors, fresh compiler binaries and a frozen
-source snapshot; all **21,292 prepared functions** are being compiled.
-Stock admission and closure-complete are pending. This is a separate image
+39 matching KOperation descriptors. All **21,292 prepared functions** were
+compiled: **14,464/20,965 original functions** and **245/327 auxiliaries**
+emitted objects. All 29 lifted file bodies were attempted; **27 compile**.
+Stock admission and closure-complete are pending during load preparation. This is a separate image
 baseline; no admission delta against canonical Linux is claimed.
 
 Last completed canonical WK `191144`: **13,758 compiled / 2,347 own-body
@@ -17,9 +18,19 @@ boot/BusyBox remains untested.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Run the existing file and inline MC lifters through WK with matching U L1 BTF/image; freeze compiler sources and isolate P outputs | Pending full stock-KVM batch; all 120 file rows attempted, 29 lifted | Existing local arithmetic/exchange families: 1,024 separate native/eBPF KVM pairs each, zero differences. No instruction rule changes in this run |
+| Run the existing file and inline MC lifters through WK with matching U L1 BTF/image; freeze compiler sources and isolate P outputs | **14,464/20,965 compiled**; admission pending. All 120 file rows attempted, 29 lifted, 27 compiled | Existing local arithmetic/exchange families: 1,024 separate native/eBPF KVM pairs each, zero differences. No instruction rule changes in this run |
 | Discard caller-range assumptions and earlier spill trials | **+0** lifted/compiled source bodies; no trial code shipped | Compiler diagnostics only for caller ranges; earlier paired stock loads retain the same eight source admissions |
 | Shared YMM byte-shuffle scratch and SHA register-alias coverage (already committed) | **+0** matched source admissions; 27/29 compile, eight admit | One representative family each: **1,024 native/eBPF KVM pairs, zero differences**, canonical stock admission |
+
+Extraction stopped at a declaration carrying `DIFlagAllCallsDescribed`.
+V's committed repair `f4d44355` clears that definition-only debug flag.
+The frozen extractor was repaired and all missing units compiled; the
+10,218 completed units and original failure log were retained. This changes
+no executable values or callable types.
+
+The full-image MC profile leaves **MOV 5,210 sites / 3,612 functions** and
+**INC 812 / 428**; 5,144 sites are already bound KOperations. The same
+frozen compiler and WK early passes produced `inline-mc.json` and its log.
 
 Open core bodies require exception/machine-check recovery (nofault copies,
 `copy_mc_enhanced_fast_string`), CPU storage identity (`_prb_read_valid`:
