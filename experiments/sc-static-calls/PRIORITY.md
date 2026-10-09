@@ -35,14 +35,15 @@ public source body and the two leading bindings remain open. Raw:
 `summary.json`, focused check and compiler controls).
 
 The leading inspected allocation/scheduler writers are
-`get_page_from_freelist` (**20 unresolved stores**) and `__dequeue_entity`
-(**19**). Retaining containing source records across identity pointer PHIs
-attributes six additional allocator writes and preserves three previously
-missed `callback_head.func` overlays. All 96 previous store effects and 263
-native pointer identities remain. Distinct or unknown incoming pointers still
-need containing object provenance; a merge declaration does not establish it.
+`get_page_from_freelist` (**11 unresolved stores**) and `__dequeue_entity`
+(**19**). Constant fields of variable-indexed records now retain every complete
+native storage alternative: six allocator data writes and three
+`callback_head.func` writes leave the unknown set (**20 → 11**). All 96 previous
+store effects and 263 native pointer identities remain. Unknown inputs,
+incompatible layouts and changed strides still supply no record schema;
+the rule grants no pointer type or bounds authority.
 Both leading bindings remain open; next full WK acceptance is pending. Raw:
-`results/sc-container-source-anchors-20261009.tar.gz` (`summary.json`,
+`results/sc-record-instance-effects-20261010.tar.gz` (`summary.json`,
 `checks.json`, focused checks, frozen compiler sources and compiler controls).
 
 Raw: `results/sc-ambiguous-write-domains-20261009.tar.gz:priority/` contains the

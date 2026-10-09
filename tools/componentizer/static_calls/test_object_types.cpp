@@ -1820,7 +1820,7 @@ int main(int argc,char **argv) {
   // LCSSA can move a container declaration onto an identity PHI. Carry its
   // effects to the actual child without choosing a nominal parent for calls.
   auto *identityFunction=Function::Create(FunctionType::get(builder.getVoidTy(),
-    {add->getType(),add->getType(),builder.getInt1Ty()},false),GlobalValue::InternalLinkage,
+    {add->getType(),add->getType(),builder.getInt1Ty(),builder.getInt64Ty()},false),GlobalValue::InternalLinkage,
     "native_identity_phi_span_controls",*module);
   auto *identityEntry=BasicBlock::Create(context,"entry",identityFunction);
   auto *identityAlias=BasicBlock::Create(context,"alias",identityFunction);
@@ -1845,18 +1845,82 @@ int main(int argc,char **argv) {
   recovered.sourceViews[identityChildPhi]={{identityChildPhi,0,unsigned(mergeChild),{identityChildPhi}}};
   recovered.effectSourceViews[identityPhi]={{identityPhi,0,unsigned(ordinaryParent),{identityPhi}}};
   IndirectAnalysis identityEffects(recovered);
-  if(identityEffects.nonCodeSpan(identityPrefix,8,0,identityWrite))return 1;
+  if(identityEffects.nonCodeSpan(identityPrefix,8,0,identityWrite)) {
+    errs()<<"identity source unexpectedly available before alias indexing\n";return 1;
+  }
   recovered.indexIdentityEffects();
   if(!identityEffects.nonCodeSpan(identityPrefix,8,0,identityWrite) ||
      identityEffects.nonCodeSpan(identityPrefix,25,0,identityWrite) ||
      recovered.objectType(identityParent) || recovered.objectType(identityPhi) ||
-     recovered.addressField(identityPrefix,0,identityWrite).first)return 1;
+     recovered.addressField(identityPrefix,0,identityWrite).first) {
+    errs()<<"identity source effects changed native call identity or extent\n";return 1;
+  }
+  // The controls extend the native image in memory. Give layout matching
+  // that same image rather than the original fixture's earlier type table.
+  int instanceAlternative=btf__add_struct(types.data,"merge_native_parent",24);
+  if(instanceAlternative<0 || btf__add_field(types.data,"prefix",word,0,0)<0 ||
+     btf__add_field(types.data,"storage",mergeUnion,64,0)<0)return 2;
+  uint32_t instanceBTFSize=0;auto *instanceBTF=btf__raw_data(types.data,&instanceBTFSize);
+  if(!instanceBTF)return 2;
+  auto instancePath=std::string(argv[2])+".instances.btf";
+  raw_fd_ostream instanceOutput(instancePath,error);if(error)return 2;
+  instanceOutput.write(static_cast<const char *>(instanceBTF),instanceBTFSize);instanceOutput.close();
+  recovered.sourceTypes=std::make_unique<ImageTypes>(instancePath.c_str(),module->getDataLayout());
+  auto *instanceLayout=StructType::get(builder.getInt64Ty(),
+    StructType::get(builder.getInt64Ty(),builder.getInt64Ty()));
+  IRBuilder<> instanceBuilder(identityWrite);
+  auto *instanceData=instanceBuilder.CreateGEP(instanceLayout,identityPhi,
+    {identityFunction->getArg(3),builder.getInt32(0)});
+  auto *instanceCode=instanceBuilder.CreateGEP(instanceLayout,identityPhi,
+    {identityFunction->getArg(3),builder.getInt32(1),builder.getInt32(1)});
+  auto *instanceWrongStride=instanceBuilder.CreateGEP(StructType::get(builder.getInt64Ty(),builder.getInt64Ty()),
+    identityPhi,{identityFunction->getArg(3),builder.getInt32(0)});
+  if(!identityEffects.nonCodeSpan(instanceData,8,0,identityWrite) ||
+     identityEffects.nonCodeSpan(instanceWrongStride,8,0,identityWrite) ||
+     identityEffects.nonCodeSpan(instanceData,25,0,identityWrite)) {
+    errs()<<"indexed native record field/stride/extent control failed\n";return 1;
+  }
   // Every actual parent remains: the second view exposes a callback overlay.
   recovered.effectSourceViews[identityPhi].push_back({identityPhi,0,unsigned(mergeParent),{identityPhi}});
   recovered.indexIdentityEffects();json::Object identityRow;
   if(identityEffects.nonCodeSpan(identityCode,1,0,identityWrite) ||
      !identityEffects.scopeUnknownWrite(identityCode,1,identityWrite,identityRow) ||
-     !identityEffects.fields.at({unsigned(unionCallback),1}).unknown.count("unresolved_field_write"))return 1;
+     !identityEffects.fields.at({unsigned(unionCallback),1}).unknown.count("unresolved_field_write")) {
+    errs()<<"identity source lost callback overlay\n";return 1;
+  }
+  json::Object instanceRow;
+  if(identityEffects.nonCodeSpan(instanceData,8,0,identityWrite) ||
+     identityEffects.scopeUnknownWrite(instanceCode,1,identityWrite,instanceRow)) {
+    errs()<<"incompatible native record representations supplied an instance schema\n";return 1;
+  }
+  recovered.effectSourceViews.erase(identityChild);
+  recovered.effectSourceViews.erase(identityChildPhi);
+  recovered.effectSourceViews[identityPhi]={{identityPhi,0,unsigned(mergeParent),{identityPhi}},
+    {identityPhi,0,unsigned(instanceAlternative),{identityPhi}}};
+  recovered.indexIdentityEffects();
+  auto *instanceUnionLayout=StructType::get(builder.getInt64Ty(),StructType::get(
+    StructType::get(builder.getInt64Ty(),builder.getInt64Ty())));
+  auto *instanceUnionData=instanceBuilder.CreateGEP(instanceUnionLayout,identityPhi,
+    {identityFunction->getArg(3),builder.getInt32(0)});
+  auto *instanceUnionCode=instanceBuilder.CreateGEP(instanceUnionLayout,identityPhi,
+    {identityFunction->getArg(3),builder.getInt32(1),builder.getInt32(0),builder.getInt32(1)});
+  if(!identityEffects.nonCodeSpan(instanceUnionData,8,0,identityWrite) ||
+     identityEffects.nonCodeSpan(instanceUnionCode,1,0,identityWrite) ||
+     !identityEffects.scopeUnknownWrite(instanceUnionCode,1,identityWrite,instanceRow)) {
+    errs()<<"indexed native union lost data/callback field distinction\n";return 1;
+  }
+  // Code addresses transported in an ordinary indexed scalar field remain
+  // code storage under every native alternative, without a guessed prototype.
+  auto *instanceErasedWrite=instanceBuilder.CreateStore(instanceBuilder.CreatePtrToInt(firstCallback,builder.getInt64Ty()),instanceUnionData);
+  identityEffects.markErasedCode(instanceUnionData,instanceErasedWrite);
+  if(identityEffects.nonCodeSpan(instanceUnionData,8,0,identityWrite) ||
+     !identityEffects.erasedCodeFields.count({unsigned(mergeParent),0}) ||
+     !identityEffects.erasedCodeFields.count({unsigned(instanceAlternative),0})) {
+    errs()<<"indexed scalar code transport lost an alternative\n";return 1;
+  }
+  identityEffects.erasedCodeFields.erase({unsigned(mergeParent),0});
+  identityEffects.erasedCodeFields.erase({unsigned(instanceAlternative),0});
+  instanceErasedWrite->eraseFromParent();
   recovered.effectSourceViews.erase(identityChild);
   recovered.effectSourceViews.erase(identityChildPhi);
   // Distinct/NULL/cyclic/frozen inputs cannot establish pointer identity.
@@ -1864,7 +1928,10 @@ int main(int argc,char **argv) {
   identityChildPhi->setIncomingValue(1,identityFunction->getArg(1));
   recovered.indexIdentityEffects();
   if(recovered.effectSourceViews.count(identityChild) ||
-     recovered.effectSourceViews.count(identityFunction->getArg(1)))return 1;
+     recovered.effectSourceViews.count(identityFunction->getArg(1)) ||
+     identityEffects.nonCodeSpan(instanceUnionData,8,0,identityWrite)) {
+    errs()<<"distinct source inputs supplied an instance schema\n";return 1;
+  }
   identityChildPhi->setIncomingValue(1,identityChild);
   auto rejectIdentity=[&](Value *input) {
     identityPhi->setIncomingValue(0,input);recovered.indexIdentityEffects();
@@ -1884,6 +1951,7 @@ int main(int argc,char **argv) {
   recovered.effectSourceViews.erase(identityChildPhi);
   recovered.effectSourceViews.erase(identityPhi);
   errs()<<"identity_phi_container_effects_and_refusals=pass\n";
+  errs()<<"indexed_record_field_effects_code_transport_and_refusals=pass\n";
   // Incoming declarations name actual objects on the selected PHI path.
   // Neither branch's declaration dominates the final write on its own.
   auto *edgeFunction=Function::Create(FunctionType::get(builder.getVoidTy(),

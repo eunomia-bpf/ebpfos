@@ -56,6 +56,7 @@ struct IndirectAnalysis {
   std::map<Function *,std::array<unsigned,3>> registerEffectOwners;
   std::set<Argument *> spanArguments;
   std::set<Value *> spanMerges;
+  std::set<Value *> spanInstances;
   std::vector<Instruction *> spanSourceUses;
   std::set<Field> erasedCodeFields;
   std::set<Value *> erasedCodeObjects;
@@ -239,6 +240,27 @@ struct IndirectAnalysis {
     if(markErasedCode(a.addressField(address,0,use)))return;
     int64_t offset=0;
     auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+    if(use) {
+      Type *value=nullptr;
+      if(auto *load=dyn_cast<LoadInst>(use))value=load->getType();
+      if(auto *store=dyn_cast<StoreInst>(use))value=store->getValueOperand()->getType();
+      if(auto *store=dyn_cast<AtomicRMWInst>(use))value=store->getValOperand()->getType();
+      if(auto *store=dyn_cast<AtomicCmpXchgInst>(use))value=store->getNewValOperand()->getType();
+      if(value && value->isSized()) {
+        auto bytes=a.m.getDataLayout().getTypeStoreSize(value);
+        std::set<Field> slots;
+        auto instance=bytes.isScalable() ? std::optional<bool>{} :
+          recordInstanceSpan(base,bytes.getFixedValue(),offset,use,[&](unsigned type,int64_t at,uint64_t width) {
+            return at>=0 && transportSlots(type,at,width,slots);
+          });
+        if(instance) {
+          if(!*instance || slots.empty())erasedCodeObjects.insert(base);
+          else for(auto slot:slots)
+            if(!codePrototype(btf_members(a.btf.type(slot.first))[slot.second].type))erasedCodeFields.insert(slot);
+          return;
+        }
+      }
+    }
     // An exact transport slot can protect every native alternative without
     // choosing a call field. Otherwise protect the whole source address.
     auto views=a.effectSourceViews.find(base);
@@ -888,7 +910,11 @@ struct IndirectAnalysis {
       // This supplies an effect identity, never a pointer type or a target.
       bool ordinaryPresent;
       auto view=enclosingSourceView(base,use,&ordinaryPresent);
-      if(!ordinaryPresent)return effectPresent;
+      if(!ordinaryPresent) {
+        if(effectPresent)return true;
+        if(auto instance=recordInstanceSpan(base,bytes,offset,use,visit))return *instance;
+        return false;
+      }
       int64_t delta;
       return view && !__builtin_sub_overflow(offset,view->second,&delta) &&
         delta>=0 && visit(view->first,delta,bytes);
@@ -925,6 +951,48 @@ struct IndirectAnalysis {
       if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
          !visit(view.record,delta,bytes))return false;
     }
+    return true;
+  }
+  std::optional<bool> recordInstanceSpan(Value *base,uint64_t bytes,int64_t displacement,
+                                         Instruction *use,const SpanVisitor &visit) {
+    auto *gep=dyn_cast<GEPOperator>(base);
+    if(!gep || gep->getPointerAddressSpace() || !isa<StructType>(gep->getSourceElementType()) ||
+       gep->getNumIndices()<2 || isa<ConstantInt>(gep->idx_begin()->get()))return {};
+    // The first index selects an instance. All following indices must select
+    // constant members of that record; byte/inner-array walks keep their
+    // ordinary interval proof. No inbounds flag or index bound is assumed.
+    for(auto it=std::next(gep->idx_begin());it!=gep->idx_end();++it)
+      if(!isa<ConstantInt>(it->get()))return {};
+    auto &layout=a.m.getDataLayout();auto extent=layout.getTypeAllocSize(gep->getSourceElementType());
+    if(extent.isScalable() || !extent.getFixedValue() || extent.getFixedValue()>INT64_MAX ||
+       layout.getIndexTypeSizeInBits(gep->getType())!=64 || spanInstances.size()>=24 ||
+       !spanInstances.insert(base).second)return {};
+    auto leave=make_scope_exit([&]{spanInstances.erase(base);});
+    MapVector<Value *,APInt> indices;APInt constant(64,0);
+    if(!gep->collectOffset(layout,64,indices,constant) || indices.size()!=1 ||
+       indices.front().first!=gep->idx_begin()->get() ||
+       indices.front().second!=APInt(64,extent.getFixedValue()))return {};
+    if(!a.sourceTypes)a.sourceTypes=std::make_unique<ImageTypes>(a.btfPath.c_str(),layout);
+    std::set<unsigned> records;
+    // Prove the seed's entire native storage domain before projecting a
+    // field. Keep every actual input and overlapping declaration. A larger
+    // containing object, changed stride or unknown input supplies no schema.
+    bool complete=visitSpanDomains(gep->getPointerOperand(),extent.getFixedValue(),0,use,
+      [&](unsigned type,int64_t at,uint64_t width) {
+        if(at || width!=extent.getFixedValue() ||
+           btf__resolve_size(a.btf.data,type)!=int64_t(width) ||
+           !matchesStorage(*a.sourceTypes,gep->getSourceElementType(),type))return false;
+        std::set<Field> fields;
+        if(!codeSpanFields(type,0,width,fields))return false;
+        records.insert(a.btf.strip(type));return true;
+      });
+    if(!complete || records.empty())return {};
+    int64_t offset;
+    if(__builtin_add_overflow(constant.getSExtValue(),displacement,&offset) || offset<0 ||
+       uint64_t(offset)>extent.getFixedValue() || bytes>extent.getFixedValue()-uint64_t(offset))return false;
+    // This classifies T.f at every T instance; it changes neither IR nor
+    // pointer types and grants no allocation/bounds authority to BPF code.
+    for(unsigned record:records)if(!visit(record,offset,bytes))return false;
     return true;
   }
   bool writeSpanFields(Value *address,uint64_t bytes,int64_t displacement,Instruction *use,std::set<Field> &affected) {
@@ -1188,6 +1256,8 @@ struct IndirectAnalysis {
     }
     if(present)return false;
     if(effectView)return *effectView;
+    if(auto instance=recordInstanceSpan(base,bytes,offset,use ? use : dyn_cast<Instruction>(address),
+        [&](unsigned type,int64_t at,uint64_t width){return at>=0 && dataSpan(type,at,width);}))return *instance;
     return boundedDataSpan(address,bytes,displacement,use);
   }
   bool nonCodeAccess(Value *address,Type *valueType,Instruction *use=nullptr) {
