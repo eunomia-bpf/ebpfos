@@ -48,6 +48,19 @@ def audit(run):
     original = rows('per-function.jsonl.gz')
     auxiliary = rows('auxiliary-functions.jsonl.gz')
     allrows = original + auxiliary
+    if any(row.get('verdict_cached') for row in allrows):
+        from cache import key, content
+        cache_inputs = read('verdict-cache-inputs.json.gz')
+        assert cache_inputs['image'] == identity['input']['image.bzImage']
+        assert cache_inputs['btf'] == identity['input']['vmlinux.btf']
+        assert cache_inputs['loader'] == identity['compiler']['loader']
+        for row in allrows:
+            if not row.get('verdict_cached'): continue
+            object_hash = cache_inputs['objects'][str(row['id'])]
+            obj = run/'load-objects'/f'{row["id"]}.o.gz'
+            if obj.exists(): assert content(gzip.decompress(obj.read_bytes())) == object_hash
+            assert row['verdict_cache_key'] == key(dict(object=object_hash,image=cache_inputs['image'],
+                btf=cache_inputs['btf'],loader=cache_inputs['loader'],protocol=cache_inputs['protocol']))
     byname = {row['function']: row for row in allrows}
     byid = {row['id']: row for row in allrows}
     assert len(original) == 20965 == summary['denominator']
@@ -219,6 +232,7 @@ def audit(run):
         failed_loads_retaining_global_success=retained, closure_fixed_point_rounds=rounds,
         cluster_partition_and_rank=True, blocking_callee_rank=True, compiled_binding_rank=True,
         comparison_inputs=comparison, first_image_baseline=('previous' not in summary))
+    result['cached_load_records'] = sum(bool(row.get('verdict_cached')) for row in allrows)
     if incomplete_records:
         result['incomplete_records_with_completed_retries'] = incomplete_records
     if delta_evidence:

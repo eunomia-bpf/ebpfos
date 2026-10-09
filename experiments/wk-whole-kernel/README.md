@@ -105,7 +105,8 @@ compiler pipeline (`results/wk-standalone-controls-20261007/`).
 `--resume results/wk-<UTC>` recovers an interrupted load-preparation phase using
 that run's completed compilation outputs and plugins, rebuilding only the
 measurement driver. It preserves the interrupted outputs compressed. Subsequent
-watcher iterations rerun the complete image with current compiler sources.
+watcher iterations produce a complete image table using current compiler sources
+and content-addressed reuse.
 Mutable source state stays externally observable across units: an O2 regression
 checks that a shared read and write survive extraction. The first baseline used
 private state and is marked with that limitation; its delta includes this batch
@@ -132,7 +133,37 @@ preceding full run. Compiler pass wiring is in `PLUGINS` and `stages()` in
 `run.py`; owner lanes can add their established generic pass there. New idiom
 fixes and their differential evidence belong to those lanes.
 Preparation failures keep their compressed diagnostics and leave the watcher
-alive; a compiler change reloads the runner and retries the full image.
+alive; a compiler change reloads the runner and invalidates affected cache keys.
+
+`results/wk-cache/` is an offline experiment cache, not a runtime code cache.
+Each per-function stage keys its input IR bytes, pass recipe, exact plugin
+binaries, LLVM and canonical descriptor inputs. A changed pass re-evaluates
+every candidate unit; unchanged output bytes reuse downstream passes. Cached
+extraction avoids repeated whole-image parsing when the prepared image and
+reader are unchanged. Builds key their transitive source/header contents.
+Closure linking and driver preparation cache their actual input modules,
+members and binaries. Previously matched idiom lists never skip a changed rule:
+that would miss newly applicable functions.
+
+Stock verdict keys hash the entire loaded ELF (real callee bodies, BTF
+prototypes and data included), kernel image/BTF, loader and measurement
+protocol. Cached complete raw triplets are preserved in `kvm/cached.tar.gz`
+with their origins in per-function rows. The independent stock-log and closure
+audit checks them alongside fresh KVM records and checks each reuse key
+against the actual load object. Killed/timed-out compiler processes and
+transient allocation failures are not reused. Canonical-input changes
+invalidate all keys. Cold cache/bootstrap runs still perform missing work;
+later runs execute invalidated stages and load changed objects.
+
+`cache-metrics.json.gz` records operations and elapsed time. Immutable,
+compressed blobs deduplicate identical outputs. Raw objects and intermediate
+units are still removed after publication. Cache collection keeps entries
+reachable from the latest two completed cache manifests and active runs; it
+never collects during an active compiler/measurement.
+`benchmark_cache.py --build BUILD --out RESULTS` exercises actual canonical
+KVM admission and a caller admitted before a real global callee rejection,
+then reuses unchanged compile/load outputs. Its timing is a bounded control,
+not a whole-image single-rule timing; the latter belongs in STATUS.
 
 Batch regression checks:
 

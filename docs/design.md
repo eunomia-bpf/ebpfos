@@ -302,10 +302,12 @@ and changes them per process at run time.
 - **Target:** the minimal kernel that runs BusyBox, entirely as eBPF.
 - **Whole-image batch (the working loop, P9):** every function of the image
   is compiled and verified on its own by the stock verifier against the BTF
-  prototypes of its callees, in one batch over the whole image, rerun after
-  every compiler change. Failures are clustered by cause and fixed once in
-  the compiler, largest cluster first; a rule is accepted by the increase in
-  admitted functions in the next full run plus one representative
+  prototypes of its callees, in one table over the whole image, updated after
+  every compiler change. Content-addressed compilation and stock verdicts
+  reuse unchanged units and loaded closures; canonical input changes require
+  a full rerun. Failures are clustered by cause and fixed once in the compiler,
+  largest cluster first; a rule is accepted by the increase in
+  admitted functions in the next incremental run plus one representative
   differential test. Work does not proceed closure by closure.
 - **Order:** the core that almost every closure reaches (locking,
   scheduling, printk, allocation, tracepoints) first, then subsystems.

@@ -27,6 +27,7 @@ CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
 DEFAULT_KERNEL_BUILD = None  # Whole-image measurements default to canonical KVM.
 KERNEL_BUILD = None
 FROZEN_STAGES = None
+CACHE = None
 TOTAL = 20965
 PLUGINS = [
     ('bindings', 'static_calls/pass.cpp', 'core analysis passes transformutils'),
@@ -112,6 +113,38 @@ def invoke(argv, log, env=None, timeout=180, input_bytes=None):
     return rc, output.decode(errors='replace')
 
 
+def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, input_bytes=None, dependencies=()):
+    """Hash actual pass inputs/binaries, not a whole compiler-source revision."""
+    if CACHE is None: return invoke(argv, log, env, timeout, input_bytes)
+    from cache import content
+    argv = list(map(str, argv))
+    names = {str(path):'$INPUT:'+label for label,path in inputs.items()}
+    names.update({str(path):'$OUTPUT:'+label for label,path in outputs.items()})
+    def normalized(arg):
+        if arg in names: return names[arg]
+        if arg.startswith('-load-pass-plugin='): return '-load-pass-plugin='+Path(arg.split('=',1)[1]).name
+        return arg
+    binaries = [Path(shutil.which(argv[0]) or argv[0]), *map(Path, dependencies)]
+    binaries += [Path(arg.split('=',1)[1]) for arg in argv if arg.startswith('-load-pass-plugin=')]
+    settings = {}
+    for name,value in (env or {}).items():
+        if name.startswith(('EBPFOS_', 'P_X86_')):
+            settings[name] = normalized(value)
+            if value not in names and Path(value).is_file(): settings[name] = CACHE.file(value)
+    recipe = dict(kind=kind, argv=[normalized(arg) for arg in argv],
+                  inputs={label:CACHE.file(path) for label,path in inputs.items()},
+                  binaries={str(p) if p not in dependencies else p.name:CACHE.file(p) for p in binaries},
+                  context=CACHE.context, environment=settings,
+                  stdin=content(input_bytes) if input_bytes is not None else None)
+    recipe['argv'][0] = Path(argv[0]).name
+    # Build paths differ between runs; binaries are identified by content.
+    recipe['binaries'] = [(p.name,CACHE.file(p)) for p in binaries]
+    expected = {str(p):CACHE.file(p) for p in [*inputs.values(), *binaries]}
+    def unchanged():
+        return all(CACHE.file(path)==identity for path,identity in expected.items())
+    return CACHE.command(recipe, argv, log, outputs, invoke, env, timeout, input_bytes, unchanged)
+
+
 def flags(libs):
     return shlex.split(subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
         '--system-libs', '--libs', *libs.split()], text=True))
@@ -128,7 +161,14 @@ def build_all(build, run, jobs):
         argv += [source]
         argv += ['-l:libbpf.so.1'] if plugin else [library]
         argv += ['-lelf', '-lz', '-lzstd', '-o', build/name]
-        rc, text = invoke(argv, run/'build'/f'{name}.gz', timeout=600)
+        dependencies = []
+        if CACHE is not None:
+            dep_argv = [*argv[:-2], '-MM', '-MT', 'output']
+            raw = subprocess.check_output(list(map(str,dep_argv)), text=True,stderr=subprocess.DEVNULL)
+            dependencies = list(map(Path,shlex.split(raw.replace('\\\n',' ').split(':',1)[1])))
+        rc, text = cached_command('build/'+name, argv, run/'build'/f'{name}.gz',
+            {str(p):p for p in dependencies}, {'binary':build/name}, timeout=600,
+            dependencies=[library])
         if rc: raise RuntimeError(f'build {name}: {text[-2000:]}')
     tasks = [(n+'.so', TOOLS/s, libs, True, False) for n, s, libs in PLUGINS]
     tasks += [
@@ -145,7 +185,15 @@ def build_all(build, run, jobs):
     argv = ['clang++-18', '-O2', *flags('core irreader bitwriter transformutils ipo linker passes'),
         '-std=c++17', *includes, TOOLS/'component_link/link.cpp', ROOT/'tools/ownership/btf_model.cpp',
         library, '-lelf', '-lz', '-lzstd', '-o', build/'linker']
-    rc, text = invoke(argv, run/'build/linker.gz', timeout=600)
+    dependencies = []
+    if CACHE is not None:
+        sources = [TOOLS/'component_link/link.cpp',ROOT/'tools/ownership/btf_model.cpp']
+        for source in sources:
+            dep_argv = [arg for arg in argv[:-2] if arg not in sources] + [source,'-MM','-MT','output']
+            raw = subprocess.check_output(list(map(str,dep_argv)),text=True,stderr=subprocess.DEVNULL)
+            dependencies += list(map(Path,shlex.split(raw.replace('\\\n',' ').split(':',1)[1])))
+    rc, text = cached_command('build/linker', argv, run/'build/linker.gz',
+        {str(p):p for p in dependencies}, {'binary':build/'linker'}, timeout=600,dependencies=[library])
     if rc: raise RuntimeError(text[-2000:])
 
 
@@ -174,13 +222,15 @@ def lower(build, source, work, logdir):
     current = source
     for stage, plugins, passes in stages(build, source, work):
         output = work/(stage+'.bc')
-        rc, text = invoke(['opt-18', *['-load-pass-plugin='+str(build/(p+'.so')) for p in plugins],
-            '-passes='+passes, current, '-o', output], logdir/(stage+'.gz'), environment())
+        rc, text = cached_command('lower/'+stage,
+            ['opt-18', *['-load-pass-plugin='+str(build/(p+'.so')) for p in plugins],
+            '-passes='+passes, current, '-o', output], logdir/(stage+'.gz'),
+            {'unit':current}, {'unit':output}, environment())
         if rc: return stage, text, None
         current = output
     output = work/'program.o'
-    rc, text = invoke(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', current,
-        '-o', output], logdir/'codegen.gz')
+    rc, text = cached_command('lower/codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', current,
+        '-o', output], logdir/'codegen.gz', {'unit':current}, {'object':output})
     return ('codegen', text, None) if rc else ('compiled', '', output)
 
 
@@ -206,14 +256,26 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
     cached = frozenset(rows)
     work = build/'source-units'; work.mkdir(exist_ok=True)
     names = {int(r['id']): r['function'] for r in inventory}
+    extraction_key = None; source_units = {}
+    if CACHE is not None:
+        from cache import key
+        extraction_key = key(dict(kind='extraction', input=CACHE.file(prepared),
+            reader=CACHE.file(build/'units'), inventory=inventory, limit=limit, context=CACHE.context))
+        prior = CACHE.read(extraction_key)
+        if prior: source_units = prior[0]['units']
     def compile_one(index):
         folder = work/str(index); folder.mkdir(exist_ok=True)
         logdir = run/'compile'/str(index)
         try:
+            input_hash = None
+            if CACHE is not None:
+                input_hash = CACHE.blob((work/f'{index}.bc').read_bytes())
+                with lock: source_units[str(index)] = input_hash
             stage, text, obj = lower(build, work/f'{index}.bc', folder, logdir)
             row = dict(id=index, function=names[index], compiled=bool(obj), compiler_stage=stage,
                        compiler_message=message(text), instructions=None, admitted=False, verification='pending',
                        shared_state_external=True)
+            if input_hash: row['input_ir_hash'] = input_hash
             if obj:
                 row['instructions'] = instruction_count(obj, names[index])
                 packed(run/'objects'/f'{index}.o.gz', obj.read_bytes())
@@ -230,6 +292,17 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
     semaphore = threading.Semaphore(jobs * 2)
     with ThreadPoolExecutor(max_workers=jobs) as compilers:
         futures = []
+        if extraction_key and prior:
+            CACHE.count('extraction',True)
+            for index in names:
+                if index in cached: continue
+                semaphore.acquire()
+                (work/f'{index}.bc').write_bytes(CACHE.read_blob(source_units[str(index)]))
+                f = compilers.submit(compile_one,index)
+                f.add_done_callback(lambda _:semaphore.release()); futures.append(f)
+            for f in as_completed(futures): f.result()
+            CACHE.snapshot()
+            return rows
         def shard(index):
             # LLVMContext keeps uniqued cloned debug metadata until destroyed.
             # Fresh readers bound that growth; reparsing costs seconds rather
@@ -256,6 +329,10 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
         with ThreadPoolExecutor(max_workers=shards) as extractors:
             for f in as_completed([extractors.submit(shard, i) for i in range(shards)]): f.result()
         for f in as_completed(futures): f.result()
+    if extraction_key:
+        CACHE.count('extraction',False)
+        CACHE.put(extraction_key,dict(kind='extraction',units=source_units))
+        CACHE.snapshot()
     return rows
 
 
@@ -302,19 +379,25 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             (folder/'source.bc').write_bytes(gzip.decompress((run/'units'/f'{index}.bc.gz').read_bytes()))
             rc, text = 0, ''
         else:
-            rc, text = invoke([build/'linker', '--input', prepared, '--members', memberfile,
-                '--entry', row['function'], '--out', folder/'source.bc', '--graph', folder/'graph.tsv'], logs/'source.gz')
+            rc, text = cached_command('link/source',
+                [build/'linker', '--input', prepared, '--members', memberfile,
+                '--entry', row['function'], '--out', folder/'source.bc', '--graph', folder/'graph.tsv'], logs/'source.gz',
+                {'image-unit':prepared,'members':memberfile}, {'unit':folder/'source.bc','graph':folder/'graph.tsv'})
         if not rc:
             # All source members are global except helpers the existing compiler
             # keeps static. The driver only supplies test storage; never runs.
-            rc, text = invoke([build/'driver', '--input', folder/'source.bc', '--entry', row['function'],
-                '--btf', CANONICAL/'vmlinux.btf', '--out', folder/'driver.bc'], logs/'driver.gz')
+            rc, text = cached_command('link/driver',
+                [build/'driver', '--input', folder/'source.bc', '--entry', row['function'],
+                '--btf', CANONICAL/'vmlinux.btf', '--out', folder/'driver.bc'], logs/'driver.gz',
+                {'unit':folder/'source.bc'}, {'unit':folder/'driver.bc'})
         if rc:
             row.update(verification='link_failure', verifier_class='component_link', verifier_message=message(text))
         else:
             if standalone:
                 obj = folder/'program.o'
-                rc, text = invoke(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', folder/'driver.bc', '-o', obj], logs/'codegen.gz')
+                rc, text = cached_command('link/codegen',
+                    ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', folder/'driver.bc', '-o', obj], logs/'codegen.gz',
+                    {'unit':folder/'driver.bc'}, {'object':obj})
                 stage = 'codegen'
                 if rc: obj = None
             else: stage, text, obj = lower(build, folder/'driver.bc', folder, logs)
@@ -413,6 +496,15 @@ while :; do /bin/busybox sleep 1; done
     with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
         contents = {m.name.removeprefix('./'): archive.extractfile(m).read() for m in archive if m.isfile()}
         results = completed_load_records(contents, indices)
+        if CACHE is not None:
+            from cache import verdict_key
+            context = (CACHE.context['image'], CACHE.context['btf'], CACHE.file(build/'loader'),
+                       dict(verifier_log_level=2,section_layout='ordinary BPF sections'))
+            for index in results:
+                obj = gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
+                identity = verdict_key(obj,*context)
+                CACHE.save_verdict(identity,{kind:contents[f'{index}.{kind}'] for kind in ('json','verifier','libbpf')},
+                                   dict(run=str(run),archive=f'{number}.tar.gz',load_id=index))
     missing = sorted(set(indices)-results.keys())
     if missing:
         packed(run/'kvm'/f'{number}.missing.json.gz', json.dumps(dict(
@@ -449,6 +541,32 @@ def decode_results(text):
 
 def verify_all(build, run, indices, rows, jobs, batch_size):
     pending = list(indices)
+    keys = {}; reused = {}; objects = {}
+    if CACHE is not None:
+        from cache import verdict_key, write_records
+        context = (CACHE.context['image'], CACHE.context['btf'], CACHE.file(build/'loader'),
+                   dict(verifier_log_level=2,section_layout='ordinary BPF sections'))
+        for index in pending:
+            obj = gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
+            identity = verdict_key(obj,*context); keys[index] = identity
+            from cache import content
+            objects[str(index)] = content(obj)
+            saved = CACHE.read(identity)
+            if saved:
+                record, payload = saved
+                reused[index] = payload
+                measured = json.loads(payload['json'])
+                apply_verdict(rows[index],measured,payload['verifier'].decode(errors='replace'),
+                              payload['libbpf'].decode(errors='replace'))
+                rows[index].update(verdict_cached=True,verdict_cache_key=identity,
+                                   verdict_cache_origin=record['origin'])
+            CACHE.count('stock_load',saved is not None)
+        if reused: write_records(run/'kvm/cached.tar.gz',reused)
+        packed(run/'verdict-cache-inputs.json.gz',json.dumps(dict(objects=objects,
+            image=context[0],btf=context[1],loader=context[2],protocol=context[3])).encode())
+        pending = [index for index in pending if index not in reused]
+        print(f'stock verdict cache: {len(reused)} reused; {len(pending)} need KVM',flush=True)
+        CACHE.snapshot()
     for attempt in range(2):
         size = batch_size if not attempt else 1
         batches = [pending[i:i+size] for i in range(0, len(pending), size)]
@@ -460,11 +578,14 @@ def verify_all(build, run, indices, rows, jobs, batch_size):
             for f in as_completed(futures):
                 for index, measured in f.result().items():
                     raw = measured.pop('verifier_log'); libbpf = measured.pop('libbpf_log')
+                    if CACHE is not None: rows[index]['verdict_cache_key'] = keys[index]
                     apply_verdict(rows[index], measured, raw, libbpf)
                     completed.add(index)
                 print(f'KVM batch complete; admitted {sum(r["admitted"] for r in rows.values())}', flush=True)
         pending = [index for index in pending if index not in completed]
-        if not pending: return
+        if not pending:
+            if CACHE is not None: CACHE.snapshot()
+            return
         if not attempt: print(f'retry {len(pending)} loaders missing records in individual guests', flush=True)
     raise RuntimeError(f'loaders still missing records after individual guest retry: {pending}')
 
@@ -595,12 +716,19 @@ def audit_results(run):
 
 
 def run_once(args):
-    global FROZEN_STAGES
+    global FROZEN_STAGES, CACHE
     FROZEN_STAGES = None
     configure_image(args)
     key = source_key(); stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     run = ROOT/'results'/('wk-'+stamp); run.mkdir(parents=True)
     build = ROOT/'.build/wk-whole-kernel'/stamp; build.mkdir(parents=True)
+    from cache import Cache
+    CACHE = Cache(ROOT/'results/wk-cache',run)
+    CACHE.context = dict(image=digest(image_binary()),btf=digest(image_btf()),
+        ir=digest(CANONICAL/'linked-ir.bc'),source_btf=digest(CANONICAL/'vmlinux.btf'),
+        source_table=digest(CANONICAL/'p-source-table.tsv'),features=digest(CANONICAL/'feature-bits.tsv'),
+        libbpf=digest(CANONICAL/'libbpf-current-cc0b.a'),
+        llvm=digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
     print(f'run {run}; compiler source {key[:12]}', flush=True)
     build_all(build, run, args.jobs)
     rc, names = invoke([build/'driver', '--input', CANONICAL/'linked-ir.bc', '--out', '/dev/null', '--source-names'], run/'source-names.gz')
@@ -632,10 +760,12 @@ def run_once(args):
     assembly_env = dict(environment(), EBPFOS_ASM_FILES_CATALOG=str(build/'assembly-catalog.json'),
         EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'), EBPFOS_ASM_FILES_IMAGE='-',
         EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
-    rc, text = invoke(['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
+    rc, text = cached_command('image/assembly',['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
         '-load-pass-plugin='+str(build/'asm-files.so'),
         '-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify', CANONICAL/'linked-ir.bc', '-o', build/'assembly.bc'],
-        run/'assembly-files.gz', assembly_env, timeout=1800, input_bytes=original_image)
+        run/'assembly-files.gz', {'image':CANONICAL/'linked-ir.bc','catalog':build/'assembly-catalog.json'},
+        {'unit':build/'assembly.bc','report':build/'assembly-report.json'},
+        assembly_env, timeout=1800, input_bytes=original_image)
     packed(run/'assembly-inputs.json.gz', json.dumps(dict(
         original_elf_archive='results/p-asm-files-20261007.tar.gz',
         elf_sha256=hashlib.sha256(original_image).hexdigest(), catalog_sha256=digest(build/'assembly-catalog.json'))).encode())
@@ -646,12 +776,17 @@ def run_once(args):
     # lifting. The assembly batch excludes static-call trampoline definitions;
     # they acquire only their typed runtime bindings here.
     prepared = build/'bindings.bc'
-    rc, text = invoke(['opt-18', '-load-pass-plugin='+str(build/'bindings.so'),
+    rc, text = cached_command('image/bindings',['opt-18', '-load-pass-plugin='+str(build/'bindings.so'),
         '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify', build/'assembly.bc', '-o', prepared],
-        run/'bindings.gz', environment(), timeout=1800)
+        run/'bindings.gz',{'unit':build/'assembly.bc'},{'unit':prepared},environment(),timeout=1800)
     if rc: raise RuntimeError('whole-image bindings: '+text[-2000:])
     (build/'assembly.bc').unlink()
-    rc, text = invoke([build/'units', '--input', prepared, '--out', build/'prepared', '--prepare'], run/'prepare.gz')
+    argv = [build/'units','--input',prepared,'--out',build/'prepared','--prepare']
+    if CACHE is None: rc,text = invoke(argv,run/'prepare.gz')
+    if CACHE is not None:
+        # --out names a directory, but only the derived linked unit is a result.
+        recipe = dict(kind='image/prepare',input=CACHE.file(prepared),reader=CACHE.file(build/'units'),context=CACHE.context)
+        rc,text = CACHE.command(recipe,argv,run/'prepare.gz',{'unit':build/'prepared/linked.bc'},invoke)
     if rc: raise RuntimeError(text)
     prepared.unlink(); prepared = build/'prepared/linked.bc'
     rc, text = invoke([build/'units', '--input', prepared, '--out', build/'inventory', '--inventory'], run/'prepared-inventory.gz')
@@ -685,6 +820,10 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     if not args.limit:
         from retention import prune
         for path in prune(ROOT/'results'): print(f'removed completed batch artifact {path}', flush=True)
+    if CACHE is not None:
+        metrics = CACHE.snapshot(True)
+        print(f'incremental batch seconds {metrics["elapsed_seconds"]:.1f}; {metrics["operations"]}',flush=True)
+        CACHE.close(True); CACHE.prune()
     print(f'complete {run}', flush=True)
     shutil.rmtree(build)
     return key
@@ -842,6 +981,7 @@ def resume_verification(args):
 
 
 def main():
+    global CACHE
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--kernel-build', type=Path, help='explicit alternate L1 build for descriptor BTF and stock KVM; fresh runs default to the canonical image, resumes retain their recorded image')
     p.add_argument('--jobs', type=int, default=os.cpu_count())
@@ -863,6 +1003,7 @@ def main():
         try:
             key = resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
         except Exception as error:
+            if CACHE is not None: CACHE.close(False); CACHE = None
             if not args.watch: raise
             print(f'batch failed; diagnostics retained: {error}', flush=True)
         args.resume = None

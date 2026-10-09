@@ -444,6 +444,10 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         statuses=dict(Counter(r['verification'] for r in rows)), clusters=clusters, blocking_callees=dependencies,
         raw=str(run.relative_to(ROOT)), diagnostic=bool(limit))
     summary['own_body_admitted'] = summary['admitted']
+    metrics = run/'cache-metrics.json.gz'
+    if metrics.exists():
+        with gzip.open(metrics,'rt') as stream: cached=json.load(stream)
+        summary['incremental'] = dict(pre_report_seconds=cached['elapsed_seconds'],operations=cached['operations'])
     summary['unresolved_compiled_bindings'] = compiled_bindings
     summary['measurement'] = 'per-subprogram'
     summary['name_attribution'] = 'encoded LLVM names; ambiguous legacy source names withheld'
@@ -512,6 +516,12 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         'Real callee bodies remain global, except compiler-kept static helpers checked in caller context. '
         'Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. '
         'Test entries are never executed.\n\n')
+    if 'incremental' in summary:
+        metrics=summary['incremental']; operations=metrics['operations']
+        header += (f'Content-addressed rerun: {metrics["pre_report_seconds"]:.1f}s before reporting/audit; '
+            f'{operations.get("stock_load_reused",0)} reused stock loads, '
+            f'{operations.get("stock_load_executed",0)} new KVM loads. '
+            'Cached raw logs undergo the same named-body/closure audit.\n\n')
     if summary['measurement_protocol']['verifier_log_level'] == 1:
         header += 'Stock log level 1 discards earlier successful checks; missing named verdicts remain unmeasured.\n\n'
     if summary['statuses'].get('not_checked') and any(c['cause'].startswith('btf_name_ambiguous') for c in clusters):

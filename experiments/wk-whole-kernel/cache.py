@@ -1,0 +1,170 @@
+"""Content-addressed experiment outputs, never a runtime/verifier code cache."""
+from collections import Counter
+import fcntl
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import tarfile
+import threading
+import time
+import uuid
+from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
+
+
+def content(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def key(recipe):
+    return content(json.dumps(recipe, sort_keys=True, separators=(',', ':')).encode())
+
+
+def verdict_key(obj, image, btf, loader, protocol):
+    # The entire ELF includes every loaded callee's instructions, BTF
+    # prototype and storage initializer, not merely the entry's instructions.
+    return key(dict(object=content(obj), image=image, btf=btf, loader=loader,
+                    protocol=protocol))
+
+
+class Cache:
+    def __init__(self, root, run):
+        self.root, self.run = Path(root), Path(run)
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.lock = threading.RLock()
+        self.files = {}
+        self.used, self.blobs = set(), set()
+        self.counts = Counter()
+        self.started = time.monotonic()
+        self.lease = (self.root/'lease').open('a')
+        fcntl.flock(self.lease, fcntl.LOCK_SH)
+
+    def file(self, path):
+        path = Path(path)
+        stat = path.stat()
+        stamp = (str(path), stat.st_mtime_ns, stat.st_size)
+        with self.lock:
+            if stamp not in self.files: self.files[stamp] = content(path.read_bytes())
+            return self.files[stamp]
+
+    def path(self, category, identity, suffix):
+        return self.root/category/identity[:2]/(identity+suffix)
+
+    def atomic(self, target, write):
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temporary = target.with_name(target.name+'.'+uuid.uuid4().hex+'.tmp')
+        try:
+            write(temporary)
+            os.replace(temporary, target)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+    def blob(self, data):
+        identity = content(data)
+        path = self.path('blobs', identity, '.gz')
+        if not path.exists():
+            self.atomic(path, lambda p: p.write_bytes(gzip.compress(data, compresslevel=1, mtime=0)))
+        with self.lock: self.blobs.add(identity)
+        return identity
+
+    def read_blob(self, identity):
+        data = gzip.decompress(self.path('blobs', identity, '.gz').read_bytes())
+        if content(data) != identity: raise ValueError('cache blob content mismatch: '+identity)
+        with self.lock: self.blobs.add(identity)
+        return data
+
+    def read(self, identity):
+        path = self.path('records', identity, '.zip')
+        if not path.exists(): return None
+        with ZipFile(path) as archive:
+            result = json.loads(archive.read('record.json'))
+            payload = {name: archive.read(name) for name in archive.namelist() if name != 'record.json'}
+        with self.lock: self.used.add(identity)
+        return result, payload
+
+    def put(self, identity, record, payload=None):
+        def write(path):
+            with ZipFile(path, 'w', compression=ZIP_STORED) as archive:
+                archive.writestr('record.json', json.dumps(record, sort_keys=True),compress_type=ZIP_DEFLATED)
+                for name, data in (payload or {}).items():
+                    archive.writestr(name,data,compress_type=ZIP_STORED if name.endswith('.gz') else ZIP_DEFLATED)
+        self.atomic(self.path('records', identity, '.zip'), write)
+        with self.lock: self.used.add(identity)
+
+    def count(self, name, hit):
+        with self.lock: self.counts[name+('_reused' if hit else '_executed')] += 1
+
+    def command(self, recipe, argv, log, outputs, invoke, env=None, timeout=180, input_bytes=None, validate=None):
+        identity = key(recipe)
+        saved = self.read(identity)
+        name = recipe['kind']
+        if saved:
+            record, payload = saved
+            for label, path in outputs.items():
+                if label in record['outputs']:
+                    Path(path).parent.mkdir(parents=True, exist_ok=True)
+                    Path(path).write_bytes(self.read_blob(record['outputs'][label]))
+            Path(log).parent.mkdir(parents=True, exist_ok=True)
+            Path(log).write_bytes(payload['log.gz'])
+            self.count(name, True)
+            return record['rc'], gzip.decompress(payload['log.gz']).decode(errors='replace').split('\n', 1)[1]
+        self.count(name, False)
+        rc, text = invoke(argv, log, env, timeout, input_bytes)
+        # Resource failures are not deterministic compiler results.
+        if rc not in {-9, 124} and (validate is None or validate()):
+            record = dict(rc=rc, outputs={}, origin=str(self.run), recipe=recipe)
+            if not rc:
+                record['outputs'] = {label:self.blob(Path(path).read_bytes()) for label,path in outputs.items()}
+            self.put(identity, record, {'log.gz':Path(log).read_bytes()})
+        return rc, text
+
+    def save_verdict(self, identity, contents, origin):
+        measured = json.loads(contents['json'])
+        # Missing records and transient allocation/transport failures never
+        # become a persistent rejection. Reuse raw complete stock evidence.
+        if (measured['rc'] and measured.get('errno') in {4, 11, 12, 28}) or b'Killed' in contents['libbpf']: return
+        self.put(identity, dict(kind='verdict', origin=origin), contents)
+
+    def snapshot(self, complete=False):
+        with self.lock:
+            data = dict(elapsed_seconds=time.monotonic()-self.started,
+                        operations=dict(self.counts), complete=complete,
+                        records=sorted(self.used), blobs=sorted(self.blobs), run=str(self.run))
+        self.run.mkdir(parents=True, exist_ok=True)
+        (self.run/'cache-metrics.json.gz').write_bytes(gzip.compress(json.dumps(data).encode(), mtime=0))
+        path = self.root/'manifests'/(self.run.name+'.json.gz')
+        self.atomic(path, lambda p:p.write_bytes(gzip.compress(json.dumps(data).encode(), mtime=0)))
+        return data
+
+    def close(self, complete=False):
+        self.snapshot(complete)
+        self.lease.close()
+
+    def prune(self):
+        # A live compiler or benchmark holds a shared lease. Never collect
+        # outputs while another run is still constructing its manifest.
+        with (self.root/'lease').open('a') as lease:
+            try: fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError: return
+            manifests = sorted((self.root/'manifests').glob('*.json.gz'))
+            entries = [(p,json.loads(gzip.decompress(p.read_bytes()))) for p in manifests]
+            completed = [p for p,data in entries if data['complete']][-2:]
+            keep = [data for p,data in entries if p in completed or not data['complete']]
+            for category, field, suffix in [('records','records','.zip'),('blobs','blobs','.gz')]:
+                live = {identity for data in keep for identity in data[field]}
+                for p in (self.root/category).glob('*/*'+suffix):
+                    if p.name.removesuffix(suffix) not in live: p.unlink()
+            for p,data in entries:
+                if data['complete'] and p not in completed: p.unlink()
+
+
+def write_records(path, records):
+    """Materialize unchanged cached raw logs for the existing named-body audit."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(path, 'w:gz', compresslevel=1) as archive:
+        for index, saved in records.items():
+            for kind, raw in saved.items():
+                member = tarfile.TarInfo(f'{index}.{kind}'); member.size = len(raw)
+                archive.addfile(member, io.BytesIO(raw))
