@@ -88,7 +88,12 @@ define i64 @caller(i64 %n, ptr %memory) {
         ('nonnull-read', '%x = load i64, ptr %a\n ret i64 %x', '', 'nonnull', None, '', True),
         ('volatile-read', '%p = getelementptr i8, ptr %a, i64 %n\n %x = load volatile i8, ptr %p, align 1\n %z = zext i8 %x to i64\n ret i64 %z', '', '', None, '', True),
         ('atomic-read', '%x = load atomic i64, ptr %a seq_cst, align 8\n ret i64 %x', '', '', None, '', False),
-        ('pointer-read', '%p = load ptr, ptr %a\n %x = ptrtoint ptr %p to i64\n ret i64 %x', '', '', None, '', False),
+        ('pointer-read', '%p = load ptr, ptr %a\n %x = ptrtoint ptr %p to i64\n ret i64 %x', '', '', None, '', True),
+        ('pointer-chain', '%p = load volatile ptr, ptr %a\n %v = getelementptr i8, ptr %p, i64 8\n %x = load volatile i64, ptr %v\n ret i64 %x', '', '', None, '', True),
+        ('pointer-chain-write', '%p = load ptr, ptr %a\n store i64 %n, ptr %p\n ret i64 %n', '', '', None, '', False),
+        ('pointer-chain-escape', '%p = load ptr, ptr %a\n %x = call i64 @observer(ptr %p)\n ret i64 %x', 'declare i64 @observer(ptr)', '', None, '', False),
+        ('pointer-chain-atomic', '%p = load ptr, ptr %a\n %x = load atomic i64, ptr %p seq_cst, align 8\n ret i64 %x', '', '', None, '', False),
+        ('pointer-chain-store-address', '%p = load ptr, ptr %a\n store ptr %p, ptr %b\n ret i64 %n', '', '', None, '', False),
         ('read-escape', '%x = load i64, ptr %a\n %z = call i64 @observer(ptr %a)\n ret i64 %x', 'declare i64 @observer(ptr)', '', None, '', False),
         ('store', 'store i64 %n, ptr %a\n ret i64 %n', '', '', None, '', False),
         ('forward', '%x = call i64 @observer(ptr %a)\n ret i64 %x', 'declare i64 @observer(ptr)', '', None, '', False),
@@ -96,7 +101,7 @@ define i64 @caller(i64 %n, ptr %memory) {
         ('gep', '%p = getelementptr i8, ptr %a, i64 1\n %x = ptrtoint ptr %p to i64\n ret i64 %x', '', '', None, '', False),
         ('escaped', plain, '@held = global ptr @root', '', None, '', False),
         ('aliased', plain, '@held = alias i64 (ptr, ptr, ptr, ptr, ptr, i64), ptr @root', '', None, '', False),
-        ('nonnull', plain, '', 'nonnull', None, '', False),
+        ('nonnull', plain, '', 'nonnull', None, '', True),
         ('byval', plain, '', 'byval(i64)', None, '', False),
         ('tagged', plain, '', '', None, ', annotations: !7', False),
         ('wrong-source', plain, '', '', '!2, !3, !3, !3, !3, !2', '', False),
@@ -114,7 +119,7 @@ define i64 @caller(i64 %n, ptr %memory) {
             run(name + '-repeat', [*opt, output, '-o', a.out / (name + '-twice.bc')])
             twice = run(name + '-twice-ir', ['llvm-dis-18', a.out / (name + '-twice.bc'), '-o', '-'])
             assert text.splitlines()[1:] == twice.splitlines()[1:]
-            if name in ('load', 'volatile-read', 'nonnull-read'):
+            if name in ('load', 'volatile-read', 'nonnull-read', 'pointer-read', 'pointer-chain'):
                 assert '__ebpfos_read_' in text and 'arg:untrusted' in text
                 assert 'read.address' in text and 'inttoptr' in text
             if name.startswith('unused'):
@@ -145,6 +150,46 @@ define i64 @caller(i64 %n, ptr %memory) {
             baseline = a.out / (name + '-before.bc')
             run(name + '-before', ['opt-18', '-passes=verify', p, '-o', baseline])
             assert output.read_bytes() == baseline.read_bytes()
+    # The forwarding definition precedes its callee. Preparation must carry
+    # ignored slots through extraction, regardless of module order. A retained
+    # descriptor never licenses forwarding to a body that now observes it.
+    forwarding = source('forwarding', 'ret i64 %n')
+    text = forwarding.read_text()
+    forward = '''define i64 @forward(ptr %a, ptr %b, ptr %c, ptr %d, ptr %e, i64 %n) !dbg !15 {
+ %r = call i64 @root(ptr %a, ptr %b, ptr %c, ptr %d, ptr %e, i64 %n), !dbg !16
+ ret i64 %r, !dbg !16
+}
+'''
+    debug = '''
+!15 = distinct !DISubprogram(name: "forward", scope: !1, file: !1, line: 1, type: !5, spFlags: DISPFlagDefinition, unit: !0)
+!16 = !DILocation(line: 1, column: 1, scope: !15)
+'''
+    for order in ('caller-first', 'callee-first'):
+        p = a.out / (order + '.ll')
+        p.write_text((text.replace('define i64 @root', forward + 'define i64 @root', 1)
+                      if order == 'caller-first' else text + forward) + debug)
+        prepared = a.out / (order + '-prepared')
+        run(order + '-prepare', [a.units.resolve(), '--input', p, '--out', prepared, '--prepare'])
+        described = run(order + '-described', ['llvm-dis-18', prepared / 'linked.bc', '-o', '-'])
+        for name in ('root', 'forward'):
+            prototype = next(line for line in described.splitlines()
+                             if line.startswith('define') and '@' + name + '(' in line)
+            assert '"ebpfos.address.value"="unused" %a' in prototype
+        lowered = a.out / (order + '-lowered.bc')
+        run(order + '-lower', [*opt, prepared / 'linked.bc', '-o', lowered])
+        run(order + '-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+                                lowered, '-o', a.out / (order + '.o')])
+        revised = run(order + '-revised', ['llvm-dis-18', lowered, '-o', '-'])
+        assert 'call i64 @root' in revised and revised.count('store volatile i64 ') == 4
+    changed = a.out / 'forwarding-changed-body.ll'
+    changed.write_text(text.replace('ptr  %a', 'ptr "ebpfos.address.value"="unused" %a', 1)
+                      .replace('ret i64 %n', 'store i64 %n, ptr %a, !dbg !14\n ret i64 %n', 1)
+                      .replace('define i64 @root', forward + 'define i64 @root', 1) + debug)
+    unchanged = a.out / 'forwarding-changed-before.bc'
+    output = a.out / 'forwarding-changed-after.bc'
+    run('forwarding-changed-before', ['opt-18', '-passes=verify', changed, '-o', unchanged])
+    run('forwarding-changed-after', [*opt, changed, '-o', output])
+    assert output.read_bytes() == unchanged.read_bytes()
     # Callback tables retain their C function prototype during preparation.
     # The descriptor crosses extraction and is consumed on the exported body.
     prepared = a.out / 'escaped-prepared'
@@ -198,6 +243,7 @@ define i64 @caller(i64 %n) {
     summary = {'positive_cases': sum(case[-1] for case in cases), 'excluded_cases': sum(not case[-1] for case in cases),
                'read_address_argument_type_checks': True, 'idempotent': True,
                'prepared_reader_slot_retained_and_body_rechecked': True,
+               'ignored_forwarding_propagates_in_either_module_order_and_rechecks_bodies': True,
                'extracted_logical_abi_preserved': True, 'linker_refuses_pointer_record_mismatch': True,
                'callback_table_source_prototype_preserved': True,
                'unused_argument_linker_refuses_pointer_record_mismatch': True,

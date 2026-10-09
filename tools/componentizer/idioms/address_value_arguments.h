@@ -8,10 +8,37 @@
 #include "llvm/IR/IRBuilder.h"
 
 namespace ebpfos {
+// Forwarding an address to an ignored formal does not observe its value.
+// Preparation records this requirement before extraction replaces bodies by
+// declarations. Recheck available bodies, including forwarding chains; retain
+// every call and reject any memory access, comparison, escape or special ABI.
+inline bool unusedAddressArgument(llvm::Argument &argument) {
+  using namespace llvm;
+  SmallVector<Argument *, 8> pending{&argument}; SmallPtrSet<Argument *, 16> seen;
+  while (!pending.empty()) {
+    auto *value = pending.pop_back_val(); if (!seen.insert(value).second) continue;
+    for (Use &use : value->uses()) {
+      if (isa<DbgVariableIntrinsic>(use.getUser())) continue;
+      auto *call = dyn_cast<CallInst>(use.getUser());
+      auto *callee = call ? call->getCalledFunction() : nullptr;
+      if (!callee || !call->isArgOperand(&use) || call->isMustTailCall() ||
+          call->hasOperandBundles() || call->getFunctionType() != callee->getFunctionType()) return false;
+      unsigned index = call->getArgOperandNo(&use);
+      if (index >= callee->arg_size() || call->paramHasAttr(index, Attribute::ByVal) ||
+          call->paramHasAttr(index, Attribute::StructRet) || call->paramHasAttr(index, Attribute::InAlloca)) return false;
+      auto descriptor = callee->getAttributes().getParamAttr(index, "ebpfos.address.value");
+      if (!descriptor.isStringAttribute() || descriptor.getValueAsString() != "unused") return false;
+      if (!callee->isDeclaration()) pending.push_back(callee->getArg(index));
+    }
+  }
+  return true;
+}
 // An explicit integral-pointer observation needs the pointer's bits, not a
 // pointer register. Recover that physical value ABI before argument packing.
 // Numeric-only and unused inputs use scalar words. Excess closed read-only
 // addresses use words in the caller-owned tail, with loads in stock readers.
+// Closed pointer chains retain their loaded bits; every downstream read is
+// checked too, so loading an address never grants memory authority.
 // Unused inputs become zero words. Writes, unknown memory operations,
 // pointer forwarding/returns and escaped callable interfaces remain unchanged.
 // Close the complete local address graph. The only forwarding permitted is
@@ -83,7 +110,9 @@ inline bool readAddressArgument(llvm::Argument &argument,
         auto *type = load->getType();
         if (load->getPointerOperand() != value || load->isAtomic() ||
             (!type->isIntegerTy(8) && !type->isIntegerTy(16) &&
-             !type->isIntegerTy(32) && !type->isIntegerTy(64))) return false;
+             !type->isIntegerTy(32) && !type->isIntegerTy(64) &&
+             !(type->isPointerTy() && !type->getPointerAddressSpace()))) return false;
+        if (type->isPointerTy()) pending.push_back(load);
         reads.insert(load); observed = true; continue;
       }
       if (auto *gep = dyn_cast<GetElementPtrInst>(user)) {
@@ -153,9 +182,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     for (Argument &argument : old->args()) {
       if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()) continue;
       bool eligible = true, observed = false;
-      bool unused = llvm::all_of(argument.users(), [](User *user) {
-        return isa<DbgVariableIntrinsic>(user);
-      });
+      bool unused = unusedAddressArgument(argument);
       auto descriptor = old->getAttributes().getParamAttr(argument.getArgNo(), "ebpfos.address.value");
       SmallPtrSet<LoadInst *, 32> argumentReads;
       bool read = !old->isDeclaration() && readAddressArgument(argument, argumentReads);
@@ -183,7 +210,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
                attribute.getKindAsEnum() == Attribute::ReadOnly ||
                attribute.getKindAsEnum() == Attribute::ReadNone ||
                attribute.getKindAsEnum() == Attribute::NoCapture ||
-               ((unused || read) && attribute.getKindAsEnum() == Attribute::NonNull));
+               attribute.getKindAsEnum() == Attribute::NonNull);
         });
       };
       eligible &= ordinary(old->getAttributes().getParamAttrs(argument.getArgNo()));
@@ -222,7 +249,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         if (auto *variable = dyn_cast<DILocalVariable>(node)) inspect(variable);
       for (User *user : argument.users()) {
         if (auto *value = dyn_cast<DbgVariableIntrinsic>(user)) { inspect(value->getVariable()); continue; }
-        if (read) continue;
+        if (read || unused) continue;
         auto *conversion = dyn_cast<PtrToIntInst>(user);
         eligible &= conversion && conversion->getType()->isIntegerTy() &&
             conversion->getType()->getIntegerBitWidth() <= 64;
@@ -259,13 +286,19 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       // A callback table still has its C prototype during binding analysis.
       // Carry the proven value requirement through extraction; each real
       // body is checked again, and declarations use that same physical ABI.
-      for (unsigned index : selected) old->addParamAttr(index,
-          Attribute::get(module.getContext(), "ebpfos.address.value",
-              is_contained(discarded, index) ? "unused" : is_contained(readers, index) ? "read" : "i64"));
+      unsigned newReaders = 0;
+      for (unsigned index : selected) {
+        StringRef value = is_contained(discarded, index) ? "unused" : is_contained(readers, index) ? "read" : "i64";
+        auto original = old->getAttributes().getParamAttr(index, "ebpfos.address.value");
+        if (original.isStringAttribute() && original.getValueAsString() == value) continue;
+        old->addParamAttr(index, Attribute::get(module.getContext(), "ebpfos.address.value", value));
+        ++changed;
+        newReaders += value == "read";
+      }
       if (!old->getMetadata("ebpfos.source.value-abi"))
         old->setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {scope->getType()}));
-      if (!readers.empty()) errs() << "ADDRESS_READ_ABI " << old->getName() << " arguments=" << readers.size() << '\n';
-      changed += selected.size(); continue;
+      if (newReaders) errs() << "ADDRESS_READ_ABI " << old->getName() << " arguments=" << newReaders << '\n';
+      continue;
     }
     if (!old->isDeclaration()) outlineReadLoads(module, selectedReads);
     SmallVector<Type *, 8> types;
@@ -276,6 +309,10 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         if (is_contained(selected, argument.getArgNo())) {
           AttrBuilder bits(module.getContext());
           if (source.hasAttribute(Attribute::NoUndef)) bits.addAttribute(Attribute::NoUndef);
+          // ptrtoint preserves the verifier's pointer register type. Carry
+          // real address bits only in caller-owned slots, including numeric
+          // observations; zero values for ignored inputs may use registers.
+          if (!is_contained(discarded, argument.getArgNo())) bits.addAttribute("ebpfos.address.word");
           source = AttributeSet::get(module.getContext(), bits);
         }
         parameters.push_back(source);

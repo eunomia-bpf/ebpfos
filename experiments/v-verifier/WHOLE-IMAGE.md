@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Put converted address words in caller-owned argument slots, including numeric observations; allow fewer register arguments. Follow closed read chains and ignored forwarding, retaining source linking types | Pending next WK full run. Core `__bpf_trace_devres` emits one pointer, one scalar and a 32-byte record; whole-image lowering passes LLVM verification. WK's active earlier snapshot has +33 compilation gains from argument ABI, admission pending | 4,096 paired native/eBPF KVM cases with real pointer inputs, zero differences across six words; 2,048 NULL/live each. Named global independently accepted. Previous compiler rejects the real-pointer caller with `R2 is not a scalar`; limits unchanged |
 | Give optimized unused/read-only arguments their actual access profile ahead of retained writer requirements; preserve logical source types when erasing pointees | Pending next WK full run; core `mm_free_global_asid` no longer describes `void *` as a non-null writable object. Source instructions unchanged; WK's latest table still reports its old prototype failure | Existing record control: 4,096 paired native/eBPF KVM cases, zero differences across six words. Stores disappear through ordinary optimization; unused and read-only globals independently accepted. Previous compiler fails its non-null call requirement |
 | Carry excess closed read-only addresses in the caller-owned argument record, retaining four pointer registers; check the source scalar loads in ordinary global readers and retain logical linking types | Pending next WK full run; five address slots in four canonical functions described, not admissions. `ZSTD_buildFSETable_body_bmi2` now emits BPF through WK's compiler stages; whole-image LLVM verification passes | Existing argument control extended with five volatile inputs: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 NULL and 2,048 live addresses. Root and reader independently accepted, limits unchanged. Previous compiler reproduces stack-argument failure; typed linker rejects different source records |
 | Describe by-value records split into exact LLVM pointer/scalar fields before extraction and ordinary argument packing; retain logical source layouts | Pending next WK full run; original `__copy_xstate_to_uabi_buf` now emits BPF through WK's compiler stages. Eight source prototypes projected, not admissions; whole-image LLVM verification passes | Generic split-record control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 NULL and 2,048 live field values. Global independently accepted; previous compiler reproduces stack-argument failure; linker rejects a different record layout |
@@ -466,6 +467,14 @@ Private-preparation raw: `results/v-packet-bools-20261008.tar.gz`
 Whole-image preparation projects 396 debug signatures and passes LLVM verification;
 this is not admission. Public mismatches and unidentified pointers remain excluded.
 Core execution/admission is unmeasured; initial diagnostics are retained.
+
+Address-slot raw: `results/v-chain-address-20261009.tar.gz`
+(`host-final-verified/`, `packets-final-verified/`, `differential-complete/`,
+`differential-forwarding/`, `baseline-slots/`, core before/after logs,
+whole-image preparation/verification logs, coverage, WK observation,
+compiler snapshots and binaries). The read-chain/ignored-forwarding control
+also has 4,096 paired KVM cases with zero differences. Canonical core execution
+and this rule's WK admission delta remain unmeasured.
 
 Address-argument raw: `results/v-register-addresses-20261008.tar.gz`
 (`host-final-passed/`, `existing-passed/`, `promoted-passed/`, `differential-prepared/`,

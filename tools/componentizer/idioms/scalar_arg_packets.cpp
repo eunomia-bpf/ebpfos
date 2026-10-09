@@ -17,10 +17,11 @@ struct Shape {
   SmallVector<unsigned, 4> registers;
   SmallVector<unsigned, 8> tail;
 };
-Shape shape(FunctionType *type) {
+Shape shape(FunctionType *type, AttributeList attributes = {}) {
   Shape result;
   // Keep the original register order when it already fits. Otherwise move
-  // every pointer into a register; no pointer is ever stored in the array.
+  // every memory pointer into a register. Converted address words always
+  // occupy slots: ptrtoint cannot satisfy a stock scalar-register prototype.
   bool latePointer = false;
   for (unsigned i = 4; i < type->getNumParams(); ++i)
     latePointer |= type->getParamType(i)->isPointerTy();
@@ -28,13 +29,14 @@ Shape shape(FunctionType *type) {
     for (unsigned i = 0; i < type->getNumParams(); ++i)
       if (type->getParamType(i)->isPointerTy()) result.registers.push_back(i);
   for (unsigned i = 0; i < type->getNumParams(); ++i)
-    if (result.registers.size() < 4 && !is_contained(result.registers, i))
+    if (result.registers.size() < 4 && !is_contained(result.registers, i) &&
+        !attributes.hasParamAttr(i, "ebpfos.address.word"))
       result.registers.push_back(i);
   for (unsigned i = 0; i < type->getNumParams(); ++i)
     if (!is_contained(result.registers, i)) result.tail.push_back(i);
   return result;
 }
-bool eligible(FunctionType *type) {
+bool eligible(FunctionType *type, AttributeList attributes = {}) {
   if (type->isVarArg() || type->getNumParams() <= 5) return false;
   auto word = [](Type *t) {
     return (t->isIntegerTy() && t->getIntegerBitWidth() <= 64) ||
@@ -46,22 +48,22 @@ bool eligible(FunctionType *type) {
     auto *t = type->getParamType(i);
     if (!word(t)) return false;
   }
-  auto plan = shape(type);
-  if (plan.registers.size() != 4) return false;
+  auto plan = shape(type, attributes);
+  if (plan.registers.size() > 4) return false;
   for (unsigned index : plan.tail)
     if (!type->getParamType(index)->isIntegerTy()) return false;
   return true;
 }
-FunctionType *packedType(FunctionType *old) {
+FunctionType *packedType(FunctionType *old, AttributeList attributes) {
   SmallVector<Type *, 5> parameters;
-  for (unsigned i : shape(old).registers) parameters.push_back(old->getParamType(i));
+  for (unsigned i : shape(old, attributes).registers) parameters.push_back(old->getParamType(i));
   parameters.push_back(PointerType::get(old->getContext(), 0));
   return FunctionType::get(old->getReturnType(), parameters, false);
 }
 std::string tailABI(FunctionType *type, AttributeList attributes) {
   std::string result;
   raw_string_ostream stream(result);
-  auto plan = shape(type);
+  auto plan = shape(type, attributes);
   stream << 'r';
   for (unsigned i : plan.registers) stream << i << ',';
   stream << ';';
@@ -90,19 +92,18 @@ uint64_t sourceWidth(DIType *type) {
 }
 AttributeList packedAttributes(LLVMContext &context, AttributeList old, FunctionType *type) {
   SmallVector<AttributeSet, 5> parameters;
-  for (unsigned i : shape(type).registers) parameters.push_back(old.getParamAttrs(i));
+  for (unsigned i : shape(type, old).registers) parameters.push_back(old.getParamAttrs(i));
   AttrBuilder packet(context);
   packet.addAttribute(Attribute::ReadOnly).addAttribute(Attribute::NoCapture);
   parameters.push_back(AttributeSet::get(context, packet));
   return AttributeList::get(context, old.getFnAttrs(), old.getRetAttrs(), parameters);
 }
-void describePacket(Function &function, FunctionType *original) {
+void describePacket(Function &function, FunctionType *original, const Shape &plan) {
   auto *scope = function.getSubprogram();
   if (!scope || !scope->getType()) return;
   auto signature = scope->getType()->getTypeArray();
-  auto plan = shape(original);
   unsigned count = plan.tail.size();
-  if (signature.size() != count + 5) return;
+  if (signature.size() != original->getNumParams() + 1) return;
   DIBuilder debug(*function.getParent(), true);
   SmallVector<Metadata *, 8> members;
   for (unsigned i = 0; i < count; ++i) {
@@ -152,7 +153,7 @@ void describePacket(Function &function, FunctionType *original) {
     auto found = variables.find(variable);
     if (found != variables.end()) return found->second;
     // Tail formals are now source locals loaded from the ABI packet, not
-    // parameters of the emitted five-register function prototype.
+    // parameters of the emitted function prototype.
     auto *local = DILocalVariable::get(function.getContext(), scope,
         variable->getName(), variable->getFile(), variable->getLine(), variable->getType(),
         argument, variable->getFlags(), variable->getAlignInBits(), variable->getAnnotations());
@@ -162,7 +163,7 @@ void describePacket(Function &function, FunctionType *original) {
   SmallVector<Metadata *, 8> retained;
   for (DINode *node : scope->getRetainedNodes())
     retained.push_back(isa<DILocalVariable>(node) ? remap(cast<DILocalVariable>(node)) : node);
-  retained.push_back(debug.createParameterVariable(scope, "scalar_tail", 5,
+  retained.push_back(debug.createParameterVariable(scope, "scalar_tail", plan.registers.size() + 1,
       scope->getFile(), scope->getLine(), pointer, false));
   for (Instruction &i : instructions(function)) {
     if (auto *value = dyn_cast<DbgVariableIntrinsic>(&i)) value->setVariable(remap(value->getVariable()));
@@ -179,7 +180,8 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     for (Function &f : module)
       if (!f.isIntrinsic() && eligible(f.getFunctionType()))
         parameters += component_link::normalizePrivateParameters(f);
-    unsigned addressValues = ebpfos::lowerAddressValueArguments(module);
+    unsigned addressValues = 0;
+    while (unsigned count = ebpfos::lowerAddressValueArguments(module)) addressValues += count;
     SmallVector<Function *, 32> functions;
     SmallVector<CallInst *, 32> calls;
     // Invoke/callbr, musttail and operand bundles need their own ABI rules.
@@ -192,7 +194,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
         excluded.insert(f.getFunctionType());
       bool bad = scope && (!scope->getType() ||
           scope->getType()->getTypeArray().size() != f.arg_size() + 1);
-      if (eligible(f.getFunctionType()) && scope && scope->getType() &&
+      if (eligible(f.getFunctionType(), f.getAttributes()) && scope && scope->getType() &&
           scope->getType()->getTypeArray().size() == f.arg_size() + 1) {
         // Register types also reach the emitted BTF prototype. A failed
         // projection must not leave a promoted scalar described as a pointer.
@@ -201,7 +203,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
                   scope->getType()->getTypeArray()[argument.getArgNo() + 1],
                   argument.getType(), module.getDataLayout()))
             bad = true;
-        for (unsigned i : shape(f.getFunctionType()).tail)
+        for (unsigned i : shape(f.getFunctionType(), f.getAttributes()).tail)
           if (sourceWidth(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[i + 1])) !=
               ((f.getArg(i)->getType()->getIntegerBitWidth() + 7) / 8) * 8)
             bad = true;
@@ -230,7 +232,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     };
     SmallPtrSet<Function *, 32> selected;
     for (Function &f : module)
-      if (!f.isIntrinsic() && eligible(f.getFunctionType()) &&
+      if (!f.isIntrinsic() && eligible(f.getFunctionType(), f.getAttributes()) &&
           !excluded.contains(f.getFunctionType()) && !badPrototypes.contains(&f) &&
           (!badPrototypeTypes.contains(f.getFunctionType()) || directUsesOnly(f))) {
         functions.push_back(&f);
@@ -238,7 +240,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
       }
     for (Function &f : module) for (Instruction &i : instructions(f))
       if (auto *call = dyn_cast<CallInst>(&i))
-        if (!call->isInlineAsm() && !isa<IntrinsicInst>(call) && eligible(call->getFunctionType()) &&
+        if (!call->isInlineAsm() && !isa<IntrinsicInst>(call) && eligible(call->getFunctionType(), call->getAttributes()) &&
             !excluded.contains(call->getFunctionType())) {
           auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
           // A bad source description belongs to that callable, not to every
@@ -249,9 +251,9 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
         }
     for (Function *old : functions) {
       auto *original = old->getFunctionType();
-      auto plan = shape(original);
-      unsigned count = old->arg_size() - 4;
-      auto *next = Function::Create(packedType(old->getFunctionType()), old->getLinkage(),
+      auto plan = shape(original, old->getAttributes());
+      unsigned count = plan.tail.size();
+      auto *next = Function::Create(packedType(old->getFunctionType(), old->getAttributes()), old->getLinkage(),
           old->getAddressSpace(), "", &module);
       next->copyAttributesFrom(old);
       if (auto *source = old->getMetadata("ebpfos.source.value-abi"))
@@ -279,7 +281,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
         for (AllocaInst *allocation : staticStorage)
           allocation->moveBefore(*start, start->end());
         IRBuilder<> b(start);
-        auto *packet = next->getArg(4); packet->setName("scalar_tail");
+        auto *packet = next->getArg(plan.registers.size()); packet->setName("scalar_tail");
         // Nullable memory is the stock global-argument contract. No nonnull
         // tag is introduced. A null ABI packet has no corresponding C call.
         b.CreateCondBr(b.CreateICmpEQ(packet, ConstantPointerNull::get(cast<PointerType>(packet->getType()))), missing, read);
@@ -305,14 +307,14 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
         b.CreateBr(read->getNextNode());
       }
       next->setSubprogram(old->getSubprogram()); old->setSubprogram(nullptr);
-      describePacket(*next, original);
+      describePacket(*next, original, plan);
       old->replaceAllUsesWith(next);
       old->eraseFromParent();
     }
     for (CallInst *old : calls) {
-      auto plan = shape(old->getFunctionType());
+      auto plan = shape(old->getFunctionType(), old->getAttributes());
       IRBuilder<> entry(&*old->getFunction()->getEntryBlock().getFirstInsertionPt());
-      unsigned count = old->arg_size() - 4;
+      unsigned count = plan.tail.size();
       auto *storage = ArrayType::get(entry.getInt64Ty(), count);
       auto *packet = entry.CreateAlloca(storage, nullptr, "scalar.tail"); packet->setAlignment(Align(8));
       IRBuilder<> b(old); b.SetCurrentDebugLocation(old->getDebugLoc());
@@ -322,7 +324,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
         b.CreateAlignedStore(b.CreateZExtOrTrunc(old->getArgOperand(plan.tail[i]), b.getInt64Ty()),
             b.CreateConstInBoundsGEP2_32(storage, packet, 0, i), Align(8));
       args.push_back(packet);
-      auto *next = b.CreateCall(packedType(old->getFunctionType()), old->getCalledOperand(), args);
+      auto *next = b.CreateCall(packedType(old->getFunctionType(), old->getAttributes()), old->getCalledOperand(), args);
       next->setCallingConv(old->getCallingConv());
       next->setAttributes(packedAttributes(module.getContext(), old->getAttributes(), old->getFunctionType()));
       next->addFnAttr(Attribute::get(module.getContext(), "ebpfos.scalar-tail",

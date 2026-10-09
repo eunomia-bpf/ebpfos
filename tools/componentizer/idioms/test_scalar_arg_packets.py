@@ -86,18 +86,34 @@ def main():
     address_prototype = next(line for line in text.splitlines()
                              if line.startswith('define') and '@five_addresses(' in line)
     assert address_prototype.count('ptr ') == 2
+    assert address_prototype.count(',') == 2
+    assert 'r0,5,;' in text  # Address words never consume scalar registers.
+    offset_prototype = next(line for line in text.splitlines()
+                            if line.startswith('define') and '@six_pointer_offsets(' in line)
+    assert offset_prototype.count(',') == 2 and offset_prototype.count('ptr ') == 2
     assert 'ebpfos.source.value-abi' in text and '__ebpfos_address_bits' in text
     unused_prototype = next(line for line in text.splitlines()
                             if line.startswith('define') and '@six_with_unused(' in line)
     assert unused_prototype.count('ptr ') == 3 and unused_prototype.count(',') == 4
     assert '__ebpfos_unused_argument' in text
+    forward_prototype = next(line for line in text.splitlines()
+                             if line.startswith('define') and '@six_forwarded_unused(' in line)
+    assert forward_prototype.count('ptr ') == 3 and forward_prototype.count(',') == 4
     read_prototype = next(line for line in text.splitlines()
                           if line.startswith('define') and '@six_with_reads(' in line)
     assert read_prototype.count('ptr ') == 5  # Four memory inputs and the tail.
     assert 'r1,2,3,4,;' in text  # The read address and seed occupy tail words.
     assert '__ebpfos_read_64_a8_volatile' in text and 'ebpfos.checked.read' in text
+    chain_prototype = next(line for line in text.splitlines()
+                           if line.startswith('define') and '@six_with_chain(' in line)
+    assert chain_prototype.count('ptr ') == 5
+    chain_body = text.split('@six_with_chain(', 1)[1].split('\n}', 1)[0]
+    assert 'load volatile ptr' not in chain_body and 'inttoptr' in chain_body
     run('pointer-repeat', [*opt, pointer_fixed, '-o', a.out / 'pointers-twice.bc'])
-    assert pointer_fixed.read_bytes() == (a.out / 'pointers-twice.bc').read_bytes()
+    twice_text = run('pointer-twice-ir', ['llvm-dis-18', a.out / 'pointers-twice.bc', '-o', '-'])
+    # LLVM can renumber bitcode metadata kinds during parsing. Require the
+    # complete instructions, attributes and debug descriptions to agree.
+    assert text.splitlines()[1:] == twice_text.splitlines()[1:]
     run('pointer-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', pointer_fixed,
         '-o', a.out / 'pointers.o'])
 

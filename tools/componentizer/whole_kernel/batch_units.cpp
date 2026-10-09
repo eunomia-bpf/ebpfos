@@ -109,7 +109,9 @@ int main(int argc, char **argv) {
       }
     errs() << "FRAGMENT_PARAMETER_PROJECTIONS functions=" << fragments << '\n';
     errs() << "PRIVATE_PARAMETER_PROJECTIONS functions=" << projections << '\n';
-    errs() << "ADDRESS_VALUE_ABI arguments=" << ebpfos::lowerAddressValueArguments(*source, true) << '\n';
+    unsigned addresses = 0;
+    while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
+    errs() << "ADDRESS_VALUE_ABI arguments=" << addresses << '\n';
   }
   // Aliases are escaping interfaces for this analysis; retain that evidence
   // until after contracts have been inferred on the original private symbols.
