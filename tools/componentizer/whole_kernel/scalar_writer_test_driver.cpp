@@ -363,6 +363,16 @@ static std::optional<WriterView> writerView(Argument &argument) {
         if(!integer && ebpfos::literalPointerStorage(*store->getValueOperand()))
           integer=IntegerType::get(store->getContext(),layout.getPointerSizeInBits(0));
       }
+      // Atomic updates still touch one ordinary scalar slot. Observe its
+      // input and final bits without changing the source atomic operation or
+      // ordering. The differential owns this object privately on both sides;
+      // this checks sequential results, not concurrent linearizability.
+      if(auto *rmw=dyn_cast<AtomicRMWInst>(user)) {
+        address=rmw->getPointerOperand();integer=dyn_cast<IntegerType>(rmw->getValOperand()->getType());write=true;
+      }
+      if(auto *exchange=dyn_cast<AtomicCmpXchgInst>(user)) {
+        address=exchange->getPointerOperand();integer=dyn_cast<IntegerType>(exchange->getCompareOperand()->getType());write=true;
+      }
       if(address!=value || !integer || integer->getBitWidth()>64 || offset<0 ||
           uint64_t(offset)>=view.bytes ||
           layout.getTypeStoreSize(integer).getFixedValue()>view.bytes-uint64_t(offset))return std::nullopt;

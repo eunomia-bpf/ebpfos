@@ -1,7 +1,8 @@
-# U — whole-image effect rules, 2026-10-08
+# U — whole-image effect rules, 2026-10-09
 
 | Rule / step | Whole-image output | Newly admitted | Differential test |
 | --- | --- | --- | --- |
+| Immutable record walks expose their actual integer field values; one-record recurrence with a mandatory nonempty header read | Whole-image scan: **28 record-walk functions**; all 28 paired: **17 → 17 compiled / 2 → 3 admitted**, no admission losses | Core `init_scattered_cpuid_features`: **0 → 1 admitted**; original atomic capability write and CPUID operations retained. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, three observation windows covering 11 scalar slots, zero mismatches**; original native body unchanged |
 | Exact scalar field declarations from IR/BTF | 9,323 stores / 2,725 functions; table not wired into WK | Unmeasured | 25 host controls; no new admission claim |
 | Late `cttz` expansion after O2 bitmap recognition | Core RCU example reaches later assembly failures | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: 1,024 pairs × 4 values, zero mismatches; unchanged `_find_first_bit`; canonical load passes |
 | Late ordinary dynamic `memcpy` / `memset` expansion after O2 loop recognition | Exact same `slab_alloc_node` unit: baseline unsupported `memset` → BPF object emitted | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: 1,024 pairs × 160 bytes, zero mismatches; both transfer bodies admitted; canonical load passes |
@@ -47,6 +48,17 @@
 | Acyclic PHI/select writers retain every same-layout argument and close each argument's full use graph | Whole-image interfaces **605 → 607**, zero losses; all **187** WK store rows analyzed after the lifter: **31 → 33**, both arguments of verifier-core `regs_refine_cond_op` | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **482-instruction** object. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **22 original views** through five windows; exact execution object also canonical stock-admitted |
 | Complete embedded same-layout copies retain unowned representations; closed copy sources declare required bounded memory | Whole-image writer interfaces **607 → 616**, zero losses; all **187** WK store rows: **33 → 34**, verifier-core `set_loop_callback_state` | Representative with valid calling entry **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **107-instruction** body and executable input bytes. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **87 original views** through 18 windows; exact execution object also canonical stock-admitted |
 | Union scalar spans intersect each alternative's actual extent; shorter alternatives contribute padding without extending pointer, const or owned fields | Whole-image writer interfaces **616 → 623**, zero losses; all **187** WK store rows: **34 → 36**, core `fpstate_init_user` and `amd_pmu_lbr_hw_config` | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **10-instruction** body and executable input bytes. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs × four original views, zero mismatches**; native body and feature-test assembly unchanged; exact execution object also canonical stock-admitted |
+
+- Record-walk raw: `results/u-record-table-20261009.tar.gz`; summary:
+  `results/u-record-table-20261009/summary.json`. Stock canonical admission;
+  execution uses the existing NET=y image with its own matching KOperation
+  descriptor IDs. The atomic observation diagnostic checks sequential results
+  on private objects, not concurrent linearizability. Failed wrong-image,
+  incomplete-extraction and log-overflow diagnostics are retained. The record
+  controls include skipped reads, zero-byte witnesses, nonunit/reverse walks,
+  mutable/interposable/volatile/atomic tables and poison fields. Latest full
+  WK is **13,794 compiled / 2,495 admitted / 2,338 closure-complete**; the
+  new rule's full-run delta is pending.
 
 - Union-padding raw: `results/u-union-padding-20261009.tar.gz`; summary:
   `results/u-scalar-bitfields-20261009/summary.json`. **10 contracts / 12

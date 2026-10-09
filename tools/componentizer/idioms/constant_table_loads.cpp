@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Select the actual contents of small immutable tables, retaining pointer roots.
+#include "constant_record_tables.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -99,12 +100,17 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
     if (layout.getPointerSizeInBits(0) != 64 || layout.getIndexSizeInBits(0) != 64 ||
         layout.isNonIntegralAddressSpace(0)) return PreservedAnalyses::all();
     unsigned pointers = 0, integers = 0, functions = 0;
+    auto &functionAnalyses=analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
     for (Function &function : module) {
+      if(function.isDeclaration())continue;
+      unsigned records=ebpfos::lowerConstantRecordTables(function,functionAnalyses);
+      if(records)functionAnalyses.invalidate(function,PreservedAnalyses::none());
+      integers+=records;
       SmallVector<std::pair<LoadInst *, Table>, 8> loads;
       for (Instruction &instruction : instructions(function))
         if (auto *load = dyn_cast<LoadInst>(&instruction))
           if (auto source = table(*load, layout)) loads.emplace_back(load, *source);
-      bool changed = false;
+      bool changed = records!=0;
       for (auto &[load, sourceValue] : loads) {
         Table *source = &sourceValue;
         IRBuilder<> builder(load); builder.SetCurrentDebugLocation(load->getDebugLoc());

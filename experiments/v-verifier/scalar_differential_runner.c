@@ -36,7 +36,9 @@ int main(int argc, char **argv) {
   uint64_t first_min = strtoull(argv[2], NULL, 0), first_max = strtoull(argv[3], NULL, 0);
   if (!count || first_min > first_max || first_max - first_min == UINT64_MAX) return 2;
 #ifndef NATIVE_ORACLE
-  static char log_buffer[4 * 1024 * 1024];
+  // Record-heavy global checks exceeded the old diagnostic buffer. This
+  // stores the stock log; it changes no verifier analysis or budget.
+  static char log_buffer[32 * 1024 * 1024];
   // Level 1 discards earlier successful subprogram checks. Retain each named
   // global verdict when a representative object contains several exports.
   LIBBPF_OPTS(bpf_object_open_opts, options, .kernel_log_level = 2);

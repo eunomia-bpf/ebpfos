@@ -7,6 +7,8 @@ typedef unsigned long word;
 struct links { void *p[4][2];word values[3]; };
 void moving_many(struct links *p) { for(word i=0;i<4;i++){p->p[i][0]=&p->p[i][0];p->p[i][1]=&p->p[i][0];}for(word i=0;i<3;i++)p->values[i]=i+7; }
 struct record { void *volatile head; word tail; };
+word atomic_rmw(struct record *p,word seed,word mask) { return __atomic_fetch_xor(&p->tail,mask,__ATOMIC_SEQ_CST); }
+word atomic_exchange(struct record *p,word seed,word expected,word replacement) { return __atomic_compare_exchange_n(&p->tail,&expected,replacement,0,__ATOMIC_SEQ_CST,__ATOMIC_SEQ_CST) ? expected : expected^1; }
 struct bool_record { _Bool input; word output; };
 void bool_copy(struct bool_record *p) { p->output=p->input ? 11 : 17; }
 void clear_then_link(struct record *p) { p->head=0;p->head=&p->tail; }
@@ -33,7 +35,7 @@ def main():
         (a.out/(label+'.log')).write_text(r.stdout+r.stderr);return r
     (a.out/'source.c').write_text(SOURCE)
     run('source',['clang-18','-O1','-g','-fno-delete-null-pointer-checks','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc']).check_returncode()
-    accepted=('clear_then_link','link_then_clear','conditional_link','conditional_only')
+    accepted=('clear_then_link','link_then_clear','conditional_link','conditional_only','atomic_rmw','atomic_exchange')
     excluded=('arbitrary_then_link','arbitrary_zero_link','link_then_arbitrary','differing_targets','partial_then_link')
     for entry in accepted+excluded:
         r=run(entry,[a.driver.resolve(),'--input',a.out/'source.bc','--entry',entry,'--memory-input','--out',a.out/(entry+'.bc')])
@@ -56,6 +58,21 @@ def main():
     for value in (0,1,17,0xffffffffffffffff):
         data=request(0,value,0xdeadbeef,0,0,0)
         assert driver(data)==0 and data[5]==0,value
+    for name in ('atomic_rmw','atomic_exchange'):
+        run(name+'-native',[a.driver.resolve(),'--input',a.out/'source.bc','--entry',name,
+            '--memory-input','--native','--out',a.out/(name+'-native.bc')]).check_returncode()
+        run(name+'-object',['clang-18','-shared','-fPIC',a.out/(name+'-native.bc'),'-o',a.out/(name+'.so')]).check_returncode()
+        atomic=ctypes.CDLL(str((a.out/(name+'.so')).resolve())).__v_scalar_driver
+        atomic.argtypes=[ctypes.POINTER(ctypes.c_uint64)];atomic.restype=ctypes.c_uint32
+        for seed in range(64):
+            initial=(seed<<32)|seed
+            operand=initial if seed%2 else initial^0xdeadbeef
+            replacement=0xffffffffffffffff^initial
+            data=request(0,initial,operand,replacement,0,0)
+            assert atomic(data)==0
+            expected=(initial^operand,initial) if name=='atomic_rmw' else (
+                (replacement,initial) if operand==initial else (initial,initial^1))
+            assert (data[0],data[5])==expected,(name,seed,list(data))
     run('many-native',[a.driver.resolve(),'--input',a.out/'source.bc','--entry','moving_many',
         '--memory-input','--native','--observation-selector','--view-input',a.out/'source.bc',
         '--out',a.out/'many.bc']).check_returncode()
@@ -114,6 +131,7 @@ def main():
     summary=dict(accepted=len(accepted),excluded=len(excluded),original_bodies_unchanged=True,
         null_input_domain_host_checks=4,boolean_input_domain_host_checks=6,
         selected_windows=3,selected_fields=11,view_extent_rejections=1,
-        private_scalar_configuration_checks=1,private_configuration_exclusions=3,kvm_execution_claim=False)
+        private_scalar_configuration_checks=1,private_configuration_exclusions=3,
+        atomic_slot_host_checks=128,kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()
