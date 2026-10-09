@@ -2,6 +2,7 @@
 """Publish P's completed WK baseline; never publish a partial batch."""
 import argparse
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -37,6 +38,16 @@ def main():
     # verdicts. A prefix or missing member is not a whole-image baseline.
     if summary['diagnostic'] or summary['measured'] != 20965:
         raise RuntimeError('refusing to publish an incomplete image measurement')
+    # Observed failure: numeric KOperation IDs from another BTF/image can
+    # bind a different operation. Preserve the actual batch identity.
+    kernel = Path(identity['kernel_build'])
+    for name, path in [('vmlinux.btf', kernel/'vmlinux'),
+                       ('image.bzImage', kernel/'arch/x86/boot/bzImage')]:
+        digest = hashlib.sha256()
+        with path.open('rb') as stream:
+            for chunk in iter(lambda: stream.read(1 << 20), b''): digest.update(chunk)
+        if digest.hexdigest() != identity['input'][name]:
+            raise RuntimeError(f'{name} changed after compilation; recompile before publishing this image baseline')
     by_name = {row['function']: row for row in rows}
     bodies = [by_name[name] for name in assembly['definitions']]
     compiled = sum(row['compiled'] for row in bodies)
