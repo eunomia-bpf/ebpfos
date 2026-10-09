@@ -61,8 +61,9 @@ compiled / {summary['admitted']:,} own-body admitted /
 {summary['auxiliary']['compiled']}/{summary['auxiliary']['measured']} compile,
 {summary['auxiliary']['admitted']} admit. LLVM 18.1.3; matching U L1 image
 SHA256 `{image}`, stock KVM verifier, limits unchanged. This frozen compiler
-includes the removed template fallback; its totals cannot establish MC-only
-compilation. No canonical admission delta or rule acceptance is claimed.
+includes the removed template fallback and unproved CMPXCHG alignment; its
+totals cannot establish corrected MC compilation. No canonical admission
+delta or rule acceptance is claimed.
 [Canonical WK results](../wk-whole-kernel/STATUS.md).
 
 All **{assembly['selected']} real assembly rows** were attempted together:
@@ -71,6 +72,7 @@ alias obligations / {assembly['unavailable']} unavailable**. SC owns trampolines
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Derive locked-memory alignment from dominating LLVM accesses; require it for CMPXCHG | WK admission pending. Matched full-image MC replay: 372 additional sites lower, 614 unproved CMPXCHG sites retained; 107 functions leave nonempty inline assembly, 18 re-enter | 34 host controls; old compiler fails CMPXCHG regression. 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-source-local-align-20261009.tar.gz`, `results/p-source-local-align-atomic-kvm-20261009.tar.gz` |
 | Normalize a standalone MC LOCK prefix for arithmetic, XADD and CMPXCHG | +0 full-image MC replacements; corrected WK admission pending, no acceptance claimed | 32 host controls; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-lock-prefix-kvm-20261009.tar.gz` |
 | Remove template fallback after MC rejection | Corrected-compiler WK admission pending; 1,929 sites in 1,029 functions retained explicitly in full-image replay | No new opcode semantics; 31 host controls pass; old compiler fails alignment/shared-bit regression |
 | Frozen inline/file compiler with matching U L1 BTF/image, including removed fallback | First diagnostic baseline: {summary['admitted']:,} original bodies admit; {compiled}/29 lifted file bodies compile, {admitted}/29 admit | Existing local arithmetic/exchange families: 1,024 separate native/eBPF KVM pairs each, zero differences |
@@ -78,6 +80,7 @@ alias obligations / {assembly['unavailable']} unavailable**. SC owns trampolines
 
 Open core requirements: exception recovery (nofault copies, machine-check
 copies); CPU storage identity (`_prb_read_valid`, `native_sched_clock`);
+alignment proof or an unaligned LOCK KOperation (`_raw_spin_lock`, `_raw_write_lock`);
 P7/P8 task-stack context (`__switch_to_asm`). SHA-RORX and BLAKE AVX-512
 exceed the unchanged BPF stack limit. All-eBPF boot/BusyBox is untested.
 

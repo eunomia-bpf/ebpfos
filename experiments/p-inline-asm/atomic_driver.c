@@ -8,6 +8,28 @@
 struct request {unsigned function,seed;};
 struct answer {int result;unsigned untouched;unsigned long values[4];};
 struct answer closure_answer SEC(".bss.answer");
+#if !defined(LOCAL_ARITHMETIC_DRIVER) && !defined(LOCAL_EXCHANGE_DRIVER)
+unsigned long atomic_cells[2] SEC(".bss.atomic_cells");
+/* The selected pointer remains an argument; its earlier source load proves
+ * alignment locally. No caller alignment annotation is added by the lifter. */
+static __attribute__((noinline)) unsigned long atomic_at_pointer(
+    volatile unsigned long *memory,unsigned long expected,unsigned long value,
+    unsigned mode) {
+  unsigned long before=*memory;
+  if (!mode) {
+    unsigned char success;
+    asm volatile(LOCK_SITE "cmpxchgq %3,%1"
+        : "=@cce"(success), "+m"(*memory), "+a"(expected)
+        : "r"(value) : "memory");
+    closure_answer.result=success;
+    return before^expected;
+  }
+  asm volatile(LOCK_SITE "xaddq %0,%1"
+      : "+r"(value), "+m"(*memory) : : "memory");
+  closure_answer.result=0;
+  return before^value;
+}
+#endif
 #if defined(LOCAL_ARITHMETIC_DRIVER) || defined(LOCAL_EXCHANGE_DRIVER)
 struct __attribute__((packed,aligned(8))) local_counter32 {unsigned before;unsigned char pad;unsigned counter;unsigned char after;};
 struct __attribute__((packed,aligned(8))) local_counter64 {unsigned long before;unsigned char pad;unsigned long counter;unsigned char after;};
@@ -71,21 +93,12 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
   if(request->function) {LOCAL_EXCHANGES(unsigned long,"q",local64);}
   else {LOCAL_EXCHANGES(unsigned,"l",local32);}
 #else
-  if (!request->function) {
-    unsigned char success;
-    unsigned long expected=seed&1?initial:~initial;
-    asm volatile(LOCK_SITE "cmpxchgq %3,%1"
-        : "=@cce"(success), "+m"(closure_answer.values[2]), "+a"(expected)
-        : "r"(value) : "memory");
-    closure_answer.result=success;closure_answer.values[3]=expected;
-  } else {
-    asm volatile(LOCK_SITE "xaddq %0,%1"
-        : "+r"(value), "+m"(closure_answer.values[2]) : : "memory");
-    closure_answer.result=0;closure_answer.values[3]=value;
-  }
-#endif
-#if !defined(LOCAL_ARITHMETIC_DRIVER) && !defined(LOCAL_EXCHANGE_DRIVER)
-  closure_answer.untouched=0;
+  atomic_cells[0]=initial;atomic_cells[1]=initial;
+  unsigned selected=seed&1;
+  closure_answer.values[3]=atomic_at_pointer(&atomic_cells[selected],
+      selected?initial:~initial,value,request->function);
+  closure_answer.values[2]=atomic_cells[selected];
+  closure_answer.untouched=atomic_cells[selected^1]!=initial;
 #endif
   return 0;
 }

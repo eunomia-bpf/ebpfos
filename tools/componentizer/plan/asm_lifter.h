@@ -7,6 +7,8 @@
 #include "asm_immediate_constraints.h"
 
 #include "llvm/IR/InlineAsm.h"
+#include "llvm/IR/Dominators.h"
+#include "llvm/IR/InstIterator.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Intrinsics.h"
@@ -434,6 +436,41 @@ static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *address,
   return x86_effects::cpuStorageAddress(builder, address, bits, access);
 }
 
+// A dominating LLVM memory access already requires its declared alignment.
+// Transfer that fact only between constant offsets of the identical SSA base;
+// this adds no contract to the function's callers or to another control path.
+static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
+                                   unsigned required) {
+  const DataLayout &layout = site->getModule()->getDataLayout();
+  Align known = getKnownAlignment(pointer, layout, site);
+  if (known.value() >= required) return known;
+  unsigned addressSpace = pointer->getType()->getPointerAddressSpace();
+  unsigned width = layout.getIndexSizeInBits(addressSpace);
+  if (width > 64) return known;
+  APInt offset(width, 0);
+  Value *base = pointer->stripAndAccumulateConstantOffsets(layout, offset, false);
+  DominatorTree dominators(*site->getFunction());
+  for (Instruction &instruction : instructions(*site->getFunction())) {
+    Value *access = nullptr;
+    Align alignment(1);
+    if (auto *load = dyn_cast<LoadInst>(&instruction)) {
+      access = load->getPointerOperand(); alignment = load->getAlign();
+    } else if (auto *store = dyn_cast<StoreInst>(&instruction)) {
+      access = store->getPointerOperand(); alignment = store->getAlign();
+    }
+    if (!access || alignment <= known ||
+        access->getType()->getPointerAddressSpace() != addressSpace ||
+        !dominators.dominates(&instruction, site)) continue;
+    APInt accessOffset(width, 0);
+    if (access->stripAndAccumulateConstantOffsets(layout, accessOffset, false) != base)
+      continue;
+    Align proved = commonAlignment(alignment, (offset - accessOffset).getZExtValue());
+    if (proved > known) known = proved;
+    if (known.value() >= required) break;
+  }
+  return known;
+}
+
 static bool liftDeadLea(CallBase *call, InlineAsm *assembly,
                         std::string *liftedOpcode = nullptr) {
   if (!isa<CallInst>(call) || assembly->hasSideEffects() ||
@@ -828,6 +865,9 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   if (gs && StringRef(registerInfo->getName(instruction.getOperand(4).getReg())) != "GS")
     return false;
   bool local = !instruction.getFlags();
+  if (!local && (memory->getType()->getPointerAddressSpace() ||
+      sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8))
+    return false;
   // The unlocked instruction permits unaligned words. Its descriptor checks
   // the actual read/write span without claiming alignment on this pointer.
   if (local && (!koperation_data::descriptorId(*call->getModule(),
@@ -966,7 +1006,7 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
   bool local = !instruction.getFlags();
   if (gs && (StringRef(registerInfo->getName(
           instruction.getOperand(6).getReg())) != "GS" ||
-      (!local && getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value()
+      (!local && sourceMemoryAlignment(memory, call, bits / 8).value()
           < bits / 8)))
     return false;
   if (liftedOpcode)
@@ -1249,7 +1289,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   // A LOCK operation is one atomic effect, never a volatile load/store pair.
   if (locked && (!memoryClobber ||
       memory->getType()->getPointerAddressSpace() != 0 ||
-      getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value() < bits / 8))
+      sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8))
     return false;
   if (!locked && (bitOr || !koperation_data::descriptorId(*call->getModule(),
           bits == 32 ? "local_add32" : "local_add64") ||
@@ -1263,7 +1303,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   while (auto *ge = dyn_cast<GEPOperator>(memoryBase))
     memoryBase = ge->getPointerOperand()->stripPointerCasts();
   if (gs && isa<GlobalVariable>(memoryBase) && (
-      getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value()
+      sourceMemoryAlignment(memory, call, bits / 8).value()
           < bits / 8))
     return false;
   if (binary) {

@@ -12,6 +12,49 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_locked_memory_alignment_from_dominating_source_access(self):
+        assembly='call void asm sideeffect "lock; incq $0", "=*m,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,ptr elementtype(i64) %p)'
+        for prefix in ('%old=load volatile i64,ptr %p,align 8',
+                       '%field=getelementptr inbounds i8,ptr %p,i64 16\n%old=load volatile i64,ptr %field,align 8',
+                       'store volatile i64 0,ptr %p,align 8\n%old=add i64 0,0'):
+            body=f'define i64 @update(ptr %p) {{\n{prefix}\n{assembly}\nret i64 %old\n}}'
+            lifted,_=self.lower(body)
+            self.assertNotIn('lock;',lifted)
+            self.assertIn('atomicrmw volatile add',lifted)
+            self.assertNotIn('ptr align 8 %p',lifted)
+        for body in (
+                f'define i64 @control(ptr %p) {{\n{assembly}\n%old=load volatile i64,ptr %p,align 8\nret i64 %old\n}}',
+                f'define i64 @control(ptr %p,ptr %other) {{\n%old=load volatile i64,ptr %other,align 8\n{assembly}\nret i64 %old\n}}',
+                f'define i64 @control(ptr %p) {{\n%old=load volatile i64,ptr %p,align 1\n{assembly}\nret i64 %old\n}}',
+                f'define i64 @control(ptr %p) {{\n%field=getelementptr inbounds i8,ptr %p,i64 4\n%old=load volatile i64,ptr %field,align 8\n{assembly}\nret i64 %old\n}}',
+                f'define i64 @control(ptr %p,i64 %index) {{\n%field=getelementptr inbounds i8,ptr %p,i64 %index\n%old=load volatile i64,ptr %field,align 8\n{assembly}\nret i64 %old\n}}',
+                f'''define void @control(ptr %p,i1 %condition) {{
+entry: br i1 %condition,label %access,label %merge
+access: %old=load volatile i64,ptr %p,align 8
+br label %merge
+merge: {assembly}
+ret void
+}}'''):
+            retained,_=self.lower(body)
+            self.assertIn('lock;',retained)
+            self.assertNotIn('atomicrmw',retained)
+
+    def test_locked_compare_exchange_requires_proved_alignment(self):
+        for bits,suffix in ((32,'l'),(64,'q')):
+            body=f'''define {{i8,i{bits}}} @compare(ptr %p,i{bits} %expected,i{bits} %value) {{
+%before=load volatile i{bits},ptr %p,align {bits//8}
+%old=call {{i8,i{bits}}} asm sideeffect "lock; cmpxchg{suffix} $3,$1", "={{@ccz}},=*m,={{ax}},r,*m,2,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %p,i{bits} %value,ptr elementtype(i{bits}) %p,i{bits} %expected)
+ret {{i8,i{bits}}} %old
+}}'''
+            lifted,_=self.lower(body)
+            self.assertNotIn('lock;',lifted)
+            self.assertIn('cmpxchg ptr',lifted)
+            for control in (body.replace(f'%before=load volatile i{bits},ptr %p,align {bits//8}', ''),
+                            body.replace(f'align {bits//8}', 'align 1')):
+                retained,_=self.lower(control)
+                self.assertIn('lock;',retained)
+                self.assertNotIn('cmpxchg ptr',retained)
+
     def test_separate_lock_prefix_binds_to_one_memory_instruction(self):
         for bits,suffix in ((32,'l'),(64,'q')):
             for opcode,operation in (('inc','add'),('dec','sub'),('add','add'),('sub','sub'),('or','or')):

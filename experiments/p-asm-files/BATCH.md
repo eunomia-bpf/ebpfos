@@ -6,6 +6,7 @@ compile. Static-call trampolines remain SC's lane.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Derive locked-memory alignment from dominating LLVM loads/stores; require proof for CMPXCHG | WK admission pending. Matched full-image MC replay: 372 additional sites lower, 614 unproved CMPXCHG sites retained; 107 functions leave nonempty inline assembly, 18 re-enter | 34 host controls pass; old compiler fails CMPXCHG regression. 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-source-local-align-20261009.tar.gz`, `results/p-source-local-align-atomic-kvm-20261009.tar.gz` |
 | Normalize one standalone MC LOCK prefix into its memory instruction for arithmetic, XADD and CMPXCHG | +0 replacements in the full prepared-image replay; WK admission pending, no rule acceptance claimed | 32 host controls pass; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission |
 | Remove assembly-template recipes after MC rejection; retain unsupported instructions and require module assembly preparation | Pending WK's next full run. The full prepared-image replay retains 1,929 sites in 1,029 functions previously replaced by the fallback | No new opcode semantics. 31 host constraint tests pass; regression fails on the old compiler for guessed atomic alignment and shared unlocked bit updates |
 | Frozen configured-image compiler, including the removed fallback | 14,464/20,965 original functions compile; full stock admission and closure-complete pending. Partial KVM records: 2,788 prepared objects, 625 named admissions including auxiliaries | Existing local arithmetic/exchange families: 1,024 separate native/eBPF KVM pairs each, zero differences; no rule acceptance claimed |
@@ -33,6 +34,9 @@ fallback. Its counts cannot establish MC-only compilation.
 Open core requirements: exception recovery for nofault copies and
 `copy_mc_enhanced_fast_string`; CPU storage identity in `_prb_read_valid`
 and `native_sched_clock`; P7/P8 task-stack context for `__switch_to_asm`.
+`_raw_spin_lock` and `_raw_write_lock` now retain CMPXCHG until alignment
+is proved or the configured image supplies a single-instruction unaligned
+LOCK KOperation. The frozen baseline includes the unchecked CMPXCHG lowering.
 SHA-RORX and BLAKE AVX-512 still exceed the unchanged BPF stack limit.
 All-eBPF boot/BusyBox remains untested. Canonical IR/BTF/images are referenced.
 

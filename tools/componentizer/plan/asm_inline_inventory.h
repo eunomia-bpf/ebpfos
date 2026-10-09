@@ -58,8 +58,11 @@ inline json::Object inlineInstructionInventory(Module &module) {
   };
   json::Object rejected;for (auto &[reason,count]:failures) rejected[reason]=count;
   json::Array forms;for (auto &[key,row]:failureForms) forms.push_back(std::move(row));
+  json::Array nonemptyNames;
+  for (const auto &name:nonemptyOwners) nonemptyNames.push_back(name);
   return json::Object{{"inline_sites",sites},{"decoded_sites",decoded},{"bound_koperations",boundOperations},{"failures",std::move(rejected)},
       {"functions_with_inline_asm",owners.size()},{"functions_with_nonempty_inline_asm",nonemptyOwners.size()},
+      {"function_names_with_nonempty_inline_asm",std::move(nonemptyNames)},
       {"failure_forms",std::move(forms)},
       {"opcodes",rows(opcodes)},{"families",rows(families)}};
 }
