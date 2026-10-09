@@ -514,6 +514,30 @@ processed 12 insns (limit 1000000)
         self.assertEqual(owner("pointer_provenance: # invalid mem access '<symbol>'",[]),'V')
         self.assertEqual(owner("btf_prototype: arg## reference type('<symbol>') size cannot be determined",[]),'V')
 
+    def test_prototype_clusters_do_not_split_on_measurement_or_legacy_names(self):
+        rows=[]
+        for name, candidates in [('number',['write']),('string',['pointer']),('legacy',['write'])]:
+            debug=name if name=='legacy' else '__wk_btf_'+name.encode().hex()
+            rows.append(dict(function=name,compiled=True,admitted=False,verification='verifier_failure',
+                verifier_class='btf_prototype',idiom_candidates=candidates,
+                verifier_message=f'Arg#0 type STRUCT in {debug}() is not supported yet.'))
+        cluster,=report.failure_clusters(rows)
+        self.assertEqual(cluster['functions'],3)
+        self.assertEqual(cluster['owner'],'V')
+        self.assertEqual(cluster['cause'],'btf_prototype: Arg## type STRUCT in <function>() is not supported yet.')
+        self.assertEqual(cluster['examples'],['legacy','number','string'])
+        self.assertEqual(len(cluster['idiom_breakdown']),2)
+        self.assertEqual(len(cluster['diagnostic_breakdown']),3)
+        self.assertIn('__wk_btf_',rows[0]['verifier_message'])
+        for row in rows:
+            row['verifier_class']='return_abi'
+            debug=row['function'] if row['function']=='legacy' else '__wk_btf_'+row['function'].encode().hex()
+            row['verifier_message']=f'Global function {debug}() return value not void or scalar. Only those are supported.'
+        cluster,=report.failure_clusters(rows)
+        self.assertEqual(cluster['functions'],3)
+        self.assertEqual(cluster['owner'],'V')
+        self.assertTrue(cluster['cause'].startswith('return_abi: Global function <function>() return value not void or scalar.'))
+
     def test_auxiliary_callee_is_in_the_conjunction(self):
         graph = {'source':dict(id='0', function='source',callees='generated',indirect='0'),
                  'generated':dict(id='1',function='generated',callees='',indirect='0')}

@@ -151,6 +151,8 @@ measurement call to a pure void export. These are load checks, not execution.
 
 The top twenty clusters rank normalized causes alone. Compiler diagnostics and
 M2 candidate sets are breakdowns within a cause, retained in `summary.json.gz`.
+Encoded and legacy body names in prototype and return diagnostics do not split
+a cause; the complete original messages remain in the diagnostic breakdown.
 Inline assembly belongs to P (effect semantics with U), unimplemented LLVM
 opcodes to U, CALLX/8d to SC, and linkage/BTF sizes/pointer provenance to V.
 `subprogram-verdicts.jsonl.gz` retains the observed checks with load IDs.

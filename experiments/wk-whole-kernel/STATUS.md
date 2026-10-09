@@ -35,6 +35,6 @@ U effects/opcodes; V types; P assembly (effects with U); SC bindings/CALLX. Clos
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores; saved-result audit included).
 
-Audit: 13,537 complete KVM loads; four missing records retried. Raw named verdicts, first failures, closure and rankings match (`whole-run-audit.json.gz`). Function delta: compiled 59 gained/430 lost; own-body 101/20; closure 72/18. Compiler losses: 360 P assembly, 70 V return-type carrier. Own-body losses: 19 P assembly; `sscanf` unchecked because `vsscanf` (P) did not compile. No per-rule attribution; owner differential tests required.
+Audit: 13,537 complete KVM loads; four missing records retried. Raw named verdicts, first failures, closure and rankings match (`whole-run-audit.json.gz`). Function delta: compiled 59 gained/430 lost; own-body 101/20; closure 72/18. Compiler losses: 360 P assembly, 70 V return-type carrier. Own-body losses: 19 P assembly; `sscanf` unchecked because `vsscanf` (P) did not compile. Saved-log regrouping removes body-name splits; gradients unchanged. No per-rule attribution; owner differential tests required.
 
-Active `wk-20261009T061904Z`: compiled **13585/20,965**, 162 gained/0 lost (70 return-type carrier, 63 argument ABI, 29 assembly). Six preparation workers; own-body/closure pending. Compressed compiler delta alongside that run.
+Active `wk-20261009T061904Z`: compiled **13585/20,965**, 162 gained/0 lost (70 return-type carrier, 63 argument ABI, 29 assembly). Preparation checkpoint: 2,263 load objects; 11 failures, all baseline failures. Own-body/closure pending. Compressed compiler delta alongside that run.

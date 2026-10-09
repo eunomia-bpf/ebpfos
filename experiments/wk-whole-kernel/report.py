@@ -134,6 +134,9 @@ def cause(row):
     elif stage == 'elf_section': text = 'function or data section cannot be linked by libbpf'
     elif stage == 'unresolved_symbol': text = 'unresolved extern or call binding'
     else:
+        # Stock messages include our encoded body name (or a legacy debug
+        # name). It identifies evidence, not a different prototype failure.
+        text = re.sub(r'(Global function |\bin )[^\s()]+(?=\(\))', r'\1<function>', text)
         text = re.sub(r'0x[0-9a-fA-F]+|\b\d+\b|R\d+|r\d+', '#', text)
         semantic_types = {'scalar','mem_or_null','map_value_or_null','map_value','fp','ctx','UNKNOWN'}
         text = re.sub(r"'([^']+)'",lambda match:match[0] if match[1] in semantic_types else "'<symbol>'",text)
@@ -301,24 +304,10 @@ def previous_reports(results, before, inputs=None):
             if inputs is None or reports[name].get('comparison_inputs') == inputs]
 
 
-def publish(run, rows, inventory, limit, auxiliary=()):
-    run = run.resolve()
-    prior_report = None
-    if (run/'summary.json.gz').exists():
-        with gzip.open(run/'summary.json.gz','rt') as stream: prior_report = json.load(stream)
-    candidates = idioms(); graph = {r['function']: r for r in inventory}
-    if not auxiliary: auxiliary = recover_auxiliary(run, rows, inventory)
-    refresh_failure_diagnostics(run, [*rows, *auxiliary])
-    enrich_compiler_failures(run, [*rows, *auxiliary])
-    dependencies = dependency_rank([*rows, *auxiliary], graph)
-    compiled_bindings = compiled_binding_rank([*rows, *auxiliary])
-    complete = complete_functions([*rows, *auxiliary], graph) & {r['function'] for r in rows}
+def failure_clusters(rows, auxiliary=()):
+    """Rank causes; retain diagnostic and idiom breakdowns within each cause."""
     groups = defaultdict(list)
     for row in rows:
-        row['idiom_candidates'] = list(candidates.get(row['function'], ()))
-        row['closure_complete'] = row['function'] in complete
-        row.setdefault('own_body_verdict', 'not_compiled' if not row['compiled'] else 'not_checked')
-        row['own_body_admitted'] = row['admitted']
         if not row['admitted']: groups[cause(row)].append(row)
     clusters = []
     callee_lanes = {r['function']:owner(r.get('compiler_cause',''),[]) for r in [*rows,*auxiliary] if not r['compiled']}
@@ -333,6 +322,27 @@ def publish(run, rows, inventory, limit, auxiliary=()):
             examples=sorted(r['function'] for r in members)[:3],
             idiom_breakdown=[dict(idioms=list(i),functions=n) for i,n in breakdown.most_common()],
             diagnostic_breakdown=[dict(message=m,functions=n) for m,n in diagnostics.most_common()]))
+    return clusters
+
+
+def publish(run, rows, inventory, limit, auxiliary=()):
+    run = run.resolve()
+    prior_report = None
+    if (run/'summary.json.gz').exists():
+        with gzip.open(run/'summary.json.gz','rt') as stream: prior_report = json.load(stream)
+    candidates = idioms(); graph = {r['function']: r for r in inventory}
+    if not auxiliary: auxiliary = recover_auxiliary(run, rows, inventory)
+    refresh_failure_diagnostics(run, [*rows, *auxiliary])
+    enrich_compiler_failures(run, [*rows, *auxiliary])
+    dependencies = dependency_rank([*rows, *auxiliary], graph)
+    compiled_bindings = compiled_binding_rank([*rows, *auxiliary])
+    complete = complete_functions([*rows, *auxiliary], graph) & {r['function'] for r in rows}
+    for row in rows:
+        row['idiom_candidates'] = list(candidates.get(row['function'], ()))
+        row['closure_complete'] = row['function'] in complete
+        row.setdefault('own_body_verdict', 'not_compiled' if not row['compiled'] else 'not_checked')
+        row['own_body_admitted'] = row['admitted']
+    clusters = failure_clusters(rows, auxiliary)
     summary = dict(denominator=20965, measured=len(rows), compiled=sum(r['compiled'] for r in rows),
         admitted=sum(r['admitted'] for r in rows), closure_complete=len(complete),
         statuses=dict(Counter(r['verification'] for r in rows)), clusters=clusters, blocking_callees=dependencies,
