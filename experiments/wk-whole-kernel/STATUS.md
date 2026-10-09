@@ -35,6 +35,6 @@ U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
 
-Audit: 13,876 KVM loads; named verdicts, compiler logs, closure and blocker rankings match (`whole-run-audit.json.gz`). Function delta (`function-delta.json.gz`): compiled 3 gained/0 lost; own-body 35 gained/0 lost; closure 34 gained/0 lost. Auxiliary `sha256_ni_transform` lost compilation to the stack limit; previously unadmitted. No per-rule attribution; owner differential tests required.
+Audit: 13,876 KVM loads; named verdicts, compiler logs, closure and blocker rankings match (`whole-run-audit.json.gz`). Function delta (`function-delta.json.gz`): compiled 3 gained/0 lost; own-body 35 gained/0 lost; closure 34 gained/0 lost. No per-rule attribution; owner differential tests required.
 
-Active `wk-20261009T004617Z`: compiled **13794/20,965**, +33 gained/0 lost; all gains previously failed argument ABI (V), reducing that cause 254→221. Own-body/closure pending; compressed compilation table/delta saved. Auxiliary `sha256_ni_transform` compiles again. Previously admitted `int3_selftest_callee`/`nop_func` are absent and unreferenced in the prepared graph.
+Active `wk-20261009T004617Z`: compiled **13794/20,965**, +33 gained/0 lost; all gains previously failed argument ABI (V), reducing that cause 254→221. Own-body/closure pending; compressed compilation table/delta saved. Auxiliary `sha256_ni_transform` compiles again. Previously admitted `int3_selftest_callee`/`nop_func` are absent and unreferenced in the prepared graph. V call typing now fails for `invalidate_non_owning_refs`/`release_reference` (nonnull proof); both previously bounds-rejected.
