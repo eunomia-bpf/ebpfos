@@ -83,6 +83,41 @@ int main() {
     expect(!source->getMetadata("ebpfos.percpu.gs-only"));
     expect(!x86_effects::cpuStorageAddress(effect, source, bits, x86_effects::CpuAccess::Read));
   }
+  // An array access is still GS-only when its original index is bounded.
+  // Ordinary aliases and indices that escape the template remain excluded.
+  for (unsigned mask : {1U, 3U}) {
+    LLVMContext context; Module module("indexed CPU storage", context);
+    module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+    IRBuilder<> builder(context);
+    auto *array = ArrayType::get(builder.getInt64Ty(), 2);
+    auto *source = new GlobalVariable(module, array, false, GlobalValue::ExternalLinkage,
+        ConstantAggregateZero::get(array), "indexed");
+    source->setSection(".data..percpu"); source->setAlignment(Align(8));
+    auto *offsets = ArrayType::get(builder.getInt64Ty(), 4);
+    new GlobalVariable(module, offsets, false, GlobalValue::ExternalLinkage,
+        ConstantAggregateZero::get(offsets), "__per_cpu_offset");
+    auto *function = Function::Create(FunctionType::get(builder.getInt64Ty(),
+        {builder.getInt64Ty()}, false), GlobalValue::ExternalLinkage, "read", module);
+    builder.SetInsertPoint(BasicBlock::Create(context, "entry", function));
+    auto *index = builder.CreateAnd(function->getArg(0), builder.getInt64(mask));
+    auto *address = builder.CreateGEP(array, source, {builder.getInt64(0), index});
+    auto *type = FunctionType::get(builder.getInt64Ty(), {builder.getPtrTy()}, false);
+    auto *call = builder.CreateCall(type, InlineAsm::get(type,
+        "movq %gs:$1, $0", "=r,*m", true), {address});
+    call->addParamAttr(0, Attribute::get(context, Attribute::ElementType, builder.getInt64Ty()));
+    builder.CreateRet(call);
+    x86_effects::analyzeCpuStorage(module);
+    expect(bool(source->getMetadata("ebpfos.percpu.gs-only")) == (mask == 1));
+    IRBuilder<> effect(call);
+    expect(bool(x86_effects::cpuStorageAddress(effect, address, 64,
+        x86_effects::CpuAccess::Read)) == (mask == 1));
+    if (mask == 1) {
+      effect.CreateLoad(builder.getInt64Ty(), address);
+      x86_effects::analyzeCpuStorage(module);
+      expect(!source->getMetadata("ebpfos.percpu.gs-only"));
+    }
+    expect(!verifyModule(module, &errs()));
+  }
   LLVMContext context;
   DataLayout layout("e-p:64:64-i64:64-n8:16:32:64-S128");
   auto *record = StructType::get(context, {Type::getInt64Ty(context), PointerType::get(context, 0)});

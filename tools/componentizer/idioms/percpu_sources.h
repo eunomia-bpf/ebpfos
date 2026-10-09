@@ -39,6 +39,13 @@ inline bool onlyGsMemory(CallBase &call, Value &global, StringMap<bool> &cache, 
     int64_t offset = 0;
     bool source = value && GetPointerBaseWithConstantOffset(value, offset,
         call.getModule()->getDataLayout()) == &global;
+    if (!source && value && constraint.isIndirect && code=="m") {
+      auto *type=call.getParamElementType(argument-1);
+      if (type && type->isSized() && !call.getModule()->getDataLayout().getTypeStoreSize(type).isScalable())
+        if (auto field=cpuFieldAddress(value,call.getModule()->getDataLayout().getTypeStoreSize(type),
+                                      call.getModule()->getDataLayout()))
+          source=field->global==&global;
+    }
     if (source) {
       if (constraint.isIndirect && code == "m") operand.text = "(%r11)";
       else if (!constraint.isIndirect && code == "i") {

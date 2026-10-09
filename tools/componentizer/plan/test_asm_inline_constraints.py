@@ -188,6 +188,38 @@ ret void
             retained,_=self.lower(replacement)
             self.assertIn('asm sideeffect',retained)
 
+    def test_indexed_gs_loads_keep_the_original_bounded_address(self):
+        for bits,suffix in ((32,'l'),(64,'q')):
+            source=f'''@table = global [2 x i{bits}] zeroinitializer, section ".data..percpu", align 8, !ebpfos.percpu.gs-only !0
+@__per_cpu_offset = global [4 x i64] zeroinitializer
+!0 = !{{}}
+define i{bits} @read(i64 %input) {{
+%index=and i64 %input,1
+%memory=getelementptr [2 x i{bits}],ptr @table,i64 0,i64 %index
+%value=call i{bits} asm sideeffect "mov{suffix} %gs:$1,$0", "=r,*m,~{{flags}}"(ptr elementtype(i{bits}) %memory)
+ret i{bits} %value
+}}'''
+            lifted,_=self.lower(source)
+            self.assertNotIn(' asm ',lifted)
+            self.assertIn('@__ebpfos_percpu_table',lifted)
+            self.assertIn(f'load volatile i{bits}',lifted)
+            signed=source.replace('%index=and i64 %input,1',
+                    '%index=ashr i64 %input,63').replace(
+                    f'%memory=getelementptr [2 x i{bits}],ptr @table,i64 0,i64 %index',
+                    f'%middle=getelementptr [2 x i{bits}],ptr @table,i64 0,i64 1\n'
+                    f'%memory=getelementptr i{bits},ptr %middle,i64 %index')
+            signed_lifted,_=self.lower(signed)
+            self.assertNotIn(' asm ',signed_lifted)
+            self.assertIn('@__ebpfos_percpu_table',signed_lifted)
+            # No source bound or storage-identity fact may be manufactured.
+            for control in (source.replace('and i64 %input,1','add i64 %input,0'),
+                            source.replace('and i64 %input,1','and i64 %input,3'),
+                            source.replace(', !ebpfos.percpu.gs-only !0',''),
+                            source.replace('i64 0,i64 %index','i64 -1,i64 %index')):
+                retained,_=self.lower(control)
+                self.assertIn(' asm ',retained)
+                self.assertNotIn('@__ebpfos_percpu_table',retained)
+
     def test_gs_stores_select_signed_immediates_or_full_width_registers(self):
         prefix='''@__per_cpu_offset = constant [4 x i64] zeroinitializer
 @word = global i64 0, section ".data..percpu", align 8, !ebpfos.percpu.gs-only !0

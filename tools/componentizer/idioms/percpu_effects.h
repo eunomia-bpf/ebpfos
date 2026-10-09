@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "percpu_address.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/ADT/STLExtras.h"
@@ -153,22 +154,31 @@ inline Value *cpuStorageAddress(IRBuilder<> &builder, Value *address,
   if (bits != 8 && bits != 16 && bits != 32 && bits != 64) return nullptr;
   auto &module = *builder.GetInsertBlock()->getModule();
   const auto &layout = module.getDataLayout();
-  int64_t offset = 0;
-  auto *global = dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(address, offset, layout));
+  auto field=cpuFieldAddress(address,bits/8,layout);
+  if (!field) return nullptr;
+  auto *global=field->global;
   if (!global || global->getAddressSpace() || !global->hasInitializer() ||
       global->isConstant() || !global->getSection().starts_with(".data..percpu") ||
       !global->getMetadata("ebpfos.percpu.gs-only") || !cpuInstances(module)) return nullptr;
   Type *type = global->getValueType();
   if (!type->isSized() || layout.getTypeAllocSize(type).isScalable()) return nullptr;
-  uint64_t size = layout.getTypeAllocSize(type), bytes = bits / 8;
-  if (offset < 0 || uint64_t(offset) > size || bytes > size - uint64_t(offset) ||
-      pointerBytes(type, offset, bytes, layout)) return nullptr;
+  uint64_t bytes = bits / 8;
+  if (pointerBytes(type,field->first,field->last-field->first+bytes,layout)) return nullptr;
   if (access == CpuAccess::LockedRmw &&
-      (global->getAlign().valueOrOne().value() < bytes || uint64_t(offset) % bytes)) return nullptr;
+      (global->getAlign().valueOrOne().value() < bytes ||
+       field->constant.urem(bytes)!=0 || llvm::any_of(field->indices,[&](const auto &term) {
+         return term.second.urem(bytes)!=0;
+       }))) return nullptr;
   auto *cpuType = FunctionType::get(builder.getInt32Ty(), false);
   auto *helper = ConstantExpr::getIntToPtr(builder.getInt64(8), builder.getPtrTy());
   auto *cpu = builder.CreateCall(cpuType, helper, {}, "cpu.instance");
-  return cpuInstanceAddress(builder, *global, offset, cpu);
+  auto *selected=cpuInstanceAddress(builder,*global,0,cpu);
+  if (!selected) return nullptr;
+  Value *offset=builder.getInt(field->constant);
+  for (auto &[index,scale]:field->indices)
+    offset=builder.CreateAdd(offset,builder.CreateMul(
+        builder.CreateSExtOrTrunc(index,builder.getInt64Ty()),builder.getInt(scale)));
+  return builder.CreateGEP(builder.getInt8Ty(),selected,offset,"cpu.indexed.field");
 }
 
 }
