@@ -9,10 +9,27 @@ import sys
 import tarfile
 from collections import defaultdict
 
-from report import cause, compiler_cause, owner
+from report import cause, compiler_cause, owner, history_archives
 from retention import RawDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def previous_value(previous, name, table=False):
+    """Read the audit's baseline without unpacking externally compressed history."""
+    previous = Path(previous)
+    path = previous/name
+    if path.exists():
+        with gzip.open(path, 'rt') as stream:
+            return [json.loads(line) for line in stream] if table else json.load(stream)
+    for run_name, archive in history_archives(previous.parent):
+        if run_name != previous.name: continue
+        for member in archive:
+            if member.name != name: continue
+            with gzip.open(archive.extractfile(member), 'rt') as stream:
+                return [json.loads(line) for line in stream] if table else json.load(stream)
+        raise ValueError(f'{previous.name}: retained {name} missing')
+    raise FileNotFoundError(path)
 
 
 def audit(run):
@@ -181,17 +198,9 @@ def audit(run):
     if 'previous' in summary:
         previous = ROOT / summary['previous']
 
-        def old_read(name, table=False):
-            if previous.exists():
-                with gzip.open(previous / name, 'rt') as stream:
-                    return [json.loads(line) for line in stream] if table else json.load(stream)
-            with tarfile.open(ROOT / 'results/wk-history' / (previous.name + '.tar.gz')) as archive:
-                with gzip.open(archive.extractfile(name), 'rt') as stream:
-                    return [json.loads(line) for line in stream] if table else json.load(stream)
-
-        old_identity = old_read('identity.json.gz')
+        old_identity = previous_value(previous, 'identity.json.gz')
         assert comparison == {key: old_identity['input'][key] for key in comparison}
-        old_rows = old_read('per-function.jsonl.gz', True)
+        old_rows = previous_value(previous, 'per-function.jsonl.gz', True)
         delta_evidence = dict(previous=summary['previous'], gradients={})
         for metric in ['compiled', 'admitted', 'closure_complete']:
             before = {row['function'] for row in old_rows if row[metric]}

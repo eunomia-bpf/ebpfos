@@ -17,6 +17,7 @@ from report import complete_functions, recover_auxiliary, refresh_failure_diagno
 from run import verifier_failure, classify, global_root_verified, apply_verdict, decode_results
 import run
 import report
+import audit as batch_audit
 from subprograms import verdicts, collect_evidence, configure_names, source_name
 from retention import RawDirectory, bundle_raw, prune
 from report import compiler_cause, dependency_rank, compiled_binding_rank, previous_reports, comparison_inputs, enrich_compiler_failures, gradient_delta
@@ -634,6 +635,8 @@ processed 12 insns (limit 1000000)
             self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000002Z')],[2])
             self.assertEqual(gradient_delta(iter(after),previous),expected)
             self.assertFalse(history.exists())
+            self.assertEqual(batch_audit.previous_value(previous,'summary.json.gz')['compiled'],2)
+            self.assertEqual(batch_audit.previous_value(previous,'per-function.jsonl.gz',True),before)
 
     def test_delta_does_not_mix_guest_images_in_live_or_retired_runs(self):
         canonical = dict(input={'linked-ir.bc':'ir', 'vmlinux.btf':'btf', 'image.bzImage':'stock'})
