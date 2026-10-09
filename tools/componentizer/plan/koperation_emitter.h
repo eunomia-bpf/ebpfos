@@ -3,6 +3,7 @@
 #include "koperation_result.h"
 #include "llvm/IR/IRBuilder.h"
 #include <cstdio>
+#include <utility>
 
 namespace koperation_data {
 using namespace llvm;
@@ -104,22 +105,37 @@ inline Value *emitAtomicIncDec(IRBuilder<> &builder, unsigned btfId,
       {memory, builder.getIntN(bits, 0), builder.getIntN(bits, 0)}, bits, true, bits / 8, true);
 }
 
-// Bit64 recipes 2/3 preserve signed register bit-string addressing and
-// return the old bit. Immediate indices are wrapped by the MC caller first.
+// Select the exact word touched by a signed x86 register bit-string index.
+// This is ordinary source address arithmetic, not an inbounds or alignment
+// claim. The descriptor sees the same effective address and low six bits;
+// its stock proof checks that selected word. Immediate indices have already
+// been wrapped by MC and therefore leave the base unchanged.
+inline std::pair<Value *, Value *> bit64Word(IRBuilder<> &builder,
+                                            Value *memory, Value *index) {
+  Value *word = builder.CreateAShr(index, builder.getInt64(6));
+  Value *selected = builder.CreateGEP(builder.getInt64Ty(), memory, word,
+                                      "bit.word");
+  return {selected, builder.CreateAnd(index, builder.getInt64(63))};
+}
+
+// Bit64 recipes 2/3 return the old bit. Rebase before the proof call so its
+// original eight-byte write remains visible to source ownership/ABI analysis.
 inline Value *emitLockedBit64(IRBuilder<> &builder, unsigned btfId,
                               Value *memory, Value *index, bool reset) {
+  auto [selected, bit] = bit64Word(builder, memory, index);
   return emitKoperation(builder, btfId,
       (uint64_t(btfId) << 8) | (reset ? 3 : 2),
-      {memory, index}, 64, true);
+      {selected, bit}, 64, true, 8, true);
 }
 
 // Bit64 recipes 4/5 perform one unlocked BTR/BTS. Their scalar result is
 // zero, not CF; only callers without a source flag output may use them.
 inline Value *emitLocalBit64(IRBuilder<> &builder, unsigned btfId,
                              Value *memory, Value *index, bool reset) {
+  auto [selected, bit] = bit64Word(builder, memory, index);
   return emitKoperation(builder, btfId,
       (uint64_t(btfId) << 8) | (reset ? 4 : 5),
-      {memory, index}, 64, true);
+      {selected, bit}, 64, true, 8, true);
 }
 
 } // namespace koperation_data

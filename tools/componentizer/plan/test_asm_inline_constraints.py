@@ -159,7 +159,13 @@ ret void
                     lifted,_=self.lower(source)
                     self.assertNotIn('lock;',lifted)
                     self.assertNotIn('atomicrmw',lifted)
-                    self.assertNotIn('getelementptr',lifted)
+                    self.assertIn('!ebpfos.koperation.memory !',lifted)
+                    if index=='$$255':
+                        self.assertNotIn('getelementptr',lifted)
+                    else:
+                        self.assertIn('ashr i64 %index, 6',lifted)
+                        self.assertIn('getelementptr i64',lifted)
+                        self.assertNotIn('getelementptr inbounds',lifted)
                     self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
                     self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
                     precise,_=self.lower(source.replace('~{memory},',''))
