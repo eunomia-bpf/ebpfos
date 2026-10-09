@@ -12,6 +12,36 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_locked_logical_memory_instructions(self):
+        for bits,suffix in ((32,'l'),(64,'q')):
+            for operation in ('and','or','xor'):
+                for operand,code in (('$2','r'),('$2','i'),('$2','e'),('$$-1',None)):
+                    for flag in ('s','z'):
+                        source='i'+str(bits)+' '+('%value' if code=='r' else '-1')
+                        constraints='=*m,={@cc'+flag+'},'+(code+',' if code else '')+'*m,~{memory},~{flags}'
+                        arguments=f'ptr elementtype(i{bits}) %p,'+(source+',' if code else '')+f'ptr elementtype(i{bits}) %p'
+                        body=f'''define i8 @logical(ptr align {bits//8} %p,i{bits} %value) {{
+%flag=call i8 asm sideeffect "lock; {operation}{suffix} {operand},$0", "{constraints}"({arguments})
+ret i8 %flag
+}}'''
+                        lifted,_=self.lower(body)
+                        self.assertNotIn('lock;',lifted)
+                        self.assertIn('atomicrmw volatile '+operation,lifted)
+                        self.assertNotIn('load volatile',lifted)
+                        for control in (body.replace(f'align {bits//8}','align 1'),
+                                        body.replace('lock; ',''),
+                                        body.replace('~{memory},','')):
+                            retained,_=self.lower(control)
+                            self.assertIn('asm sideeffect',retained)
+                            self.assertNotIn('atomicrmw',retained)
+        # A qword memory instruction only encodes a sign-extended imm32.
+        retained,_=self.lower('''define void @out_of_range(ptr align 8 %p) {
+call void asm sideeffect "lock; andq $1,$0", "=*m,i,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,i64 2147483648,ptr elementtype(i64) %p)
+ret void
+}''')
+        self.assertIn('lock;',retained)
+        self.assertNotIn('atomicrmw',retained)
+
     def test_locked_memory_alignment_from_dominating_source_access(self):
         assembly='call void asm sideeffect "lock; incq $0", "=*m,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,ptr elementtype(i64) %p)'
         for prefix in ('%old=load volatile i64,ptr %p,align 8',

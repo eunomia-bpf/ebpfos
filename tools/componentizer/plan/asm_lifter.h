@@ -1210,10 +1210,17 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
                      (constraint.Codes[1] == "i" ||
                       constraint.Codes[1] == "e")))) ||
                   (constraint.Codes.size() == 1 &&
-                   constraint.Codes.front() == "r"))) {
+                   (constraint.Codes.front() == "r" ||
+                    constraint.Codes.front() == "i" ||
+                    constraint.Codes.front() == "e")))) {
         source = value;
         auto *constant = dyn_cast<ConstantInt>(value);
-        sourceImmediate = constraint.Codes.size() == 2 && constant &&
+        bool immediateOnly = constraint.Codes.size() == 1 &&
+            constraint.Codes.front() != "r";
+        if (immediateOnly && (!constant ||
+            (constant->getBitWidth() == 64 && !constant->getValue().isSignedIntN(32))))
+          return false;
+        sourceImmediate = (immediateOnly || constraint.Codes.size() == 2) && constant &&
             (constant->getBitWidth() == 32 ||
              constant->getValue().isSignedIntN(32));
         if (sourceImmediate)
@@ -1259,11 +1266,15 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
              opcode == "SUB" + std::to_string(bits) + "mi8" ||
              opcode == "SUB32mi" ||
              opcode == "SUB" + std::to_string(bits) + "mi32";
-  bool bitOr = opcode == "OR" + std::to_string(bits) + "mr" ||
-               opcode == "OR" + std::to_string(bits) + "mi8" ||
-               opcode == "OR32mi" ||
-               opcode == "OR" + std::to_string(bits) + "mi32";
-  bool binary = add || sub || bitOr;
+  auto logicalOpcode = [&](StringRef operation) {
+    std::string stem = operation.str() + std::to_string(bits);
+    return opcode == stem + "mr" || opcode == stem + "mi8" ||
+           opcode == operation.str() + "32mi" || opcode == stem + "mi32";
+  };
+  bool bitOr = logicalOpcode("OR"), bitAnd = logicalOpcode("AND"),
+       bitXor = logicalOpcode("XOR");
+  bool logical = bitOr || bitAnd || bitXor;
+  bool binary = add || sub || logical;
   constexpr unsigned lockPrefix = 0x10;
   bool locked = instruction.getFlags() == lockPrefix;
   if ((instruction.getFlags() && !locked) || !(increment || decrement || binary) ||
@@ -1291,7 +1302,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
       memory->getType()->getPointerAddressSpace() != 0 ||
       sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8))
     return false;
-  if (!locked && (bitOr || !koperation_data::descriptorId(*call->getModule(),
+  if (!locked && (logical || !koperation_data::descriptorId(*call->getModule(),
           bits == 32 ? "local_add32" : "local_add64") ||
       memory->getType()->getPointerAddressSpace()))
     return false;
@@ -1339,6 +1350,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   if (locked) {
     updated = x86_effects::emitLockedArithmetic(builder,
         (decrement || sub) ? AtomicRMWInst::Sub : bitOr ? AtomicRMWInst::Or :
+            bitAnd ? AtomicRMWInst::And : bitXor ? AtomicRMWInst::Xor :
             AtomicRMWInst::Add, memory, amount, Align(bits / 8)).newValue;
   } else {
     // An unlocked x86 RMW is still one local instruction. Splitting it
