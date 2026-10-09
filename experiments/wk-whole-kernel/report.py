@@ -316,6 +316,33 @@ def previous_reports(results, before, inputs=None):
             if inputs is None or reports[name].get('comparison_inputs') == inputs]
 
 
+def gradient_delta(rows, previous):
+    """Count gains and losses by source name without retaining old closure lists."""
+    metrics = ('compiled', 'admitted', 'closure_complete')
+    before = {key:set() for key in metrics}
+    after = {key:set() for key in metrics}
+
+    def collect(stream, sets):
+        for row in stream:
+            for key in metrics:
+                if row[key]: sets[key].add(row['function'])
+
+    previous = Path(previous)
+    table = previous / 'per-function.jsonl.gz'
+    try:
+        saved = gzip.open(table, 'rt')
+    except FileNotFoundError:
+        with tarfile.open(previous.parent / 'wk-history' / (previous.name + '.tar.gz'), 'r:gz') as archive:
+            with gzip.open(archive.extractfile('per-function.jsonl.gz'), 'rt') as stream:
+                collect(map(json.loads, stream), before)
+    else:
+        with saved: collect(map(json.loads, saved), before)
+    collect(rows, after)
+    return {key:dict(net=len(after[key])-len(before[key]),
+                     gained=len(after[key]-before[key]), lost=len(before[key]-after[key]))
+            for key in metrics}
+
+
 def failure_clusters(rows, auxiliary=()):
     """Rank causes; retain diagnostic and idiom breakdowns within each cause."""
     groups = defaultdict(list)
@@ -380,6 +407,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         old = previous[-1]
         summary['delta'] = {key:summary[key]-old[key] for key in ['compiled', 'admitted', 'closure_complete']}
         summary['previous'] = old['raw']
+        summary['gradient_delta'] = gradient_delta(rows, ROOT / old['raw'])
         old_protocol = old.get('measurement_protocol',dict(verifier_log_level=1,section_layout='native labels retained'))
         if summary['measurement_protocol'] != old_protocol:
             changes = []
@@ -405,7 +433,10 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         f'closure-complete **{summary["closure_complete"]}/20,965**. '
         'All-eBPF boot/BusyBox untested.\n\n')
     if 'delta' in summary:
-        header += 'Delta from previous full run on the same IR/BTF/guest image: '+', '.join(f'{k} {v:+d}' for k,v in summary['delta'].items())+'.\n\n'
+        labels = dict(compiled='compiled', admitted='own-body admitted', closure_complete='closure-complete')
+        header += 'Delta from previous full run on the same IR/BTF/guest image: '+ '; '.join(
+            f'{labels[key]} {value["net"]:+d} ({value["gained"]} gained/{value["lost"]} lost)'
+            for key,value in summary['gradient_delta'].items())+'. No per-rule attribution.\n\n'
     elif not limit:
         header += 'First full run on this IR/BTF/guest image; no comparable prior delta.\n\n'
     if 'measurement_repair' in summary:

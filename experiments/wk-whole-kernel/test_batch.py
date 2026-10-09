@@ -19,7 +19,7 @@ import run
 import report
 from subprograms import verdicts, collect_evidence, configure_names, source_name
 from retention import RawDirectory, bundle_raw, prune
-from report import compiler_cause, dependency_rank, compiled_binding_rank, previous_reports, comparison_inputs, enrich_compiler_failures
+from report import compiler_cause, dependency_rank, compiled_binding_rank, previous_reports, comparison_inputs, enrich_compiler_failures, gradient_delta
 
 
 class Results(unittest.TestCase):
@@ -536,6 +536,27 @@ processed 12 insns (limit 1000000)
             with tarfile.open(root/'wk-history/wk-20261008T000001Z.tar.gz') as archive:
                 self.assertEqual(archive.extractfile('per-function.jsonl.gz').read(), saved)
             self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000004Z')],[1,2,3])
+
+    def test_positive_gradient_delta_retains_losses_after_baseline_archival(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); previous = root/'wk-20261008T000001Z'; previous.mkdir()
+            def body(name, compiled, admitted, complete):
+                return dict(function=name, compiled=compiled, admitted=admitted, closure_complete=complete)
+            before = [body('a',True,True,True), body('b',True,True,False),
+                      body('c',False,False,False), body('d',False,False,False)]
+            after = [body('a',False,False,False), body('b',True,True,False),
+                     body('c',True,True,True), body('d',True,True,True)]
+            with gzip.open(previous/'summary.json.gz','wt') as stream:
+                json.dump(dict(diagnostic=False, compiled=2),stream)
+            with gzip.open(previous/'per-function.jsonl.gz','wt') as stream:
+                for row in before: stream.write(json.dumps(row)+'\n')
+            expected = {key:dict(net=1, gained=2, lost=1)
+                        for key in ['compiled','admitted','closure_complete']}
+            self.assertEqual(gradient_delta(iter(after),previous),expected)
+            prune(root)
+            import shutil
+            shutil.rmtree(previous)
+            self.assertEqual(gradient_delta(iter(after),previous),expected)
 
     def test_delta_does_not_mix_guest_images_in_live_or_retired_runs(self):
         canonical = dict(input={'linked-ir.bc':'ir', 'vmlinux.btf':'btf', 'image.bzImage':'stock'})
