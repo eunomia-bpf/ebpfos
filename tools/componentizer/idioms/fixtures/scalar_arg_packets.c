@@ -2,7 +2,37 @@
 // Argument-ABI control: mixed scalar widths, with every tail value observable.
 typedef unsigned long long u64;
 struct input { u64 argument[5], result; };
-#ifdef BYVAL_CONTROL
+#ifdef INTEGER_RECORD_CONTROL
+struct format_value { unsigned char flags, base; short precision; int width; };
+struct halves { unsigned short first, second; };
+struct grouped_value { struct halves halves; int bias; };
+__attribute__((noinline))
+struct format_value v_record_update(struct format_value value, u64 bits) {
+  value.flags ^= bits;
+  value.base += bits >> 8;
+  value.precision = (unsigned short)value.precision ^ (bits >> 16);
+  value.width = (unsigned)value.width + (unsigned)(bits >> 32);
+  return value;
+}
+__attribute__((noinline))
+u64 v_record_observe(struct format_value value, struct grouped_value grouped) {
+  return value.flags*17ULL + value.base*31ULL + (u64)value.precision*67ULL +
+      (u64)value.width*127ULL + grouped.halves.first*257ULL +
+      grouped.halves.second*8191ULL + (u64)grouped.bias*65537ULL;
+}
+__attribute__((section("syscall"), noinline))
+int __v_scalar_driver(struct input *p) {
+  struct format_value value={(unsigned char)p->argument[0],
+      (unsigned char)p->argument[1], (short)p->argument[2], (int)p->argument[3]};
+  struct grouped_value grouped={{(unsigned short)p->argument[1],
+      (unsigned short)(p->argument[2] >> 16)}, (int)p->argument[4]};
+  value=v_record_update(value,p->argument[4]);
+  p->result=v_record_observe(value,grouped);
+  p->argument[3]=((u64)(unsigned)value.width << 32) |
+      ((u64)(unsigned short)value.precision << 16) | ((u64)value.base << 8) | value.flags;
+  return 0;
+}
+#elif defined(BYVAL_CONTROL)
 // Compile this variant with the native LLVM ABI, then lower it to BPF.
 // Padding is initialized and observed; volatile members expose lost copies.
 struct byval_record { volatile u64 head; u64 middle; volatile u64 tail; unsigned char end; };

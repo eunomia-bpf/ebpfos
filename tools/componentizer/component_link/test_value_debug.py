@@ -45,6 +45,18 @@ union alternative { u64 bits; double number; };
 u64 alternative(union alternative x) { return x.bits; }
 struct bitfield { u64 value:7; };
 u64 bitfield(struct bitfield x) { return x.value; }
+struct format { unsigned char flags, base; short precision; int width; };
+struct format format(struct format x) { x.width += x.precision; x.flags ^= x.base; return x; }
+struct pair { unsigned short first, second; };
+unsigned pair(struct pair x) { return x.first*17U+x.second; }
+struct grouped { struct pair pair; int bias; };
+u64 grouped(struct grouped x) { return x.pair.first+x.pair.second+(u64)x.bias; }
+struct interior_padding { unsigned char first; unsigned second; };
+u64 interior_padding(struct interior_padding x) { return x.first+x.second; }
+struct float_record { float first; unsigned second; };
+u64 float_record(struct float_record x) { return x.second; }
+struct pointer_record { unsigned *pointer; unsigned count; };
+u64 pointer_record(struct pointer_record x) { return (u64)x.pointer+x.count; }
 ''')
     run('source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c', source, '-o', a.out / 'source.bc'])
     before = run('before-ir', ['llvm-dis-18', a.out / 'source.bc', '-o', '-'])
@@ -52,7 +64,11 @@ u64 bitfield(struct bitfield x) { return x.value; }
     after = run('after-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
     assert 'scalar_value_abi word values=2' in (a.out / 'lower.log').read_text()
     assert 'scalar_value_abi wide values=1' in (a.out / 'lower.log').read_text()
-    for excluded in ('pointer', 'padded', 'alternative', 'bitfield'):
+    for name, count in (('format', 2), ('pair', 1), ('grouped', 1)):
+        assert f'scalar_value_abi {name} values={count}' in (a.out / 'lower.log').read_text()
+    assert '__ebpfos_record_bits' in after
+    for excluded in ('pointer', 'padded', 'alternative', 'bitfield', 'interior_padding',
+                     'float_record', 'pointer_record'):
         assert 'scalar_value_abi ' + excluded + ' ' not in (a.out / 'lower.log').read_text()
     assert 'ebpfos.source.value-abi' in after and 'ebpfos_value_arg1' in after
     assert 'arg:trusted' not in after and 'arg:nonnull' not in after
@@ -61,6 +77,18 @@ u64 bitfield(struct bitfield x) { return x.value; }
     instructions = lambda text: [re.sub(r'[, ]+![\w.-]+ !\d+', '', line).rstrip(', ') for line in text.splitlines()
         if (line.startswith('define ') or line.startswith('  ')) and '@llvm.dbg.' not in line]
     assert instructions(before) == instructions(after)
+    # Reject forged descriptions of a packed integer value: every source bit
+    # and every source annotation still belongs to the logical record.
+    for name, text in [
+        ('overlap', re.sub(r'(!DIDerivedType\(tag: DW_TAG_member, name: "base"[^\n]*)offset: 8', r'\1offset: 0', before)),
+        ('gap', re.sub(r'(!DIDerivedType\(tag: DW_TAG_member, name: "base"[^\n]*)offset: 8', r'\1offset: 16', before)),
+        ('member_annotation', re.sub(r'(!DIDerivedType\(tag: DW_TAG_member, name: "base"[^\n]*)(\))', r'\1, annotations: !9999\2', before) + '\n!9999 = !{!9998}\n!9998 = !{!"btf_decl_tag", !"owned"}\n'),
+        ('record_annotation', re.sub(r'(!DICompositeType\(tag: DW_TAG_structure_type, name: "format"[^\n]*)(\))', r'\1, annotations: !9999\2', before) + '\n!9999 = !{!9998}\n!9998 = !{!"btf_decl_tag", !"owned"}\n'),
+    ]:
+        path = a.out / ('record-' + name + '.ll'); path.write_text(text)
+        assert text != before
+        run('record-' + name, [*lower, path, '-o', a.out / ('record-' + name + '.bc')])
+        assert 'scalar_value_abi format ' not in (a.out / ('record-' + name + '.log')).read_text()
     run('repeat', [*lower, a.out / 'fixed.bc', '-o', a.out / 'twice.bc'])
     twice = run('twice-ir', ['llvm-dis-18', a.out / 'twice.bc', '-o', '-'])
     assert after.splitlines()[1:] == twice.splitlines()[1:]
@@ -91,6 +119,21 @@ u64 bitfield(struct bitfield x) { return x.value; }
         run(name + '-link', [a.linker.resolve(), '--members', (a.out / 'members').resolve(),
             '--units', (a.out / 'units.tsv').resolve(), '--out', (a.out / (name + '-linked.bc')).resolve(),
             '--graph', (a.out / (name + '-graph.tsv')).resolve()], failure=name == 'mismatch')
+    # Multi-field records also retain their complete logical layout, even
+    # though both independently parsed interfaces now use the same i64 bits.
+    layout = 'struct format { unsigned char flags, base; short precision; int width; }; '
+    caller.write_text(layout + 'extern unsigned long long shared(struct format); unsigned long long caller(unsigned long long x) { struct format v={(unsigned char)x, 16, (short)x, (int)x}; return shared(v); }\n')
+    run('record-caller-source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c', caller, '-o', a.out / 'record-caller-source.bc'])
+    run('record-caller', [*lower, a.out / 'record-caller-source.bc', '-o', a.out / 'record-caller.bc'])
+    for name in ('matching', 'mismatch'):
+        callee = a.out / ('record-' + name + '.c')
+        callee.write_text((layout if name == 'matching' else layout.replace('flags, base', 'flags, other')) + 'unsigned long long shared(struct format x) { return x.flags+x.width; }\n')
+        run('record-' + name + '-source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c', callee, '-o', a.out / ('record-' + name + '-source.bc')])
+        run('record-' + name, [*lower, a.out / ('record-' + name + '-source.bc'), '-o', a.out / ('record-' + name + '.bc')])
+        (a.out / 'units.tsv').write_text('function\tunit\ncaller\trecord-caller.bc\nshared\trecord-' + name + '.bc\n')
+        run('record-' + name + '-link', [a.linker.resolve(), '--members', (a.out / 'members').resolve(),
+            '--units', (a.out / 'units.tsv').resolve(), '--out', (a.out / ('record-' + name + '-linked.bc')).resolve(),
+            '--graph', (a.out / ('record-' + name + '-graph.tsv')).resolve()], failure=name == 'mismatch')
     # A source record contributes two real register values, not one opaque
     # record formal. The exact pointer field retains its source pointee type.
     fragment = a.out / 'fragment-control.c'
@@ -171,6 +214,7 @@ char __v_license[] __attribute__((section("license"), used)) = "GPL";
     summary = {'fragment_source_fields': True, 'fragment_exclusions': 7,
         'fragment_body_unchanged': True, 'fragment_linker_layout_check': bool(a.units),
         'integer_wrapper_register_types': True, 'nested_wrapper': True,
+        'complete_integer_record_register_types': True, 'record_exclusions': 7,
         'return_and_argument_descriptions': True, 'body_unchanged': True,
         'pointer_union_padding_bitfield_exclusions': True, 'idempotent': True,
         'source_layout_preserved_through_argument_packing': True,
