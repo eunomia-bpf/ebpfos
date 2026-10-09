@@ -42,6 +42,17 @@
 | Union writer spans intersect numeric fields and masked bitfield storage units across every declared alternative | **13 additional whole-image interfaces**, including interrupt, printk context and perf writers; zero losses | `ioapic_set_alloc_attr`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all 72 output bytes, zero mismatches**; all four flag values; executable bytes unchanged |
 | Fixed zero spans include complete unowned pointer/union subobjects, numeric bytes and padding | **Five additional whole-image interfaces**, all verifier-core register-state writers; zero losses | `bpf_mark_reg_unknown_imprecise`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs covering all 18 original output views, zero mismatches**; executable bytes unchanged |
 | Numeric byte spans may cross mutable bitfield storage units and adjacent padding | **One additional whole-image interface**, `fileattr_fill_flags`; zero losses; original fills, masks and widths retained | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all six original views, zero mismatches**; unchanged executable bytes |
+| Bounded source and destination self-link ranges stay inside one complete mutable source record | All **187** WK silent-store functions analyzed after the same lifter/optimization stages: **one new interface**, scheduler `init_rt_rq`; zero losses | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **45-instruction** bytecode. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **208 observed views** through 42 windows; native retains its original assembly |
+
+- Moving-self-link raw: `results/u-moving-selflinks-20261009.tar.gz`; summary:
+  `results/u-moving-selflinks-20261009/summary.json`. **8 contracts / 20 exclusions**
+  and **9 static-link contracts / 16 exclusions** pass with unchanged IR and
+  executable bytes. Stock canonical admission: 1,922 processed instructions,
+  unchanged 1,000,000 limit. Generic diagnostic windows observe original
+  fields directly; the native initializer is unchanged. Full WK remains
+  **13,761 compiled / 2,382 admitted / 2,228 closure-complete**; this rule's
+  full-run gain is pending. The nullable-writer probe gained no paired
+  admissions and was reverted.
 
 - Bitfield-span raw: `results/u-zero-stores-20261009.tar.gz`; summary:
   `results/u-zero-stores-20261009/summary.json`. **15 contracts / 16 exclusions**

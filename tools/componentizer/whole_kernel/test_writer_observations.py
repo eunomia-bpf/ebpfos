@@ -4,6 +4,8 @@ import argparse,ctypes,json,subprocess
 from pathlib import Path
 SOURCE=r'''
 typedef unsigned long word;
+struct links { void *p[4][2];word values[3]; };
+void moving_many(struct links *p) { for(word i=0;i<4;i++){p->p[i][0]=&p->p[i][0];p->p[i][1]=&p->p[i][0];}for(word i=0;i<3;i++)p->values[i]=i+7; }
 struct record { void *volatile head; word tail; };
 void clear_then_link(struct record *p) { p->head=0;p->head=&p->tail; }
 void link_then_clear(struct record *p) { p->head=&p->tail;p->head=0; }
@@ -47,7 +49,25 @@ def main():
     for value in (0,1,17,0xffffffffffffffff):
         data=request(0,value,0xdeadbeef,0,0,0)
         assert driver(data)==0 and data[5]==0,value
+    run('many-native',[a.driver.resolve(),'--input',a.out/'source.bc','--entry','moving_many',
+        '--memory-input','--native','--observation-selector','--view-input',a.out/'source.bc',
+        '--out',a.out/'many.bc']).check_returncode()
+    run('many-object',['clang-18','-shared','-fPIC',a.out/'many.bc','-o',a.out/'many.so']).check_returncode()
+    many=ctypes.CDLL(str((a.out/'many.so').resolve())).__v_scalar_driver
+    many.argtypes=[ctypes.POINTER(ctypes.c_uint64)];many.restype=ctypes.c_uint32
+    expected=((1,1,1,1,1),(1,1,1,7,8),(9,0,0,0,0))
+    for index,values in enumerate(expected):
+        data=request(index,17,29,41,53,0)
+        assert many(data)==0 and tuple(data[:5])==values,index
+    for source,name in [('source','many-original'),('many','many-cloned')]:
+        run(name,['llvm-extract-18','--func=moving_many',a.out/(source+'.bc'),'-o',a.out/(name+'.bc')]).check_returncode()
+    run('many-unchanged',['llvm-diff-18',a.out/'many-original.bc',a.out/'many-cloned.bc']).check_returncode()
+    (a.out/'larger.c').write_text(SOURCE.replace('void *p[4][2]','void *p[5][2]'))
+    run('larger-source',['clang-18','-O1','-g','-emit-llvm','-c',a.out/'larger.c','-o',a.out/'larger.bc']).check_returncode()
+    rejected=run('view-extent',[a.driver.resolve(),'--input',a.out/'source.bc','--entry','moving_many',
+        '--memory-input','--observation-selector','--view-input',a.out/'larger.bc','--out',a.out/'rejected.bc'])
+    assert rejected.returncode==2 and not (a.out/'rejected.bc').exists()
     summary=dict(accepted=len(accepted),excluded=len(excluded),original_bodies_unchanged=True,
-        null_input_domain_host_checks=4,kvm_execution_claim=False)
+        null_input_domain_host_checks=4,selected_windows=3,selected_fields=11,view_extent_rejections=1,kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

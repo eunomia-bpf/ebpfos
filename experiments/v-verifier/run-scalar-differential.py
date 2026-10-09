@@ -49,6 +49,8 @@ def main():
     parser.add_argument('--instruction-plugin', type=Path)
     parser.add_argument('--operation-plugin', type=Path)
     parser.add_argument('--observation-start', type=int)
+    parser.add_argument('--observation-selector', action='store_true', help='request word zero selects a five-field writer observation window')
+    parser.add_argument('--writer-view', type=Path, help='derived IR observation schema; original native body is unchanged')
     parser.add_argument('--scalar-input-limit', type=int,
                         help='writer diagnostic: select scalar inputs in 1..N on both sides')
     parser.add_argument('--instruction-effects', action='store_true')
@@ -121,6 +123,10 @@ def main():
         source = a.build / 'bpf-source.bc'
         source.write_bytes(gzip.decompress(a.bpf_unit.read_bytes()))
         memory_options = ['--memory-input'] if a.memory_input else []
+        if a.writer_view:
+            memory_options += ['--view-input',str(a.writer_view.resolve())]
+        if a.observation_selector:
+            memory_options += ['--observation-selector']
         if a.observation_start is not None:
             memory_options += ['--observation-start',str(a.observation_start)]
         if a.scalar_input_limit is not None:
@@ -285,7 +291,8 @@ while true; do /bin/busybox sleep 60; done
     differences = sum(left != right for left, right in zip(native, bpf))
     result = {'entry': a.entry, 'paired_cases': a.cases, 'differences': differences,
         'scalar_input_limit': a.scalar_input_limit,
-        'observation_start': a.observation_start, 'pinned_guest_cpu': a.pin_cpu,
+        'observation_start': a.observation_start, 'observation_selector': a.observation_selector,
+        'writer_view': str(a.writer_view) if a.writer_view else None, 'pinned_guest_cpu': a.pin_cpu,
         'verifier_entry': a.verifier_entry or a.entry,
         'distinct_results': sorted({line.split()[-1] for line in native}),
         'first_argument_range': [a.first_min, a.first_max], 'vcpus': 4,

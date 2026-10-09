@@ -22,8 +22,10 @@
 #include <optional>
 using namespace llvm;
 static cl::opt<std::string> Input("input",cl::Required),Out("out",cl::Required),Entry("entry",cl::Required);
+static cl::opt<std::string> ViewInput("view-input",cl::init(""));
 static cl::opt<bool> Native("native",cl::init(false)),MemoryInput("memory-input",cl::init(false));
 static cl::opt<std::string> Control("writer-control",cl::init("valid"));
+static cl::opt<bool> ObservationSelector("observation-selector",cl::init(false));
 static cl::opt<unsigned> ObservationStart("observation-start",cl::init(0));
 static cl::opt<uint64_t> ScalarInputLimit("scalar-input-limit",cl::init(0));
 static cl::opt<bool> InstructionEffects("instruction-effects",cl::init(false));
@@ -143,18 +145,22 @@ struct WriterView {
   uint64_t alignment;
   SmallVector<WriterField,8> fields, writes;
 };
-static std::optional<WriterView> writerView(Argument &argument) {
+static DIType *pointeeDescription(Argument &argument) {
   auto *scope=argument.getParent()->getSubprogram();
-  if(!scope || !scope->getType())return std::nullopt;
+  if(!scope || !scope->getType())return nullptr;
   auto types=scope->getType()->getTypeArray();
-  if(types.size()!=argument.getParent()->arg_size()+1)return std::nullopt;
+  if(types.size()!=argument.getParent()->arg_size()+1)return nullptr;
   DIType *type=dyn_cast_or_null<DIType>(types[argument.getArgNo()+1]);
   while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
     if(derived->getTag()==dwarf::DW_TAG_pointer_type) {type=derived->getBaseType();break;}
     type=derived->getBaseType();
   }
   while(auto *derived=dyn_cast_or_null<DIDerivedType>(type))type=derived->getBaseType();
-  if(!type || !type->getSizeInBits() || type->getSizeInBits()%8)return std::nullopt;
+  if(!type || !type->getSizeInBits() || type->getSizeInBits()%8)return nullptr;
+  return type;
+}
+static std::optional<WriterView> writerView(Argument &argument) {
+  auto *type=pointeeDescription(argument);if(!type)return std::nullopt;
   WriterView view{type->getSizeInBits()/8,std::max(uint64_t(8),uint64_t(type->getAlignInBits()/8)),{}, {}};
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
   SmallVector<std::pair<Value *,int64_t>,16> pending{{&argument,0}};
@@ -177,7 +183,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
     auto [value,offset]=pending.pop_back_val();
     auto &visited=seen[value];
     if(is_contained(visited,offset))continue;
-    if((isa<Argument>(value) && !visited.empty()) || visited.size()>=64)return std::nullopt;
+    if((isa<Argument>(value) && !visited.empty()) || visited.size()>=256)return std::nullopt;
     visited.push_back(offset);
     for(User *user:value->users()) {
       if(isa<DbgVariableIntrinsic>(user))continue;
@@ -234,6 +240,20 @@ static std::optional<WriterView> writerView(Argument &argument) {
           auto *source=GetPointerBaseWithConstantOffset(sourceValue,from,layout);
           auto dest=writer_diagnostic::fixedAddresses(store->getPointerOperand());
           auto *sourceArgument=dyn_cast<Argument>(source);
+          if(!sourceArgument && dest && dest->root==&argument) {
+            auto sources=writer_diagnostic::fixedAddresses(sourceValue);
+            auto delta=writer_diagnostic::addressDelta(sourceValue,store->getPointerOperand());
+            if(!sources || sources->root!=&argument || !delta)return std::nullopt;
+            for(int64_t to:dest->offsets) {
+              int64_t from;
+              if(__builtin_add_overflow(to,*delta,&from) || from<0 || to<0 ||
+                  !is_contained(sources->offsets,from) || uint64_t(from)>=view.bytes ||
+                  uint64_t(to)>=view.bytes || layout.getPointerSize(0)>view.bytes-uint64_t(to))return std::nullopt;
+              WriterField field{to,IntegerType::get(argument.getContext(),layout.getPointerSizeInBits(0)),from};
+              if(!append(view.fields,field) || !append(view.writes,field,true))return std::nullopt;
+            }
+            continue;
+          }
           if(!dest || !sourceArgument || sourceArgument->getParent()!=argument.getParent() || from<0)return std::nullopt;
           if(sourceArgument==&argument && dest->root!=&argument) {
             // The other object's view observes this complete-slot copy. This
@@ -345,15 +365,28 @@ int main(int argc,char **argv) {
   auto *resultType=original->getReturnType();
   if(!resultType->isVoidTy() &&
       (!resultType->isIntegerTy() || resultType->getIntegerBitWidth()>64))return 2;
+  // A lifter's derived IR may describe the memory footprint of source asm.
+  // Both guests use that observation schema; clone the original native body,
+  // including its original assembly, independently and unchanged below.
+  auto viewSource=ViewInput.empty() ? nullptr : parseIRFile(ViewInput,error,context);
+  if(!ViewInput.empty() && !viewSource) {error.print(argv[0],errs());return 1;}
+  auto *viewRoot=viewSource ? viewSource->getFunction(Entry) : original;
+  if(!viewRoot || viewRoot->isDeclaration() || viewRoot->arg_size()!=original->arg_size() ||
+      viewRoot->getFunctionType()!=original->getFunctionType() ||
+      viewRoot->getParent()->getDataLayout().getPointerSize(0)!=source->getDataLayout().getPointerSize(0) ||
+      viewRoot->getParent()->getDataLayout().isLittleEndian()!=source->getDataLayout().isLittleEndian())return 2;
   DenseMap<unsigned,WriterView> views;
   unsigned outputs=0,writes=0;
   for(Argument &arg:original->args()) {
     if(arg.getType()->isIntegerTy(32) || arg.getType()->isIntegerTy(64))continue;
     if(!arg.getType()->isPointerTy() || arg.getType()->getPointerAddressSpace())return 2;
-    auto view=writerView(arg);if(!view) {errs()<<"unsupported writer view: "<<arg<<'\n';return 2;}
+    auto view=writerView(*viewRoot->getArg(arg.getArgNo()));if(!view) {errs()<<"unsupported writer view: "<<arg<<'\n';return 2;}
+    auto *originalType=pointeeDescription(arg);
+    if(!originalType || originalType->getSizeInBits()/8!=view->bytes)return 2;
     outputs+=view->fields.size();writes+=view->writes.size();views.try_emplace(arg.getArgNo(),std::move(*view));
   }
-  bool window=ObservationStart.getNumOccurrences()!=0;
+  bool window=ObservationSelector || ObservationStart.getNumOccurrences()!=0;
+  if(ObservationSelector && ObservationStart.getNumOccurrences())return 2;
   if(!writes || !outputs || (!window && outputs>5) || ObservationStart>=outputs) {
     errs()<<"writer test requires a write and a valid scalar observation window\n";return 2;
   }
@@ -455,8 +488,12 @@ int main(int argc,char **argv) {
     } else args.push_back(data);
   }
   auto *call=b.CreateCall(root,args);call->setCallingConv(root->getCallingConv());
-  for(unsigned i=0;i<5 && ObservationStart+i<observations.size();++i) {
-    auto [address,type,selfTarget,targetArgument,targetOffset]=observations[ObservationStart+i];
+  auto emitObservations=[&](unsigned start) {
+  for(unsigned i=0;i<5;++i) {
+    if(start+i>=observations.size()) {
+      b.CreateAlignedStore(b.getInt64(0),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));continue;
+    }
+    auto [address,type,selfTarget,targetArgument,targetOffset]=observations[start+i];
     if(targetArgument)selfTarget=b.CreateInBoundsGEP(b.getInt8Ty(),args[*targetArgument],b.getInt64(targetOffset));
     Value *word=selfTarget ? b.CreateICmpEQ(b.CreateAlignedLoad(PointerType::get(context,0),address,Align(1)),selfTarget) :
         b.CreateAlignedLoad(type,address,Align(1));
@@ -469,6 +506,23 @@ int main(int argc,char **argv) {
     }
     b.CreateAlignedStore(b.CreateZExtOrTrunc(word,b.getInt64Ty()),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));
   }
+  };
+  if(ObservationSelector) {
+    // One generic driver exposes every original view without dozens of guest
+    // boots. Each request selects a five-field window; values are returned
+    // directly, never summarized by a hash or an equality-of-whole-output bit.
+    unsigned windows=(observations.size()+4)/5;
+    auto *choice=b.CreateURem(b.CreateAlignedLoad(b.getInt64Ty(),
+        b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,0),Align(8)),b.getInt64(windows));
+    auto *done=BasicBlock::Create(context,"observed",entry);
+    auto *select=b.CreateSwitch(choice,done,windows);
+    for(unsigned index=0;index<windows;++index) {
+      auto *block=BasicBlock::Create(context,"window",entry);
+      select->addCase(b.getInt64(index),block);b.SetInsertPoint(block);
+      emitObservations(index*5);b.CreateBr(done);
+    }
+    b.SetInsertPoint(done);
+  } else emitObservations(ObservationStart);
   auto *result=resultType->isVoidTy() ? b.getInt64(0) : b.CreateZExtOrTrunc(call,b.getInt64Ty());
   b.CreateAlignedStore(result,b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,5),Align(8));
   b.CreateRet(b.getInt32(0));
@@ -487,5 +541,6 @@ int main(int argc,char **argv) {
   WriteBitcodeToFile(*unit,out);
   errs()<<"WRITER_OBSERVATIONS fields="<<outputs<<" start="<<ObservationStart
         <<" observed="<<std::min(5u,outputs-ObservationStart)
+        <<" windows="<<(ObservationSelector ? (outputs+4)/5 : 1)
         <<" return_bits="<<(resultType->isVoidTy() ? 0 : resultType->getIntegerBitWidth())<<'\n';
 }

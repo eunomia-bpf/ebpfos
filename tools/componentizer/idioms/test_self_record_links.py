@@ -34,7 +34,7 @@ void atomic_link(struct record *p) { (void)__atomic_exchange_n(&p->head,p,__ATOM
 void integer_address(struct record *p,word n) { p->head=(void *)n; }
 void union_slot(struct union_record *p) { p->value.link=p; }
 void nullable(struct record *p) { if(p)p->head=&p->state; }
-void dereference(struct record *p) { p->head=p; *(word *)p->head=1; }
+void dereference(struct record *p) { p->head=p; *(word *)(*(void *volatile *)&p->head)=1; }
 void escape(struct record *p) { extern void consume(void *);p->head=p;consume(p->head); }
 void release(struct record *p) { extern void release_ref(void *);p->head=p;release_ref(p); }
 void source_only(struct record *p,void **q) { *q=p; }
@@ -77,8 +77,8 @@ def main():
             a.out/(name+'-memory.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('head_link','volatile_link','scalar_target','nested_link','conditional','forwarded','padding_target')
-    excluded=('other_argument','external','stack_escape','one_past','outside','partial_slot','tagged_slot','const_slot','const_record','atomic_link','integer_address','union_slot','nullable','dereference','escape','release','source_only','forward_offset')
+    accepted=('head_link','volatile_link','scalar_target','nested_link','conditional','forwarded','padding_target','other_argument','external')
+    excluded=('stack_escape','one_past','outside','partial_slot','tagged_slot','const_slot','const_record','atomic_link','integer_address','union_slot','nullable','dereference','escape','release','source_only','forward_offset')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
     before=sections((a.out/'source.o').read_bytes())[1]

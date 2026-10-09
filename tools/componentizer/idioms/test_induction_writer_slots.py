@@ -10,9 +10,18 @@ SOURCE=r'''
 typedef unsigned long word;
 struct slots { void *p[4]; word count[4]; };
 struct interleaved { void *p; word gap; void *q; word end; };
+struct links { void *p[4][2]; };
 struct tagged { void *p[4] __attribute__((btf_decl_tag("owner"))); };
 struct qualified { void *const p[4]; };
 void init(struct slots *p) { for(word i=0;i<4;i++){p->p[i]=&p->count[0];p->count[i]=0;} }
+void moving_self(struct links *p) { for(word i=0;i<4;i++){p->p[i][0]=&p->p[i][0];p->p[i][1]=&p->p[i][0];} }
+void masked_self(struct slots *p,word n) { p->p[n&3]=&p->p[(n+1)&3]; }
+void dynamic_foreign(struct links *p,struct links *q) { for(word i=0;i<4;i++)p->p[i][0]=&q->p[i][0]; }
+void target_one_past(struct slots *p,word n) { p->p[n&3]=&p->count[4]; }
+void unaligned_target(struct slots *p,word n) { p->p[n&3]=(char *)p+(n&3); }
+void unknown_target(struct slots *p,word n) { p->p[0]=&p->p[n]; }
+void tagged_target(struct tagged *p,word n) { p->p[n&3]=&p->p[(n+1)&3]; }
+void mixed_target(struct interleaved *p,word n) { p->p=(char *)p+8*(n&3); }
 void countdown(struct slots *p) { for(word i=4;i;i--)p->p[i-1]=p; }
 void clear(struct slots *p) { for(word i=0;i<4;i++)p->p[i]=0; }
 void masked_clear(struct slots *p,word n) { p->p[n&3]=0; }
@@ -63,9 +72,10 @@ def main():
             a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('init','countdown','clear','masked_clear','guarded_clear','numeric_loop')
+    accepted=('init','countdown','clear','masked_clear','guarded_clear','numeric_loop','moving_self','masked_self')
     excluded=('foreign_link','escaped','one_past','unknown','negative','byte_stride','partial',
-        'interleaved','owned','immutable','readonly','nullable','walk','external_write')
+        'interleaved','owned','immutable','readonly','nullable','walk','external_write',
+        'dynamic_foreign','target_one_past','unaligned_target','unknown_target','tagged_target','mixed_target')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
     before=sections((a.out/'source.o').read_bytes())[1]
@@ -74,7 +84,7 @@ def main():
         assert all(data==after[section][1] for section,(header,data) in before.items() if header[2]&4)
     assert sections((a.out/'typed.o').read_bytes())[1]['.BTF'][1]==sections((a.out/'twice.o').read_bytes())[1]['.BTF'][1]
     observations={}
-    for name,fields in [('init',8),('countdown',4),('clear',4),('numeric_loop',4)]:
+    for name,fields in [('init',8),('countdown',4),('clear',4),('numeric_loop',4),('moving_self',8)]:
         log=run(name,[a.driver.resolve(),'--input',a.out/'source.bc','--entry',name,
             '--memory-input','--observation-start','0','--out',a.out/(name+'.bc')])
         assert 'WRITER_OBSERVATIONS fields='+str(fields)+' ' in log,name

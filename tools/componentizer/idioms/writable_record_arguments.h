@@ -248,19 +248,23 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         if(!store->isAtomic() && store->getValueOperand()->getType()->isPointerTy() &&
             !store->getValueOperand()->getType()->getPointerAddressSpace() &&
             !store->getPointerOperand()->getType()->getPointerAddressSpace()) {
-          int64_t from=0;
-          auto *source=GetPointerBaseWithConstantOffset(store->getValueOperand(),from,layout);
+          auto source=joinedWriterOffsets(store->getValueOperand());
           auto dest=joinedWriterOffsets(store->getPointerOperand());
-          auto root=seen.find(source);
-          if(dest && source==dest->root && isa<Argument>(source) && root!=seen.end() &&
-              root->second.low==root->second.high && from>=0 && root->second.low>=0 &&
-              uint64_t(from)<=UINT64_MAX-uint64_t(root->second.low)) {
-            auto target=dest->offsets;
-            uint64_t width=layout.getPointerSize(0),src=uint64_t(root->second.low)+from;
+          auto root=source ? seen.find(source->root) : seen.end();
+          if(source && dest && source->root==dest->root && root!=seen.end() &&
+              root->second.low==root->second.high && root->second.low>=0) {
+            auto target=dest->offsets,origin=source->offsets;
+            uint64_t width=layout.getPointerSize(0);
             if(!__builtin_add_overflow(target.low,root->second.low,&target.low) &&
                 !__builtin_add_overflow(target.high,root->second.low,&target.high) &&
+                !__builtin_add_overflow(origin.low,root->second.low,&origin.low) &&
+                !__builtin_add_overflow(origin.high,root->second.low,&origin.high) &&
                 writerPointerSlots(target,store->getPointerOperand(),width,layout,pointerSpan) &&
-                (scalarSpan(src,1) || pointerSpan(src,width))) {
+                ((origin.low==origin.high && origin.low>=0 && scalarSpan(origin.low,1)) ||
+                 writerPointerSlots(origin,store->getValueOperand(),width,layout,pointerSpan))) {
+              // Every source target is inside this same object, including
+              // bounded array selections. Preserve the address, index and
+              // original store: no external reference or lifetime is gained.
               writes=true;continue;
             }
           }
