@@ -29,6 +29,8 @@ The leading inspected allocation/scheduler writers are
 `get_page_from_freelist` (26 unresolved stores) and `__dequeue_entity` (19). Their child-node
 loads need containing object provenance on every incoming path. A parent
 declaration on a merge alone does not establish those objects.
+Focused store/load forwarding supplies no additional origins (0/79 loads);
+the two hubs remain first. Pointer-store indexes alone do not close writers.
 
 Source input bounds and checked unit increments remove four globally unknown
 allocation stores in a focused comparison of 96 stores. The remaining 45

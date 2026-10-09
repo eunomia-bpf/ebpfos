@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | Pair static-call key and callback reads by source object | No per-rule credit | Not executed |
 | Retain source input bounds and checked unit-increment intervals for native write spans | Pending next full WK run | Not executed |
+| Forward core pointer loads from available stored/loaded values (not installed) | 0; no compiler change | Not executed |
 
 Focused canonical comparison: **4 allocation stores** cease to be globally
 unattributed. All **96 stores** in the two leading allocation/scheduler writers
@@ -24,3 +25,11 @@ Raw: `results/sc-hub-key-uses-20261009.tar.gz`: `summary.json`, matched
 selected-function classifications, source-call intervals, frozen C++ sources,
 compiler/control logs and suite logs. Canonical IR/BTF stay in place.
 Earlier pairing: `results/sc-paired-source-updates-20261009.tar.gz`.
+
+Focused C++ check: **0/79 pointer loads** in the two writers and APIC/clock
+read paths can be forwarded within a block or through a single-predecessor
+chain. All four functions remain unchanged and pass LLVM verification.
+Matching tree/list node types does not establish their containing objects;
+public inputs and opaque writes remain open. Raw:
+`results/sc-core-load-producers-20261009.tar.gz` (`summary.json`,
+`verified-producers.jsonl`, C++ query, frozen dependencies and logs).
