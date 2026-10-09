@@ -36,3 +36,7 @@ M2's SCC tool passes **77,310** independent root membership checks;
 Graph: `results/wk-20261008T215402Z/functions.tsv.gz`;
 CORE membership: `results/m2-core-wk-191144-20261008.tar.gz`.
 No new census or canonical copy.
+
+Latest bounded-write rule preserves the call-owner/field/target projection and
+static report; these ranks remain unchanged. Comparison:
+`results/sc-enclosing-source-effects-20261009.tar.gz:priority-projection.json`.

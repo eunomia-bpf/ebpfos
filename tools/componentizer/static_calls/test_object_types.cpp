@@ -1270,7 +1270,73 @@ int main(int argc,char **argv) {
   consensusBuilder.CreateCall(target->getFunctionType(),consensusCallee,{builder.getInt64(0)});
   Analysis erasedConsensus(*module,consensusPath.c_str(),false);IndirectAnalysis erasedConsensusEffects(erasedConsensus);
   if(erasedConsensusEffects.nonCodeSpan(consensusTail,8,0,consensusReturn))return 1;
+  // A partial byte store into an ops slot remains an unknown producer of
+  // that field. Its complete native extent does not poison an unrelated
+  // ops record. Exercise discovery and propagation, not just span helpers.
+  Module scopedModule("native_scoped_write_controls",context);
+  scopedModule.setDataLayout(module->getDataLayout());
+  auto *scopedTarget=Function::Create(target->getFunctionType(),GlobalValue::ExternalLinkage,
+    target->getName(),scopedModule);
+  IRBuilder<> scopedBody(BasicBlock::Create(context,"entry",scopedTarget));
+  scopedBody.CreateRet(scopedTarget->getArg(0));
+  auto *scopedDataLayout=StructType::get(ArrayType::get(builder.getInt64Ty(),4),builder.getInt64Ty());
+  auto *scopedLayout=StructType::get(scopedDataLayout,scopedTarget->getType(),builder.getInt64Ty());
+  auto *scopedInitial=ConstantStruct::get(scopedLayout,{
+    ConstantAggregateZero::get(scopedDataLayout),scopedTarget,builder.getInt64(0)});
+  auto *scopedArray=new GlobalVariable(scopedModule,ArrayType::get(scopedLayout,3),false,
+    GlobalValue::ExternalLinkage,ConstantArray::get(ArrayType::get(scopedLayout,3),{
+      scopedInitial,scopedInitial,scopedInitial}),"scoped_native_records");
+  auto *scopedOther=new GlobalVariable(scopedModule,add->getValueType(),false,
+    GlobalValue::ExternalLinkage,ConstantStruct::get(cast<StructType>(add->getValueType()),{scopedTarget}),
+    "scoped_unrelated_ops");
+  auto *scopedUnion=new GlobalVariable(scopedModule,ArrayType::get(builder.getInt8Ty(),24),false,
+    GlobalValue::ExternalLinkage,ConstantAggregateZero::get(ArrayType::get(builder.getInt8Ty(),24)),
+    "scoped_native_union");
+  auto *scopedFunction=Function::Create(FunctionType::get(builder.getVoidTy(),{add->getType()},false),
+    GlobalValue::ExternalLinkage,"native_scoped_byte_writes",scopedModule);
+  IRBuilder<> scopedBuilder(BasicBlock::Create(context,"entry",scopedFunction));
+  auto *partialSlot=scopedBuilder.CreateConstGEP1_64(builder.getInt8Ty(),scopedArray,42);
+  scopedBuilder.CreateStore(scopedBuilder.getInt16(1),partialSlot);
+  // Both native union alternatives are damaged, even when their prototypes
+  // differ. Neither its data spelling nor one fitting prototype chooses it.
+  auto *partialUnion=scopedBuilder.CreateConstGEP1_64(builder.getInt8Ty(),scopedUnion,18);
+  scopedBuilder.CreateStore(scopedBuilder.getInt16(1),partialUnion);
+  auto *scopedReturn=scopedBuilder.CreateRetVoid();
+  auto scopedSource=[&]() {
+    auto result=std::make_unique<Analysis>(scopedModule,consensusPath.c_str(),false);
+    result->sourceStorage[scopedArray]={unsigned(records),0};
+    result->sourceStorage[scopedOther]={expected,0};
+    result->sourceStorage[scopedUnion]={unsigned(ambiguousUnionParent),0};
+    return result;
+  };
+  auto scopedSourceProof=scopedSource();IndirectAnalysis scopedEffects(*scopedSourceProof);
+  scopedEffects.discover();auto scopedReport=scopedEffects.report();
+  auto *scopedRows=scopedReport.getArray("scoped_unknown_writes");
+  if(!scopedRows || scopedRows->size()!=2 || !scopedEffects.unattributedWrites.empty() ||
+     scopedEffects.opaqueWrites || !scopedEffects.fields.at({expected,0}).unknown.empty() ||
+     !scopedEffects.fields.at({unsigned(container),1}).unknown.count("unresolved_field_write") ||
+     !scopedEffects.fields.at({unsigned(unionCallback),1}).unknown.count("unresolved_field_write") ||
+     !scopedEffects.fields.at({unsigned(unionAlternative),1}).unknown.count("unresolved_field_write") ||
+     scopedEffects.fields.at({unsigned(container),1}).targets!=std::set<Function *>{scopedTarget} ||
+     scopedEffects.effects.at({{unsigned(container),1},nullptr}).unknown.empty()) {
+    errs()<<"bounded unknown write lost its native field domain or poisoned unrelated ops\n";return 1;
+  }
+  scopedEffects.info({expected,0}).sources.push_back({nullptr,nullptr,scopedOther,0,
+    {unsigned(container),1},scopedArray});
+  scopedEffects.solveFields();
+  if(!scopedEffects.fields.at({expected,0}).unknown.count("unresolved_field_write") ||
+     scopedEffects.opaqueWrites)return 1;
+  scopedBuilder.SetInsertPoint(scopedReturn);
+  auto *overrunSlot=scopedBuilder.CreateConstGEP1_64(builder.getInt8Ty(),scopedArray,167);
+  scopedBuilder.CreateStore(scopedBuilder.getInt16(1),overrunSlot);
+  scopedBuilder.CreateStore(scopedBuilder.getInt8(1),scopedFunction->getArg(0));
+  auto openScopedSource=scopedSource();IndirectAnalysis openScopedEffects(*openScopedSource);
+  openScopedEffects.discover();
+  if(!openScopedEffects.opaqueWrites || openScopedEffects.unattributedWrites.size()!=2 ||
+     !openScopedEffects.fields.at({expected,0}).unknown.count("unattributed_memory_writes") ||
+     verifyModule(scopedModule,&errs()))return 1;
   if(verifyModule(*module,&errs()))return 1;
+  outs()<<"Bounded partial stores retain unknown producers on every native callback overlay; unrelated ops remain independent, overruns and erased inputs remain global: pass\n";
   outs()<<"Ambiguous native record allocations exclude effects only across every matching source view; callback/erased slots, fragments, physical drift, multiple objects and overruns remain unknown: pass\n";
   outs()<<"Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass\n";
   outs()<<"Union code stores use the unique overlapping native callback field; data spans check every applicable parent; ambiguous/incompatible/non-dominating/unembedded views refused: pass\n";

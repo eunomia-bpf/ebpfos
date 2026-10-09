@@ -234,7 +234,12 @@ def main():
             text=(out/(kind+'-callback-lowered.ll')).read_text()
             assert '@llvm.'+intrinsic+'.p0.p0.i64(ptr @destination, ptr @source_xor, i64 8, i1 false)' in text
         else:
-            assert any(r['reason']=='memory_intrinsic' for r in copied['unattributed_writes'])
+            if length<8:
+                effect=next(r for r in copied['scoped_unknown_writes'] if r['reason']=='memory_intrinsic')
+                assert effect['bytes']==length and {f['name'] for f in effect['fields']}=={'struct destination_methods.invoke'}
+                assert 'unresolved_field_write' in entry['unknown']
+            else:
+                assert any(r['reason']=='memory_intrinsic' for r in copied['unattributed_writes'])
     # Zero initialization is another actual field producer. A complete clear
     # is NULL in both source-pointer and encoded-identity representations.
     for kind,length,value in [('clear',8,0),('clear-observed',8,0),
@@ -262,7 +267,12 @@ def main():
             assert entry['nullable'] and 'bulk_clear' in entry['writers']
         else:
             assert not any(r['kind']=='memory_clear' for r in entry['sources'])
-            assert any(r['reason']=='memory_intrinsic' for r in cleared['unattributed_writes'])
+            if length<=8:
+                effect=next(r for r in cleared['scoped_unknown_writes'] if r['reason']=='memory_intrinsic')
+                assert effect['bytes']==length and {f['name'] for f in effect['fields']}=={'struct destination_methods.invoke'}
+                assert 'unresolved_field_write' in entry['unknown']
+            else:
+                assert any(r['reason']=='memory_intrinsic' for r in cleared['unattributed_writes'])
         env['EBPFOS_FIELD_BINDINGS_OUT']=str(out/(kind+'-callback-bindings.json'))
         run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
              '-passes=ebpfos-indirect-lower,verify',out/(kind+'-callback.bc'),'-S','-o',out/(kind+'-callback-lowered.ll')],env=env)
@@ -340,7 +350,9 @@ def main():
     crossing=json.loads((out/'cross_field_fixture.json').read_text())
     crossing_call=next(r for r in crossing['calls'] if r['function']=='linked_reader')
     assert not crossing_call['closed'] and 'unattributed_memory_writes' in crossing_call['unknown']
-    assert any(r['function']=='cross_field_write' for r in crossing['unattributed_writes'])
+    effect=next(r for r in crossing['scoped_unknown_writes'] if r['function']=='cross_field_write')
+    assert {f['name'] for f in effect['fields']}=={'struct linked_methods.run'}
+    assert 'unresolved_field_write' in crossing_call['unknown']
     run(['llvm-extract','--func=cross_field_read',out/'cross_field_store.bc','-o',out/'cross_field_read.bc'])
     run(['llvm-link',out/'fixture.bc',out/'cross_field_read.bc','-o',out/'cross_field_read_fixture.bc'])
     env['EBPFOS_FIELD_BINDINGS_OUT']=str(out/'cross_field_read-bindings.json')

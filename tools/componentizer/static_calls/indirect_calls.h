@@ -37,7 +37,7 @@ struct IndirectAnalysis {
   std::vector<Site> sites;
   std::map<MemTransferInst *,std::vector<std::pair<Field,Field>>> transfers;
   std::map<MemSetInst *,std::set<Field>> clears;
-  json::Array unattributedWrites,registrations;
+  json::Array unattributedWrites,scopedWrites,registrations;
   bool opaqueWrites=false,opaqueReads=false;
   std::map<Value *,bool> privateData;
   unsigned privateDataWrites=0,privateDataReads=0;
@@ -359,6 +359,84 @@ struct IndirectAnalysis {
          delta<0 || !dataSpan(view.record,delta,bytes))return false;
     }
     return true;
+  }
+  bool codeSpanFields(unsigned type,uint64_t offset,uint64_t bytes,std::set<Field> &out,unsigned depth=0) {
+    if(depth>24)return false;
+    type=a.btf.strip(type);auto *record=a.btf.type(type);
+    auto size=record ? btf__resolve_size(a.btf.data,type) : -1;
+    if(size<=0 || offset>uint64_t(size) || bytes>uint64_t(size)-offset)return false;
+    if(!bytes)return true;
+    if(btf_is_array(record)) {
+      auto *array=btf_array(record);auto element=btf__resolve_size(a.btf.data,array->type);
+      if(element<=0 || !array->nelems)return false;
+      uint64_t first=offset/element,last=(offset+bytes-1)/element;
+      if(first==last)return codeSpanFields(array->type,offset%element,bytes,out,depth+1);
+      // Array elements share a nominal field, so visit the first/last
+      // fragments and one whole middle element rather than each instance.
+      return codeSpanFields(array->type,offset%element,element-offset%element,out,depth+1) &&
+        codeSpanFields(array->type,0,(offset+bytes-1)%element+1,out,depth+1) &&
+        (last==first+1 || codeSpanFields(array->type,0,element,out,depth+1));
+    }
+    if(btf_is_struct(record) || btf_is_union(record)) {
+      for(unsigned index=0;index<btf_vlen(record);++index) {
+        auto member=btf_members(record)[index];uint64_t bit=btf_member_bit_offset(record,index);
+        uint64_t width=btf_member_bitfield_size(record,index),start=bit/8,end;
+        auto extent=btf__resolve_size(a.btf.data,member.type);
+        if(width) {
+          auto *leaf=a.btf.type(a.btf.strip(member.type));
+          if(!leaf || (!btf_is_int(leaf) && !btf_is_enum(leaf) && !btf_is_enum64(leaf)))return false;
+          end=(bit+width+7)/8;
+        } else {
+          if(bit%8 || extent<0)return false;
+          end=start+uint64_t(extent);
+        }
+        if(end>uint64_t(size))return false;
+        if(offset>=end || offset+bytes<=start)continue;
+        // Erased code storage has no native callable field identity. Do
+        // not narrow that effect by inventing a prototype for its bytes.
+        if(erasedCodeFields.count({type,index}))return false;
+        if(codePrototype(member.type))out.insert({type,index});
+        else if(!width && !codeSpanFields(member.type,std::max(offset,start)-start,
+            std::min(offset+bytes,end)-std::max(offset,start),out,depth+1))return false;
+      }
+      return true;
+    }
+    return (btf_is_ptr(record) && !codePrototype(type)) || btf_is_int(record) ||
+      btf_is_enum(record) || btf_is_enum64(record) || btf_is_float(record);
+  }
+  bool scopeUnknownWrite(Value *address,uint64_t bytes,Instruction *use,json::Object &row) {
+    // A bounded native write can damage these callback fields, including
+    // partial slots and every union overlay. It does not damage unrelated
+    // records. Keep the effect unknown on every touched field; this is
+    // neither a producer proof nor write/pointer authority for generated IR.
+    if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace() ||
+       a.conflictingLocal(address))return false;
+    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+    if(auto cpu=a.currentCpuSource(base)) {
+      if(__builtin_add_overflow(offset,cpu->offset,&offset))return false;
+      base=cpu->object;
+    }
+    unsigned root=a.objectType(base);auto *native=a.btf.type(a.btf.strip(root));
+    if(offset<0 || erasedCodeObjects.count(base) || !native ||
+       (!btf_is_struct(native) && !btf_is_union(native) && !btf_is_array(native)))return false;
+    std::set<Field> affected;
+    if(!codeSpanFields(root,offset,bytes,affected))return false;
+    for(auto &view:a.sourceViews[base]) {
+      int64_t embedding,delta;
+      if(!a.viewApplies(view,use) || __builtin_sub_overflow(int64_t(0),view.offset,&embedding) ||
+         !a.embeddedRecord(view.record,root,embedding))continue;
+      if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+         !codeSpanFields(view.record,delta,bytes,affected))return false;
+    }
+    if(affected.empty())return false;
+    json::Array written;
+    for(auto field:affected) {
+      auto &effect=info(field);effect.unknown.insert("unresolved_field_write");
+      effect.writers.insert(use->getFunction());
+      written.push_back(json::Object{{"record",field.first},{"member",field.second},{"name",name(field)}});
+    }
+    row["fields"]=std::move(written);row["bytes"]=bytes;
+    scopedWrites.push_back(std::move(row));return true;
   }
   bool boundedDataSpan(Value *address,uint64_t bytes,int64_t displacement=0,Instruction *use=nullptr) {
     // Enclose every possible byte offset of the GEP chain. A bounded index
@@ -1010,7 +1088,10 @@ struct IndirectAnalysis {
             unsigned root=a.objectType(base);auto *t=a.btf.type(a.btf.strip(root));
             auto r=a.site(&i);r["address"]=a.operand(address);r["value"]=a.operand(value);
             r["btf_object"]=root;r["reason"]=t ? "unmapped_code_residence" : "erased_pointer_store";
-            unattributedWrites.push_back(std::move(r));opaqueWrites=true;
+            auto bytes=a.m.getDataLayout().getTypeStoreSize(value->getType());
+            if(bytes.isScalable() || !scopeUnknownWrite(address,bytes.getFixedValue(),&i,r)) {
+              unattributedWrites.push_back(std::move(r));opaqueWrites=true;
+            }
           }
         }
       }
@@ -1024,7 +1105,10 @@ struct IndirectAnalysis {
         }
         else {
           auto r=a.site(copy);r["address"]=a.operand(copy->getRawDest());r["reason"]="memory_intrinsic";
-          unattributedWrites.push_back(std::move(r));opaqueWrites=true;
+          auto bytes=memoryLengthBound(copy);
+          if(!bytes || !scopeUnknownWrite(copy->getRawDest(),*bytes,copy,r)) {
+            unattributedWrites.push_back(std::move(r));opaqueWrites=true;
+          }
         }
       }
       if(auto *c=dyn_cast<CallBase>(&i)) {
@@ -1167,6 +1251,7 @@ struct IndirectAnalysis {
     return json::Object{{"schema",1},{"llvm",LLVM_VERSION_STRING},{"fields",std::move(fieldRows)},
       {"object_effects",std::move(objectRows)},
       {"calls",std::move(callRows)},{"callback_arguments",std::move(registrations)},
+      {"scoped_unknown_writes",std::move(scopedWrites)},
       {"unattributed_writes",std::move(unattributedWrites)}};
   }
 };
