@@ -489,6 +489,43 @@ processed 12 insns (limit 1000000)
             self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000002Z')],[1])
             self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000004Z')],[1,2,3])
 
+            # External raw compression must not erase the newest delta baseline.
+            latest = root/'wk-20261008T000003Z'
+            saved = (latest/'per-function.jsonl.gz').read_bytes()
+            with tarfile.open(root/(latest.name+'.tar.gz'), 'w:gz') as archive:
+                archive.add(latest, arcname=latest.name)
+            import shutil
+            shutil.rmtree(latest)
+            self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000004Z')],[1,2,3])
+            with tarfile.open(root/'wk-history/wk-20261008T000003Z.tar.gz') as archive:
+                self.assertEqual(archive.extractfile('per-function.jsonl.gz').read(), saved)
+
+    def test_retention_counts_external_raw_archives_and_recovers_their_tables(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for stamp in ['000001','000002','000003']:
+                folder = root/('wk-20261008T'+stamp+'Z'); folder.mkdir()
+                with gzip.open(folder/'summary.json.gz','wt') as stream:
+                    json.dump(dict(diagnostic=False,compiled=int(stamp)),stream)
+                with gzip.open(folder/'per-function.jsonl.gz','wt') as stream:
+                    stream.write('{}\n')
+            oldest = root/'wk-20261008T000001Z'
+            saved = (oldest/'per-function.jsonl.gz').read_bytes()
+            raw = root/(oldest.name+'.tar.gz')
+            with tarfile.open(raw, 'w:gz') as archive:
+                archive.add(oldest, arcname=oldest.name)
+            import shutil
+            shutil.rmtree(oldest)
+            active = root/'wk-20261008T000004Z/units'; active.mkdir(parents=True)
+            self.assertIn(str(raw), prune(root))
+            self.assertFalse(raw.exists())
+            self.assertTrue(active.is_dir())
+            for stamp in ['000002','000003']:
+                self.assertTrue((root/('wk-20261008T'+stamp+'Z')).is_dir())
+            with tarfile.open(root/'wk-history/wk-20261008T000001Z.tar.gz') as archive:
+                self.assertEqual(archive.extractfile('per-function.jsonl.gz').read(), saved)
+            self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000004Z')],[1,2,3])
+
     def test_delta_does_not_mix_guest_images_in_live_or_retired_runs(self):
         canonical = dict(input={'linked-ir.bc':'ir', 'vmlinux.btf':'btf', 'image.bzImage':'stock'})
         alternate = dict(input={'linked-ir.bc':'ir', 'vmlinux.btf':'l1-btf', 'image.bzImage':'l1'})

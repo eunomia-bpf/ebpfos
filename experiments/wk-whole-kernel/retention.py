@@ -9,6 +9,58 @@ import tarfile
 from zipfile import ZIP_STORED, ZipFile
 
 
+METADATA = ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jsonl.gz',
+            'functions.tsv.gz', 'function-debug-names.tsv.gz', 'identity.json.gz',
+            'function-delta.json.gz', 'whole-run-audit.json.gz')
+RUN_NAME = r'wk-\d{8}T\d{6}Z'
+
+
+def preserve_metadata(directory, history):
+    """Save current tables before an external cleanup can archive the raw run."""
+    target = history / (directory.name + '.tar.gz')
+    paths = [directory / name for name in METADATA if (directory / name).exists()]
+    if target.exists():
+        with tarfile.open(target, 'r:gz') as archive:
+            if set(archive.getnames()) == {path.name for path in paths} and all(
+                    archive.extractfile(path.name).read() == path.read_bytes() for path in paths):
+                return
+    temporary = target.with_name(target.name + '.tmp')
+    try:
+        with tarfile.open(temporary, 'w:gz', compresslevel=1) as archive:
+            for path in paths: archive.add(path, arcname=path.name)
+        temporary.replace(target)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def preserve_archived_metadata(raw, history):
+    """Recover tables from a run compressed externally, without unpacking raw logs."""
+    target = history / raw.name
+    if not target.exists():
+        prefix = raw.name.removesuffix('.tar.gz') + '/'
+        temporary = target.with_name(target.name + '.tmp')
+        try:
+            with tarfile.open(raw, 'r:gz') as source, \
+                 tarfile.open(temporary, 'w:gz', compresslevel=1) as output:
+                for member in source:
+                    name = member.name.removeprefix(prefix)
+                    if member.isfile() and name in METADATA:
+                        member.name = name
+                        output.addfile(member, source.extractfile(member))
+            # An incomplete or diagnostic archive is not a completed full run.
+            with tarfile.open(temporary, 'r:gz') as archive:
+                if not {'summary.json.gz', 'per-function.jsonl.gz'} <= set(archive.getnames()): return False
+                with gzip.open(archive.extractfile('summary.json.gz'), 'rt') as stream:
+                    if json.load(stream)['diagnostic']: return False
+            temporary.replace(target)
+        finally:
+            temporary.unlink(missing_ok=True)
+    with tarfile.open(target, 'r:gz') as archive:
+        if 'per-function.jsonl.gz' not in archive.getnames(): return False
+        with gzip.open(archive.extractfile('summary.json.gz'), 'rt') as stream:
+            return not json.load(stream)['diagnostic']
+
+
 class RawDirectory:
     """Read original gzip members from a live directory or completed bundle."""
     def __init__(self, path):
@@ -75,12 +127,21 @@ def prune(results):
 def _prune_locked(results):
     completed = []
     for directory in sorted(results.glob('wk-*')):
-        if not directory.is_dir() or not re.fullmatch(r'wk-\d{8}T\d{6}Z', directory.name): continue
+        if not directory.is_dir() or not re.fullmatch(RUN_NAME, directory.name): continue
         summary = directory / 'summary.json.gz'
         if not summary.exists() or not (directory / 'per-function.jsonl.gz').exists(): continue
         with gzip.open(summary, 'rt') as stream: data = json.load(stream)
         if data['diagnostic']: continue
         completed.append(directory)
+    history = results / 'wk-history'; history.mkdir(exist_ok=True)
+    # Keep comparison tables for the latest runs too: another lane may move
+    # their raw directories into a root-level archive before the next report.
+    for directory in completed: preserve_metadata(directory, history)
+    archived = [path for path in sorted(results.glob('wk-*.tar.gz'))
+                if re.fullmatch(RUN_NAME + r'\.tar\.gz', path.name)
+                and preserve_archived_metadata(path, history)]
+    latest = sorted({directory.name for directory in completed} |
+                    {path.name.removesuffix('.tar.gz') for path in archived})[-2:]
     removed = []
     for directory in completed:
         # Only completed WK artifacts. Active compilation and KVM recovery
@@ -90,17 +151,14 @@ def _prune_locked(results):
             if path.exists(): shutil.rmtree(path); removed.append(str(path))
         for path in directory.glob('interrupted-load-preparation-*/load-objects'):
             shutil.rmtree(path); removed.append(str(path))
-    for directory in completed[:-2]:
-        history = results / 'wk-history'; history.mkdir(exist_ok=True)
-        target = history / (directory.name + '.tar.gz')
-        with tarfile.open(target, 'w:gz') as archive:
-            for name in ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jsonl.gz',
-                         'functions.tsv.gz', 'function-debug-names.tsv.gz', 'identity.json.gz',
-                         'function-delta.json.gz', 'whole-run-audit.json.gz'):
-                path = directory / name
-                if path.exists(): archive.add(path, arcname=name)
+    for path in archived:
+        if path.name.removesuffix('.tar.gz') not in latest:
+            path.unlink(); removed.append(str(path))
+    for directory in completed:
+        if directory.name in latest: continue
         shutil.rmtree(directory); removed.append(str(directory))
-    for directory in completed[-2:]:
+    for directory in completed:
+        if directory.name not in latest: continue
         for name in ('compile', 'rows', 'link'):
             bundle_raw(directory / name)
     return removed
