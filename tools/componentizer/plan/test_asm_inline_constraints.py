@@ -13,6 +13,42 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_unproved_locked_bit64_uses_existing_carry_recipes(self):
+        for opcode in ('bts','btr'):
+            for output,conditions in (('i8','={@ccc}'),('i8','={@ccnc}'),('{i8,i8}','={@ccc},={@ccnc}'),('void','')):
+                operands=2 if output=='{i8,i8}' else 1 if output=='i8' else 0
+                for index in (f'${operands+1}','$$255'):
+                    source=f'''define {output} @update(ptr %memory,i64 %index) {{
+{'%r=' if output!='void' else ''}call {output} asm sideeffect "lock; {opcode}q {index},$0", "=*m,{conditions+',' if conditions else ''}{'r,' if index!='$$255' else ''}*m,~{{memory}},~{{flags}}"(ptr elementtype(i64) %memory,{'i64 %index,' if index!='$$255' else ''}ptr elementtype(i64) %memory)
+{'ret void' if output=='void' else 'ret '+output+' %r'}
+}}
+!ebpfos.koperation.bindings = !{{!0}}
+!0 = !{{!"bit64",i32 101}}
+'''
+                    lifted,_=self.lower(source)
+                    self.assertNotIn('lock;',lifted)
+                    self.assertNotIn('atomicrmw',lifted)
+                    self.assertNotIn('getelementptr',lifted)
+                    self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+                    self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+                    precise,_=self.lower(source.replace('~{memory},',''))
+                    self.assertNotIn('asm sideeffect "", "~{memory}"',precise)
+                    self.assertEqual(precise.count('!ebpfos.koperation.func !'),1)
+                    aligned,_=self.lower(source.replace('ptr %memory','ptr align 8 %memory'))
+                    self.assertIn('atomicrmw volatile '+('or' if opcode=='bts' else 'and'),aligned)
+                    self.assertNotIn('!ebpfos.koperation.func !',aligned)
+                    for control in (source.replace('!"bit64"','!"atomic64"'),
+                                    source.replace('i32 101','i32 0'),
+                                    source.replace(opcode+'q','btcq'),
+                                    source.replace('elementtype(i64)','elementtype(ptr)'),
+                                    source.replace('elementtype(i64)','elementtype(i32)'),
+                                    source.replace('asm sideeffect','asm sideeffect unwind'),
+                                    source.replace('asm sideeffect','asm sideeffect inteldialect'),
+                                    source.replace('ptr %memory','ptr addrspace(1) %memory').replace('ptr elementtype','ptr addrspace(1) elementtype')):
+                        retained,_=self.lower(control)
+                        self.assertIn('lock;',retained)
+                        self.assertNotIn('!ebpfos.koperation.func !',retained)
+
     def test_lock_addsub_descriptor_keeps_wrapped_flags_and_operands(self):
         for bits,suffix in ((32,'l'),(64,'q')):
             for opcode in ('add','sub'):
@@ -1710,7 +1746,10 @@ ret i8 %v
                                     source_access.replace(f'%before=load volatile i{bits},ptr %memory,align {bits//8}\n','')):
                         retained,_=self.lower(control)
                         self.assertIn(' asm sideeffect "lock',retained)
-                    for control in (body.replace('lock; ',''),body.replace('~{memory},',''),
+                    precise,_=self.lower(body.replace('~{memory},',''))
+                    self.assertIn(f'atomicrmw volatile {operation}',precise)
+                    self.assertNotIn('asm sideeffect "", "~{memory}"',precise)
+                    for control in (body.replace('lock; ',''),
                                     body.replace(f'align {bits//8}','align 1'),
                                     body.replace(f'{{@cc{condition}}}','{@ccz}'),
                                     body.replace('$2,$0',' $2,%gs:$0')):

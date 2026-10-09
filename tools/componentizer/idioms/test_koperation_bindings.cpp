@@ -21,6 +21,7 @@ int main(int argc, char **argv) {
     return btf__add_func(types, name, BTF_FUNC_GLOBAL, proto);
   };
   unsigned cpuid = function("bpf_ebpfos_kop_cpuid", qualified, {half, half, pointer});
+  unsigned bit64 = function("bpf_ebpfos_kop_bit64", word, {pointer, word});
   function("bpf_ebpfos_kop_rdtsc", signedWord, {});
   function("bpf_ebpfos_kop_pushf64", half, {});
   function("bpf_ebpfos_kop_current_task", pointer, {});
@@ -34,6 +35,10 @@ int main(int argc, char **argv) {
   unsigned checks = 0;
   auto expect = [&](bool actual, bool wanted) { ++checks; if (actual != wanted) std::abort(); };
   expect(matchesAbi(image, cpuid, "u64(u32,u32,u64*)"), true);
+  expect(matchesAbi(image, bit64, "u64(u64*,u64)"), true);
+  for (StringRef abi : {"u32(u64*,u64)", "u64(u32*,u64)", "u64(u64*,u32)",
+                        "u64(u64,u64)", "u64(u64*)"})
+    expect(matchesAbi(image, bit64, abi), false);
   for (StringRef abi : {"u32(u32,u32,u64*)", "u64(u64,u32,u64*)",
                         "u64(u32,u32,u32*)", "u64(u32,u32,u64)",
                         "u64(u32,u32)", "u64(u32,u32,u64*)suffix"})
@@ -46,12 +51,13 @@ int main(int argc, char **argv) {
   ModuleAnalysisManager analyses;
   Bind().run(module, analyses);
   expect(koperation_data::descriptorId(module, "cpuid") == cpuid, true);
+  expect(koperation_data::descriptorId(module, "bit64") == bit64, true);
   expect(koperation_data::descriptorId(module, "pushf64") == 0, true);
   expect(koperation_data::descriptorId(module, "rdtsc") == 0, true);
   expect(koperation_data::descriptorId(module, "current_task") == 0, true);
   // Re-running must replace the table, not append duplicate records.
   Bind().run(module, analyses);
-  expect(module.getNamedMetadata("ebpfos.koperation.bindings")->getNumOperands() == 1, true);
+  expect(module.getNamedMetadata("ebpfos.koperation.bindings")->getNumOperands() == 2, true);
   std::printf("BTF_BINDINGS checks=%u real_btf=1 stale_id_ignored=1\n", checks);
   return 0;
 }

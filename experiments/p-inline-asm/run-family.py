@@ -25,6 +25,7 @@ parser.add_argument('--test-image',type=Path,required=True)
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
 parser.add_argument('--admission-kernel-build',type=Path,help='alternate L1 build: use its vmlinux BTF and bzImage together for stock admission')
 parser.add_argument('--xadd-descriptor',action='store_true',help='XADD family: omit source alignment facts for both widths and check rejection of an actually misaligned word')
+parser.add_argument('--bit-descriptor',action='store_true',help='LOCK BTS/BTR64 family: omit source alignment facts and check signed bit-string addressing with existing recipes')
 parser.add_argument('--exchange-descriptor',action='store_true',help='XCHG family: omit helper alignment facts and check rejection of actually misaligned words')
 parser.add_argument('--late-memory',action='store_true',help='retry MC memory rules after the normal optimizer')
 parser.add_argument('--following-alignment',action='store_true',help='exchange family: require the following source access to prove argument alignment')
@@ -99,6 +100,9 @@ while true; do /bin/busybox sleep 60; done
 try:
     source=HERE/('addsub_driver.c' if args.family=='locked-addsub' else 'incdec_driver.c' if args.family=='locked-incdec' else 'locked_compare_driver.c' if args.family=='locked-compare' else 'xadd_driver.c' if args.family=='xadd' else 'following_paths_driver.c' if args.family=='following-paths' else 'pointer_cmp_driver.c' if args.family=='pointer-compare' else 'cmov_driver.c' if args.family=='conditional-moves' else 'merged_exchange_driver.c' if args.family=='merged-exchanges' else 'exchange_driver.c' if args.family=='memory-exchange' else 'late_arithmetic_driver.c' if args.family=='late-arithmetic' else 'private_bits_driver.c' if args.family=='private-bit-updates' else 'indexed_gs_driver.c' if args.family=='indexed-gs' else 'module_writes_driver.c' if args.family=='module-writes' else 'logical_driver.c' if args.family=='locked-logical' else 'narrow_bits_driver.c' if args.family=='narrow-bits' else 'move_choices_driver.c' if args.family=='memory-choices' else 'sha256_driver.c' if args.family=='sha256' else 'memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else ['-DLOCAL_ARITHMETIC_DRIVER'] if args.family=='local-arithmetic' else ['-DLOCAL_EXCHANGE_DRIVER'] if args.family=='local-exchanges' else []
+    if args.bit_descriptor:
+        if args.family!='locked-bits' or not args.kop_bindings_plugin:raise ValueError('--bit-descriptor requires locked-bits and matching instruction bindings')
+        defines+=['-DLOCKED_BITS_DESCRIPTOR_DRIVER']
     if args.xadd_descriptor:
         if args.family!='xadd' or not args.kop_bindings_plugin:raise ValueError('--xadd-descriptor requires xadd and matching instruction bindings')
         defines+=['-DXADD_DESCRIPTOR_DRIVER']
@@ -188,9 +192,9 @@ try:
     native=guest('native',args.canonical/'image.bzImage')
     bpf=guest('bpf',args.test_image)
     guest('admission',admission_image)
-    if args.xadd_descriptor or args.exchange_descriptor or args.family in ('locked-addsub','locked-incdec','locked-compare'):
-        negative_family='ADDSUB' if args.family=='locked-addsub' else 'INCDEC' if args.family=='locked-incdec' else 'XCHG' if args.exchange_descriptor else 'CMP' if args.family=='locked-compare' else 'XADD'
-        for bits in (32,64):
+    if args.bit_descriptor or args.xadd_descriptor or args.exchange_descriptor or args.family in ('locked-addsub','locked-incdec','locked-compare'):
+        negative_family='LOCKED_BITS' if args.bit_descriptor else 'ADDSUB' if args.family=='locked-addsub' else 'INCDEC' if args.family=='locked-incdec' else 'XCHG' if args.exchange_descriptor else 'CMP' if args.family=='locked-compare' else 'XADD'
+        for bits in ((64,) if args.bit_descriptor else (32,64)):
             name='misaligned'+str(bits)
             command(name+'-driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g','-D'+negative_family+'_MISALIGNED_DRIVER','-D'+negative_family+'_MISALIGNED_BITS='+str(bits),'-emit-llvm','-c',source,'-o',build/(name+'.bc')])
             command(name+'-lift',['opt-18',*binding_plugins,'-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify',build/(name+'.bc'),'-o',build/(name+'-lifted.bc')],env=dict(__import__('os').environ,P_X86_TABLE=str(args.canonical/'p-source-table.tsv'),EBPFOS_TYPE_BTF=str(admission_btf)))
@@ -245,6 +249,13 @@ try:
     if args.family=='cache':
         summary=json.loads((out/'summary.json').read_text())
         summary['observables']='registers, arithmetic flags, full buffer bytes and overlapping unaligned eight-word snapshots through inline constraints and file assembly; no cache-latency or persistence-ordering proof'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.bit_descriptor:
+        summary=json.loads((out/'summary.json').read_text())
+        summary['bit_descriptor']=True
+        summary['instructions']=[op+'64'+form for op in ('BTS','BTR') for form in ('mr','mi8')]
+        summary['misaligned_words_rejected']=[64]
+        summary['observables']='signed register bit-string offsets from -256 through 255, immediate wrapping of 255 to bit 63, CF and inverted CF together, void updates, all nine words and unchanged outer-word digest; with and without compiler memory clobbers, no helper alignment facts; sequential differential, not a concurrency proof'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='locked-addsub':
         summary=json.loads((out/'summary.json').read_text())

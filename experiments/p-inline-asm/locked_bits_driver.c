@@ -6,21 +6,38 @@
 struct request {unsigned function,seed;};
 struct answer {int result;unsigned untouched;unsigned long values[4];};
 struct answer closure_answer SEC(".bss.answer");
+#ifdef LOCKED_BITS_DESCRIPTOR_DRIVER
+#define THIRD_OPERATION "bts"
+#define SOURCE_ALIGNMENT(memory)
+#define IMMEDIATE_CLOBBER
+#define VOID_UPDATES(suffix,word,index) do { \
+ asm volatile("lock; bts" suffix " %1,%0" : "+m"(word) : "r"(index) : "memory"); \
+ asm volatile("lock; btr" suffix " %1,%0" : "+m"(word) : "r"(index) : "memory"); \
+ asm volatile("lock; bts" suffix " $255,%0" : "+m"(word)); \
+ asm volatile("lock; btr" suffix " $255,%0" : "+m"(word)); \
+} while(0)
+#else
+#define THIRD_OPERATION "btc"
+#define SOURCE_ALIGNMENT(memory) (void)*memory
+#define IMMEDIATE_CLOBBER : "memory"
+#define VOID_UPDATES(suffix,word,index)
+#endif
 #define BIT_OPERATIONS(suffix,word,index) do { \
  asm volatile("lock; bts" suffix " %3,%0" : "+m"(word),"=@ccc"(carry),"=@ccnc"(inverse) : "r"(index) : "memory"); \
  flags=carry|(inverse<<1); \
  asm volatile("lock; btr" suffix " %2,%0" : "+m"(word),"=@ccc"(carry) : "r"(index) : "memory"); \
  flags|=carry<<2; \
- asm volatile("lock; btc" suffix " %2,%0" : "+m"(word),"=@ccnc"(inverse) : "r"(index) : "memory"); \
+ asm volatile("lock; " THIRD_OPERATION suffix " %2,%0" : "+m"(word),"=@ccnc"(inverse) : "r"(index) : "memory"); \
  flags|=inverse<<3; \
 } while(0)
 #define DEFINE_UPDATE(name,type,suffix) \
 static __attribute__((noinline)) unsigned name(volatile type *memory,type index) { \
- /* Keep the memory argument: a source load proves its alignment locally. */ \
- (void)*memory; \
+ /* Descriptor mode supplies no source alignment access. */ \
+ SOURCE_ALIGNMENT(memory); \
  unsigned flags;unsigned char carry,inverse; \
  BIT_OPERATIONS(suffix,*memory,index); \
- asm volatile("lock; bts" suffix " $255,%0" : "+m"(*memory),"=@ccc"(carry) : : "memory"); \
+ asm volatile("lock; bts" suffix " $255,%0" : "+m"(*memory),"=@ccc"(carry) : IMMEDIATE_CLOBBER); \
+ VOID_UPDATES(suffix,*memory,index); \
  return flags|((unsigned)carry<<4); \
 }
 DEFINE_UPDATE(update32,int,"l")
@@ -50,12 +67,29 @@ DEFINE_UPDATE(update64,long,"q")
  closure_answer.values[2]=flags; \
  closure_answer.values[3]=(unsigned long)words[0]^(unsigned long)words[8]; \
 } while(0)
+#ifdef LOCKED_BITS_MISALIGNED_DRIVER
+struct __attribute__((packed,aligned(8))) misaligned_record {
+ unsigned char before;unsigned long value;unsigned char after[7];
+};
+struct misaligned_record misaligned SEC(".bss.misaligned");
+SEC("syscall") int write_closure_driver(const struct request *request) {
+ unsigned char flag;
+ asm volatile("lock; btsq $63,%0" : "+m"(misaligned.value),"=@ccc"(flag));
+ closure_answer.result=flag;return 0;
+}
+#else
 SEC("syscall") int write_closure_driver(const struct request *request) {
  unsigned seed=request->seed&511,flags;
+#ifdef LOCKED_BITS_DESCRIPTOR_DRIVER
+ seed+=request->function?512:0;
+ {TEST_WORDS(long,"q",64,update64);}
+#else
  if(request->function) {TEST_WORDS(long,"q",64,update64);}
  else {TEST_WORDS(int,"l",32,update32);}
+#endif
  closure_answer.result=0;closure_answer.untouched=0;return 0;
 }
+#endif
 #ifndef NATIVE_ORACLE
 char closure_license[] SEC("license")="GPL";
 #else

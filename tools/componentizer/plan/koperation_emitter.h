@@ -102,4 +102,13 @@ inline Value *emitAtomicIncDec(IRBuilder<> &builder, unsigned btfId,
       {memory, builder.getIntN(bits, 0), builder.getIntN(bits, 0)}, bits, true);
 }
 
+// Bit64 recipes 2/3 preserve signed register bit-string addressing and
+// return the old bit. Immediate indices are wrapped by the MC caller first.
+inline Value *emitLockedBit64(IRBuilder<> &builder, unsigned btfId,
+                              Value *memory, Value *index, bool reset) {
+  return emitKoperation(builder, btfId,
+      (uint64_t(btfId) << 8) | (reset ? 3 : 2),
+      {memory, index}, 64, true);
+}
+
 } // namespace koperation_data

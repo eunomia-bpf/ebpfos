@@ -81,6 +81,7 @@ struct Bind : PassInfoMixin<Bind> {
     for (auto entry : {std::make_pair("xadd64", "u64(u64*,u64)"),
                        std::make_pair("atomic64", "u64(u64*,u64,u64)"),
                        std::make_pair("atomic32", "u32(u32*,u32,u32)"),
+                       std::make_pair("bit64", "u64(u64*,u64)"),
                        std::make_pair("local_add32", "u32(u32*,u32)"),
                        std::make_pair("local_add64", "u64(u64*,u64)"),
                        std::make_pair("local_cmpxchg32", "u32(u32*,u32,u32)"),
