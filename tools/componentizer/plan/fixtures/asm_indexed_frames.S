@@ -25,6 +25,15 @@ indexed_frame_state:
  movq %rdi,40(%rsp)
  movq %rdi,48(%rsp)
  movq %rdi,56(%rsp)
+ /* The narrow subtraction is safe only on this original branch edge. */
+ movl %esi,%r10d
+ andl $63,%r10d
+ movl $63,%eax
+ subl %r10d,%eax
+ cmpl $60,%r10d
+ jl .Lskip_guarded_frame
+ movq %rdi,(%rsp,%rax,8)
+.Lskip_guarded_frame:
  movq %rdi,%xmm0
  pslldq $8,%xmm0
  movdqa %xmm0,16(%rsp)

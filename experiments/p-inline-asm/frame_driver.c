@@ -13,13 +13,14 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  unsigned long value=seed==0?0:seed==1?~0UL:seed==2?1UL<<63:
                      seed==3?0x0123456789abcdefUL:seed*0x9e3779b97f4a7c15UL;
  unsigned index=seed==2?7:(seed>>2)&7;
- unsigned long returned=indexed_frame_state(value,index,frame_output);
+ unsigned long native_index=index+((seed&1)?56:0);
+ unsigned long returned=indexed_frame_state(value,native_index,frame_output);
  unsigned long previous=index==2?0:value;
  unsigned long expected=(previous&0x00000000ffff00ffUL)|
       ((unsigned long)__builtin_bswap32((unsigned)value)<<32)|((value>>56)<<8);
  closure_answer.result=returned!=expected;
- unsigned long flags=(value==0?5UL:1UL)|((long)value<(long)index?8UL:0UL)|
-                      ((int)value<(int)index?16UL:0UL);
+ unsigned long flags=(value==0?5UL:1UL)|((long)value<(long)native_index?8UL:0UL)|
+                      ((int)value<(int)native_index?16UL:0UL);
  closure_answer.untouched=frame_output[8]!=flags;
  for(unsigned i=0;i<8;++i) {
   closure_answer.values[i]=frame_output[i];

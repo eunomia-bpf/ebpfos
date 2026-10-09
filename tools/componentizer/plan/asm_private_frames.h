@@ -257,7 +257,35 @@ public:
       auto range=evolution.getUnsignedRange(offset);
       // LVI contributes facts from the original branch edges. Querying at
       // the memory instruction avoids assuming a guard on a different path.
-      auto context=ranges.getConstantRange(reference->offset,&instruction,false);
+      // LVI's range for a widened arithmetic expression can lose a branch
+      // fact about its narrow operand. Transfer that fact through the exact
+      // integer operations, including their original modular arithmetic.
+      // No no-wrap fact or native register extension is assumed.
+      std::function<ConstantRange(Value *,unsigned)> contextualRange =
+          [&](Value *value,unsigned depth)->ConstantRange {
+        auto known=ranges.getConstantRange(value,&instruction,false);
+        if (!depth) return known;
+        auto *operation=dyn_cast<Instruction>(value);
+        if (!operation || !value->getType()->isIntegerTy()) return known;
+        auto operand=[&](unsigned index) {
+          return contextualRange(operation->getOperand(index),depth-1);
+        };
+        std::optional<ConstantRange> transferred;
+        switch (operation->getOpcode()) {
+        case Instruction::ZExt: transferred=operand(0).zeroExtend(known.getBitWidth());break;
+        case Instruction::SExt: transferred=operand(0).signExtend(known.getBitWidth());break;
+        case Instruction::Trunc: transferred=operand(0).truncate(known.getBitWidth());break;
+        case Instruction::Add: transferred=operand(0).add(operand(1));break;
+        case Instruction::Sub: transferred=operand(0).sub(operand(1));break;
+        case Instruction::Mul: transferred=operand(0).multiply(operand(1));break;
+        case Instruction::And: transferred=operand(0).binaryAnd(operand(1));break;
+        case Instruction::Shl: transferred=operand(0).shl(operand(1));break;
+        case Instruction::LShr: transferred=operand(0).lshr(operand(1));break;
+        default: break;
+        }
+        return transferred?known.intersectWith(*transferred):known;
+      };
+      auto context=contextualRange(reference->offset,16);
       context=context.add(ConstantRange(APInt(64,reference->bias)));
       range=range.intersectWith(context);
       if (range.isEmptySet() || range.getUnsignedMax().getActiveBits()>63 ||

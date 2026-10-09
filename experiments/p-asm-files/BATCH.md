@@ -18,8 +18,9 @@ All **120 real assembly rows** were attempted together:
 It compiles through WK’s normal stages to 695 BPF instructions; its scoped
 stock load stops at incomplete pointer BTF before checking the body (V).
 Latest overlay, rows, delta and scoped verdict:
-`results/p-prefetch-20261009.tar.gz` (`assembly.bc`, `assembly-report.json`,
-`delta.json`, `checksum.json`).
+`results/p-frame-ranges-20261009.tar.gz` (`assembly.bc`,
+`assembly-report.json`, `delta.json`); prior checksum stock verdict:
+`results/p-prefetch-20261009.tar.gz` (`checksum.json`).
 SC owns trampolines; WK owns whole-image compilation and admission.
 
 P’s duplicate `p-mc-configured-20261009T170515Z` was stopped before IR
@@ -30,6 +31,7 @@ Raw: `results/p-core-20261009.tar.gz`. No admission gain is claimed.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Propagate original branch ranges through modular integer arithmetic and extension when validating indexed private frames; no inserted guard or no-wrap assumption | 0 measured; WK pending. All 120 rows remain 31 lifted / 47 aliases / 42 unavailable, no gains or losses. SHA finup still needs a proved loop-derived index range | Previous compiler rejects the updated family representative; 30 frame, 16 file, 67 inline and 10 batch host checks; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Insufficient/reversed guards and unmasked wrapping indices reject during lifting. Raw: `results/p-frame-ranges-20261009.tar.gz`, `results/p-frame-ranges-kvm-20261009.tar.gz` |
 | MC PREFETCHT0 with Linux type 1 recovery at the decoded fallthrough: retain the hint, original exception entry and registers/flags; no architectural memory footprint | 0 measured; WK pending. `csum_partial_copy_generic` newly lifts and compiles; stock load rejects incomplete pointer BTF (V). All 120 rows: 31 lifted / 47 aliases / 42 unavailable; no losses | 16 file, 67 inline and 10 batch host tests; 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock admission; following null read and plain null hint reject. Actual exception occurrence/cache timing unmeasured. Raw: `results/p-prefetch-20261009.tar.gz`, `results/p-prefetch-kvm-20261009.tar.gz` |
 | MC MOVZX: separate byte/word source footprints from 16/32/64-bit destination writes; Linux type 3 recovery retains the incoming register | 0 measured; WK pending. Four user-access decode failures removed: three now need STAC/P7 context, one needs caller ABI evidence. All 120 rows unchanged: 30 lifted / 47 aliases / 43 unavailable; no losses | 15 file, 66 inline and 10 batch host tests; 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock admission; null and two undersized sources reject. Actual faults untested. Raw: `results/p-movzx-20261009.tar.gz`, `results/p-movzx-kvm-20261009.tar.gz` |
 | Expand LLVM operands before MC CALL discovery; constant encoding inputs bind no registers; retain proved stack identity across file-call branches | 0 measured; WK pending. Eleven user-access ABIs recovered: eight now need STAC/P7 context, three need MOVZX fault-load lowering. All 120 rows remain 30 lifted / 47 aliases / 43 unavailable; no losses | 10 batch and 65 inline host tests; previous compiler leaves the representative unavailable. 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Execution uses existing L1 image `d0c7ef3e857d`; canonical test-run returns ENOTSUPP (retained). Raw: `results/p-constant-calls-20261009.tar.gz`, `results/p-constant-calls-kvm-20261009.tar.gz` |

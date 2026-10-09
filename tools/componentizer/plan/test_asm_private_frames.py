@@ -194,6 +194,24 @@ class PrivateFrames(unittest.TestCase):
                 expected=int.from_bytes(frame[index:index+8],'little') if index<24 else 0
                 self.assertEqual(library.probe(value,index),expected)
 
+    def test_guarded_narrow_subtraction_is_extended_after_wrapping(self):
+        initialize=''.join(f'movq %rdi,{offset}(%rsp)\n' for offset in range(0,32,8))
+        index='movl %esi,%r10d\nandl $63,%r10d\nmovl $63,%eax\nsubl %r10d,%eax\n'
+        access='cmpl $60,%r10d\njl .Loutside\nmovq (%rsp,%rax,8),%rax\njmp .Ldone\n.Loutside: xorl %eax,%eax\n.Ldone:\n'
+        work,_=self.lift(initialize+index+access)
+        for library in self.libraries(work):
+            library.probe.argtypes=[ctypes.c_uint64]*2;library.probe.restype=ctypes.c_uint64
+            for value in (0,1,0x123456789abcdef0,(1<<64)-1):
+                for argument in range(128):
+                    self.assertEqual(library.probe(value,argument),value if argument&63>=60 else 0)
+        for control in (access.replace('$60','$59'), access.replace('jl .Loutside','jge .Loutside')):
+            _,report=self.lift(initialize+index+control,expected=False)
+            self.assertIn('proved frame bound',report['failure'])
+        # Without masking, signed comparison also admits negative operands:
+        # 32-bit subtraction must wrap before the 64-bit address extension.
+        _,report=self.lift(initialize+index.replace('andl $63,%r10d\n','')+access,expected=False)
+        self.assertIn('proved frame bound',report['failure'])
+
     def test_byte_swap_zero_extension_and_preserved_signed_flags(self):
         for width in (32,64):
             suffix='l' if width==32 else 'q';destination='%eax' if width==32 else '%rax'
