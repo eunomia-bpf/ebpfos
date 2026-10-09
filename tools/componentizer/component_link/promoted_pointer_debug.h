@@ -3,6 +3,7 @@
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "unit_types.h"
 #include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/DebugProgramInstruction.h"
@@ -44,15 +45,24 @@ class PointerSourceDescriptions {
       return elements.empty() || (elements.size() == 3 &&
           elements[0] == dwarf::DW_OP_LLVM_fragment && elements[1] == 0);
     };
-    auto bind = [&](Value *value, DILocalVariable *variable, DIExpression *expression, bool address) {
+    auto bind = [&](Value *value, DILocalVariable *variable, DIExpression *expression, bool address, DILocation *location) {
       if (!value || !value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
-          expression->getNumElements() || !variable->getAnnotations().empty() ||
-          variable->getScope()->getSubprogram() != function.getSubprogram()) return;
+          expression->getNumElements() || !variable->getAnnotations().empty()) return;
+      // Inlined variables describe actual SSA values too. A physical formal
+      // keeps its own source identity; an inline cast must not replace it.
+      if (variable->getScope()->getSubprogram() != function.getSubprogram()) {
+        if (isa<Argument>(value) || !location ||
+            location->getScope()->getSubprogram() != variable->getScope()->getSubprogram()) return;
+        auto *outer = location;
+        while (outer->getInlinedAt()) outer = outer->getInlinedAt();
+        if (outer->getScope()->getSubprogram() != function.getSubprogram()) return;
+      }
       DIType *type = variable->getType();
       int64_t offset = 0;
-      Value *base = GetPointerBaseWithConstantOffset(value, offset, module.getDataLayout());
-      if (offset) return;
+      Value *base = value;
       if (address) {
+        base = GetPointerBaseWithConstantOffset(value, offset, module.getDataLayout());
+        if (offset) return;
         auto *allocation = dyn_cast<AllocaInst>(base);
         auto *count = allocation ? dyn_cast<ConstantInt>(allocation->getArraySize()) : nullptr;
         if (!allocation || !count || !count->isOne() || !allocation->getAllocatedType()->isSized()) return;
@@ -60,11 +70,14 @@ class PointerSourceDescriptions {
         type = unqualified(type);
         if (size.isScalable() || !type || type->getSizeInBits() != size.getFixedValue() * 8) return;
       } else {
-        // A whole identified formal has its actual C pointer type. Do not use
-        // a stale prototype array alone when its debug value has disappeared.
+        // A whole identified pointer value has its actual C pointer type.
+        // Bind the value itself, including local and inlined values, rather
+        // than assigning its type to a different enclosing object.
         auto *argument = dyn_cast<Argument>(base);
         auto *pointer = dyn_cast_or_null<DIDerivedType>(unqualified(type));
-        if (!argument || argument->getParent() != &function || !variable->getArg() ||
+        if ((argument && (argument->getParent() != &function || !variable->getArg())) ||
+            (!argument && (isa<AllocaInst>(base) || !isa<Instruction>(base) ||
+                cast<Instruction>(base)->getFunction() != &function)) ||
             !pointer || pointer->getTag() != dwarf::DW_TAG_pointer_type ||
             pointer->getSizeInBits() != 64 || !pointer->getAnnotations().empty()) return;
         type = unqualified(pointer->getBaseType());
@@ -75,32 +88,32 @@ class PointerSourceDescriptions {
     };
     for (Instruction &instruction : instructions(function)) {
       if (auto *value = dyn_cast<DbgDeclareInst>(&instruction))
-        bind(value->getAddress(), value->getVariable(), value->getExpression(), true);
+        bind(value->getAddress(), value->getVariable(), value->getExpression(), true, value->getDebugLoc().get());
       else if (auto *value = dyn_cast<DbgAssignIntrinsic>(&instruction)) {
         if (assignedBase(value->getExpression()))
-          bind(value->getAddress(), value->getVariable(), value->getAddressExpression(), true);
+          bind(value->getAddress(), value->getVariable(), value->getAddressExpression(), true, value->getDebugLoc().get());
       } else if (auto *value = dyn_cast<DbgValueInst>(&instruction))
         if (value->getNumVariableLocationOps() == 1)
-          bind(value->getValue(), value->getVariable(), value->getExpression(), false);
+          bind(value->getValue(), value->getVariable(), value->getExpression(), false, value->getDebugLoc().get());
       for (DPValue &value : instruction.getDbgValueRange()) {
         if (value.isDbgAssign()) {
           if (assignedBase(value.getExpression()))
-            bind(value.getAddress(), value.getVariable(), value.getAddressExpression(), true);
+            bind(value.getAddress(), value.getVariable(), value.getAddressExpression(), true, value.getDebugLoc().get());
         }
         else if (value.getNumVariableLocationOps() == 1)
-          bind(value.getVariableLocationOp(0), value.getVariable(), value.getExpression(), value.isDbgDeclare());
+          bind(value.getVariableLocationOp(0), value.getVariable(), value.getExpression(), value.isDbgDeclare(), value.getDebugLoc().get());
       }
     }
     return result;
   }
-  static llvm::DIType *pointerField(llvm::DIType *type, uint64_t offset,
+  static llvm::DIType *pointerField(llvm::DIType *type, uint64_t offset, llvm::ArrayRef<uint64_t> strides,
                                     llvm::SmallPtrSetImpl<llvm::DIType *> &seen) {
     using namespace llvm;
     DIType *original = type;
     type = unqualified(type);
     if (!type || !seen.insert(type).second) return nullptr;
     if (auto *pointer = dyn_cast<DIDerivedType>(type))
-      return pointer->getTag() == dwarf::DW_TAG_pointer_type && !offset &&
+      return pointer->getTag() == dwarf::DW_TAG_pointer_type && !offset && strides.empty() &&
           pointer->getSizeInBits() == 64 && pointer->getAnnotations().empty() ? original : nullptr;
     auto *record = dyn_cast<DICompositeType>(type);
     if (!record || record->isForwardDecl() || !record->getAnnotations().empty() ||
@@ -109,7 +122,12 @@ class PointerSourceDescriptions {
       auto *element = record->getBaseType();
       auto *physical = unqualified(element);
       uint64_t bits = physical ? physical->getSizeInBits() : 0;
-      return bits && offset % bits + 64 <= bits ? pointerField(element, offset % bits, seen) : nullptr;
+      // A dynamic array index preserves the element's source type, not its
+      // bounds. The executable GEP/load still needs the ordinary verifier's
+      // range and lifetime proof. Reject partial/mixed element selection.
+      if (!bits || offset % bits + 64 > bits) return nullptr;
+      for (uint64_t stride : strides) if (stride % bits) return nullptr;
+      return pointerField(element, offset % bits, {}, seen);
     }
     if (record->getTag() != dwarf::DW_TAG_structure_type && record->getTag() != dwarf::DW_TAG_class_type)
       return nullptr;
@@ -122,21 +140,77 @@ class PointerSourceDescriptions {
       if (selected || member->isBitField() || !member->getAnnotations().empty()) return nullptr;
       selected = member;
     }
-    return selected ? pointerField(selected->getBaseType(), offset - selected->getOffsetInBits(), seen) : nullptr;
+    return selected ? pointerField(selected->getBaseType(), offset - selected->getOffsetInBits(), strides, seen) : nullptr;
   }
-  llvm::DIType *loadedType(llvm::Value *value) {
+  llvm::DIType *loadedType(llvm::Value *value, llvm::SmallPtrSetImpl<llvm::Value *> &active) {
     using namespace llvm;
+    if (!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
+        !active.insert(value).second) return nullptr;
+    if (isa<PHINode>(value) || isa<SelectInst>(value)) {
+      DIType *type = nullptr;
+      SmallVector<Value *, 4> alternatives;
+      if (auto *phi = dyn_cast<PHINode>(value))
+        alternatives.append(phi->incoming_values().begin(), phi->incoming_values().end());
+      else {
+        auto *select = cast<SelectInst>(value);
+        alternatives.append({select->getTrueValue(), select->getFalseValue()});
+      }
+      for (Value *incoming : alternatives) {
+        // A backedge gives no new type evidence. Every other leaf must agree;
+        // a cycle without a known loaded pointer remains unresolved.
+        if (active.contains(incoming) || isa<ConstantPointerNull>(incoming)) continue;
+        auto *next = loadedType(incoming, active);
+        if (!next || (type && !same(type, next))) { type = nullptr; break; }
+        type = next;
+      }
+      active.erase(value);
+      return type;
+    }
     auto *load = dyn_cast<LoadInst>(value);
-    if (!load || !load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace()) return nullptr;
-    int64_t offset = 0;
-    Value *base = GetPointerBaseWithConstantOffset(load->getPointerOperand(), offset, module.getDataLayout());
-    if (offset < 0 || uint64_t(offset) > UINT64_MAX / 8) return nullptr;
+    if (!load) { active.erase(value); return nullptr; }
     auto &source = bindings(*load->getFunction());
+    Value *base = load->getPointerOperand();
+    uint64_t offset = 0;
+    MapVector<Value *, APInt> variables;
+    while (!source.count(base)) {
+      auto *gep = dyn_cast<GEPOperator>(base);
+      if (!gep || gep->getPointerAddressSpace()) break;
+      APInt constant(64, 0);
+      MapVector<Value *, APInt> next;
+      if (!gep->collectOffset(module.getDataLayout(), 64, next, constant) ||
+          constant.isNegative() || constant.getZExtValue() > UINT64_MAX - offset) {
+        active.erase(value); return nullptr;
+      }
+      offset += constant.getZExtValue();
+      for (auto &term : next) {
+        auto [entry, fresh] = variables.insert({term.first, term.second});
+        if (!fresh) {
+          bool overflow = false;
+          entry->second = entry->second.sadd_ov(term.second, overflow);
+          if (overflow) { active.erase(value); return nullptr; }
+        }
+      }
+      base = gep->getPointerOperand();
+    }
+    DIType *object = nullptr;
     auto found = source.find(base);
-    if (found == source.end() || !found->second) return nullptr;
+    if (found != source.end()) object = found->second;
+    else if (auto *pointer = dyn_cast_or_null<DIDerivedType>(unqualified(loadedType(base, active))))
+      if (pointer->getTag() == dwarf::DW_TAG_pointer_type && pointer->getAnnotations().empty())
+        object = pointer->getBaseType();
+    SmallVector<uint64_t, 4> strides;
+    bool valid = offset <= UINT64_MAX / 8;
+    for (auto &term : variables) {
+      if (term.second.isZero()) continue;
+      if (term.second.isNegative() || term.second.getZExtValue() > UINT64_MAX / 8) { valid = false; break; }
+      strides.push_back(term.second.getZExtValue() * 8);
+    }
     SmallPtrSet<DIType *, 8> seen;
-    return pointerField(found->second, uint64_t(offset) * 8, seen);
+    DIType *result = valid ? pointerField(object, offset * 8, strides, seen) : nullptr;
+    active.erase(value);
+    return result;
   }
+
 public:
   explicit PointerSourceDescriptions(llvm::Module &source) : module(source) {}
   llvm::DIType *incoming(llvm::Argument &argument) {
@@ -152,7 +226,8 @@ public:
           call->getFunctionType() != function->getFunctionType()) return nullptr;
       Value *value = call->getArgOperand(argument.getArgNo());
       if (isa<ConstantPointerNull>(value)) continue;
-      auto *next = loadedType(value);
+      SmallPtrSet<Value *, 16> active;
+      auto *next = loadedType(value, active);
       if (!next || (type && !same(type, next))) return nullptr;
       type = next;
     }

@@ -14,6 +14,7 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     for name in ('plugin', 'units', 'linker', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--chain', action='store_true', help='indexed pointer array followed by a pointer field load')
     a = parser.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
@@ -31,7 +32,8 @@ def main():
         return p.stdout
 
     tables = {}
-    fixture = (HERE / 'idioms/fixtures/promoted_scalar_args.c').read_text()
+    caller = 'record_call' if a.chain else 'abi_control'
+    fixture = ('#define PROMOTED_POINTER_CHAIN_CONTROL\n' if a.chain else '') + (HERE / 'idioms/fixtures/promoted_scalar_args.c').read_text()
     original = None
     for name in ('good', 'bad'):
         source = a.out / (name + '.c')
@@ -69,15 +71,54 @@ def main():
         run(name + '-extract', [a.units.resolve(), '--input', a.out / (name + '-packed.bc'), '--out', units])
         rows = list(csv.DictReader((units / 'functions-0.tsv').open(), delimiter='\t'))
         tables[name] = {r['function']: (units / (r['id'] + '.bc')).resolve() for r in rows}
-        declaration = run(name + '-declaration', ['llvm-dis-18', tables[name]['abi_control'], '-o', '-'])
+        declaration = run(name + '-declaration', ['llvm-dis-18', tables[name][caller], '-o', '-'])
         assert 'declare !dbg' in declaration and 'ebpfos.source.value-abi' in declaration
-    (a.out / 'members').write_text('abi_control\npromoted_pointer\n')
+    (a.out / 'members').write_text(caller + '\npromoted_pointer\n')
     for name in ('good', 'bad'):
         table = a.out / (name + '-table.tsv')
-        table.write_text('function\tunit\nabi_control\t' + str(tables['good']['abi_control']) +
+        table.write_text('function\tunit\n' + caller + '\t' + str(tables['good'][caller]) +
                          '\npromoted_pointer\t' + str(tables[name]['promoted_pointer']) + '\n')
         run(name + '-link', [a.linker.resolve(), '--units', table.resolve(), '--members', (a.out / 'members').resolve(),
                             '--out', (a.out / (name + '-linked.bc')).resolve(), '--graph', (a.out / (name + '-graph.tsv')).resolve()], mismatch=name == 'bad')
+
+    if a.chain:
+        # Remove the local binding so the description must traverse the loaded
+        # array element itself, then merge two independently loaded elements.
+        chain = re.sub(r'^.*llvm.dbg.value\(metadata ptr %10, metadata !\d+, metadata !DIExpression\(\)\).*\n', '', original, flags=re.MULTILINE)
+        field = next(line for line in chain.splitlines() if 'getelementptr i8, ptr %10, i64 8' in line)
+        merge = ("  %otherindex = xor i64 %8, 1\n"
+                 "  %otheraddress = getelementptr inbounds [2 x ptr], ptr %0, i64 0, i64 %otherindex\n"
+                 "  %otherpointer = load ptr, ptr %otheraddress, align 8\n"
+                 "  %choose = icmp ne i64 %1, 0\n"
+                 "  %merged = select i1 %choose, ptr %10, ptr %otherpointer\n")
+        selected = chain.replace(field, merge + field.replace('ptr %10', 'ptr %merged'))
+        branches = ("  %choose = icmp ne i64 %1, 0\n"
+                    "  br i1 %choose, label %pick1, label %pick0\n"
+                    "pick1:\n"
+                    "  %oneaddress = getelementptr inbounds [2 x ptr], ptr %0, i64 0, i64 1\n"
+                    "  %onepointer = load ptr, ptr %oneaddress, align 8\n"
+                    "  br label %join\n"
+                    "pick0:\n  br label %join\n"
+                    "join:\n  %merged = phi ptr [ %onepointer, %pick1 ], [ %10, %pick0 ]\n")
+        phi = chain.replace(field, branches + field.replace('ptr %10', 'ptr %merged'))
+        cycle = phi.replace('[ %10, %pick0 ]\n', '[ %10, %pick0 ], [ %merged, %repeat ]\n'
+                            '  br i1 %choose, label %repeat, label %afterjoin\n'
+                            'repeat:\n  br label %join\nafterjoin:\n')
+        rejected = selected.replace('ptr %otherpointer\n', 'ptr %0\n')
+        # A stride selecting partial pointer storage cannot supply a source
+        # pointer element type, even though the load's LLVM type is ptr.
+        partial = chain.replace('getelementptr inbounds [2 x ptr], ptr %0, i64 0, i64 %8',
+                                'getelementptr inbounds i32, ptr %0, i64 %8')
+        for name, text, accepted in [('unbound-chain', chain, True), ('merged-chain', selected, True),
+                                      ('phi-chain', phi, True), ('cyclic-chain', cycle, True),
+                                      ('unknown-merge', rejected, False), ('partial-stride', partial, False)]:
+            assert text != original
+            path = a.out / (name + '.ll'); path.write_text(text)
+            run(name + '-source-verify', ['opt-18', '-passes=verify', path, '-disable-output'])
+            out = a.out / (name + '-prepared')
+            run(name + '-prepare', [a.units.resolve(), '--prepare', '--input', path, '--out', out])
+            run(name + '-code', ['llvm-diff-18', path, out / 'linked.bc'])
+            assert ('promoted_pointer_abi promoted_pointer' in (a.out / (name + '-prepare.log')).read_text()) == accepted
 
     # Caller source evidence is required, even when parameter names encode a
     # convenient offset. Nothing infers a pointee from %.8.val or a use site.
@@ -131,7 +172,9 @@ define i64 @conflicting_origin() !dbg !{scope} {{
         assert '__ebpfos_bits16' not in described
     # Original whole-value pointer/scalar bindings and ordinary frontend code
     # remain unchanged; recovery is solely a debug prototype projection.
-    summary = dict(exact_caller_field_geometry=True, executable_instructions_unchanged=True,
+    summary = dict(indexed_pointer_field_chain=a.chain,
+                   merged_and_cyclic_load_types_checked=a.chain,
+                   partial_stride_and_unknown_merge_excluded=a.chain, exact_caller_field_geometry=True, executable_instructions_unchanged=True,
                    pointer_values_unchanged=True, original_record_prototype_retained=True,
                    extracted_declaration_source_types_retained=True,
                    linker_refuses_different_pointer_member_targets=True, idempotent=True,
