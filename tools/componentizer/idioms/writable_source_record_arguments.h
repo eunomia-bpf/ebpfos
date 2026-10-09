@@ -54,19 +54,26 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
   bool unionView=record->getTag()==dwarf::DW_TAG_union_type;
   if(!unionView && record->getTag()!=dwarf::DW_TAG_structure_type)return false;
   if(unionView) {
-    // The accessed interval must be mutable scalar storage in every declared
-    // alternative. Pointer fields elsewhere in a view do not cover these
-    // bytes; no active-member assumption or pointer authority is introduced.
+    // Every intersected alternative must contain only mutable numeric bytes.
+    // A shorter alternative contributes its actual fields and then union
+    // padding, not a field extending to the largest alternative's extent.
+    // Pointer/owned/const fields still exclude every byte they overlap. This
+    // introduces no active-member assumption or pointer authority.
     bool alternative=false;
     for(DINode *node:record->getElements()) {
       auto *member=dyn_cast<DIDerivedType>(node);
       if(!member || member->getTag()!=dwarf::DW_TAG_member)return false;
       if(member->isStaticMember())continue;
       uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
-      if(member->isBitField() || !member->getAnnotations().empty() ||
-          start%8 || !size || size%8 || offset<start/8 ||
-          offset-start/8>=size/8 || bytes>size/8-(offset-start/8) ||
-          !scalarSourceSpan(member->getBaseType(),offset-start/8,bytes))return false;
+      auto *base=mutableStorageType(member->getBaseType());
+      if(member->isBitField() || start%8 || !size || size%8 ||
+          start>bits || size>bits-start)return false;
+      uint64_t begin=offset*8,end=(offset+bytes)*8;
+      if(start<end && begin<start+size) {
+        uint64_t first=std::max(begin,start),last=std::min(end,start+size);
+        if(!member->getAnnotations().empty() || !base || base->getSizeInBits()!=size ||
+            !scalarSourceSpan(base,(first-start)/8,(last-first)/8))return false;
+      }
       alternative=true;
     }
     return alternative;

@@ -46,6 +46,22 @@
 | Bounded strided scalar writes and zero fills check actual array-element spans, retaining intervening pointer/owned fields | Whole-image interfaces **603 → 605**, zero losses; all **187** WK store rows analyzed after the lifter: **30 → 31**, verifier-core `init_func_state` | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **171-instruction** object. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **228 original views** through 46 windows; exact execution object also canonical stock-admitted |
 | Acyclic PHI/select writers retain every same-layout argument and close each argument's full use graph | Whole-image interfaces **605 → 607**, zero losses; all **187** WK store rows analyzed after the lifter: **31 → 33**, both arguments of verifier-core `regs_refine_cond_op` | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **482-instruction** object. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **22 original views** through five windows; exact execution object also canonical stock-admitted |
 | Complete embedded same-layout copies retain unowned representations; closed copy sources declare required bounded memory | Whole-image writer interfaces **607 → 616**, zero losses; all **187** WK store rows: **33 → 34**, verifier-core `set_loop_callback_state` | Representative with valid calling entry **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **107-instruction** body and executable input bytes. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **87 original views** through 18 windows; exact execution object also canonical stock-admitted |
+| Union scalar spans intersect each alternative's actual extent; shorter alternatives contribute padding without extending pointer, const or owned fields | Whole-image writer interfaces **616 → 623**, zero losses; all **187** WK store rows: **34 → 36**, core `fpstate_init_user` and `amd_pmu_lbr_hw_config` | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **10-instruction** body and executable input bytes. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs × four original views, zero mismatches**; native body and feature-test assembly unchanged; exact execution object also canonical stock-admitted |
+
+- Union-padding raw: `results/u-union-padding-20261009.tar.gz`; summary:
+  `results/u-scalar-bitfields-20261009/summary.json`. **10 contracts / 12
+  exclusions** pass; bounds, overlapping pointer/const/owned bytes and original
+  atomic/volatile instructions remain checked. Paired canonical load processes
+  13 instructions with the unchanged 1,000,000 limit. Executed object SHA256
+  `8a66d762dc2bc735f207cc042ab3586a6f19136591e8663a6c0a3695f9d49299`.
+  The separate native diagnostic owns a 336-byte scalar configuration input
+  derived from the pinned CPU-feature table; its assembly is neither replaced
+  nor patched. The generic diagnostic option excludes pointer storage and
+  compiled-kernel storage, preserves padding and source alignment, and passes
+  the unchanged-body and negative host controls. No runtime storage provider.
+  The zero-store/bitfield probes added no interfaces and were reverted.
+  Latest completed WK remains **13,761 compiled / 2,382 admitted / 2,228
+  closure-complete**; this rule awaits the next full run.
 
 - Embedded-copy raw: `results/u-subobject-copies-20261009.tar.gz`; summary:
   `results/u-subobject-copies-20261009/summary.json`. **17 contracts / 20

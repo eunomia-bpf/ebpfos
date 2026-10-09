@@ -23,6 +23,10 @@ struct bits { union { struct left left; struct bits_alt right; } data; };
 struct address { union { struct left left; struct pointer_alt right; } data; };
 struct fraction { union { struct left left; struct float_alt right; } data; };
 struct short_alt { union { struct left left; unsigned right; } data; };
+struct long_numeric { word words[2]; };
+struct short_pointer { union { struct long_numeric wide; void *short_view; } data; };
+struct short_const { union { struct long_numeric wide; const unsigned short_view; } data; };
+struct short_owned { union { struct long_numeric wide; unsigned short_view __attribute__((btf_decl_tag("owner"))); } data; };
 word common_word(struct record *p,word n) { p->data.left.flags+=n;return p->data.left.flags; }
 word common_half(struct record *p,unsigned n) { p->data.right.high^=n;return p->data.right.high; }
 word common_atomic(struct record *p,word n) { return __atomic_fetch_or(&p->data.left.flags,n,__ATOMIC_SEQ_CST); }
@@ -36,6 +40,13 @@ void owned_alt(struct tagged *p) { p->data.left.flags=1; }
 void bitfield_alt(struct bits *p) { p->data.left.flags=1; }
 void float_alt(struct fraction *p) { p->data.left.flags=1; }
 void short_view(struct short_alt *p) { p->data.left.flags=1; }
+word short_pointer_tail(struct short_pointer *p,word n) { p->data.wide.words[1]+=n;return p->data.wide.words[1]; }
+void short_const_tail(struct short_const *p,word n) { p->data.wide.words[1]=n; }
+void short_owned_tail(struct short_owned *p,word n) { p->data.wide.words[1]=n; }
+void short_const_touched(struct short_const *p,word n) { p->data.wide.words[0]=n; }
+void short_owned_touched(struct short_owned *p,word n) { p->data.wide.words[0]=n; }
+void short_pointer_crossing(struct short_pointer *p) { *(word *)((char *)&p->data+4)=1; }
+void short_one_past(struct short_pointer *p) { p->data.wide.words[2]=1; }
 void optional(struct record *p) { if(p)p->data.left.flags=1; }
 void const_root(const struct record *p) { ((struct record *)p)->data.left.flags=1; }
 '''
@@ -51,7 +62,11 @@ def main():
   run(after,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/(before+'.bc'),'-o',a.out/(after+'.bc')],env)
   run(after+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(after+'.bc'),'-o',a.out/(after+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12};tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
- accepted=('common_word','common_half','common_atomic','common_volatile','nested_word');excluded=('pointer_bytes','crossing','different_alt','frozen_alt','owned_alt','bitfield_alt','float_alt','short_view','optional','const_root')
+ accepted=('common_word','common_half','common_atomic','common_volatile','nested_word','bitfield_alt',
+           'short_view','short_pointer_tail','short_const_tail','short_owned_tail')
+ excluded=('pointer_bytes','crossing','different_alt','frozen_alt','owned_alt','float_alt',
+           'optional','const_root','short_const_touched','short_owned_touched',
+           'short_pointer_crossing','short_one_past')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  before=sections((a.out/'source.o').read_bytes())[1]

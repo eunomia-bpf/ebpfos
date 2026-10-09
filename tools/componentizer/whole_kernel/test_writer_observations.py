@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A differential driver must not hide nonzero writes behind link identity."""
-import argparse,ctypes,json,subprocess
+import argparse,ctypes,json,struct,subprocess
 from pathlib import Path
 SOURCE=r'''
 typedef unsigned long word;
@@ -18,6 +18,11 @@ void arbitrary_zero_link(struct record *p,word n) { *(volatile word *)&p->head=n
 void link_then_arbitrary(struct record *p,word n) { p->head=&p->tail;*(volatile word *)&p->head=n; }
 void differing_targets(struct record *p,unsigned n) { p->head=&p->head;if(n)p->head=&p->tail; }
 void partial_then_link(struct record *p,unsigned n) { *(volatile unsigned *)&p->head=n;p->head=&p->tail; }
+struct configuration { word wide;unsigned char bytes[3];_Bool bit; };
+extern struct configuration config;
+void configuration_read(struct bool_record *p) { word n,m;__asm__ volatile("movq %1,%0" : "=r"(n) : "m"(config.wide));__asm__ volatile("movq %1,%0" : "=r"(m) : "m"(*(word *)config.bytes));p->output=n^m; }
+extern void *pointer_config;
+void pointer_configuration(struct bool_record *p) { p->output=(word)pointer_config; }
 '''
 def main():
     p=argparse.ArgumentParser(__doc__);p.add_argument('--driver',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
@@ -80,8 +85,35 @@ def main():
     for source,name in [('source','bool-original'),('bool','bool-cloned')]:
         run(name,['llvm-extract-18','--func=bool_copy',a.out/(source+'.bc'),'-o',a.out/(name+'.bc')]).check_returncode()
     run('bool-unchanged',['llvm-diff-18',a.out/'bool-original.bc',a.out/'bool-cloned.bc']).check_returncode()
+    # An explicit native configuration input preserves the source asm while
+    # owning its storage privately. It cannot introduce pointer storage or
+    # become a compiled-kernel storage provider.
+    configuration=struct.pack('<Q',0x123456789abcdef0)+bytes((3,5,7,1,11,13,17,19))
+    (a.out/'config.bin').write_bytes(configuration)
+    options=[a.driver.resolve(),'--input',a.out/'source.bc','--memory-input','--native',
+             '--instruction-effects','--entry','configuration_read']
+    setting='--scalar-global-input=config='+str((a.out/'config.bin').resolve())
+    run('config-native',[*options,setting,'--out',a.out/'config.bc']).check_returncode()
+    run('config-object',['clang-18','-shared','-fPIC',a.out/'config.bc','-o',a.out/'config.so']).check_returncode()
+    config=ctypes.CDLL(str((a.out/'config.so').resolve())).__v_scalar_driver
+    config.argtypes=[ctypes.POINTER(ctypes.c_uint64)];config.restype=ctypes.c_uint32
+    data=request(0,0,0,0,0,0)
+    assert config(data)==0 and data[0]==(0x123456789abcdef0^int.from_bytes(configuration[8:],'little'))
+    for source,name in [('source','config-original'),('config','config-cloned')]:
+        run(name,['llvm-extract-18','--func=configuration_read',a.out/(source+'.bc'),'-o',a.out/(name+'.bc')]).check_returncode()
+    run('config-unchanged',['llvm-diff-18',a.out/'config-original.bc',a.out/'config-cloned.bc']).check_returncode()
+    (a.out/'short-config.bin').write_bytes(bytes(8))
+    for label,argv in (
+        ('config-short',[*options,'--scalar-global-input=config='+str((a.out/'short-config.bin').resolve())]),
+        ('config-pointer',[a.driver.resolve(),'--input',a.out/'source.bc','--memory-input','--native',
+            '--instruction-effects','--entry','pointer_configuration',
+            '--scalar-global-input=pointer_config='+str((a.out/'short-config.bin').resolve())]),
+        ('config-bpf',[str(x) for x in options if x!='--native']+[setting])):
+        rejected=run(label,[*argv,'--out',a.out/(label+'.bc')])
+        assert rejected.returncode==2 and not (a.out/(label+'.bc')).exists(),label
     summary=dict(accepted=len(accepted),excluded=len(excluded),original_bodies_unchanged=True,
         null_input_domain_host_checks=4,boolean_input_domain_host_checks=6,
-        selected_windows=3,selected_fields=11,view_extent_rejections=1,kvm_execution_claim=False)
+        selected_windows=3,selected_fields=11,view_extent_rejections=1,
+        private_scalar_configuration_checks=1,private_configuration_exclusions=3,kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

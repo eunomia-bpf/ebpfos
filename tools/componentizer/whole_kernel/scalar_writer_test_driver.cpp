@@ -14,6 +14,7 @@
 #include "llvm/IR/Dominators.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
+#include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "../idioms/numeric_pointer_reads.h"
@@ -29,6 +30,11 @@ static cl::opt<bool> ObservationSelector("observation-selector",cl::init(false))
 static cl::opt<unsigned> ObservationStart("observation-start",cl::init(0));
 static cl::opt<uint64_t> ScalarInputLimit("scalar-input-limit",cl::init(0));
 static cl::opt<bool> InstructionEffects("instruction-effects",cl::init(false));
+// Diagnostic inputs only: an independently owned, pointer-free global image
+// for native assembly which reads configuration (e.g. CPU feature bits).
+// This neither supplies storage to compiled kernel code nor changes a body.
+static cl::list<std::string> ScalarGlobalInputs("scalar-global-input",cl::ZeroOrMore,
+    cl::desc("native diagnostic input: global=raw-byte-file"));
 struct WriterField {int64_t offset;IntegerType *type;std::optional<int64_t> selfTarget=std::nullopt;bool zeroWrite=false;
   std::optional<unsigned> targetArgument=std::nullopt;
   std::optional<ConstantRange> inputRange=std::nullopt;};
@@ -87,6 +93,28 @@ public:
     // objects or supply storage for source writes or pointer representations.
     if(auto *global=dyn_cast<GlobalVariable>(value)) {
       if(auto *copy=globals.lookup(global))return copy;
+      for(StringRef input:ScalarGlobalInputs) {
+        auto [name,path]=input.split('=');
+        if(name!=global->getName())continue;
+        const auto &layout=original.getParent()->getDataLayout();
+        auto data=MemoryBuffer::getFile(path);
+        if(!Native || !InstructionEffects || path.empty() || !data ||
+            global->getAddressSpace() || global->isThreadLocal() ||
+            !scalarStorage(global->getValueType()) ||
+            (*data)->getBufferSize()!=layout.getTypeAllocSize(global->getValueType()).getFixedValue()) {
+          errs()<<"invalid private scalar global input: "<<input<<'\n';
+          hasStorage=true;return nullptr;
+        }
+        // Byte storage also preserves the input's padding. Original typed
+        // GEPs and asm operands still address the same exact source extent.
+        auto *initial=ConstantDataArray::getString(module.getContext(),(*data)->getBuffer(),false);
+        auto *copy=new GlobalVariable(module,initial->getType(),false,
+            GlobalValue::InternalLinkage,initial,global->getName());
+        copy->setAlignment(global->getAlign().value_or(layout.getABITypeAlign(global->getValueType())));
+        globals[global]=copy;
+        errs()<<"WRITER_PRIVATE_SCALAR_INPUT "<<input<<" bytes="<<(*data)->getBufferSize()<<'\n';
+        return copy;
+      }
       bool read=false,closed=true;
       auto refersToGlobal=[&](Value *value) {
         SmallVector<Value *,8> pending{value};SmallPtrSet<Value *,8> seen;
@@ -368,6 +396,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
 }
 int main(int argc,char **argv) {
   cl::ParseCommandLineOptions(argc,argv);
+  if(!ScalarGlobalInputs.empty() && (!Native || !InstructionEffects))return 2;
   if(!MemoryInput || (Control!="valid" && Control!="null" && Control!="readonly" && Control!="undersized") ||
       (Native && Control!="valid"))return 2;
   LLVMContext context;SMDiagnostic error;auto source=parseIRFile(Input,error,context);

@@ -54,6 +54,8 @@ def main():
     parser.add_argument('--scalar-input-limit', type=int,
                         help='writer diagnostic: select scalar inputs in 1..N on both sides')
     parser.add_argument('--instruction-effects', action='store_true')
+    parser.add_argument('--native-scalar-global-input', action='append', default=[],
+                        help='diagnostic native configuration: global=raw-byte-file')
     parser.add_argument('--pin-cpu', type=int,
                         help='same guest CPU for CPU-dependent instruction effects')
     parser.add_argument('--fence-plugin', type=Path,
@@ -71,6 +73,8 @@ def main():
         parser.error('provide either a WK unit or a generic C ABI control')
     if a.memory_input and not a.bpf_unit:
         parser.error('--memory-input requires an original source unit')
+    if a.native_scalar_global_input and (not a.memory_input or not a.instruction_effects):
+        parser.error('--native-scalar-global-input requires --memory-input and --instruction-effects')
     if a.bpf_control_bitcode and not a.control_source:
         parser.error('--bpf-control-bitcode requires --control-source')
     if a.scalar_input_limit is not None and (not a.memory_input or
@@ -133,7 +137,8 @@ def main():
             memory_options += ['--scalar-input-limit',str(a.scalar_input_limit)]
         if a.instruction_effects:
             memory_options += ['--instruction-effects']
-        command('native-source', [a.build / 'driver', '--native', *memory_options, '--input',
+        native_inputs = ['--scalar-global-input='+value for value in a.native_scalar_global_input]
+        command('native-source', [a.build / 'driver', '--native', *memory_options, *native_inputs, '--input',
             a.canonical / 'linked-ir.bc', '--entry', a.entry, '--out', a.build / 'native.bc'])
         command('bpf-source', [a.build / 'driver', *memory_options, '--input', source, '--entry', a.entry,
             '--out', a.build / 'bpf.bc'])
@@ -297,6 +302,10 @@ while true; do /bin/busybox sleep 60; done
         'distinct_results': sorted({line.split()[-1] for line in native}),
         'first_argument_range': [a.first_min, a.first_max], 'vcpus': 4,
         'native_source': str(a.control_source or (a.canonical / 'linked-ir.bc')),
+        'native_scalar_global_inputs': [dict(global_name=value.split('=',1)[0],
+            path=value.split('=',1)[1],
+            sha256=hashlib.sha256(Path(value.split('=',1)[1]).read_bytes()).hexdigest())
+            for value in a.native_scalar_global_input],
         'bpf_unit': str(a.bpf_unit) if a.bpf_unit else None,
         'bpf_control_bitcode': str(a.bpf_control_bitcode) if a.bpf_control_bitcode else None,
         'image': str(a.image), 'image_sha256': hashlib.sha256(a.image.read_bytes()).hexdigest(),
