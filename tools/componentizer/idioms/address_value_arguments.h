@@ -6,7 +6,9 @@
 #include "numeric_address_uses.h"
 #include "numeric_pointer_reads.h"
 #include "read_loads.h"
+#include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/Transforms/Utils/LowerMemIntrinsics.h"
 
 namespace ebpfos {
 // Forwarding an address to an ignored formal does not observe its value.
@@ -94,7 +96,8 @@ inline bool checkedReadBody(llvm::Function &function) {
 
 inline bool readAddressArgument(llvm::Argument &argument,
                                 llvm::SmallPtrSetImpl<llvm::LoadInst *> &reads,
-                                llvm::SmallPtrSetImpl<llvm::Argument *> *forwarded = nullptr) {
+                                llvm::SmallPtrSetImpl<llvm::Argument *> *forwarded = nullptr,
+                                llvm::SmallPtrSetImpl<llvm::MemCpyInst *> *copies = nullptr) {
   using namespace llvm;
   SmallVector<Value *, 16> pending{&argument}; SmallPtrSet<Value *, 32> seen;
   bool observed = false;
@@ -134,6 +137,20 @@ inline bool readAddressArgument(llvm::Argument &argument,
         pending.push_back(instruction); continue;
       }
       auto *call = dyn_cast<CallInst>(user);
+      // memcpy observes source bytes, while its destination retains its own
+      // writable capability. Expand selected copies before extraction so the
+      // ordinary read rules see every byte load, including in forwarded bodies.
+      // An address also used as the destination fails the same closed graph.
+      if (auto *copy = dyn_cast_or_null<MemCpyInst>(call)) {
+        if (&use != &copy->getArgOperandUse(1) || copy->getRawSource() != value ||
+            copy->isVolatile() || copy->hasOperandBundles() || copy->isMustTailCall() ||
+            copy->getSourceAddressSpace() ||
+            copy->getDestAddressSpace() || !copy->getLength()->getType()->isIntegerTy() ||
+            copy->getLength()->getType()->getIntegerBitWidth() > 64) return false;
+        if (copies) copies->insert(copy);
+        observed = true;
+        continue;
+      }
       auto *callee = call ? call->getCalledFunction() : nullptr;
       if (!call || !call->isArgOperand(&use) || call->hasOperandBundles() ||
           call->isMustTailCall() || !callee ||
@@ -309,13 +326,35 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     for (unsigned index : readCandidates) {
       if (pointers - selected.size() <= 4) break;
       selected.push_back(index); readers.push_back(index);
-      if (!old->isDeclaration()) {
+    }
+    if (selected.empty() || pointers - selected.size() > 4) continue;
+    if (!old->isDeclaration()) {
+      SmallPtrSet<MemCpyInst *, 16> selectedCopies;
+      for (unsigned index : readers) {
+        SmallPtrSet<LoadInst *, 32> reads;
+        readAddressArgument(*old->getArg(index), reads, nullptr, &selectedCopies);
+      }
+      // The baseline TTI emits byte transfers, preserving copy length,
+      // alignment and zero-length behavior without introducing native vectors.
+      TargetTransformInfo tti(layout);
+      SmallVector<MemCpyInst *, 16> orderedCopies;
+      if (!selectedCopies.empty())
+        for (Function &function : module) for (Instruction &instruction : instructions(function))
+          if (auto *copy = dyn_cast<MemCpyInst>(&instruction); copy && selectedCopies.contains(copy))
+            orderedCopies.push_back(copy);
+      for (MemCpyInst *copy : orderedCopies) {
+        expandMemCpyAsLoop(copy, tti);
+        copy->eraseFromParent();
+      }
+      if (!orderedCopies.empty()) {
+        errs() << "ADDRESS_READ_COPIES " << old->getName() << " copies=" << orderedCopies.size() << '\n';
+      }
+      for (unsigned index : readers) {
         SmallPtrSet<LoadInst *, 32> reads;
         readAddressArgument(*old->getArg(index), reads);
         selectedReads.insert(reads.begin(), reads.end());
       }
     }
-    if (selected.empty() || pointers - selected.size() > 4) continue;
     if (describeOnly) {
       // Each extracted caller retains these read-only forwarding contracts;
       // definitions recheck the complete graph rather than trusting the tag.

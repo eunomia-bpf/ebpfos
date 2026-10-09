@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Expand selected read-only `memcpy` sources into byte loads before extraction; carry their addresses in argument slots and check the loads in ordinary readers | Pending next WK full run. Whole-image LLVM verification passes; `vfs_path_parent_lookup` now emits BPF. Devres tracepoints pass the argument ABI, then fail assembly/opcode 22 | Existing ABI control: 4,096 paired native/eBPF KVM cases, zero differences across six words, including lengths 0–7, NULL inputs and aliased output scalars. Root, forwarding function and readers independently accepted; previous compiler fails stack arguments and `memcpy` codegen |
 | Accept the retained read-graph attribute during address argument conversion; recheck available definitions | Pending next WK full run. Prepared address count remains 70; no isolated core compilation gain. `__ftrace_set_clr_event_nolock` compiles in both versions; its locking wrapper still fails x86 assembly lowering | Existing forwarded-copy control: 4,096 paired native/eBPF KVM cases, zero differences across six words; copying, NULL inputs and output aliases covered. Root and forwarding global independently accepted. Previous compiler fails stack arguments; changed writers, atomic reads, unknown calls and graph values remain excluded |
 | Recover promoted pointer types through local/inlined pointer values, nested field loads, uniform source arrays and agreeing merges | Pending next WK full run. Whole-image LLVM verification passes; 11 additional source prototypes (16 pointer values), no lost prototypes. Core `invoke_bpf_prog` now emits BPF; previous compiler fails stack arguments | Existing promoted-argument control: 4,096 paired native/eBPF KVM cases, zero differences; both link selections and NULL/live payloads. Named global independently accepted. Conflicting source types, unknown merges and partial-element strides remain rejected |
 | Bind known NULL pointer inputs at ordinary direct calls that still exceed four memory registers; compile the real specialized body with its remaining source types | Pending next WK full run. Whole-image preparation creates 33 bodies and passes LLVM verification; these are not admissions. Core `proc_dointvec` and `btf_resolve_size` now emit BPF through WK stages; tracepoint callers still fail the return-address opcode | Existing argument control: 4,096 paired native/eBPF KVM cases, zero differences across six words; conditional volatile writes and aliases covered. Specialized global independently accepted. Old per-function caller fails argument count; dynamic bindings, musttail and source-type mismatches remain protected |
@@ -67,6 +68,13 @@
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
 
 
+
+Read-copy raw: `results/v-read-copy-20261009.tar.gz` (host tests, separate KVM
+boots/verifier log, source/compiler snapshots, baseline failures, selected WK
+rows, core compiler comparison and whole-image LLVM checks). The generic control
+uses standard C semantics on both sides; Linux NULL-pointer-semantics diagnostics
+stop at the existing non-null member proof. Eight additional address descriptions
+and nine expanded copies are preparation counts, not admissions.
 
 Enclosing-view raw: `results/v-enclosing-writers-20261008.tar.gz` (source/type
 exclusions, record/union regressions, differential/baseline KVM, compiler/driver

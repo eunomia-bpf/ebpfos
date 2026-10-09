@@ -49,15 +49,27 @@ __attribute__((noinline)) word six_with_forwarded_copy(const struct node *input,
 // A read-only address forwards in the second slot of an ordinary function;
 // its loaded pointer is observed through an unowned output field.
 __attribute__((noinline)) static void copy_node(struct node *out,
-    const struct node *input) {
+    const struct node *input
+#ifdef ADDRESS_MEMCPY_CONTROL
+    , word amount
+#endif
+    ) {
   out->next = input->next;
+#ifdef ADDRESS_MEMCPY_CONTROL
+  __builtin_memcpy((void *)&out->value, (const void *)&input->value, amount & 7);
+#else
   out->value = input->value;
+#endif
 }
 __attribute__((noinline)) word six_with_copy(const struct node *input,
     volatile word *q, volatile word *r, volatile word *s,
     struct node *out, word seed) {
   if (!input) return seed;
-  copy_node(out, input);
+  copy_node(out, input
+#ifdef ADDRESS_MEMCPY_CONTROL
+      , seed >> 3
+#endif
+      );
   *q = out->value + seed * 13;
   *r ^= out->value * 17;
   *s += *q + *r;
@@ -134,6 +146,14 @@ __attribute__((section("syscall"))) int __v_scalar_driver(struct context *ctx) {
   struct node *out;
   volatile word *last = &words[4];
   if (seed & 8) last = &words[3];
+#ifdef ADDRESS_MEMCPY_CONTROL
+  // memcpy inputs and outputs occupy separate objects.
+  out = &copied;
+  if (seed & 1)
+    ctx->result = COPY_CALL(&root, &words[2], &words[3], last, out, seed);
+  else
+    ctx->result = COPY_CALL((const struct node *)0, &words[2], &words[3], last, out, seed);
+#else
   if (seed & 4) {
     out = &root;
     if (seed & 1)
@@ -147,6 +167,7 @@ __attribute__((section("syscall"))) int __v_scalar_driver(struct context *ctx) {
     else
       ctx->result = COPY_CALL((const struct node *)0, &words[2], &words[3], last, out, seed);
   }
+#endif
   // Compare stable values across the separate native and BPF address spaces.
   words[0] = out->next != (const struct node *)0;
   words[1] = out->value;

@@ -77,7 +77,32 @@ define internal i64 @forward(ptr %output, ptr %input) !dbg !20 {
 !24 = !DILocalVariable(name: "input", arg: 2, scope: !20, file: !1, line: 1, type: !15)
 !25 = !DILocation(line: 1, column: 1, scope: !20)
 '''
+    copy_forwarding = forwarding.replace(
+        '%value = load volatile ptr, ptr %input, align 8, !dbg !25\n store ptr %value, ptr %output, align 8, !dbg !25',
+        'call void @llvm.memcpy.p0.p0.i64(ptr %output, ptr %input, i64 13, i1 false), !dbg !25') + \
+        '\ndeclare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1 immarg)\n'
     cases = [
+        ('copy-forwarded', '%r = call i64 @forward(ptr %b, ptr %a)\n ret i64 %r', copy_forwarding, '', slot_signature, '', True),
+        ('copy-dynamic', 'call void @llvm.memcpy.p0.p0.i64(ptr %b, ptr %a, i64 %n, i1 false)\n ret i64 %n',
+         'declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1 immarg)', '', None, '', True),
+        ('copy-fixed', 'call void @llvm.memcpy.p0.p0.i64(ptr align 8 %b, ptr align 8 %a, i64 13, i1 false)\n ret i64 %n',
+         'declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1 immarg)', '', None, '', True),
+        ('copy-zero', 'call void @llvm.memcpy.p0.p0.i64(ptr %b, ptr %a, i64 0, i1 false)\n ret i64 %n',
+         'declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1 immarg)', '', None, '', True),
+        ('copy-volatile', 'call void @llvm.memcpy.p0.p0.i64(ptr %b, ptr %a, i64 %n, i1 true)\n ret i64 %n',
+         'declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1 immarg)', '', None, '', False),
+        ('copy-bundle', 'call void @llvm.memcpy.p0.p0.i64(ptr %b, ptr %a, i64 %n, i1 false) [ "deopt"(i64 %n) ]\n ret i64 %n',
+         'declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1 immarg)', '', None, '', False),
+        ('copy-destination', 'call void @llvm.memcpy.p0.p0.i64(ptr %a, ptr %b, i64 %n, i1 false)\n ret i64 %n',
+         'declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1 immarg)', '', None, '', False),
+        ('copy-same-argument', 'call void @llvm.memcpy.p0.p0.i64(ptr %a, ptr %a, i64 %n, i1 false)\n ret i64 %n',
+         'declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1 immarg)', '', None, '', False),
+        ('copy-derived-destination', '%dst = getelementptr i8, ptr %a, i64 16\n call void @llvm.memcpy.p0.p0.i64(ptr %dst, ptr %a, i64 %n, i1 false)\n ret i64 %n',
+         'declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1 immarg)', '', None, '', False),
+        ('copy-unknown-use', 'call void @llvm.memcpy.p0.p0.i64(ptr %b, ptr %a, i64 %n, i1 false)\n call void @unknown(ptr %a)\n ret i64 %n',
+         'declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1 immarg)\ndeclare void @unknown(ptr)', '', None, '', False),
+        ('copy-move', 'call void @llvm.memmove.p0.p0.i64(ptr %b, ptr %a, i64 %n, i1 false)\n ret i64 %n',
+         'declare void @llvm.memmove.p0.p0.i64(ptr, ptr, i64, i1 immarg)', '', None, '', False),
         ('forwarded-pointer', '%r = call i64 @forward(ptr %b, ptr %a)\n ret i64 %r', forwarding, '', slot_signature, '', True),
         ('forwarded-write', '%r = call i64 @forward(ptr %b, ptr %a)\n ret i64 %r', forwarding.replace('ret i64 19, !dbg !25', 'store ptr null, ptr %input, !dbg !25\n ret i64 19, !dbg !25'), '', slot_signature, '', False),
         ('forwarded-atomic', '%r = call i64 @forward(ptr %b, ptr %a)\n ret i64 %r', forwarding.replace('load volatile ptr, ptr %input, align 8', 'load atomic ptr, ptr %input acquire, align 8'), '', slot_signature, '', False),
@@ -153,6 +178,10 @@ declare void @llvm.dbg.value(metadata, metadata, metadata)
         run(name, [*opt, p, '-o', output])
         text = run(name + '-ir', ['llvm-dis-18', output, '-o', '-'])
         assert ('__ebpfos_address_bits' in text or '__ebpfos_unused_argument' in text) == expected, name
+        if name in ('copy-dynamic', 'copy-fixed'):
+            assert '__ebpfos_read_8_a1' in text
+            assert 'call void @llvm.memcpy' not in text
+            assert 'store i8' in text
         if expected:
             assert 'ebpfos.source.value-abi' in text
             run(name + '-repeat', [*opt, output, '-o', a.out / (name + '-twice.bc')])
@@ -187,6 +216,20 @@ declare void @llvm.dbg.value(metadata, metadata, metadata)
                        'store ptr null, ptr %input, align 8\n  %value = load volatile ptr, ptr %input'))
     run('forward-recheck', [*opt, changed, '-o', a.out / 'forward-rechecked.bc'])
     assert 'ADDRESS_VALUE_ARGUMENTS root' not in (a.out / 'forward-recheck.log').read_text()
+
+    copied = source('copy-contract', '%r = call i64 @forward(ptr %b, ptr %a)\n ret i64 %r',
+                    copy_forwarding, signature=slot_signature)
+    prepared = a.out / 'copy-prepared'
+    run('copy-prepare', [a.units.resolve(), '--prepare', '--input', copied, '--out', prepared])
+    described = run('copy-described', ['llvm-dis-18', prepared / 'linked.bc', '-o', '-'])
+    assert 'call void @llvm.memcpy' not in described and 'load i8' in described
+    assert '"ebpfos.read.graph"="read"' in described
+    units = a.out / 'copy-units'
+    run('copy-extract', [a.units.resolve(), '--input', prepared / 'linked.bc', '--out', units])
+    rows = list(csv.DictReader((units / 'functions-0.tsv').open(), delimiter='\t'))
+    index = next(row['id'] for row in rows if row['function'] == 'root')
+    run('copy-declaration', [*opt, units / (index + '.bc'), '-o', a.out / 'copy-caller.bc'])
+    assert 'ADDRESS_VALUE_ARGUMENTS root arguments=1' in (a.out / 'copy-declaration.log').read_text()
 
     # Later optimization must retain the prepared slot choice, even when a
     # different reader becomes eligible or the chosen load disappears. A
