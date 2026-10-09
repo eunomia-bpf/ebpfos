@@ -9,7 +9,7 @@ namespace ebpfos {
 // not pointer capabilities. A select/PHI may choose between literal bits, but
 // no argument, load, global address, undef or poison may supply those bits.
 // The predicate grants no dereference, reference or ownership transfer. Its
-// caller must still prove a complete mutable, unannotated pointer slot.
+// caller must still prove complete mutable, unannotated storage coverage.
 inline bool literalPointerStorage(llvm::Value &root) {
   using namespace llvm;
   SmallPtrSet<Value *,32> active, proved;

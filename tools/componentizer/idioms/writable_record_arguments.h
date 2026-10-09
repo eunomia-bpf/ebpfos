@@ -357,6 +357,14 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       bool literalSlot = store && !store->isAtomic() &&
           literalPointerStorage(*store->getValueOperand()) &&
           writerPointerSlots(range,value,bytes.getFixedValue(),layout,pointerSpan);
+      // An opaque numeric slot can also hold literal sentinel bits after a
+      // source cast to an internal pointer view. Require the complete pointer
+      // representation inside declared mutable scalar storage. No argument,
+      // loaded/global address, reference, partial slot or atomic store qualifies.
+      bool literalScalar = store && !store->isAtomic() && scalar->isPointerTy() &&
+          bytes.getFixedValue()==layout.getPointerSize(0) &&
+          literalPointerStorage(*store->getValueOperand()) &&
+          scalarInterval(range,bytes.getFixedValue(),value);
       auto *literal=store ? dyn_cast<Constant>(store->getValueOperand()) : nullptr;
       bool nullSlot=store && !store->isAtomic() && literal && literal->isNullValue() &&
           writerPointerSlots(range,value,bytes.getFixedValue(),layout,nullSlotSpan);
@@ -400,7 +408,7 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         auto *userInput=store ? dyn_cast<Argument>(store->getValueOperand()) : nullptr;
         bool userCopy=userInput && userAddressArgument(*userInput) &&
             userAddressStorage(value,userAddressType(scalarArgumentSource(*userInput)));
-        if(!literalSlot && !copiedSlot && !numericRead && !checkedRead && !userCopy)return false;
+        if(!literalSlot && !literalScalar && !copiedSlot && !numericRead && !checkedRead && !userCopy)return false;
       } else if (!literalSlot && !numericSlotRead && !numericExchange && !numericUserCopy && !scalarInterval(range, bytes.getFixedValue(),value)) {
         if(range.low!=range.high)return false;
         // LLVM combines adjacent scalar fields into integer accesses. Prove

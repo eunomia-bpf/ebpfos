@@ -52,6 +52,14 @@ the caller's reference obligations. Partial slots, mixed unions, const and
 tagged storage remain excluded. Original accesses and source linking types
 remain; verified callers provide the entire non-null writable object.
 
+A source cast may store literal pointer markers into declared numeric opaque
+storage. Require a full pointer-width store covered by mutable scalar fields
+and the existing literal-value proof. Keep the original store, including
+volatility. Dynamic integers, live addresses, owned or const storage, partial
+coverage and atomic stores grant no such contract. The marker supplies no
+dereference or ownership authority; actual calls and accesses remain stock
+verifier checks.
+
 
 A pointer-valued XCHG can use an eight-byte integer XCHG when its destination
 is a complete mutable unowned slot and both input and old-result uses remain
