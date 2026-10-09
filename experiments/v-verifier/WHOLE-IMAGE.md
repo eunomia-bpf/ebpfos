@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Retain a writer's complete source extent when it also calls a closed reader through an exact record or const subobject view | Pending next WK full run. Whole-image LLVM verification adds 12 writer contracts, none lost; core `mark_ptr_or_null_reg` gains its 112-byte contract and passes the linked non-null call check that failed previously | Existing link control compiled as separate units: 4,096 paired native/eBPF KVM cases, zero differences across six words; all eight tags, NULL/live cursors and limits 0–3. Six globals independently accepted; previous compiler rejects nullable writable memory |
 | Check closed scalar-only reads through ordinary readers; erase native record identity only from the physical read interface, retaining source linking types | Pending next WK full run. Whole-image LLVM verification adds 4,968 checked reads; core `ip6_string` gains three while retaining stores, masks, shifts and joins | Existing read control: 4,096 paired native/eBPF KVM cases, zero differences across six words; volatile 8/16/32/64-bit fields, union-byte selection, signed bitfields and NULL-preserving forwarding. Eight globals independently accepted |
 | Retain exact source records on extracted writer declarations; forward complete matching subobjects and check reads through compiled scalar address results | Pending next WK full run. Whole-image LLVM verification adds 885 checked reads; core `xas_find_conflict` and `xas_find` gain 56-byte state contracts and nine/eight checked reads, preserving stores, masks, joins and volatility | Existing link control, compiled as separate units: 4,096 paired native/eBPF KVM cases, zero differences across six words; all eight tags, NULL/live cursors and limits 0–3. Five globals independently accepted; previous compiler fails the required non-null call contract |
 | Save loaded or decoded read cursors in complete unowned source slots; check origins and every downstream read separately | Pending next WK full run. Whole-image LLVM verification adds 100 checked reads; core `xas_find_marked` gains its 56-byte writer contract and 15 checked reads, retaining 11 stores, masks, joins and four volatile reads | Existing link control: 4,096 paired native/eBPF KVM cases, zero differences across six words; all eight tags, NULL/live cursors and iteration limits 0–3. Cursor, address reader and both word readers independently accepted; previous compiler rejects nullable memory |
@@ -630,3 +631,8 @@ Read-contract raw: `results/v-type-forward-20261009.tar.gz` (contract tests,
 whole-image preparation/LLVM checks, core compiler comparisons and WK rows,
 separate native/eBPF KVM boots, baseline stack-argument failure, source/compiler
 snapshots). Core execution and WK admission increase remain unmeasured.
+
+Writer/read-view raw: `results/v-type-views-20261009.tar.gz`
+(whole-image LLVM checks, exact compiler snapshots, WK prior rows, core compiler
+and linked-call comparisons, declaration/read/writer regressions, separate KVM
+boots and stock logs). Core execution and WK admission increase remain unmeasured.

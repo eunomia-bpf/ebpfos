@@ -27,6 +27,20 @@ void mixed_const(struct const_mixed *p,word n) { mixed_writer((struct mixed *)&p
 void mixed_owned(struct owned_mixed *p,word n) { mixed_writer(&p->item,n); }
 void mixed_offset(struct mixed *p,word n) { mixed_writer((struct mixed *)((char *)p+8),n); }
 void mixed_optional(struct mixed *p,word n) { if(p)mixed_writer(p,n); }
+__attribute__((noinline)) word mixed_reader(const struct mixed *p) {
+    return p->value ^ (p->link ? p->link->value : 0);
+}
+word mixed_read_writer(struct mixed *p,word n) { p->value=n;return mixed_reader(p); }
+word mixed_read_member(struct mixed_outer *p,word n) { p->guard=n;return mixed_reader(&p->item[0]); }
+word mixed_read_element(struct mixed_outer *p,word n) { p->guard=n;return mixed_reader(&p->item[1]); }
+word mixed_reader_only(struct mixed *p) { return mixed_reader(p); }
+word mixed_read_wrong(struct wrong_mixed *p,word n) { p->value=n;return mixed_reader((struct mixed *)p); }
+word mixed_read_const(struct const_mixed *p,word n) { ((struct mixed *)&p->item)->value=n;return mixed_reader(&p->item); }
+word mixed_read_owned(struct owned_mixed *p,word n) { p->item.value=n;return mixed_reader(&p->item); }
+__attribute__((noinline)) word changed_reader(const struct mixed *p,word n) {
+    ((struct mixed *)p)->value=n;return p->value;
+}
+word mixed_changed_reader(struct mixed *p,word n) { p->value=n;return changed_reader(p,n); }
 struct child *saved;
 extern void unavailable(word *p,word n);
 __attribute__((noinline)) void scalar_writer(word *p,word n) { if(n&1)*p=n; }
@@ -99,8 +113,11 @@ def main():
     run('prepare',[a.units.resolve(),'--prepare','--input',a.out/'source.bc','--out',a.out/'prepared'])
     run('inventory',[a.units.resolve(),'--inventory','--input',a.out/'prepared/linked.bc','--out',a.out/'inventory'])
     inventory=list(csv.DictReader((a.out/'inventory/functions-0.tsv').open(),delimiter='\t'))
-    mixed_accepted=('mixed_forward','mixed_member','mixed_element')
-    mixed_excluded=('mixed_wrong','mixed_const','mixed_owned','mixed_offset','mixed_optional')
+    mixed_accepted=('mixed_forward','mixed_member','mixed_element',
+                    'mixed_read_writer','mixed_read_member','mixed_read_element')
+    mixed_excluded=('mixed_wrong','mixed_const','mixed_owned','mixed_offset','mixed_optional',
+                    'mixed_reader_only','mixed_read_wrong','mixed_read_const','mixed_read_owned',
+                    'mixed_changed_reader')
     for name in (*mixed_accepted,*mixed_excluded):
         directory=a.out/name;directory.mkdir(exist_ok=True);row=next(r for r in inventory if r['function']==name)
         run(name+'-extract',[a.units.resolve(),'--input',a.out/'prepared/linked.bc','--start',row['id'],'--count',1,'--out',directory])
@@ -112,6 +129,20 @@ def main():
         types=btf_types(directory/'typed.o');function=next(i for i,t in types.items() if t['kind']==12 and t['name']==name)
         assert any(t['kind']==17 and t['target']==function and t['name']=='arg:nonnull' for t in types.values())==(name in mixed_accepted),name
         run(name+'-instructions',['llvm-diff-18',directory/'unit.ll',directory/'typed.bc'])
+    # A declaration must retain both the complete read profile and the exact
+    # source view. Const alone cannot describe an unavailable body's behavior.
+    text=(a.out/'mixed_read_writer/unit.ll').read_text()
+    reader_variants={
+        'missing_read_profile':text.replace('"ebpfos.read.graph"="read"',''),
+        'wrong_read_profile':text.replace('"ebpfos.read.graph"="read"','"ebpfos.read.graph"="write"'),
+        'missing_read_source':re.sub(r'^(declare) !dbg ![0-9]+([^\n]*@mixed_reader)',r'\1\2',text,flags=re.M),
+        'interposable_reader':re.sub(r'(declare[^\n]*?) dso_local ([^\n]*@mixed_reader)',r'\1 extern_weak \2',text)}
+    for name,text in reader_variants.items():
+        (a.out/(name+'.ll')).write_text(text)
+        run(name+'-typed',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/(name+'.ll'),'-o',a.out/(name+'.bc')],env)
+        run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
+        types=btf_types(a.out/(name+'.o'));function=next(i for i,t in types.items() if t['kind']==12 and t['name']=='mixed_read_writer')
+        assert not any(t['kind']==17 and t['target']==function and t['name']=='arg:nonnull' for t in types.values()),name
     # An extent alone must not reinterpret pointer storage as a mixed record.
     text=(a.out/'mixed_forward/unit.ll').read_text()
     variants_mixed={'missing_source':re.sub(r'^(declare) !dbg ![0-9]+([^\n]*@mixed_writer)',r'\1\2',text,flags=re.M),
@@ -156,7 +187,7 @@ def main():
         run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
         types=btf_types(a.out/(name+'.o'));function=next(i for i,t in types.items() if t['kind']==12 and t['name']=='scalar_forward')
         assert not any(t['kind']==17 and t['target']==function and t['name']=='arg:nonnull' for t in types.values()),name
-    summary=dict(contracts=len(accepted),mixed_record_contracts=len(mixed_accepted),excluded_mixed_views=len(mixed_excluded),excluded_mixed_descriptors=len(variants_mixed),enum_serialization_width_checks=4,excluded_views=len(excluded),excluded_descriptors=len(variants),
+    summary=dict(contracts=len(accepted),mixed_record_contracts=len(mixed_accepted),excluded_mixed_views=len(mixed_excluded),excluded_reader_descriptors=len(reader_variants),excluded_mixed_descriptors=len(variants_mixed),enum_serialization_width_checks=4,excluded_views=len(excluded),excluded_descriptors=len(variants),
                  original_instructions_and_executable_bytes_retained=True,llvm_nonnull_added=False,
                  stock_admission_claim=False,kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))

@@ -49,10 +49,22 @@ __attribute__((noinline)) word v_read_saved_cursor(struct cursor *p,word limit)
     return p->total;
 }
 #ifdef SAVED_READ_FORWARD_CONTROL
+#ifdef WRITER_READ_VIEW_CONTROL
+__attribute__((noinline)) word v_read_cursor_view(const struct cursor *p)
+{
+    struct node *q=p->node;
+    return p->total ^ (q ? q->value : 0x13579UL);
+}
+#endif
 __attribute__((noinline)) struct node *v_read_saved_step(struct cursor *p)
 {
     struct node *q=(struct node *)((word)p->node & ~7UL);
     p->node=q;
+#ifdef WRITER_READ_VIEW_CONTROL
+    // The same record remains writable when an ordinary reader consumes its
+    // exact const view. Observe both a scalar field and the decoded link.
+    p->total^=v_read_cursor_view(p);
+#endif
     if (!q) return (void *)0;
     p->total+=q->value;
     struct node *next=q->next;

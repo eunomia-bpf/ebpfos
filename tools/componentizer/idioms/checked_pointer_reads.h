@@ -251,6 +251,28 @@ inline bool readGraphSourceArgument(Argument &argument) {
   }
   return described && !conflict;
 }
+// An ordinary call may read a writer's record without becoming a writer.
+// Recheck available bodies; only the prepared whole-image read profile can
+// describe a declaration. This supplies no extent, native identity or effects.
+inline bool closedReadArgumentCall(CallBase &call,Use &use) {
+  if(!isa<CallInst>(call) || !call.isArgOperand(&use) || call.hasOperandBundles() ||
+      cast<CallInst>(call).isMustTailCall())return false;
+  auto *callee=call.getCalledFunction();
+  if(!callee || callee->isInterposable() || callee->isVarArg() ||
+      call.getFunctionType()!=callee->getFunctionType())return false;
+  unsigned index=call.getArgOperandNo(&use);if(index>=callee->arg_size())return false;
+  auto *formal=callee->getArg(index);
+  if(!formal->getType()->isPointerTy() || formal->getType()->getPointerAddressSpace() ||
+      formal->hasByValAttr() || formal->hasInAllocaAttr() || formal->hasPreallocatedAttr() ||
+      formal->hasStructRetAttr())return false;
+  if(!callee->isDeclaration()) {
+    SmallVector<LoadInst *,8> reads;
+    return readGraphSourceArgument(*formal) && chainReads(*formal,*callee,reads,true,true);
+  }
+  auto profile=callee->getAttributes().getParamAttr(index,"ebpfos.read.graph");
+  return profile.isStringAttribute() && profile.getValueAsString()=="read";
+}
+
 // Retain access information before each whole-image body becomes an extracted
 // global with declarations for its callees. This changes no source instruction
 // and adds no LLVM readonly, nonnull or dereferenceable promise. Each callee

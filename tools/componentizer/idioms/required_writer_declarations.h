@@ -30,14 +30,14 @@ inline uint64_t requiredWriterDeclarationExtent(llvm::CallBase &call,
   }
   return extent;
 }
-// A retained requirement may forward a mixed record only with its logical
-// source prototype. Declarations have no local parameter variables; the exact
-// signature survives extraction from the original, independently checked body.
-inline llvm::DIType *requiredWriterDeclarationSource(llvm::CallBase &call,
-                                                     llvm::Use &use) {
+// Declarations have no local parameter variables. Recover the logical source
+// prototype preserved by extraction from the independently checked body.
+inline llvm::DIType *declarationArgumentSource(llvm::CallBase &call,llvm::Use &use) {
   using namespace llvm;
-  if(!requiredWriterDeclarationExtent(call,use))return nullptr;
-  auto *callee=call.getCalledFunction();auto *scope=callee->getSubprogram();
+  auto *callee=call.getCalledFunction();
+  if(!callee || !callee->isDeclaration() || !call.isArgOperand(&use) ||
+      call.getArgOperandNo(&use)>=callee->arg_size())return nullptr;
+  auto *scope=callee->getSubprogram();
   auto *signature=scope ? scope->getType() : nullptr;
   if(auto *original=callee->getMetadata("ebpfos.source.value-abi")) {
     if(original->getNumOperands()!=1)return nullptr;
@@ -45,5 +45,10 @@ inline llvm::DIType *requiredWriterDeclarationSource(llvm::CallBase &call,
   }
   if(!signature || signature->getTypeArray().size()!=callee->arg_size()+1)return nullptr;
   return dyn_cast_or_null<DIType>(signature->getTypeArray()[call.getArgOperandNo(&use)+1]);
+}
+// A writable requirement alone cannot reinterpret a mixed source record.
+inline llvm::DIType *requiredWriterDeclarationSource(llvm::CallBase &call,
+                                                     llvm::Use &use) {
+  return requiredWriterDeclarationExtent(call,use) ? declarationArgumentSource(call,use) : nullptr;
 }
 } // namespace ebpfos

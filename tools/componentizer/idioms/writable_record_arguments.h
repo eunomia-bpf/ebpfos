@@ -256,6 +256,12 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       }
       if(auto *call=dyn_cast<CallBase>(user)) {
         if(range.low!=range.high)return false;
+        if(closedReadArgumentCall(*call,use)) {
+          // A checked read-only callee consumes the exact source view. It
+          // contributes no write and cannot replace the caller's real writes.
+          if(!forwardView(*call,use,offset))return false;
+          continue;
+        }
         if(uint64_t extent=requiredWriterDeclarationExtent(*call,use)) {
           // Scalar extents need scalar storage. A mixed record also needs
           // the callee's retained exact source subobject, checked by the

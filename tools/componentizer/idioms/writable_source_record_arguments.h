@@ -265,6 +265,27 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
         // Exact declared subobjects retain their source fields, qualifiers and
         // extent. Analyze every callee use against the original caller object;
         // NULL guards, unknown calls, escapes and pointer fields still fail.
+        if(closedReadArgumentCall(call,use)) {
+          auto *source=callee->isDeclaration() ? declarationArgumentSource(call,use) :
+              scalarArgumentSource(*formal,true);
+          auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(source));
+          if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+              pointer->getSizeInBits()!=64 || pointer->getDWARFAddressSpace() ||
+              !pointer->getAnnotations().empty())return nullptr;
+          // Const qualifies only this callee view. All record members and
+          // ownership/address-space annotations still match exactly; the
+          // complete read graph has independently excluded writes and escapes.
+          auto *pointee=pointer->getBaseType();
+          while(auto *type=dyn_cast_or_null<DIDerivedType>(pointee)) {
+            unsigned tag=type->getTag();
+            if(!type->getAnnotations().empty() ||
+                (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+                 tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type))break;
+            pointee=type->getBaseType();
+          }
+          auto *child=dyn_cast_or_null<DICompositeType>(pointee);
+          return child && mutableRecordSubobject(record,uint64_t(offset),child) ? formal : nullptr;
+        }
         auto *source=callee->isDeclaration() ? requiredWriterDeclarationSource(call,use) :
             scalarArgumentSource(*formal);
         if(auto *child=writableSourceRecordType(*formal,source); child &&

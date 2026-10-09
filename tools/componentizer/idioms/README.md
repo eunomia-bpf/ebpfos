@@ -93,6 +93,13 @@ volatile flags remain unchanged.
 `test_btf_readonly_records.py` checks source-layout compatibility after lowering,
 NULL guards, field/union reads, exclusions and unchanged executable bytes.
 
+A record writer may pass an exact source record or subobject to an ordinary
+reader, including a const view, while retaining its complete writable extent.
+The reader's available body must have a closed read graph; extracted declarations
+need the retained read profile and matching logical source prototype. The call
+contributes no write, and member qualifiers and ownership annotations still match.
+`test_required_writer_declarations.py` covers both reader and writer forwarding.
+
 ## Wide integer arithmetic
 
 `wide_integer.cpp` supplies `ebpfos-wide-integers`, run after optimization.
