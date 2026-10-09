@@ -4,6 +4,29 @@ typedef unsigned long word;
 struct node { struct node *volatile next; word value; };
 static struct node head, tail;
 
+#ifdef PRIVATE_POINTER_PROJECTION_CONTROL
+struct read_group { const struct node *root; word unused; };
+struct hidden_key;
+static struct read_group group;
+__attribute__((noinline)) static word v_projected_leaf(const struct read_group *g,
+    word salt,const struct hidden_key *unused)
+{
+    const struct node *p=g->root;
+    if (!p) return salt ^ 0x13579UL;
+    const struct node *next=p->next;
+    return p->value ^ (next ? next->value + salt : salt);
+}
+__attribute__((noinline)) static word v_projected_forward(const struct read_group *g,
+    word salt,const struct hidden_key *unused)
+{
+    return v_projected_leaf(g,salt,unused);
+}
+__attribute__((noinline)) word v_projected_entry(const struct read_group *g,word salt)
+{
+    return v_projected_forward(g,salt,(void *)0);
+}
+#endif
+
 #ifdef NUMERIC_ADDRESS_CONTROL
 struct address_record { word prefix, member; };
 static struct address_record address_records[8];
@@ -304,7 +327,15 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     head.value = input[2];
     tail.next = (void *)0;
     tail.value = input[1];
-#if defined(NUMERIC_ADDRESS_CONTROL)
+#if defined(PRIVATE_POINTER_PROJECTION_CONTROL)
+    group.root=input[0]&2 ? (void *)0 : &head;
+    group.unused=input[4];
+    input[2]=v_projected_entry(&group,input[3]);
+    group.root=&tail;
+    input[3]=v_projected_entry(&group,input[5]);
+    input[4]=head.value;
+    input[5]=tail.value;
+#elif defined(NUMERIC_ADDRESS_CONTROL)
     for (word i=0;i<8;++i)address_buckets[i]=input[1]^(input[2]+i*17);
     word index=input[0]&7;
     const struct address_record *base=&address_records[0];

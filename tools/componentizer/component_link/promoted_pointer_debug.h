@@ -146,6 +146,18 @@ class PointerSourceDescriptions {
     using namespace llvm;
     if (!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
         !active.insert(value).second) return nullptr;
+    // A private caller can itself have a promoted pointer formal. Follow its
+    // real incoming values rather than assigning its stale enclosing-record
+    // prototype to that register. Every non-null leaf must identify the same
+    // source pointer; cycles and escaping/private-unknown interfaces fail.
+    if (auto *argument = dyn_cast<Argument>(value)) {
+      auto *function = argument->getParent();
+      auto *scope = function->getSubprogram();
+      auto *result = (function->hasLocalLinkage() || (scope && scope->isLocalToUnit()))
+          ? incoming(*argument, active) : nullptr;
+      active.erase(value);
+      return result;
+    }
     if (isa<PHINode>(value) || isa<SelectInst>(value)) {
       DIType *type = nullptr;
       SmallVector<Value *, 4> alternatives;
@@ -211,9 +223,8 @@ class PointerSourceDescriptions {
     return result;
   }
 
-public:
-  explicit PointerSourceDescriptions(llvm::Module &source) : module(source) {}
-  llvm::DIType *incoming(llvm::Argument &argument) {
+  llvm::DIType *incoming(llvm::Argument &argument,
+                         llvm::SmallPtrSetImpl<llvm::Value *> &active) {
     using namespace llvm;
     auto *function = argument.getParent();
     if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
@@ -226,12 +237,17 @@ public:
           call->getFunctionType() != function->getFunctionType()) return nullptr;
       Value *value = call->getArgOperand(argument.getArgNo());
       if (isa<ConstantPointerNull>(value)) continue;
-      SmallPtrSet<Value *, 16> active;
       auto *next = loadedType(value, active);
       if (!next || (type && !same(type, next))) return nullptr;
       type = next;
     }
     return type;
+  }
+public:
+  explicit PointerSourceDescriptions(llvm::Module &source) : module(source) {}
+  llvm::DIType *incoming(llvm::Argument &argument) {
+    llvm::SmallPtrSet<llvm::Value *, 16> active{&argument};
+    return incoming(argument, active);
   }
 };
 } // namespace component_link

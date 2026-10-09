@@ -12,7 +12,8 @@
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Reference("reference", cl::init("")),
     Output("out", cl::init("")), Change("change", cl::init(""));
-static cl::opt<bool> Records("records", cl::init(false)), Finalize("finalize", cl::init(false));
+static cl::opt<bool> Records("records", cl::init(false)), Finalize("finalize", cl::init(false)),
+    Project("project", cl::init(false));
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
   LLVMContext context;
@@ -54,6 +55,11 @@ int main(int argc, char **argv) {
   }
   if (!Change.empty() && !changed) return 1;
   if (Records) module->convertToNewDbgValues();
+  if (Project) {
+    component_link::PointerSourceDescriptions pointers(*module);
+    for (Function &function : *module)
+      component_link::normalizePrivateParameters(function, &pointers);
+  }
   if (Finalize) component_link::finalizeSubprograms(*module);
   if (Records) module->convertFromNewDbgValues();
   if (verifyModule(*module, &errs())) return 1;
