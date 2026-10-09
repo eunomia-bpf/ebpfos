@@ -39,8 +39,7 @@ class Results(unittest.TestCase):
             def extract(argv,**kwargs):
                 self.assertEqual(argv[argv.index('--shard')+1],'0')
                 return Extractor('0\n1\n' if argv[argv.index('--start')+1]=='0' else '519\n')
-            with patch.object(run,'image_parse_slot',return_value=run.nullcontext()), \
-                 patch.object(run.subprocess,'Popen',side_effect=extract) as reader, \
+            with patch.object(run.subprocess,'Popen',side_effect=extract) as reader, \
                  patch.object(run,'lower',return_value=('codegen','LLVM ERROR: retry rejected',None)) as lower:
                 rows=run.compile_all(build,root/'results',build/'prepared.bc',inventory,1,0,completed)
             self.assertEqual(set(rows),{0,1,519})
@@ -122,7 +121,7 @@ class Results(unittest.TestCase):
             return {1:measured('one')} if len(calls)==1 else {2:measured('two')}
         with patch('run.guest',side_effect=partial_guest), redirect_stdout(io.StringIO()):
             run.verify_all(None,None,[1,2],rows,16,128)
-        self.assertEqual(calls,[([1,2],0,4),([2],'retry-1-0',1)])
+        self.assertEqual(calls,[([1,2],0,4),([2],'retry-1-0',4)])
         self.assertTrue(all(row['admitted'] for row in rows.values()))
 
     def test_still_missing_individual_loader_never_becomes_a_verifier_rejection(self):

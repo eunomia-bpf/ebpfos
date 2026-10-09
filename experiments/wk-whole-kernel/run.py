@@ -3,7 +3,6 @@
 import argparse
 import base64
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from contextlib import nullcontext
 import csv
 from datetime import datetime, timezone
 import gzip
@@ -20,7 +19,6 @@ import sys
 import tarfile
 import threading
 import time
-from parse_slots import image_parse_slot
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -102,12 +100,11 @@ def packed(path, data):
     with gzip.open(path, 'wb', compresslevel=6) as stream: stream.write(data)
 
 
-def invoke(argv, log, env=None, timeout=180, input_bytes=None, image_parse=False):
+def invoke(argv, log, env=None, timeout=180, input_bytes=None):
     argv = list(map(str, argv))
     try:
-        with image_parse_slot(ROOT/'.build/wk-whole-kernel/parse-slots') if image_parse else nullcontext():
-            p = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                               env=env, timeout=timeout, input=input_bytes)
+        p = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           env=env, timeout=timeout, input=input_bytes)
         output, rc = p.stdout, p.returncode
     except subprocess.TimeoutExpired as e:
         output, rc = (e.stdout or b'') + b'\nBATCH_TIMEOUT\n', 124
@@ -142,7 +139,7 @@ def build_all(build, run, jobs):
     ]
     # The existing linker includes the ownership BTF implementation separately.
     tasks = [t for t in tasks if t[0] != 'linker']
-    with ThreadPoolExecutor(max_workers=min(jobs, 4)) as pool:
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
         futures = [pool.submit(build_one, *t) for t in tasks]
         for f in as_completed(futures): f.result()
     argv = ['clang++-18', '-O2', *flags('core irreader bitwriter transformutils ipo linker passes'),
@@ -227,9 +224,9 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
             packed(run/'rows'/f'{index}.json.gz', json.dumps(row).encode())
         finally:
             (work/f'{index}.bc').unlink(missing_ok=True); shutil.rmtree(folder)
-    # Four image readers retain the IR in memory; all cores run independent
-    # compiler invocations. The pipe provides extraction back pressure.
-    shards = min(4, jobs)
+    # Readers write disjoint unit IDs. The pipe provides extraction back
+    # pressure; no shared output requires serialization between readers.
+    shards = jobs
     semaphore = threading.Semaphore(jobs * 2)
     with ThreadPoolExecutor(max_workers=jobs) as compilers:
         futures = []
@@ -242,7 +239,7 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
                     '--shards', str(shards), '--start', str(start), '--count', '512']
                 if limit: argv += ['--limit', str(limit)]
                 logpath = work/f'extract-{index}-{start}.log'
-                with image_parse_slot(ROOT/'.build/wk-whole-kernel/parse-slots'), logpath.open('wb') as log:
+                with logpath.open('wb') as log:
                     p = subprocess.Popen(list(map(str, argv)), stdout=subprocess.PIPE, stderr=log, text=True)
                     for line in p.stdout:
                         unit_id = int(line.strip())
@@ -306,7 +303,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs):
             rc, text = 0, ''
         else:
             rc, text = invoke([build/'linker', '--input', prepared, '--members', memberfile,
-                '--entry', row['function'], '--out', folder/'source.bc', '--graph', folder/'graph.tsv'], logs/'source.gz', image_parse=True)
+                '--entry', row['function'], '--out', folder/'source.bc', '--graph', folder/'graph.tsv'], logs/'source.gz')
         if not rc:
             # All source members are global except helpers the existing compiler
             # keeps static. The driver only supplies test storage; never runs.
@@ -362,7 +359,7 @@ while :; do /bin/busybox sleep 1; done
     cpio = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'], cwd=fs,
         input=listing, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True).stdout
     with (folder/'initramfs.gz').open('wb') as stream: stream.write(gzip.compress(cpio, compresslevel=1))
-    argv = ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', str(cpus), '-m', '2048',
+    argv = ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', str(cpus), '-m', '4096',
         '-kernel', image_binary(), '-initrd', folder/'initramfs.gz', '-append',
         'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot']
     serial = folder/'serial.log'
@@ -427,7 +424,7 @@ def verify_all(build, run, indices, rows, jobs, batch_size):
     for attempt in range(2):
         size = batch_size if not attempt else 1
         batches = [pending[i:i+size] for i in range(0, len(pending), size)]
-        guests = min(4, jobs); cpus = max(1, jobs//guests) if not attempt else 1
+        guests = jobs; cpus = 4
         completed = set()
         with ThreadPoolExecutor(max_workers=guests) as pool:
             futures = [pool.submit(guest, build, run, b,
@@ -576,7 +573,7 @@ def run_once(args):
     build = ROOT/'.build/wk-whole-kernel'/stamp; build.mkdir(parents=True)
     print(f'run {run}; compiler source {key[:12]}', flush=True)
     build_all(build, run, args.jobs)
-    rc, names = invoke([build/'driver', '--input', CANONICAL/'linked-ir.bc', '--out', '/dev/null', '--source-names'], run/'source-names.gz', image_parse=True)
+    rc, names = invoke([build/'driver', '--input', CANONICAL/'linked-ir.bc', '--out', '/dev/null', '--source-names'], run/'source-names.gz')
     if rc: raise RuntimeError('source debug names: '+names[-2000:])
     packed(run/'function-debug-names.tsv.gz', names.encode())
     identities = {name: digest(CANONICAL/name) for name in ['linked-ir.bc', 'vmlinux.btf', 'image.bzImage', 'p-source-table.tsv']}
@@ -591,7 +588,7 @@ def run_once(args):
         measurement_protocol=dict(verifier_log_level=2,section_layout='ordinary BPF sections'),
         lowering_stages=stages(build,None,None))).encode())
     # Inventory before compiler-generated binding/dispatch helpers: denominator.
-    rc, text = invoke([build/'units', '--input', CANONICAL/'linked-ir.bc', '--out', build/'original', '--inventory'], run/'inventory.gz', image_parse=True)
+    rc, text = invoke([build/'units', '--input', CANONICAL/'linked-ir.bc', '--out', build/'original', '--inventory'], run/'inventory.gz')
     if rc: raise RuntimeError(text)
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
     if len(original) != TOTAL: raise RuntimeError(f'canonical body count {len(original)}, expected {TOTAL}')
@@ -608,7 +605,7 @@ def run_once(args):
     rc, text = invoke(['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
         '-load-pass-plugin='+str(build/'asm-files.so'),
         '-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify', CANONICAL/'linked-ir.bc', '-o', build/'assembly.bc'],
-        run/'assembly-files.gz', assembly_env, timeout=1800, input_bytes=original_image, image_parse=True)
+        run/'assembly-files.gz', assembly_env, timeout=1800, input_bytes=original_image)
     packed(run/'assembly-inputs.json.gz', json.dumps(dict(
         original_elf_archive='results/p-asm-files-20261007.tar.gz',
         elf_sha256=hashlib.sha256(original_image).hexdigest(), catalog_sha256=digest(build/'assembly-catalog.json'))).encode())
@@ -621,13 +618,13 @@ def run_once(args):
     prepared = build/'bindings.bc'
     rc, text = invoke(['opt-18', '-load-pass-plugin='+str(build/'bindings.so'),
         '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify', build/'assembly.bc', '-o', prepared],
-        run/'bindings.gz', environment(), timeout=1800, image_parse=True)
+        run/'bindings.gz', environment(), timeout=1800)
     if rc: raise RuntimeError('whole-image bindings: '+text[-2000:])
     (build/'assembly.bc').unlink()
-    rc, text = invoke([build/'units', '--input', prepared, '--out', build/'prepared', '--prepare'], run/'prepare.gz', image_parse=True)
+    rc, text = invoke([build/'units', '--input', prepared, '--out', build/'prepared', '--prepare'], run/'prepare.gz')
     if rc: raise RuntimeError(text)
     prepared.unlink(); prepared = build/'prepared/linked.bc'
-    rc, text = invoke([build/'units', '--input', prepared, '--out', build/'inventory', '--inventory'], run/'prepared-inventory.gz', image_parse=True)
+    rc, text = invoke([build/'units', '--input', prepared, '--out', build/'inventory', '--inventory'], run/'prepared-inventory.gz')
     if rc: raise RuntimeError(text)
     inventory = list(csv.DictReader((build/'inventory/functions-0.tsv').open(), delimiter='\t'))
     if args.limit: inventory = inventory[:args.limit]
@@ -641,9 +638,7 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     # bundle now, releasing small-file blocks while load preparation runs.
     from retention import bundle_raw
     bundle_raw(run/'compile')
-    # A whole-image linker reaches ~1.6 GiB RSS. Compilation and KVM still
-    # use every requested core; bound concurrent image parses separately.
-    load_jobs = min(args.jobs, args.load_jobs or 8)
+    load_jobs = args.load_jobs or args.jobs
     print(f'load preparation workers {load_jobs}; compiler/KVM workers {args.jobs}', flush=True)
     assemble_all(build, run, prepared, inventory, rows, load_jobs)
     indices = [i for i,r in rows.items() if r['verification'] == 'ready']
@@ -820,7 +815,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--kernel-build', type=Path, help='explicit alternate L1 build for descriptor BTF and stock KVM; fresh runs default to the canonical image, resumes retain their recorded image')
     p.add_argument('--jobs', type=int, default=os.cpu_count())
-    p.add_argument('--load-jobs', type=int, help='concurrent whole-image linkers (default at most 8); compiler and KVM use --jobs')
+    p.add_argument('--load-jobs', type=int, help='concurrent whole-image linkers (default --jobs)')
     p.add_argument('--batch-size', type=int, default=128)
     p.add_argument('--limit', type=int, default=0, help='diagnostic prefix, never a whole-image result')
     p.add_argument('--watch', action='store_true', help='rerun after tools/componentizer compiler changes')
