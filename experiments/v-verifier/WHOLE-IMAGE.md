@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Make LLVM by-value record copies explicit in private callee storage; retain complete source prototypes before extraction | Pending next WK full run. Whole-image LLVM verification passes; six lowered arguments are not admissions. Core `arg_track_join` loses its stack-argument failure but still fails aggregate-return codegen | Existing argument control: 4,096 paired native/eBPF KVM cases, zero differences across six words, including an aliased output, private volatile writes and initialized padding. Root and reader independently accepted; previous compiler fails the by-value ABI; incompatible source members still fail linking |
 | Pack inputs of pointer-returning functions; describe the physical return register as integer bits and retain the source pointer prototype for linking | Pending next WK full run. Core `mempool_create_node_noprof` now emits BPF through WK's compiler stages. Whole-image LLVM verification passes; 35 additional packed functions are not admissions | 4,096 paired native/eBPF KVM cases, zero differences across six words: 1,300 NULL and 2,796 encoded errors. Named global independently accepted. Previous compiler fails stack arguments or the stock pointer-return prototype check; source return-record mismatches still fail linking |
 | Put converted address words in caller-owned argument slots, including numeric observations; allow fewer register arguments. Follow closed read chains and ignored forwarding, retaining source linking types | Pending next WK full run. Core `__bpf_trace_devres` emits one pointer, one scalar and a 32-byte record; whole-image lowering passes LLVM verification. WK's active earlier snapshot has +33 compilation gains from argument ABI, admission pending | 4,096 paired native/eBPF KVM cases with real pointer inputs, zero differences across six words; 2,048 NULL/live each. Named global independently accepted. Previous compiler rejects the real-pointer caller with `R2 is not a scalar`; limits unchanged |
 | Give optimized unused/read-only arguments their actual access profile ahead of retained writer requirements; preserve logical source types when erasing pointees | Pending next WK full run; core `mm_free_global_asid` no longer describes `void *` as a non-null writable object. Source instructions unchanged; WK's latest table still reports its old prototype failure | Existing record control: 4,096 paired native/eBPF KVM cases, zero differences across six words. Stores disappear through ordinary optimization; unused and read-only globals independently accepted. Previous compiler fails its non-null call requirement |
@@ -528,3 +529,9 @@ Stock canonical admission image SHA256:
 Separate native/BPF execution image SHA256:
 `7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`
 (the canonical image's syscall test execution previously returned `-524`).
+
+By-value raw: `results/v-byval-arguments-20261009.tar.gz`
+(`v-promoted-pointer-20261009/`: host copy/type exclusions and regressions,
+`differential-matching/` separate KVM logs, earlier diagnostics, core before/after
+compiler outputs, whole-image LLVM logs, compiler sources/binaries and commands).
+Core execution and WK admission delta are unmeasured; stock limits unchanged.
