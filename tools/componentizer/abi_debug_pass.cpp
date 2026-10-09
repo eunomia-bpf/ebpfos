@@ -22,6 +22,23 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
     DIBuilder debug(module, true);
     bool changed = false;
     changed |= ebpfos::explicitByvalArguments(module) != 0;
+    // LLVM may leave an unused scalar formal as undef/poison after optimizing
+    // a private callee. BPF calls must still supply a scalar register for its
+    // independent prototype check. Pick a valid refinement of that undefined
+    // integer value after optimization, without changing any defined operand.
+    if (Triple(module.getTargetTriple()).isBPF())
+      for (Function &function : module)
+        for (Instruction &instruction : instructions(function)) {
+          auto *call = dyn_cast<CallBase>(&instruction);
+          if (!call || call->isInlineAsm() || isa<IntrinsicInst>(call)) continue;
+          for (Use &argument : call->args())
+            if (argument->getType()->isIntegerTy() &&
+                argument->getType()->getIntegerBitWidth() <= 64 &&
+                isa<UndefValue>(argument.get())) {
+              argument.set(ConstantInt::get(argument->getType(), 0));
+              changed = true;
+            }
+        }
     for (Function &function : module) {
       changed |= component_link::normalizeIntegerWrapperABI(function);
       if (Triple(module.getTargetTriple()).isBPF())

@@ -9,7 +9,8 @@ using namespace llvm;
 // Emit the existing L1 proof-call ABI before BPF instruction selection.
 inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payload,
                              ArrayRef<Value *> arguments, unsigned bits,
-                             bool preservesSourceDirection=false) {
+                             bool preservesSourceDirection=false,
+                             unsigned memoryBytes=0, bool memoryWrite=false) {
   unsigned char bytes[] = {
       0xb7, static_cast<unsigned char>(0x30 | (payload & 15)),
       static_cast<unsigned char>((payload >> 4) & 255),
@@ -57,6 +58,7 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   InlineAsm *operation = InlineAsm::get(type, body, constraints, true);
   CallInst *call = builder.CreateCall(operation, arguments);
   ebpfos::describeKoperation(*call, btfId);
+  if (memoryBytes) ebpfos::describeKoperationMemory(*call, 0, memoryBytes, memoryWrite);
   // This is a source-machine fact supplied by the decoded instruction's
   // lowering. BPF proof bytes cannot establish an x86 flag transfer.
   if (preservesSourceDirection)
@@ -72,7 +74,7 @@ inline Value *emitAtomicFetchAdd(IRBuilder<> &builder, unsigned btfId,
                                 Value *memory, Value *delta) {
   unsigned bits = delta->getType()->getIntegerBitWidth();
   return emitKoperation(builder, btfId, (uint64_t(btfId) << 8) | 3,
-      {memory, delta, builder.getIntN(bits, 0)}, bits, true);
+      {memory, delta, builder.getIntN(bits, 0)}, bits, true, bits / 8, true);
 }
 
 // Recipe 2 returns the observed word, with desired and expected in the
@@ -81,7 +83,7 @@ inline Value *emitAtomicCompare(IRBuilder<> &builder, unsigned btfId,
                                 Value *memory, Value *expected, Value *desired) {
   unsigned bits = expected->getType()->getIntegerBitWidth();
   return emitKoperation(builder, btfId, (uint64_t(btfId) << 8) | 2,
-      {memory, desired, expected}, bits, true);
+      {memory, desired, expected}, bits, true, bits / 8, true);
 }
 
 // Recipe 1 implements implicitly locked memory XCHG. The unused expected
@@ -90,7 +92,7 @@ inline Value *emitAtomicExchange(IRBuilder<> &builder, unsigned btfId,
                                  Value *memory, Value *replacement) {
   unsigned bits = replacement->getType()->getIntegerBitWidth();
   return emitKoperation(builder, btfId, (uint64_t(btfId) << 8) | 1,
-      {memory, replacement, builder.getIntN(bits, 0)}, bits, true);
+      {memory, replacement, builder.getIntN(bits, 0)}, bits, true, bits / 8, true);
 }
 
 // Recipes 4/5 return the word before an atomic increment/decrement. The
@@ -99,7 +101,7 @@ inline Value *emitAtomicIncDec(IRBuilder<> &builder, unsigned btfId,
                                Value *memory, unsigned bits, bool decrement) {
   return emitKoperation(builder, btfId,
       (uint64_t(btfId) << 8) | (decrement ? 5 : 4),
-      {memory, builder.getIntN(bits, 0), builder.getIntN(bits, 0)}, bits, true);
+      {memory, builder.getIntN(bits, 0), builder.getIntN(bits, 0)}, bits, true, bits / 8, true);
 }
 
 // Bit64 recipes 2/3 preserve signed register bit-string addressing and

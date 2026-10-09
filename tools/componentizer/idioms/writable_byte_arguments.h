@@ -77,7 +77,8 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
     auto [value,offset]=pending.pop_back_val();
     auto [old,inserted]=seen.try_emplace(value,offset);
     if(!inserted) {if(!(old->second==offset))return 0;continue;}
-    for(User *user:value->users()) {
+    for(Use &use:value->uses()) {
+      User *user=use.getUser();
       if(isa<DbgVariableIntrinsic>(user))continue;
       if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
         auto next=offset;
@@ -108,6 +109,13 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
           if(!difference || !sameObjectPointerDifference(*difference))return 0;
         }
         continue;
+      }
+      if(auto *call=dyn_cast<CallBase>(user)) {
+        if(auto memory=koperationMemoryAccess(*call,use)) {
+          if(offset.low<0 || uint64_t(offset.high)>UINT32_MAX-memory->bytes)return 0;
+          extent=std::max(extent,uint64_t(offset.high)+memory->bytes);
+          written|=memory->writes;continue;
+        }
       }
       if(auto *memory=dyn_cast<MemIntrinsic>(user)) {
         auto *length=dyn_cast<ConstantInt>(memory->getLength());

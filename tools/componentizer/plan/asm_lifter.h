@@ -1216,7 +1216,7 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     old = bits == 32 ? koperation_data::emitAtomicFetchAdd(
         builder, lockedDescriptor, memory, delta) :
         koperation_data::emitKoperation(builder, lockedDescriptor,
-            lockedDescriptor, {memory, delta}, bits, true);
+            lockedDescriptor, {memory, delta}, bits, true, bits / 8, true);
   } else {
     old = builder.CreateAtomicRMW(
         AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image_types.h"
+#include "../plan/koperation_result.h"
 #include "numeric_pointer_reads.h"
 #include "checked_pointer_reads.h"
 #include "bounded_writer_offsets.h"
@@ -256,6 +257,10 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         writes|=write;continue;
       }
       if(auto *call=dyn_cast<CallBase>(user)) {
+        if(auto memory=koperationMemoryAccess(*call,use)) {
+          if(!scalarInterval(range,memory->bytes,value))return false;
+          writes|=memory->writes;continue;
+        }
         if(range.low!=range.high)return false;
         if(closedReadArgumentCall(*call,use)) {
           // A checked read-only callee consumes the exact source view. It

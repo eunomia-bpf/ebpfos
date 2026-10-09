@@ -4,6 +4,7 @@
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Metadata.h"
+#include <optional>
 
 namespace ebpfos {
 // The native FUNC describes r0. Tied argument outputs in the inline-asm
@@ -27,5 +28,36 @@ inline unsigned koperationFunction(llvm::Instruction &value) {
       llvm::dyn_cast<llvm::ConstantAsMetadata>(record->getOperand(0)) : nullptr;
   auto *id = operand ? llvm::dyn_cast<llvm::ConstantInt>(operand->getValue()) : nullptr;
   return id && id->getType()->isIntegerTy(32) ? id->getZExtValue() : 0;
+}
+// Retain the decoded source instruction's fixed scalar memory footprint when
+// the instruction is implemented by a native atomic operation. This describes
+// an access, not incoming pointer authority; callers still need the object.
+inline void describeKoperationMemory(llvm::CallInst &call, unsigned argument,
+                                     unsigned bytes, bool writes) {
+  auto &context = call.getContext();
+  call.setMetadata("ebpfos.koperation.memory", llvm::MDNode::get(context, {
+      llvm::ConstantAsMetadata::get(llvm::ConstantInt::get(llvm::Type::getInt32Ty(context), argument)),
+      llvm::ConstantAsMetadata::get(llvm::ConstantInt::get(llvm::Type::getInt32Ty(context), bytes)),
+      llvm::ConstantAsMetadata::get(llvm::ConstantInt::get(llvm::Type::getInt1Ty(context), writes))}));
+}
+struct KoperationMemoryAccess { unsigned bytes; bool writes; };
+inline std::optional<KoperationMemoryAccess> koperationMemoryAccess(
+    llvm::CallBase &call, llvm::Use &use) {
+  auto *instruction = llvm::dyn_cast<llvm::CallInst>(&call);
+  if (!instruction || !koperationFunction(*instruction) ||
+      !call.isArgOperand(&use) || call.hasOperandBundles()) return {};
+  auto *record = call.getMetadata("ebpfos.koperation.memory");
+  if (!record || record->getNumOperands() != 3) return {};
+  auto number = [&](unsigned index, unsigned bits) -> llvm::ConstantInt * {
+    auto *operand = llvm::dyn_cast<llvm::ConstantAsMetadata>(record->getOperand(index));
+    auto *value = operand ? llvm::dyn_cast<llvm::ConstantInt>(operand->getValue()) : nullptr;
+    return value && value->getType()->isIntegerTy(bits) ? value : nullptr;
+  };
+  auto *argument = number(0, 32), *bytes = number(1, 32), *writes = number(2, 1);
+  if (!argument || !bytes || !writes ||
+      argument->getZExtValue() != call.getArgOperandNo(&use) ||
+      (bytes->getZExtValue() != 4 && bytes->getZExtValue() != 8) ||
+      !use->getType()->isPointerTy() || use->getType()->getPointerAddressSpace()) return {};
+  return KoperationMemoryAccess{unsigned(bytes->getZExtValue()), !writes->isZero()};
 }
 }

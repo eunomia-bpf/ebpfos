@@ -11,6 +11,23 @@ static word memory[4];
 struct indexed_record { unsigned int values[4]; };
 static struct indexed_record indexed;
 
+#ifdef NATIVE_ATOMIC_OUTPUT_CONTROL
+struct native_atomic_record { unsigned int count; void *reserved; word guard; };
+static struct native_atomic_record native_atomic;
+__attribute__((noinline)) word v_native_atomic_outputs(struct native_atomic_record *p,
+                                                       word add, word unused)
+{
+    unsigned int old=(unsigned int)add;
+    __asm__ volatile("lock xaddl %0,%1" : "+r"(old), "+m"(p->count) : : "memory", "cc");
+    unsigned int increment=1,decrement=~0U;
+    __asm__ volatile("lock xaddl %0,%1" : "+r"(increment), "+m"(p->count) : : "memory", "cc");
+    __asm__ volatile("lock xaddl %0,%1" : "+r"(decrement), "+m"(p->count) : : "memory", "cc");
+    word old_wide=add;
+    __asm__ volatile("lock xaddq %0,%1" : "+r"(old_wide), "+m"(p->guard) : : "memory", "cc");
+    return (((word)old<<32) | p->count) ^ old_wide;
+}
+#endif
+
 #ifdef CURSOR_RESULT_OUTPUT_CONTROL
 __attribute__((noinline)) unsigned char *v_cursor_outputs(unsigned char *p,word n,word value)
 {
@@ -190,6 +207,16 @@ __attribute__((noinline)) word v_enclosing_record_update(struct member_node *nod
 
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+#ifdef NATIVE_ATOMIC_OUTPUT_CONTROL
+    {
+    word old=input[1],add=input[2],guard=input[3];
+    native_atomic.count=(unsigned int)old;native_atomic.reserved=0;native_atomic.guard=guard;
+    word result=v_native_atomic_outputs(&native_atomic,add,input[4]);
+    input[0]=result;input[1]=native_atomic.count;input[2]=(unsigned int)old;
+    input[3]=native_atomic.guard;input[4]=native_atomic.reserved!=0;input[5]=(unsigned int)add;
+    return 0;
+    }
+#endif
 #ifdef CURSOR_RESULT_OUTPUT_CONTROL
     word n=input[0],value=input[4];
     memory[0]=input[1];memory[1]=input[2];memory[2]=input[3];memory[3]=input[5];
