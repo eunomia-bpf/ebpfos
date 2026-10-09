@@ -32,12 +32,12 @@ int main() {
     IRBuilder<> effect(call);
     expect(!x86_effects::cpuStorageAddress(effect, source, bits, x86_effects::CpuAccess::Read));
     x86_effects::analyzeCpuStorage(module);
-    expect(source->getMetadata("ebpfos.percpu.gs-only"));
+    expect(!source->getMetadata("ebpfos.percpu.gs-only"));
     auto *keep = new GlobalVariable(module, builder.getPtrTy(), false,
         GlobalValue::InternalLinkage, source, "addressability");
     keep->setSection(".discard.addressable");
     x86_effects::analyzeCpuStorage(module);
-    expect(source->getMetadata("ebpfos.percpu.gs-only"));
+    expect(!source->getMetadata("ebpfos.percpu.gs-only"));
     auto *original = call->getCalledOperand();
     call->setCalledOperand(InlineAsm::get(type, "mov"+suffix+" $1, $0",
         bits == 8 ? "=q,*m" : "=r,*m", true));
@@ -57,17 +57,16 @@ int main() {
     expect(!source->getMetadata("ebpfos.percpu.gs-only"));
     literal->eraseFromParent();
     x86_effects::analyzeCpuStorage(module);
-    expect(source->getMetadata("ebpfos.percpu.gs-only"));
+    expect(!source->getMetadata("ebpfos.percpu.gs-only"));
     expect(!x86_effects::cpuStorageAddress(effect, source, bits, x86_effects::CpuAccess::LocalRmw));
     expect(!module.getGlobalVariable("__ebpfos_percpu_counter"));
     auto *selected = x86_effects::cpuStorageAddress(effect, source, bits, x86_effects::CpuAccess::Read);
-    expect(selected);
-    auto *array = module.getGlobalVariable("__ebpfos_percpu_counter");
-    expect(array && cast<ArrayType>(array->getValueType())->getNumElements() == 8);
-    auto *initial = array->getInitializer()->getAggregateElement(7U);
-    if (bits < 64) initial = initial->getAggregateElement(0U);
-    expect(initial == source->getInitializer());
-    expect(module.getDataLayout().getTypeAllocSize(array->getValueType()) == 64);
+    expect(!selected);
+    expect(!module.getGlobalVariable("__ebpfos_percpu_counter"));
+    // The original area, initializer and alignment remain the source object.
+    expect(source->getSection()==".data..percpu");
+    expect(source->getInitializer()==ConstantInt::get(integer,0x81));
+    expect(source->getAlign()==Align(8));
     auto *end = effect.CreateGEP(effect.getInt8Ty(), source, effect.getInt64(bits / 8));
     expect(!x86_effects::cpuStorageAddress(effect, end, bits, x86_effects::CpuAccess::Read));
     auto *count = module.getOrInsertNamedMetadata("ebpfos.cpu.instances");
@@ -83,8 +82,8 @@ int main() {
     expect(!source->getMetadata("ebpfos.percpu.gs-only"));
     expect(!x86_effects::cpuStorageAddress(effect, source, bits, x86_effects::CpuAccess::Read));
   }
-  // An array access is still GS-only when its original index is bounded.
-  // Ordinary aliases and indices that escape the template remain excluded.
+  // Even a bounded source index needs original section-base provenance; no
+  // private instance array may stand in for that missing producer.
   for (unsigned mask : {1U, 3U}) {
     LLVMContext context; Module module("indexed CPU storage", context);
     module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
@@ -107,10 +106,10 @@ int main() {
     call->addParamAttr(0, Attribute::get(context, Attribute::ElementType, builder.getInt64Ty()));
     builder.CreateRet(call);
     x86_effects::analyzeCpuStorage(module);
-    expect(bool(source->getMetadata("ebpfos.percpu.gs-only")) == (mask == 1));
+    expect(!source->getMetadata("ebpfos.percpu.gs-only"));
     IRBuilder<> effect(call);
-    expect(bool(x86_effects::cpuStorageAddress(effect, address, 64,
-        x86_effects::CpuAccess::Read)) == (mask == 1));
+    expect(!x86_effects::cpuStorageAddress(effect, address, 64,
+        x86_effects::CpuAccess::Read));
     if (mask == 1) {
       effect.CreateLoad(builder.getInt64Ty(), address);
       x86_effects::analyzeCpuStorage(module);

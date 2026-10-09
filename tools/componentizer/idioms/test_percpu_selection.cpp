@@ -59,20 +59,14 @@ int main() {
       read->setOperand(0,extra.CreateGEP(extra.getInt8Ty(),selected,displacement));
     }
     x86_effects::analyzeCpuStorage(module);
-    auto *storage=module.getGlobalVariable("__ebpfos_percpu_state");
-    expect(bool(storage)==(control==0));
-    expect(bool(source->getMetadata("ebpfos.percpu.gs-only"))==(control==0));
-    if(control==0) {
-      expect(module.getDataLayout().getTypeAllocSize(storage->getValueType())==512);
-      IRBuilder<> effect(gs);
-      expect(x86_effects::cpuStorageAddress(effect,source,32,x86_effects::CpuAccess::Read));
-      expect(module.getGlobalVariable("__ebpfos_percpu_state")==storage);
-      for(auto &block:*function)for(auto &instruction:block)
-        expect(!isa<IntToPtrInst>(instruction));
-      // Repeat analysis does not create independent state or lose the marker.
-      x86_effects::analyzeCpuStorage(module);
-      expect(module.getGlobalVariable("__ebpfos_percpu_state")==storage);
-    } else expect(!module.getGlobalVariable("__ebpfos_percpu_state"));
+    expect(!module.getGlobalVariable("__ebpfos_percpu_state"));
+    expect(!source->getMetadata("ebpfos.percpu.gs-only"));
+    IRBuilder<> effect(gs);
+    expect(!x86_effects::cpuStorageAddress(effect,source,32,x86_effects::CpuAccess::Read));
+    expect(offset->getParent() && selected->getParent());
+    expect(function->getArg(0)->getType()->isIntegerTy(64));
+    x86_effects::analyzeCpuStorage(module);
+    expect(!module.getGlobalVariable("__ebpfos_percpu_state"));
     expect(!verifyModule(module,&errs()));
   }
   std::printf("CPU_SELECTION_CHECKS %u\n",checks);

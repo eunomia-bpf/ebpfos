@@ -1,70 +1,64 @@
 # Per-CPU pointers
 
-## Verifier-native form
+## Rule: original Linux areas, typed section base
 
-A per-CPU object needs genuine per-CPU provenance, such as stock
-`PTR_TO_BTF_ID | MEM_PERCPU`. An integer address or read cast cannot create
-that kind. Storage type, extent and version belong to its owner.
+Linux's per-CPU areas, template addresses, allocation layout and object
+locations stay unchanged. The this-CPU selector is one KOperation: the
+GS-relative `this_cpu_off` read. Its result needs a capability tied to the
+BTF `.data..percpu` extent and live CPU area, not an integer promoted by a
+cast. A variable is that area's base plus its BTF section offset; another
+CPU uses `__per_cpu_offset[cpu]` with the same template offset. Preserve the
+source's valid-CPU precondition and dynamic allocation's separate type,
+extent and lifetime. Linux stores a relocation **delta** in `this_cpu_off`:
+the actual base is `__per_cpu_start + delta`; retaining the template origin
+is necessary for identical machine addresses.
 
-Stock `bpf_this_cpu_ptr` and `bpf_per_cpu_ptr` describe CPU-selection
-contracts. Their input is `ARG_PTR_TO_PERCPU_BTF_ID`; explicit selection
-returns a nullable instance view. For a non-struct type, the pinned verifier
-returns `PTR_TO_MEM` with the type's resolved size and `MEM_RDONLY`. For an
-ordinary struct it returns `PTR_TO_BTF_ID` and folds away `MEM_RDONLY`;
-this does not grant field-write authority. Allocated per-CPU structs have
-separate `MEM_ALLOC | MEM_RCU` handling, grounded in their allocation contract.
-Preserve source CPU-validity conditions.
+Stock admission must establish the base's pointer kind and bounded extent
+at the producer, then check every offset, access width and source type.
+Writes use the same source-field proof and writable capability mechanism
+as [kernel writes](kernel-writes.md); selecting a CPU grants no new field
+or pointee authority. In particular, loading `current_task`'s pointer slot
+must establish the task pointer's type and lifetime separately. Reads,
+writes, RMW and cmpxchg preserve the original volatility and atomicity.
 
-Selection of a pointer-valued slot and loading its pointee are separate
-operations. The canonical `current_task` VAR is an eight-byte pointer slot
-in `.data..percpu`, pointing to `task_struct`. Selecting that slot gives a
-bounded memory view, not a `task_struct` capability. Reading the word from
-that view does not establish its pointee's BTF type or lifetime. A declared
-pointer or `percpu` tag cannot turn that scalar into trusted memory.
+The compiler emits selection and typed accesses; L1 supplies only the
+single-instruction KOperation. Compiled context entry/re-entry preserves
+CPU and interrupt/preemption conditions through each source operation.
+Code switches preserve these live areas; a layout migration quiesces every
+user of the section/type, migrates its live instances and publishes all
+users in one epoch. Reacquire the base after migration or CPU-changing
+re-entry. No per-variable arrays, copied objects or native storage binding
+implement this rule.
 
-End-state allocations and selection are compiled owner exports. Their
-representation must retain the same extent, CPU-instance and context facts.
-A Linux `.ksyms` object is not an implementation of component-owned storage.
-If an export cannot preserve the stock kind, the design is unresolved;
-an annotation or scalar conversion cannot supply the missing provenance.
-An alternative is a compiled owner returning an ordinary bounded instance
-capability after proving the CPU selection and lifetime in the same closure.
-This can cover scalar CPU-local state without claiming `MEM_PERCPU`.
-An array layout alone proves neither CPU identity nor migration exclusion.
-The current GS scalar rule below supplies bounded CPU selection; the older
-explicit-index pilots remain scoped evidence. Full per-CPU ownership and
-kernel execution are unfinished.
+**Open:** canonical stock four-vCPU KVM rejects the direct DATASEC pointer
+contract. No verifier change or replacement representation is assumed.
 
-## Current whole-image scalar GS rule
+## Canonical stock control, 2026-10-09
 
-The C++ [storage analysis](../../tools/componentizer/idioms/percpu_sources.h)
-runs before unit extraction. Every template use must be an MC-decoded GS
-memory operand or a closed scalar view selected by `__per_cpu_offset[cpu]`.
-The latter becomes a GEP into the same instance array; the source requires a
-valid, initialized CPU instance. No index mask, fallback or range fact is added.
-Escaping views, unknown offset producers and literal symbol operands remain
-unresolved; discarded addressability records have no execution semantics. The [effect lowering](../../tools/componentizer/idioms/percpu_effects.h)
-creates one persistent instance array with the source initializer, field
-layout and alignment. Stock helper 8 supplies a CPU index bounded by
-`nr_cpu_ids`, within the matching image's configured array extent. Selection
-is repeated for each operation; entry/re-entry must exclude migration through
-the selected operation. Stock pinned program execution supplies this in the
-differential test; compiled context entries must supply the same contract.
+| Control | Admission |
+| --- | --- |
+| Original DATASEC and its reachable source types (236 variables, 159,040 bytes) | Yes |
+| The same BTF plus pointer-to-DATASEC producer prototype | No: `PTR ... Invalid type_id`, BTF load `EINVAL` |
+| Existing `this_cpu_off` selection and eight-byte slot read | Yes: `rdonly_mem(sz=8)`, loaded delta `scalar` |
+| Write through that selected slot | No: `R6 cannot write into rdonly_mem` |
+| Retain template origin, dereference loaded delta as section base, then write | No: `R1 invalid mem access 'scalar'` |
 
-When a direct callee uses a CPU argument solely to select one static object,
-its compiled ABI takes that object's bounded instance pointer instead. Every
-call site computes the view, where the stock verifier checks its bounds. The
-actual source pointee type and `arg:nonnull` express the persistent array
-capability: no trust or reference ownership is invented. Other CPU uses,
-address-taken functions and literal assembly callers prevent this ABI change.
-Source-object attributes survive extraction for write-authority analysis.
+The [control](../../tests/percpu-section-base/control.cpp) uses libbpf C BTF
+APIs, the unchanged canonical image `2d3e88d9f` and unchanged limits. Raw:
+`results/u-percpu-base-20261009.tar.gz`; summary:
+`results/u-percpu-base-20261009/summary.json`. These are load controls; rejected
+writes were never executed. The canonical pin has no GS section-base
+KOperation. The prototype control fails before a typed-base program can be
+loaded, so **typed-base read/write admission and execution remain unproved**.
+This rules out a direct DATASEC-pointee contract, not every possible stock
+contract over the unchanged areas. The compiler's per-variable instance
+arrays and CPU-argument replacement are retired; GS sites stay unresolved
+until the original-area producer and writable field view are admitted.
 
-Scalar reads/writes keep their width and volatility. Aligned LOCK RMW and
-CMPXCHG32/64 remain one atomic effect. Unlocked local RMW is unresolved:
-load/store pairs permit local interruption, while LOCK strengthens remote
-atomicity. Pointer-valued slots create no pointee capability. Whole-image
-admission is pending; the short rule and differential results are in
-[U's status](../../experiments/u-imports/STATUS.md).
+## Historical evidence (superseded representations)
+
+The sections below record earlier scoped pilots and their limits. Their
+private instance representations are not the end-state rule or rollout.
 
 ## Compiler and runtime responsibilities
 

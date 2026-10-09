@@ -42,11 +42,10 @@ int main() {
       call->addParamAttr(0,Attribute::get(context,Attribute::ElementType,word));
       call->addParamAttr(2,Attribute::get(context,Attribute::ElementType,word));
       builder.CreateRetVoid();
-      bool valid = form < 3 || form == 15;
-      if (form == 7 && bits == 8) valid = true;
+      bool valid = form == 15;
       if (form < 3) {
         x86_effects::analyzeCpuStorage(module);
-        expect(source->getMetadata("ebpfos.percpu.gs-only"));
+        expect(!module.getGlobalVariable("__ebpfos_percpu_state"));
       }
       bool lowered = x86_effects::lowerLocalBits(*call);
       if (lowered != valid) std::fprintf(stderr,"bits=%u op=%s form=%u lowered=%d expected=%d\n",bits,op.str().c_str(),form,lowered,valid);

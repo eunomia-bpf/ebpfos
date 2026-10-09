@@ -70,7 +70,7 @@ int main() {
     if(form==20)module.setModuleInlineAsm(".data; .pushsection .export_symbol; .quad counter; .popsection; .quad counter\n");
     x86_effects::analyzeCpuStorage(module);
     bool changed=x86_effects::lowerGsLocalArithmetic(*call);
-    expect(changed==(form<7 || form==15 || form==17 || form==19));
+    expect(!changed);
     unsigned operations=0,loads=0,stores=0,atomics=0;
     for(auto &block:*function)for(auto &instruction:block) {
       loads+=isa<LoadInst>(instruction);stores+=isa<StoreInst>(instruction);
@@ -126,7 +126,7 @@ int main() {
     bool changed = asm_lifter::liftXadd(call, assembly);
     // The XADD descriptor retains the unlocked x86 instruction's unaligned
     // access; it does not claim alignment for a BPF atomic IR operation.
-    expect(changed == (form == 0 || form == 1 || form == 3 || form == 7 || form == 10 || form == 11));
+    expect(changed == (form == 10 || form == 11));
     unsigned operations = 0, atomics = 0;
     for (auto &block : *function) for (auto &instruction : block) {
       atomics += isa<AtomicRMWInst>(instruction);
@@ -134,8 +134,8 @@ int main() {
         ++operations;footprint(*next,bits);
       }
     }
-    expect(operations == unsigned(form == 0 || form == 3 || form == 7 || form == 10 || form == 11));
-    expect(atomics == unsigned(form == 1));
+    expect(operations == unsigned(form == 10 || form == 11));
+    expect(!atomics);
     expect(!verifyModule(module, &errs()));
   }
   for (unsigned bits : {32u, 64u}) for (unsigned form = 0; form < 14; ++form)
@@ -160,7 +160,7 @@ int main() {
     auto *function = Function::Create(FunctionType::get(result, {integer, integer}, false),
         GlobalValue::ExternalLinkage, "update", module);
     IRBuilder<> builder(BasicBlock::Create(context, "entry", function));
-    auto *type = FunctionType::get(result, flag ?
+    auto *type = FunctionType::get(result, flag && form < 12 ?
         ArrayRef<Type *>({builder.getPtrTy(), integer, builder.getPtrTy(), integer}) :
         ArrayRef<Type *>({builder.getPtrTy(), integer, integer, builder.getPtrTy()}), false);
     std::string text = "cmpxchg" + std::string(bits == 32 ? "l" : "q") +
@@ -193,7 +193,7 @@ int main() {
     if (form == 11) module.setModuleInlineAsm(".set alias, counter\n");
     x86_effects::analyzeCpuStorage(module);
     bool changed = asm_lifter::liftCmpxchg(call, assembly);
-    expect(changed == (form == 0 || form == 1 || form == 3 || form == 7 || form == 10 || form >= 12));
+    expect(changed == (form == 10));
     unsigned operations = 0, atomics = 0;
     for (auto &block : *function) for (auto &instruction : block) {
       atomics += isa<AtomicCmpXchgInst>(instruction);
@@ -201,8 +201,8 @@ int main() {
         ++operations;footprint(*next,bits);
       }
     }
-    expect(operations == unsigned(form == 0 || form == 3 || form == 7 || form == 10 || form >= 12));
-    expect(atomics == unsigned(form == 1));
+    expect(operations == unsigned(form == 10));
+    expect(!atomics);
     expect(!verifyModule(module, &errs()));
   }
   std::printf("GS_LOCAL_CHECKS %u\n",checks);

@@ -1458,7 +1458,6 @@ struct Lower : PassInfoMixin<Lower> {
                             .setVerifyFixpoint(true)).run(F, FAM);
       }
     }
-    x86_effects::removeCpuTemplates(M);
     errs() << "P_X86_LOWER changed=" << changed << " unmapped=" << unmapped << '\n';
     return PreservedAnalyses::none();
   }

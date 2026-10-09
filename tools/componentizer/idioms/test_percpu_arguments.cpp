@@ -39,19 +39,14 @@ int main(int argc,char **argv) {
         used->setSection("llvm.metadata");
       }
     }
+    std::string before;raw_string_ostream saved(before);module->print(saved,nullptr);saved.flush();
     x86_effects::analyzeCpuStorage(*module);
-    reader=module->getFunction("arch_asym_cpu_priority");writer=module->getFunction("sched_set_itmt_core_prio");
-    expect(reader->getArg(0)->getType()->isPointerTy()==(control==0 || control==4 || control==6));
-    expect(writer->getArg(1)->getType()->isPointerTy());
-    expect(writer->getAttributes().getParamAttr(1,"ebpfos.percpu.source").getValueAsString()=="sched_core_priority");
-    expect(writer->getMemoryEffects().getModRef(IRMemLocation::ArgMem)==ModRefInfo::ModRef);
-    for(auto *user:writer->users())if(auto *call=dyn_cast<CallInst>(user)) {
-      expect(call->getArgOperand(1)->getType()->isPointerTy());
-      expect(call->getMemoryEffects().getModRef(IRMemLocation::ArgMem)==ModRefInfo::ModRef);
-    }
-    auto signature=writer->getSubprogram()->getType()->getTypeArray();
-    auto *pointer=cast<DIDerivedType>(signature[2]);
-    expect(pointer->getTag()==dwarf::DW_TAG_pointer_type && pointer->getBaseType()->getSizeInBits()==32);
+    std::string after;raw_string_ostream current(after);module->print(current,nullptr);current.flush();
+    expect(before==after);
+    expect(reader->getArg(0)->getType()->isIntegerTy());
+    expect(writer->getArg(1)->getType()->isIntegerTy());
+    expect(!writer->getAttributes().hasParamAttr(1,"ebpfos.percpu.source"));
+    expect(!module->getGlobalVariable("__ebpfos_percpu_sched_core_priority"));
     expect(!verifyModule(*module,&errs()));
   }
   std::printf("CPU_ARGUMENT_CHECKS %u\n",checks);

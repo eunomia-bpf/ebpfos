@@ -52,20 +52,9 @@ int main() {
     bool valid = control == 0 || control >= 8;
     expect(x86_effects::closedInstanceView(*selection, 16, cache) == valid);
     x86_effects::analyzeCpuStorage(*module);
-    auto *storage = module->getGlobalVariable("__ebpfos_percpu_state");
-    expect(bool(storage) == valid);
-    if (storage) {
-      auto *instances = cast<ConstantArray>(storage->getInitializer());
-      auto *instance = instances->getAggregateElement(unsigned(0));
-      auto *record = instance->getAggregateElement(unsigned(0)); // alignment padding
-      expect(record->getAggregateElement(unsigned(2))->isNullValue());
-      IRBuilder<> builder(&access->getEntryBlock().front());
-      auto *state = module->getGlobalVariable("state");
-      expect(x86_effects::cpuStorageAddress(builder, state, 32, x86_effects::CpuAccess::Read));
-      auto *pointerSlot = ConstantExpr::getGetElementPtr(state->getValueType(), state,
-          ArrayRef<Constant *>({builder.getInt32(0), builder.getInt32(2)}));
-      expect(!x86_effects::cpuStorageAddress(builder, pointerSlot, 64, x86_effects::CpuAccess::Read));
-    }
+    expect(!module->getGlobalVariable("__ebpfos_percpu_state"));
+    expect(selection->getParent());
+    expect(access->getArg(0)->getType()->isIntegerTy(64));
     expect(!verifyModule(*module, &errs()));
   }
   std::printf("CPU_CALL_VIEW_CHECKS %u\n", checks);

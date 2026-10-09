@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../plan/asm_lifter.h"
-#include "percpu_arguments.h"
 #include "percpu_current_offset.h"
+#include "percpu_effects.h"
 #include "llvm/ADT/StringMap.h"
 #include "llvm/MC/MCParser/AsmLexer.h"
 #include <set>
@@ -267,153 +267,9 @@ inline bool discoverCpuSelections(GlobalVariable &global,
   return true;
 }
 
-inline void analyzeCpuStorage(Module &module) {
-  if (!module.getNamedMetadata("ebpfos.cpu.instances")) {
-    unsigned count = cpuInstances(module);
-    if (count) module.getOrInsertNamedMetadata("ebpfos.cpu.instances")->addOperand(
-        MDNode::get(module.getContext(), ConstantAsMetadata::get(
-            ConstantInt::get(Type::getInt32Ty(module.getContext()), count))));
-  }
-  // Inline/file asm can name a symbol without an LLVM operand/use edge.
-  // Such addresses need relocation-aware storage lowering; do not create a
-  // second instance object while a literal symbol still selects the old one.
-  StringMap<SmallVector<GlobalVariable *, 1>> symbols;
-  for (auto &global : module.globals()) if (global.getSection().starts_with(".data..percpu")) {
-    symbols[global.getName()].push_back(&global);
-    SmallVector<DIGlobalVariableExpression *, 1> info; global.getDebugInfo(info);
-    for (auto *description : info) {
-      auto *variable = description->getVariable();
-      if (!variable->getName().empty()) symbols[variable->getName()].push_back(&global);
-      if (!variable->getLinkageName().empty()) symbols[variable->getLinkageName()].push_back(&global);
-    }
-  }
-  InitializeAllTargetInfos(); InitializeAllTargetMCs();
-  std::string error; const Target *target = TargetRegistry::lookupTarget("x86_64-pc-linux-gnu", error);
-  if (!target) report_fatal_error(Twine(error));
-  std::unique_ptr<MCRegisterInfo> registers(target->createMCRegInfo("x86_64-pc-linux-gnu"));
-  std::unique_ptr<MCAsmInfo> info(target->createMCAsmInfo(*registers, "x86_64-pc-linux-gnu", MCTargetOptions()));
-  SmallPtrSet<GlobalVariable *, 16> literal;
-  SmallPtrSet<Function *, 16> literalFunctions;
-  auto scan = [&](StringRef text, bool moduleMetadata = false) {
-    AsmLexer lexer(*info); lexer.setBuffer(text);
-    bool statementStart = true, discard = false;
-    bool sectionOperand = false;
-    StringRef section, previous;
-    SmallVector<StringRef, 4> sections;
-    while (!lexer.Lex().is(AsmToken::Eof)) {
-      if (lexer.getTok().is(AsmToken::EndOfStatement)) {
-        statementStart = true; discard = false; sectionOperand = false; continue;
-      }
-      if (statementStart) {
-        // LLVM's .lto_discard lists IR-provided symbols for the assembler;
-        // it emits no access or relocation. This is not an assembly alias
-        // or a GS operand, and must not prevent giving the IR object one
-        // coherent set of CPU instances. All other literal uses still count.
-        discard = lexer.getTok().is(AsmToken::Identifier) &&
-            lexer.getTok().getString() == ".lto_discard";
-        statementStart = false;
-        if (moduleMetadata && lexer.getTok().is(AsmToken::Identifier)) {
-          StringRef directive = lexer.getTok().getString();
-          if (directive == ".section" || directive == ".pushsection") {
-            if (directive == ".pushsection") sections.push_back(section);
-            sectionOperand = true; continue;
-          }
-          if (directive == ".previous") {
-            std::swap(section, previous); continue;
-          }
-          if (directive == ".popsection") {
-            section = sections.empty() ? StringRef() : sections.pop_back_val();
-            continue;
-          }
-          if (directive == ".text" || directive == ".data" || directive == ".bss") {
-            previous = section; section = directive; continue;
-          }
-        }
-      }
-      if (sectionOperand) {
-        previous = section;
-        section = lexer.getTok().is(AsmToken::String) ? lexer.getTok().getStringContents() :
-            lexer.getTok().is(AsmToken::Identifier) ? lexer.getTok().getString() : StringRef();
-        sectionOperand = false;
-        continue;
-      }
-      // Linux's .export_symbol records linker exports, not executable
-      // accesses to a native object. Component exports refer to the compiled
-      // object's storage; these native-address records are not runtime data.
-      // Only module metadata gets this treatment. A real literal operand,
-      // alias or relocation in any other section still prevents lowering.
-      if (discard || (moduleMetadata && section == ".export_symbol")) continue;
-      if (!lexer.getTok().is(AsmToken::Identifier)) continue;
-      if (auto *function = module.getFunction(lexer.getTok().getString())) literalFunctions.insert(function);
-      auto found = symbols.find(lexer.getTok().getString());
-      if (found != symbols.end()) for (auto *global : found->second) literal.insert(global);
-    }
-  };
-  scan(module.getModuleInlineAsm(), true);
-  for (auto &function : module) for (auto &block : function) for (auto &instruction : block)
-    if (auto *call = dyn_cast<CallBase>(&instruction))
-      if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand())) scan(assembly->getAsmString());
-  unsigned eligible = 0, unresolved = 0, selected = 0;
-  StringMap<bool> cache;
-  DenseMap<CallInst *, Value *> currentCpus;
-  SmallVector<GlobalVariable *, 32> globals;
-  for (auto &global : module.globals())
-    if (global.getSection().starts_with(".data..percpu")) globals.push_back(&global);
-  for (GlobalVariable *source : globals) {
-    auto &global = *source;
-    global.setMetadata("ebpfos.percpu.gs-only", nullptr);
-    bool valid = global.hasInitializer() && !global.isConstant() && !global.getAddressSpace() &&
-        !literal.contains(&global) && global.getValueType()->isSized() &&
-        !module.getDataLayout().getTypeAllocSize(global.getValueType()).isScalable() &&
-        module.getDataLayout().getTypeAllocSize(global.getValueType()) > 0;
-    SmallVector<CpuSelection, 4> selections;
-    if (valid) valid = discoverCpuSelections(global, selections, cache);
-    // A closed view retains its actual record, initialization and pointer
-    // members. Rebinding storage adds no annotation to a loaded pointer slot.
-    if (valid) {
-      global.setMetadata("ebpfos.percpu.gs-only", MDNode::get(module.getContext(), {}));
-      for (auto selection : selections) {
-        Value *cpu = selection.cpu;
-        if (selection.current) {
-          auto *read = cast<CallInst>(cpu);
-          auto &selectedCpu = currentCpus[read];
-          if (!selectedCpu) {
-            // Select at the source offset read, not at its later dereference.
-            // The entry must keep its CPU pinned across this selection, as
-            // for every other GS access. The stock helper supplies the range.
-            IRBuilder<> atRead(read); atRead.SetCurrentDebugLocation(read->getDebugLoc());
-            selectedCpu = atRead.CreateCall(FunctionType::get(atRead.getInt32Ty(), false),
-                ConstantExpr::getIntToPtr(atRead.getInt64(8), atRead.getPtrTy()), {}, "cpu.offset.instance");
-          }
-          cpu = selectedCpu;
-        }
-        IRBuilder<> builder(selection.pointer);
-        auto *address = cpuInstanceAddress(builder, global, selection.offset, cpu);
-        if (!address) report_fatal_error("proved CPU selection could not be lowered");
-        selection.pointer->replaceAllUsesWith(address);
-        auto *sum = dyn_cast<Instruction>(selection.pointer->getOperand(0));
-        selection.pointer->eraseFromParent();
-        if (sum && sum->use_empty()) {
-          // Keep a shared offset read alive until all source objects have
-          // been visited, including a nonvolatile read that ordinary DCE
-          // would otherwise erase while currentCpus still names it.
-          if (selection.current) sum->eraseFromParent();
-          else RecursivelyDeleteTriviallyDeadInstructions(sum);
-        }
-        ++selected;
-      }
-      ++eligible;
-    } else ++unresolved;
-  }
-  unsigned current = 0;
-  for (auto &[read, cpu] : currentCpus) {
-    ++current;
-    // Volatile asm is removed only when every result use has been translated.
-    // Remaining integer observations/unknown objects retain the source read.
-    if (read->use_empty()) read->eraseFromParent();
-  }
-  unsigned arguments = lowerCpuArguments(module, literalFunctions);
-  errs() << "U_PERCPU_ARGUMENTS changed=" << arguments << '\n';
-  errs() << "U_PERCPU_STORAGE gs_only=" << eligible << " unresolved=" << unresolved << " explicit=" << selected << " current_offsets=" << current << '\n';
+inline void analyzeCpuStorage(Module &) {
+  // Retain source areas, template addresses, CPU arguments and offset reads.
+  // Selection cannot be replaced until the stock typed-section producer is
+  // admitted. In particular, do not rewrite CPU indices into array pointers.
 }
 }

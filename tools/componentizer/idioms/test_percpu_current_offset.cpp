@@ -50,7 +50,7 @@ int main() {
       result = builder.CreateAdd(result, builder.CreateZExt(builder.CreateLoad(word, view2), wide));
     }
     builder.CreateRet(result);
-    bool valid = form == 0 || (form >= 11 && form <= 13);
+    bool valid = false; // No fabricated storage while section-base typing is open.
     x86_effects::analyzeCpuStorage(module);
     expect(bool(module.getGlobalVariable("__ebpfos_percpu_state")) == valid);
     unsigned helpers = 0, asmReads = 0, conversions = 0;
@@ -62,8 +62,8 @@ int main() {
       conversions += isa<IntToPtrInst>(instruction);
     }
     expect(helpers == unsigned(valid));
-    expect(asmReads == unsigned(!valid || form == 11));
-    expect(conversions == unsigned(!valid));
+    expect(asmReads == 1);
+    expect(conversions == (form == 12 ? 2u : 1u));
     expect(!verifyModule(module, &errs()));
     if (valid) {
       // The captured selection stays before the original read/uses. Repeating
