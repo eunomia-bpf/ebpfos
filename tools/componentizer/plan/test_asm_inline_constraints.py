@@ -188,6 +188,60 @@ ret void
             retained,_=self.lower(replacement)
             self.assertIn('asm sideeffect',retained)
 
+    def test_locked_byte_masks_reuse_a_dominating_scalar_region(self):
+        for bits in (32,64):
+            for offset in range(bits//8):
+                for operation in ('or','and','xor'):
+                    access=f'%before=load volatile i{bits},ptr %p,align {bits//8}'
+                    assembly=f'call void asm sideeffect "lock; {operation}b $1,$0", "=*m,i,*m,~{{memory}},~{{flags}}"(ptr elementtype(i8) %byte,i32 128,ptr elementtype(i8) %byte)'
+                    body=f'''define i{bits} @update(ptr %p,ptr %other) {{
+{access}
+%byte=getelementptr inbounds i8,ptr %p,i64 {offset}
+{assembly}
+ret i{bits} %before
+}}'''
+                    lifted,_=self.lower(body)
+                    self.assertNotIn('lock;',lifted)
+                    self.assertIn('atomicrmw volatile '+operation,lifted)
+                    self.assertNotIn(f'ptr align {bits//8} %p',lifted)
+                    for control in (body.replace(access,''),
+                                    body.replace(access,access.replace('ptr %p','ptr %other')),
+                                    body.replace(access,access.replace(f'align {bits//8}','align 1')),
+                                    body.replace(f'i64 {offset}',f'i64 {bits//8}'),
+                                    body.replace(f'i64 {offset}','i64 -1'),
+                                    body.replace(access+'\n','').replace(assembly,assembly+'\n'+access)):
+                        retained,_=self.lower(control.replace(f'ret i{bits} %before',f'ret i{bits} 0'))
+                        self.assertIn('lock;',retained)
+                        self.assertNotIn('atomicrmw',retained)
+        # The aligned scalar store supplies the same complete source region.
+        stored=body.replace(access,f'store volatile i{bits} 0,ptr %p,align {bits//8}').replace(f'ret i{bits} %before',f'ret i{bits} 0')
+        lifted,_=self.lower(stored)
+        self.assertNotIn('lock;',lifted)
+        conditional=f'''define void @conditional(ptr %p,i1 %condition) {{
+entry: br i1 %condition,label %read,label %merge
+read: %before=load volatile i64,ptr %p,align 8
+br label %merge
+merge: %byte=getelementptr inbounds i8,ptr %p,i64 1
+{assembly}
+ret void
+}}'''
+        retained,_=self.lower(conditional)
+        self.assertIn('lock;',retained)
+        self.assertNotIn('atomicrmw',retained)
+        # A dynamic GEP cannot bypass the known global pointer-slot type.
+        pointer_slots='''@slots=global [2 x ptr] zeroinitializer,align 8
+define void @pointer_slots(i64 %input) {
+%index=and i64 %input,1
+%p=getelementptr inbounds [2 x ptr],ptr @slots,i64 0,i64 %index
+%before=load volatile i64,ptr %p,align 8
+%byte=getelementptr inbounds i8,ptr %p,i64 1
+call void asm sideeffect "lock; orb $1,$0", "=*m,i,*m,~{memory},~{flags}"(ptr elementtype(i8) %byte,i32 128,ptr elementtype(i8) %byte)
+ret void
+}'''
+        retained,_=self.lower(pointer_slots)
+        self.assertIn('lock;',retained)
+        self.assertNotIn('atomicrmw',retained)
+
     def test_indexed_gs_loads_keep_the_original_bounded_address(self):
         for bits,suffix in ((32,'l'),(64,'q')):
             source=f'''@table = global [2 x i{bits}] zeroinitializer, section ".data..percpu", align 8, !ebpfos.percpu.gs-only !0

@@ -4,13 +4,14 @@
 #include <limits>
 
 namespace asm_lifter {
-// A LOCK byte update inside one initialized integer field has a word-atomic
+// A LOCK byte update inside one proved integer region has a word-atomic
 // representation. Shift the byte mask; OR/XOR leave every other bit alone,
 // and AND sets every other mask bit. The same atomic linearization and full
 // ordering apply, including concurrent writes to neighboring bytes. Require
 // the containing field and its alignment rather than touching arbitrary
 // memory outside the source operand. Unbound spans need their KOperation.
 struct IntegerCell {uint64_t start=0,size=0;};
+struct IntegerWord {Value *base=nullptr;uint64_t offset=0;unsigned shift=0;};
 inline std::optional<IntegerCell> initializedIntegerCell(Type *type,
     Constant *initial,uint64_t offset,const DataLayout &layout,uint64_t start=0) {
   if (!type->isSized() || layout.getTypeAllocSize(type).isScalable()) return {};
@@ -31,6 +32,41 @@ inline std::optional<IntegerCell> initializedIntegerCell(Type *type,
         offset/stride>std::numeric_limits<unsigned>::max()) return {};
     auto *value=initial->getAggregateElement(unsigned(offset/stride));if (!value) return {};
     return initializedIntegerCell(array->getElementType(),value,offset%stride,layout,start+offset/stride*stride);
+  }
+  return {};
+}
+
+// A dominating full-width scalar access already requires the whole region
+// and its alignment. Reuse that source fact only at constant offsets of the
+// identical SSA base. The verifier still checks the original access and the
+// atomic word; no pointer contract or object extent is added.
+inline std::optional<IntegerWord> sourceIntegerWord(Value *memory,CallBase *call) {
+  const auto &layout=call->getModule()->getDataLayout();
+  if (layout.getIndexSizeInBits(0)!=64) return {};
+  APInt byteOffset(64,0);
+  auto *base=memory->stripAndAccumulateConstantOffsets(layout,byteOffset,false);
+  // Known global types retain the existing scalar-cell check. An ordinary
+  // integer load through a cast must not bypass a pointer-valued template.
+  if (isa<GlobalVariable>(getUnderlyingObject(base))) return {};
+  DominatorTree dominators(*call->getFunction());
+  for (auto &instruction:instructions(*call->getFunction())) {
+    Value *address=nullptr;Type *type=nullptr;Align alignment(1);
+    if (auto *load=dyn_cast<LoadInst>(&instruction)) {
+      address=load->getPointerOperand();type=load->getType();alignment=load->getAlign();
+    } else if (auto *store=dyn_cast<StoreInst>(&instruction)) {
+      address=store->getPointerOperand();type=store->getValueOperand()->getType();alignment=store->getAlign();
+    }
+    if (!address || address->getType()->getPointerAddressSpace() ||
+        (!type->isIntegerTy(32) && !type->isIntegerTy(64)) ||
+        !dominators.dominates(&instruction,call)) continue;
+    APInt accessOffset(64,0);
+    if (address->stripAndAccumulateConstantOffsets(layout,accessOffset,false)!=base) continue;
+    APInt difference=byteOffset-accessOffset;
+    unsigned bytes=type->getIntegerBitWidth()/8;
+    if (difference.isNegative() || difference.uge(bytes)) continue;
+    uint64_t offset=difference.getZExtValue()/4*4;
+    if (commonAlignment(alignment,offset)<Align(4)) continue;
+    return IntegerWord{address,offset,unsigned(difference.getZExtValue()%4*8)};
   }
   return {};
 }
@@ -102,20 +138,25 @@ inline bool liftNarrowLockedBits(CallBase *call,InlineAsm *assembly) {
   if (immediate ? !inst.getOperand(5).isImm() : !reg(5,"R12B")) return false;
   const auto &layout=call->getModule()->getDataLayout();int64_t offset=0;
   auto *global=dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(memory,offset,layout));
-  if (!global || global->isConstant() || global->isThreadLocal() || !global->hasInitializer() ||
-      global->getSection().starts_with(".data..percpu") || offset<0) return false;
-  auto cell=initializedIntegerCell(global->getValueType(),global->getInitializer(),offset,layout);
-  if (!cell) return false;
-  uint64_t word=cell->start+(uint64_t(offset)-cell->start)/4*4;
-  if (word%4 || word<cell->start || word+4>cell->start+cell->size ||
-      getKnownAlignment(global,layout,call).value()<4) return false;
+  std::optional<IntegerWord> word;
+  if (global) {
+    if (global->isConstant() || global->isThreadLocal() || !global->hasInitializer() ||
+        global->getSection().starts_with(".data..percpu") || offset<0) return false;
+    auto cell=initializedIntegerCell(global->getValueType(),global->getInitializer(),offset,layout);
+    if (!cell) return false;
+    uint64_t start=cell->start+(uint64_t(offset)-cell->start)/4*4;
+    if (start%4 || start<cell->start || start+4>cell->start+cell->size ||
+        getKnownAlignment(global,layout,call).value()<4) return false;
+    word=IntegerWord{global,start,unsigned((uint64_t(offset)-start)*8)};
+  } else word=sourceIntegerWord(memory,call);
+  if (!word) return false;
   IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
-  unsigned shift=(uint64_t(offset)-word)*8;
+  unsigned shift=word->shift;
   Value *byte=immediate?static_cast<Value *>(builder.getInt8(inst.getOperand(5).getImm())):
       builder.CreateTruncOrBitCast(mask,builder.getInt8Ty());
   Value *wide=builder.CreateShl(builder.CreateZExt(byte,builder.getInt32Ty()),shift);
   if (operation==AtomicRMWInst::And) wide=builder.CreateOr(wide,builder.getInt32(~(0xffU<<shift)));
-  Value *address=builder.CreateGEP(builder.getInt8Ty(),global,builder.getInt64(word));
+  Value *address=builder.CreateGEP(builder.getInt8Ty(),word->base,builder.getInt64(word->offset));
   auto *barrier=InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true);
   builder.CreateCall(barrier);
   x86_effects::emitLockedArithmetic(builder,operation,address,wide,Align(4));
