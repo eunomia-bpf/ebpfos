@@ -57,6 +57,7 @@ struct FunctionRegisterABI {
   std::vector<std::string> inputs;
   std::vector<std::string> outputs;
   std::set<unsigned> zeroHighInputs; // proven from original MC caller instructions
+  std::set<unsigned> encodingInputs; // constant template operands, not machine-register inputs
   // One inline helper has one source site. Specialize only integer inputs
   // whose values are constants at that site; file-function ABIs stay generic.
   std::map<unsigned, ConstantInt *> constantInputs;

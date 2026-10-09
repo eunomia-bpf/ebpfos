@@ -12,6 +12,57 @@ BUILD = Path(os.environ.get('ASM_FILE_BATCH_BUILD', '.build/p-asm-batch')).resol
 
 
 class AssemblyBatch(unittest.TestCase):
+    def test_constant_operands_select_calls_without_register_arguments(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            assembly=''.join(f'''
+.text
+.globl selected_leaf_{i}
+.type selected_leaf_{i},@function
+selected_leaf_{i}: leaq {i*17}(%rdi,%rdi,2),%rax
+retq
+.size selected_leaf_{i},.-selected_leaf_{i}
+''' for i in (1,2))
+            (work/'fixture.S').write_text(assembly)
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+                work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)
+            (work/'features.tsv').write_text('7 0\n')
+            (work/'catalog.json').write_text(json.dumps(dict(functions=[dict(function=f'selected_leaf_{i}',
+                size=1,source_candidates=[dict(object=str(work/'fixture.o'),nonrelocated_bytes_match=True)])
+                for i in (1,2)])))
+            source='target triple = "x86_64-pc-linux-gnu"\n'+''.join(f'''
+define i64 @caller{i}(i64 %v) {{
+ %r=call i64 asm sideeffect "call selected_leaf_${{2:c}}", "={{ax}},{{di}},i,~{{flags}}"(i64 %v,i32 {i})
+ ret i64 %r
+}}
+''' for i in (1,2))
+            def run(text):
+                (work/'input.ll').write_text(text)
+                subprocess.run(['opt-18','-load-pass-plugin',BUILD/'batch.so',
+                    '-passes=ebpfos-asm-file-batch,verify',work/'input.ll','-S','-o',work/'prepared.ll'],
+                    check=True,capture_output=True,env=dict(os.environ,
+                    EBPFOS_ASM_FILES_CATALOG=str(work/'catalog.json'),EBPFOS_ASM_FILES_FEATURES=str(work/'features.tsv'),
+                    EBPFOS_ASM_FILES_IMAGE='none',EBPFOS_ASM_FILES_REPORT=str(work/'report.json')))
+                return json.loads((work/'report.json').read_text()),(work/'prepared.ll').read_text()
+            report,ir=run(source)
+            self.assertEqual(report['lifted'],2,report)
+            self.assertNotIn('asm sideeffect',ir)
+            for i in (1,2):
+                self.assertIn(f'call i64 @selected_leaf_{i}(i64 %v)',ir)
+                self.assertIn(f'define i64 @selected_leaf_{i}(i64',ir)
+            # Invalid immediate constraints and symbol-interior CALLs are
+            # not register-ABI evidence. Ancillary sections are retained.
+            for text in (source.replace('i32 1','i32 %missing').replace('i64 %v)', 'i64 %v,i32 %missing)'),
+                         source.replace(',i,', ',K,').replace('i32 1','i32 256'),
+                         source.replace('${2:c}', '${2:c}+1')):
+                report,ir=run(text)
+                self.assertIn('asm sideeffect',ir)
+            text=source.replace('call selected_leaf_${2:c}',
+                'call selected_leaf_${2:c}\\0A.pushsection __ex_table,\\22a\\22\\0A.long 0,0,3\\0A.popsection')
+            report,ir=run(text)
+            self.assertEqual(report['lifted'],0,report)
+            self.assertIn('__ex_table',ir)
+
     def test_missing_module_object_uses_original_module_assembly(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)
@@ -397,6 +448,15 @@ call {name}
             self.assertIn('asm sideeffect "661:', prepared)
             self.assertIn('call alternative_helper', prepared)
             self.assertIn('define { i32, i64 } @changed_helper(', prepared)
+            import re
+            attributes={number:body for number,body in re.findall(r'attributes #(\d+) = \{([^\n]*)\}',prepared)}
+            for name in ('plain_helper','alternative_helper'):
+                number=re.search(r'define [^\n]*@'+name+r'\([^\n]*\) #(\d+)',prepared).group(1)
+                self.assertIn('alwaysinline',attributes[number])
+                self.assertIn('"ebpfos.asm.stack-identity"',attributes[number])
+            changed=re.search(r'define [^\n]*@changed_helper\([^\n]*\)([^\n]*)',prepared).group(1)
+            match=re.search(r'#(\d+)',changed)
+            self.assertNotIn('"ebpfos.asm.stack-identity"',attributes[match.group(1)] if match else '')
             # The real byte instruction before side_helper prevents binding;
             # metadata and CPU alternatives are retained, never deleted.
             self.assertIn('.byte 0x31,0xff', prepared)

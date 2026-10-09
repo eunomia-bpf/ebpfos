@@ -63,19 +63,22 @@ inline std::set<std::string> memoryLibcallPrototypes(Module &module,
 // Parse each distinct template once. Symbolic operands are inspected while
 // the MCContext still owns them; no assembly spelling selects a translation.
 struct AssemblyCallIndex {
-  struct Template {std::set<std::string> targets;bool singleCall=false;};
+  struct Template {std::set<std::string> targets;std::string abiTarget;bool singleCall=false;};
   StringMap<Template> templates;
   std::map<std::string,std::vector<CallInst *>> calls;
   std::set<CallInst *> singleCalls;
   std::map<CallInst *,std::string> abiCalls;
   explicit AssemblyCallIndex(Module &module,const std::set<std::string> &selection) {
-    StringMap<std::string> objectCalls;
     ObjectDecoder decoder;
     for (auto &owner:module) for (auto &block:owner) for (auto &instruction:block) {
       auto *call=dyn_cast<CallInst>(&instruction);
       auto *assembly=call?dyn_cast<InlineAsm>(call->getCalledOperand()):nullptr;
       if (!assembly || assembly->getDialect()!=InlineAsm::AD_ATT) continue;
-      auto [it,inserted]=templates.try_emplace(assembly->getAsmString());
+      // Constants can select a symbol inside an operand-bearing template.
+      // Cache the expanded MC input, not the spelling shared by distinct
+      // constant operands. Register allocation still comes from constraints.
+      std::string text;if (!directionAssembly(*call,*assembly,text)) continue;
+      auto [it,inserted]=templates.try_emplace(text);
       auto &item=it->second;
       if (inserted) {
         SmallVector<MCInst> instructions;
@@ -88,32 +91,19 @@ struct AssemblyCallIndex {
             if (selection.count(target->getSymbol().getName().str()))
               item.targets.insert(target->getSymbol().getName().str());
         };
-        bool complete=parse(assembly->getAsmString(),instructions,registers,opcodes,inspect,true);
-        item.singleCall=complete && instructions.size()==1 &&
-            opcodes->getName(instructions.front().getOpcode())=="CALL64pcrel32" &&
-            !instructions.front().getFlags() && item.targets.size()==1;
-      }
-      for (auto &name:item.targets) calls[name].push_back(call);
-      if (item.singleCall) {
-        singleCalls.insert(call);abiCalls[call]=*item.targets.begin();
-      } else if (!item.targets.empty()) {
-        // Metadata sections and replacement instructions are not additional
-        // instructions before the original CALL. Assemble the complete
-        // constraint-expanded template and inspect its original .text bytes.
-        // This discovers a prototype only; alternatives remain in the caller.
-        std::string text;
-        if (!directionAssembly(*call,*assembly,text)) continue;
-        auto [found,added]=objectCalls.try_emplace(text);
-        if (added) {
+        parse(text,instructions,registers,opcodes,inspect,true);
+        if (!item.targets.empty()) {
           auto assembled=assembleTemplate(text);
           if (!assembled) {consumeError(assembled.takeError());continue;}
           auto &object=*assembled->getBinary();
           auto records=readLinuxSections(object);
           if (!records) {consumeError(records.takeError());continue;}
-          bool recovery=false;
+          bool recovery=false,ancillary=false;
           for (const auto &record:*records) recovery|=record.kind!=".altinstructions";
-          if (recovery) continue;
-          for (auto section:object.sections()) {
+          for (auto section:object.sections())
+            if (section.getSize() && cantFail(section.getName())!=".text" &&
+                (object::ELFSectionRef(section).getFlags()&ELF::SHF_ALLOC)) ancillary=true;
+          if (!recovery) for (auto section:object.sections()) {
             if (!section.isText() || cantFail(section.getName())!=".text" || !section.getSize()) continue;
             auto decoded=decodeFunctionRange(object,{section,0},section.getSize(),0,
                 {section,0},section.getSize(),decoder);
@@ -126,11 +116,19 @@ struct AssemblyCallIndex {
                   instruction.branch || !selection.count(instruction.externalFunction)) {pure=false;break;}
               target=instruction.externalFunction;
             }
-            if (pure) found->second=std::move(target);
+            if (pure) item.abiTarget=std::move(target);
           }
+          // Metadata/replacement sections supply prototype evidence only.
+          // Rebinding retains every original CALL effect by requiring a
+          // lone CALL and no ancillary allocated section.
+          item.singleCall=!item.abiTarget.empty() && records->empty() && !ancillary &&
+              instructions.size()==1 &&
+              opcodes->getName(instructions.front().getOpcode())=="CALL64pcrel32";
         }
-        if (!found->second.empty()) abiCalls[call]=found->second;
       }
+      for (auto &name:item.targets) calls[name].push_back(call);
+      if (!item.abiTarget.empty()) abiCalls[call]=item.abiTarget;
+      if (item.singleCall) singleCalls.insert(call);
     }
   }
 };
@@ -491,6 +489,13 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       else {
         auto projection=binding.prototype?RegisterResultProjection{}:
             projectRegisterResults(binding.function,binding.abi);
+        // The MC body and every return proved the stack-register identity.
+        // Inlining keeps that identity in the caller's register transport,
+        // allowing the existing merged-identity proof to close the pair.
+        if (projection.stackIdentity) {
+          binding.function->addFnAttr("ebpfos.asm.stack-identity");
+          binding.function->addFnAttr(Attribute::AlwaysInline);
+        }
         debugInfo(*binding.function,*object,symbol,binding.prototype);
         result.definitions.push_back(binding.function);
         changedBindings=true;

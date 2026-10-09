@@ -22,6 +22,12 @@ inline bool inlineABI(CallBase &call,FunctionRegisterABI &abi) {
     if (constraint.Type==InlineAsm::isOutput) {
       if (name.empty()) return false;abi.outputs.push_back(name);
     } else {
+      unsigned argument=abi.inputs.size();
+      if (argument>=call.arg_size()) return false;
+      if (auto *constant=dyn_cast<ConstantInt>(call.getArgOperand(argument)))
+        if (acceptsImmediate(code,constant->getValue())) {
+          abi.encodingInputs.insert(argument);abi.inputs.emplace_back();continue;
+        }
       if (name.empty()) {
         unsigned index=0;if (code.getAsInteger(10,index) || index>=abi.outputs.size()) return false;
         name=abi.outputs[index];

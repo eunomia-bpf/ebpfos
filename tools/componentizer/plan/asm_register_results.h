@@ -21,11 +21,12 @@ struct RegisterResultProjection {
   std::vector<unsigned> retained;
   std::vector<unsigned> arguments;
   bool aggregate=false;
+  bool stackIdentity=false;
   Value *reconstruct(IRBuilder<> &builder,CallBase &source,Value *result,
                      ArrayRef<Value *> arguments={}) const {
     if (inputs.empty()) return result;
     auto input=[&](unsigned index) {return arguments.empty()?source.getArgOperand(index):arguments[index];};
-    if (!aggregate) return constants[0]?constants[0]:input(inputs[0]);
+    if (!aggregate) return constants[0]?constants[0]:inputs[0]>=0?input(inputs[0]):result;
     Value *aggregate=PoisonValue::get(source.getType());unsigned next=0;
     for (unsigned i=0;i<inputs.size();++i) {
       Value *value=constants[i]?constants[i]:inputs[i]>=0?input(inputs[i]):
@@ -57,7 +58,9 @@ inline RegisterResultProjection projectRegisterResults(Function *&function,
   FunctionAnalysisManager analyses;PassBuilder passes;
   passes.registerFunctionAnalyses(analyses);
   auto &values=analyses.getResult<LazyValueAnalysis>(*function);
-  bool changed=false;
+  // Constant operands that encoded the CALL target have no register state
+  // in the decoded callee. Drop them even when every result is retained.
+  bool changed=!abi.encodingInputs.empty();
   for (unsigned i=0;i<count;++i) {
     Argument *identity=nullptr;bool same=true;
     for (auto *ret:returns) {
@@ -74,7 +77,13 @@ inline RegisterResultProjection projectRegisterResults(Function *&function,
       constant=observed;
     }
     projection.constants.push_back(fixed?constant:nullptr);
-    if (same) {projection.inputs.push_back(identity->getArgNo());changed=true;}
+    if (same) {
+      projection.inputs.push_back(identity->getArgNo());changed=true;
+      auto output=machineRegister(abi.outputs[i]);
+      auto input=machineRegister(abi.inputs[identity->getArgNo()]);
+      if (output && input && output->index==4 && input->index==4 &&
+          output->bits==64 && input->bits==64) projection.stackIdentity=true;
+    }
     else if (fixed) {projection.inputs.push_back(-1);changed=true;}
     else {projection.inputs.push_back(-1);projection.retained.push_back(i);}
   }
@@ -116,10 +125,11 @@ inline RegisterResultProjection projectRegisterResults(Function *&function,
   function->eraseFromParent();function=copy;abi.outputs=std::move(registers);
   SmallVector<Type *> parameters;
   std::vector<std::string> inputs;
-  std::set<unsigned> zeroHigh;
+  std::set<unsigned> zeroHigh,encoding;
   for (auto &argument:function->args()) if (!argument.use_empty()) {
     unsigned old=argument.getArgNo();
     if (abi.zeroHighInputs.count(old)) zeroHigh.insert(parameters.size());
+    if (abi.encodingInputs.count(old)) encoding.insert(parameters.size());
     projection.arguments.push_back(old);parameters.push_back(argument.getType());inputs.push_back(abi.inputs[old]);
   }
   if (parameters.size()!=function->arg_size()) {
@@ -134,6 +144,7 @@ inline RegisterResultProjection projectRegisterResults(Function *&function,
     SmallVector<ReturnInst *> reducedReturns;
     CloneFunctionInto(reduced,function,reducedMapping,CloneFunctionChangeType::LocalChangesOnly,reducedReturns);
     function->eraseFromParent();function=reduced;abi.inputs=std::move(inputs);abi.zeroHighInputs=std::move(zeroHigh);
+    abi.encodingInputs=std::move(encoding);
   }
   return projection;
 }

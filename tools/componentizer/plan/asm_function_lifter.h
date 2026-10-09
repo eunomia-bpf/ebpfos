@@ -598,6 +598,10 @@ public:
     std::vector<WeakTrackingVH> returnDirections;
     for (unsigned i=0;i<64;++i) stack.push_back(builder.CreateAlloca(builder.getInt64Ty()));
     for (auto &arg:function.args()) {
+      if (abi.encodingInputs.count(arg.getArgNo())) {
+        if (!abi.inputs[arg.getArgNo()].empty()) return fail("encoding operand also binds a register");
+        continue;
+      }
       if ((!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64) &&
           !arg.getType()->isPointerTy()) return fail("unsupported input ABI type");
       unsigned number=registerNumber(abi.inputs[arg.getArgNo()]);
