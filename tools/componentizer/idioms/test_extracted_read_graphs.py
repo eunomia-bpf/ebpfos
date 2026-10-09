@@ -38,6 +38,11 @@ def main():
  run('inventory',[a.units,'--inventory','--input',a.out/'prepared/linked.bc','--out',a.out/'inventory']);rows=list(csv.DictReader((a.out/'inventory/functions-0.tsv').open(),delimiter='\t'));row=next(r for r in rows if r['function']=='forwarded')
  run('extract',[a.units,'--input',a.out/'prepared/linked.bc','--start',row['id'],'--count','1','--out',a.out/'unit']);unit=a.out/'unit'/(row['id']+'.bc');unit_ir=run('unit-ir',['llvm-dis-18',unit,'-o','-']);assert re.search(r'^declare .*@leaf\(.*"ebpfos.read.graph"="read"',unit_ir,re.M) and re.search(r'^declare !dbg .*@leaf\(',unit_ir,re.M)
  run('types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',unit,'-o',a.out/'typed.bc'],env);typed=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-']);assert body(typed,'forwarded').count('call i64 @__ebpfos_read_')==2;assert 'load ptr' not in body(typed,'forwarded');run('object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'typed.bc','-o',a.out/'typed.o'])
+
+ # Unused physical reader registers must carry scalar zeros, not caller stack pointers.
+ for line in typed.splitlines():
+  if re.search(r'call i64 @__ebpfos_read_',line):
+   assert re.search(r', i64 0, i64 0, i64 0, i64 0\)',line),line
  # A scalar-only caller needs the same retained profile in its input ABI.
  scalar_row=next(r for r in rows if r['function']=='scalar_forwarded');run('scalar-extract',[a.units,'--input',a.out/'prepared/linked.bc','--start',scalar_row['id'],'--count','1','--out',a.out/'scalar-unit']);run('scalar-types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'scalar-unit'/(scalar_row['id']+'.bc'),'-o',a.out/'scalar.bc'],env);scalar_ir=run('scalar-ir',['llvm-dis-18',a.out/'scalar.bc','-o','-']);assert '!ebpfos.source.value-abi' in signature(scalar_ir,'scalar_forwarded');assert 'load i64' not in body(scalar_ir,'scalar_forwarded');assert '__ebpfos_read_' in body(scalar_ir,'scalar_forwarded')
  # The retained declaration profile cannot replace checking a real body.

@@ -6,10 +6,14 @@
 namespace ebpfos {
 inline bool checkedReadBody(llvm::Function &function) {
   using namespace llvm;
-  if (function.isDeclaration() || function.isInterposable() || function.arg_size() != 1 ||
+  if (function.isDeclaration() || function.isInterposable() ||
+      (function.arg_size() != 1 && function.arg_size() != 5) ||
       function.size() != 1 || !function.getReturnType()->isIntegerTy(64) ||
       !function.getArg(0)->getType()->isPointerTy() ||
       function.getArg(0)->getType()->getPointerAddressSpace()) return false;
+  for (unsigned index=1;index<function.arg_size();++index)
+    if (!function.getArg(index)->getType()->isIntegerTy(64) ||
+        !function.getArg(index)->use_empty()) return false;
   auto *scope = function.getSubprogram(); bool untrusted = false;
   if (!scope) return false;
   for (DINode *node : scope->getRetainedNodes()) {

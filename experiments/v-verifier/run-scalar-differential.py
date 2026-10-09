@@ -30,6 +30,8 @@ def main():
     parser.add_argument('--control-source', type=Path)
     parser.add_argument('--bpf-control-bitcode', type=Path,
                         help='compiled generic control with separately recovered unit types; native uses --control-source')
+    parser.add_argument('--native-control-bitcode', type=Path,
+                        help='native control linked with unchanged source bodies, paired with --control-source')
     parser.add_argument('--packet-plugin', type=Path)
     parser.add_argument('--abi-plugin', type=Path)
     parser.add_argument('--callsite-plugin', type=Path)
@@ -71,7 +73,7 @@ def main():
     parser.add_argument('--first-min', type=int, default=1)
     parser.add_argument('--first-max', type=int, default=64)
     a = parser.parse_args()
-    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'bpf_control_bitcode', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin', 'abi_plugin', 'callsite_plugin', 'wide_integer_plugin', 'instruction_plugin', 'operation_plugin'):
+    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'bpf_control_bitcode', 'native_control_bitcode', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin', 'abi_plugin', 'callsite_plugin', 'wide_integer_plugin', 'instruction_plugin', 'operation_plugin'):
         if getattr(a, name) is not None:
             setattr(a, name, getattr(a, name).resolve())
     if bool(a.bpf_unit) == bool(a.control_source):
@@ -93,6 +95,8 @@ def main():
         parser.error('--varargs-plugin requires a native-ABI C control')
     if (a.export_test_helper or a.null_pointer_is_valid) and not a.control_source:
         parser.error('control export/null-pointer options require --control-source')
+    if a.native_control_bitcode and not a.control_source:
+        parser.error('--native-control-bitcode requires --control-source')
     a.build.mkdir(parents=True, exist_ok=True)
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
@@ -113,8 +117,12 @@ def main():
 
     if a.control_source:
         semantics = ['-fno-delete-null-pointer-checks'] if a.null_pointer_is_valid else []
-        command('native-source', ['clang-18', *semantics, '-O2', '-g', '-emit-llvm', '-c',
-            a.control_source, '-o', a.build / 'native.bc'])
+        if a.native_control_bitcode:
+            shutil.copy2(a.native_control_bitcode, a.build / 'native.bc')
+            command('native-source', ['opt-18', '-passes=verify', a.build / 'native.bc', '-disable-output'])
+        else:
+            command('native-source', ['clang-18', *semantics, '-O2', '-g', '-emit-llvm', '-c',
+                a.control_source, '-o', a.build / 'native.bc'])
         if a.bpf_control_bitcode:
             shutil.copy2(a.bpf_control_bitcode, a.build / 'bpf.bc')
             command('bpf-source', ['opt-18', '-passes=verify', a.build / 'bpf.bc', '-disable-output'])
@@ -316,6 +324,7 @@ while true; do /bin/busybox sleep 60; done
         'distinct_results': sorted({line.split()[-1] for line in native}),
         'first_argument_range': [a.first_min, a.first_max], 'vcpus': 4,
         'native_source': str(a.control_source or (a.canonical / 'linked-ir.bc')),
+        'native_control_bitcode': str(a.native_control_bitcode) if a.native_control_bitcode else None,
         'native_scalar_global_inputs': [dict(global_name=value.split('=',1)[0],
             path=value.split('=',1)[1],
             sha256=hashlib.sha256(Path(value.split('=',1)[1]).read_bytes()).hexdigest())
