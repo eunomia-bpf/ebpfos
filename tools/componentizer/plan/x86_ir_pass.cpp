@@ -88,6 +88,7 @@ struct LowerMemory : PassInfoMixin<LowerMemory> {
           asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
           asm_lifter::liftCmpxchg(call, assembly) ||
           asm_lifter::liftXadd(call, assembly) ||
+          asm_lifter::liftXchg(call, assembly) ||
           asm_lifter::liftMemoryRmw(call, assembly)) ++changed;
     }
     errs() << "P_X86_MEMORY_LOWER changed=" << changed << '\n';

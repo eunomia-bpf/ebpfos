@@ -1063,6 +1063,7 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
   std::vector<BoundOperand> operands;
   Value *memory = nullptr, *duplicate = nullptr, *replacement = nullptr;
   unsigned argument = 0, outputs = 0;
+  bool memoryClobber = false;
   unsigned memoryArgument = 0, duplicateArgument = 0;
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
@@ -1073,6 +1074,7 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
            constraint.Codes.front() != "{fpsr}" &&
            constraint.Codes.front() != "{flags}"))
         return false;
+      memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
     }
     if (constraint.isMultipleAlternative || constraint.Codes.size() != 1)
@@ -1153,12 +1155,22 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
       !instruction.getOperand(6).isReg() ||
       instruction.getOperand(6).getReg() != 0)
     return false;
+  // Memory XCHG is implicitly locked, with or without a LOCK prefix.
+  // Its native unaligned form cannot acquire an invented IR alignment.
+  if (memory->getType()->getPointerAddressSpace() ||
+      sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8)
+    return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
   IRBuilder<> builder(call);
-  Value *old = builder.CreateAtomicRMW(
+  auto *barrier = InlineAsm::get(FunctionType::get(builder.getVoidTy(), false),
+                                "", "~{memory}", true);
+  if (memoryClobber) builder.CreateCall(barrier);
+  auto *old = builder.CreateAtomicRMW(
       AtomicRMWInst::Xchg, memory, replacement, MaybeAlign(bits / 8),
       AtomicOrdering::SequentiallyConsistent);
+  old->setVolatile(assembly->hasSideEffects());
+  if (memoryClobber) builder.CreateCall(barrier);
   call->replaceAllUsesWith(old);
   call->eraseFromParent();
   return true;

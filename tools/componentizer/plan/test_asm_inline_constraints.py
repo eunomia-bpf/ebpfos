@@ -116,6 +116,53 @@ ret {{i8,i{bits}}} %old
                 self.assertIn('lock;',retained)
                 self.assertNotIn('cmpxchg ptr',retained)
 
+    def test_memory_exchange_requires_alignment_and_preserves_source_clobber(self):
+        for bits,suffix in ((32,'l'),(64,'q')):
+            for prefix in ('','lock; '):
+                body=f'''define i{bits} @exchange(ptr %p,i{bits} %replacement) {{
+%before=load volatile i{bits},ptr %p,align {bits//8}
+%old=call i{bits} asm sideeffect "{prefix}xchg{suffix} $0,$1", "=r,=*m,0,*m,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %p,i{bits} %replacement,ptr elementtype(i{bits}) %p)
+ret i{bits} %old
+}}'''
+                lifted,_=self.lower(body)
+                self.assertNotIn('xchg'+suffix,lifted)
+                self.assertIn('atomicrmw volatile xchg',lifted)
+                self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+                for control in (body.replace(f'%before=load volatile i{bits},ptr %p,align {bits//8}', ''),
+                                body.replace(f'align {bits//8}','align 1'),
+                                body.replace('ptr %p','ptr addrspace(1) %p').replace('ptr elementtype','ptr addrspace(1) elementtype')):
+                    retained,_=self.lower(control)
+                    self.assertIn('xchg'+suffix,retained)
+                    self.assertNotIn('atomicrmw',retained)
+                precise,_=self.lower(body.replace('~{memory},',''))
+                self.assertIn('atomicrmw volatile xchg',precise)
+                self.assertNotIn('asm sideeffect "", "~{memory}"',precise)
+                # A register calculation exposes an aligned field only after
+                # ordinary optimization; the late rule repeats the same proof.
+                delayed=body.replace('define i'+str(bits)+' @exchange(ptr %p,',
+                    '@words=global [2 x i'+str(bits)+'] zeroinitializer,align '+str(bits//8)+'\ndefine i'+str(bits)+' @exchange(i64 %input,')
+                delayed=delayed.replace(f'%before=load volatile i{bits},ptr %p,align {bits//8}',
+                    f'%index=and i64 %input,1\n%p=call ptr asm "leaq ($1,$2,{bits//8}),$0", "=r,r,r,~{{flags}}"(ptr @words,i64 %index)')
+                early,_=self.lower(delayed)
+                self.assertIn('xchg'+suffix,early)
+                late,_=self.lower(delayed,passes='p-x86-lower,default<O2>,p-x86-memory-lower,verify')
+                self.assertNotIn('xchg'+suffix,late)
+                self.assertIn('atomicrmw volatile xchg',late)
+        # The compiler clobber must retain unrelated source observations.
+        observed='''@observed=global i64 0
+@cell=global i64 0,align 8
+define i64 @observe(i64 %replacement) {
+%before=load i64,ptr @observed
+%old=call i64 asm sideeffect "xchgq $0,$1", "=r,=*m,0,*m,~{memory},~{flags}"(ptr elementtype(i64) @cell,i64 %replacement,ptr elementtype(i64) @cell)
+%after=load i64,ptr @observed
+%difference=sub i64 %after,%before
+%result=xor i64 %difference,%old
+ret i64 %result
+}'''
+        lifted,_=self.lower(observed)
+        self.assertEqual(lifted.count('load i64, ptr @observed'),2)
+        self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+
     def test_separate_lock_prefix_binds_to_one_memory_instruction(self):
         for bits,suffix in ((32,'l'),(64,'q')):
             for opcode,operation in (('inc','add'),('dec','sub'),('add','add'),('sub','sub'),('or','or')):
