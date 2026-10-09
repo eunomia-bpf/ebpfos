@@ -8,7 +8,7 @@ import tarfile
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
-from join_wk import admitted_functions, closure_complete, measure, read_run, status
+from join_wk import admitted_functions, closure_complete, measure, read_run, status, iter_run_members
 
 
 def row(name, admitted=True):
@@ -22,6 +22,27 @@ def node(name, callees='', indirect=0):
 
 
 class JoinTests(unittest.TestCase):
+    def test_compressed_batch_matches_directory_without_extraction(self):
+        caller = dict(row('caller'), rc=-13, own_body_verdict='admitted', closure_complete=False)
+        members = {'summary.json.gz': json.dumps(dict(denominator=1, measured=1, diagnostic=False)),
+                   'per-function.jsonl.gz': json.dumps(caller)+'\n',
+                   'functions.tsv.gz': 'function\tcallees\tindirect\ncaller\tmissing\t0\n',
+                   'identity.json.gz': json.dumps({'llvm': 'recorded compiler'})}
+        with tempfile.TemporaryDirectory() as folder:
+            run = Path(folder)/'wk-compressed'; run.mkdir()
+            packed = run.with_name(run.name+'.tar.gz')
+            for name, text in members.items(): (run/name).write_bytes(gzip.compress(text.encode()))
+            expected = read_run(run)
+            with tarfile.open(packed, 'w:gz') as archive: archive.add(run, arcname=run.name)
+            for path in run.iterdir(): path.unlink()
+            run.rmdir()
+            for source in (run, packed):
+                self.assertEqual(read_run(source), expected)
+                identities = {name: json.loads(gzip.decompress(stream.read())) for name, stream in
+                              iter_run_members(source, ('identity.json.gz',))}
+                self.assertEqual(identities['identity.json.gz'], {'llvm': 'recorded compiler'})
+            self.assertFalse(run.exists())
+
     def test_archived_baseline_preserves_named_success_after_failed_load(self):
         caller=dict(row('caller'),rc=-13,own_body_verdict='admitted',closure_complete=False)
         hidden=dict(row('hidden',False),rc=0,own_body_verdict='not_checked',closure_complete=False)

@@ -49,10 +49,12 @@ WK/M2 closure count agreement: True. Historical fixtures add no coverage.
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
+| M2 compressed-batch reader repair | 0 | Two reader controls; archived recomputation preserves counts and named changes |
 | Whole-batch change | 19 gained, 2 lost; net +17. No per-rule attribution. | Owner's representative native/BPF KVM test required |
 
-Raw WK rows/graph/KVM logs:`results/wk-20261009T151459Z`; M2 join:`results/m2-wk-full-151459-20261009.tar.gz`.
-Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261009T151459Z --out results/m2-wk-full-151459-20261009 --publish`.
+Raw WK rows/graph/KVM logs:`results/wk-20261009T151459Z.tar.gz`; M2 join:`results/m2-wk-full-151459-20261009.tar.gz`.
+Archive-reader checks:`results/m2-wk-archive-recheck-20261009.tar.gz`.
+Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261009T151459Z.tar.gz --out results/m2-wk-full-151459-20261009 --publish`.
 [Historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the

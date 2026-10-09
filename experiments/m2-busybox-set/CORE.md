@@ -4,7 +4,8 @@
 nodes: 2,081 image functions and 123 other nodes. Every member is reached by
 14,345/21,462 image roots (66.84%).** This is a dependency priority, not admission.
 
-Input: `results/wk-20261009T151459Z/functions.tsv.gz` (21,320 prepared bodies).
+Input: `results/wk-20261009T151459Z.tar.gz`, member `functions.tsv.gz`
+(21,320 prepared bodies); the reader streams it without extraction.
 Canonical LLVM 18.1.3 IR stays at `/workspaces/canonical/20261006-2d3e88d9f/`.
 Saved image membership supplies 21,462 roots, including bodies absent from WK.
 Each root counts once, including itself, through cycles and repeated paths.

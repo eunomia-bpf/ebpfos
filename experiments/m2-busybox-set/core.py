@@ -9,6 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 import tarfile
+from join_wk import iter_run_members, retained_run
 
 
 def reachability(graph, roots):
@@ -92,8 +93,12 @@ def main():
     original, roots, original_hash = read_graph(args.archive, prefix+'census.json')
     original_masks, _ = reachability(original, roots)
     if args.wk_run:
-        graph_path = args.wk_run/'functions.tsv.gz'
-        graph_data = gzip.decompress(graph_path.read_bytes())
+        storage = retained_run(args.wk_run)
+        graph_path = (str(storage/'functions.tsv.gz') if storage.is_dir() else
+                      str(storage)+':'+storage.name.removesuffix('.tar.gz')+'/functions.tsv.gz')
+        graph_members = {name: gzip.decompress(stream.read()) for name, stream in
+                         iter_run_members(args.wk_run, ('functions.tsv.gz',))}
+        graph_data = graph_members['functions.tsv.gz']
         records = list(csv.DictReader(io.StringIO(graph_data.decode()), delimiter='\t'))
         graph = {r['function']: dict(function=r['function'],
                     callees=list(filter(None, r['callees'].split(','))), declaration=False,

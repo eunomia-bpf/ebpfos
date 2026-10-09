@@ -104,6 +104,32 @@ def json_gz(path):
     with gzip.open(path, 'rt') as stream: return json.load(stream)
 
 
+def retained_run(run):
+    """Locate the expanded batch or the archive produced by disk cleanup."""
+    if run.exists(): return run
+    sibling = run.with_name(run.name+'.tar.gz')
+    return sibling if sibling.exists() else ROOT/'results/wk-history'/(run.name+'.tar.gz')
+
+
+def iter_run_members(run, filenames):
+    storage = retained_run(run)
+    if storage.is_dir():
+        for name in filenames:
+            path = storage/name
+            if path.exists():
+                with path.open('rb') as stream: yield name, stream
+    else:
+        prefix = storage.name.removesuffix('.tar.gz')+'/'
+        remaining = set(filenames)
+        with tarfile.open(storage, 'r|gz') as archive:
+            for member in archive:
+                name = member.name.removeprefix(prefix)
+                if member.isfile() and name in remaining:
+                    yield name, archive.extractfile(member)
+                    remaining.remove(name)
+                    if not remaining: return
+
+
 def read_run(run, comparison_only=False):
     """Read retained WK metadata without expanding archives onto shared disk."""
     filenames = ('summary.json.gz', 'per-function.jsonl.gz', 'functions.tsv.gz',
@@ -126,17 +152,7 @@ def read_run(run, comparison_only=False):
                         row = {key: row[key] for key in comparison_fields if key in row}
                     rows.append(row)
                 records[name] = rows
-    if run.is_dir():
-        for name in filenames:
-            path = run/name
-            if path.exists():
-                with path.open('rb') as stream: read_member(name, stream)
-    else:
-        history = ROOT/'results/wk-history'/(run.name+'.tar.gz')
-        with tarfile.open(history, 'r|gz') as archive:
-            for member in archive:
-                if member.isfile() and member.name in filenames:
-                    read_member(member.name, archive.extractfile(member))
+    for name, stream in iter_run_members(run, filenames): read_member(name, stream)
     return (records['per-function.jsonl.gz'], records['functions.tsv.gz'],
             records['summary.json.gz'], records.get('auxiliary-functions.jsonl.gz', []))
 
@@ -275,7 +291,11 @@ def main():
         rows, inventory, summary, auxiliary = recover_run(run)
     else:
         rows, inventory, summary, auxiliary = read_run(run)
-    identity = json_gz(run/'identity.json.gz')
+    identities = {}
+    for name, stream in iter_run_members(run, ('identity.json.gz',)):
+        with gzip.GzipFile(fileobj=stream) as data: identities[name] = json.load(data)
+    identity = identities['identity.json.gz']
+    run = retained_run(run)
     canonical = json.loads((HERE/'canonical.json').read_text())
     # The persistent ELF already drifted; never join another source image to
     # the frozen core or its configured-function denominator.
