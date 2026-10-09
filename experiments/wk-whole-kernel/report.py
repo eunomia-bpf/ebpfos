@@ -315,24 +315,41 @@ def comparison_inputs(identity):
             for name in ('linked-ir.bc', 'vmlinux.btf', 'image.bzImage')}
 
 
+def history_archives(results):
+    """Stream compact comparison archives, including externally bundled history."""
+    results = Path(results); present = set()
+    for path in sorted((results/'wk-history').glob('wk-*.tar.gz')):
+        name = path.name.removesuffix('.tar.gz')
+        if not re.fullmatch(r'wk-\d{8}T\d{6}Z', name): continue
+        present.add(name)
+        with tarfile.open(path, 'r|gz') as archive:
+            yield name, archive
+    bundled = results/'wk-history.tar.gz'
+    if bundled.exists():
+        with tarfile.open(bundled, 'r|gz') as outer:
+            for member in outer:
+                match = re.fullmatch(r'(?:\./)?wk-history/(wk-\d{8}T\d{6}Z)\.tar\.gz', member.name)
+                if not member.isfile() or not match or match[1] in present: continue
+                with tarfile.open(fileobj=outer.extractfile(member), mode='r|gz') as archive:
+                    yield match[1], archive
+
+
 def previous_reports(results, before, inputs=None):
     """Retained summary metadata survives the two-raw-run retention policy."""
     results = Path(results); reports = {}
-    for path in sorted((results/'wk-history').glob('wk-*.tar.gz')):
-        name = path.name.removesuffix('.tar.gz')
-        if not re.fullmatch(r'wk-\d{8}T\d{6}Z', name) or name >= before: continue
+    for name, archive in history_archives(results):
+        if name >= before: continue
         data = None
-        with tarfile.open(path, 'r|gz') as archive:
-            for member in archive:
-                if member.name == 'summary.json.gz':
-                    with gzip.GzipFile(fileobj=archive.extractfile(member)) as stream:
-                        data = json.load(stream)
-                    if inputs is None or 'comparison_inputs' in data: break
-                elif member.name == 'identity.json.gz' and data is not None:
-                    with gzip.GzipFile(fileobj=archive.extractfile(member)) as stream:
-                        data['comparison_inputs'] = comparison_inputs(json.load(stream))
-                    break
-            if data is None: raise ValueError(f'{path}: retained summary missing')
+        for member in archive:
+            if member.name == 'summary.json.gz':
+                with gzip.GzipFile(fileobj=archive.extractfile(member)) as stream:
+                    data = json.load(stream)
+                if inputs is None or 'comparison_inputs' in data: break
+            elif member.name == 'identity.json.gz' and data is not None:
+                with gzip.GzipFile(fileobj=archive.extractfile(member)) as stream:
+                    data['comparison_inputs'] = comparison_inputs(json.load(stream))
+                break
+        if data is None: raise ValueError(f'{name}: retained summary missing')
         if not data['diagnostic']: reports[name] = data
     # Prefer the current saved summary if it also has an older archive.
     for path in sorted(results.glob('wk-*/summary.json.gz')):
@@ -364,9 +381,16 @@ def gradient_delta(rows, previous):
     try:
         saved = gzip.open(table, 'rt')
     except FileNotFoundError:
-        with tarfile.open(previous.parent / 'wk-history' / (previous.name + '.tar.gz'), 'r:gz') as archive:
-            with gzip.open(archive.extractfile('per-function.jsonl.gz'), 'rt') as stream:
-                collect(map(json.loads, stream), before)
+        for name, archive in history_archives(previous.parent):
+            if name != previous.name: continue
+            for member in archive:
+                if member.name == 'per-function.jsonl.gz':
+                    with gzip.open(archive.extractfile(member), 'rt') as stream:
+                        collect(map(json.loads, stream), before)
+                    break
+            else: raise ValueError(f'{name}: retained per-function table missing')
+            break
+        else: raise FileNotFoundError(table)
     else:
         with saved: collect(map(json.loads, saved), before)
     collect(rows, after)

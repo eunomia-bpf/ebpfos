@@ -626,6 +626,15 @@ processed 12 insns (limit 1000000)
             shutil.rmtree(previous)
             self.assertEqual(gradient_delta(iter(after),previous),expected)
 
+            # Shared disk cleanup can bundle the entire compact history too.
+            history = root/'wk-history'
+            with tarfile.open(root/'wk-history.tar.gz','w:gz') as archive:
+                archive.add(history,arcname='wk-history')
+            shutil.rmtree(history)
+            self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000002Z')],[2])
+            self.assertEqual(gradient_delta(iter(after),previous),expected)
+            self.assertFalse(history.exists())
+
     def test_delta_does_not_mix_guest_images_in_live_or_retired_runs(self):
         canonical = dict(input={'linked-ir.bc':'ir', 'vmlinux.btf':'btf', 'image.bzImage':'stock'})
         alternate = dict(input={'linked-ir.bc':'ir', 'vmlinux.btf':'l1-btf', 'image.bzImage':'l1'})

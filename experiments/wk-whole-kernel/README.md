@@ -161,6 +161,9 @@ Compact tables, graph and summary are preserved for every completed run in
 `results/wk-history/<run>.tar.gz`, including the latest runs, so external raw
 compression cannot erase the next report's delta baseline. Active runs and
 diagnostic controls are excluded from retention.
+Reports also stream these compact archives from `results/wk-history.tar.gz`
+when shared disk cleanup compresses the history directory; no raw logs or
+canonical inputs are unpacked for comparisons.
 The `compile` directory becomes a `.zip` bundle as soon as compilation ends;
 `rows` and `link` are bundled after the full run. Bundles retain unchanged gzip
 members to avoid filesystem block overhead during load preparation. For example,
