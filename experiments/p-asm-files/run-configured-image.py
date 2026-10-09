@@ -62,7 +62,7 @@ def main():
     wk.packed(run/'identity.json.gz', json.dumps(dict(source_key=key, input=identities,
         compiler=compiler, kernel_build=str(wk.KERNEL_BUILD),
         git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
-        kernel_git=subprocess.check_output(['git', '-C', ROOT/'kernel', 'rev-parse', 'HEAD'], text=True).strip(),
+        kernel_checkout_git=subprocess.check_output(['git', '-C', ROOT/'kernel', 'rev-parse', 'HEAD'], text=True).strip(),
         llvm=subprocess.check_output(['llc-18', '--version'], text=True),
         measurement_protocol=dict(verifier_log_level=2, section_layout='ordinary BPF sections'),
         lowering_stages=wk.stages(build, None, None))).encode())
@@ -109,10 +109,19 @@ def main():
             '--inventory'], 'prepared-inventory.gz', image_parse=True)
     inventory = list(csv.DictReader((build/'inventory/functions-0.tsv').open(), delimiter='\t'))
     wk.packed(run/'functions.tsv.gz', (build/'inventory/functions-0.tsv').read_bytes())
+    invoke(['opt-18', *['-load-pass-plugin='+str(build/(p+'.so')) for p in
+            ['sections', 'clamp', 'fences', 'kop-bindings', 'assembly']],
+            '-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,'
+            'ebpfos-koperation-bindings,p-x86-lower,p-x86-inline-mc-inventory,verify',
+            prepared, '-disable-output'], 'inline-mc.gz',
+            env=dict(wk.environment(), P_X86_INLINE_MC_REPORT=str(run/'inline-mc.json')),
+            timeout=1800, image_parse=True)
     rows = wk.compile_all(build, run, prepared, inventory, args.jobs, 0)
     wk.assemble_all(build, run, prepared, inventory, rows, min(args.jobs, args.load_jobs))
     indices = [i for i, row in rows.items() if row['verification'] == 'ready']
     print(f'compiled {sum(r["compiled"] for r in rows.values())}; stock-load candidates {len(indices)}', flush=True)
+    with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
+    wk.configure_image(args, identity)
     wk.verify_all(build, run, indices, rows, args.jobs, args.batch_size)
     originals = {r['function'] for r in original}
     final = [r for r in rows.values() if r['function'] in originals]
@@ -132,6 +141,8 @@ def main():
     shutil.rmtree(run)
     print(json.dumps({k: summary[k] for k in ['compiled', 'admitted', 'closure_complete', 'auxiliary']}), flush=True)
     print(f'complete {run.with_suffix(".tar.gz")}', flush=True)
+    subprocess.run(['python3', ROOT/'experiments/p-asm-files/publish-configured-image.py',
+                    '--archive', run.with_suffix('.tar.gz')], check=True)
 
 
 if __name__ == '__main__': main()
