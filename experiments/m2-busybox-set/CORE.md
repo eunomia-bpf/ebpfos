@@ -4,7 +4,7 @@
 nodes: 2,081 image functions and 123 other nodes. Every member is reached by
 14,345/21,462 image roots (66.84%).** This is a dependency priority, not admission.
 
-Input: `results/wk-20261009T061904Z/functions.tsv.gz` (21,325 prepared bodies).
+Input: `results/wk-20261009T091650Z/functions.tsv.gz` (21,320 prepared bodies).
 Canonical LLVM 18.1.3 IR stays at `/workspaces/canonical/20261006-2d3e88d9f/`.
 Saved image membership supplies 21,462 roots, including bodies absent from WK.
 Each root counts once, including itself, through cycles and repeated paths.
@@ -35,13 +35,12 @@ in WK's graph, including binding entries and `copy_mc_enhanced_fast_string` /
 presence is not a lowering failure. Missing targets can enlarge the closure.
 These counts are neither BusyBox call frequency nor predicted admission gains.
 
-Raw: `results/m2-core-wk-061904-20261009.tar.gz`: full `ranked-functions.tsv` (22,131
+Raw: `results/m2-core-wk-091650-20261009.tar.gz`: full `ranked-functions.tsv` (22,126
 names), `majority-core.tsv`, `common-core.tsv`, summary and report script.
 SCC bitsets agree with independent traversal of 31 actual image roots.
-Compared with `results/m2-core-wk-035116-20261009.tar.gz`, image membership and
-reach counts stay unchanged; the core adds
-`__ebpfos_null_args_perf_trace_run_bpf_submit_7`. Graph ranking does not establish
-admission or source equivalence.
+Compared with `results/m2-core-wk-061904-20261009.tar.gz`, core membership and
+reach counts stay unchanged. The prepared graph has five fewer auxiliary bodies.
+Graph ranking does not establish admission or source equivalence.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | ---: | --- |
