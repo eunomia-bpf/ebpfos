@@ -44,7 +44,7 @@ inline bool unownedRecordRepresentation(llvm::DIType *source,
   }
   return true;
 }
-inline llvm::DIType *representationRecord(llvm::Value *address,bool reading) {
+inline llvm::DIType *representationSourceRecord(llvm::Value *address,bool reading) {
   using namespace llvm;
   auto *argument=dyn_cast<Argument>(address);
   if(!argument || !argument->getType()->isPointerTy() ||
@@ -61,9 +61,79 @@ inline llvm::DIType *representationRecord(llvm::Value *address,bool reading) {
     record=mutableStorageType(qualifier->getBaseType());
   }
   auto *aggregate=dyn_cast_or_null<DICompositeType>(record);
-  if(!aggregate || aggregate->getTag()!=dwarf::DW_TAG_structure_type)return nullptr;
+  if(!aggregate || aggregate->getTag()!=dwarf::DW_TAG_structure_type ||
+      aggregate->isForwardDecl() || !aggregate->getAnnotations().empty() ||
+      !aggregate->getSizeInBits() || aggregate->getSizeInBits()%8)return nullptr;
+  return record;
+}
+inline llvm::DIType *representationRecord(llvm::Value *address,bool reading) {
+  auto *record=representationSourceRecord(address,reading);
+  if(!record)return nullptr;
+  using namespace llvm;
   SmallPtrSet<DIType *,16> active;
   return unownedRecordRepresentation(record,active) ? record : nullptr;
+}
+
+// A zero span may cover complete unowned pointer/union subobjects and numeric
+// bytes between them. Partial pointer or union storage, qualifiers and ownership
+// annotations remain excluded. Clearing representations consumes no reference.
+inline bool zeroRepresentationSpan(llvm::DIType *source,uint64_t offset,uint64_t bytes) {
+  using namespace llvm;
+  auto *type=mutableStorageType(source);
+  uint64_t bits=type ? type->getSizeInBits() : 0;
+  if(!bytes || !bits || bits%8 || offset>=bits/8 || bytes>bits/8-offset)return false;
+  if(!offset && bytes==bits/8) {
+    SmallPtrSet<DIType *,16> active;
+    if(unownedRecordRepresentation(type,active))return true;
+  }
+  if(auto *basic=dyn_cast<DIBasicType>(type)) {
+    unsigned encoding=basic->getEncoding();
+    return encoding==dwarf::DW_ATE_signed || encoding==dwarf::DW_ATE_unsigned ||
+        encoding==dwarf::DW_ATE_signed_char || encoding==dwarf::DW_ATE_unsigned_char ||
+        encoding==dwarf::DW_ATE_boolean;
+  }
+  if(auto *pointer=dyn_cast<DIDerivedType>(type))
+    return pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+        pointer->getAnnotations().empty() && !pointer->getDWARFAddressSpace() &&
+        bits==64 && !offset && bytes==8;
+  auto *record=dyn_cast<DICompositeType>(type);
+  if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return false;
+  if(record->getTag()==dwarf::DW_TAG_enumeration_type)return true;
+  if(record->getTag()==dwarf::DW_TAG_union_type) {
+    SmallPtrSet<DIType *,16> active;
+    return !offset && bytes==bits/8 && unownedRecordRepresentation(record,active);
+  }
+  if(record->getTag()==dwarf::DW_TAG_array_type) {
+    auto *element=mutableStorageType(record->getBaseType());
+    uint64_t width=element ? element->getSizeInBits() : 0;
+    if(!width || width%8)return false;
+    width/=8;
+    uint64_t first=std::min(bytes,width-offset%width);
+    if(!zeroRepresentationSpan(element,offset%width,first))return false;
+    bytes-=first;
+    if(bytes>=width) {
+      SmallPtrSet<DIType *,16> active;
+      if(!unownedRecordRepresentation(element,active))return false;
+      bytes%=width;
+    }
+    return !bytes || zeroRepresentationSpan(element,0,bytes);
+  }
+  if(record->getTag()!=dwarf::DW_TAG_structure_type)return false;
+  uint64_t begin=offset*8,end=(offset+bytes)*8;
+  for(DINode *node:record->getElements()) {
+    auto *member=dyn_cast<DIDerivedType>(node);
+    if(!member || member->getTag()!=dwarf::DW_TAG_member)return false;
+    if(member->isStaticMember())continue;
+    uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
+    auto *base=mutableStorageType(member->getBaseType());
+    if(!size || start>bits || size>bits-start)return false;
+    if(start>=end || begin>=start+size)continue;
+    if(member->isBitField() || !member->getAnnotations().empty() || !base ||
+        base->getSizeInBits()!=size || start%8 || size%8)return false;
+    uint64_t first=std::max(begin,start),last=std::min(end,start+size);
+    if(!zeroRepresentationSpan(base,(first-start)/8,(last-first)/8))return false;
+  }
+  return true; // Remaining bytes are padding in this complete declared record.
 }
 inline bool completeRecordRepresentationTransfer(llvm::MemTransferInst &copy) {
   using namespace llvm;
@@ -80,7 +150,7 @@ inline bool completeRecordRepresentationTransfer(llvm::MemTransferInst &copy) {
   return type && !to && !from && type==representationRecord(source,true) &&
       !(type->getSizeInBits()%8) && length->getZExtValue()==type->getSizeInBits()/8;
 }
-inline bool completeRecordRepresentationClear(llvm::MemSetInst &fill) {
+inline bool boundedRecordRepresentationClear(llvm::MemSetInst &fill) {
   using namespace llvm;
   auto *byte=dyn_cast<ConstantInt>(fill.getValue());
   auto *length=dyn_cast<ConstantInt>(fill.getLength());
@@ -91,9 +161,8 @@ inline bool completeRecordRepresentationClear(llvm::MemSetInst &fill) {
   int64_t offset=0;
   auto *address=GetPointerBaseWithConstantOffset(fill.getDest(),offset,
       fill.getModule()->getDataLayout());
-  auto *type=representationRecord(address,false);
-  return type && !offset && !(type->getSizeInBits()%8) &&
-      length->getZExtValue()==type->getSizeInBits()/8;
+  auto *type=representationSourceRecord(address,false);
+  return type && offset>=0 && zeroRepresentationSpan(type,uint64_t(offset),length->getZExtValue());
 }
 // A copy-only source needs its byte extent, not native record identity or
 // typed-pointer field loads. Leave NULL guards intact; stock verification must

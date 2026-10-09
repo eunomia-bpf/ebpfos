@@ -17,6 +17,11 @@ struct constant_slot { void *const pointer; word state; };
 union mixed { void *pointer; word bits; };
 struct union_record { union mixed value; word state; };
 struct type_owned { char __attribute__((btf_type_tag("owner"))) *pointer; word state; };
+union wide_mixed { void *pointer; word words[2]; };
+struct prefix { word kind; union wide_mixed value; word tail; };
+struct union_array { word kind; union wide_mixed values[3]; word tail; };
+struct owned_prefix { void *owned __attribute__((btf_decl_tag("owner"))); union wide_mixed value; };
+struct const_prefix { word kind; const union wide_mixed value; };
 void clear(struct record *p) { __builtin_memset(p,0,sizeof(*p)); }
 void conditional(struct record *p,unsigned n) { if(n)__builtin_memset(p,0,sizeof(*p)); }
 void slot_array(struct slots *p) { __builtin_memset(p,0,sizeof(*p)); }
@@ -34,6 +39,14 @@ void const_slot(struct constant_slot *p) { __builtin_memset(p,0,sizeof(*p)); }
 void const_null(struct constant_slot *p) { *(void **)p=0; }
 void pointer_union(struct union_record *p) { __builtin_memset(p,0,sizeof(*p)); }
 void union_part(struct union_record *p) { __builtin_memset(p,0,8); }
+void prefix_clear(struct prefix *p) { __builtin_memset(p,0,24); }
+void subobject_clear(struct prefix *p) { __builtin_memset(&p->value,0,sizeof(p->value)); }
+void array_subobjects(struct union_array *p) { __builtin_memset(&p->values[1],0,32); }
+void unrelated_owner(struct owned_prefix *p) { __builtin_memset(&p->value,0,sizeof(p->value)); }
+void partial_union(struct prefix *p) { __builtin_memset(&p->value,0,8); }
+void crossed_union(struct prefix *p) { __builtin_memset((char *)&p->value+8,0,16); }
+void prefix_owned(struct owned_prefix *p) { __builtin_memset(p,0,sizeof(*p)); }
+void prefix_const(struct const_prefix *p) { __builtin_memset((void *)&p->value,0,sizeof(p->value)); }
 void type_owned_clear(struct type_owned *p) { __builtin_memset(p,0,sizeof(*p)); }
 void pointer_copy(struct record *p,const struct record *q) { __builtin_memcpy(p,q,sizeof(*p)); }
 void outside(struct record *p) { __builtin_memset(&p->state,0,16); }
@@ -77,9 +90,11 @@ def main():
             a.out/(name+'-memory.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('clear','conditional','slot_array','nested_clear','pointer_portion','padding','pointer_union','pointer_copy')
+    accepted=('clear','conditional','slot_array','nested_clear','pointer_portion','padding','pointer_union','pointer_copy',
+              'prefix_clear','subobject_clear','array_subobjects','unrelated_owner')
     excluded=('nonzero','dynamic','partial','crossed','owned_fields','tagged_null','const_fields',
-              'const_slot','const_null','union_part','type_owned_clear','outside','nullable','empty')
+              'const_slot','const_null','union_part','type_owned_clear','outside','nullable','empty',
+              'partial_union','crossed_union','prefix_owned','prefix_const')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
     before=sections((a.out/'source.o').read_bytes())[1]

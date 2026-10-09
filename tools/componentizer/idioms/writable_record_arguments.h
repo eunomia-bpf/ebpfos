@@ -200,9 +200,9 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
             writes|=write;continue;
           }
           auto *fill=dyn_cast<MemSetInst>(memory);
-          // Whole-object zero initialization is also representation-only on
-          // this integral 64-bit pointer target. It consumes no reference.
-          if(fill && completeRecordRepresentationClear(*fill)) {
+          // Zero spans may cover complete unowned subobjects on this integral
+          // 64-bit pointer target. They consume no reference.
+          if(fill && boundedRecordRepresentationClear(*fill)) {
             writes|=write;continue;
           }
           auto *constant=fill ? dyn_cast<ConstantInt>(fill->getValue()) : nullptr;

@@ -40,6 +40,16 @@
 | Closed pointer arguments supply opaque address bits to complete mutable unowned output slots | **19 additional whole-image writer interfaces**, including printk buffer, device, allocator, trace and scheduling initialization; zero losses | `cdev_set_parent`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs, zero mismatches**, including NULL and source-object identity; executable bytes unchanged |
 | Complete unowned same-layout record copies and zero initialization retain bounded byte representations | **Four additional whole-image writer interfaces**, including core `copy_irq_alloc_info` and `init_irq_alloc_info`; zero losses | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all 72 destination bytes, zero mismatches**; NULL clear and non-NULL copy; executable bytes unchanged |
 | Union writer spans intersect numeric fields and masked bitfield storage units across every declared alternative | **13 additional whole-image interfaces**, including interrupt, printk context and perf writers; zero losses | `ioapic_set_alloc_attr`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all 72 output bytes, zero mismatches**; all four flag values; executable bytes unchanged |
+| Fixed zero spans include complete unowned pointer/union subobjects, numeric bytes and padding | **Five additional whole-image interfaces**, all verifier-core register-state writers; zero losses | `bpf_mark_reg_unknown_imprecise`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs covering all 18 original output views, zero mismatches**; executable bytes unchanged |
+
+- Subobject-zero raw: `results/u-pointer-choice-20261009.tar.gz`; summary:
+  `results/u-pointer-choice-20261009/summary.json`. **12 clear contracts / 18
+  exclusions** and **11 transfer contracts / 12 exclusions** pass. Original
+  `tnum_unknown` is fixed at `{0, UINT64_MAX}` on both sides. The same object
+  (`527e85a3277d…`) is canonical stock-admitted: 415 processed instructions,
+  limit 1,000,000; NET=n test-run returns `-524`. Partial slots, touched ownership,
+  const and dynamic fills stay excluded; no reference obligation is consumed.
+  The zero-gain representation-choice experiment was reverted. Full WK pending.
 
 - Union-bitfield raw: `results/u-writer-values-20261009.tar.gz`; summary:
   `results/u-writer-values-20261009/summary.json`. **20 writer contracts / 21
