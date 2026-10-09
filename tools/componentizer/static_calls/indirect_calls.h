@@ -186,6 +186,83 @@ struct IndirectAnalysis {
     if(maximum.getActiveBits()>64)return {};
     return maximum.getZExtValue();
   }
+  struct AssemblySpan {
+    Value *address=nullptr; uint64_t bytes=0; int64_t offset=0;
+    bool reads=false,writes=false,resolved=false;
+  };
+  struct ResolvedAssembly {
+    bool unknownReads=false,unknownWrites=false;
+    std::vector<AssemblySpan> accesses;
+  };
+  std::optional<ResolvedAssembly> resolvedAssembly(CallBase *call) {
+    if(!call->isInlineAsm() || !ebpfos::assemblyMemoryEffectsEligible(*call))return {};
+    auto found=assemblyEffects.find(call);
+    if(found==assemblyEffects.end()) {
+      std::optional<ebpfos::AssemblyMemoryEffects> summary;
+      unsigned exitLabels=0;
+      if(auto source=ebpfos::assemblyMemoryEffectsSource(*call,&exitLabels)) {
+        auto key=std::make_pair(*source,exitLabels);auto encoded=assemblySources.find(key);
+        if(encoded==assemblySources.end())encoded=assemblySources.emplace(
+          key,ebpfos::assemblyMemoryEffectsFromSource(*source,exitLabels)).first;
+        summary=encoded->second;
+      }
+      found=assemblyEffects.emplace(call,summary).first;
+    }
+    if(!found->second)return {};
+    auto &summary=*found->second;
+    asm_lifter::InlineBindings bindings;
+    if(!bindings.bind(*call,*cast<InlineAsm>(call->getCalledOperand())))return {};
+    if(summary.requiresNoRedZone &&
+       (!call->getFunction()->hasFnAttribute(Attribute::NoRedZone) ||
+        call->getFunction()->hasFnAttribute(Attribute::Naked) ||
+        llvm::any_of(bindings.operands,[](auto &operand){return operand.reg=="R4";})))return {};
+    ResolvedAssembly result{summary.unknownReads,summary.unknownWrites,{}};
+    for(auto &access:summary.accesses) {
+      AssemblySpan span{nullptr,access.bytes,access.offset,access.reads,access.writes,false};
+      bool ambiguous=false;
+      for(auto &operand:bindings.operands)
+        if(operand.reg=="R"+std::to_string(access.bank) && operand.value) {
+          if(access.perCpu && operand.address.empty())continue;
+          if(span.address && span.address!=operand.value){ambiguous=true;break;}
+          span.address=operand.value;
+        }
+      span.resolved=!ambiguous && span.address && span.address->getType()->isPointerTy() &&
+        !span.address->getType()->getPointerAddressSpace();
+      if(span.resolved && access.perCpu)span.resolved=a.perCpuAddress(span.address);
+      if(span.resolved && access.bitIndexBank) {
+        Value *index=nullptr;bool ambiguousIndex=false;
+        for(auto &operand:bindings.operands)
+          if(operand.reg=="R"+std::to_string(*access.bitIndexBank) && operand.value) {
+            if(index && index!=operand.value){ambiguousIndex=true;break;}
+            index=operand.value;
+          }
+        unsigned bits=access.bytes*8;
+        span.resolved=!ambiguousIndex && index && index->getType()->isIntegerTy() &&
+          bits && bits<=64 && index->getType()->getIntegerBitWidth()>=bits;
+        if(span.resolved) {
+          auto range=integerRange(index,true,call);
+          if(range.getBitWidth()>bits)range=range.truncate(bits);
+          span.resolved=!range.isEmptySet();
+          if(span.resolved) {
+            // Native register indices are signed. Arithmetic division
+            // rounds down, including -1 selecting the preceding word.
+            auto wordOffset=[&](int64_t bit) {
+              int64_t word=bit/bits;if(bit<0 && bit%bits)--word;
+              return word*int64_t(access.bytes);
+            };
+            int64_t low=wordOffset(range.getSignedMin().getSExtValue());
+            int64_t high=wordOffset(range.getSignedMax().getSExtValue());
+            uint64_t spread=uint64_t(high-low);
+            span.resolved=!__builtin_add_overflow(span.offset,low,&span.offset) &&
+              spread<=UINT64_MAX-span.bytes;
+            if(span.resolved)span.bytes+=spread;
+          }
+        }
+      }
+      result.accesses.push_back(span);
+    }
+    return result;
+  }
   ebpfos::AssemblyMemoryEffects callEffects(CallBase *call) {
     // These intrinsics operate on named registers, not addressable callback
     // storage. LLVM's conservative memory attributes also keep their order
@@ -201,77 +278,17 @@ struct IndirectAnalysis {
                 !nonCodeSpan(copy->getRawDest(),bytes,0,copy),{}};
       }
     }
-    if(call->isInlineAsm())if(ebpfos::assemblyMemoryEffectsEligible(*call)) {
-      auto found=assemblyEffects.find(call);
-      if(found==assemblyEffects.end()) {
-        std::optional<ebpfos::AssemblyMemoryEffects> summary;
-        unsigned exitLabels=0;
-        if(auto source=ebpfos::assemblyMemoryEffectsSource(*call,&exitLabels)) {
-          auto key=std::make_pair(*source,exitLabels);auto encoded=assemblySources.find(key);
-          if(encoded==assemblySources.end())encoded=assemblySources.emplace(
-            key,ebpfos::assemblyMemoryEffectsFromSource(*source,exitLabels)).first;
-          summary=encoded->second;
-        }
-        found=assemblyEffects.emplace(call,summary).first;
-      }
-      if(found->second) {
-        auto &summary=*found->second;
-        ebpfos::AssemblyMemoryEffects relevant{summary.unknownReads,summary.unknownWrites,{}};
-        asm_lifter::InlineBindings bindings;
-        if(!bindings.bind(*call,*cast<InlineAsm>(call->getCalledOperand())))
-          return {summary.reads,summary.writes,{}};
-        if(summary.requiresNoRedZone &&
-           (!call->getFunction()->hasFnAttribute(Attribute::NoRedZone) ||
-            call->getFunction()->hasFnAttribute(Attribute::Naked) ||
-            llvm::any_of(bindings.operands,[](auto &operand){return operand.reg=="R4";})))
-          return {summary.reads,summary.writes,{}};
-        for(auto &access:summary.accesses) {
-          Value *address=nullptr;bool ambiguous=false;
-          for(auto &operand:bindings.operands)
-            if(operand.reg=="R"+std::to_string(access.bank) && operand.value) {
-              if(access.perCpu && operand.address.empty())continue;
-              if(address && address!=operand.value){ambiguous=true;break;}
-              address=operand.value;
-            }
-          bool data=!ambiguous && address && address->getType()->isPointerTy() &&
-            !address->getType()->getPointerAddressSpace();
-          // Native per-CPU source qualification selects the GS domain.
-          // The complete access must still exclude callback storage below.
-          if(data && access.perCpu)data=a.perCpuAddress(address);
-          uint64_t bytes=access.bytes;int64_t offset=access.offset;
-          if(data && access.bitIndexBank) {
-            Value *index=nullptr;bool ambiguousIndex=false;
-            for(auto &operand:bindings.operands)
-              if(operand.reg=="R"+std::to_string(*access.bitIndexBank) && operand.value) {
-                if(index && index!=operand.value){ambiguousIndex=true;break;}
-                index=operand.value;
-              }
-            unsigned bits=access.bytes*8;
-            data=!ambiguousIndex && index && index->getType()->isIntegerTy() &&
-              index->getType()->getIntegerBitWidth()>=bits;
-            if(data) {
-              auto range=integerRange(index,true,call);
-              if(range.getBitWidth()>bits)range=range.truncate(bits);
-              data=!range.isEmptySet();
-              if(data) {
-                // Native register indices are signed. Arithmetic division
-                // rounds down, including -1 selecting the preceding word.
-                auto wordOffset=[&](int64_t bit) {
-                  int64_t word=bit/bits;if(bit<0 && bit%bits)--word;
-                  return word*int64_t(access.bytes);
-                };
-                int64_t low=wordOffset(range.getSignedMin().getSExtValue());
-                int64_t high=wordOffset(range.getSignedMax().getSExtValue());
-                data=!__builtin_add_overflow(offset,low,&offset);
-                bytes+=uint64_t(high-low);
-              }
-            }
+    if(call->isInlineAsm() && ebpfos::assemblyMemoryEffectsEligible(*call)) {
+      if(auto summary=resolvedAssembly(call)) {
+        ebpfos::AssemblyMemoryEffects relevant{summary->unknownReads,summary->unknownWrites,{}};
+        for(auto &span:summary->accesses)
+          if(!span.resolved || !nonCodeSpan(span.address,span.bytes,span.offset,call)) {
+            relevant.reads|=span.reads;relevant.writes|=span.writes;
           }
-          data=data && nonCodeSpan(address,bytes,offset,call);
-          if(!data){relevant.reads|=access.reads;relevant.writes|=access.writes;}
-        }
         return relevant;
       }
+      auto &summary=assemblyEffects.at(call);
+      if(summary)return {summary->reads,summary->writes,{}};
     }
     return {call->mayReadFromMemory(),call->mayWriteToMemory(),{}};
   }
@@ -460,21 +477,40 @@ struct IndirectAnalysis {
     }
     return true;
   }
-  bool scopeUnknownWrite(Value *address,uint64_t bytes,Instruction *use,json::Object &row) {
-    // A bounded native write can damage these callback fields, including
-    // partial slots and every union overlay. It does not damage unrelated
-    // records. Keep the effect unknown on every touched field; this is
-    // neither a producer proof nor write/pointer authority for generated IR.
-    std::set<Field> affected;
-    if(!writeSpanFields(address,bytes,0,use,affected) || affected.empty())return false;
+  bool publishUnknownWrite(const std::set<Field> &affected,Instruction *use,json::Object &row) {
+    if(affected.empty())return false;
     json::Array written;
     for(auto field:affected) {
       auto &effect=info(field);effect.unknown.insert("unresolved_field_write");
       effect.writers.insert(use->getFunction());
       written.push_back(json::Object{{"record",field.first},{"member",field.second},{"name",name(field)}});
     }
-    row["fields"]=std::move(written);row["bytes"]=bytes;
+    row["fields"]=std::move(written);
     scopedWrites.push_back(std::move(row));return true;
+  }
+  bool scopeUnknownWrite(Value *address,uint64_t bytes,Instruction *use,json::Object &row) {
+    // Keep unknown producers on every overlapping native callback field.
+    // This narrows effects only; it grants no pointer or write authority.
+    std::set<Field> affected;
+    if(!writeSpanFields(address,bytes,0,use,affected) || affected.empty())return false;
+    row["bytes"]=bytes;
+    return publishUnknownWrite(affected,use,row);
+  }
+  bool scopeAssemblyWrite(CallBase *call,json::Object &row) {
+    auto summary=resolvedAssembly(call);
+    if(!summary || summary->unknownWrites)return false;
+    std::set<Field> affected;json::Array spans;
+    // Prove all writes before publishing any field effect. A single unknown
+    // address or overrun keeps the whole call globally unresolved. Read-only
+    // accesses do not enlarge its write domain; their read effects remain.
+    for(auto &span:summary->accesses)if(span.writes) {
+      if(!span.resolved || !writeSpanFields(span.address,span.bytes,span.offset,call,affected))return false;
+      spans.push_back(json::Object{{"address",a.operand(span.address)},
+        {"byte_offset",span.offset},{"bytes",span.bytes}});
+    }
+    if(affected.empty())return false;
+    row["spans"]=std::move(spans);
+    return publishUnknownWrite(affected,call,row);
   }
   bool boundedDataSpan(Value *address,uint64_t bytes,int64_t displacement=0,Instruction *use=nullptr) {
     // Enclose every possible byte offset of the GEP chain. A bounded index
@@ -1139,7 +1175,9 @@ struct IndirectAnalysis {
         if(opaque && memory.writes && !isa<MemIntrinsic>(c)) {
           auto r=a.site(c);r["reason"]="opaque_call_memory_effect";
           r["callee"]=a.operand(c->getCalledOperand());
-          unattributedWrites.push_back(std::move(r));opaqueWrites=true;
+          if(!scopeAssemblyWrite(c,r)) {
+            unattributedWrites.push_back(std::move(r));opaqueWrites=true;
+          }
         }
         if(!c->isInlineAsm() && !function(c->getCalledOperand())) {
           Site s{c,{},{},0,{},false};std::set<Value *> active;locate(c->getCalledOperand(),s.fields,active);

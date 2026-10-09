@@ -28,7 +28,7 @@ its unknown update destinations remain open. Core callback sets include five
 scheduling targets in `balance_callback.func` and 72 targets in
 `callback_head.func`; neither set closes yet.
 
-Raw: `results/sc-merged-storage-effects-20261009.tar.gz:priority/`: `summary.json`,
+Raw: `results/sc-assembly-write-domains-20261009.tar.gz:priority/`: `summary.json`,
 `ranked-bindings.json`, `ranked-bindings.tsv`, C++ report projections,
 `projection-inputs.json`, `project.py`, `rank-calls.py`, `report.log`.
 M2's SCC tool passes **76,710** independent root membership checks;
@@ -37,6 +37,6 @@ Graph: `results/wk-20261009T004617Z/functions.tsv.gz`;
 CORE membership: `results/m2-core-wk-191144-20261008.tar.gz`.
 No new census or canonical copy.
 
-Incoming-span rule preserves the call-owner/field/target projection and static
-report; no set closes. Comparison:
-`results/sc-merged-storage-effects-20261009.tar.gz:priority-projection.json`.
+Decoded assembly write domains preserve the call-owner/field/target projection
+and static report; no set closes. Comparison:
+`results/sc-assembly-write-domains-20261009.tar.gz:priority-projection.json`.

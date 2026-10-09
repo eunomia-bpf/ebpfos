@@ -1345,6 +1345,7 @@ int main(int argc,char **argv) {
   // ops record. Exercise discovery and propagation, not just span helpers.
   Module scopedModule("native_scoped_write_controls",context);
   scopedModule.setDataLayout(module->getDataLayout());
+  scopedModule.setTargetTriple(module->getTargetTriple());
   auto *scopedTarget=Function::Create(target->getFunctionType(),GlobalValue::ExternalLinkage,
     target->getName(),scopedModule);
   IRBuilder<> scopedBody(BasicBlock::Create(context,"entry",scopedTarget));
@@ -1371,6 +1372,21 @@ int main(int argc,char **argv) {
   // differ. Neither its data spelling nor one fitting prototype chooses it.
   auto *partialUnion=scopedBuilder.CreateConstGEP1_64(builder.getInt8Ty(),scopedUnion,18);
   scopedBuilder.CreateStore(scopedBuilder.getInt16(1),partialUnion);
+  auto nativeAssembly=[&](StringRef text,ArrayRef<Value *> addresses) {
+    SmallVector<Type *> parameters;std::string constraints;
+    for(auto *address:addresses) {
+      parameters.push_back(address->getType());constraints+="r,";
+    }
+    constraints+="~{rax},~{memory},~{cc}";
+    return scopedBuilder.CreateCall(InlineAsm::get(
+      FunctionType::get(builder.getVoidTy(),parameters,false),text,constraints,true),addresses);
+  };
+  // Fixed native MC write spans retain unknown callback values on every
+  // union alternative. A read-only overrun remains a read effect, rather
+  // than changing the proven write domain of the same instruction sequence.
+  nativeAssembly("lock; incb 42($0)",{scopedArray});
+  nativeAssembly("movb $$1,42($0); movb $$1,18($1)",{scopedArray,scopedUnion});
+  nativeAssembly("movb $$1,42($0); movq 200($0),%rax",{scopedArray});
   auto *scopedReturn=scopedBuilder.CreateRetVoid();
   auto scopedSource=[&]() {
     auto result=std::make_unique<Analysis>(scopedModule,consensusPath.c_str(),false);
@@ -1382,8 +1398,11 @@ int main(int argc,char **argv) {
   auto scopedSourceProof=scopedSource();IndirectAnalysis scopedEffects(*scopedSourceProof);
   scopedEffects.discover();auto scopedReport=scopedEffects.report();
   auto *scopedRows=scopedReport.getArray("scoped_unknown_writes");
-  if(!scopedRows || scopedRows->size()!=2 || !scopedEffects.unattributedWrites.empty() ||
-     scopedEffects.opaqueWrites || !scopedEffects.fields.at({expected,0}).unknown.empty() ||
+  errs()<<"native_assembly_scope rows="<<(scopedRows ? scopedRows->size() : 0)
+    <<" global="<<scopedEffects.unattributedWrites.size()<<" reads="<<scopedEffects.opaqueReads<<"\n";
+  if(!scopedRows || scopedRows->size()!=5 || !scopedEffects.unattributedWrites.empty() ||
+     scopedEffects.opaqueWrites || !scopedEffects.opaqueReads ||
+     !scopedEffects.fields.at({expected,0}).unknown.empty() ||
      !scopedEffects.fields.at({unsigned(container),1}).unknown.count("unresolved_field_write") ||
      !scopedEffects.fields.at({unsigned(unionCallback),1}).unknown.count("unresolved_field_write") ||
      !scopedEffects.fields.at({unsigned(unionAlternative),1}).unknown.count("unresolved_field_write") ||
@@ -1400,13 +1419,18 @@ int main(int argc,char **argv) {
   auto *overrunSlot=scopedBuilder.CreateConstGEP1_64(builder.getInt8Ty(),scopedArray,167);
   scopedBuilder.CreateStore(scopedBuilder.getInt16(1),overrunSlot);
   scopedBuilder.CreateStore(scopedBuilder.getInt8(1),scopedFunction->getArg(0));
+  // Scope publication is atomic: one valid write cannot hide a second
+  // unknown/overrunning write, or a changed address inside the template.
+  nativeAssembly("movb $$1,42($0); movb $$1,200($1)",{scopedArray,scopedUnion});
+  nativeAssembly("xorq $0,$0; movb $$1,($0)",{scopedArray});
   auto openScopedSource=scopedSource();IndirectAnalysis openScopedEffects(*openScopedSource);
   openScopedEffects.discover();
-  if(!openScopedEffects.opaqueWrites || openScopedEffects.unattributedWrites.size()!=2 ||
+  if(!openScopedEffects.opaqueWrites || openScopedEffects.unattributedWrites.size()!=4 || openScopedEffects.scopedWrites.size()!=5 ||
      !openScopedEffects.fields.at({expected,0}).unknown.count("unattributed_memory_writes") ||
      verifyModule(scopedModule,&errs()))return 1;
   if(verifyModule(*module,&errs()))return 1;
   outs()<<"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass\n";
+  outs()<<"Decoded MC writes retain unknown values on every native callback span; multiple operands, union overlays and read effects preserved, mixed overruns/changed addresses remain global: pass\n";
   outs()<<"Bounded partial stores retain unknown producers on every native callback overlay; unrelated ops remain independent, overruns and erased inputs remain global: pass\n";
   outs()<<"Ambiguous native record allocations exclude effects only across every matching source view; callback/erased slots, fragments, physical drift, multiple objects and overruns remain unknown: pass\n";
   outs()<<"Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass\n";
