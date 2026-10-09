@@ -75,4 +75,13 @@ inline Value *emitAtomicFetchAdd(IRBuilder<> &builder, unsigned btfId,
       {memory, delta, builder.getIntN(bits, 0)}, bits, true);
 }
 
+// Recipe 2 returns the observed word, with desired and expected in the
+// descriptor's original argument order. ZF is old == expected.
+inline Value *emitAtomicCompare(IRBuilder<> &builder, unsigned btfId,
+                                Value *memory, Value *expected, Value *desired) {
+  unsigned bits = expected->getType()->getIntegerBitWidth();
+  return emitKoperation(builder, btfId, (uint64_t(btfId) << 8) | 2,
+      {memory, desired, expected}, bits, true);
+}
+
 } // namespace koperation_data

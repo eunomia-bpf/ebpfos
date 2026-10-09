@@ -871,7 +871,9 @@ static bool liftWideDivide(CallBase *call, InlineAsm *assembly,
 
 static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
                         std::string *liftedOpcode = nullptr) {
-  if (!isa<CallInst>(call)) return false;
+  if (!isa<CallInst>(call) || call->getNumOperandBundles() ||
+      assembly->canThrow() || assembly->getDialect() != InlineAsm::AD_ATT)
+    return false;
   std::vector<BoundOperand> operands;
   Value *memory = nullptr, *duplicate = nullptr;
   Value *expected = nullptr, *desired = nullptr;
@@ -998,9 +1000,16 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   // Keep pointer operands typed. The integer-only local descriptor and the
   // scalar GS storage binding cannot grant a pointer slot's authority.
   if (pointerValue && (local || gs)) return false;
-  if (!local && (memory->getType()->getPointerAddressSpace() ||
-      sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8))
-    return false;
+  if (memory->getType()->getPointerAddressSpace()) return false;
+  bool nativeLocked = !local &&
+      sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
+  // Scalar descriptors return scalar words. They cannot convey a pointer
+  // slot's authority; typed pointer exchanges still require source alignment.
+  if (nativeLocked && pointerValue) return false;
+  unsigned lockedDescriptor = nativeLocked ?
+      koperation_data::descriptorId(*call->getModule(),
+          bits == 32 ? "atomic32" : "atomic64") : 0;
+  if (nativeLocked && !lockedDescriptor) return false;
   // The unlocked instruction permits unaligned words. Its descriptor checks
   // the actual read/write span without claiming alignment on this pointer.
   if (local && (!koperation_data::descriptorId(*call->getModule(),
@@ -1010,8 +1019,9 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
   IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
   if (gs) {
-    memory = gsCurrentCpuPointer(builder, memory, bits, local ?
+    memory = gsCurrentCpuPointer(builder, memory, bits, local || nativeLocked ?
         x86_effects::CpuAccess::Read : x86_effects::CpuAccess::LockedRmw);
     if (!memory) return false;
   }
@@ -1025,6 +1035,10 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   if (local) {
     old = x86_effects::emitLocalCompare(builder, memory, expected, desired);
     if (!old) return false;
+    success = builder.CreateICmpEQ(old, expected);
+  } else if (nativeLocked) {
+    old = koperation_data::emitAtomicCompare(
+        builder, lockedDescriptor, memory, expected, desired);
     success = builder.CreateICmpEQ(old, expected);
   } else {
     auto *pair = builder.CreateAtomicCmpXchg(

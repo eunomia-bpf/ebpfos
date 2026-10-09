@@ -13,6 +13,46 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_unproved_lock_cmpxchg_binds_scalar_descriptor_and_zero_flag(self):
+        for bits,suffix,modifier in ((32,'l','k'),(64,'q','q')):
+            for result,constraints,instruction in (
+                (f'i{bits}','={ax},=*m,r,0,*m',f'lock; cmpxchg{suffix} ${{2:{modifier}}},$1'),
+                (f'{{i{bits},i8}}','={ax},=*m,={@ccz},r,0,*m',f'lock; cmpxchg{suffix} ${{3:{modifier}}},$1'),
+                (f'{{i8,i{bits}}}','={@ccz},=*m,={ax},r,2,*m',f'lock; cmpxchg{suffix} ${{3:{modifier}}},$1')):
+                source=f'''define {result} @compare(ptr %p,i{bits} %expected,i{bits} %desired) {{
+%r=call {result} asm sideeffect "{instruction}", "{constraints},~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %p,i{bits} %desired,i{bits} %expected,ptr elementtype(i{bits}) %p)
+ret {result} %r
+}}
+!ebpfos.koperation.bindings = !{{!0}}
+!0 = !{{!"atomic{bits}",i32 101}}
+'''
+                lifted,_=self.lower(source)
+                self.assertNotIn('cmpxchg'+suffix,lifted)
+                self.assertNotIn('cmpxchg ptr',lifted)
+                self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+                self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+                if 'i8' in result:self.assertIn(f'icmp eq i{bits}',lifted)
+                precise,_=self.lower(source.replace('~{memory},',''))
+                self.assertNotIn('asm sideeffect "", "~{memory}"',precise)
+                self.assertEqual(precise.count('!ebpfos.koperation.func !'),1)
+                aligned,_=self.lower(source.replace('ptr %p',f'ptr align {bits//8} %p'))
+                self.assertIn('cmpxchg volatile ptr',aligned)
+                self.assertNotIn('!ebpfos.koperation.func !',aligned)
+                for control in (source.replace(f'atomic{bits}',f'atomic{96-bits}'),
+                                source.replace('i32 101','i32 0'),
+                                source.replace('ptr %p','ptr addrspace(1) %p').replace('ptr elementtype','ptr addrspace(1) elementtype'),
+                                source.replace('asm sideeffect','asm sideeffect unwind'),
+                                source.replace('asm sideeffect','asm sideeffect inteldialect')):
+                    retained,_=self.lower(control)
+                    self.assertIn('cmpxchg'+suffix,retained)
+                    self.assertNotIn('!ebpfos.koperation.func !',retained)
+            pointer=source.replace('i64 %expected','ptr %expected').replace('i64 %desired','ptr %desired').replace('{i8,i64}','{i8,ptr}').replace('elementtype(i64)','elementtype(ptr)') if bits==64 else None
+            if pointer:
+                retained,_=self.lower(pointer)
+                self.assertIn('cmpxchgq',retained)
+                self.assertNotIn('!ebpfos.koperation.func !',retained)
+                self.assertNotIn('ptrtoint',retained)
+
     def test_unproved_lock_xadd32_uses_the_fetch_add_descriptor_variant(self):
         source='''define i32 @exchange(ptr %p,i32 %delta) {
 %old=call i32 asm sideeffect "lock; xaddl ${0:k},$1", "=r,=*m,0,*m,~{memory},~{flags}"(ptr elementtype(i32) %p,i32 %delta,ptr elementtype(i32) %p)
