@@ -144,10 +144,13 @@ struct IndirectAnalysis {
     if(markErasedCode(a.addressField(address,0,use)))return;
     int64_t offset=0;
     auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
-    // An ambiguous native declaration cannot choose an erased code slot.
-    // Any observed code use therefore protects its whole source address.
+    // An exact transport slot can protect every native alternative without
+    // choosing a call field. Otherwise protect the whole source address.
     if(auto views=a.effectSourceViews.find(base);
-       views!=a.effectSourceViews.end() && !views->second.empty()) {erasedCodeObjects.insert(base);return;}
+       views!=a.effectSourceViews.end() && !views->second.empty()) {
+      if(!markAlternativeCodeSlots(base,offset,use))erasedCodeObjects.insert(base);
+      return;
+    }
     if(auto cpu=a.currentCpuSource(base)) {
       if(__builtin_add_overflow(offset,cpu->offset,&offset))return;
       auto root=a.objectType(cpu->object);
@@ -157,6 +160,67 @@ struct IndirectAnalysis {
     unsigned root=a.objectType(base);
     if(root && offset>=0 && !dataSpan(root,offset,1))return;
     if(isa<GlobalVariable>(base) || isa<AllocaInst>(base))erasedCodeObjects.insert(base);
+  }
+  bool transportSlots(unsigned type,uint64_t offset,uint64_t bytes,
+                      std::set<Field> &slots,unsigned depth=0) {
+    if(depth>24)return false;
+    type=a.btf.strip(type);auto *record=a.btf.type(type);
+    auto size=record ? btf__resolve_size(a.btf.data,type) : -1;
+    if(size<=0 || offset>=uint64_t(size) || !bytes || bytes>uint64_t(size)-offset)return false;
+    if(btf_is_array(record)) {
+      auto *array=btf_array(record);auto element=btf__resolve_size(a.btf.data,array->type);
+      return element>0 && offset/element==(offset+bytes-1)/element &&
+        transportSlots(array->type,offset%element,bytes,slots,depth+1);
+    }
+    if(!btf_is_struct(record) && !btf_is_union(record))return false;
+    bool found=false;
+    for(unsigned index=0;index<btf_vlen(record);++index) {
+      auto member=btf_members(record)[index];auto bit=btf_member_bit_offset(record,index);
+      auto width=btf__resolve_size(a.btf.data,member.type);
+      if(btf_member_bitfield_size(record,index) || bit%8 || width<0)return false;
+      uint64_t start=bit/8;
+      if(start>uint64_t(size) || uint64_t(width)>uint64_t(size)-start)return false;
+      if(offset>=start+uint64_t(width) || offset+bytes<=start)continue;
+      auto *leaf=a.btf.type(a.btf.strip(member.type));if(!leaf)return false;
+      if(btf_is_struct(leaf) || btf_is_union(leaf) || btf_is_array(leaf)) {
+        if(offset<start || !transportSlots(member.type,offset-start,bytes,slots,depth+1))return false;
+      } else {
+        if(offset!=start || bytes!=uint64_t(width) ||
+           (!btf_is_ptr(leaf) && !btf_is_int(leaf) && !btf_is_enum(leaf) && !btf_is_enum64(leaf)))return false;
+        slots.insert({type,index});
+      }
+      found=true;
+    }
+    return found;
+  }
+  bool markAlternativeCodeSlots(Value *base,int64_t offset,Instruction *use) {
+    Type *value=nullptr;
+    if(auto *load=dyn_cast_or_null<LoadInst>(use))value=load->getType();
+    if(auto *store=dyn_cast_or_null<StoreInst>(use))value=store->getValueOperand()->getType();
+    if(auto *store=dyn_cast_or_null<AtomicRMWInst>(use))value=store->getValOperand()->getType();
+    if(auto *store=dyn_cast_or_null<AtomicCmpXchgInst>(use))value=store->getNewValOperand()->getType();
+    if(!value || !value->isSized())return false;
+    auto bytes=a.m.getDataLayout().getTypeStoreSize(value);
+    if(bytes.isScalable() || bytes.getFixedValue()!=8)return false;
+    // A private formal's declaration cannot replace its actual inputs.
+    if(auto *argument=dyn_cast<Argument>(base);argument && a.closedInputs(argument->getParent()))return false;
+    std::set<Field> slots;bool present=false;
+    auto visit=[&](auto &views) {
+      for(auto &view:views)if(a.viewApplies(view,use)) {
+        present=true;int64_t delta;
+        if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+           !transportSlots(view.record,delta,bytes.getFixedValue(),slots))return false;
+      }
+      return true;
+    };
+    if(!visit(a.effectSourceViews[base]) || !present || !visit(a.sourceViews[base]))return false;
+    // Publish only after every overlapping native view identifies a complete
+    // slot. Erased fields retain code bits; callback fields already carry
+    // their native prototype. Neither supplies a call-field identity.
+    for(auto field:slots)
+      if(!codePrototype(btf_members(a.btf.type(field.first))[field.second].type))
+        erasedCodeFields.insert(field);
+    return !slots.empty();
   }
   bool markErasedCode(Analysis::Field field) {
     auto *record=a.btf.type(field.first);

@@ -1556,13 +1556,44 @@ int main(int argc,char **argv) {
   Analysis erasedPointerSource(*module,consensusPath.c_str(),false);
   IndirectAnalysis erasedPointerEffects(erasedPointerSource);
   json::Object erasedPointerWrite;
-  if(!erasedPointerEffects.erasedCodeObjects.count(pointerRoot) ||
+  if(erasedPointerEffects.erasedCodeObjects.count(pointerRoot) ||
+     !erasedPointerEffects.erasedCodeFields.count({unsigned(firstParent),2}) ||
+     !erasedPointerEffects.erasedCodeFields.count({unsigned(consensusDuplicate),2}) ||
      erasedPointerEffects.nonCodeSpan(pointerTail,8,0,pointerUse) ||
-     erasedPointerEffects.scopeUnknownWrite(pointerCode,2,pointerCodeUse,erasedPointerWrite)) {
-    errs()<<"ambiguous SSA effect ignored code transport on its source address\n";return 1;
+     !erasedPointerEffects.nonCodeSpan(pointerRoot,8,0,pointerUse) ||
+     !erasedPointerEffects.scopeUnknownWrite(pointerCode,2,pointerCodeUse,erasedPointerWrite) ||
+     erasedPointerSource.objectType(pointerRoot) || erasedPointerSource.addressField(pointerTail,0,pointerUse).first) {
+    errs()<<"ambiguous SSA transport lost code fields or selected a call type\n";return 1;
   }
+  // A crossing transport or any incomplete alternative still protects the
+  // whole address; neither publishes a subset of the candidate fields.
+  erasedPointerEffects.erasedCodeFields.clear();
+  auto *pointerCross=pointerBuilder.CreateConstGEP1_64(builder.getInt8Ty(),pointerRoot,12);
+  erasedPointerEffects.markErasedCode(pointerCross,pointerTransportBits);
+  if(!erasedPointerEffects.erasedCodeObjects.count(pointerRoot) ||
+     !erasedPointerEffects.erasedCodeFields.empty())return 1;
+  erasedPointerEffects.erasedCodeObjects.clear();
+  erasedPointerEffects.markErasedCode(pointerTail,pointerEarly);
+  if(!erasedPointerEffects.erasedCodeObjects.count(pointerRoot) ||
+     !erasedPointerEffects.erasedCodeFields.empty())return 1;
+  erasedPointerEffects.erasedCodeObjects.clear();
+  int erasedShortView=btf__add_struct(erasedPointerSource.btf.data,"short_transport_view",16);
+  if(erasedShortView<0 || btf__add_field(erasedPointerSource.btf.data,"first",word,0,0)<0 ||
+     btf__add_field(erasedPointerSource.btf.data,"second",word,64,0)<0)return 2;
+  erasedPointerSource.sourceViews[pointerRoot]={{pointerRoot,0,unsigned(erasedShortView),{pointerEarly}}};
+  erasedPointerEffects.markErasedCode(pointerTail,pointerTransportBits);
+  if(!erasedPointerEffects.erasedCodeObjects.count(pointerRoot) ||
+     !erasedPointerEffects.erasedCodeFields.empty())return 1;
+  erasedPointerEffects.erasedCodeObjects.clear();
+  erasedPointerSource.sourceViews.erase(pointerRoot);
+  erasedPointerEffects.markErasedCode(pointerTail,pointerTransportBits);
+  if(!erasedPointerEffects.erasedCodeFields.count({unsigned(firstParent),2}) ||
+     !erasedPointerEffects.erasedCodeFields.count({unsigned(consensusDuplicate),2}))return 1;
+  erasedPointerEffects.markErasedCode(pointerCross,pointerTransportBits);
+  if(!erasedPointerEffects.erasedCodeObjects.count(pointerRoot))return 1;
   outs()<<"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass\n";
   outs()<<"Ambiguous native SSA writes retain unknown values on every callback field without selecting callees: pass\n";
+  outs()<<"Exact code transport retains all native field alternatives; crossing, undominated and incomplete views keep whole storage open: pass\n";
   consensusBuilder.SetInsertPoint(consensusReturn);
   auto *consensusBits=consensusBuilder.CreateLoad(builder.getInt64Ty(),consensusTail);
   auto *consensusCallee=consensusBuilder.CreateIntToPtr(consensusBits,target->getType());

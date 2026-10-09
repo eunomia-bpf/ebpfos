@@ -204,7 +204,11 @@ Duplicate native storage graphs remain ambiguous for call discovery. Their
 retained SSA declarations can still constrain memory effects: every matching
 native record and every applicable ordinary declaration must exclude code
 over the complete access span. Code uses without an identified native field
-protect the whole ambiguous source address. Bounds, callback overlays and
+protect the whole ambiguous source address unless every applicable native
+view identifies the same complete eight-byte transport interval. Then each
+alternative field retains its code bits; no alternative selects a call field.
+Crossing, partial, missing or undominated views still protect the whole address.
+Bounds, callback overlays and
 declaration dominance remain required; no field, prototype or callee is
 selected from these effect views, and no pointer authority is supplied.
 

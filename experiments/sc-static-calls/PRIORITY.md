@@ -24,9 +24,10 @@ Clocksource has five observed targets; writer effects keep the set open.
 APIC read separately blocks **8,860 compiled functions** in WK;
 `ktime_get_with_offset` blocks **8,855**. These two compiler hubs are the
 current priority, before further index work. The clock failure is the open
-`clocksource.read` target set, not clock arithmetic. Scoping writes across
-all matching native fields resolves 12 more CORE sites; nominal targets,
-existing prototypes and dispatches are unchanged. Unknown values remain on
+`clocksource.read` target set, not clock arithmetic. Exact native transport
+slots resolve 39 more unassigned effects (zero CORE member sites). Nominal
+targets, source field/caller identities, existing prototypes and dispatches
+are unchanged, so this ranking still applies. Unknown values remain on
 affected fields. Global unknown writes still block both sets.
 Random-number families are
 left for later: their diagnostic sites have no CORE members.
