@@ -7,6 +7,17 @@ static const word *volatile current;
 static struct node head, tail;
 static const struct node *volatile current_node;
 
+#ifdef GLOBAL_SCALAR_ARRAY_CONTROL
+struct counter { volatile word value; volatile unsigned int other; unsigned int padding; };
+static struct counter counters[16];
+__attribute__((noinline)) word v_global_scalar_array(unsigned int index)
+{
+    word first=counters[index].value;
+    unsigned int second=counters[index+1].other;
+    return first ^ ((word)second << 17);
+}
+#endif
+
 #ifdef GLOBAL_INDEXED_ADDRESS_CONTROL
 struct indexed_entry { word guard; const struct node *volatile root; word suffix; };
 struct indexed_directory { word prefix; struct indexed_entry entries[2]; word suffix; };
@@ -87,7 +98,18 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     head.next = &tail;
     if (input[0] & 2)
         head.next = (void *)0;
-#ifdef GLOBAL_INDEXED_ADDRESS_CONTROL
+#ifdef GLOBAL_SCALAR_ARRAY_CONTROL
+    for(word i=0;i<16;++i) {
+        counters[i].value=input[1]^(input[2]+i*0x1020304050607UL);
+        counters[i].other=(unsigned int)(input[3]+i*0x10203UL);
+        counters[i].padding=(unsigned int)input[4];
+    }
+    unsigned int index=(unsigned int)(input[0]%15);
+    input[2]=v_global_scalar_array(index);
+    input[3]=v_global_scalar_array(14-index);
+    input[4]=index;
+    input[5]=14-index;
+#elif defined(GLOBAL_INDEXED_ADDRESS_CONTROL)
     indexed.prefix=input[3];
     indexed.entries[0].guard=input[4];
     indexed.entries[0].root=current_node;

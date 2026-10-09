@@ -9,6 +9,7 @@
 #include "idioms/checked_pointer_reads.h"
 #include "idioms/read_loads.h"
 #include "idioms/global_read_address_cells.h"
+#include "idioms/indexed_global_scalar_reads.h"
 #include "idioms/loaded_word_reads.h"
 #include "idioms/writable_record_arguments.h"
 #include "idioms/writable_source_record_arguments.h"
@@ -1548,6 +1549,11 @@ static unsigned readonlyChains(Module &module) {
         selected.insert(load);selected.insert(reads.begin(),reads.end());
       }
     }
+    // Indexed numeric global storage needs no pointee capability. Keep its
+    // original GEP and check only the scalar read through the ordinary ABI.
+    for (Instruction &instruction:instructions(function))
+      if(auto *load=dyn_cast<LoadInst>(&instruction);load &&
+          ebpfos::indexedGlobalScalarRead(*load))selected.insert(load);
     // Integer fields can decode a read address while their other scalar uses
     // remain outside a read graph. Keep the field load and all its numeric
     // consumers; check only the complete decoded pointer-use graph.
