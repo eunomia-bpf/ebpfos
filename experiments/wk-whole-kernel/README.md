@@ -158,9 +158,11 @@ opcodes to U, CALLX/8d to SC, and linkage/BTF sizes/pointer provenance to V.
 `subprogram-verdicts.jsonl.gz` retains the observed checks with load IDs.
 After publishing a full per-function table, disposable load objects, compiled
 objects and intermediate units are deleted. Only the latest two completed full
-raw directories remain; older compressed tables, graph and summary move to
-`results/wk-history/<run>.tar.gz`. Active runs and diagnostic controls are
-excluded from retention.
+raw runs remain, whether directories or externally compressed archives.
+Compact tables, graph and summary are preserved for every completed run in
+`results/wk-history/<run>.tar.gz`, including the latest runs, so external raw
+compression cannot erase the next report's delta baseline. Active runs and
+diagnostic controls are excluded from retention.
 The `compile` directory becomes a `.zip` bundle as soon as compilation ends;
 `rows` and `link` are bundled after the full run. Bundles retain unchanged gzip
 members to avoid filesystem block overhead during load preparation. For example,
