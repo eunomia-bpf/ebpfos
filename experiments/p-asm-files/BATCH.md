@@ -1,6 +1,6 @@
 # Assembly batch
 
-Configured-image whole batch: **14,220/20,965
+Previous configured-image whole batch: **14,220/20,965
 compiled / 2,609 own-body admitted /
 2,428 closure-complete**. Auxiliary bodies:
 257/360 compile,
@@ -13,8 +13,11 @@ delta or per-rule attribution is claimed.
 [Current core hub requirements](HUBS.md).
 
 All **120 real assembly rows** were attempted together:
-**29 lifted / 47 weak C-body
-alias obligations / 44 unavailable**. SC owns trampolines.
+**30 lifted / 47 weak C-body
+alias obligations / 43 unavailable** in the latest lift-only run.
+`copy_to_nontemporal` is newly lifted; none were lost. Overlay and all rows:
+`results/p-stream-20261009.tar.gz` (`assembly.bc`, `assembly-report.json`).
+SC owns trampolines; WK owns whole-image compilation and admission.
 
 P’s duplicate `p-mc-configured-20261009T170515Z` was stopped before IR
 compilation/admission; its build was deleted. WK owns the only full-image run.
@@ -24,6 +27,7 @@ Raw: `results/p-core-20261009.tar.gz`. No admission gain is claimed.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| MC MOVNTI32/64: exact-width streaming-store descriptors and Linux type 1/3 recovery; SFENCE: one source fence descriptor | 0 measured; WK pending. `copy_to_nontemporal` now lifts and compiles; its stock load stops before the body at incomplete pointer BTF (V) | 72 structural controls, 13 file and 65 inline host tests; 1,024 separate native/eBPF KVM pairs, zero differences, including unaligned stores and CF. Undersized 32/64-bit and null destinations reject. Actual faults/concurrent ordering untested. Raw: `results/p-stream-20261009.tar.gz` |
 | MC MOV8/16/32/64rm inside multi-instruction objects, Linux type 3: write register aliases only on success; retain incoming register/flags on recovery | WK pending; no admission gain claimed. Two affected file bodies advance to PREFETCHT0 (`csum_partial_copy_generic`) and MOVNTI (`copy_to_nontemporal`) recovery. `copy_from_kernel_nofault` still needs incoming fault-output bindings and GS | 48 structural controls, 13 existing file and 65 inline tests; 1,024 separate native/eBPF KVM pairs, zero differences, including partial-register writes and CF. Eight undersized/null source/destination controls reject. Actual faults untested. Raw: `results/p-mov-cfg-20261009.tar.gz`; existing matching L1 image in [HUBS.md](HUBS.md) |
 | MC MOV8/16/32/64mr, Linux exception types 1/3: exact destination footprint, preserved registers/flags and original recovery successor | WK pending. Scoped normal-pipeline check removes four store sites from `copy_to_kernel_nofault`; its remaining GS load needs U. No admission gain claimed | 32 structural controls and 13 existing file tests; 1,024 separate native/eBPF KVM pairs, zero differences; three undersized destinations and null rejected. Valid destinations only; fault recovery untested. Raw: `results/p-stores-20261009.tar.gz`. Matching L1/image selection: [HUBS.md](HUBS.md) |
 | MC REP MOVSB, Linux exception types 3/14: retain remaining count, advance source/destination and branch to the original recovery successor; bind both typed memory footprints | WK pending. Real file body lifts through full-register caller constraints; its canonical i32 C declaration still leaves RDX's high half unbound. WK's latest first-failure cluster has 129 inline MOVSB/type-3 functions; this is a candidate count, not a gain | 13 file and 65 inline host controls, two REP structural tests; 1,024 separate native/eBPF KVM pairs, zero differences; undersized source and destination rejected. Valid typed ranges only; partial-fault/MCE recovery untested. Raw: `results/p-rep-20261009.tar.gz` |

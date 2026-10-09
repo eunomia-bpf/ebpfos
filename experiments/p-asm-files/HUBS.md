@@ -7,6 +7,7 @@ Blocking counts overlap (WK's completed ranking); they are not gains.
 
 | Rule or remaining requirement | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| MC MOVNTI32/64 + SFENCE (`copy_to_nontemporal`) | 0 measured; newly lifted and compiled. Stock load stops before body checking at incomplete pointer BTF (V); WK pending | 1,024 separate native/eBPF KVM pairs, zero differences; undersized/null destination rejection. Actual faults/concurrent ordering untested. Raw: `results/p-stream-20261009.tar.gz` |
 | MC MOV8/16/32/64mr, Linux exception types 1/3: exact destination footprints and recovery CFG (`copy_to_kernel_nofault`) | 0 in the scoped check; all four stores lift, remaining GS load needs U; WK pending | 1,024 separate native/eBPF KVM pairs, zero differences; three undersized destinations and null rejected. Fault recovery untested. Raw: `results/p-stores-20261009.tar.gz` |
 | MC MOV64rm, Linux exception type 20: typed eight-byte source, original zero-padding handler (`sized_strscpy`, 8,878 blocked) | 0 in the quick check; compiles, then rejects `R2 pointer arithmetic on mem_or_null prohibited` (V) | 65 host controls; 1,024 separate native/eBPF KVM pairs, zero differences; stock seven-byte-map and null-source rejection |
 | MC MOV8/16/32/64rm, type 3: register result and recovery successor (`copy_from_kernel_nofault`, 8,860 blocked) | Scoped normal-pipeline check still leaves wider observed fault outputs without a tied incoming register unsupported; GS needs U. Multi-instruction/file bodies now retain incoming registers on recovery and update aliases only on success; WK pending | Combined MOV family: 1,024 separate native/eBPF KVM pairs, zero differences; eight undersized/null source/destination controls reject. Actual faults untested. Raw: `results/p-mov-cfg-20261009.tar.gz` |
@@ -20,8 +21,9 @@ Unknown kernel addresses, actual recovery, readonly sources and P7 context
 remain open. The native null-address SMAP failure is retained; the typed
 proof rejects that address. No probe-read substitution is used.
 
-All 120 file rows still have 29 lifted, 47 C-body alias obligations and 44
-unavailable. Full-image admission is pending; no closure gain is claimed.
+All 120 file rows now have 30 lifted, 47 C-body alias obligations and 43
+unavailable; only `copy_to_nontemporal` is newly lifted, with no losses.
+Full-image admission is pending; no closure gain is claimed.
 Raw compiler replay, KVM logs and prior failures:
 `results/p-fault-loads-20261009.tar.gz`.
 
@@ -32,11 +34,11 @@ controls. Diagnostic raw: `results/p-fault-init-20261009.tar.gz`.
 
 The three-hub quick check uses WK’s normal compiler and load-only driver:
 `results/p-core-20261009.tar.gz`. WK is the only full-image runner.
-The MOV load/store and REP rules require kernel commit `8c48f6044`; matching
-BTF/image are `.build/p-store-image-20261009/vmlinux` and
-`.build/p-store-image-20261009/arch/x86/boot/bzImage`
-(image SHA256 `2e6caae05983`). WK can select it with
-`--kernel-build .build/p-store-image-20261009`; P does not start a full run.
+The MOV load/store, MOVNTI/SFENCE and REP rules require kernel commit
+`8ec9354cb`; matching BTF/image are `.build/p-stream-image-20261009/vmlinux` and
+`.build/p-stream-image-20261009/arch/x86/boot/bzImage`
+(image SHA256 `d0c7ef3e857d`). WK can select it with
+`--kernel-build .build/p-stream-image-20261009`; P does not start a full run.
 This image includes the separate native family oracle, enabled only by the
 `fault_store_native` test-boot parameter; normal admission boots leave it idle.
 The canonical image lacks these descriptors. GS semantics remain U’s; observed fault outputs with

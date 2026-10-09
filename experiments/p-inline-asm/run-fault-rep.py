@@ -16,14 +16,15 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--family',choices=('rep','store'),default='rep')
+    parser.add_argument('--family',choices=('rep','store','stream'),default='rep')
     for name in ('kernel-build','admission-build','native-image','plugin','bindings','lifter','build','out'):
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--compile-only',action='store_true',help='prepare only this family test object')
     args=argparse.Namespace(**{k:v.resolve() if isinstance(v,Path) else v
                               for k,v in vars(parser.parse_args()).items()})
     args.build.mkdir(parents=True,exist_ok=True);args.out.mkdir(parents=True,exist_ok=True)
-    store=args.family=='store'
+    store=args.family in ('store','stream')
+    streaming=args.family=='stream'
     commands=[]
 
     def command(name,argv):
@@ -99,6 +100,7 @@ def main():
     saved=(args.kernel_build/('kernel/ebpfos/.fault_stores.o.cmd' if store else 'kernel/ebpfos/.fault_rep.o.cmd')).read_text().splitlines()[0]
     flags=shlex.split(saved.split(':=',1)[1]);flags[flags.index('-o')+1]=str(args.build/'driver.bc')
     flags[-1]=str(ROOT/'experiments/p-inline-asm'/('fault_store_driver.c' if store else 'fault_rep_driver.c'))
+    if streaming:flags.insert(1,'-DSTREAMING_STORES')
     command('driver',flags)
     command('bind',['opt-18','-load-pass-plugin='+str(args.bindings),
         '-passes=ebpfos-koperation-bindings,verify',args.build/'driver.bc','-o',args.build/'bound.bc'])
@@ -145,14 +147,15 @@ char closure_license[] SEC("license")="GPL";
             args.build/(name+'-lifted.bc'),'-o',args.build/(name+'.o')])
         guest(name,args.admission_build/'arch/x86/boot/bzImage',args.build/(name+'.o'))
     if store:
-        for width,suffix,part in ((16,'w','w'),(32,'l','k'),(64,'q','q'),(8,'b','b')):
-            name='short-destination-'+str(width)
+        for width,suffix,part,null in (((32,'l','k',False),(64,'q','q',False),(64,'q','q',True)) if streaming else
+                                     ((16,'w','w',False),(32,'l','k',False),(64,'q','q',False),(8,'b','b',True))):
+            name=('null-' if null else 'short-')+'destination-'+str(width)
             source=fr'''#include <asm/asm.h>
 #define SEC(name) __attribute__((section(name),used))
 unsigned char destination[{width//8-1 if width!=8 else 1}] SEC(".data.destination")={{0}};
 SEC("syscall") int write_closure_driver(void *context) {{
- unsigned long value=1; void *target={'0' if width==8 else 'destination'};
- asm goto volatile("1:mov{suffix} %{part}1,%0\n" _ASM_EXTABLE_TYPE(1b,%l2,3)
+ unsigned long value=1; void *target={'0' if width==8 or null else 'destination'};
+ asm goto volatile("1:{'movnti' if streaming else 'mov'+suffix} %{part}1,%0\n" _ASM_EXTABLE_TYPE(1b,%l2,3)
  : "=m"(*((unsigned {'char' if width==8 else 'short' if width==16 else 'int' if width==32 else 'long'} *)target)) : "r"(value) : "memory" : failed);
  return 0;
 failed:return 0;
@@ -167,7 +170,7 @@ char closure_license[] SEC("license")="GPL";
             command(name+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
                 args.build/(name+'-lifted.bc'),'-o',args.build/(name+'.o')])
             guest(name,args.admission_build/'arch/x86/boot/bzImage',args.build/(name+'.o'))
-        for width,suffix,part in ((16,'w','w'),(32,'l','k'),(64,'q','q'),(8,'b','b')):
+        for width,suffix,part in (() if streaming else ((16,'w','w'),(32,'l','k'),(64,'q','q'),(8,'b','b'))):
             name='short-source-'+str(width)
             source=fr'''#include <asm/asm.h>
 #define SEC(name) __attribute__((section(name),used))
@@ -193,8 +196,8 @@ char closure_license[] SEC("license")="GPL";
             guest(name,args.admission_build/'arch/x86/boot/bzImage',args.build/(name+'.o'))
     differences=[(a,b) for a,b in zip(native,bpf) if a!=b]
     summary=dict(native_cases=len(native),bpf_cases=len(bpf),differences=len(differences),
-        scope='valid typed MOV sources/destinations; recovery untested' if store else 'valid typed sources/destinations; partial fault and MCE recovery untested',
-        controls='stock undersized/null source and destination rejection' if store else 'stock source and destination bounds rejection',image_admission_delta='unmeasured')
+        scope='MOVNTI32/64 + SFENCE, typed destinations; faults and concurrent ordering untested' if streaming else 'valid typed MOV sources/destinations; recovery untested' if store else 'valid typed sources/destinations; partial fault and MCE recovery untested',
+        controls='stock undersized/null destination rejection' if streaming else 'stock undersized/null source and destination rejection' if store else 'stock source and destination bounds rejection',image_admission_delta='unmeasured')
     (args.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     (args.out/'differences.json').write_text(json.dumps(differences,indent=2)+'\n')
     for name in ('driver.bc','file.bc','lifted.bc','closure.o'):shutil.copyfile(args.build/name,args.out/name)

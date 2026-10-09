@@ -27,6 +27,14 @@ static unsigned char bytes[32] SEC(".bss.bytes");
                    : "m"(*(type *)(bytes+offset)) : "memory" : failed); \
  result=carry; \
 } while (0)
+#define STREAM(type, part, kind) do { \
+ unsigned char carry; \
+ asm goto volatile("stc\n1:movnti %" part "2,%1\nsfence\n" \
+                   _ASM_EXTABLE_TYPE(1b, %l3, kind) \
+                   : "=@ccc"(carry), "=m"(*(type *)(bytes+8+offset)) \
+                   : "r"(value) : "memory" : failed); \
+ result=carry; \
+} while (0)
 SEC("syscall") int write_closure_driver(const struct request *request)
 {
  unsigned seed=request->seed&511,offset=seed&7;
@@ -34,6 +42,14 @@ SEC("syscall") int write_closure_driver(const struct request *request)
  unsigned long hash=0,sum=0;
  int result=0;
  for (unsigned i=0;i<32;i++) bytes[i]=(seed*17+i*29)^0xa5;
+#ifdef STREAMING_STORES
+ switch ((request->function&1)*2+(seed>>8)) {
+ case 0: STREAM(u32,"k",1);break;
+ case 1: STREAM(u64,"q",1);break;
+ case 2: STREAM(u32,"k",3);break;
+ case 3: STREAM(u64,"q",3);break;
+ }
+#else
  switch ((request->function&1)*4+(seed>>7)) {
  case 0: STORE(u8,"b","b",1);break;
  case 1: STORE(u16,"w","w",1);break;
@@ -44,6 +60,7 @@ SEC("syscall") int write_closure_driver(const struct request *request)
  case 6: STORE(u32,"l","k",3);break;
  case 7: STORE(u64,"q","q",3);break;
  }
+#endif
  goto finish;
 failed: result=-14;
 finish:

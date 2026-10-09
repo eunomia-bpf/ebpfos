@@ -25,6 +25,10 @@ struct FunctionInstruction {
   std::optional<SectionLocation> data;
 };
 
+inline unsigned streamingStoreWidth(StringRef opcode) {
+  return opcode=="MOVNTImr"?32:opcode=="MOVNTI_64mr"?64:0;
+}
+
 inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
     const object::ObjectFile &object,SectionLocation physical,uint64_t length,
     uint64_t logical,SectionLocation functionStart,uint64_t functionLength,
@@ -172,6 +176,8 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
            (width==16 && instruction->inst.getFlags()==decoder.operandSizePrefix)) &&
           record.data==3) scalarLoad=true;
     }
+    if (streamingStoreWidth(opcode) && instruction->inst.getFlags()==0 &&
+        (record.data==1 || record.data==3)) scalarStore=true;
     // These handlers preserve registers and flags. All other faulting
     // opcodes and handler data retain their explicit requirements.
     if (instruction==instructions.end() || instruction->recovery ||
@@ -636,12 +642,14 @@ public:
         if (item.recovery && !stringMove) {
           unsigned width=0;
           bool load=opcode.ends_with("rm");
+          unsigned streamingWidth=streamingStoreWidth(opcode);
           for (unsigned candidate:{8U,16U,32U,64U})
             if (opcode=="MOV"+std::to_string(candidate)+(load?"rm":"mr")) width=candidate;
+          if (streamingWidth) width=streamingWidth;
           if (!width || inst.getNumOperands()!=6 || !inst.getOperand(load?0:5).isReg())
             return fail("unsupported fault-MOV operands");
           unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-              std::string(load?"fault_mov":"fault_store")+std::to_string(width));
+              std::string(load?"fault_mov":streamingWidth?"fault_ntstore":"fault_store")+std::to_string(width));
           if (!descriptor) return fail("fault MOV requires its image descriptor");
           Value *address=memoryAddress(inst,load?1:0,width/8,!load);
           Value *value=load?builder.getIntN(width,0):read(inst.getOperand(5).getReg());
@@ -890,11 +898,12 @@ public:
           // registers, arithmetic flags and memory bytes are preserved.
           continue;
         }
-        if (opcode=="LFENCE") {
+        if (opcode=="LFENCE" || opcode=="SFENCE") {
           if (inst.getNumOperands() || inst.getFlags()) return fail("invalid fence instruction");
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),"lfence");
-          if (!descriptor) return fail("missing KOperation descriptor: LFENCE");
-          koperation_data::emitKoperation(builder,descriptor,descriptor,{},64);
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
+              opcode=="LFENCE"?"lfence":"sfence");
+          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
+          koperation_data::emitKoperation(builder,descriptor,descriptor,{},64,true);
           // Native return-register bookkeeping is internal to the KOperation
           // ABI. The source instruction changes no register or flag value.
           continue;

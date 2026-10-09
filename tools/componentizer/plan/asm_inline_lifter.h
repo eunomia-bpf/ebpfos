@@ -104,7 +104,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
         return fail("string memory instruction requires side effects and a proved clear direction flag");
       continue; // Shared emitter validates the address/REP operands and state.
     }
-    if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID" || opcode=="LFENCE" ||
+    if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID" || opcode=="LFENCE" || opcode=="SFENCE" ||
         opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB" ||
         opcode=="PREFETCHT0" || opcode=="PREFETCHW") {
       if (opcode!="CPUID" && !assembly->hasSideEffects())
@@ -116,7 +116,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
         return fail("C call requires side effects and a proved clear direction flag");
       continue; // Shared emitter checks relocation, prototype and live state.
     }
-    bool scalarStore=false;
+    bool scalarStore=streamingStoreWidth(opcode)!=0;
     for (unsigned bits:{8U,16U,32U,64U}) {
       std::string width=std::to_string(bits);
       scalarStore|=opcode=="MOV"+width+"mr" || opcode=="MOV"+width+"mi" ||
