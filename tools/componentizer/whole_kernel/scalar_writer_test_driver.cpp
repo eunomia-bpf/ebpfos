@@ -20,6 +20,7 @@
 #include "../idioms/numeric_pointer_reads.h"
 #include "../idioms/pointer_exchange_values.h"
 #include "../idioms/user_address_values.h"
+#include "../idioms/incoming_address_copies.h"
 #include "../idioms/literal_pointer_storage.h"
 #include "../idioms/writable_byte_arguments.h"
 #include "fixed_writer_addresses.h"
@@ -390,7 +391,8 @@ static std::optional<WriterView> writerView(Argument &argument) {
           if(sourceArgument==&argument && dest->root!=&argument) {
             // The other object's view observes this complete-slot copy. This
             // input supplies only its address, never borrowed native storage.
-            if(!ebpfos::argumentPointerRepresentation(*sourceValue))return std::nullopt;
+            if(!ebpfos::argumentPointerRepresentation(*sourceValue) &&
+                !ebpfos::incomingAddressCopyArgument(*sourceArgument))return std::nullopt;
             continue;
           }
           if(dest->root!=&argument)return std::nullopt;
@@ -399,7 +401,8 @@ static std::optional<WriterView> writerView(Argument &argument) {
             auto *pointer=dyn_cast_or_null<DIDerivedType>(ebpfos::mutableStorageType(
                 ebpfos::scalarArgumentSource(*sourceArgument)));
             auto *pointee=pointer ? pointer->getBaseType() : nullptr;
-            if(!ebpfos::argumentPointerRepresentation(*sourceValue) || !pointee ||
+            if((!ebpfos::argumentPointerRepresentation(*sourceValue) &&
+                !ebpfos::incomingAddressCopyArgument(*sourceArgument)) || !pointee ||
                 !pointee->getSizeInBits() || pointee->getSizeInBits()%8)return std::nullopt;
             sourceBytes=pointee->getSizeInBits()/8;
           }

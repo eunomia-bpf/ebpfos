@@ -8,6 +8,7 @@
 #include "pointer_exchange_values.h"
 #include "user_address_values.h"
 #include "read_loads.h"
+#include "checked_read_body.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/Transforms/Utils/LowerMemIntrinsics.h"
@@ -49,52 +50,6 @@ inline bool unusedAddressArgument(llvm::Argument &argument) {
 // Close the complete local address graph. The only forwarding permitted is
 // an ordinary reader emitted by this compiler, whose body is verified too.
 // Atomic reads, writes, pointer loads, returns and unknown calls stay excluded.
-inline bool checkedReadBody(llvm::Function &function) {
-  using namespace llvm;
-  if (function.isDeclaration() || function.isInterposable() || function.arg_size() != 1 ||
-      function.size() != 1 || !function.getReturnType()->isIntegerTy(64) ||
-      !function.getArg(0)->getType()->isPointerTy() ||
-      function.getArg(0)->getType()->getPointerAddressSpace()) return false;
-  auto *scope = function.getSubprogram(); bool untrusted = false;
-  if (!scope) return false;
-  for (DINode *node : scope->getRetainedNodes()) {
-    auto *variable = dyn_cast<DILocalVariable>(node);
-    if (!variable || variable->getScope() != scope || variable->getArg() != 1) continue;
-    auto *annotations = variable->getAnnotations().get();
-    if (!annotations) continue;
-    for (const MDOperand &entry : annotations->operands()) {
-      auto *tag = dyn_cast_or_null<MDNode>(entry.get());
-      if (!tag || tag->getNumOperands() != 2) return false;
-      auto *kind = dyn_cast<MDString>(tag->getOperand(0));
-      auto *value = dyn_cast<MDString>(tag->getOperand(1));
-      if (!kind || !value || kind->getString() != "btf_decl_tag" ||
-          value->getString() != "arg:untrusted") return false;
-      untrusted = true;
-    }
-  }
-  if (!untrusted) return false;
-  LoadInst *read = nullptr; Value *result = nullptr;
-  for (Instruction &instruction : instructions(function)) {
-    if (isa<DbgVariableIntrinsic>(instruction)) continue;
-    if (auto *load = dyn_cast<LoadInst>(&instruction)) {
-      auto *type = load->getType();
-      if (read || load->getPointerOperand() != function.getArg(0) || load->isAtomic() ||
-          (!type->isIntegerTy(8) && !type->isIntegerTy(16) &&
-           !type->isIntegerTy(32) && !type->isIntegerTy(64))) return false;
-      read = load; result = read; continue;
-    }
-    if (auto *extend = dyn_cast<ZExtInst>(&instruction)) {
-      if (!read || extend->getOperand(0) != read || !extend->getType()->isIntegerTy(64)) return false;
-      result = extend; continue;
-    }
-    if (auto *ret = dyn_cast<ReturnInst>(&instruction)) {
-      if (!read || ret->getReturnValue() != result) return false;
-      continue;
-    }
-    return false;
-  }
-  return read != nullptr;
-}
 
 inline bool readAddressArgument(llvm::Argument &argument,
                                 llvm::SmallPtrSetImpl<llvm::LoadInst *> &reads,

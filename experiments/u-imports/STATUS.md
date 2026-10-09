@@ -2,6 +2,7 @@
 
 | Rule / step | Whole-image output | Newly admitted | Differential test |
 | --- | --- | --- | --- |
+| Closed incoming addresses may be saved in full unowned slots when every sibling use is a scalar read, NULL equality or numeric observation; output requires its complete writable source extent | **155 available rows of 157** latest WK writer failures paired: **152 → 152 compiled / 10 → 12 admitted**, no losses; **304 complete load records** | `btf_field_iter_init`, `acpi_tb_init_table_descriptor`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged `btf_field_iter_init`, **4,096 pairs / 16 observed views across four windows plus return / zero differences**; private saved-address identity; exact object canonical stock-admitted; 47-byte output rejected against 48 bytes |
 | Exact user-domain address copies lower to full integer stores and address-word packets; logical tags retained | All **168** WK writer failures paired: **165 → 165 compiled / 21 → 22 admitted**, no losses; **330 complete stock load records** | Core verifier `bpf_vlog_init`: **0 → 1**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged native body, **4,096 pairs / three written fields and return / zero mismatches**; **119 address words, 64 NULL cases**, both return values; exact object canonical stock-admitted; 1,063-byte output rejected against 1,064 bytes |
 | Full unowned pointer XCHG lowers to integer XCHG; closed address-bit inputs use caller-owned packets, including short signatures; ordering retained | All **168** latest WK writer failures paired: **165 → 165 compiled / 20 → 21 admitted**, no losses; **330 complete stock load records** | Core locking `rt_mutex_init_proxy_locked`: **0 → 1**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged native body, **4,096 pairs / four original views plus tag bits / zero mismatches**, **1,984 NULL / 2,112 private-object inputs**; exact object canonical stock-admitted; 31-byte caller rejected against 32 bytes |
 | Bounded arrays of complete unowned pointer-representation slots retain original indexed reads and stores; every reachable slot is checked | All **168** latest WK writer failures paired: **165 → 165 compiled / 18 → 20 admitted**, no losses; **330 complete stock load records** | Core RCU `rcu_segcblist_advance` and `rcu_segcblist_accelerate`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged native accelerator, **4,096 pairs / 10 original views / three windows / zero mismatches**, including **4,010 write cases**; exact object canonical stock-admitted; 119-byte caller rejected against 120 bytes |
@@ -665,3 +666,13 @@
   I/O or pointee authority is claimed. Latest complete WK is **13,585 compiled /
   2,600 admitted / 2,415 closure-complete** and predates this rule; active
   `wk-20261009T091650Z` supplies the next full-run measurement.
+
+- Incoming read-copy raw: `results/u-writer-next5-20261009.tar.gz`; summary:
+  `results/u-writer-next5-20261009/summary.json`. Three closed copies / 12
+  exclusions; all 155 final isolated units reproduce the measured output.
+  Native LLVM body diff is zero; exact object `406e5d869244…`. Output bounds
+  remain stock checks, and saved bits acquire no ownership or writable
+  pointee. Two latest writer units were unavailable in the retained archive
+  (`bpf_live_stack_query_init`, `states_equal`); neither is counted.
+  Active `wk-20261009T091650Z` predates this rule; its admission and closure
+  counts are still pending. The next compiler snapshot supplies acceptance.

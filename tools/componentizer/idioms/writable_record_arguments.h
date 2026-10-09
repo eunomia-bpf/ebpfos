@@ -12,6 +12,7 @@
 #include "record_representation_transfers.h"
 #include "required_writer_declarations.h"
 #include "user_address_values.h"
+#include "incoming_address_copies.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -329,7 +330,9 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
           writerPointerSlots(range,value,bytes.getFixedValue(),layout,pointerSpan) &&
           (loadedPointerRepresentation(*store->getValueOperand()) ||
            checkedReadAddressRepresentation(*store->getValueOperand()) ||
-           argumentPointerRepresentation(*store->getValueOperand()));
+           argumentPointerRepresentation(*store->getValueOperand()) ||
+           (isa<Argument>(store->getValueOperand()) && incomingAddressCopyArgument(
+               *cast<Argument>(store->getValueOperand()))));
       // Compare a complete unowned address slot as integer bits only when
       // every use stays numeric. Reconstructing/dereferencing an address,
       // unknown calls and escapes establish no writer contract. Caller
