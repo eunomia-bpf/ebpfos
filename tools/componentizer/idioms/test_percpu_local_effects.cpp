@@ -6,7 +6,16 @@
 using namespace llvm;
 int main() {
   unsigned checks=0;
-  auto expect=[&](bool value){++checks;if(!value)std::abort();};
+  auto expect=[&](bool value,unsigned line=__builtin_LINE()) {
+    ++checks;
+    if(!value) { std::fprintf(stderr,"GS_LOCAL_FAILURE line=%u check=%u\n",line,checks); std::abort(); }
+  };
+  auto footprint=[&](CallBase &operation,unsigned bits) {
+    auto memory=ebpfos::koperationMemoryAccess(operation,operation.getArgOperandUse(0));
+    expect(memory && memory->writes && memory->bytes==bits/8);
+    for(unsigned i=1;i<operation.arg_size();++i)
+      expect(!ebpfos::koperationMemoryAccess(operation,operation.getArgOperandUse(i)));
+  };
   for(unsigned bits:{32u,64u})for(unsigned form=0;form<21;++form) {
     LLVMContext context;Module module("GS local arithmetic",context);
     module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
@@ -66,7 +75,9 @@ int main() {
     for(auto &block:*function)for(auto &instruction:block) {
       loads+=isa<LoadInst>(instruction);stores+=isa<StoreInst>(instruction);
       atomics+=isa<AtomicRMWInst>(instruction)||isa<AtomicCmpXchgInst>(instruction);
-      if(auto *next=dyn_cast<CallBase>(&instruction))operations+=bool(next->getMetadata("ebpfos.koperation.func"));
+      if(auto *next=dyn_cast<CallBase>(&instruction))if(next->getMetadata("ebpfos.koperation.func")) {
+        ++operations;footprint(*next,bits);
+      }
     }
     expect(loads==(form==14) && !stores && !atomics);
     expect(operations==unsigned(changed));
@@ -113,14 +124,17 @@ int main() {
     if (form == 9) { IRBuilder<> ordinary(call); ordinary.CreateLoad(integer, source); }
     x86_effects::analyzeCpuStorage(module);
     bool changed = asm_lifter::liftXadd(call, assembly);
-    expect(changed == (form == 0 || form == 1 || form == 7 || form == 10));
+    // The XADD descriptor retains the unlocked x86 instruction's unaligned
+    // access; it does not claim alignment for a BPF atomic IR operation.
+    expect(changed == (form == 0 || form == 1 || form == 3 || form == 7 || form == 10 || form == 11));
     unsigned operations = 0, atomics = 0;
     for (auto &block : *function) for (auto &instruction : block) {
       atomics += isa<AtomicRMWInst>(instruction);
-      if (auto *next = dyn_cast<CallBase>(&instruction))
-        operations += bool(next->getMetadata("ebpfos.koperation.func"));
+      if (auto *next = dyn_cast<CallBase>(&instruction))if(next->getMetadata("ebpfos.koperation.func")) {
+        ++operations;footprint(*next,bits);
+      }
     }
-    expect(operations == unsigned(form == 0 || form == 7 || form == 10));
+    expect(operations == unsigned(form == 0 || form == 3 || form == 7 || form == 10 || form == 11));
     expect(atomics == unsigned(form == 1));
     expect(!verifyModule(module, &errs()));
   }
@@ -179,14 +193,15 @@ int main() {
     if (form == 11) module.setModuleInlineAsm(".set alias, counter\n");
     x86_effects::analyzeCpuStorage(module);
     bool changed = asm_lifter::liftCmpxchg(call, assembly);
-    expect(changed == (form == 0 || form == 1 || form == 7 || form == 10 || form >= 12));
+    expect(changed == (form == 0 || form == 1 || form == 3 || form == 7 || form == 10 || form >= 12));
     unsigned operations = 0, atomics = 0;
     for (auto &block : *function) for (auto &instruction : block) {
       atomics += isa<AtomicCmpXchgInst>(instruction);
-      if (auto *next = dyn_cast<CallBase>(&instruction))
-        operations += bool(next->getMetadata("ebpfos.koperation.func"));
+      if (auto *next = dyn_cast<CallBase>(&instruction))if(next->getMetadata("ebpfos.koperation.func")) {
+        ++operations;footprint(*next,bits);
+      }
     }
-    expect(operations == unsigned(form == 0 || form == 7 || form == 10 || form >= 12));
+    expect(operations == unsigned(form == 0 || form == 3 || form == 7 || form == 10 || form >= 12));
     expect(atomics == unsigned(form == 1));
     expect(!verifyModule(module, &errs()));
   }
