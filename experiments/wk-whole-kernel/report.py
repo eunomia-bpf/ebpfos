@@ -192,7 +192,7 @@ def compiler_cause(row, text):
     if 'Cannot select' in text:
         return stage+': unsupported LLVM opcode', 'Cannot select'
     diagnostic = next((line.strip() for line in text.splitlines()
-                       if re.search(r'LLVM ERROR:|error:|BATCH_TIMEOUT', line)), text.strip())
+                       if re.search(r'(?:^|\s)(?:LLVM ERROR:|error:)|BATCH_TIMEOUT', line)), text.strip())
     if 'stack limit is exceeded' in diagnostic:
         return stage+': BPF stack limit exceeded', 'BPF stack limit exceeded'
     if 'pass by value not supported' in diagnostic:

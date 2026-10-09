@@ -309,13 +309,24 @@ processed 12 insns (limit 1000000)
         self.assertEqual(normalized,'assembly: Linux exception recovery (MOV64rm, type 3)')
         self.assertEqual(owner(normalized,[]),'P')
 
+    def test_function_error_suffix_is_context_not_a_compiler_diagnostic(self):
+        row = dict(compiled=False, compiler_stage='types')
+        fatal = 'LLVM ERROR: unresolved indirect call target set before BPF code generation'
+        for name, signature in [('acpi_ds_method_error', 'i32 (i32, i32, i16, i32, ptr)'),
+                                ('handle_zstd_error', 'void (ptr)')]:
+            text = f'unresolved indirect call in {name}: {signature} missing_btf_prototype no_function_targets line=213\n{fatal}\n'
+            normalized, diagnostic = compiler_cause(row, text)
+            self.assertEqual(normalized, 'types: '+fatal)
+            self.assertEqual(diagnostic, fatal)
+            self.assertEqual(owner(normalized, []), 'SC')
+
     def test_assembly_pool_and_opcode_owner(self):
         row = dict(compiled=False,compiler_stage='codegen')
         for text in ["error: invalid register/token name", "error: constraint '{@cce}'",
                      "error: couldn't allocate output register for constraint '{ax}'"]:
             normalized, _ = compiler_cause(row,text)
             self.assertEqual(normalized,'codegen: x86 inline assembly reached BPF backend')
-            self.assertEqual(owner(normalized,[]),'P')
+        self.assertEqual(owner(normalized,[]),'P')
         normalized, _ = compiler_cause(row,'LLVM ERROR: unimplemented opcode')
         self.assertEqual(normalized,'codegen: unimplemented opcode')
         self.assertEqual(owner(normalized,[]),'U')
