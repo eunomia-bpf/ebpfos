@@ -922,7 +922,58 @@ int main(int argc,char **argv) {
      privateEffects.nonCodeSpan(publicHelper->getArg(0),8) ||
      privateEffects.nonCodeSpan(takenHelper->getArg(0),8) ||
      privateEffects.nonCodeSpan(recursiveHelper->getArg(0),8))return 1;
+  // Native bitfields can share one physical integer element. Their bit
+  // intervals must fit it without overlapping each other or a code slot;
+  // equal byte size and an unrelated pointer/byte-array layout prove nothing.
+  int flagWord=btf__add_int(types.data,"native_storage_flags",4,0);
+  int bitRecord=btf__add_struct(types.data,"native_bitfield_callbacks",16);
+  if(flagWord<0 || bitRecord<0 ||
+     btf__add_field(types.data,"low",flagWord,0,3)<0 ||
+     btf__add_field(types.data,"high",flagWord,3,5)<0 ||
+     btf__add_field(types.data,"rest",flagWord,8,24)<0 ||
+     btf__add_field(types.data,"run",code,64,0)<0)return 2;
+  int overlapBits=btf__add_struct(types.data,"overlapping_native_bits",16);
+  if(overlapBits<0 || btf__add_field(types.data,"first",flagWord,0,3)<0 ||
+     btf__add_field(types.data,"second",flagWord,2,5)<0 ||
+     btf__add_field(types.data,"run",code,64,0)<0)return 2;
+  int overlapCallback=btf__add_struct(types.data,"native_bits_over_code",16);
+  if(overlapCallback<0 || btf__add_field(types.data,"run",code,0,0)<0 ||
+     btf__add_field(types.data,"bits",flagWord,0,3)<0)return 2;
+  int bitArray=btf__add_array(types.data,word,bitRecord,2);
+  auto *bitLayout=StructType::get(builder.getInt32Ty(),target->getType());
+  auto *shortBits=StructType::get(builder.getInt16Ty(),target->getType());
+  auto *pointerBits=StructType::get(target->getType(),target->getType());
+  auto *byteBits=StructType::get(ArrayType::get(builder.getInt8Ty(),4),target->getType());
+  auto *bitTemplate=new GlobalVariable(*module,bitLayout,false,GlobalValue::InternalLinkage,
+    ConstantAggregateZero::get(bitLayout),"current_cpu_bitfield_template");
+  bitTemplate->setSection(".data..percpu");
+  if(bitArray<0 || btf__add_var(types.data,bitTemplate->getName().str().c_str(),
+       BTF_VAR_STATIC,bitRecord)<0)return 2;
+  uint32_t bitRawSize=0;auto *bitRaw=btf__raw_data(types.data,&bitRawSize);if(!bitRaw)return 2;
+  auto bitPath=std::string(argv[2])+".bitfield-storage.btf";
+  raw_fd_ostream bitOutput(bitPath,error);if(error)return 2;
+  bitOutput.write(static_cast<const char *>(bitRaw),bitRawSize);bitOutput.close();
+  ImageTypes bitTypes(bitPath.c_str(),module->getDataLayout());
+  if(!matchesStorage(bitTypes,bitLayout,bitRecord) ||
+     !matchesStorage(bitTypes,ArrayType::get(bitLayout,2),bitArray) ||
+     matchesStorage(bitTypes,shortBits,bitRecord) ||
+     matchesStorage(bitTypes,pointerBits,bitRecord) ||
+     matchesStorage(bitTypes,byteBits,bitRecord) ||
+     matchesStorage(bitTypes,bitLayout,overlapBits) ||
+     matchesStorage(bitTypes,bitLayout,overlapCallback)) {
+    errs()<<"native bitfield storage controls failed\n";return 1;
+  }
+  auto *bitCpu=rebase(bitTemplate,currentOffset);
+  auto *bitCode=machineReads.CreateConstGEP1_64(builder.getInt8Ty(),bitCpu,8);
+  Analysis bitSource(*module,bitPath.c_str(),false);IndirectAnalysis bitEffects(bitSource);
+  if(bitSource.objectType(bitCpu)!=unsigned(bitRecord) ||
+     !bitEffects.nonCodeSpan(bitCpu,8) || bitEffects.nonCodeSpan(bitCpu,9) ||
+     bitEffects.nonCodeSpan(bitCpu,17) || bitEffects.nonCodeSpan(bitCpu,1,-1) ||
+     !bitEffects.residence(bitCode).first || bitEffects.nonCodeSpan(bitCode,8)) {
+    errs()<<"native bitfield current CPU span controls failed\n";return 1;
+  }
   if(verifyModule(*module,&errs()))return 1;
+  outs()<<"Complete native bitfield storage retains per-CPU data/callback spans; overlapping bits/code, narrow integers and pointer/byte-array replacements refused: pass\n";
   outs()<<"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass\n";
   outs()<<"Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass\n";
   outs()<<"Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass\n";

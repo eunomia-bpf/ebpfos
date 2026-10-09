@@ -43,13 +43,39 @@ static bool matchesStorage(ImageTypes &types, Type *value, unsigned id) {
     return false;
   }
   SmallVector<bool,16> occupied(record->getNumElements(),false);
+  SmallVector<bool,16> bitStorage(record->getNumElements(),false);
   SmallVector<std::pair<uint64_t,uint64_t>,16> spans;
+  SmallVector<std::pair<uint64_t,uint64_t>,16> bitSpans;
   for (unsigned i=0;i<btf_vlen(native);++i) {
-    if (btf_member_bitfield_size(native,i) || btf_member_bit_offset(native,i)%8)return false;
+    uint64_t bit=btf_member_bit_offset(native,i),width=btf_member_bitfield_size(native,i);
+    if (width) {
+      auto *leaf=types.image.type(types.image.strip(btf_members(native)[i].type));
+      if (!leaf || (!btf_is_int(leaf) && !btf_is_enum(leaf) && !btf_is_enum64(leaf)) ||
+          width>uint64_t(leaf->size)*8 || bit>uint64_t(bytes)*8 ||
+          width>uint64_t(bytes)*8-bit)return false;
+      // Clang coalesces adjacent native bitfields into an integer storage
+      // element. Check their actual bit intervals, never a pointer/byte
+      // array or a same-sized record in place of that element.
+      for (auto span:bitSpans)if (bit<span.second && span.first<bit+width)return false;
+      bool found=false;
+      for (unsigned j=0;j<record->getNumElements();++j) {
+        auto *integer=dyn_cast<IntegerType>(record->getElementType(j));
+        uint64_t start=layout->getElementOffset(j)*8;
+        if (!integer || (occupied[j] && !bitStorage[j]) || bit<start ||
+            bit-start>integer->getBitWidth() || width>integer->getBitWidth()-(bit-start))continue;
+        occupied[j]=bitStorage[j]=true;found=true;break;
+      }
+      if (!found)return false;
+      bitSpans.push_back({bit,bit+width});
+      spans.push_back({bit/8,(bit+width+7)/8});
+      continue;
+    }
+    if (bit%8)return false;
     uint64_t offset=btf_member_bit_offset(native,i)/8;
     unsigned member=btf_members(native)[i].type;
     int64_t size=btf__resolve_size(types.image.data,member);
-    if (size<0)return false;
+    if (size<0 || offset>uint64_t(bytes) || uint64_t(size)>uint64_t(bytes)-offset)return false;
+    for (auto span:bitSpans)if (offset*8<span.second && span.first<(offset+uint64_t(size))*8)return false;
     bool found=false;
     for (unsigned j=0;j<record->getNumElements();++j)
       if (!occupied[j] && layout->getElementOffset(j)==offset &&

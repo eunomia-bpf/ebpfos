@@ -28,10 +28,10 @@ its unknown update destinations remain open. Core callback sets include five
 scheduling targets in `balance_callback.func` and 69 targets in
 `callback_head.func`; neither set closes yet.
 
-Raw: `results/sc-machine-flag-effects-20261008.tar.gz:priority/`: `summary.json`,
+Raw: `results/sc-bitfield-storage-20261009.tar.gz:priority/`: `summary.json`,
 `ranked-bindings.json`, `ranked-bindings.tsv`, C++ report projections,
 `projection-inputs.json`, `project.py`, `rank-calls.py`, `report.log`.
-M2's SCC tool passes **73,710** independent root membership checks;
+M2's SCC tool passes **77,310** independent root membership checks;
 337 static binding owner sets come from actual WK graph edges.
 Graph: `results/wk-20261008T191144Z/functions.tsv.gz`;
 CORE membership: `results/m2-core-wk-191144-20261008.tar.gz`.
