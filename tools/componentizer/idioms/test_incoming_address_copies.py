@@ -55,6 +55,10 @@ def main():
  result=run('check',[a.out/'check',a.out/'source.bc']);rows={n:(int(i),int(w)) for n,i,w in (s.split() for s in result.splitlines())}
  positive=['copy','volatile_read','nullable','bounded_view','const_view','nullable_view'];negative=['write_input','atomic_read','atomic_store','unknown_call','escape','owned_slot','const_slot','rcu_slot','rcu_input','owned_input','partial','unbounded','one_past','before_object','variable_view','opaque_dereference','owned_pointer_read','atomic_pointer_read','derived_escape','const_source_write','const_owned_pointer_read']
  for n in positive:assert rows[n]==(1,1),(n,rows[n])
- for n in negative:assert rows[n]==(0,0),(n,rows[n])
+ for n in negative:
+  # A mutable input may now participate in the separately closed multi-record
+  # writer proof. It remains excluded from the read-only address-copy proof.
+  expected=(0,1) if n=='write_input' else (0,0)
+  assert rows[n]==expected,(n,rows[n])
  summary=dict(closed_copies=len(positive),excluded=len(negative),stock_admission_claim=False,kvm_execution_claim=False);(a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(summary)
 if __name__=='__main__':main()

@@ -13,6 +13,7 @@
 #include "required_writer_declarations.h"
 #include "user_address_values.h"
 #include "incoming_address_copies.h"
+#include "mutable_address_copies.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -274,10 +275,11 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         pending.push_back({formal,range});continue;
       }
       if(auto *store=dyn_cast<StoreInst>(user)) {
-        // Store a link only inside the same source-sized record. Preserve the
-        // pointer store; neither its bits nor a later load gain pointee or
-        // reference authority. External pointers, other arguments, padding,
-        // one-past targets and atomic pointer stores do not establish this ABI.
+        if(store->getValueOperand()==value && mutableAddressCopy(*value))continue;
+        // Otherwise prove a link inside the same source-sized record. Preserve
+        // the pointer store; neither its bits nor a later load gain pointee
+        // or reference authority. Unproved external addresses, padding,
+        // one-past targets and atomic pointer stores establish no writer ABI.
         if(!store->isAtomic() && store->getValueOperand()->getType()->isPointerTy() &&
             !store->getValueOperand()->getType()->getPointerAddressSpace() &&
             !store->getPointerOperand()->getType()->getPointerAddressSpace()) {
@@ -337,7 +339,8 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
           (loadedPointerRepresentation(*store->getValueOperand()) ||
            checkedReadAddressRepresentation(*store->getValueOperand()) ||
            argumentPointerRepresentation(*store->getValueOperand()) ||
-           incomingAddressCopyValue(*store->getValueOperand()));
+           incomingAddressCopyValue(*store->getValueOperand()) ||
+           mutableAddressCopy(*store->getValueOperand()));
       // Compare a complete unowned address slot as integer bits only when
       // every use stays numeric. Reconstructing/dereferencing an address,
       // unknown calls and escapes establish no writer contract. Caller

@@ -19,6 +19,11 @@ void arbitrary_then_link(struct record *p,word n) { *(volatile word *)&p->head=n
 void arbitrary_zero_link(struct record *p,word n) { *(volatile word *)&p->head=n;p->head=0;if(n)p->head=&p->tail; }
 void link_then_arbitrary(struct record *p,word n) { p->head=&p->tail;*(volatile word *)&p->head=n; }
 void differing_targets(struct record *p,unsigned n) { p->head=&p->head;if(n)p->head=&p->tail; }
+void straight_targets(struct record *p) { p->head=&p->head;p->head=&p->tail; }
+void straight_restore(struct record *p) {p->head=&p->head;p->head=&p->tail;p->head=&p->head;}
+void dynamic_targets(struct record *p,unsigned n) {p->head=&p->head;*(void *volatile *)((char *)p+(n&1)*8)=&p->tail;}
+void dynamic_restore(struct record *p,unsigned n) {p->head=&p->head;p->head=&p->tail;*(void *volatile *)((char *)p+(n&1)*8)=&p->head;}
+void cross_record(struct record *p,struct record *q) {p->head=&p->tail;p->head=&q->tail;q->head=&p->tail;p->tail=17;q->tail=19;}
 void partial_then_link(struct record *p,unsigned n) { *(volatile unsigned *)&p->head=n;p->head=&p->tail; }
 struct configuration { word wide;unsigned char bytes[3];_Bool bit; };
 extern struct configuration config;
@@ -35,8 +40,8 @@ def main():
         (a.out/(label+'.log')).write_text(r.stdout+r.stderr);return r
     (a.out/'source.c').write_text(SOURCE)
     run('source',['clang-18','-O1','-g','-fno-delete-null-pointer-checks','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc']).check_returncode()
-    accepted=('clear_then_link','link_then_clear','conditional_link','conditional_only','atomic_rmw','atomic_exchange')
-    excluded=('arbitrary_then_link','arbitrary_zero_link','link_then_arbitrary','differing_targets','partial_then_link')
+    accepted=('clear_then_link','link_then_clear','conditional_link','conditional_only','atomic_rmw','atomic_exchange','straight_targets','straight_restore','cross_record')
+    excluded=('arbitrary_then_link','arbitrary_zero_link','link_then_arbitrary','differing_targets','partial_then_link','dynamic_targets','dynamic_restore')
     for entry in accepted+excluded:
         r=run(entry,[a.driver.resolve(),'--input',a.out/'source.bc','--entry',entry,'--memory-input','--out',a.out/(entry+'.bc')])
         if entry in excluded:
@@ -58,6 +63,14 @@ def main():
     for value in (0,1,17,0xffffffffffffffff):
         data=request(0,value,0xdeadbeef,0,0,0)
         assert driver(data)==0 and data[5]==0,value
+    for name,expected in [('straight_targets',(1,)),('straight_restore',(1,)),('cross_record',(1,17,1,19))]:
+        run(name+'-native',[a.driver.resolve(),'--input',a.out/'source.bc','--entry',name,
+            '--memory-input','--native','--out',a.out/(name+'-native.bc')]).check_returncode()
+        run(name+'-object',['clang-18','-shared','-fPIC',a.out/(name+'-native.bc'),'-o',a.out/(name+'.so')]).check_returncode()
+        linked=ctypes.CDLL(str((a.out/(name+'.so')).resolve())).__v_scalar_driver
+        linked.argtypes=[ctypes.POINTER(ctypes.c_uint64)];linked.restype=ctypes.c_uint32
+        data=request(0,29,41,53,67,0)
+        assert linked(data)==0 and tuple(data[:len(expected)])==expected,(name,list(data))
     for name in ('atomic_rmw','atomic_exchange'):
         run(name+'-native',[a.driver.resolve(),'--input',a.out/'source.bc','--entry',name,
             '--memory-input','--native','--out',a.out/(name+'-native.bc')]).check_returncode()
@@ -98,7 +111,8 @@ def main():
     boolean.argtypes=[ctypes.POINTER(ctypes.c_uint64)];boolean.restype=ctypes.c_uint32
     for value in (0,1,2,17,0xffffffff,0xffffffffffffffff):
         data=request(0,value,29,41,53,0)
-        assert boolean(data)==0 and tuple(data[:2])==(value%2,11 if value%2 else 17),value
+        bit=(value>>1)%2
+        assert boolean(data)==0 and tuple(data[:2])==(bit,11 if bit else 17),value
     for source,name in [('source','bool-original'),('bool','bool-cloned')]:
         run(name,['llvm-extract-18','--func=bool_copy',a.out/(source+'.bc'),'-o',a.out/(name+'.bc')]).check_returncode()
     run('bool-unchanged',['llvm-diff-18',a.out/'bool-original.bc',a.out/'bool-cloned.bc']).check_returncode()
@@ -115,7 +129,8 @@ def main():
         rotated.argtypes=[ctypes.POINTER(ctypes.c_uint64)];rotated.restype=ctypes.c_uint32
         for value in (0,1,2,17,0xffffffff,0xffffffffffffffff):
             data=request(value,1,29,41,53,0)
-            assert rotated(data)==0 and tuple(data[:2])==(value%2,11 if value%2 else 17),value
+            bit=(value>>1)%2
+            assert rotated(data)==0 and tuple(data[:2])==(bit,11 if bit else 17),value
         run(name+'-extract',['llvm-extract-18','--func=bool_copy',a.out/(name+'.bc'),'-o',a.out/(name+'-body.bc')]).check_returncode()
         run(name+'-unchanged',['llvm-diff-18',a.out/'bool-original.bc',a.out/(name+'-body.bc')]).check_returncode()
     # An explicit native configuration input preserves the source asm while
@@ -150,5 +165,6 @@ def main():
         selected_windows=3,selected_fields=11,view_extent_rejections=1,
         private_scalar_configuration_checks=1,private_configuration_exclusions=3,
         atomic_slot_host_checks=128,kvm_execution_claim=False)
+    summary['fixed_address_identity_host_checks']=3
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

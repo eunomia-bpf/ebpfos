@@ -23,6 +23,7 @@
 #include "../idioms/incoming_address_copies.h"
 #include "../idioms/literal_pointer_storage.h"
 #include "../idioms/writable_byte_arguments.h"
+#include "../idioms/writable_source_record_arguments.h"
 #include "fixed_writer_addresses.h"
 #include <optional>
 using namespace llvm;
@@ -49,7 +50,8 @@ struct WriterField {int64_t offset;IntegerType *type;std::optional<int64_t> self
   std::optional<unsigned> targetArgument=std::nullopt;
   std::optional<ConstantRange> inputRange=std::nullopt;
   bool pointerBits=false, pointerLeaf=false; uint64_t tagMask=0;
-  bool literalPointerBits=false;};
+  bool literalPointerBits=false;
+  StoreInst *addressStore=nullptr;};
 // Diagnostic relocation domain for incoming addresses with low tag bits.
 // Private argument objects are aligned to eight bytes. Retain both identity
 // and every tag bit in separate observations; unexpected words stay visible.
@@ -272,7 +274,28 @@ static std::optional<WriterView> writerView(Argument &argument) {
         old.inputRange=old.inputRange ? old.inputRange->intersectWith(*field.inputRange) : field.inputRange;
         if(old.inputRange->isEmptySet())return false;
       }
-      if(old.selfTarget==field.selfTarget && old.targetArgument==field.targetArgument) {old.zeroWrite&=field.zeroWrite;return true;}
+      if(old.selfTarget==field.selfTarget && old.targetArgument==field.targetArgument) {
+        old.zeroWrite&=field.zeroWrite;
+        if(old.selfTarget && (!old.addressStore || !field.addressStore))old.addressStore=nullptr;
+        if(old.addressStore && field.addressStore) {
+          if(old.addressStore->getParent()!=field.addressStore->getParent())old.addressStore=nullptr;
+          else if(old.addressStore->comesBefore(field.addressStore))old.addressStore=field.addressStore;
+        }
+        return true;
+      }
+      // A straight-line constructor may initialize a self link and then
+      // replace it with another private object's fixed address. Observe the
+      // last original store, independently of the order of LLVM's use lists.
+      // Conditional or different-block alternatives still need a richer
+      // observation model and remain excluded from this diagnostic.
+      if(old.selfTarget && field.selfTarget && old.addressStore && field.addressStore &&
+          old.addressStore->getParent()==field.addressStore->getParent()) {
+        if(old.addressStore->comesBefore(field.addressStore)) {
+          old.selfTarget=field.selfTarget;old.targetArgument=field.targetArgument;
+          old.addressStore=field.addressStore;old.zeroWrite=field.zeroWrite;
+        }
+        return true;
+      }
       // NULL and the same fixed target use identity observations. Arbitrary
       // integer stores and different targets need more than a boolean;
       // complete literal pointer alternatives are handled separately below.
@@ -402,7 +425,8 @@ static std::optional<WriterView> writerView(Argument &argument) {
             // The other object's view observes this complete-slot copy. This
             // input supplies only its address, never borrowed native storage.
             if(!ebpfos::argumentPointerRepresentation(*sourceValue) &&
-                !ebpfos::incomingAddressCopyArgument(*sourceArgument))return std::nullopt;
+                !ebpfos::incomingAddressCopyArgument(*sourceArgument) &&
+                !ebpfos::mutableAddressCopy(*sourceValue))return std::nullopt;
             continue;
           }
           if(dest->root!=&argument)return std::nullopt;
@@ -414,7 +438,8 @@ static std::optional<WriterView> writerView(Argument &argument) {
             if(ebpfos::incomingAddressCopyArgument(*sourceArgument))
               pointee=ebpfos::incomingReadObject(*sourceArgument);
             if((!ebpfos::argumentPointerRepresentation(*sourceValue) &&
-                !ebpfos::incomingAddressCopyArgument(*sourceArgument)) || !pointee ||
+                !ebpfos::incomingAddressCopyArgument(*sourceArgument) &&
+                !ebpfos::mutableAddressCopy(*sourceValue)) || !pointee ||
                 !pointee->getSizeInBits() || pointee->getSizeInBits()%8)return std::nullopt;
             sourceBytes=pointee->getSizeInBits()/8;
           }
@@ -426,6 +451,10 @@ static std::optional<WriterView> writerView(Argument &argument) {
                 layout.getPointerSize(0)>view.bytes-uint64_t(to))return std::nullopt;
             WriterField field{to,IntegerType::get(argument.getContext(),layout.getPointerSizeInBits(0)),from};
             if(sourceArgument!=&argument)field.targetArgument=sourceArgument->getArgNo();
+            int64_t fixedOffset=0;
+            if(dest->offsets.size()==1 && GetPointerBaseWithConstantOffset(
+                store->getPointerOperand(),fixedOffset,layout)==&argument && fixedOffset==to)
+              field.addressStore=store;
             if(!append(view.fields,field) || !append(view.writes,field,true))return std::nullopt;
           }
           continue;
