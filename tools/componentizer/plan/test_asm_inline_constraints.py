@@ -13,6 +13,35 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_pointer_compare_exchange_retains_types_and_source_effects(self):
+        for result,constraints,instruction in (
+            ('ptr','={ax},=*m,r,0,*m,~{memory},~{flags}','lock; cmpxchgq $2,$1'),
+            ('{ptr,i8}','={ax},=*m,={@ccz},r,0,*m,~{memory},~{flags}','lock; cmpxchgq $3,$1'),
+            ('{i8,ptr}','={@ccz},=*m,={ax},r,2,*m,~{memory},~{flags}','lock; cmpxchgq $3,$1')):
+            body=f"""define {result} @compare(ptr align 8 %p,ptr %expected,ptr %desired) {{
+%r=call {result} asm sideeffect "{instruction}", "{constraints}"(ptr elementtype(ptr) %p,ptr %desired,ptr %expected,ptr elementtype(ptr) %p)
+ret {result} %r
+}}"""
+            lifted,_=self.lower(body)
+            self.assertNotIn('lock;',lifted)
+            self.assertIn('cmpxchg volatile ptr %p, ptr %expected, ptr %desired',lifted)
+            self.assertNotIn('ptrtoint',lifted)
+            self.assertNotIn('inttoptr',lifted)
+            self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+            for control in (body.replace('align 8','align 1'),
+                            body.replace('lock; ',''),
+                            body.replace('cmpxchgq','cmpxchgl'),
+                            body.replace('$1','%gs:$1')):
+                retained,_=self.lower(control)
+                self.assertIn('asm sideeffect "',retained)
+                self.assertNotIn('cmpxchg volatile',retained)
+            nonvolatile,_=self.lower(body.replace('asm sideeffect','asm'))
+            self.assertIn('cmpxchg ptr',nonvolatile)
+            self.assertNotIn('cmpxchg volatile',nonvolatile)
+        control=body.replace('ptr %expected','ptr addrspace(1) %expected').replace('ptr %desired','ptr addrspace(1) %desired').replace('{i8,ptr}','{i8,ptr addrspace(1)}')
+        retained,_=self.lower(control)
+        self.assertNotIn('cmpxchg volatile',retained)
+
     def test_conditional_moves_share_flags_and_register_aliases(self):
         conditions=('o','no','b','ae','e','ne','be','a','s','ns','p','np','l','ge','le','g')
         for bits,modifier in ((16,'w'),(32,'k'),(64,'q')):
@@ -291,12 +320,12 @@ ret {{i8,i{bits}}} %old
 }}'''
             lifted,_=self.lower(body)
             self.assertNotIn('lock;',lifted)
-            self.assertIn('cmpxchg ptr',lifted)
+            self.assertIn('cmpxchg volatile ptr',lifted)
             for control in (body.replace(f'%before=load volatile i{bits},ptr %p,align {bits//8}', ''),
                             body.replace(f'align {bits//8}', 'align 1')):
                 retained,_=self.lower(control)
                 self.assertIn('lock;',retained)
-                self.assertNotIn('cmpxchg ptr',retained)
+                self.assertNotIn('cmpxchg volatile ptr',retained)
 
     def test_memory_exchange_requires_alignment_and_preserves_source_clobber(self):
         for bits,suffix in ((32,'l'),(64,'q')):
@@ -1584,7 +1613,8 @@ ret i64 %v
                 lifted,_=self.lower(body)
                 if name=='smp':
                     self.assertIn('cmpxchg ',lifted)
-                    self.assertNotIn('asm sideeffect',lifted)
+                    self.assertNotIn('lock cmpxchgq',lifted)
+                    self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
                 else:self.assertIn('asm sideeffect',lifted)
 
 if __name__=='__main__':unittest.main()

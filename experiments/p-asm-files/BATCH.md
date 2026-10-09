@@ -4,10 +4,11 @@ Canonical WK `wk-20261009T061904Z`: **13,585 compiled / 2,600 own-body
 admitted / 2,415 closure-complete out of 20,965**. Stock Linux `2d3e88d9f`,
 LLVM 18.1.3, limits unchanged. [WK results](../wk-whole-kernel/STATUS.md).
 All-eBPF boot/BusyBox remains untested. This run predates the latest
-alignment and CMOV rules; no per-rule admission attribution.
+alignment, CMOV and pointer-CMPXCHG rules; no per-rule admission attribution.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Bind integral AS0 pointer operands to LOCK CMPXCHG64 without erasing their types; preserve source volatility and memory clobbers | WK pending; matched whole-image replay retains 139 fewer CMPXCHG64 sites. 22 functions leave assembly, two core (`__mutex_unlock_slowpath`, `add_page_to_zone_llist`); none re-enter | 47 host controls; previous compiler fails codegen; 1,024 separate native/eBPF KVM pairs, zero differences, canonical stock admission. Raw: `results/p-pointer-cmp-20261009.tar.gz`, `results/p-pointer-cmp-kvm-20261009.tar.gz` |
 | Decode all 120 real assembly rows together; bind observed caller registers and configured sections | Canonical WK: 29 lifted, 47 weak C-body alias obligations, 44 unavailable; 27/29 compile and eight admit. Totals, not a newly-admitted delta | Existing memory/register, checksum and SHA families; separate native/eBPF KVM evidence: `results/p-module-writes-kvm-20261009.tar.gz`, `results/p-sha-alias-kvm-20261008.tar.gz`. Full batch rows: `results/wk-20261009T061904Z/assembly-report.json.gz`, `per-function.jsonl.gz`, `auxiliary-functions.jsonl.gz` |
 | Decode CMOV16/32/64 register and memory operands; select from the existing flags, preserve aliases and read memory unconditionally | WK pending; matched whole-image replay removes 211 CMOV64 sites in 171 functions, including core `strncpy_from_user`; zero functions leave or re-enter assembly | 46 host controls; 1,024 separate native/eBPF KVM pairs, zero differences; all 16 conditions and register widths, canonical stock admission. Raw: `results/p-cmov-20261009.tar.gz`, `results/p-cmov-kvm-20261009.tar.gz` |
 

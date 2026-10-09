@@ -844,7 +844,7 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   Value *expected = nullptr, *desired = nullptr;
   unsigned argument = 0, output = 0, accumulatorOutput = ~0U;
   unsigned scalarOutputs = 0, accumulatorResult = ~0U, flagResult = ~0U;
-  bool flagOutput = false;
+  bool flagOutput = false, memoryClobber = false;
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
@@ -854,6 +854,7 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
            constraint.Codes.front() != "{fpsr}" &&
            constraint.Codes.front() != "{flags}"))
         return false;
+      memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
     }
     if (constraint.isMultipleAlternative || constraint.Codes.size() != 1)
@@ -903,9 +904,14 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
       !duplicate->getType()->isPointerTy() ||
       memory->stripPointerCasts() != duplicate->stripPointerCasts() ||
       expected->getType() != desired->getType() ||
-      !expected->getType()->isIntegerTy())
+      (!expected->getType()->isIntegerTy() && !expected->getType()->isPointerTy()))
     return false;
-  unsigned bits = expected->getType()->getIntegerBitWidth();
+  bool pointerValue = expected->getType()->isPointerTy();
+  const DataLayout &layout = call->getModule()->getDataLayout();
+  if (pointerValue && (expected->getType()->getPointerAddressSpace() ||
+      layout.getPointerSizeInBits(0) != 64 || layout.isNonIntegralAddressSpace(0)))
+    return false;
+  unsigned bits = pointerValue ? 64 : expected->getType()->getIntegerBitWidth();
   if (bits != 32 && bits != 64) return false;
   if (flagOutput) {
     auto *result = dyn_cast<StructType>(call->getType());
@@ -956,6 +962,9 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   if (gs && StringRef(registerInfo->getName(instruction.getOperand(4).getReg())) != "GS")
     return false;
   bool local = !instruction.getFlags();
+  // Keep pointer operands typed. The integer-only local descriptor and the
+  // scalar GS storage binding cannot grant a pointer slot's authority.
+  if (pointerValue && (local || gs)) return false;
   if (!local && (memory->getType()->getPointerAddressSpace() ||
       sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8))
     return false;
@@ -973,6 +982,12 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
         x86_effects::CpuAccess::Read : x86_effects::CpuAccess::LockedRmw);
     if (!memory) return false;
   }
+  auto barrier = [&] {
+    if (memoryClobber)
+      builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(), false),
+                                       "", "~{memory}", true));
+  };
+  barrier();
   Value *old, *success;
   if (local) {
     old = x86_effects::emitLocalCompare(builder, memory, expected, desired);
@@ -983,10 +998,11 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
         memory, expected, desired, MaybeAlign(bits / 8),
         AtomicOrdering::SequentiallyConsistent,
         AtomicOrdering::SequentiallyConsistent);
-    if (gs) pair->setVolatile(true);
+    pair->setVolatile(gs || assembly->hasSideEffects());
     old = builder.CreateExtractValue(pair, 0);
     success = builder.CreateExtractValue(pair, 1);
   }
+  barrier();
   Value *result = old;
   if (flagOutput) {
     success = builder.CreateZExt(success, builder.getInt8Ty());
