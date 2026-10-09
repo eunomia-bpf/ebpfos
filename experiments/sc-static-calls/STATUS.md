@@ -5,10 +5,10 @@
 | Exact optimized debug address declarations retain complete native local storage | 0 credited; next full WK pending | Not executed |
 | Earlier native storage, SSA, varargs and register-effect rules | 0 credited; WK attribution pending | Not executed |
 
-Canonical unassigned writes: **22,238 → 19,406**. **2,948 resolved in
-1,463 writers**, including **264 CORE sites in 137 writers** (printk, timers,
-allocation and tracepoints). **116 additional uncertain writes remain**,
-including three CORE sites. Callback binding entries retain `sysctl_head_finish`
+Canonical unassigned writes: **22,238 → 19,406**. **2,832 resolved in
+1462 writers**, including **261 CORE sites in 136 writers** (printk, timers,
+allocation and tracepoints). **116 existing uncertain records are refined**,
+including three CORE sites; no new write sites. Callback binding entries retain `sysctl_head_finish`
 as an additional writer. All **1,608 field sets / 374 static bindings remain
 open**; **3,514 call sites remain unresolved**, with unchanged dispatches,
 known targets and prototypes. APIC read (**8,860 compiled closures blocked**)
@@ -27,3 +27,7 @@ before/guarded reports, compiler snapshots, controls and `source.diff`.
 `input-provenance.json` records the same pre-existing P ELF for both sides
 and its difference from canonical native `vmlinux`. Canonical inputs stay in
 place; raw outputs are compressed.
+
+Distinct site counts: `results/sc-optimized-local-storage-site-counts-20261009.tar.gz`
+(`summary.json`, `checks.json`, `site-delta.json`). These correct the earlier
+record comparison, which counted refined records as removed and added sites.
