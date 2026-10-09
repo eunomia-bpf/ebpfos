@@ -56,6 +56,37 @@ class AssemblyFiles(unittest.TestCase):
             self.assertEqual(*map(bytes,arrays))
             self.assertEqual(bytes(arrays[0]),bytes(expected))
 
+    def test_shared_exception_recovery_uses_sized_original_code(self):
+        source=(HERE/'fixtures/asm_shared_fixup.S').read_text()
+        names=['shared_load'+str(bits) for bits in (8,16,32,64)]
+        bindings='!ebpfos.koperation.bindings = !{!0,!1,!2,!3}\n'+''.join(
+            f'!{i} = !{{!"fault_mov{bits}", i32 {101+i}}}\n' for i,bits in enumerate((8,16,32,64)))
+        ir=''.join(f'declare i64 @{name}(ptr,i64)\n' for name in names)+bindings
+        def assemble(text):
+            (self.work/'shared.S').write_text(text)
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+                self.work/'shared.S','-o',self.work/'fixture.o'],check=True,capture_output=True)
+        # The recovery is before the functions, in another executable section,
+        # and has STT_NOTYPE rather than STT_FUNC (Linux SYM_CODE conventions).
+        assemble(source)
+        records=self.lift(ir,names)
+        self.assertTrue(all(row['lifted'] for row in records))
+        output=subprocess.check_output(['llvm-dis-18',self.work/'lifted.bc','-o','-'],text=True)
+        self.assertNotIn('call i64 @shared_recovery',output)
+        self.assertIn('-14',output)
+        subprocess.run(['opt-18','-passes=verify','-disable-output',self.work/'lifted.bc'],check=True,capture_output=True)
+        # Same-section MC branches have no relocations; physical offsets must
+        # still map to the appended logical range, including backward targets.
+        assemble(source.replace('.section .fixup,"ax",@progbits','.text'))
+        self.assertTrue(all(row['lifted'] for row in self.lift(ir,names)))
+        # No extent guessing, and no invented fallthrough into another range.
+        assemble(source.replace('.size shared_recovery,.-shared_recovery',''))
+        self.assertIn('no sized executable symbol',self.lift(ir,names,False)[0]['failure'])
+        assemble(source.replace(' movq $-14,%rax\n retq',' movq $-14,%rax'))
+        self.assertIn('reachable fallthrough',self.lift(ir,names,False)[0]['failure'])
+        assemble(source.replace('.long 3\n','.long 1\n'))
+        self.assertIn('exception recovery required',self.lift(ir,names,False)[0]['failure'])
+
     def test_cfg_flags_loop_and_memory_against_native_instructions(self):
         records=self.lift('declare i64 @arith_branch(i64,i64)\ndeclare i64 @sum_loop(i64)\n'
                           'declare i64 @read_write(ptr,i64)\n',

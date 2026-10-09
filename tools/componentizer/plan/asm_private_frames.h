@@ -145,10 +145,10 @@ public:
       if (desc.isBranch()) {
         if (!item.branch) return fail("local frame has an external transfer");
         successors.push_back(*item.branch);
-        if (desc.isConditionalBranch() && i+1<instructions.size()) successors.push_back(instructions[i+1].offset);
+        if (desc.isConditionalBranch() && !item.rangeEnd && i+1<instructions.size()) successors.push_back(instructions[i+1].offset);
       } else {
         if (desc.isCall()) return fail("local frame call requires stack argument and escape analysis");
-        if (i+1<instructions.size()) successors.push_back(instructions[i+1].offset);
+        if (!item.rangeEnd && i+1<instructions.size()) successors.push_back(instructions[i+1].offset);
       }
       for (uint64_t next:successors) {
         auto [found,added]=states.emplace(next,state);

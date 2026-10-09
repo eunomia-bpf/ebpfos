@@ -19,9 +19,11 @@ struct FunctionInstruction {
   MCInst inst;
   std::optional<uint64_t> branch;
   std::optional<uint64_t> recovery;
+  std::optional<SectionLocation> controlTarget;
   uint32_t exceptionData=0;
   std::string relocationTarget,externalFunction;
   bool hasRelocation=false, externalFunctionDefined=false;
+  bool rangeEnd=false;
   std::optional<SectionLocation> data;
 };
 
@@ -61,6 +63,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
                                (unsigned long long)item.offset);
     uint64_t destination;
     if (decoder.analysis->evaluateBranch(item.inst,physical.offset+offset,item.size,destination)) {
+      item.controlTarget=SectionLocation{physical.section,destination};
       item.branch=targetOffset(physical.section,destination);
       if (!item.branch) {
         item.externalFunction=namedFunction(physical.section,destination);
@@ -78,7 +81,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
         if (target==object.symbol_end())
           return createStringError(inconvertibleErrorCode(),"relocation has no symbol");
         item.relocationTarget=cantFail(target->getName()).str();
-        item.hasRelocation=true;item.branch.reset();item.externalFunction.clear();
+        item.hasRelocation=true;item.branch.reset();item.controlTarget.reset();item.externalFunction.clear();
         item.externalFunctionDefined=false;
         const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
         if (desc.isBranch() || desc.isCall()) {
@@ -89,6 +92,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
           int64_t bias=physical.offset+offset+item.size-relocation.getOffset();
           if (*targetSection!=object.section_end()) {
             uint64_t address=cantFail(target->getAddress())-(*targetSection)->getAddress()+*addend+bias;
+            item.controlTarget=SectionLocation{**targetSection,address};
             item.branch=targetOffset(**targetSection,address);
             if (!item.branch) {
               item.externalFunction=namedFunction(**targetSection,address);
@@ -121,7 +125,8 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
 // Both relocatable symbols and linked-image extents use Linux's section records.
 inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     const object::ObjectFile &object,SectionLocation start,uint64_t length,
-    ObjectDecoder &decoder,const MachineFeatures *features=nullptr) {
+    ObjectDecoder &decoder,const MachineFeatures *features=nullptr,
+    bool sharedRecovery=true) {
   if (!isa<object::ELF64LEObjectFile>(object) || object.getArch()!=Triple::x86_64)
     return createStringError(inconvertibleErrorCode(),"whole-function decoder requires x86-64 ELF");
   if (!length) return createStringError(inconvertibleErrorCode(),"missing function extent");
@@ -156,6 +161,48 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     cursor=site+patch.length;
   }
   if (auto error=append({start.section,start.offset+cursor},length-cursor,cursor)) return std::move(error);
+  if (instructions.empty()) return createStringError(inconvertibleErrorCode(),"empty function extent");
+  instructions.back().rangeEnd=true;
+  struct RecoveryRange {SectionLocation start;uint64_t size,logical;};
+  std::vector<RecoveryRange> recoveryRanges;
+  auto locate=[&](SectionLocation target)->std::optional<uint64_t> {
+    if (target.section==start.section && target.offset>=start.offset && target.offset-start.offset<length)
+      return target.offset-start.offset;
+    for (const auto &range:recoveryRanges)
+      if (target.section==range.start.section && target.offset>=range.start.offset &&
+          target.offset-range.start.offset<range.size)
+        return range.logical+target.offset-range.start.offset;
+    return {};
+  };
+  auto importRecovery=[&](SectionLocation target)->Expected<uint64_t> {
+    if (auto logical=locate(target)) return *logical;
+    if (!sharedRecovery) return createStringError(inconvertibleErrorCode(),"nested out-of-line recovery requires its code extent");
+    // Linux shares sized code symbols between several exception records.
+    // Decode that original symbol, including configured alternatives. An
+    // address alone supplies neither an extent nor a replacement body.
+    std::optional<RecoveryRange> selected;
+    for (auto symbol:object.symbols()) {
+      auto section=symbol.getSection();if (!section) return section.takeError();
+      if (*section==object.section_end() || **section!=target.section ||
+          !(object::ELFSectionRef(**section).getFlags()&ELF::SHF_EXECINSTR)) continue;
+      uint64_t offset=cantFail(symbol.getAddress())-(*section)->getAddress();
+      uint64_t span=object::ELFSymbolRef(symbol).getSize();
+      if (!span || target.offset<offset || target.offset-offset>=span) continue;
+      if (!selected || span<selected->size) selected=RecoveryRange{{**section,offset},span,0};
+    }
+    if (!selected) return createStringError(inconvertibleErrorCode(),"out-of-line recovery has no sized executable symbol");
+    auto decoded=decodeObjectExtent(object,selected->start,selected->size,decoder,features,false);
+    if (!decoded) return decoded.takeError();
+    selected->logical=instructions.back().offset+instructions.back().size+1;
+    for (auto &item:*decoded) {
+      item.offset+=selected->logical;
+      if (item.branch) *item.branch+=selected->logical;
+      if (item.recovery) *item.recovery+=selected->logical;
+    }
+    recoveryRanges.push_back(*selected);
+    instructions.insert(instructions.end(),decoded->begin(),decoded->end());
+    return selected->logical+target.offset-selected->start.offset;
+  };
   for (const auto &record:*records) {
     if (record.kind!="__ex_table" || record.original.section!=start.section ||
         record.original.offset<start.offset || record.original.offset>=start.offset+length) continue;
@@ -181,16 +228,25 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     // These handlers preserve registers and flags. All other faulting
     // opcodes and handler data retain their explicit requirements.
     if (instruction==instructions.end() || instruction->recovery ||
-        (!repeatedMove && !scalarStore && !scalarLoad) || record.replacement.section!=start.section ||
-        record.replacement.offset<start.offset || record.replacement.offset>=start.offset+length)
+        (!repeatedMove && !scalarStore && !scalarLoad))
       return createStringError(inconvertibleErrorCode(),
           "exception recovery required at offset %llu: type/data %u, fixup section %s offset %llu",
           (unsigned long long)offset,record.data,
           cantFail(record.replacement.section.getName()).str().c_str(),
           (unsigned long long)record.replacement.offset);
-    instruction->recovery=record.replacement.offset-start.offset;
+    // Appending the shared code can invalidate the vector iterator.
+    auto recovery=importRecovery(record.replacement);
+    if (!recovery) return recovery.takeError();
+    instruction=llvm::find_if(instructions,[&](const auto &item) {return item.offset==offset;});
+    instruction->recovery=*recovery;
     instruction->exceptionData=record.data;
   }
+  for (auto &item:instructions) if (item.controlTarget)
+    if (auto target=locate(*item.controlTarget)) {
+      // Internal branches in replacement bytes already use their logical
+      // mapping. Resolve only transfers that were outside the source extent.
+      if (!item.branch) {item.branch=*target;item.externalFunction.clear();item.externalFunctionDefined=false;}
+    }
   return instructions;
 }
 
@@ -479,7 +535,7 @@ public:
       if (item.branch) boundaries.insert(*item.branch);
       if (item.recovery) {
         boundaries.insert(*item.recovery);
-        if (i+1>=instructions.size()) return fail("exception instruction lacks a success successor");
+        if (item.rangeEnd || i+1>=instructions.size()) return fail("exception instruction lacks a success successor");
         boundaries.insert(instructions[i+1].offset);
       }
       if ((desc.isBranch() || desc.isReturn()) && i+1<instructions.size())
@@ -606,10 +662,13 @@ public:
         if (desc.isBranch()) {
           if (!item.branch) {if (depth) return fail("tail call with an unbalanced save stack");break;}
           successors.push_back(*item.branch);
-          if (desc.isConditionalBranch() && i+1<instructions.size())
+          if (desc.isConditionalBranch()) {
+            if (item.rangeEnd || i+1>=instructions.size()) return fail("conditional branch lacks a decoded fallthrough");
             successors.push_back(instructions[i+1].offset);
+          }
           break;
         }
+        if (item.rangeEnd) return fail("reachable fallthrough outside a decoded code extent");
       }
       for (auto successor:successors) {
         auto found=depths.find(successor);
