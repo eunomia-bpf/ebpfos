@@ -4,6 +4,22 @@ typedef unsigned long word;
 struct node { struct node *volatile next; word value; };
 static struct node head, tail;
 
+#ifdef FORWARDED_READ_CONTROL
+__attribute__((noinline)) word v_read_forwarded_leaf(word salt,const struct node *p)
+{
+    return *(const volatile word *)&p->value ^ salt;
+}
+__attribute__((noinline)) word v_read_scalar_forwarded(const struct node *p,word salt)
+{
+    return v_read_forwarded_leaf(salt,p) + p->value;
+}
+__attribute__((noinline)) word v_read_forwarded_chain(const struct node *p,word salt)
+{
+    const struct node *next=p->next;
+    return next ? v_read_forwarded_leaf(salt,next) : p->value + salt;
+}
+#endif
+
 #ifdef RETURNED_READ_CONTROL
 __attribute__((noinline)) const struct node *v_return_read_chain(const struct node *p,
     word selector)
@@ -37,7 +53,12 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     head.value = input[2];
     tail.next = (void *)0;
     tail.value = input[1];
-#ifdef RETURNED_READ_CONTROL
+#ifdef FORWARDED_READ_CONTROL
+    input[2] = v_read_forwarded_chain(&head,input[3]);
+    input[3] = v_read_forwarded_leaf(input[4],&tail);
+    input[4] = head.value;
+    input[5] = v_read_scalar_forwarded(&head,input[5]);
+#elif defined(RETURNED_READ_CONTROL)
     if (input[0] & 2) tail.next = (struct node *)-5L;
     const struct node *next = v_return_read_chain(&head, input[0] >> 2);
     word bits = (word)next;

@@ -117,6 +117,10 @@ word offset_loop(const struct node *p, word count) {
 word narrowed_address(const struct node *p, word bytes) {
     return *(const word *)((word)(unsigned int)(word)p->next + bytes);
 }
+word narrowed_intermediate(const struct node *p, unsigned int delta) {
+    unsigned int narrow=(unsigned int)(word)p->next + delta;
+    return *(const word *)(word)narrow;
+}
 void offset_write(const struct node *p, word bytes, word value) {
     *(word *)((word)p->next+bytes)=value;
 }
@@ -180,7 +184,7 @@ def main():
              '-passes=ebpfos-btf-read-chains,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'chains.bc']))
     repeat = json.loads(run('repeat', [*lower, a.out / 'chains.bc', '-o', a.out / 'repeat.bc']))
-    assert first['read_chain_loads'] == 59, first
+    assert first['read_chain_loads'] == 68, first
     assert repeat['read_chain_loads'] == 0, repeat
     assert (a.out / 'chains.bc').read_bytes() == (a.out / 'repeat.bc').read_bytes()
     ir = run('chains-ir', ['llvm-dis-18', a.out / 'chains.bc', '-o', '-'])
@@ -192,23 +196,29 @@ def main():
                'boxed_count', 'numeric_choice', 'offset_read', 'subtract_read',
                'volatile_offset', 'offset_merge', 'offset_loop', 'reinterpreted',
                'integer_masked', 'integer_subtract', 'integer_choice', 'volatile_integer', 'integer_offset',
-               'boxed_selection')
+               'boxed_selection', 'address_result', 'indirect_escape', 'high_mask',
+               'integer_narrow', 'narrowed_address')
+    # Clang turns the simple unsigned casts above into full-width masks.
+    # The addition in narrowed_intermediate retains a real 32-bit address step.
     for name in lowered:
         assert '@__ebpfos_read_' in bodies[name], name
         if name=='offset_loop':
             assert len(re.findall(r'\bload\b', bodies[name]))==1, name
         else:
             assert not re.search(r'\bload\b', bodies[name]), name
-    for name in ('address_result', 'store_bits', 'unknown_bits_call',
-                 'assembly_bits', 'narrowed_address', 'offset_write',
-                 'integer_narrow', 'high_mask', 'integer_write', 'integer_escape',
-                 'boolean_address',
+    for name in ('store_bits', 'unknown_bits_call',
+                 'assembly_bits', 'offset_write', 'narrowed_intermediate',
+                 'integer_write', 'integer_escape',
                  'atomic_read', 'write_chain', 'escape',
                  'tagged', 'declared', 'record_tag', 'unknown_call',
                  'global_write', 'global_escape', 'global_unknown', 'global_atomic',
                  'global_tagged', 'global_annotated', 'indirect_tagged',
-                 'indirect_write', 'indirect_escape', 'array_read'):
+                 'indirect_write', 'array_read'):
         assert '@__ebpfos_read_' not in bodies[name], name
+    # The pointer field supplies only a numeric Boolean observation. Its
+    # separately reconstructed Boolean address keeps the original raw read.
+    assert bodies['boolean_address'].count('call i64 @__ebpfos_read_') == 1
+    assert len(re.findall(r'\bload\b', bodies['boolean_address'])) == 1
     globals_lowered = ('global_chain', 'global_volatile_chain', 'global_word')
     for name in globals_lowered:
         assert '@__ebpfos_read_' in bodies[name], name
@@ -243,7 +253,7 @@ def main():
         for line in source_ir.splitlines()) + '\n')
     untyped = json.loads(run('missing-global-descriptions', [*lower,
         a.out / 'no-global-descriptions.ll', '-o', a.out / 'untyped.bc']))
-    assert untyped['read_chain_loads'] == 54, untyped
+    assert untyped['read_chain_loads'] == 63, untyped
 
     env = {**os.environ, 'EBPFOS_TYPE_BTF': str((a.out / 'image.o').resolve())}
     run('contracts', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
@@ -311,7 +321,9 @@ def main():
         full_width_read_only_address_offsets_and_joins=True,
         low_tag_masks_and_integer_storage_decoders=True,
         boolean_discriminators_preserve_address_choices=True,
-        narrowed_high_masked_addresses_stores_and_unknown_calls_excluded=True,
+        source_full_width_masks_retained=True,
+        actual_nonword_intermediates_excluded=True,
+        stores_and_unknown_calls_excluded=True,
         writes_atomic_reads_escapes_and_annotations_excluded=True,
         source_signatures_retained=True, odr_reads_merged=True, idempotent=True, native_unchanged=True,
         stock_admission_claim=False)

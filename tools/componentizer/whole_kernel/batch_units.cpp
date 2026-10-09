@@ -6,6 +6,7 @@
 #include "../static_calls/binding.h"
 #include "../idioms/percpu_sources.h"
 #include "../idioms/address_value_arguments.h"
+#include "../idioms/checked_pointer_reads.h"
 #include "../idioms/constant_pointer_arguments.h"
 #include "../idioms/byval_arguments.h"
 #include "../idioms/writable_scalar_arguments.h"
@@ -46,8 +47,13 @@ public:
       copy->setComdat(nullptr); copy->setSection("");
       // A physical scalar ABI still carries the callable's logical source
       // types for component linking. Keep both on extracted declarations.
-      if (auto *original = f->getMetadata("ebpfos.source.value-abi")) {
-        copy->setMetadata("ebpfos.source.value-abi", original);
+      auto *original = f->getMetadata("ebpfos.source.value-abi");
+      if (original) copy->setMetadata("ebpfos.source.value-abi", original);
+      bool readProfile = llvm::any_of(f->args(), [&](Argument &argument) {
+        auto profile=f->getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.read.graph");
+        return profile.isStringAttribute() && profile.getValueAsString()=="read";
+      });
+      if (original || readProfile) {
         if (auto *scope = f->getSubprogram())
           copy->setSubprogram(DISubprogram::get(unit.getContext(), scope->getScope(),
               scope->getName(), scope->getLinkageName(), scope->getFile(), scope->getLine(),
@@ -120,6 +126,9 @@ int main(int argc, char **argv) {
     while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
     errs() << "ADDRESS_VALUE_ABI arguments=" << addresses << '\n';
   }
+  if (Prepare)
+    errs() << "READ_GRAPH_CONTRACTS arguments="
+           << ebpfos::markReadGraphContracts(*source) << '\n';
   // Aliases are escaping interfaces for this analysis; retain that evidence
   // until after contracts have been inferred on the original private symbols.
   if (Prepare)

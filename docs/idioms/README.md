@@ -18,6 +18,10 @@ matches in 4,096 separate native/eBPF KVM pairs.
 The same closed read graphs now cover pointers loaded from source global
 cells, retaining their loads and ordering; a global-table/chain control also
 matches native in 4,096 KVM pairs.
+Whole-image preparation retains complete read graphs and source prototypes on
+extracted callee declarations, including non-first pointer inputs. Available
+bodies are rechecked; preparation removes stale profiles after a body changes.
+The profile supplies neither memory authority nor a replacement callee.
 The whole-image admission delta is pending WK's next full run.
 
 M2's [source census](../../experiments/m2-busybox-set/IDIOMS.md) ranks direct

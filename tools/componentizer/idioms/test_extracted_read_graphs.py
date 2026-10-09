@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Retained read graphs survive extraction; changed real bodies are rechecked."""
+import argparse, csv, json, os, re, subprocess
+from pathlib import Path
+
+SOURCE=r'''
+typedef unsigned long word;
+struct node { struct node *volatile next; word value; };
+extern word unknown(const struct node *);
+__attribute__((noinline)) word leaf(word salt,const struct node *p) { return *(const volatile word *)&p->value ^ salt; }
+word forwarded(const struct node *p,word salt) { const struct node *q=p->next;return q ? leaf(salt,q) : p->value+salt; }
+word scalar_forwarded(const struct node *p,word salt) { return leaf(salt,p)+p->value; }
+word writer(struct node *p) { return ++p->value; }
+word write_forward(const struct node *p) { return writer(p->next); }
+word unknown_forward(const struct node *p) { return unknown(p->next); }
+word atomic_forward(const struct node *p) { return __atomic_load_n(&p->next->value,__ATOMIC_RELAXED); }
+const struct node *incoming_result(const struct node *p) { if(p->value)return p;return 0; }
+const struct node *loaded_result(const struct node *p) { return p->next; }
+word tagged(const struct node __attribute__((btf_type_tag("owner"))) *p) { return p->next->value; }
+word declared(const struct node *p __attribute__((btf_decl_tag("arg:ctx")))) { return p->next->value; }
+'''
+
+def main():
+ p=argparse.ArgumentParser(__doc__);p.add_argument('--units',type=Path,required=True);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
+ def run(label,args,env=None):
+  args=list(map(str,args));r=subprocess.run(args,capture_output=True,text=True,env=env);commands.append(dict(argv=args,returncode=r.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');(a.out/(label+'.log')).write_text(r.stdout+r.stderr);r.check_returncode();return r.stdout
+ (a.out/'source.c').write_text(SOURCE);(a.out/'unrelated.c').write_text('unsigned long unrelated(unsigned long n){return n;}\n');common=['clang-18','-target','bpf','-mcpu=v3','-O1','-g']
+ run('source',[*common,'-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc']);run('image',[*common,'-c',a.out/'unrelated.c','-o',a.out/'image.o']);env=dict(os.environ,EBPFOS_TYPE_BTF=str((a.out/'image.o').resolve()))
+ run('prepare',[a.units,'--prepare','--input',a.out/'source.bc','--out',a.out/'prepared']);prepared=run('prepared-ir',['llvm-dis-18',a.out/'prepared/linked.bc','-o','-']);original=run('source-ir',['llvm-dis-18',a.out/'source.bc','-o','-'])
+ def signature(text,name):return next(l for l in text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
+ def body(text,name):return re.search(r'^define [^\n]*@'+name+r'\([^\n]*\{\n(.*?)^}',text,re.M|re.S).group(1)
+ for name in ('leaf','forwarded','scalar_forwarded','loaded_result'):assert '"ebpfos.read.graph"="read"' in signature(prepared,name),name
+ for name in ('writer','write_forward','unknown_forward','atomic_forward','incoming_result','tagged','declared'):assert '"ebpfos.read.graph"' not in signature(prepared,name),name
+ for name in ('leaf','forwarded','scalar_forwarded','loaded_result','writer','write_forward','unknown_forward','atomic_forward','incoming_result','tagged','declared'):
+  left=[l.strip().split(', !')[0] for l in body(original,name).splitlines() if not 'llvm.dbg.' in l and l.strip()]
+  right=[l.strip().split(', !')[0] for l in body(prepared,name).splitlines() if not 'llvm.dbg.' in l and l.strip()]
+  assert left==right,name
+ run('inventory',[a.units,'--inventory','--input',a.out/'prepared/linked.bc','--out',a.out/'inventory']);rows=list(csv.DictReader((a.out/'inventory/functions-0.tsv').open(),delimiter='\t'));row=next(r for r in rows if r['function']=='forwarded')
+ run('extract',[a.units,'--input',a.out/'prepared/linked.bc','--start',row['id'],'--count','1','--out',a.out/'unit']);unit=a.out/'unit'/(row['id']+'.bc');unit_ir=run('unit-ir',['llvm-dis-18',unit,'-o','-']);assert re.search(r'^declare .*@leaf\(.*"ebpfos.read.graph"="read"',unit_ir,re.M) and re.search(r'^declare !dbg .*@leaf\(',unit_ir,re.M)
+ run('types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',unit,'-o',a.out/'typed.bc'],env);typed=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-']);assert body(typed,'forwarded').count('call i64 @__ebpfos_read_')==2;assert 'load ptr' not in body(typed,'forwarded');run('object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'typed.bc','-o',a.out/'typed.o'])
+ # A scalar-only caller needs the same retained profile in its input ABI.
+ scalar_row=next(r for r in rows if r['function']=='scalar_forwarded');run('scalar-extract',[a.units,'--input',a.out/'prepared/linked.bc','--start',scalar_row['id'],'--count','1','--out',a.out/'scalar-unit']);run('scalar-types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'scalar-unit'/(scalar_row['id']+'.bc'),'-o',a.out/'scalar.bc'],env);scalar_ir=run('scalar-ir',['llvm-dis-18',a.out/'scalar.bc','-o','-']);assert '!ebpfos.source.value-abi' in signature(scalar_ir,'scalar_forwarded');assert 'load i64' in body(scalar_ir,'scalar_forwarded')
+ # The retained declaration profile cannot replace checking a real body.
+ leaf_body=body(prepared,'leaf');load_line=next(l for l in leaf_body.splitlines() if 'load volatile i64' in l);address=re.search(r'load volatile i64, ptr ([^,]+)',load_line).group(1);changed_leaf=leaf_body.replace(load_line,'  store i64 77, ptr '+address+', align 8\n'+load_line);changed=prepared.replace(leaf_body,changed_leaf);(a.out/'changed.ll').write_text(changed)
+ run('changed-types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'changed.ll','-o',a.out/'changed.bc'],env);changed_ir=run('changed-ir',['llvm-dis-18',a.out/'changed.bc','-o','-']);assert '__ebpfos_read_' not in body(changed_ir,'forwarded');assert 'store i64 77' in body(changed_ir,'leaf')
+ # Re-preparation also removes stale profiles before bodies become declarations.
+ run('changed-prepare',[a.units,'--prepare','--input',a.out/'changed.ll','--out',a.out/'changed-prepared']);changed_prepared=run('changed-prepared-ir',['llvm-dis-18',a.out/'changed-prepared/linked.bc','-o','-'])
+ for name in ('leaf','forwarded','scalar_forwarded'):assert '"ebpfos.read.graph"' not in signature(changed_prepared,name),name
+ # Missing profiles still exclude unknown callees after extraction.
+ unknown_row=next(r for r in rows if r['function']=='unknown_forward');run('unknown-extract',[a.units,'--input',a.out/'prepared/linked.bc','--start',unknown_row['id'],'--count','1','--out',a.out/'unknown-unit']);run('unknown-types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'unknown-unit'/(unknown_row['id']+'.bc'),'-o',a.out/'unknown.bc'],env);unknown_ir=run('unknown-ir',['llvm-dis-18',a.out/'unknown.bc','-o','-']);assert '__ebpfos_read_' not in body(unknown_ir,'unknown_forward')
+ summary=dict(retained_profiles=4,scalar_forward_input_recovered=True,excluded_profiles=7,extracted_reads=2,changed_body_rechecked=True,stale_profiles_removed=True,unknown_declaration_excluded=True,source_instructions_preserved=True,atomic_exclusion='LLVM only',stock_admission_claim=False,kvm_execution_claim=False);(a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
+if __name__=='__main__':main()

@@ -1008,8 +1008,19 @@ static bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false,
           continue;
         }
         auto *callee=call->getCalledFunction();
-        if (!callee || callee->isDeclaration() || index>=callee->arg_size())return false;
+        if (!callee || index>=callee->arg_size())return false;
         if (scalarLoadsOnly && callee->isInterposable())return false;
+        if (callee->isDeclaration()) {
+          auto profile=callee->getAttributes().getParamAttr(index,"ebpfos.read.graph");
+          auto &formal=*callee->getArg(index);
+          if (!scalarLoadsOnly || !isa<CallInst>(call) || call->isMustTailCall() ||
+              call->getFunctionType()!=callee->getFunctionType() ||
+              formal.hasByValAttr() || formal.hasStructRetAttr() ||
+              formal.hasInAllocaAttr() || formal.hasPreallocatedAttr() ||
+              !profile.isStringAttribute() || profile.getValueAsString()!="read")return false;
+          if (sawLoad)*sawLoad=true;
+          continue;
+        }
         pending.push_back(callee->getArg(index));
       }
     }

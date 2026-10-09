@@ -40,9 +40,9 @@ inline bool readAddressWordStep(Instruction &instruction,Value &address) {
       binary->getOpcode()==Instruction::Or || binary->getOpcode()==Instruction::Xor;
 }
 inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &reads,
-                       bool scalarView=false) {
+                       bool scalarView=false,bool describe=false) {
   SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
-  bool pointerLoad=isa<LoadInst>(root),wordAddress=false,returnedPointer=false;
+  bool pointerLoad=isa<LoadInst>(root),wordAddress=false,returnedPointer=false,observed=false;
   while (!pending.empty()) {
     auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
     for (Use &use:value->uses()) {
@@ -50,6 +50,7 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
       if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
       if (auto *ret=dyn_cast<ReturnInst>(user);ret && value->getType()->isPointerTy() &&
           ret->getReturnValue()==value && addressRepresentationResult(*ret->getFunction())) {
+        if (describe && !loadedPointerRepresentation(*value))return false;
         returnedPointer=true;continue;
       }
       if(auto *store=dyn_cast<StoreInst>(user);store &&
@@ -95,6 +96,7 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
         else if(type->isIntegerTy(64) && integerAddressUse(*load)) {
           wordAddress=true;pending.push_back(load);
         }
+        observed=true;
         if (load->getFunction()==&owner)reads.push_back(load);
         continue;
       }
@@ -109,15 +111,92 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
       if (isa<PHINode>(user) || isa<SelectInst>(user)) {
         pending.push_back(cast<Instruction>(user));continue;
       }
-      auto *call=dyn_cast<CallBase>(user);
-      if (!call || !call->isArgOperand(&use) || call->hasOperandBundles())return false;
+      auto *call=dyn_cast<CallInst>(user);
+      if (!call || !call->isArgOperand(&use) || call->hasOperandBundles() ||
+          call->isMustTailCall())return false;
       auto *callee=call->getCalledFunction();unsigned index=call->getArgOperandNo(&use);
-      if (!callee || callee->isDeclaration() || callee->isInterposable() || index>=callee->arg_size())return false;
-      pending.push_back(callee->getArg(index));
+      if (!callee || callee->isInterposable() || index>=callee->arg_size() ||
+          call->getFunctionType()!=callee->getFunctionType())return false;
+      auto &formal=*callee->getArg(index);
+      if (!formal.getType()->isPointerTy() || formal.getType()->getPointerAddressSpace() ||
+          formal.hasByValAttr() || formal.hasInAllocaAttr() || formal.hasPreallocatedAttr() ||
+          formal.hasStructRetAttr())return false;
+      if (callee->isDeclaration()) {
+        // Whole-image preparation proved this complete read graph while the
+        // real body was available. Extraction retains that profile, not a
+        // replacement body or a memory capability. Recheck definitions.
+        auto contract=callee->getAttributes().getParamAttr(index,"ebpfos.read.graph");
+        if (!contract.isStringAttribute() || contract.getValueAsString()!="read")return false;
+        observed=true;continue;
+      }
+      pending.push_back(&formal);
     }
   }
+  if (describe)return observed;
   return (pointerLoad || scalarView || wordAddress) &&
       (!reads.empty() || (returnedPointer && isa<LoadInst>(root)));
+}
+
+// A source formal can describe only the compiler's ordinary read ABI.
+// Keep qualifiers and explicit ownership/address-space annotations intact.
+inline bool readGraphSourceArgument(Argument &argument) {
+  auto &function=*argument.getParent();auto *scope=function.getSubprogram();
+  if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+      argument.hasByValAttr() || argument.hasInAllocaAttr() || argument.hasPreallocatedAttr() ||
+      argument.hasStructRetAttr() || !scope || !scope->getType())return false;
+  auto signature=scope->getType()->getTypeArray();
+  if (signature.size()!=function.arg_size()+1)return false;
+  auto *source=dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1]);
+  auto *type=source;SmallPtrSet<DIType *,8> seen;
+  while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+    if (!seen.insert(type).second || !derived->getAnnotations().empty())return false;
+    unsigned tag=derived->getTag();
+    if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+        tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+    type=derived->getBaseType();
+  }
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(type);
+  if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+      pointer->getSizeInBits()!=64 || pointer->getDWARFAddressSpace() ||
+      !pointer->getAnnotations().empty() || !readonlySourcePointee(pointer->getBaseType()))return false;
+  bool described=false,conflict=false;
+  auto inspect=[&](DILocalVariable *variable) {
+    if (variable->getScope()!=scope || variable->getArg()!=argument.getArgNo()+1)return;
+    described=true;conflict|=variable->getType()!=source || !variable->getAnnotations().empty();
+  };
+  for (DINode *node:scope->getRetainedNodes())if(auto *v=dyn_cast<DILocalVariable>(node))inspect(v);
+  for (Instruction &instruction:instructions(function)) {
+    if(auto *v=dyn_cast<DbgVariableIntrinsic>(&instruction))inspect(v->getVariable());
+    for(DPValue &v:instruction.getDbgValueRange())inspect(v.getVariable());
+  }
+  return described && !conflict;
+}
+// Retain access information before each whole-image body becomes an extracted
+// global with declarations for its callees. This changes no source instruction
+// and adds no LLVM readonly, nonnull or dereferenceable promise. Each callee
+// remains compiled and independently checked by the stock verifier.
+inline unsigned markReadGraphContracts(Module &module) {
+  const auto &layout=module.getDataLayout();
+  if (layout.getPointerSizeInBits(0)!=64 || layout.isNonIntegralAddressSpace(0))return 0;
+  unsigned changed=0;
+  for (Function &function:module) {
+    if (function.isDeclaration() || function.isInterposable())continue;
+    for (Argument &argument:function.args()) {
+      auto previous=function.getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.read.graph");
+      SmallVector<LoadInst *,8> reads;
+      if (!readGraphSourceArgument(argument) || !chainReads(argument,function,reads,false,true)) {
+        // Re-preparing a changed body must not export an obsolete profile to
+        // callers whose extracted units can see only its declaration.
+        if (previous.isStringAttribute()) {
+          function.removeParamAttr(argument.getArgNo(),"ebpfos.read.graph");++changed;
+        }
+        continue;
+      }
+      if (previous.isStringAttribute() && previous.getValueAsString()=="read")continue;
+      argument.addAttr(Attribute::get(module.getContext(),"ebpfos.read.graph","read"));++changed;
+    }
+  }
+  return changed;
 }
 
 // A loaded pointer may feed only the closed read graph above. The lowering
