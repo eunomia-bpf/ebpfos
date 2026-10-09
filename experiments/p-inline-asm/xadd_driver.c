@@ -12,11 +12,13 @@ struct record32 words32[2] SEC(".bss.words32");
 struct record64 words64[2] SEC(".bss.words64");
 
 /* The scalar read supplies alignment for ordinary BPF atomics. The
- * descriptor variant omits all such accesses in the qword helper. */
+ * descriptor variant omits all such accesses in both word helpers. */
 #ifdef XADD_DESCRIPTOR_DRIVER
 #define QWORD_ALIGNMENT(memory) ((void)0)
+#define DWORD_ALIGNMENT(memory) ((void)0)
 #else
 #define QWORD_ALIGNMENT(memory) ((void)*(volatile unsigned long *)(memory))
+#define DWORD_ALIGNMENT(memory) ((void)*(volatile unsigned *)(memory))
 #endif
 #define EXCHANGES(type,suffix,alignment,modifier) \
 static __attribute__((noinline)) void exchange##suffix(type *memory,type delta,type next) { \
@@ -25,17 +27,27 @@ static __attribute__((noinline)) void exchange##suffix(type *memory,type delta,t
  asm volatile("lock xadd" #suffix " %" #modifier "0,%1" : "+r"(next),"+m"(*memory)); \
  closure_answer.values[0]=delta;closure_answer.values[1]=next; \
 }
-EXCHANGES(unsigned,l,(void)*(volatile unsigned *)memory,k)
+EXCHANGES(unsigned,l,DWORD_ALIGNMENT(memory),k)
 EXCHANGES(unsigned long,q,QWORD_ALIGNMENT(memory),q)
 
 #ifdef XADD_MISALIGNED_DRIVER
+#ifndef XADD_MISALIGNED_BITS
+#define XADD_MISALIGNED_BITS 64
+#endif
+#if XADD_MISALIGNED_BITS == 32
+#define MISALIGNED_WORD unsigned
+#define MISALIGNED_XADD "lock; xaddl %k0,%1"
+#else
+#define MISALIGNED_WORD unsigned long
+#define MISALIGNED_XADD "lock; xaddq %q0,%1"
+#endif
 struct __attribute__((packed,aligned(8))) unaligned_record {
- unsigned char before;unsigned long value;unsigned char after[7];
+ unsigned char before;MISALIGNED_WORD value;unsigned char after[7];
 };
 struct unaligned_record misaligned SEC(".bss.misaligned");
 SEC("syscall") int write_closure_driver(const struct request *request) {
- unsigned long value=request->seed;
- asm volatile("lock; xaddq %q0,%1" : "+r"(value),"+m"(misaligned.value) : : "memory");
+ MISALIGNED_WORD value=request->seed;
+ asm volatile(MISALIGNED_XADD : "+r"(value),"+m"(misaligned.value) : : "memory");
  closure_answer.values[0]=value;
  return 0;
 }

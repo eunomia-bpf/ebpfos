@@ -13,6 +13,35 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_unproved_lock_xadd32_uses_the_fetch_add_descriptor_variant(self):
+        source='''define i32 @exchange(ptr %p,i32 %delta) {
+%old=call i32 asm sideeffect "lock; xaddl ${0:k},$1", "=r,=*m,0,*m,~{memory},~{flags}"(ptr elementtype(i32) %p,i32 %delta,ptr elementtype(i32) %p)
+ret i32 %old
+}
+!ebpfos.koperation.bindings = !{!0}
+!0 = !{!"atomic32",i32 101}
+'''
+        lifted,_=self.lower(source)
+        self.assertNotIn('xaddl',lifted)
+        self.assertNotIn('atomicrmw',lifted)
+        self.assertNotIn('ptr align 4 %p',lifted)
+        self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+        self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+        precise,_=self.lower(source.replace('~{memory},',''))
+        self.assertEqual(precise.count('!ebpfos.koperation.func !'),1)
+        self.assertNotIn('asm sideeffect "", "~{memory}"',precise)
+        aligned,_=self.lower(source.replace('ptr %p','ptr align 4 %p'))
+        self.assertIn('atomicrmw volatile add',aligned)
+        self.assertNotIn('!ebpfos.koperation.func !',aligned)
+        for control in (source.replace('atomic32','atomic64'),
+                        source.replace('atomic32','local_add32'),
+                        source.replace('i32 101','i32 0'),
+                        source.replace('ptr %p','ptr addrspace(1) %p').replace('ptr elementtype','ptr addrspace(1) elementtype')):
+            retained,_=self.lower(control)
+            self.assertIn('xaddl',retained)
+            self.assertNotIn('!ebpfos.koperation.func !',retained)
+            self.assertNotIn('atomicrmw',retained)
+
     def test_xadd_width_modifiers_preserve_the_constraint_register(self):
         for bits,suffix,modifier in ((32,'l','k'),(64,'q','q')):
             source=f'''define i{bits} @exchange(ptr align {bits//8} %p,i{bits} %delta) {{

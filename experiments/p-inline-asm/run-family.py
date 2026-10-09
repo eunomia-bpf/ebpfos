@@ -24,7 +24,7 @@ parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/
 parser.add_argument('--test-image',type=Path,required=True)
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
 parser.add_argument('--admission-kernel-build',type=Path,help='alternate L1 build: use its vmlinux BTF and bzImage together for stock admission')
-parser.add_argument('--xadd-descriptor',action='store_true',help='XADD family: omit qword source alignment facts and check rejection of an actually misaligned word')
+parser.add_argument('--xadd-descriptor',action='store_true',help='XADD family: omit source alignment facts for both widths and check rejection of an actually misaligned word')
 parser.add_argument('--late-memory',action='store_true',help='retry MC memory rules after the normal optimizer')
 parser.add_argument('--following-alignment',action='store_true',help='exchange family: require the following source access to prove argument alignment')
 parser.add_argument('--family',choices=('xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
@@ -184,11 +184,13 @@ try:
     bpf=guest('bpf',args.test_image)
     guest('admission',admission_image)
     if args.xadd_descriptor:
-        command('misaligned-driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g','-DXADD_MISALIGNED_DRIVER','-emit-llvm','-c',source,'-o',build/'misaligned.bc'])
-        command('misaligned-lift',['opt-18',*binding_plugins,'-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify',build/'misaligned.bc','-o',build/'misaligned-lifted.bc'],env=dict(__import__('os').environ,P_X86_TABLE=str(args.canonical/'p-source-table.tsv'),EBPFOS_TYPE_BTF=str(admission_btf)))
-        command('misaligned-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'misaligned-lifted.bc','-o',build/'misaligned.o'])
-        for name in ('misaligned.bc','misaligned-lifted.bc','misaligned.o'):shutil.copy2(build/name,out/name)
-        guest('admission-misaligned',admission_image,build/'misaligned.o',expect_rejected=True)
+        for bits in (32,64):
+            name='misaligned'+str(bits)
+            command(name+'-driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g','-DXADD_MISALIGNED_DRIVER','-DXADD_MISALIGNED_BITS='+str(bits),'-emit-llvm','-c',source,'-o',build/(name+'.bc')])
+            command(name+'-lift',['opt-18',*binding_plugins,'-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify',build/(name+'.bc'),'-o',build/(name+'-lifted.bc')],env=dict(__import__('os').environ,P_X86_TABLE=str(args.canonical/'p-source-table.tsv'),EBPFOS_TYPE_BTF=str(admission_btf)))
+            command(name+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/(name+'-lifted.bc'),'-o',build/(name+'.o')])
+            for suffix in ('.bc','-lifted.bc','.o'):shutil.copy2(build/(name+suffix),out/(name+suffix))
+            guest('admission-'+name,admission_image,build/(name+'.o'),expect_rejected=True)
     if len(native)!=1024 or native!=bpf:raise RuntimeError('instruction-family mismatch; raw cases retained')
     if args.family in ('memory-exchange','merged-exchanges','conditional-moves','pointer-compare','following-paths'):
         if any(line.split()[4]!='0' for line in native+bpf):
@@ -241,8 +243,8 @@ try:
     if args.family=='xadd':
         summary=json.loads((out/'summary.json').read_text())
         summary['xadd_descriptor']=args.xadd_descriptor
-        summary['misaligned_word_rejected']=args.xadd_descriptor
-        summary['observables']='32/64-bit old words, wrapping sums and unchanged neighboring fields; LOCK accesses with and without compiler memory clobbers; qword descriptor mode omits IR alignment facts; sequential differential, not an interruption or concurrency proof'
+        summary['misaligned_words_rejected']=[32,64] if args.xadd_descriptor else []
+        summary['observables']='32/64-bit old words, wrapping sums and unchanged neighboring fields; LOCK accesses with and without compiler memory clobbers; descriptor mode omits IR alignment facts for both widths; sequential differential, not an interruption or concurrency proof'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='narrow-bits':
         summary=json.loads((out/'summary.json').read_text())

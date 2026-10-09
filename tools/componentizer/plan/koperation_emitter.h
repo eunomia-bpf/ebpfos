@@ -64,4 +64,15 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   return arguments.empty() ? call : builder.CreateExtractValue(call, 0);
 }
 
+
+// The registered atomic32/64 ABI uses (BTF ID << 8) | recipe. Recipe 3
+// is fetch-add: its native operation is LOCK XADD, returning the old word.
+// The third formal is unused by this recipe but remains in the typed ABI.
+inline Value *emitAtomicFetchAdd(IRBuilder<> &builder, unsigned btfId,
+                                Value *memory, Value *delta) {
+  unsigned bits = delta->getType()->getIntegerBitWidth();
+  return emitKoperation(builder, btfId, (uint64_t(btfId) << 8) | 3,
+      {memory, delta, builder.getIntN(bits, 0)}, bits, true);
+}
+
 } // namespace koperation_data

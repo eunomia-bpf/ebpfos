@@ -72,6 +72,7 @@ alias obligations / {assembly['unavailable']} unavailable**. SC owns trampolines
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Bind unproved-alignment LOCK XADD32 to the existing atomic32 fetch-add recipe; preserve source operands, old word and requested clobbers | WK admission pending. Matched replay removes 352 XADD32 sites: 172 functions leave assembly, 11 core (including `_raw_read_lock`, `rwsem_mark_wake`, `wake_up_q`); none re-enter | 54 host controls; previous compiler fails family codegen; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission; deliberately misaligned 32/64-bit words rejected. Raw: `results/p-xadd32-kop-20261009.tar.gz`, `results/p-xadd32-kop-kvm-20261009.tar.gz` |
 | Bind XADD32/64 register-width modifiers; use the existing LOCK XADD64 descriptor when IR alignment is unproved | WK admission pending. Matched replay removes all 139 XADD64 sites: 46 functions leave assembly, eight core (including `fput`, `up_read`, `up_write`); none re-enter. 55 sites use ordinary BPF atomics, 84 use the opcode descriptor | 53 host controls; previous compiler fails family codegen; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission; deliberately misaligned word rejected. Raw: `results/p-xadd-kop-20261009.tar.gz`, `results/p-xadd-kop-kvm-20261009.tar.gz` |
 | Require proved source alignment for LOCK XADD32/64; preserve volatility and requested memory clobbers; keep unlocked XADD as one local effect | Safety repair, no admission gain claimed. Matched replay retains 352 more XADD32 sites: 172 functions re-enter assembly (11 core; six previously admitted); seven leave. WK admission delta pending | 50 host controls; old compiler invents alignment and drops clobbers; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-xadd-proof-20261009.tar.gz`, `results/p-xadd-proof-kvm-20261009.tar.gz` |
 | Bind LOCK byte AND/OR/XOR without requiring a compiler memory clobber; retain clobbers when present and the existing containing-word proof | WK pending; matched image replay retains 76 fewer AND8 sites. 13 functions leave assembly, two core (`__pte_alloc`, `__unmap_pmd_range`); none re-enter | 49 host controls; previous compiler fails codegen; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-byte-clobber-20261009.tar.gz`, `results/p-byte-clobber-kvm-20261009.tar.gz` |
@@ -82,9 +83,9 @@ alias obligations / {assembly['unavailable']} unavailable**. SC owns trampolines
 | Decode CMOV16/32/64 register and memory operands; select from the existing flags, preserve aliases and read memory unconditionally | WK pending; matched whole-image replay removes 211 CMOV64 sites in 171 functions, including core `strncpy_from_user`; zero functions leave or re-enter assembly | 46 host controls; 1,024 separate native/eBPF KVM pairs, zero differences; all 16 conditions and register widths, canonical stock admission. Raw: `results/p-cmov-20261009.tar.gz`, `results/p-cmov-kvm-20261009.tar.gz` |
 
 Core requirements: exception recovery, GS CPU-storage identity and P7/P8
-task-stack context. Unproved LOCK XADD32 needs an alignment proof or its
-single-opcode KOperation (352 retained sites); six previously admitted names
-are recorded in the replay archive. SC owns static-call trampolines and indirect calls.
+task-stack context. The existing atomic32 fetch-add recipe now binds unproved-alignment
+LOCK XADD32 sites; 58 XADD32 forms remain explicit in the matched replay.
+SC owns static-call trampolines and indirect calls.
 SHA-RORX/BLAKE AVX-512 exceed the unchanged BPF stack limit.
 All-eBPF boot/BusyBox remains untested.
 

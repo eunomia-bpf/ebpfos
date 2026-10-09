@@ -1160,8 +1160,9 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
   // instructions still check the actual pointer with the stock verifier.
   bool nativeLocked = !local &&
       sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
-  unsigned lockedDescriptor = nativeLocked && bits == 64 ?
-      koperation_data::descriptorId(*call->getModule(), "xadd64") : 0;
+  unsigned lockedDescriptor = nativeLocked ?
+      koperation_data::descriptorId(*call->getModule(),
+          bits == 64 ? "xadd64" : "atomic32") : 0;
   if (nativeLocked && !lockedDescriptor) return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
@@ -1187,8 +1188,10 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     old = x86_effects::emitLocalAdd(builder, memory, delta);
     if (!old) return false;
   } else if (nativeLocked) {
-    old = koperation_data::emitKoperation(builder, lockedDescriptor,
-        lockedDescriptor, {memory, delta}, bits, true);
+    old = bits == 32 ? koperation_data::emitAtomicFetchAdd(
+        builder, lockedDescriptor, memory, delta) :
+        koperation_data::emitKoperation(builder, lockedDescriptor,
+            lockedDescriptor, {memory, delta}, bits, true);
   } else {
     old = builder.CreateAtomicRMW(
         AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),
