@@ -22,6 +22,26 @@ from report import compiler_cause, dependency_rank, compiled_binding_rank, previ
 
 
 class Results(unittest.TestCase):
+    def test_report_keeps_completed_retry_when_later_archive_has_only_killed_output(self):
+        row=dict(id=1,function='body',compiled=True,admitted=False,rc=-999)
+        raw=b'0: (79) r1 = *(u64 *)(r2 +0)\nR2 invalid mem access \'scalar\'\n'
+        libbpf=b'libbpf: prog: BPF program load failed\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp=Path(tmp); (tmp/'kvm').mkdir()
+            for name, contents in [('0.tar.gz',{'1.json':b'{"rc":-13,"errno":13,"stage":"load"}',
+                    '1.verifier':raw,'1.libbpf':libbpf}),('recovered-0.tar.gz',{'1.libbpf':b'Killed\n'})]:
+                with tarfile.open(tmp/'kvm'/name,'w:gz') as archive:
+                    for member,data in contents.items():
+                        entry=tarfile.TarInfo('./'+member); entry.size=len(data)
+                        archive.addfile(entry,io.BytesIO(data))
+            refresh_failure_diagnostics(tmp,[row])
+        self.assertEqual(row['rc'],-13)
+        self.assertEqual(row['errno'],13)
+        self.assertTrue(row['stock_verifier_attempted'])
+        self.assertEqual(row['load_verifier_message'],"R2 invalid mem access 'scalar'")
+        self.assertFalse(row['admitted'])
+        self.assertEqual(row['own_body_verdict'],'not_checked')
+
     def test_killed_loader_does_not_discard_other_stock_records(self):
         contents = {'1.json':b'{"rc":0}', '1.verifier':b'actual named success',
                     '1.libbpf':b'actual loader output', '2.libbpf':b'Killed\n',
@@ -431,6 +451,13 @@ processed 12 insns (limit 1000000)
                 data = b"Func#1 ('generated') is safe for any args that match its prototype\n"
                 entry = tarfile.TarInfo('./1.verifier'); entry.size=len(data)
                 archive.addfile(entry,io.BytesIO(data))
+                entry = tarfile.TarInfo('./1.libbpf'); entry.size=0
+                archive.addfile(entry,io.BytesIO(b''))
+                data = b'{"rc":-2,"stage":"load"}'
+                entry = tarfile.TarInfo('./0.json'); entry.size=len(data)
+                archive.addfile(entry,io.BytesIO(data))
+                entry = tarfile.TarInfo('./0.verifier'); entry.size=0
+                archive.addfile(entry,io.BytesIO(b''))
                 data = b"libbpf: bad relo against undefined symbol 'callee'\nlibbpf: failed to load object\n"
                 entry = tarfile.TarInfo('./0.libbpf'); entry.size=len(data)
                 archive.addfile(entry,io.BytesIO(data))

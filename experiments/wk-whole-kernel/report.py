@@ -24,7 +24,7 @@ def verifier_image_label(run):
 
 def refresh_failure_diagnostics(run, rows):
     """Reparse saved load logs so a report never keeps an older parser's error."""
-    from run import apply_verdict
+    from run import apply_verdict, completed_load_records
     from subprograms import configure_names
     path = run/'function-debug-names.tsv.gz'
     if path.exists():
@@ -47,12 +47,13 @@ def refresh_failure_diagnostics(run, rows):
                 name = member.name.removeprefix('./')
                 if not member.isfile() or '.' not in name: continue
                 number, kind = name.rsplit('.', 1)
-                if not number.isdigit() or kind not in {'verifier', 'libbpf'}: continue
+                if not number.isdigit() or kind not in {'json', 'verifier', 'libbpf'}: continue
                 index = int(number)
                 if index in by_id:
-                    logs[index][kind] = archive.extractfile(member).read().decode(errors='replace')
-            for index, saved in logs.items():
-                apply_verdict(by_id[index], {}, saved.get('verifier', ''), saved.get('libbpf', ''))
+                    logs[index][kind] = archive.extractfile(member).read()
+            contents = {f'{index}.{kind}':data for index,saved in logs.items() for kind,data in saved.items()}
+            for index, measured in completed_load_records(contents, logs).items():
+                apply_verdict(by_id[index], measured, measured.pop('verifier_log'), measured.pop('libbpf_log'))
     from subprograms import collect_evidence
     evidence = collect_evidence(rows)
     with gzip.open(run/'subprogram-verdicts.jsonl.gz', 'wt') as stream:
