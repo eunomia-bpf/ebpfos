@@ -1270,6 +1270,76 @@ int main(int argc,char **argv) {
   consensusBuilder.CreateCall(target->getFunctionType(),consensusCallee,{builder.getInt64(0)});
   Analysis erasedConsensus(*module,consensusPath.c_str(),false);IndirectAnalysis erasedConsensusEffects(erasedConsensus);
   if(erasedConsensusEffects.nonCodeSpan(consensusTail,8,0,consensusReturn))return 1;
+  // Identical embedded record types can live in different native parents.
+  // A merge must preserve each parent's extent and callback overlay even
+  // when objectType has a common nominal child for all incoming pointers.
+  int mergeChild=btf__add_struct(types.data,"merge_native_child",16);
+  if(mergeChild<0 || btf__add_field(types.data,"first",word,0,0)<0 ||
+     btf__add_field(types.data,"second",word,64,0)<0)return 2;
+  int mergeUnion=btf__add_union(types.data,"merge_native_overlay",16);
+  if(mergeUnion<0 || btf__add_field(types.data,"data",mergeChild,0,0)<0 ||
+     btf__add_field(types.data,"callback",unionCallback,0,0)<0)return 2;
+  int mergeParent=btf__add_struct(types.data,"merge_native_parent",24);
+  if(mergeParent<0 || btf__add_field(types.data,"prefix",word,0,0)<0 ||
+     btf__add_field(types.data,"storage",mergeUnion,64,0)<0)return 2;
+  int ordinaryParent=btf__add_struct(types.data,"ordinary_merge_parent",24);
+  if(ordinaryParent<0 || btf__add_field(types.data,"prefix",word,0,0)<0 ||
+     btf__add_field(types.data,"storage",mergeChild,64,0)<0)return 2;
+  auto *mergeFunction=Function::Create(FunctionType::get(builder.getVoidTy(),
+    {add->getType(),add->getType(),add->getType(),builder.getInt1Ty(),builder.getInt64Ty()},false),
+    GlobalValue::InternalLinkage,"native_equal_child_merge_controls",*module);
+  IRBuilder<> mergeBuilder(BasicBlock::Create(context,"entry",mergeFunction));
+  for(unsigned index=0;index<3;++index) {
+    auto *root=mergeFunction->getArg(index);
+    auto *definition=cast<Instruction>(mergeBuilder.CreateConstGEP1_64(mergeBuilder.getInt8Ty(),root,-8));
+    recovered.objectAssumptions[root]=mergeChild;
+    recovered.sourceViews[root].push_back({root,-8,unsigned(index==2 ? mergeParent : ordinaryParent),{definition}});
+  }
+  auto *equalData=mergeBuilder.CreateSelect(mergeFunction->getArg(3),mergeFunction->getArg(0),mergeFunction->getArg(1));
+  auto *equalOverlay=mergeBuilder.CreateSelect(mergeFunction->getArg(3),mergeFunction->getArg(0),mergeFunction->getArg(2));
+  auto *nestedMerge=mergeBuilder.CreateSelect(mergeFunction->getArg(3),equalData,mergeFunction->getArg(0));
+  auto *nestedSlot=mergeBuilder.CreateConstGEP1_64(mergeBuilder.getInt8Ty(),nestedMerge,8);
+  auto *equalSlot=mergeBuilder.CreateConstGEP1_64(mergeBuilder.getInt8Ty(),equalOverlay,8);
+  auto *equalDataSlot=mergeBuilder.CreateConstGEP1_64(mergeBuilder.getInt8Ty(),equalData,8);
+  auto *equalIndex=mergeBuilder.CreateAnd(mergeFunction->getArg(4),mergeBuilder.getInt64(7));
+  auto *equalBoundedData=mergeBuilder.CreateGEP(mergeBuilder.getInt8Ty(),equalDataSlot,equalIndex);
+  auto *equalBoundedOverlay=mergeBuilder.CreateGEP(mergeBuilder.getInt8Ty(),equalSlot,equalIndex);
+  auto *equalUse=mergeBuilder.CreateStore(mergeBuilder.getInt8(1),equalSlot);
+  mergeBuilder.CreateRetVoid();IndirectAnalysis mergeEffects(recovered);
+  errs()<<"equal_child_spans types="<<recovered.objectType(equalData)<<","<<recovered.objectType(equalOverlay)
+    <<" prefix="<<mergeEffects.nonCodeSpan(equalData,8,-8,equalUse)
+    <<" data="<<mergeEffects.nonCodeSpan(equalDataSlot,8,0,equalUse)
+    <<" bounded="<<mergeEffects.nonCodeSpan(equalBoundedData,1,0,equalUse)
+    <<" overlay_prefix="<<mergeEffects.nonCodeSpan(equalOverlay,8,0,equalUse)
+    <<" code="<<mergeEffects.nonCodeSpan(equalSlot,1,0,equalUse)
+    <<" bounded_code="<<mergeEffects.nonCodeSpan(equalBoundedOverlay,1,0,equalUse)
+    <<" negative="<<mergeEffects.nonCodeSpan(equalData,1,-9,equalUse)
+    <<" overrun="<<mergeEffects.nonCodeSpan(equalDataSlot,9,0,equalUse)<<"\n";
+  if(recovered.objectType(equalData)!=unsigned(mergeChild) || recovered.objectType(equalOverlay)!=unsigned(mergeChild) ||
+     !mergeEffects.nonCodeSpan(equalData,8,-8,equalUse) ||
+     !mergeEffects.nonCodeSpan(equalDataSlot,8,0,equalUse) ||
+     !mergeEffects.nonCodeSpan(equalBoundedData,1,0,equalUse) ||
+     !mergeEffects.nonCodeSpan(equalOverlay,8,0,equalUse) ||
+     mergeEffects.nonCodeSpan(equalSlot,1,0,equalUse) ||
+     mergeEffects.nonCodeSpan(equalBoundedOverlay,1,0,equalUse) ||
+     mergeEffects.nonCodeSpan(equalData,1,-9,equalUse) ||
+     mergeEffects.nonCodeSpan(equalDataSlot,9,0,equalUse)) {
+    errs()<<"common nominal child lost an incoming native parent's data/code extent\n";return 1;
+  }
+  json::Object mergedWrite=recovered.site(equalUse);
+  bool mergedScoped=mergeEffects.scopeUnknownWrite(equalSlot,1,equalUse,mergedWrite);
+  errs()<<"equal_child_write_scope="<<mergedScoped<<"\n";
+  if(!mergedScoped ||
+     !mergeEffects.fields.at({unsigned(unionCallback),1}).unknown.count("unresolved_field_write"))return 1;
+  recovered.sourceViews[equalData].push_back({equalData,-8,unsigned(mergeParent),{cast<Instruction>(equalData)}});
+  bool mergedDeclaredCode=mergeEffects.nonCodeSpan(equalDataSlot,1,0,equalUse);
+  errs()<<"equal_child_merged_view_data="<<mergedDeclaredCode<<"\n";
+  json::Object nestedWrite=recovered.site(equalUse);
+  bool nestedScoped=mergeEffects.scopeUnknownWrite(nestedSlot,1,equalUse,nestedWrite);
+  bool nestedData=mergeEffects.nonCodeSpan(nestedSlot,1,0,equalUse);
+  errs()<<"equal_child_nested_view_data="<<nestedData<<" scoped="<<nestedScoped<<"\n";
+  if(mergedDeclaredCode || nestedData || !nestedScoped)return 1;
+  recovered.sourceViews.erase(equalData);
   // A partial byte store into an ops slot remains an unknown producer of
   // that field. Its complete native extent does not poison an unrelated
   // ops record. Exercise discovery and propagation, not just span helpers.
@@ -1336,6 +1406,7 @@ int main(int argc,char **argv) {
      !openScopedEffects.fields.at({expected,0}).unknown.count("unattributed_memory_writes") ||
      verifyModule(scopedModule,&errs()))return 1;
   if(verifyModule(*module,&errs()))return 1;
+  outs()<<"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass\n";
   outs()<<"Bounded partial stores retain unknown producers on every native callback overlay; unrelated ops remain independent, overruns and erased inputs remain global: pass\n";
   outs()<<"Ambiguous native record allocations exclude effects only across every matching source view; callback/erased slots, fragments, physical drift, multiple objects and overruns remain unknown: pass\n";
   outs()<<"Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass\n";

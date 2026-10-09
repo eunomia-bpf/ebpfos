@@ -404,14 +404,45 @@ struct IndirectAnalysis {
     return (btf_is_ptr(record) && !codePrototype(type)) || btf_is_int(record) ||
       btf_is_enum(record) || btf_is_enum64(record) || btf_is_float(record);
   }
-  bool scopeUnknownWrite(Value *address,uint64_t bytes,Instruction *use,json::Object &row) {
-    // A bounded native write can damage these callback fields, including
-    // partial slots and every union overlay. It does not damage unrelated
-    // records. Keep the effect unknown on every touched field; this is
-    // neither a producer proof nor write/pointer authority for generated IR.
+  bool spanInputs(Value *base,std::set<Value *> &leaves,std::set<Value *> &merges) {
+    std::set<Value *> pending{base},seen;
+    while(!pending.empty()) {
+      auto *input=*pending.begin();pending.erase(pending.begin());
+      if(!input->getType()->isPointerTy() || input->getType()->getPointerAddressSpace())return false;
+      input=input->stripPointerCastsAndAliases();
+      if(input->getType()->getPointerAddressSpace() || a.conflictingLocal(input) ||
+         erasedCodeObjects.count(input))return false;
+      if(!seen.insert(input).second)continue;
+      if(seen.size()>512)return false;
+      if(auto *phi=dyn_cast<PHINode>(input)) {
+        merges.insert(input);for(auto &value:phi->incoming_values())pending.insert(value);
+      } else if(auto *select=dyn_cast<SelectInst>(input)) {
+        merges.insert(input);pending.insert(select->getTrueValue());pending.insert(select->getFalseValue());
+      } else if(auto *freeze=dyn_cast<FreezeInst>(input)) {
+        merges.insert(input);pending.insert(freeze->getOperand(0));
+      } else leaves.insert(input);
+    }
+    return !leaves.empty();
+  }
+  bool writeSpanFields(Value *address,uint64_t bytes,int64_t displacement,Instruction *use,std::set<Field> &affected) {
     if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace() ||
        a.conflictingLocal(address))return false;
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+    if(__builtin_add_overflow(offset,displacement,&offset))return false;
+    if(a.mergeValue(base)) {
+      if(spanMerges.size()>=24 || !spanMerges.insert(base).second)return false;
+      std::set<Value *> leaves,merges;bool valid=spanInputs(base,leaves,merges);
+      for(auto *leaf:leaves)if(valid)valid=writeSpanFields(leaf,bytes,offset,use,affected);
+      spanMerges.erase(base);if(!valid)return false;
+      // A declaration on the merged address is an additional storage view,
+      // not a replacement for either incoming object's callback overlays.
+      for(auto *merge:merges)for(auto &view:a.sourceViews[merge])if(a.viewApplies(view,use)) {
+        int64_t delta;
+        if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+           !codeSpanFields(view.record,delta,bytes,affected))return false;
+      }
+      return true;
+    }
     if(auto cpu=a.currentCpuSource(base)) {
       if(__builtin_add_overflow(offset,cpu->offset,&offset))return false;
       base=cpu->object;
@@ -419,7 +450,6 @@ struct IndirectAnalysis {
     unsigned root=a.objectType(base);auto *native=a.btf.type(a.btf.strip(root));
     if(offset<0 || erasedCodeObjects.count(base) || !native ||
        (!btf_is_struct(native) && !btf_is_union(native) && !btf_is_array(native)))return false;
-    std::set<Field> affected;
     if(!codeSpanFields(root,offset,bytes,affected))return false;
     for(auto &view:a.sourceViews[base]) {
       int64_t embedding,delta;
@@ -428,7 +458,15 @@ struct IndirectAnalysis {
       if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
          !codeSpanFields(view.record,delta,bytes,affected))return false;
     }
-    if(affected.empty())return false;
+    return true;
+  }
+  bool scopeUnknownWrite(Value *address,uint64_t bytes,Instruction *use,json::Object &row) {
+    // A bounded native write can damage these callback fields, including
+    // partial slots and every union overlay. It does not damage unrelated
+    // records. Keep the effect unknown on every touched field; this is
+    // neither a producer proof nor write/pointer authority for generated IR.
+    std::set<Field> affected;
+    if(!writeSpanFields(address,bytes,0,use,affected) || affected.empty())return false;
     json::Array written;
     for(auto field:affected) {
       auto &effect=info(field);effect.unknown.insert("unresolved_field_write");
@@ -469,35 +507,8 @@ struct IndirectAnalysis {
     if(__builtin_add_overflow(low,displacement,&low) ||
        __builtin_add_overflow(high,displacement,&high) ||
        !variable || low<0 || high<low || bytes>UINT64_MAX-uint64_t(high-low))return false;
-    if(erasedCodeObjects.count(base))return false;
-    unsigned root=a.objectType(base),type=root;bool record=false;
-    for(unsigned depth=0;depth<=24;++depth) {
-      auto *t=a.btf.type(a.btf.strip(type));if(!t)return false;
-      if(btf_is_struct(t) || btf_is_union(t)){record=true;break;}
-      if(!btf_is_array(t))break;
-      type=btf_array(t)->type;
-    }
     uint64_t span=uint64_t(high-low)+bytes;
-    if(!record) {
-      if(auto *local=dyn_cast<AllocaInst>(base);local && a.localEffectStorage.count(local))
-        return localRecordDataSpan(local,low,span,use ? use : dyn_cast<Instruction>(address));
-      auto view=enclosingSourceView(base,use ? use : dyn_cast<Instruction>(address));int64_t delta;
-      return view && !__builtin_sub_overflow(low,view->second,&delta) && delta>=0 &&
-        dataSpan(view->first,delta,span);
-    }
-    if(!record || !dataSpan(root,uint64_t(low),span))return false;
-    // The bounded interval has the same native overlays as a constant
-    // access. A range inside the data view can still reach an enclosing
-    // union's callback, so check every applicable parent over the whole range.
-    for(auto &view:a.sourceViews[base]) {
-      int64_t embedding,delta;
-      if(!a.viewApplies(view,use ? use : dyn_cast<Instruction>(address)) ||
-         __builtin_sub_overflow(int64_t(0),view.offset,&embedding) ||
-         !a.embeddedRecord(view.record,root,embedding))continue;
-      if(__builtin_sub_overflow(low,view.offset,&delta) || delta<0 ||
-         !dataSpan(view.record,delta,span))return false;
-    }
-    return true;
+    return nonCodeSpan(base,span,low,use ? use : dyn_cast<Instruction>(address));
   }
   std::optional<std::pair<unsigned,int64_t>> enclosingSourceView(Value *base,Instruction *use,bool *present=nullptr) {
     if(present)*present=false;
@@ -533,6 +544,28 @@ struct IndirectAnalysis {
     if(auto cpu=a.currentCpuSource(base)) {
       if(erasedCodeObjects.count(cpu->object) || __builtin_add_overflow(offset,cpu->offset,&offset))return false;
       return offset>=0 && dataSpan(a.objectType(cpu->object),offset,bytes);
+    }
+    if(a.mergeValue(base)) {
+      // Even a common native child type does not describe its enclosing
+      // objects' callback overlays or extents. Check every incoming span
+      // before consulting the merge's nominal type. A seedless SSA cycle
+      // proves nothing; changed addresses still need their own bounds.
+      if(spanMerges.size()>=24 || !spanMerges.insert(base).second)return false;
+      // objectType independently checks every incoming native identity.
+      // Retain that seed while visiting pointer-load backedges, as its own
+      // type solver does; the byte/overlay proof below still checks all
+      // incoming addresses and grants no bound to an advancing SSA cycle.
+      unsigned seed=a.objectType(base);bool seeded=seed && !a.objectAssumptions.count(base);
+      if(seeded)a.objectAssumptions[base]=seed;
+      std::set<Value *> leaves,merges;bool data=spanInputs(base,leaves,merges);
+      for(auto *input:leaves)if(data)data=nonCodeSpan(input,bytes,offset,use);
+      for(auto *merge:merges)for(auto &view:a.sourceViews[merge])if(data && a.viewApplies(view,use)) {
+        int64_t delta;
+        data=!__builtin_sub_overflow(offset,view.offset,&delta) && delta>=0 &&
+          dataSpan(view.record,delta,bytes);
+      }
+      if(seeded)a.objectAssumptions.erase(base);
+      spanMerges.erase(base);return data;
     }
     unsigned root=a.objectType(base);
     auto record=[&](unsigned type) {
@@ -637,30 +670,6 @@ struct IndirectAnalysis {
         dataSpan(view->first,delta,bytes);
     }
     if(present)return false;
-    if(a.mergeValue(base)) {
-      // Different native records need no common nominal field identity to
-      // exclude a write: the complete span must miss code on every incoming
-      // address. Collect independent inputs; a seedless SSA cycle proves
-      // nothing, and address-changing cycles still need their own bounds.
-      if(spanMerges.size()>=24 || !spanMerges.insert(base).second)return false;
-      std::set<Value *> pending{base},seen,leaves;bool data=true;
-      while(data && !pending.empty()) {
-        auto *input=*pending.begin();pending.erase(pending.begin());
-        if(!input->getType()->isPointerTy() || input->getType()->getPointerAddressSpace()) {data=false;break;}
-        input=input->stripPointerCastsAndAliases();
-        if(input->getType()->getPointerAddressSpace()) {data=false;break;}
-        if(!seen.insert(input).second)continue;
-        if(seen.size()>512){data=false;break;}
-        if(auto *phi=dyn_cast<PHINode>(input))for(auto &value:phi->incoming_values())pending.insert(value);
-        else if(auto *select=dyn_cast<SelectInst>(input)) {
-          pending.insert(select->getTrueValue());pending.insert(select->getFalseValue());
-        } else if(auto *freeze=dyn_cast<FreezeInst>(input))pending.insert(freeze->getOperand(0));
-        else leaves.insert(input);
-      }
-      data &= !leaves.empty();
-      for(auto *input:leaves)if(data)data=nonCodeSpan(input,bytes,offset,use);
-      spanMerges.erase(base);return data;
-    }
     return boundedDataSpan(address,bytes,displacement,use);
   }
   bool nonCodeAccess(Value *address,Type *valueType,Instruction *use=nullptr) {

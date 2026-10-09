@@ -1,6 +1,6 @@
 # SC call barriers, ranked against CORE.md
 
-WK 215402 graph and current CORE.md membership:
+WK 004617 graph and current CORE.md membership:
 **2,142 core image members / 21,462 image roots**.
 Each count is distinct roots reaching an unresolved owner. Sets overlap;
 these are priorities, not admissions. Indirect sites use the current C++
@@ -23,20 +23,20 @@ Static owners are actual graph edges to open bound entries.
 | `__SCK__apic_call_read` | 1,485 | 14,368 |
 
 Clocksource has five observed targets; its writer effects remain open.
-APIC read also blocks **8,805 compiled functions** in WK, a separate measure;
+APIC read also blocks **8,828 compiled functions** in WK, a separate measure;
 its unknown update destinations remain open. Core callback sets include five
 scheduling targets in `balance_callback.func` and 72 targets in
 `callback_head.func`; neither set closes yet.
 
-Raw: `results/sc-erased-callback-origins-20261009.tar.gz:priority/`: `summary.json`,
+Raw: `results/sc-merged-storage-effects-20261009.tar.gz:priority/`: `summary.json`,
 `ranked-bindings.json`, `ranked-bindings.tsv`, C++ report projections,
 `projection-inputs.json`, `project.py`, `rank-calls.py`, `report.log`.
-M2's SCC tool passes **77,310** independent root membership checks;
+M2's SCC tool passes **76,710** independent root membership checks;
 337 static binding owner sets come from actual WK graph edges.
-Graph: `results/wk-20261008T215402Z/functions.tsv.gz`;
+Graph: `results/wk-20261009T004617Z/functions.tsv.gz`;
 CORE membership: `results/m2-core-wk-191144-20261008.tar.gz`.
 No new census or canonical copy.
 
-Latest bounded-write rule preserves the call-owner/field/target projection and
-static report; these ranks remain unchanged. Comparison:
-`results/sc-enclosing-source-effects-20261009.tar.gz:priority-projection.json`.
+Incoming-span rule preserves the call-owner/field/target projection and static
+report; no set closes. Comparison:
+`results/sc-merged-storage-effects-20261009.tar.gz:priority-projection.json`.
