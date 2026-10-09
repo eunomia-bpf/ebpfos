@@ -10,7 +10,7 @@ int main(int argc,char **argv) {
   if(argc!=2)return 2;
   unsigned checks=0;
   auto expect=[&](bool value){++checks;if(!value)std::abort();};
-  for(unsigned control=0;control<4;++control) {
+  for(unsigned control=0;control<7;++control) {
     LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
     if(!module)return 2;
     auto *reader=module->getFunction("arch_asym_cpu_priority");
@@ -22,9 +22,26 @@ int main(int argc,char **argv) {
       ret->setOperand(0,builder.CreateAdd(ret->getReturnValue(),reader->getArg(0)));
     }
     if(control==3)module->setModuleInlineAsm(".pushsection .discard.addressable\n.quad arch_asym_cpu_priority\n.popsection");
+    if(control>=4) {
+      auto *record=new GlobalVariable(*module,reader->getType(),false,GlobalValue::InternalLinkage,
+          reader,"addressability_record");
+      record->setSection(".discard.addressable");
+      if(control==5) {
+        auto *observer=Function::Create(FunctionType::get(reader->getType(),false),
+            GlobalValue::ExternalLinkage,"observe_record",*module);
+        IRBuilder<> builder(BasicBlock::Create(context,"entry",observer));
+        builder.CreateRet(builder.CreateLoad(reader->getType(),record));
+      }
+      if(control==6) {
+        auto *entries=ArrayType::get(reader->getType(),2);
+        auto *used=new GlobalVariable(*module,entries,false,GlobalValue::AppendingLinkage,
+            ConstantArray::get(entries,{reader,record}),"llvm.compiler.used");
+        used->setSection("llvm.metadata");
+      }
+    }
     x86_effects::analyzeCpuStorage(*module);
     reader=module->getFunction("arch_asym_cpu_priority");writer=module->getFunction("sched_set_itmt_core_prio");
-    expect(reader->getArg(0)->getType()->isPointerTy()==(control==0));
+    expect(reader->getArg(0)->getType()->isPointerTy()==(control==0 || control==4 || control==6));
     expect(writer->getArg(1)->getType()->isPointerTy());
     expect(writer->getAttributes().getParamAttr(1,"ebpfos.percpu.source").getValueAsString()=="sched_core_priority");
     expect(writer->getMemoryEffects().getModRef(IRMemLocation::ArgMem)==ModRefInfo::ModRef);

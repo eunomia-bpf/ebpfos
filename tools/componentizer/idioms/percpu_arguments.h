@@ -8,6 +8,19 @@
 
 namespace x86_effects {
 using namespace llvm;
+// Addressability records are linker metadata, not a callable pointer escape.
+// Real function tables, aliases and executable observations still require an
+// unchanged signature. Check every use of a private discard record as well.
+inline bool cpuMetadataAddress(User *root, SmallPtrSetImpl<User *> &seen) {
+  if (!seen.insert(root).second) return true;
+  if (auto *global = dyn_cast<GlobalVariable>(root)) {
+    if (global->getName() == "llvm.used" || global->getName() == "llvm.compiler.used") return true;
+    if (!global->hasLocalLinkage() || !global->getSection().starts_with(".discard.addressable")) return false;
+  } else if (!isa<ConstantExpr>(root) && !isa<ConstantArray>(root)) return false;
+  if (root->user_empty() && !isa<GlobalVariable>(root)) return false;
+  for (User *user : root->users()) if (!cpuMetadataAddress(user, seen)) return false;
+  return true;
+}
 // A CPU argument used solely to select one static object becomes that object's
 // instance capability. The caller proves the array bound. No scalar-to-pointer
 // cast, index clamp, nullable fallback, trust or lifetime annotation is added.
@@ -20,6 +33,10 @@ inline unsigned lowerCpuArguments(Module &module, const SmallPtrSetImpl<Function
     bool direct = true;
     for (auto *user : old->users()) {
       auto *call = dyn_cast<CallInst>(user);
+      if (!call) {
+        SmallPtrSet<User *, 16> seen;
+        if (cpuMetadataAddress(user, seen)) continue;
+      }
       if (!call || call->getCalledOperand() != old || call->getFunctionType() != old->getFunctionType() ||
           call->isMustTailCall() || call->getNumOperandBundles()) { direct = false; break; }
       calls.push_back(call);
@@ -140,7 +157,8 @@ inline unsigned lowerCpuArguments(Module &module, const SmallPtrSetImpl<Function
         replacement->setTailCallKind(call->getTailCallKind()); replacement->copyMetadata(*call);
         replacement->takeName(call); call->replaceAllUsesWith(replacement); call->eraseFromParent();
       }
-      if(!old->use_empty())report_fatal_error("CPU capability ABI has an unconverted user");
+      // Only the non-executable address records validated above remain.
+      old->replaceAllUsesWith(next);
       old->eraseFromParent(); ++changed;
       errs()<<"U_PERCPU_ARGUMENT "<<next->getName()<<" arg="<<index<<" source="<<source->getName()<<'\n';
       break; // At most one source object capability per function this round.
