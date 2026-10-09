@@ -16,8 +16,8 @@ admissions** (including auxiliaries). This is not the full-image headline.
 Recovery retained all 625 verdicts when WK reparsed the 22 real KVM archives;
 remaining load preparations continue without recompilation.
 
-Last completed canonical WK `191144`: **13,758 compiled / 2,347 own-body
-admitted / 2,194 closure-complete of 20,965**. Current file-body replay:
+Current canonical totals: [WK status](../wk-whole-kernel/STATUS.md).
+Last matched file-body replay:
 **27/29 compiled, eight named own bodies admitted**, unchanged. All-eBPF
 boot/BusyBox remains untested.
 
