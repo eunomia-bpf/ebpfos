@@ -79,6 +79,14 @@ break the pairing. This refines candidate dependencies only: public inputs,
 mutable key memory and unattributed writes remain unresolved, and no object
 projection becomes a pointer fact or a closed binding.
 
+Write intervals retain dominating integer comparisons, every source input of
+a private scalar parameter, casts and PHI edges. A unit-increment loop is
+bounded only when all initial values lie below its checked endpoint; low-bit
+comparisons must equal the counter throughout that interval. Unknown inputs
+and skipped endpoints remain unresolved. The full native byte span still
+checks extents and callback overlays; these facts supply no pointer authority,
+nominal type or callable prototype.
+
 Discovery includes `tracepoint_probe_register_prio_may_exist`, alongside
 register, priority-register and unregister. Complete producing flows and
 private caller paths are stored once in `registration_effects`; per-binding

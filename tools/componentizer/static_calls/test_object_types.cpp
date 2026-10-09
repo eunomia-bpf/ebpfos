@@ -2269,4 +2269,115 @@ int main(int argc,char **argv) {
   outs()<<"Local callback/key merge backedges retain all finite inputs; undefined seeds and mutable memory remain unresolved: pass\n";
   outs()<<"Indexed aggregate fields retain native BTF identity; layout-only producer guesses and changed physical storage refused: pass\n";
   outs()<<"Exact current CPU rebasing retains native fields and spans; unknown selectors, changed GS loads, non-CPU templates and code/crossing spans refused: pass\n";
+  // Effect intervals may use all retained inputs of a private scalar
+  // parameter. They never become nominal pointer or callee identities.
+  Module intervalModule("private-input-intervals",context);
+  intervalModule.setDataLayout(module->getDataLayout());
+  Analysis intervalSource(intervalModule,argv[2],false);
+  int intervalWord=btf__add_int(intervalSource.btf.data,"interval_word",8,BTF_INT_SIGNED);
+  int intervalPointer=btf__add_ptr(intervalSource.btf.data,intervalSource.prototype(firstCallback));
+  int intervalArray=btf__add_array(intervalSource.btf.data,intervalWord,intervalWord,11);
+  int intervalRecord=btf__add_struct(intervalSource.btf.data,"interval_effect_record",96);
+  if(intervalWord<0 || intervalPointer<0 || intervalArray<0 || intervalRecord<0 ||
+     btf__add_field(intervalSource.btf.data,"data",intervalArray,0,0)<0 ||
+     btf__add_field(intervalSource.btf.data,"callback",intervalPointer,704,0)<0)return 2;
+  auto *intervalPhysical=StructType::get(ArrayType::get(builder.getInt64Ty(),11),add->getType());
+  auto *intervalObject=new GlobalVariable(intervalModule,intervalPhysical,false,
+    GlobalValue::InternalLinkage,ConstantAggregateZero::get(intervalPhysical),"interval_data_object");
+  intervalSource.objectAssumptions[intervalObject]=intervalRecord;
+  auto *intervalHelper=Function::Create(FunctionType::get(builder.getVoidTy(),{builder.getInt32Ty()},false),
+    GlobalValue::InternalLinkage,"private_interval_write",intervalModule);
+  auto *intervalEntry=BasicBlock::Create(context,"entry",intervalHelper);
+  auto *intervalLoop=BasicBlock::Create(context,"loop",intervalHelper);
+  auto *intervalExit=BasicBlock::Create(context,"exit",intervalHelper);
+  IRBuilder<> intervals(intervalEntry);intervals.CreateBr(intervalLoop);intervals.SetInsertPoint(intervalLoop);
+  auto *intervalIndex=intervals.CreatePHI(builder.getInt32Ty(),2);
+  intervalIndex->addIncoming(intervalHelper->getArg(0),intervalEntry);
+  auto *intervalWide=intervals.CreateSExt(intervalIndex,builder.getInt64Ty());
+  auto *intervalAddress=intervals.CreateGEP(builder.getInt64Ty(),intervalObject,intervalWide);
+  auto *intervalWrite=intervals.CreateStore(builder.getInt64(0),intervalAddress);
+  auto *intervalNext=intervals.CreateAdd(intervalIndex,builder.getInt32(1));
+  auto *intervalEnd=intervals.CreateICmpEQ(intervalNext,builder.getInt32(11));
+  intervals.CreateCondBr(intervalEnd,intervalExit,intervalLoop);
+  intervalIndex->addIncoming(intervalNext,intervalLoop);intervals.SetInsertPoint(intervalExit);intervals.CreateRetVoid();
+  auto *intervalCaller=Function::Create(FunctionType::get(builder.getVoidTy(),{builder.getInt32Ty()},false),
+    GlobalValue::ExternalLinkage,"guarded_interval_entry",intervalModule);
+  auto *callerEntry=BasicBlock::Create(context,"entry",intervalCaller);
+  auto *callerGood=BasicBlock::Create(context,"good",intervalCaller);
+  auto *callerExit=BasicBlock::Create(context,"exit",intervalCaller);
+  intervals.SetInsertPoint(callerEntry);
+  intervals.CreateCondBr(intervals.CreateICmpULT(intervalCaller->getArg(0),builder.getInt32(11)),callerGood,callerExit);
+  intervals.SetInsertPoint(callerGood);auto *intervalCall=intervals.CreateCall(intervalHelper,{intervalCaller->getArg(0)});
+  intervalSource.indexSourceInputs(intervalCall,intervalHelper);intervals.CreateBr(callerExit);
+  intervals.SetInsertPoint(callerExit);intervals.CreateRetVoid();
+  IndirectAnalysis intervalEffects(intervalSource);
+  auto below11=ConstantRange(APInt(32,0),APInt(32,11));
+  auto initialRange=intervalEffects.integerRange(intervalHelper->getArg(0),false,intervalWrite);
+  auto loopRange=intervalEffects.integerRange(intervalIndex,false,intervalWrite);
+  errs()<<"private_interval_initial="<<initialRange<<" loop="<<loopRange<<"\n";
+  if(!below11.contains(initialRange) || initialRange.isEmptySet() ||
+     !below11.contains(loopRange) || loopRange.isEmptySet() ||
+     !intervalEffects.nonCodeAccess(intervalAddress,builder.getInt64Ty(),intervalWrite) ||
+     intervalEffects.nonCodeSpan(intervalAddress,9,0,intervalWrite)) {
+    errs()<<"private input interval failed or hid callback overlap\n";return 1;
+  }
+  // The source counter may be widened, with its low bits compared at
+  // the backedge. Keep that representation only inside a proven interval.
+  intervals.SetInsertPoint(cast<Instruction>(intervalEnd));
+  auto *maskedNext=intervals.CreateAnd(intervalNext,builder.getInt32(255));
+  cast<ICmpInst>(intervalEnd)->setOperand(0,maskedNext);
+  intervals.SetInsertPoint(intervalWrite);
+  auto *maskedWide=intervals.CreateAnd(intervalWide,builder.getInt64(255));
+  auto *maskedAddress=intervals.CreateGEP(builder.getInt64Ty(),intervalObject,maskedWide);
+  if(!below11.contains(intervalEffects.integerRange(intervalIndex,false,intervalWrite)) ||
+     !intervalEffects.nonCodeAccess(maskedAddress,builder.getInt64Ty(),intervalWrite) ||
+     intervalEffects.nonCodeSpan(maskedAddress,9,0,intervalWrite))return 1;
+  // A comparison whose two successors coincide proves no condition.
+  auto *callerBranch=cast<BranchInst>(callerEntry->getTerminator());
+  callerBranch->setSuccessor(1,callerGood);intervalEffects.ranges.erase(intervalCaller);
+  if(below11.contains(intervalEffects.integerRange(intervalHelper->getArg(0),false,intervalWrite)))return 1;
+  callerBranch->setSuccessor(1,callerExit);intervalEffects.ranges.erase(intervalCaller);
+  auto savedScalarInput=intervalSource.sourceInputs.at({intervalCall,intervalHelper});
+  intervalSource.sourceInputs.erase({intervalCall,intervalHelper});
+  if(below11.contains(intervalEffects.integerRange(intervalHelper->getArg(0),false,intervalWrite)))return 1;
+  intervalSource.sourceInputs[{intervalCall,intervalHelper}]=std::move(savedScalarInput);
+  // A new unrestricted caller reopens the incoming range and the effect.
+  auto *unknownInterval=Function::Create(intervalCaller->getFunctionType(),GlobalValue::ExternalLinkage,
+    "unknown_interval_entry",intervalModule);
+  intervals.SetInsertPoint(BasicBlock::Create(context,"entry",unknownInterval));
+  auto *unknownIntervalCall=intervals.CreateCall(intervalHelper,{unknownInterval->getArg(0)});
+  intervalSource.indexSourceInputs(unknownIntervalCall,intervalHelper);intervals.CreateRetVoid();
+  if(below11.contains(intervalEffects.integerRange(intervalIndex,false,intervalWrite)) ||
+     intervalEffects.nonCodeAccess(intervalAddress,builder.getInt64Ty(),intervalWrite) ||
+     intervalEffects.nonCodeAccess(maskedAddress,builder.getInt64Ty(),intervalWrite))return 1;
+  intervalSource.effectCallers[intervalHelper].pop_back();unknownIntervalCall->eraseFromParent();
+  // External/address-taken definitions cannot inherit a closed caller set.
+  intervalHelper->setLinkage(GlobalValue::ExternalLinkage);
+  if(below11.contains(intervalEffects.integerRange(intervalHelper->getArg(0),false,intervalWrite)))return 1;
+  intervalHelper->setLinkage(GlobalValue::InternalLinkage);
+  auto *intervalEscape=new GlobalVariable(intervalModule,intervalHelper->getType(),false,
+    GlobalValue::InternalLinkage,intervalHelper,"address_taken_interval");
+  if(below11.contains(intervalEffects.integerRange(intervalHelper->getArg(0),false,intervalWrite)))return 1;
+  intervalEscape->eraseFromParent();
+  // An endpoint seed and a skipped endpoint do not satisfy the induction.
+  intervals.SetInsertPoint(callerGood->getTerminator());
+  auto *endpointCall=intervals.CreateCall(intervalHelper,{builder.getInt32(11)});
+  intervalSource.indexSourceInputs(endpointCall,intervalHelper);
+  if(below11.contains(intervalEffects.integerRange(intervalIndex,false,intervalWrite)))return 1;
+  intervalSource.effectCallers[intervalHelper].pop_back();endpointCall->eraseFromParent();
+  auto *negativeCall=intervals.CreateCall(intervalHelper,{builder.getInt32(-1)});
+  intervalSource.indexSourceInputs(negativeCall,intervalHelper);
+  if(below11.contains(intervalEffects.integerRange(intervalIndex,false,intervalWrite)))return 1;
+  intervalSource.effectCallers[intervalHelper].pop_back();negativeCall->eraseFromParent();
+
+  cast<BinaryOperator>(intervalNext)->setOperand(1,builder.getInt32(2));
+  if(below11.contains(intervalEffects.integerRange(intervalIndex,false,intervalWrite)))return 1;
+  cast<BinaryOperator>(intervalNext)->setOperand(1,builder.getInt32(1));
+  cast<BinaryOperator>(maskedNext)->setOperand(1,builder.getInt32(10));
+  if(below11.contains(intervalEffects.integerRange(intervalIndex,false,intervalWrite)))return 1;
+  cast<BinaryOperator>(maskedNext)->setOperand(1,builder.getInt32(255));
+  if(!below11.contains(intervalEffects.integerRange(intervalIndex,false,intervalWrite)) ||
+     verifyModule(intervalModule,&errs()))return 1;
+  outs()<<"Closed private scalar inputs and guarded unit induction retain bounded native effects; public, address-taken, unknown inputs, endpoint seeds, skipped endpoints and callback crossings refused: pass\n";
+
 }

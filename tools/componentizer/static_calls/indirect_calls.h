@@ -61,14 +61,109 @@ struct IndirectAnalysis {
   std::set<Value *> erasedCodeObjects;
   struct RangeContext {
     AssumptionCache assumptions;
+    DominatorTree dominators;
     LazyValueInfo values;
     explicit RangeContext(Function &function):assumptions(function),
+      dominators(function),
       values(&assumptions,&function.getParent()->getDataLayout()) {}
   };
   // Source effects are discovered before lowering mutates IR. Keep each
   // instruction's path facts separate; a guard in another block is no bound.
   std::map<Function *,std::unique_ptr<RangeContext>> ranges;
+  std::set<Value *> rangePath;
+  unsigned rangeVisits=0;
+  ConstantRange sourceRange(Value *value,Instruction *use,unsigned depth=0) {
+    auto result=computeConstantRange(value,false);
+    if(!use || depth>=24 || ++rangeVisits>512 || !rangePath.insert(value).second)return result;
+    auto leave=make_scope_exit([&]{rangePath.erase(value);});
+    auto &context=ranges[use->getFunction()];
+    if(!context)context=std::make_unique<RangeContext>(*use->getFunction());
+    result=result.intersectWith(context->values.getConstantRange(value,use,false));
+    // LVI can abandon a large predecessor graph. A constant comparison on
+    // a dominating CFG edge still supplies its exact modular integer range.
+    for(auto *node=context->dominators.getNode(use->getParent());node;node=node->getIDom()) {
+      auto *branch=dyn_cast<BranchInst>(node->getBlock()->getTerminator());
+      auto *compare=branch && branch->isConditional() ? dyn_cast<ICmpInst>(branch->getCondition()) : nullptr;
+      if(!compare || branch->getSuccessor(0)==branch->getSuccessor(1))continue;
+      auto predicate=compare->getPredicate();Value *left=compare->getOperand(0),*right=compare->getOperand(1);
+      if(right==value){std::swap(left,right);predicate=ICmpInst::getSwappedPredicate(predicate);}
+      auto *constant=dyn_cast<ConstantInt>(right);
+      if(left!=value || !constant)continue;
+      for(unsigned edge=0;edge<2;++edge)
+        if(context->dominators.dominates(BasicBlockEdge(branch->getParent(),branch->getSuccessor(edge)),use->getParent())) {
+          auto fact=ConstantRange::makeExactICmpRegion(edge ? ICmpInst::getInversePredicate(predicate) : predicate,constant->getValue());
+          result=result.intersectWith(fact);
+        }
+    }
+    if(auto *argument=dyn_cast<Argument>(value);argument && a.closedInputs(argument->getParent())) {
+      auto incoming=ConstantRange::getEmpty(value->getType()->getIntegerBitWidth());bool complete=true;
+      for(auto *call:a.effectCallers[argument->getParent()]) {
+        auto *actual=a.actualArgument(call,argument);
+        if(!actual || actual->getType()!=value->getType()){complete=false;break;}
+        incoming=incoming.unionWith(sourceRange(actual,call,depth+1));
+      }
+      if(complete)result=result.intersectWith(incoming);
+    } else if(auto *cast=dyn_cast<CastInst>(value);cast && cast->getOperand(0)->getType()->isIntegerTy()) {
+      auto opcode=cast->getOpcode();
+      if(opcode==Instruction::SExt || opcode==Instruction::ZExt || opcode==Instruction::Trunc)
+        result=result.intersectWith(sourceRange(cast->getOperand(0),use,depth+1).castOp(opcode,value->getType()->getIntegerBitWidth()));
+    } else if(auto *phi=dyn_cast<PHINode>(value);phi && phi->getNumIncomingValues()==2) {
+      // A unit increment returned to this header only while it differs
+      // from a constant endpoint is bounded when every initial value is
+      // below that endpoint. This is an integer invariant, not a wrapped
+      // index clamp, and supplies no generated pointer or loop authority.
+      for(unsigned index=0;index<2;++index) {
+        auto *step=dyn_cast<BinaryOperator>(phi->getIncomingValue(index));
+        if(!step || step->getOpcode()!=Instruction::Add)continue;
+        auto *amount=dyn_cast<ConstantInt>(step->getOperand(step->getOperand(0)==phi ? 1 : 0));
+        if(!amount || !amount->isOne() ||
+           (step->getOperand(0)!=phi && step->getOperand(1)!=phi))continue;
+        auto *back=phi->getIncomingBlock(index);
+        auto *branch=dyn_cast<BranchInst>(back->getTerminator());
+        auto *compare=branch && branch->isConditional() ? dyn_cast<ICmpInst>(branch->getCondition()) : nullptr;
+        if(!compare || !context->dominators.dominates(phi->getParent(),step->getParent()) ||
+           context->dominators.dominates(phi->getParent(),phi->getIncomingBlock(1-index)))continue;
+        auto predicate=compare->getPredicate();Value *left=compare->getOperand(0),*right=compare->getOperand(1);
+        auto counter=[&](Value *operand) {
+          if(operand==step)return true;
+          auto *bits=dyn_cast<BinaryOperator>(operand);
+          if(!bits || bits->getOpcode()!=Instruction::And)return false;
+          auto *mask=dyn_cast<ConstantInt>(bits->getOperand(bits->getOperand(0)==step ? 1 : 0));
+          auto *endpoint=dyn_cast<ConstantInt>(operand==compare->getOperand(0) ?
+            compare->getOperand(1) : compare->getOperand(0));
+          // Within the proposed induction interval, these low bits are
+          // exactly the counter. Unknown or wrapping initial values still
+          // fail the interval proof below; a mask alone supplies no bound.
+          return mask && endpoint && mask->getValue().isMask() &&
+            endpoint->getValue().ule(mask->getValue()) &&
+            (bits->getOperand(0)==step || bits->getOperand(1)==step);
+        };
+        if(counter(right)){std::swap(left,right);predicate=ICmpInst::getSwappedPredicate(predicate);}
+        auto *end=dyn_cast<ConstantInt>(right);
+        if(!counter(left) || !end || end->isZero() ||
+           (predicate!=ICmpInst::ICMP_EQ && predicate!=ICmpInst::ICMP_NE))continue;
+        unsigned continuing=predicate==ICmpInst::ICMP_EQ ? 1 : 0;
+        if(branch->getSuccessor(continuing)!=phi->getParent() ||
+           branch->getSuccessor(1-continuing)==phi->getParent())continue;
+        auto bound=ConstantRange(APInt(end->getBitWidth(),0),end->getValue());
+        auto initial=sourceRange(phi->getIncomingValue(1-index),phi->getIncomingBlock(1-index)->getTerminator(),depth+1);
+        if(!initial.isEmptySet() && bound.contains(initial))result=result.intersectWith(bound);
+      }
+    }
+    if(auto *phi=dyn_cast<PHINode>(value)) {
+      auto incoming=ConstantRange::getEmpty(value->getType()->getIntegerBitWidth());
+      for(unsigned index=0;index<phi->getNumIncomingValues();++index)
+        incoming=incoming.unionWith(sourceRange(phi->getIncomingValue(index),
+          phi->getIncomingBlock(index)->getTerminator(),depth+1));
+      result=result.intersectWith(incoming);
+    }
+    if(auto *bits=dyn_cast<BinaryOperator>(value);bits && bits->getOpcode()==Instruction::And)
+      result=result.intersectWith(sourceRange(bits->getOperand(0),use,depth+1).binaryOp(
+        Instruction::And,sourceRange(bits->getOperand(1),use,depth+1)));
+    return result;
+  }
   ConstantRange integerRange(Value *value,bool signedRange,Instruction *use) {
+    rangeVisits=0;
     auto result=computeConstantRange(value,signedRange);
     if(!use)return result;
     if(auto *instruction=dyn_cast<Instruction>(value))
@@ -77,7 +172,7 @@ struct IndirectAnalysis {
       if(argument->getParent()!=use->getFunction())return result;
     auto &context=ranges[use->getFunction()];
     if(!context)context=std::make_unique<RangeContext>(*use->getFunction());
-    return result.intersectWith(context->values.getConstantRange(value,use,false),
+    return result.intersectWith(sourceRange(value,use),
       signedRange ? ConstantRange::Signed : ConstantRange::Unsigned);
   }
   static bool codeValue(Value *value) {

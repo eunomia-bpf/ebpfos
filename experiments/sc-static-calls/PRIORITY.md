@@ -2,7 +2,7 @@
 
 Frozen WK 121314 graph: **2,081 core image members / 21,462 image roots**.
 Each count is a distinct root reaching an unresolved owner; sets overlap.
-M2 core membership is unchanged at WK 151459. The next full WK graph must
+M2 core membership is unchanged at WK 181325. The next full WK graph must
 refresh the ranking after source-object pairing; these are not admission gains.
 
 | Binding / value source | Core roots | Image roots |
@@ -20,23 +20,24 @@ refresh the ranking after source-object pairing; these are not admission gains.
 | `struct wait_queue_entry.func` | 1,486 | 14,349 |
 | `__SCK__apic_call_read` | 1,485 | 14,368 |
 
-**First priority:** APIC read blocks **8,920 compiled closures** in WK 151459;
-`ktime_get_with_offset` blocks **8,915** through open `clocksource.read`.
+**First priority:** APIC read blocks **8,923 compiled closures** in WK 181325;
+`ktime_get_with_offset` blocks **8,918** through open `clocksource.read`.
 Clocksource has five observed targets; uncertain writes keep both bindings
 open. WK reports no SC admission regressions.
 
 The leading inspected allocation/scheduler writers are
-`get_page_from_freelist` (30 sites) and `__dequeue_entity` (19). Their child-node
+`get_page_from_freelist` (26 unresolved stores) and `__dequeue_entity` (19). Their child-node
 loads need containing object provenance on every incoming path. A parent
 declaration on a merge alone does not establish those objects.
 
-Defined-return storage recovery is deferred: no core effect or call set
-improves, and 13 existing write scopes are lost (20,122 → 20,138 unassigned
-writes). Compiler controls pass; effect coverage fails. Product sources remain
-unchanged. Neither leading binding closes.
+Source input bounds and checked unit increments remove four globally unknown
+allocation stores in a focused comparison of 96 stores. The remaining 45
+allocation/scheduler stores still need containing object or interval effects;
+both leading bindings remain open. Next full WK acceptance is pending.
 
 Raw: `results/sc-ambiguous-write-domains-20261009.tar.gz:priority/` contains the
 frozen root ranking; `results/sc-source-pointer-storage-20261009.tar.gz` the
 49 source-flow inspections; `results/sc-paired-source-updates-20261009.tar.gz`
 the installed pairing rule; `results/sc-returned-write-domains-20261009.tar.gz`
 contains `summary.json`, `comparison.json` and `lost-scopes.json`.
+The current focused check is `results/sc-hub-key-uses-20261009.tar.gz`.
