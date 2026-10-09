@@ -45,6 +45,16 @@
 | Bounded source and destination self-link ranges stay inside one complete mutable source record | All **187** WK silent-store functions analyzed after the same lifter/optimization stages: **one new interface**, scheduler `init_rt_rq`; zero losses | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **45-instruction** bytecode. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **208 observed views** through 42 windows; native retains its original assembly |
 | Bounded strided scalar writes and zero fills check actual array-element spans, retaining intervening pointer/owned fields | Whole-image interfaces **603 → 605**, zero losses; all **187** WK store rows analyzed after the lifter: **30 → 31**, verifier-core `init_func_state` | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **171-instruction** object. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **228 original views** through 46 windows; exact execution object also canonical stock-admitted |
 | Acyclic PHI/select writers retain every same-layout argument and close each argument's full use graph | Whole-image interfaces **605 → 607**, zero losses; all **187** WK store rows analyzed after the lifter: **31 → 33**, both arguments of verifier-core `regs_refine_cond_op` | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **482-instruction** object. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **22 original views** through five windows; exact execution object also canonical stock-admitted |
+| Complete embedded same-layout copies retain unowned representations; closed copy sources declare required bounded memory | Whole-image writer interfaces **607 → 616**, zero losses; all **187** WK store rows: **33 → 34**, verifier-core `set_loop_callback_state` | Representative with valid calling entry **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **107-instruction** body and executable input bytes. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **87 original views** through 18 windows; exact execution object also canonical stock-admitted |
+
+- Embedded-copy raw: `results/u-subobject-copies-20261009.tar.gz`; summary:
+  `results/u-subobject-copies-20261009/summary.json`. **17 contracts / 20
+  exclusions** pass; NULL-sensitive sources retain nullable interfaces, with
+  no LLVM nonnull fact, ownership transfer or pointee authority. Canonical
+  execution-object load processes **3,280** instructions, limit 1,000,000.
+  The frozen WK test entry instead stops before the body at an uninitialized
+  unused scalar argument; that failed measurement is retained, not counted.
+  Full WK remains **13,761 / 2,382 / 2,228**; the new rule's gain is pending.
 
 - Argument-join raw: `results/u-write-spans-20261009.tar.gz`; summary:
   `results/u-write-spans-20261009/summary.json`. **14 contracts / 15 exclusions**

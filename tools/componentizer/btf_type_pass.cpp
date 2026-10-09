@@ -1180,19 +1180,25 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
     // Analyze the original source descriptions before annotating any callee.
     // Otherwise module order could turn a newly emitted callee contract into
     // an apparent source annotation and suppress its caller's closed graph.
-    SmallPtrSet<Argument *,32> scalarWriters,sourceRecordWriters,representationReaders;
+    SmallPtrSet<Argument *,32> scalarWriters,sourceRecordWriters,representationReaders,requiredReaders;
     for(Function &function:module) {
       if(function.isDeclaration() || function.hasLocalLinkage())continue;
       for(Argument &argument:function.args()) {
         auto *source=ebpfos::scalarArgumentSource(argument);
         if(ebpfos::writableScalarArgument(argument,source))scalarWriters.insert(&argument);
         if(ebpfos::writableSourceRecordArgument(argument,source))sourceRecordWriters.insert(&argument);
-        if(ebpfos::recordRepresentationReader(argument))representationReaders.insert(&argument);
+        bool required=false;
+        if(ebpfos::recordRepresentationReader(argument,&required)) {
+          representationReaders.insert(&argument);
+          if(required)requiredReaders.insert(&argument);
+        }
       }
     }
     for(Argument *reader:representationReaders)
       reader->addAttr(Attribute::get(context,"ebpfos.record.representation.reader.extent",
           std::to_string(ebpfos::representationRecord(reader,true)->getSizeInBits()/8)));
+    for(Argument *reader:requiredReaders)
+      reader->addAttr(Attribute::get(context,"ebpfos.record.representation.reader.required"));
     auto uniqueRecord=[&](unsigned id) {
       std::string name=types.image.name(id);
       auto essential=[](StringRef name) {return name.split("___").first;};
@@ -1293,11 +1299,13 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         // and instructions when the native graph is unavailable or differs.
         if(!writableRecord && variable->getType()==source && variable->getAnnotations().empty())
           writableRecord=sourceRecordWriters.contains(function.getArg(index-1));
-        // Full unowned representation reads use stock generic nullable memory
-        // with the complete source extent. No native field interpretation or
-        // writable producer promise is needed; guards and accesses stay intact.
+        // Copy-only readers retain complete byte extents. Required readers
+        // declare a non-null object at compiled calls; readers that observe
+        // NULL keep nullable memory. Neither interface grants pointee authority.
+        bool requiredReader=variable->getType()==source && variable->getAnnotations().empty() &&
+            requiredReaders.contains(function.getArg(index-1));
         if(variable->getType()==source && variable->getAnnotations().empty() &&
-            representationReaders.contains(function.getArg(index-1))) {
+            representationReaders.contains(function.getArg(index-1)) && !requiredReader) {
           retained.push_back(node);continue;
         }
         // LLVM nonnull is a producer contract, including the whole-image
@@ -1326,7 +1334,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
             variable->getAnnotations().empty();
         if (auto *description=dyn_cast_or_null<DICompositeType>(extent))
           nonnull &= !description->isForwardDecl();
-        if (!unobserved && !readonlyMemory && !nativeRecord && !nonnull && !writableScalar && !writableRecord) {retained.push_back(node);continue;}
+        if (!unobserved && !readonlyMemory && !nativeRecord && !nonnull && !writableScalar && !writableRecord && !requiredReader) {retained.push_back(node);continue;}
         SmallVector<Metadata *,4> annotations;
         bool existing=false;
         if (auto *array=dyn_cast_or_null<MDNode>(variable->getRawAnnotations()))
@@ -1365,8 +1373,8 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
           // Preparation may retain a writer profile after optimization removed
           // its stores. An erased, unused/read-only pointee has no writable
           // extent: use its actual access profile, preserving source.value-abi.
-          MDString::get(context,!unobserved && !readonlyMemory && (writableRecord || writableScalar ||
-              (!nativeRecord && nonnull)) ?
+          MDString::get(context,requiredReader || (!unobserved && !readonlyMemory && (writableRecord || writableScalar ||
+              (!nativeRecord && nonnull))) ?
               "arg:nonnull" : "arg:untrusted")}));
         auto *replacement=DILocalVariable::get(context,scope,variable->getName(),
             variable->getFile(),variable->getLine(),source,index,variable->getFlags(),

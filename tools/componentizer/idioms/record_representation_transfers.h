@@ -136,6 +136,42 @@ inline bool zeroRepresentationSpan(llvm::DIType *source,uint64_t offset,uint64_t
   }
   return true; // Remaining bytes are padding in this complete declared record.
 }
+// Resolve one complete declared subobject. Traversal through structs/arrays
+// retains member qualifiers and ownership; a union may be copied as a whole
+// but selecting one overlapping interpretation cannot establish this view.
+inline llvm::DIType *completeRepresentationSubobject(llvm::DIType *source,
+                                                    uint64_t offset,uint64_t bytes) {
+  using namespace llvm;
+  auto *type=mutableStorageType(source);
+  uint64_t bits=type ? type->getSizeInBits() : 0;
+  if(!bytes || !bits || bits%8 || offset>=bits/8 || bytes>bits/8-offset)return nullptr;
+  if(!offset && bytes==bits/8) {
+    SmallPtrSet<DIType *,16> active;
+    if(unownedRecordRepresentation(type,active))return type;
+  }
+  auto *record=dyn_cast<DICompositeType>(type);
+  if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return nullptr;
+  if(record->getTag()==dwarf::DW_TAG_array_type) {
+    auto *element=mutableStorageType(record->getBaseType());
+    uint64_t width=element ? element->getSizeInBits() : 0;
+    return width && !(width%8) ?
+        completeRepresentationSubobject(element,offset%(width/8),bytes) : nullptr;
+  }
+  if(record->getTag()!=dwarf::DW_TAG_structure_type)return nullptr;
+  for(DINode *node:record->getElements()) {
+    auto *member=dyn_cast<DIDerivedType>(node);
+    if(!member || member->getTag()!=dwarf::DW_TAG_member || member->isStaticMember() ||
+        member->isBitField() || !member->getAnnotations().empty())continue;
+    uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
+    auto *base=mutableStorageType(member->getBaseType());
+    if(!base || !size || start%8 || size%8 || base->getSizeInBits()!=size ||
+        start>bits || size>bits-start)continue;
+    start/=8;size/=8;
+    if(offset>=start && offset-start<size && bytes<=size-(offset-start))
+      return completeRepresentationSubobject(base,offset-start,bytes);
+  }
+  return nullptr;
+}
 inline bool completeRecordRepresentationTransfer(llvm::MemTransferInst &copy) {
   using namespace llvm;
   auto *length=dyn_cast<ConstantInt>(copy.getLength());
@@ -147,9 +183,11 @@ inline bool completeRecordRepresentationTransfer(llvm::MemTransferInst &copy) {
   int64_t to=0,from=0;const auto &layout=copy.getModule()->getDataLayout();
   auto *destination=GetPointerBaseWithConstantOffset(copy.getDest(),to,layout);
   auto *source=GetPointerBaseWithConstantOffset(copy.getSource(),from,layout);
-  auto *type=representationRecord(destination,false);
-  return type && !to && !from && type==representationRecord(source,true) &&
-      !(type->getSizeInBits()%8) && length->getZExtValue()==type->getSizeInBits()/8;
+  auto *toRecord=representationSourceRecord(destination,false);
+  auto *fromRecord=representationSourceRecord(source,true);
+  if(to<0 || from<0 || !toRecord || !fromRecord)return false;
+  auto *type=completeRepresentationSubobject(toRecord,to,length->getZExtValue());
+  return type && type==completeRepresentationSubobject(fromRecord,from,length->getZExtValue());
 }
 inline bool boundedRecordRepresentationClear(llvm::MemSetInst &fill) {
   using namespace llvm;
@@ -170,8 +208,9 @@ inline bool boundedRecordRepresentationClear(llvm::MemSetInst &fill) {
 // A copy-only source needs its byte extent, not native record identity or
 // typed-pointer field loads. Leave NULL guards intact; stock verification must
 // prove each actual read safe. Other uses and source tags retain their ABI.
-inline bool recordRepresentationReader(llvm::Argument &argument) {
+inline bool recordRepresentationReader(llvm::Argument &argument,bool *required=nullptr) {
   using namespace llvm;
+  if(required)*required=false;
   auto *record=representationRecord(&argument,true);
   if(!record)return false;
   // Retain the already established byte interface across extraction and BTF
@@ -179,20 +218,41 @@ inline bool recordRepresentationReader(llvm::Argument &argument) {
   auto retained=argument.getParent()->getAttributes().getParamAttr(
       argument.getArgNo(),"ebpfos.record.representation.reader.extent");
   if(retained.isStringAttribute() &&
-      retained.getValueAsString()==std::to_string(record->getSizeInBits()/8))return true;
-  bool copied=false;
-  for(User *user:argument.users()) {
-    if(isa<DbgVariableIntrinsic>(user))continue;
-    if(auto *compare=dyn_cast<ICmpInst>(user)) {
-      if(!compare->isEquality() || !isa<ConstantPointerNull>(
-          compare->getOperand(compare->getOperand(0)==&argument ? 1 : 0)))return false;
-      continue;
-    }
-    auto *copy=dyn_cast<MemTransferInst>(user);
-    if(!copy || copy->getSource()!=&argument || copy->getDest()==&argument ||
-        !completeRecordRepresentationTransfer(*copy))return false;
-    copied=true;
+      retained.getValueAsString()==std::to_string(record->getSizeInBits()/8)) {
+    if(required)*required=argument.getParent()->getAttributes().hasParamAttr(
+        argument.getArgNo(),"ebpfos.record.representation.reader.required");
+    return true;
   }
+  bool copied=false,nullable=false;SmallVector<Value *,8> pending{&argument};
+  SmallPtrSet<Value *,16> seen;
+  const auto &layout=argument.getParent()->getParent()->getDataLayout();
+  while(!pending.empty()) {
+    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    for(User *user:value->users()) {
+      if(isa<DbgVariableIntrinsic>(user))continue;
+      if(auto *compare=dyn_cast<ICmpInst>(user)) {
+        if(value!=&argument || !compare->isEquality() || !isa<ConstantPointerNull>(
+            compare->getOperand(compare->getOperand(0)==value ? 1 : 0)))return false;
+        nullable=true;
+        continue;
+      }
+      if(isa<GetElementPtrInst>(user) || isa<BitCastInst>(user)) {
+        auto *address=cast<Value>(user);int64_t offset=0;
+        if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace() ||
+            GetPointerBaseWithConstantOffset(address,offset,layout)!=&argument ||
+            offset<0 || uint64_t(offset)>=record->getSizeInBits()/8)return false;
+        pending.push_back(address);continue;
+      }
+      auto *copy=dyn_cast<MemTransferInst>(user);
+      if(!copy || copy->getSource()!=value || copy->getDest()==value ||
+          !completeRecordRepresentationTransfer(*copy))return false;
+      copied=true;
+    }
+  }
+  // Closed required readers, like writers, declare a complete incoming object
+  // for stock call checking. This is an ABI obligation, never an LLVM nonnull
+  // optimizer fact. Preserve NULL-sensitive readers as nullable interfaces.
+  if(required)*required=copied && !nullable;
   return copied;
 }
 } // namespace ebpfos
