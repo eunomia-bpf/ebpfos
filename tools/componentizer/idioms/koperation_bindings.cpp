@@ -94,6 +94,8 @@ struct Bind : PassInfoMixin<Bind> {
     for (unsigned bits : {8u, 16u, 32u, 64u})
       abis.emplace("fault_mov"+std::to_string(bits),"u64(u64,u64*,u32*)");
     abis.emplace("fault_rep_movsb","u64(void*,u64,void*)");
+    for (unsigned bits : {8U,16U,32U,64U})
+      abis.emplace("fault_store"+std::to_string(bits),"u64(u64,void*,u32*)");
     for (StringRef operation : {"return_address0", "frame_address0"})
       abis.emplace(operation.str(), "u64()");
     unsigned bound = 0;

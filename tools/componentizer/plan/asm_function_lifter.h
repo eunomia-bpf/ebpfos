@@ -157,13 +157,20 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
         record.original.offset<start.offset || record.original.offset>=start.offset+length) continue;
     uint64_t offset=record.original.offset-start.offset;
     auto instruction=llvm::find_if(instructions,[&](const auto &item) {return item.offset==offset;});
-    // REP MOVSB defines the partial-progress registers itself. Its default
-    // Linux fixup leaves those registers and flags unchanged. Other faulting
-    // opcodes/handlers retain their existing explicit requirements.
+    StringRef opcode=instruction==instructions.end()?StringRef():
+        decoder.opcodes->getName(instruction->inst.getOpcode());
+    bool repeatedMove=opcode=="MOVSB" && instruction->inst.getFlags()==decoder.repeatPrefix &&
+        (record.data==3 || record.data==14);
+    bool scalarStore=false;
+    for (unsigned width:{8U,16U,32U,64U})
+      if (opcode=="MOV"+std::to_string(width)+"mr" &&
+          (instruction->inst.getFlags()==0 ||
+           (width==16 && instruction->inst.getFlags()==decoder.operandSizePrefix)) &&
+          (record.data==1 || record.data==3)) scalarStore=true;
+    // These handlers preserve registers and flags. All other faulting
+    // opcodes and handler data retain their explicit requirements.
     if (instruction==instructions.end() || instruction->recovery ||
-        decoder.opcodes->getName(instruction->inst.getOpcode())!="MOVSB" ||
-        instruction->inst.getFlags()!=decoder.repeatPrefix ||
-        (record.data!=3 && record.data!=14) || record.replacement.section!=start.section ||
+        (!repeatedMove && !scalarStore) || record.replacement.section!=start.section ||
         record.replacement.offset<start.offset || record.replacement.offset>=start.offset+length)
       return createStringError(inconvertibleErrorCode(),
           "exception recovery required at offset %llu: type/data %u, fixup section %s offset %llu",
@@ -621,6 +628,31 @@ public:
           prefixes&=~decoder.operandSizePrefix;
         if (prefixes && (!(stringMove || stringStore) || prefixes!=decoder.repeatPrefix))
           return fail(Twine("instruction prefixes require semantics: ")+opcode);
+        if (item.recovery && !stringMove) {
+          unsigned width=0;
+          for (unsigned candidate:{8U,16U,32U,64U})
+            if (opcode=="MOV"+std::to_string(candidate)+"mr") width=candidate;
+          if (!width || inst.getNumOperands()!=6 || !inst.getOperand(5).isReg())
+            return fail("unsupported fault-store operands");
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
+              "fault_store"+std::to_string(width));
+          if (!descriptor) return fail("fault store requires its image descriptor");
+          Value *address=memoryAddress(inst,0,width/8,true);
+          Value *value=read(inst.getOperand(5).getReg());
+          if (!address || !value || !value->getType()->isIntegerTy(width)) return fail(error);
+          IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
+          auto *status=entry.CreateAlloca(builder.getInt32Ty(),nullptr,"asm.store.fault");
+          builder.CreateStore(builder.getInt32(0),status);
+          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,
+              (uint64_t(descriptor)<<8)|item.exceptionData,
+              {builder.CreateZExtOrTrunc(value,builder.getInt64Ty()),
+               builder.CreateIntToPtr(address,builder.getPtrTy()),status},64,true));
+          auto *operation=cast<CallInst>(result->getAggregateOperand());
+          ebpfos::describeKoperationMemory(*operation,1,width/8,true);
+          Value *fault=builder.CreateICmpNE(builder.CreateLoad(builder.getInt32Ty(),status),builder.getInt32(0));
+          builder.CreateCondBr(fault,blocks[*item.recovery],blocks[instructions[i+1].offset]);
+          break;
+        }
         if (opcode=="CLD" || opcode=="STD") {flag(5,builder.getInt1(opcode=="STD"));continue;}
         if (stringMove || stringStore) {
           if (inst.getNumOperands()!=(stringMove?3U:1U) ||

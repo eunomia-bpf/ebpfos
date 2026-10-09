@@ -7,6 +7,7 @@ Blocking counts overlap (WK's completed ranking); they are not gains.
 
 | Rule or remaining requirement | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| MC MOV8/16/32/64mr, Linux exception types 1/3: exact destination footprints and recovery CFG (`copy_to_kernel_nofault`) | 0 in the scoped check; all four stores lift, remaining GS load needs U; WK pending | 1,024 separate native/eBPF KVM pairs, zero differences; three undersized destinations and null rejected. Fault recovery untested. Raw: `results/p-stores-20261009.tar.gz` |
 | MC MOV64rm, Linux exception type 20: typed eight-byte source, original zero-padding handler (`sized_strscpy`, 8,878 blocked) | 0 in the quick check; compiles, then rejects `R2 pointer arithmetic on mem_or_null prohibited` (V) | 65 host controls; 1,024 separate native/eBPF KVM pairs, zero differences; stock seven-byte-map and null-source rejection |
 | MC MOV8/16/32/64rm, type 3: register result and recovery successor (`copy_from_kernel_nofault`, 8,860 blocked) | Pending; byte site lifts. Wider fault outputs are observed without a tied incoming register, so remain unsupported; GS needs U | Same representative family test; fault recovery untested |
 | GS MOV32rm with typed CPU storage (`_prb_read_valid`, 8,857 blocked) | Pending; U owns GS semantics | U's differential tests |
@@ -31,10 +32,12 @@ controls. Diagnostic raw: `results/p-fault-init-20261009.tar.gz`.
 
 The three-hub quick check uses WK’s normal compiler and load-only driver:
 `results/p-core-20261009.tar.gz`. WK is the only full-image runner.
-The MOV and REP rules require kernel commit `4fa4beed8`; matching generated
-BTF/image are `.build/p-rep-image-20261009/vmlinux` and
-`.build/p-rep-image-20261009/arch/x86/boot/bzImage`
-(image SHA256 `70d666a64ee7`). WK can select it with
-`--kernel-build .build/p-rep-image-20261009`; P does not start a full run.
+The MOV load/store and REP rules require kernel commit `8c48f6044`; matching
+BTF/image are `.build/p-store-image-20261009/vmlinux` and
+`.build/p-store-image-20261009/arch/x86/boot/bzImage`
+(image SHA256 `2e6caae05983`). WK can select it with
+`--kernel-build .build/p-store-image-20261009`; P does not start a full run.
+This image includes the separate native family oracle, enabled only by the
+`fault_store_native` test-boot parameter; normal admission boots leave it idle.
 The canonical image lacks these descriptors. GS semantics remain U’s; observed fault outputs with
 no incoming binding remain open rather than choosing a register value.

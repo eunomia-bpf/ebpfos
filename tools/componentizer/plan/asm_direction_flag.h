@@ -137,7 +137,7 @@ inline DirectionFlag controlFlowDirection(CallBase &call,StringRef text,Directio
   auto records=readLinuxSections(object);
   if (!records) {consumeError(records.takeError());return DirectionFlag::Unknown;}
   for (const auto &record:*records) {
-    // The object decoder below accepts only the REP handlers that leave DF
+    // The object decoder below accepts only the MOV/REP handlers that leave DF
     // unchanged. Other exception register states and mutable keys remain
     // unknown; an ordinary control transfer cannot establish their semantics.
     if (record.kind==".altinstructions") {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One REP MOVSB differential family check in separate native/eBPF KVM guests."""
+"""One decoded memory-instruction family in separate native/eBPF KVM guests."""
 import argparse
 import base64
 import gzip
@@ -16,12 +16,14 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--family',choices=('rep','store'),default='rep')
     for name in ('kernel-build','admission-build','native-image','plugin','bindings','lifter','build','out'):
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--compile-only',action='store_true',help='prepare only this family test object')
     args=argparse.Namespace(**{k:v.resolve() if isinstance(v,Path) else v
                               for k,v in vars(parser.parse_args()).items()})
     args.build.mkdir(parents=True,exist_ok=True);args.out.mkdir(parents=True,exist_ok=True)
+    store=args.family=='store'
     commands=[]
 
     def command(name,argv):
@@ -60,7 +62,8 @@ def main():
         initrd=args.build/(name+'-initramfs.gz');initrd.write_bytes(gzip.compress(cpio,compresslevel=1))
         argv=list(map(str,['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','2','-m','2048',
             '-kernel',image,'-initrd',initrd,'-append',
-            'console=ttyS0 loglevel=7 panic=-1 kunit.enable=0 init=/init','-nographic','-no-reboot']))
+            'console=ttyS0 loglevel=7 panic=-1 kunit.enable=0 init=/init'+
+            (' fault_store_native' if native and store else ''),'-nographic','-no-reboot']))
         commands.append(dict(name=name+'-kvm',argv=argv))
         (args.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
         path=args.out/(name+'-kvm.log')
@@ -78,29 +81,33 @@ def main():
         text=path.read_text()
         if 'GUEST_DONE' not in text:raise RuntimeError(name+' did not finish')
         if native:
-            cases=['CASE '+line.split('REP_CASE ',1)[1].strip() for line in text.splitlines() if 'REP_CASE ' in line]
+            prefix='STORE_CASE ' if store else 'REP_CASE '
+            cases=['CASE '+line.split(prefix,1)[1].strip() for line in text.splitlines() if prefix in line]
             (args.out/'native-cases.log').write_text('\n'.join(cases)+'\n');return cases
         for kind in ('execution','verifier'):
             begin,end=kind.upper()+'_BEGIN',kind.upper()+'_END'
             data=gzip.decompress(base64.b64decode(text.split(begin,1)[1].split(end,1)[0]))
             (args.out/(name+'-'+kind+'.log')).write_bytes(data)
         if object:
-            if 'REP_RC=1' not in text or 'invalid access to map value' not in (args.out/(name+'-verifier.log')).read_text():
+            failure=(args.out/(name+'-verifier.log')).read_text()
+            if 'REP_RC=1' not in text or not any(x in failure for x in ('invalid access to map value','type=scalar expected=','Possibly NULL pointer passed to trusted arg1')):
                 raise RuntimeError('expected typed footprint rejection: '+name)
             return []
         if 'REP_RC=0' not in text:raise RuntimeError('eBPF load/execution failed')
         return [line for line in (args.out/(name+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
 
-    saved=(args.kernel_build/'kernel/ebpfos/.fault_rep.o.cmd').read_text().splitlines()[0]
+    saved=(args.kernel_build/('kernel/ebpfos/.fault_stores.o.cmd' if store else 'kernel/ebpfos/.fault_rep.o.cmd')).read_text().splitlines()[0]
     flags=shlex.split(saved.split(':=',1)[1]);flags[flags.index('-o')+1]=str(args.build/'driver.bc')
-    flags[-1]=str(ROOT/'experiments/p-inline-asm/fault_rep_driver.c')
+    flags[-1]=str(ROOT/'experiments/p-inline-asm'/('fault_store_driver.c' if store else 'fault_rep_driver.c'))
     command('driver',flags)
     command('bind',['opt-18','-load-pass-plugin='+str(args.bindings),
         '-passes=ebpfos-koperation-bindings,verify',args.build/'driver.bc','-o',args.build/'bound.bc'])
     (args.build/'symbols.txt').write_text('copy_mc_enhanced_fast_string\n')
-    command('file-lift',[args.lifter,args.build/'bound.bc',args.kernel_build/'arch/x86/lib/copy_mc_64.o',
-        args.build/'symbols.txt',args.build/'file.bc',args.out/'file-report.json',
-        '--features','/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv'])
+    if not store:
+        command('file-lift',[args.lifter,args.build/'bound.bc',args.kernel_build/'arch/x86/lib/copy_mc_64.o',
+            args.build/'symbols.txt',args.build/'file.bc',args.out/'file-report.json',
+            '--features','/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv'])
+    else:shutil.copyfile(args.build/'bound.bc',args.build/'file.bc')
     passes='p-x86-lower,default<O2>,p-x86-memory-lower,p-x86-require-lowered,verify'
     command('lift',['opt-18','-load-pass-plugin='+str(args.plugin),
         '-internalize-public-api-list=write_closure_driver,closure_license,closure_answer',
@@ -113,11 +120,11 @@ def main():
         ROOT/'experiments/u-imports/write_closure_runner.c',
         '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',args.build/'runner'])
     if args.compile_only:
-        print('REP family object compiled; admission and execution unmeasured')
+        print(args.family+' family object compiled; admission and execution unmeasured')
         return
     native=guest('native',args.native_image)
     bpf=guest('bpf',args.admission_build/'arch/x86/boot/bzImage')
-    for short in ('source','destination'):
+    for short in (() if store else ('source','destination')):
         source=fr'''#include <asm/asm.h>
 #define SEC(name) __attribute__((section(name),used))
 unsigned char source[{7 if short=='source' else 8}] SEC(".data.source")={{1}};
@@ -137,10 +144,33 @@ char closure_license[] SEC("license")="GPL";
         command(name+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
             args.build/(name+'-lifted.bc'),'-o',args.build/(name+'.o')])
         guest(name,args.admission_build/'arch/x86/boot/bzImage',args.build/(name+'.o'))
+    if store:
+        for width,suffix,part in ((16,'w','w'),(32,'l','k'),(64,'q','q'),(8,'b','b')):
+            name='short-destination-'+str(width)
+            source=fr'''#include <asm/asm.h>
+#define SEC(name) __attribute__((section(name),used))
+unsigned char destination[{width//8-1 if width!=8 else 1}] SEC(".data.destination")={{0}};
+SEC("syscall") int write_closure_driver(void *context) {{
+ unsigned long value=1; void *target={'0' if width==8 else 'destination'};
+ asm goto volatile("1:mov{suffix} %{part}1,%0\n" _ASM_EXTABLE_TYPE(1b,%l2,3)
+ : "=m"(*((unsigned {'char' if width==8 else 'short' if width==16 else 'int' if width==32 else 'long'} *)target)) : "r"(value) : "memory" : failed);
+ return 0;
+failed:return 0;
+}}
+char closure_license[] SEC("license")="GPL";
+'''
+            (args.out/(name+'.c')).write_text(source)
+            cflags=flags.copy();cflags[cflags.index('-o')+1]=str(args.build/(name+'.bc'));cflags[-1]=str(args.out/(name+'.c'))
+            command(name+'-compile',cflags)
+            command(name+'-lift',['opt-18','-load-pass-plugin='+str(args.bindings),'-load-pass-plugin='+str(args.plugin),
+                '-passes=ebpfos-koperation-bindings,'+passes,args.build/(name+'.bc'),'-o',args.build/(name+'-lifted.bc')])
+            command(name+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
+                args.build/(name+'-lifted.bc'),'-o',args.build/(name+'.o')])
+            guest(name,args.admission_build/'arch/x86/boot/bzImage',args.build/(name+'.o'))
     differences=[(a,b) for a,b in zip(native,bpf) if a!=b]
     summary=dict(native_cases=len(native),bpf_cases=len(bpf),differences=len(differences),
-        scope='valid typed sources/destinations; partial fault and MCE recovery untested',
-        controls='stock source and destination bounds rejection',image_admission_delta='unmeasured')
+        scope='valid typed destinations; recovery untested' if store else 'valid typed sources/destinations; partial fault and MCE recovery untested',
+        controls='stock undersized/null destination rejection' if store else 'stock source and destination bounds rejection',image_admission_delta='unmeasured')
     (args.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     (args.out/'differences.json').write_text(json.dumps(differences,indent=2)+'\n')
     for name in ('driver.bc','file.bc','lifted.bc','closure.o'):shutil.copyfile(args.build/name,args.out/name)
