@@ -1220,8 +1220,14 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
 
 static bool liftXchg(CallBase *call, InlineAsm *assembly,
                      std::string *liftedOpcode = nullptr) {
-  if (!isa<CallInst>(call)) return false;
+  if (!isa<CallInst>(call) || call->getNumOperandBundles() ||
+      assembly->canThrow() || assembly->getDialect() != InlineAsm::AD_ATT)
+    return false;
   Type *type = call->getType();
+  const DataLayout &layout = call->getModule()->getDataLayout();
+  if (type->isPointerTy() && (type->getPointerAddressSpace() ||
+      layout.getPointerSizeInBits(0) != 64 || layout.isNonIntegralAddressSpace(0)))
+    return false;
   unsigned bits = type->isPointerTy() ? 64 :
       type->isIntegerTy() ? type->getIntegerBitWidth() : 0;
   if (bits != 32 && bits != 64) return false;
@@ -1322,19 +1328,33 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
     return false;
   // Memory XCHG is implicitly locked, with or without a LOCK prefix.
   // Its native unaligned form cannot acquire an invented IR alignment.
-  if (memory->getType()->getPointerAddressSpace() ||
-      sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8)
-    return false;
+  if (memory->getType()->getPointerAddressSpace()) return false;
+  bool nativeLocked =
+      sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
+  // Scalar descriptors cannot return the authority of a pointer-valued slot.
+  if (nativeLocked && type->isPointerTy()) return false;
+  unsigned descriptor = nativeLocked ?
+      koperation_data::descriptorId(*call->getModule(),
+          bits == 32 ? "atomic32" : "atomic64") : 0;
+  if (nativeLocked && !descriptor) return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
   IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
   auto *barrier = InlineAsm::get(FunctionType::get(builder.getVoidTy(), false),
                                 "", "~{memory}", true);
   if (memoryClobber) builder.CreateCall(barrier);
-  auto *old = builder.CreateAtomicRMW(
-      AtomicRMWInst::Xchg, memory, replacement, MaybeAlign(bits / 8),
-      AtomicOrdering::SequentiallyConsistent);
-  old->setVolatile(assembly->hasSideEffects());
+  Value *old;
+  if (nativeLocked) {
+    old = koperation_data::emitAtomicExchange(builder, descriptor,
+                                             memory, replacement);
+  } else {
+    auto *exchange = builder.CreateAtomicRMW(
+        AtomicRMWInst::Xchg, memory, replacement, MaybeAlign(bits / 8),
+        AtomicOrdering::SequentiallyConsistent);
+    exchange->setVolatile(assembly->hasSideEffects());
+    old = exchange;
+  }
   if (memoryClobber) builder.CreateCall(barrier);
   call->replaceAllUsesWith(old);
   call->eraseFromParent();

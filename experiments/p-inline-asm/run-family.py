@@ -25,6 +25,7 @@ parser.add_argument('--test-image',type=Path,required=True)
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
 parser.add_argument('--admission-kernel-build',type=Path,help='alternate L1 build: use its vmlinux BTF and bzImage together for stock admission')
 parser.add_argument('--xadd-descriptor',action='store_true',help='XADD family: omit source alignment facts for both widths and check rejection of an actually misaligned word')
+parser.add_argument('--exchange-descriptor',action='store_true',help='XCHG family: omit helper alignment facts and check rejection of actually misaligned words')
 parser.add_argument('--late-memory',action='store_true',help='retry MC memory rules after the normal optimizer')
 parser.add_argument('--following-alignment',action='store_true',help='exchange family: require the following source access to prove argument alignment')
 parser.add_argument('--family',choices=('locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
@@ -101,6 +102,10 @@ try:
     if args.xadd_descriptor:
         if args.family!='xadd' or not args.kop_bindings_plugin:raise ValueError('--xadd-descriptor requires xadd and matching instruction bindings')
         defines+=['-DXADD_DESCRIPTOR_DRIVER']
+    if args.exchange_descriptor:
+        if args.family!='memory-exchange' or not args.kop_bindings_plugin:raise ValueError('--exchange-descriptor requires memory-exchange and matching instruction bindings')
+        if args.following_alignment:raise ValueError('exchange descriptor test omits following alignment facts')
+        defines+=['-DEXCHANGE_DESCRIPTOR_DRIVER']
     if args.late_memory:defines+=['-DLATE_MEMORY_DRIVER']
     if args.following_alignment:
         if args.family!='memory-exchange':raise ValueError('--following-alignment requires memory-exchange')
@@ -183,10 +188,11 @@ try:
     native=guest('native',args.canonical/'image.bzImage')
     bpf=guest('bpf',args.test_image)
     guest('admission',admission_image)
-    if args.xadd_descriptor or args.family=='locked-compare':
+    if args.xadd_descriptor or args.exchange_descriptor or args.family=='locked-compare':
+        negative_family='XCHG' if args.exchange_descriptor else 'CMP' if args.family=='locked-compare' else 'XADD'
         for bits in (32,64):
             name='misaligned'+str(bits)
-            command(name+'-driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g','-D'+('CMP' if args.family=='locked-compare' else 'XADD')+'_MISALIGNED_DRIVER','-D'+('CMP' if args.family=='locked-compare' else 'XADD')+'_MISALIGNED_BITS='+str(bits),'-emit-llvm','-c',source,'-o',build/(name+'.bc')])
+            command(name+'-driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g','-D'+negative_family+'_MISALIGNED_DRIVER','-D'+negative_family+'_MISALIGNED_BITS='+str(bits),'-emit-llvm','-c',source,'-o',build/(name+'.bc')])
             command(name+'-lift',['opt-18',*binding_plugins,'-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify',build/(name+'.bc'),'-o',build/(name+'-lifted.bc')],env=dict(__import__('os').environ,P_X86_TABLE=str(args.canonical/'p-source-table.tsv'),EBPFOS_TYPE_BTF=str(admission_btf)))
             command(name+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/(name+'-lifted.bc'),'-o',build/(name+'.o')])
             for suffix in ('.bc','-lifted.bc','.o'):shutil.copy2(build/(name+suffix),out/(name+suffix))
@@ -244,6 +250,12 @@ try:
         summary=json.loads((out/'summary.json').read_text())
         summary['misaligned_words_rejected']=[32,64]
         summary['observables']='32/64-bit old words, ZF on success and failure, accumulator-only and both aggregate orders, unchanged neighboring words; LOCK accesses with and without compiler clobbers; no IR alignment facts in helpers; sequential differential, not a concurrency proof'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.exchange_descriptor:
+        summary=json.loads((out/'summary.json').read_text())
+        summary['exchange_descriptor']=True
+        summary['misaligned_words_rejected']=[32,64]
+        summary['observables']='32/64-bit old words, final words and unchanged neighboring fields; implicitly locked XCHG with and without an explicit LOCK prefix and compiler clobber; no helper alignment facts; sequential differential, not a concurrency proof'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='xadd':
         summary=json.loads((out/'summary.json').read_text())

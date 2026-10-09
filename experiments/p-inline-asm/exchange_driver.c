@@ -10,7 +10,21 @@ struct counters32 {unsigned words[4];};
 struct counters64 {unsigned long words[4];};
 struct counters32 counter32 SEC(".bss.counter32");
 struct counters64 counter64 SEC(".bss.counter64");
-#ifdef FOLLOWING_ALIGNMENT_DRIVER
+#ifdef EXCHANGE_DESCRIPTOR_DRIVER
+/* Alignment belongs to the actual caller object, not an invented fact in
+ * these helpers. Observe the memory in the caller after each exchange. */
+#define DEFINE_HELPERS(name,type,suffix) \
+static __attribute__((noinline)) type name##_exchange(type *address,type value) { \
+ asm volatile("xchg" suffix " %0,%1" : "+r"(value),"+m"(*address) : : "memory"); \
+ return value; \
+} \
+static __attribute__((noinline)) type name##_locked_exchange(type *address,type value) { \
+ asm volatile("lock; xchg" suffix " %0,%1" : "+r"(value),"+m"(*address)); \
+ return value; \
+}
+#define EXCHANGE(name,suffix,address,value) value=name##_exchange(address,value)
+#define LOCKED_EXCHANGE(name,suffix,address,value) value=name##_locked_exchange(address,value)
+#elif defined(FOLLOWING_ALIGNMENT_DRIVER)
 /* The pointer remains an argument. Only the volatile access after XCHG
  * proves its alignment in the source body; no caller annotation is added. */
 #define DEFINE_HELPERS(name,type,suffix) \
@@ -55,11 +69,30 @@ static __attribute__((noinline)) void name(unsigned seed) { \
 }
 DEFINE(update32,unsigned,"l","4",counter32,32)
 DEFINE(update64,unsigned long,"q","8",counter64,64)
+#ifdef XCHG_MISALIGNED_DRIVER
+#if XCHG_MISALIGNED_BITS == 32
+#define WORD unsigned
+#define INSTRUCTION "xchgl %k0,%1"
+#else
+#define WORD unsigned long
+#define INSTRUCTION "xchgq %q0,%1"
+#endif
+struct __attribute__((packed,aligned(8))) unaligned_record {
+ unsigned char before;WORD value;unsigned char after[7];
+};
+struct unaligned_record misaligned SEC(".bss.misaligned");
+SEC("syscall") int write_closure_driver(const struct request *request) {
+ WORD old=request->seed;
+ asm volatile(INSTRUCTION : "+r"(old),"+m"(misaligned.value) : : "memory");
+ closure_answer.values[0]=old;return 0;
+}
+#else
 SEC("syscall") int write_closure_driver(const struct request *request) {
  unsigned seed=request->seed&511;
  if(request->function)update64(seed);else update32(seed);
- return 0;
+  return 0;
 }
+#endif
 #ifndef NATIVE_ORACLE
 char closure_license[] SEC("license")="GPL";
 #else

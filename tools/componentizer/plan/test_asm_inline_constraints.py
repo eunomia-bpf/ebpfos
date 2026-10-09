@@ -13,6 +13,45 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_unproved_scalar_xchg_uses_the_implicit_lock_descriptor(self):
+        for bits,suffix,modifier in ((32,'l','k'),(64,'q','q')):
+            for prefix in ('','lock; '):
+                source=f'''define i{bits} @exchange(ptr %p,i{bits} %replacement) {{
+%r=call i{bits} asm sideeffect "{prefix}xchg{suffix} ${{0:{modifier}}},$1", "=r,=*m,0,*m,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %p,i{bits} %replacement,ptr elementtype(i{bits}) %p)
+ret i{bits} %r
+}}
+!ebpfos.koperation.bindings = !{{!0}}
+!0 = !{{!"atomic{bits}",i32 101}}
+'''
+                lifted,_=self.lower(source)
+                self.assertNotIn('xchg'+suffix,lifted)
+                self.assertNotIn('atomicrmw',lifted)
+                self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+                self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+                precise,_=self.lower(source.replace('~{memory},',''))
+                self.assertEqual(precise.count('!ebpfos.koperation.func !'),1)
+                self.assertNotIn('asm sideeffect "", "~{memory}"',precise)
+                aligned,_=self.lower(source.replace('ptr %p',f'ptr align {bits//8} %p'))
+                self.assertIn('atomicrmw volatile xchg',aligned)
+                self.assertNotIn('!ebpfos.koperation.func !',aligned)
+                for control in (source.replace(f'atomic{bits}',f'atomic{96-bits}'),
+                                source.replace('i32 101','i32 0'),
+                                source.replace('ptr %p','ptr addrspace(1) %p').replace('ptr elementtype','ptr addrspace(1) elementtype'),
+                                source.replace('asm sideeffect','asm sideeffect unwind'),
+                                source.replace('asm sideeffect','asm sideeffect inteldialect'),
+                                source.replace('elementtype(i'+str(bits)+')','elementtype(i8)')):
+                    retained,_=self.lower(control)
+                    self.assertIn('xchg'+suffix,retained)
+                    self.assertNotIn('!ebpfos.koperation.func !',retained)
+            if bits==64:
+                pointer=source.replace('i64 @exchange','ptr @exchange').replace('i64 %replacement','ptr %replacement').replace('call i64','call ptr').replace('elementtype(i64)','elementtype(ptr)').replace('ret i64','ret ptr')
+                retained,_=self.lower(pointer)
+                self.assertIn('xchgq',retained)
+                self.assertNotIn('!ebpfos.koperation.func !',retained)
+                aligned,_=self.lower(pointer.replace('ptr %p','ptr align 8 %p'))
+                self.assertIn('atomicrmw volatile xchg ptr %p, ptr %replacement',aligned)
+                self.assertNotIn('ptrtoint',aligned)
+
     def test_unproved_lock_cmpxchg_binds_scalar_descriptor_and_zero_flag(self):
         for bits,suffix,modifier in ((32,'l','k'),(64,'q','q')):
             for result,constraints,instruction in (

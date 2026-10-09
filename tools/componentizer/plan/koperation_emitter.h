@@ -84,4 +84,13 @@ inline Value *emitAtomicCompare(IRBuilder<> &builder, unsigned btfId,
       {memory, desired, expected}, bits, true);
 }
 
+// Recipe 1 implements implicitly locked memory XCHG. The unused expected
+// formal stays in the existing three-argument descriptor ABI.
+inline Value *emitAtomicExchange(IRBuilder<> &builder, unsigned btfId,
+                                 Value *memory, Value *replacement) {
+  unsigned bits = replacement->getType()->getIntegerBitWidth();
+  return emitKoperation(builder, btfId, (uint64_t(btfId) << 8) | 1,
+      {memory, replacement, builder.getIntN(bits, 0)}, bits, true);
+}
+
 } // namespace koperation_data
