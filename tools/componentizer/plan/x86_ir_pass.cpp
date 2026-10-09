@@ -27,6 +27,7 @@
 #include "llvm/Support/raw_ostream.h"
 #include "asm_lifter.h"
 #include "asm_inline_lifter.h"
+#include "asm_fault_lifter.h"
 #include "asm_inline_inventory.h"
 #include "asm_inline_requirements.h"
 #include "asm_direction_flag.h"
@@ -1260,7 +1261,8 @@ struct Lower : PassInfoMixin<Lower> {
           if (x86Source && liftTimestampKoperation(call, assembly, timestampBtfIds)) {
             ++changed; continue;
           }
-          if (asm_lifter::liftNarrowLockedBits(call, assembly) ||
+          if (asm_lifter::liftFaultLoad(call, assembly) ||
+              asm_lifter::liftNarrowLockedBits(call, assembly) ||
               asm_lifter::liftLockedMemoryBitUpdate(call, assembly) ||
               asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
               asm_lifter::liftLocalMemoryBitUpdate(call, assembly) ||

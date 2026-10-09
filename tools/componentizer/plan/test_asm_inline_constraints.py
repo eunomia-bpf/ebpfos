@@ -13,6 +13,56 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_fault_mov_binds_linux_records_value_and_recovery_edge(self):
+        for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
+            text=f'1: mov{suffix} $1,$0\\0A.pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A.balign 4\\0A.long 1b-.\\0A.long ${{2:l}}-.\\0A.long 3\\0A.popsection'
+            body=f'''define i{bits} @load(ptr %p) {{
+%v=callbr i{bits} asm sideeffect "{text}", "=r,*m,!i,~{{flags}}"(ptr elementtype([100 x i8]) %p) to label %ok [label %bad]
+ok: ret i{bits} %v
+bad: ret i{bits} -42
+}}
+!ebpfos.koperation.bindings=!{{!0}}
+!0=!{{!"fault_mov{bits}",i32 101}}
+'''
+            lifted,_=self.lower(body)
+            self.assertNotIn('callbr',lifted)
+            self.assertNotIn('__ex_table',lifted)
+            self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+            self.assertIn('asm.fault',lifted)
+            for control in (body.replace('i32 101','i32 0'),
+                            body.replace('fault_mov'+str(bits),'load32'),
+                            body.replace('.long 3\\0A','.long 20\\0A'),
+                            body.replace('bad: ret i'+str(bits)+' -42','bad: ret i'+str(bits)+' %v'),
+                            body.replace('1: mov'+suffix+' $1,$0','1: mov'+suffix+' $1,$0; mov'+suffix+' $1,$0')):
+                retained,_=self.lower(control)
+                self.assertIn('callbr',retained)
+                self.assertNotIn('!ebpfos.koperation.func !',retained)
+            direct=body.replace('ok: ret i'+str(bits)+' %v\nbad: ret i'+str(bits)+' -42',
+                'ok: ret i'+str(bits)+' %v\nbad: %edge=phi i'+str(bits)+' [ %v, %0 ]\nret i'+str(bits)+' %edge')
+            retained,_=self.lower(direct)
+            self.assertIn('callbr',retained)
+            # A tied destination supplies the state Linux leaves unchanged on
+            # the fault edge; never synthesize that state from the loaded word.
+            observed=body.replace('ptr %p)','ptr %p,i'+str(bits)+' %old)').replace(
+                '!i,~{flags}','!i,0,~{flags}').replace('elementtype([100 x i8]) %p)',
+                'elementtype([100 x i8]) %p,i'+str(bits)+' %old)').replace(
+                'bad: ret i'+str(bits)+' -42','bad: ret i'+str(bits)+' %v')
+            kept,_=self.lower(observed)
+            self.assertNotIn('callbr',kept)
+            self.assertIn('%old',kept)
+        word='''define i64 @word(ptr %p) {
+%v=call i64 asm sideeffect "1: movq $1,$0\\0A2:\\0A.pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A.balign 4\\0A.long 1b-.\\0A.long 2b-.\\0A.long 20\\0A.popsection", "=r,*m,~{flags}"(ptr elementtype(i64) %p)
+ret i64 %v
+}
+!ebpfos.koperation.bindings=!{!0}
+!0=!{!"fault_mov64",i32 101}
+'''
+        lifted,_=self.lower(word)
+        self.assertNotIn('__ex_table',lifted)
+        self.assertIn('i64 0, ptr %p',lifted)
+        self.assertNotIn('ptrtoint',lifted)
+        self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+
     def test_required_lowering_reports_linux_faults_before_bpf_codegen(self):
         prefix='1: mov $1,$0\\0A2: .pushsection __ex_table, "aM", @progbits, 12\\0A.balign 4\\0A.long 1b-.\\0A.long 2b-.\\0A.long 20\\0A.popsection'
         source='define i64 @word(ptr %p) {\n%v=call i64 asm sideeffect "'+prefix.replace('"','\\22')+'", "=r,*m,~{flags}"(ptr elementtype(i64) %p)\nret i64 %v\n}\n'
