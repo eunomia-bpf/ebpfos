@@ -273,6 +273,92 @@ ret void
         self.assertIn('lock;',retained)
         self.assertNotIn('atomicrmw',retained)
 
+    def test_private_bit_updates_return_carry_within_the_same_allocation(self):
+        declarations='@published=global ptr null\ndeclare void @escape(ptr)\n'
+        cases=[]
+        for bits,suffix in ((32,'l'),(64,'q')):
+            for opcode in ('bts','btr','btc'):
+                for first in (False,True):
+                    for extent in (-1,0,1):
+                        constraints=('={@ccc},=*m' if first else '=*m,={@ccc}')+',r,*m,~{memory},~{flags}'
+                        memory_operand=1 if first else 0
+                        name='private_'+str(len(cases))
+                        body=f'''define i8 @{name}(i{bits} %input) {{
+%words=alloca [3 x i{bits}],align {bits//8}
+store [3 x i{bits}] zeroinitializer,ptr %words,align {bits//8}
+%p=getelementptr inbounds [3 x i{bits}],ptr %words,i64 0,i64 1
+%bit=and i{bits} %input,{bits-1}
+%index=add i{bits} %bit,{extent*bits}
+%flag=call i8 asm sideeffect "{opcode}{suffix} $2,${memory_operand}", "{constraints}"(ptr elementtype(i{bits}) %p,i{bits} %index,ptr elementtype(i{bits}) %p)
+ret i8 %flag
+}}'''
+                        cases.append(body)
+                        lifted,_=self.lower(body)
+                        self.assertNotIn(' asm sideeffect "'+opcode,lifted)
+                        self.assertNotIn('atomicrmw',lifted)
+                        for control in (body.replace(f'and i{bits} %input,{bits-1}',f'add i{bits} %input,0'),
+                                        body.replace(f',{extent*bits}\n',f',{3*bits}\n'),
+                                        body.replace('%flag=call','store ptr %p,ptr @published\n%flag=call'),
+                                        body.replace('%flag=call','call void @escape(ptr %p)\n%flag=call'),
+                                        body.replace('~{memory},',''),
+                                        body.replace('{@ccc}','{@ccz}')):
+                            retained,_=self.lower(declarations+control)
+                            self.assertIn(' asm sideeffect "'+opcode,retained)
+        # Data directives cannot silently add bytes outside the MC instruction.
+        for extra in ('; .byte 0x90', '; .long 0', '; .pushsection .discard; .byte 0; .popsection'):
+            retained,_=self.lower(cases[0].replace('btsl $2,$0', 'btsl $2,$0'+extra))
+            self.assertIn('btsl',retained)
+        # Immediate bit indices wrap in this word; they never select word 7.
+        both='''define {i8,i8} @both(i64 %input) {
+%p=alloca i64,align 8
+store i64 %input,ptr %p,align 8
+%flags=call {i8,i8} asm sideeffect "btcq $$255,$0", "=*m,={@ccc},={@ccnc},*m,~{memory},~{flags}"(ptr elementtype(i64) %p,ptr elementtype(i64) %p)
+ret {i8,i8} %flags
+}'''
+        lifted,_=self.lower(both)
+        self.assertNotIn('btcq',lifted)
+        self.assertNotIn('atomicrmw',lifted)
+        escaped,_=self.lower(declarations+both.replace('%flags=call','store ptr %p,ptr @published\n%flags=call'))
+        self.assertIn('btcq',escaped)
+        shared,_=self.lower(both.replace('define {i8,i8} @both(i64 %input)',
+                                       'define {i8,i8} @both(ptr %p,i64 %input)').replace('%p=alloca i64,align 8',''))
+        self.assertIn('btcq',shared)
+        # The old void form also needs a proved effective private word.
+        legacy='''define void @legacy(i64 %input) {
+%p=alloca i64,align 8
+%index=and i64 %input,63
+call void asm sideeffect "btsq $1,$0", "*m,r,~{memory},~{flags}"(ptr elementtype(i64) %p,i64 %index)
+ret void
+}'''
+        lifted,_=self.lower(legacy)
+        self.assertNotIn('btsq',lifted)
+        unbounded,_=self.lower(legacy.replace('and i64 %input,63','add i64 %input,0'))
+        self.assertIn('btsq',unbounded)
+        loop='''define i8 @loop(i64 %input) {
+entry:
+%p=alloca i64,align 8
+store i64 %input,ptr %p,align 8
+br label %body
+body:
+%iteration=phi i32 [0,%entry],[%next,%body]
+%set=call i8 asm sideeffect "btsq $2,$1", "={@ccc},*m,r,~{memory},~{flags}"(ptr elementtype(i64) %p,i64 62)
+%clear=call i8 asm sideeffect "btrq $2,$1", "={@ccnc},*m,r,~{memory},~{flags}"(ptr elementtype(i64) %p,i64 54)
+%next=add i32 %iteration,1
+%more=icmp ult i32 %next,4
+br i1 %more,label %body,label %exit
+exit: ret i8 %clear
+}'''
+        lifted,_=self.lower(loop)
+        self.assertNotIn('btsq',lifted)
+        self.assertNotIn('btrq',lifted)
+        for escaped in (loop.replace('%set=call','call void @escape(ptr %p)\n%set=call'),
+                        loop.replace('%next=add','store ptr %p,ptr @published\n%next=add'),
+                        loop.replace('%next=add','call void asm sideeffect "movq $0,(%rax)", "r,~{memory}"(ptr %p)\n%next=add'),
+                        loop.replace('btrq $2,$1','btrq $2,$1; .byte 0x90')):
+            retained,_=self.lower(declarations+escaped)
+            self.assertIn('btsq',retained)
+            self.assertIn('btrq',retained)
+
     def test_locked_byte_flags_use_the_updated_byte(self):
         cases=[]
         for operation in ('or','and','xor'):

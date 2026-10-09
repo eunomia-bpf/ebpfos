@@ -14,8 +14,8 @@ delta or rule acceptance is claimed.
 All **120 real assembly rows** were attempted together:
 **29 lifted / 47 weak C-body
 alias obligations / 44 unavailable**. SC owns trampolines.
-Current canonical WK preparation (`wk-20261009T035116Z`): all 120 attempted,
-27 lifted / 47 aliases / 46 unavailable; admission pending.
+Current canonical WK preparation (`wk-20261009T061904Z`): all 120 attempted,
+29 lifted / 47 aliases / 44 unavailable; admission pending.
 Current matched reader replay: all 120 attempted, 29 lifted / 47 aliases /
 44 unavailable; next WK admission measurement pending.
 
@@ -31,6 +31,7 @@ pass. Admission and closure-complete counts remain pending.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Bind CF/NC for private BTS/BTR/BTC; prove the effective word remains inside the same allocation, including loops | WK pending. Matched whole-image replay: BTR64mr retains four fewer sites, BTS64mi8 ten fewer, BTS64mr 21 more. One function leaves assembly; nine re-enter, two core (`folio_add_lru_vma`, `reusable_anon_vma`). No admission gain claimed | 40 host controls; previous compiler splits an unbounded private-base index. 1,024 separate native/eBPF KVM pairs, zero differences; CF/NC, neighboring words and loop iterations checked; canonical stock admission. Raw: `results/p-private-bit-flags-20261009.tar.gz`, `results/p-private-bit-flags-kvm-20261009.tar.gz` |
 | Return SF/ZF from the updated byte in LOCK OR/AND/XOR | WK pending; matched whole-image replay lowers 38 sites. Ten functions leave nonempty assembly, including core `find_lock_entries` and `folio_referenced`; no admission gain claimed | 39 host controls; previous compiler retains these flag sites. 1,024 separate native/eBPF KVM pairs, zero differences; byte flags, full words and neighbors checked; canonical stock admission. Raw: `results/p-byte-flags-20261009.tar.gz`, `results/p-byte-flags-kvm-20261009.tar.gz` |
 | Atomic scalar-region extension for LOCK byte masks (trial removed) | No additional MC lowerings; zero functions leave assembly. No admission measurement for this removed trial | Differential test not run; 39 host controls pass. Raw: `results/p-atomic-regions-20261009.tar.gz` |
 | Reuse alignment from dominating LLVM atomics and nonempty copies/fills | WK pending; matched whole-image replay lowers 21 sites, including core `put_ucounts` CMPXCHG. Zero functions leave nonempty assembly; no admission gain claimed. All 120 file rows attempted: 29 lifted / 47 aliases / 44 unavailable | 38 host controls; old compiler fails the atomic alignment control. 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-atomic-access-align-20261009.tar.gz`, `results/p-atomic-access-align-kvm-20261009.tar.gz` |
