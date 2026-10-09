@@ -13,6 +13,29 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_fault_movzx_binds_exact_opcode_and_recovery_register(self):
+        for dest,memory in ((16,8),(32,8),(32,16),(64,8),(64,16)):
+            opcode='movz'+('b' if memory==8 else 'w')+{16:'w',32:'l',64:'q'}[dest]
+            text=f'1: {opcode} $1,$0\\0A.pushsection __ex_table, \\22a\\22\\0A.balign 4\\0A.long 1b-.\\0A.long ${{2:l}}-.\\0A.long 3\\0A.popsection'
+            body=f'''define i{dest} @load(ptr %p,i{dest} %old) {{
+%v=callbr i{dest} asm sideeffect "{text}", "=r,*m,!i,0,~{{flags}}"(ptr elementtype(i{memory}) %p,i{dest} %old) to label %ok [label %bad]
+ok: ret i{dest} %v
+bad: ret i{dest} %v
+}}
+!ebpfos.koperation.bindings=!{{!0}}
+!0=!{{!"fault_movzx{dest}rm{memory}",i32 101}}
+'''
+            lifted,_=self.lower(body)
+            self.assertNotIn('callbr',lifted)
+            self.assertIn(f'!{{i32 1, i32 {memory//8}, i1 false}}',lifted)
+            self.assertIn('%old',lifted)
+            for control in (body.replace('i32 101','i32 0'),
+                    body.replace(f'fault_movzx{dest}rm{memory}',f'fault_mov{memory}'),
+                    body.replace('.long 3\\0A','.long 20\\0A'),
+                    body.replace(',0,~{flags}',',r,~{flags}')):
+                retained,_=self.lower(control)
+                self.assertIn('callbr',retained)
+
     def test_fault_mov_binds_linux_records_value_and_recovery_edge(self):
         for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
             text=f'1: mov{suffix} $1,$0\\0A.pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A.balign 4\\0A.long 1b-.\\0A.long ${{2:l}}-.\\0A.long 3\\0A.popsection'

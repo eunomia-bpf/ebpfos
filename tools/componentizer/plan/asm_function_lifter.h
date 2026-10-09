@@ -31,6 +31,20 @@ inline unsigned streamingStoreWidth(StringRef opcode) {
   return opcode=="MOVNTImr"?32:opcode=="MOVNTI_64mr"?64:0;
 }
 
+struct FaultLoadOpcode {
+  unsigned memoryBits=0,registerBits=0;
+  std::string descriptor;
+};
+inline FaultLoadOpcode faultLoadOpcode(StringRef opcode) {
+  for (unsigned bits:{8U,16U,32U,64U})
+    if (opcode=="MOV"+std::to_string(bits)+"rm")
+      return {bits,bits,"fault_mov"+std::to_string(bits)};
+  for (unsigned destination:{16U,32U,64U}) for (unsigned source:{8U,16U})
+    if (source<destination && opcode=="MOVZX"+std::to_string(destination)+"rm"+std::to_string(source))
+      return {source,destination,"fault_movzx"+std::to_string(destination)+"rm"+std::to_string(source)};
+  return {};
+}
+
 inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
     const object::ObjectFile &object,SectionLocation physical,uint64_t length,
     uint64_t logical,SectionLocation functionStart,uint64_t functionLength,
@@ -225,6 +239,10 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     }
     if (streamingStoreWidth(opcode) && instruction->inst.getFlags()==0 &&
         (record.data==1 || record.data==3)) scalarStore=true;
+    auto load=faultLoadOpcode(opcode);
+    if (load.memoryBits && record.data==3 &&
+        (!instruction->inst.getFlags() || (load.registerBits==16 &&
+         instruction->inst.getFlags()==decoder.operandSizePrefix))) scalarLoad=true;
     // These handlers preserve registers and flags. All other faulting
     // opcodes and handler data retain their explicit requirements.
     if (instruction==instructions.end() || instruction->recovery ||
@@ -704,15 +722,18 @@ public:
           return fail(Twine("instruction prefixes require semantics: ")+opcode);
         if (item.recovery && !stringMove) {
           unsigned width=0;
-          bool load=opcode.ends_with("rm");
+          auto loadOpcode=faultLoadOpcode(opcode);
+          bool load=loadOpcode.memoryBits!=0;
           unsigned streamingWidth=streamingStoreWidth(opcode);
           for (unsigned candidate:{8U,16U,32U,64U})
             if (opcode=="MOV"+std::to_string(candidate)+(load?"rm":"mr")) width=candidate;
           if (streamingWidth) width=streamingWidth;
+          if (load) width=loadOpcode.memoryBits;
           if (!width || inst.getNumOperands()!=6 || !inst.getOperand(load?0:5).isReg())
             return fail("unsupported fault-MOV operands");
           unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-              std::string(load?"fault_mov":streamingWidth?"fault_ntstore":"fault_store")+std::to_string(width));
+              load?loadOpcode.descriptor:
+              std::string(streamingWidth?"fault_ntstore":"fault_store")+std::to_string(width));
           if (!descriptor) return fail("fault MOV requires its image descriptor");
           Value *address=memoryAddress(inst,load?1:0,width/8,!load);
           Value *value=load?builder.getIntN(width,0):read(inst.getOperand(5).getReg());

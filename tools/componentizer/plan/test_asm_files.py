@@ -87,6 +87,29 @@ class AssemblyFiles(unittest.TestCase):
         assemble(source.replace('.long 3\n','.long 1\n'))
         self.assertIn('exception recovery required',self.lift(ir,names,False)[0]['failure'])
 
+    def test_fault_movzx_memory_width_and_register_width_are_distinct(self):
+        source=(HERE/'fixtures/asm_fault_movzx.S').read_text()
+        (self.work/'zx.S').write_text(source)
+        subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+            self.work/'zx.S','-o',self.work/'fixture.o'],check=True,capture_output=True)
+        pairs=[(16,8),(32,8),(32,16),(64,8),(64,16)]
+        names=[f'zx{dest}_{memory}' for dest,memory in pairs]
+        ir=''.join(f'declare i64 @{name}(ptr,i64,i64)\n' for name in names)
+        ir+='!ebpfos.koperation.bindings = !{!0,!1,!2,!3,!4}\n'+''.join(
+            f'!{i}=!{{!"fault_movzx{dest}rm{memory}",i32 {101+i}}}\n'
+            for i,(dest,memory) in enumerate(pairs))
+        self.assertTrue(all(row['lifted'] for row in self.lift(ir,names)))
+        output=subprocess.check_output(['llvm-dis-18',self.work/'lifted.bc','-o','-'],text=True)
+        self.assertIn('!{i32 1, i32 1, i1 false}',output)
+        self.assertIn('!{i32 1, i32 2, i1 false}',output)
+        self.assertIn('asm.load.success',output)
+        self.assertIn('-65536',output) # AX updates preserve the upper 48 bits.
+        self.assertFalse(self.lift(ir.replace('i32 101','i32 0'),names,False)[0]['lifted'])
+        (self.work/'zx.S').write_text(source.replace('.long 3\n','.long 20\n'))
+        subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+            self.work/'zx.S','-o',self.work/'fixture.o'],check=True,capture_output=True)
+        self.assertIn('type/data 20',self.lift(ir,names,False)[0]['failure'])
+
     def test_cfg_flags_loop_and_memory_against_native_instructions(self):
         records=self.lift('declare i64 @arith_branch(i64,i64)\ndeclare i64 @sum_loop(i64)\n'
                           'declare i64 @read_write(ptr,i64)\n',

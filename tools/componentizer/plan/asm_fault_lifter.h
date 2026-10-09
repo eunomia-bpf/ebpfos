@@ -79,13 +79,12 @@ inline bool liftFaultLoad(CallBase *source,InlineAsm *assembly) {
   if (decoded->size()!=1 || decoded->front().hasRelocation) return false;
   const MCInst &instruction=decoded->front().inst;
   StringRef opcode=decoder.opcodes->getName(instruction.getOpcode());
-  unsigned width=0;
-  for (unsigned candidate:{8U,16U,32U,64U})
-    if (opcode=="MOV"+std::to_string(candidate)+"rm") width=candidate;
+  auto load=faultLoadOpcode(opcode);
+  unsigned width=load.registerBits;
   if (!width || source->getType()->getIntegerBitWidth()!=width ||
       (instruction.getFlags() && !(width==16 && instruction.getFlags()==decoder.operandSizePrefix)) ||
       instruction.getNumOperands()!=6) return false;
-  if (exception==20 && width!=64) return false;
+  if (exception==20 && opcode!="MOV64rm") return false;
   auto destination=machineRegister(decoder.registers->getName(instruction.getOperand(0).getReg()));
   auto output=machineRegister(binding.abi.outputs.front());
   if (!destination || !output || destination->index!=output->index ||
@@ -116,7 +115,7 @@ inline bool liftFaultLoad(CallBase *source,InlineAsm *assembly) {
   if (branch && resultObservedFrom(*branch,branch->getIndirectDest(recovery-1)) &&
       (!previous || previous->getType()!=source->getType())) return false;
   unsigned descriptor=koperation_data::descriptorId(*source->getModule(),
-      "fault_mov"+std::to_string(width));
+      load.descriptor);
   if (!descriptor) return false;
   IRBuilder<> builder(source);builder.SetCurrentDebugLocation(source->getDebugLoc());
   auto integer=[&](Value *value)->Value * {return value->getType()->isPointerTy()?
@@ -129,6 +128,8 @@ inline bool liftFaultLoad(CallBase *source,InlineAsm *assembly) {
   builder.CreateStore(builder.getInt32(0),status);
   Value *value=koperation_data::emitKoperation(builder,descriptor,(uint64_t(descriptor)<<8)|exception,
       {builder.getInt64(0),address,status},64,true);
+  ebpfos::describeKoperationMemory(*cast<CallInst>(cast<ExtractValueInst>(value)->getAggregateOperand()),
+      1,load.memoryBits/8,false);
   if (!branch) {source->replaceAllUsesWith(value);source->eraseFromParent();return true;}
   Value *fault=builder.CreateICmpNE(builder.CreateLoad(builder.getInt32Ty(),status),builder.getInt32(0));
   value=builder.CreateTruncOrBitCast(value,source->getType());

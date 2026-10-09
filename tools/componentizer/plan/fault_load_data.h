@@ -47,6 +47,31 @@ inline void emitFaultLoadData(StringRef directory) {
       header+="#define "+name+"_ZEROPAD_SHA256 { "+cBytes(digest(semantics))+" }\n";
     }
   }
+  for (unsigned destination:{16U,32U,64U}) for (unsigned source:{8U,16U}) {
+    if (source>=destination) continue;
+    std::string opcode="MOVZX"+std::to_string(destination)+"rm"+std::to_string(source);
+    std::string spelling="movz"+std::string(source==8?"b":"w")+
+        (destination==16?"w":destination==32?"l":"q");
+    std::string part=destination==16?"%ax":destination==32?"%eax":"%rax";
+    auto setup=nativeBytes("movq %rsi,%rdi\nmovq %rdx,%rsi\nmovl $0,%eax\nmovl $1,%edx");
+    auto instruction=encode(spelling+" (%rdi),"+part);
+    if (instruction.size()!=1 || instruction[0].opcode!=opcode)
+      report_fatal_error("fault-load recipe must contain one matching MOVZX");
+    SmallVector<uint8_t> bytes=setup;
+    bytes.append(instruction[0].bytes.begin(),instruction[0].bytes.end());
+    auto success=nativeBytes("movl $0,%edx");bytes.append(success.begin(),success.end());
+    unsigned fixup=bytes.size();
+    auto output=nativeBytes("movl %edx,(%rsi)");bytes.append(output.begin(),output.end());
+    std::string name="EBPFOS_FAULT_"+opcode;
+    std::string semantics="fault-"+opcode+"-typed-v1:single-"+opcode+";Linux-EX_TYPE_UACCESS=3;"+
+        "typed-source-readable-for-"+std::to_string(source/8)+"-bytes;"+
+        "u64=zero-extended-value-on-success-or-zero-on-fault;"+
+        "*u32-status=0-on-success-or-1-on-fault;source-flags-preserved";
+    header+="#define "+name+"_NATIVE { "+cBytes(bytes)+" }\n";
+    header+="#define "+name+"_INSN "+std::to_string(setup.size())+"\n";
+    header+="#define "+name+"_FIXUP "+std::to_string(fixup)+"\n";
+    header+="#define "+name+"_SHA256 { "+cBytes(digest(semantics))+" }\n";
+  }
   write(directory,"koperation_fault_load.generated.h",header);
 }
 } // namespace koperation_data
