@@ -81,10 +81,10 @@ def main():
   run(after+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(after+'.bc'),'-o',a.out/(after+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12};tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
  accepted=('common_word','common_half','common_atomic','common_volatile','nested_word','bitfield_alt',
-           'short_view','short_pointer_tail','short_const_tail','short_owned_tail',
+           'pointer_bytes','short_view','short_pointer_tail','short_const_tail','short_owned_tail',
            'different_alt','atomic_address','volatile_address','partial_address',
            'partial_atomic','partial_volatile','short_pointer_crossing')
- excluded=('pointer_bytes','crossing','frozen_alt','owned_alt','float_alt',
+ excluded=('crossing','frozen_alt','owned_alt','float_alt',
            'optional','const_root','short_const_touched','short_owned_touched',
            'short_one_past','beyond_numeric','partial_owned','partial_tagged','partial_rcu','partial_dereferenced',
            'owned_pointer_alias','tagged_pointer_alias','rcu_pointer_alias','dereferenced_address')

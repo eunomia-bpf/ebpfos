@@ -41,7 +41,7 @@ def main():
   run(after,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/(before+'.bc'),'-o',a.out/(after+'.bc')],env)
   run(after+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(after+'.bc'),'-o',a.out/(after+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12};tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
- accepted=('read_write','guarded','nested','roundtrip','volatile_slot');excluded=('pointee_write','pointee_atomic','escaped','unknown_call','returned','optional','owned','frozen','overlay')
+ accepted=('read_write','guarded','nested','roundtrip','volatile_slot','overlay');excluded=('pointee_write','pointee_atomic','escaped','unknown_call','returned','optional','owned','frozen')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  ir=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-']);original=run('source-ir',['llvm-dis-18',a.out/'source.bc','-o','-'])

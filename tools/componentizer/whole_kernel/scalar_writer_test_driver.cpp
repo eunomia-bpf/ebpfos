@@ -277,6 +277,19 @@ static std::optional<WriterView> writerView(Argument &argument) {
           auto *source=GetPointerBaseWithConstantOffset(sourceValue,from,layout);
           auto dest=writer_diagnostic::fixedAddresses(store->getPointerOperand());
           auto *sourceArgument=dyn_cast<Argument>(source);
+          if(dest && dest->root==&argument &&
+              ebpfos::loadedPointerRepresentation(*sourceValue)) {
+            // Opaque loaded address bits are initialized identically in the
+            // two private inputs. Observe the full copied representation,
+            // without replacing the source store or granting dereference.
+            for(int64_t to:dest->offsets) {
+              if(to<0 || uint64_t(to)>=view.bytes ||
+                  layout.getPointerSize(0)>view.bytes-uint64_t(to))return std::nullopt;
+              WriterField field{to,IntegerType::get(argument.getContext(),layout.getPointerSizeInBits(0))};
+              if(!append(view.fields,field) || !append(view.writes,field,true))return std::nullopt;
+            }
+            continue;
+          }
           if(!sourceArgument && dest && dest->root==&argument) {
             auto sources=writer_diagnostic::fixedAddresses(sourceValue);
             auto delta=writer_diagnostic::addressDelta(sourceValue,store->getPointerOperand());

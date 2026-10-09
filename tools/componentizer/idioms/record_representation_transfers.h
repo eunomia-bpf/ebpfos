@@ -8,43 +8,6 @@
 #include "llvm/IR/IntrinsicInst.h"
 
 namespace ebpfos {
-// A complete object copy preserves representation bits, including union views.
-// It neither moves a reference nor makes a copied pointer dereferenceable.
-// Exclude declared ownership, const members and foreign address spaces; pointer
-// pointees are not part of the copied storage and may remain incomplete.
-inline bool unownedRecordRepresentation(llvm::DIType *source,
-                                       llvm::SmallPtrSetImpl<llvm::DIType *> &active) {
-  using namespace llvm;
-  auto *type=mutableStorageType(source);
-  if(!type || !type->getSizeInBits() || !active.insert(type).second)return false;
-  struct Pop {SmallPtrSetImpl<DIType *> &active;DIType *type;
-    ~Pop(){active.erase(type);} } pop{active,type};
-  if(auto *basic=dyn_cast<DIBasicType>(type)) {
-    auto encoding=basic->getEncoding();
-    return encoding==dwarf::DW_ATE_signed || encoding==dwarf::DW_ATE_unsigned ||
-        encoding==dwarf::DW_ATE_signed_char || encoding==dwarf::DW_ATE_unsigned_char ||
-        encoding==dwarf::DW_ATE_boolean;
-  }
-  if(auto *pointer=dyn_cast<DIDerivedType>(type))
-    return pointer->getTag()==dwarf::DW_TAG_pointer_type &&
-        pointer->getAnnotations().empty() && !pointer->getDWARFAddressSpace() &&
-        pointer->getSizeInBits()==64;
-  auto *record=dyn_cast<DICompositeType>(type);
-  if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return false;
-  if(record->getTag()==dwarf::DW_TAG_enumeration_type)return true;
-  if(record->getTag()==dwarf::DW_TAG_array_type)
-    return unownedRecordRepresentation(record->getBaseType(),active);
-  if(record->getTag()!=dwarf::DW_TAG_structure_type &&
-      record->getTag()!=dwarf::DW_TAG_union_type)return false;
-  for(DINode *node:record->getElements()) {
-    auto *member=dyn_cast<DIDerivedType>(node);
-    if(!member || member->getTag()!=dwarf::DW_TAG_member)return false;
-    if(member->isStaticMember())continue;
-    if(!member->getAnnotations().empty() ||
-        !unownedRecordRepresentation(member->getBaseType(),active))return false;
-  }
-  return true;
-}
 inline llvm::DIType *representationSourceRecord(llvm::Value *address,bool reading) {
   using namespace llvm;
   auto *argument=dyn_cast<Argument>(address);

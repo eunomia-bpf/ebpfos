@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/DebugInfoMetadata.h"
@@ -16,9 +17,47 @@ inline llvm::DIType *mutableStorageType(llvm::DIType *type) {
   }
   return type;
 }
+// A complete object copy preserves representation bits, including union views.
+// It neither moves a reference nor makes a copied pointer dereferenceable.
+// Exclude declared ownership, const members and foreign address spaces; pointer
+// pointees are not part of the copied storage and may remain incomplete.
+inline bool unownedRecordRepresentation(llvm::DIType *source,
+                                       llvm::SmallPtrSetImpl<llvm::DIType *> &active) {
+  using namespace llvm;
+  auto *type=mutableStorageType(source);
+  if(!type || !type->getSizeInBits() || !active.insert(type).second)return false;
+  struct Pop {SmallPtrSetImpl<DIType *> &active;DIType *type;
+    ~Pop(){active.erase(type);} } pop{active,type};
+  if(auto *basic=dyn_cast<DIBasicType>(type)) {
+    auto encoding=basic->getEncoding();
+    return encoding==dwarf::DW_ATE_signed || encoding==dwarf::DW_ATE_unsigned ||
+        encoding==dwarf::DW_ATE_signed_char || encoding==dwarf::DW_ATE_unsigned_char ||
+        encoding==dwarf::DW_ATE_boolean;
+  }
+  if(auto *pointer=dyn_cast<DIDerivedType>(type))
+    return pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+        pointer->getAnnotations().empty() && !pointer->getDWARFAddressSpace() &&
+        pointer->getSizeInBits()==64;
+  auto *record=dyn_cast<DICompositeType>(type);
+  if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return false;
+  if(record->getTag()==dwarf::DW_TAG_enumeration_type)return true;
+  if(record->getTag()==dwarf::DW_TAG_array_type)
+    return unownedRecordRepresentation(record->getBaseType(),active);
+  if(record->getTag()!=dwarf::DW_TAG_structure_type &&
+      record->getTag()!=dwarf::DW_TAG_union_type)return false;
+  for(DINode *node:record->getElements()) {
+    auto *member=dyn_cast<DIDerivedType>(node);
+    if(!member || member->getTag()!=dwarf::DW_TAG_member)return false;
+    if(member->isStaticMember())continue;
+    if(!member->getAnnotations().empty() ||
+        !unownedRecordRepresentation(member->getBaseType(),active))return false;
+  }
+  return true;
+}
 // A full mutable pointer slot can hold NULL or supply opaque numeric bits.
 // Source layout establishes only that slot's storage, never its pointee,
-// native identity, lifetime or reference ownership. Mixed unions grant none.
+// native identity, lifetime or reference ownership. Union alternatives must
+// all describe unowned storage; a pointer view grants no active-member fact.
 inline bool sourceRcuSlotAnnotations(llvm::DIDerivedType &pointer) {
   using namespace llvm;
   if(pointer.getAnnotations().empty())return false;
@@ -64,6 +103,28 @@ inline bool pointerSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes,
     auto *element=pointerSlotStorageType(record->getBaseType(),nullRcuSlot);
     uint64_t width=element ? element->getSizeInBits() : 0;
     return width && !(width%8) && pointerSourceSpan(element,offset%(width/8),bytes,pointerBytes,nullRcuSlot);
+  }
+  if(record->getTag()==dwarf::DW_TAG_union_type) {
+    // A complete declared pointer representation can be copied through a
+    // union. Every alternative must be unowned, even when it does not cover
+    // this slot. No copied bits become a pointer capability or a reference.
+    SmallPtrSet<DIType *,16> active;
+    if(bytes!=pointerBytes || !unownedRecordRepresentation(record,active))return false;
+    bool pointerView=false;
+    for(DINode *node:record->getElements()) {
+      auto *member=dyn_cast<DIDerivedType>(node);
+      if(!member || member->getTag()!=dwarf::DW_TAG_member)return false;
+      if(member->isStaticMember())continue;
+      auto *base=mutableStorageType(member->getBaseType());
+      uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
+      if(member->isBitField() || !member->getAnnotations().empty() || !base ||
+          !size || size!=base->getSizeInBits() || start%8 || size%8 ||
+          start>bits || size>bits-start)return false;
+      start/=8;size/=8;
+      if(offset>=start && offset-start<size && bytes<=size-(offset-start) &&
+          pointerSourceSpan(base,offset-start,bytes,pointerBytes))pointerView=true;
+    }
+    return pointerView;
   }
   if(record->getTag()!=dwarf::DW_TAG_structure_type)return false;
   for(DINode *node:record->getElements()) {
