@@ -37,9 +37,9 @@ Graph: `results/wk-20261009T061904Z/functions.tsv.gz`;
 CORE membership: `results/m2-core-wk-061904-20261009.tar.gz`.
 No new census or canonical copy.
 
-Aggregate source and destination domains preserve known call functions,
-prototypes, field dispatches and static bindings; this ranking is unchanged.
-The rule proves 19 NULL clears (two CORE sites) and seven field copies.
-Global effects still keep the leading bindings open. Projection checks:
-`results/sc-bounded-write-effects-20261009.tar.gz:priority-projection.json`.
-Added field readers are actual copy dependencies, without new call sites.
+Incoming PHI path declarations preserve known call functions, prototypes,
+field dispatches and static bindings; this ranking is unchanged.
+The rule resolves 49 CORE writer effects, retaining four newly unassigned
+writes and one callback scope. Global effects still keep the leading bindings
+open. Projection checks:
+`results/sc-guarded-pointer-effects-20261009.tar.gz:priority-projection.json`.

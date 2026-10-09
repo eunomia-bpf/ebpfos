@@ -1484,6 +1484,69 @@ int main(int argc,char **argv) {
   errs()<<"equal_child_nested_view_data="<<nestedData<<" scoped="<<nestedScoped<<"\n";
   if(mergedDeclaredCode || nestedData || !nestedScoped)return 1;
   recovered.sourceViews.erase(equalData);
+  // Incoming declarations name actual objects on the selected PHI path.
+  // Neither branch's declaration dominates the final write on its own.
+  auto *edgeFunction=Function::Create(FunctionType::get(builder.getVoidTy(),
+    {add->getType(),add->getType(),builder.getInt1Ty()},false),
+    GlobalValue::InternalLinkage,"native_phi_edge_span_controls",*module);
+  auto *edgeEntry=BasicBlock::Create(context,"entry",edgeFunction);
+  auto *edgeLeft=BasicBlock::Create(context,"left",edgeFunction);
+  auto *edgeRight=BasicBlock::Create(context,"right",edgeFunction);
+  auto *edgeJoin=BasicBlock::Create(context,"join",edgeFunction);
+  IRBuilder<> edgeBuilder(edgeEntry);
+  edgeBuilder.CreateCondBr(edgeFunction->getArg(2),edgeLeft,edgeRight);
+  edgeBuilder.SetInsertPoint(edgeLeft);
+  auto *leftView=cast<Instruction>(edgeBuilder.CreateConstGEP1_64(builder.getInt8Ty(),edgeFunction->getArg(0),-8));
+  edgeBuilder.CreateBr(edgeJoin);edgeBuilder.SetInsertPoint(edgeRight);
+  auto *rightView=cast<Instruction>(edgeBuilder.CreateConstGEP1_64(builder.getInt8Ty(),edgeFunction->getArg(1),-8));
+  edgeBuilder.CreateBr(edgeJoin);edgeBuilder.SetInsertPoint(edgeJoin);
+  auto *edgePhi=edgeBuilder.CreatePHI(add->getType(),2);
+  edgePhi->addIncoming(edgeFunction->getArg(0),edgeLeft);edgePhi->addIncoming(edgeFunction->getArg(1),edgeRight);
+  auto *edgePrefix=edgeBuilder.CreateConstGEP1_64(builder.getInt8Ty(),edgePhi,-8);
+  auto *edgeCode=edgeBuilder.CreateConstGEP1_64(builder.getInt8Ty(),edgePhi,8);
+  auto *edgeWrite=edgeBuilder.CreateStore(builder.getInt8(1),edgeCode);edgeBuilder.CreateRetVoid();
+  for(unsigned index=0;index<2;++index)recovered.objectAssumptions[edgeFunction->getArg(index)]=mergeChild;
+  recovered.sourceViews[edgeFunction->getArg(0)]={{edgeFunction->getArg(0),-8,unsigned(ordinaryParent),{leftView}}};
+  recovered.sourceViews[edgeFunction->getArg(1)]={{edgeFunction->getArg(1),-8,unsigned(mergeParent),{rightView}}};
+  IndirectAnalysis edgeEffects(recovered);json::Object edgeRow=recovered.site(edgeWrite);
+  bool edgeData=edgeEffects.nonCodeSpan(edgePrefix,8,0,edgeWrite);
+  bool edgeOverlay=edgeEffects.nonCodeSpan(edgeCode,1,0,edgeWrite);
+  bool edgeScoped=edgeEffects.scopeUnknownWrite(edgeCode,1,edgeWrite,edgeRow);
+  bool edgeOverrun=edgeEffects.nonCodeSpan(edgePrefix,25,0,edgeWrite);
+  errs()<<"phi_edge_spans data="<<edgeData<<" overlay_data="<<edgeOverlay
+    <<" scoped="<<edgeScoped<<" overrun="<<edgeOverrun<<"\n";
+  if(!edgeData || edgeOverlay || !edgeScoped || edgeOverrun ||
+     !edgeEffects.fields.at({unsigned(unionCallback),1}).unknown.count("unresolved_field_write"))return 1;
+  // A different path to the same incoming SSA value must independently
+  // establish its native parent; another edge's declaration cannot fill it.
+  auto *leftInput=edgePhi->getIncomingValue(0),*rightInput=edgePhi->getIncomingValue(1);
+  edgePhi->setIncomingValue(1,leftInput);
+  if(edgeEffects.nonCodeSpan(edgePrefix,8,0,edgeWrite))return 1;
+  edgePhi->setIncomingValue(1,rightInput);
+  // Declarations at the actual write add overlays even when both incoming
+  // edge declarations independently describe data-only parents.
+  recovered.sourceViews[edgeFunction->getArg(1)][0].record=ordinaryParent;
+  if(!edgeEffects.nonCodeSpan(edgeCode,1,0,edgeWrite))return 1;
+  recovered.sourceViews[edgeFunction->getArg(0)].push_back({edgeFunction->getArg(0),-8,
+    unsigned(mergeParent),{cast<Instruction>(edgeCode)}});
+  if(edgeEffects.nonCodeSpan(edgeCode,1,0,edgeWrite))return 1;
+  recovered.sourceViews[edgeFunction->getArg(0)].pop_back();
+  // Unknown/NULL inputs, views after the incoming edge and unrelated casts
+  // remain unresolved. The final write's nominal parent cannot erase them.
+  edgePhi->setIncomingValue(1,ConstantPointerNull::get(cast<PointerType>(add->getType())));
+  json::Object nullEdgeRow=recovered.site(edgeWrite);auto edgeScopeCount=edgeEffects.scopedWrites.size();
+  if(edgeEffects.nonCodeSpan(edgePrefix,8,0,edgeWrite) ||
+     edgeEffects.scopeUnknownWrite(edgeCode,1,edgeWrite,nullEdgeRow) ||
+     edgeEffects.scopedWrites.size()!=edgeScopeCount || !edgeEffects.spanSourceUses.empty())return 1;
+  edgePhi->setIncomingValue(1,rightInput);
+  auto savedRight=recovered.sourceViews[edgeFunction->getArg(1)];
+  recovered.sourceViews[edgeFunction->getArg(1)][0].definitions={edgeWrite};
+  if(edgeEffects.nonCodeSpan(edgePrefix,8,0,edgePhi))return 1;
+  recovered.sourceViews[edgeFunction->getArg(1)]=savedRight;
+  recovered.sourceViews[edgeFunction->getArg(1)][0].offset=-7;
+  if(edgeEffects.nonCodeSpan(edgePrefix,8,0,edgeWrite))return 1;
+  recovered.sourceViews[edgeFunction->getArg(1)]=savedRight;
+  errs()<<"phi_edge_span_refusals_and_write_overlays=pass\n";
   // A private helper receives the same native child from different parent
   // objects. Its parameter declaration cannot erase a caller's union view.
   auto privateSpan=[&](StringRef name) {

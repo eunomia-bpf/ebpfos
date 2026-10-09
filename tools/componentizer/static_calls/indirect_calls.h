@@ -55,6 +55,7 @@ struct IndirectAnalysis {
   std::map<Function *,std::array<unsigned,3>> registerEffectOwners;
   std::set<Argument *> spanArguments;
   std::set<Value *> spanMerges;
+  std::vector<Instruction *> spanSourceUses;
   std::set<Field> erasedCodeFields;
   std::set<Value *> erasedCodeObjects;
   struct RangeContext {
@@ -414,7 +415,7 @@ struct IndirectAnalysis {
     // Every matching nominal record is a possible source storage view. Do
     // not choose one by its layout or use this proof to discover a callee.
     for(auto record:found->second)if(!dataSpan(record,offset,bytes))return false;
-    for(auto &view:a.sourceViews[local])if(a.viewApplies(view,use)) {
+    for(auto &view:a.sourceViews[local])if(spanViewApplies(view,use)) {
       int64_t delta;
       if(offset>INT64_MAX || __builtin_sub_overflow(int64_t(offset),view.offset,&delta) ||
          delta<0 || !dataSpan(view.record,delta,bytes))return false;
@@ -466,6 +467,33 @@ struct IndirectAnalysis {
     return (btf_is_ptr(record) && !codePrototype(type)) || btf_is_int(record) ||
       btf_is_enum(record) || btf_is_enum64(record) || btf_is_float(record);
   }
+  bool spanViewApplies(const Analysis::SourceView &view,Instruction *use) {
+    if(a.viewApplies(view,use))return true;
+    if(!use)return false;
+    // An incoming PHI value carries declarations established on that
+    // source edge. Keep the final write's declarations as additional views.
+    return llvm::any_of(spanSourceUses,[&](auto *incoming) {
+      return incoming->getFunction()==use->getFunction() && a.viewApplies(view,incoming);
+    });
+  }
+  template<class Visit> bool visitSpanInputs(Value *base,const std::set<Value *> &leaves,Visit visit) {
+    auto *phi=dyn_cast<PHINode>(base);
+    // The ordinary merge walk owns cycles and nested merge inputs. Add edge
+    // declarations only when every immediate input is an independent leaf.
+    if(phi && llvm::none_of(phi->incoming_values(),[&](auto &input) {
+         return a.mergeValue(input.get()->stripPointerCastsAndAliases());
+       })) {
+      if(spanSourceUses.size()>=24)return false;
+      for(unsigned index=0;index<phi->getNumIncomingValues();++index) {
+        spanSourceUses.push_back(phi->getIncomingBlock(index)->getTerminator());
+        bool valid=visit(phi->getIncomingValue(index));spanSourceUses.pop_back();
+        if(!valid)return false;
+      }
+      return true;
+    }
+    for(auto *leaf:leaves)if(!visit(leaf))return false;
+    return true;
+  }
   bool spanInputs(Value *base,std::set<Value *> &leaves,std::set<Value *> &merges) {
     std::set<Value *> pending{base},seen;
     while(!pending.empty()) {
@@ -501,7 +529,7 @@ struct IndirectAnalysis {
     unsigned root=a.objectType(argument);auto *native=a.btf.type(a.btf.strip(root));
     if(valid && native && (btf_is_struct(native) || btf_is_union(native) || btf_is_array(native)))
       valid=offset>=0 && visit(root,offset,bytes);
-    for(auto &view:a.sourceViews[argument])if(valid && a.viewApplies(view,use)) {
+    for(auto &view:a.sourceViews[argument])if(valid && spanViewApplies(view,use)) {
       int64_t delta;
       valid=!__builtin_sub_overflow(offset,view.offset,&delta) && delta>=0 &&
         visit(view.record,delta,bytes);
@@ -526,11 +554,13 @@ struct IndirectAnalysis {
     if(a.mergeValue(base)) {
       if(spanMerges.size()>=24 || !spanMerges.insert(base).second)return false;
       std::set<Value *> leaves,merges;bool valid=spanInputs(base,leaves,merges);
-      for(auto *leaf:leaves)if(valid)valid=visitSpanDomains(leaf,bytes,offset,use,visit);
+      if(valid)valid=visitSpanInputs(base,leaves,[&](auto *leaf) {
+        return visitSpanDomains(leaf,bytes,offset,use,visit);
+      });
       spanMerges.erase(base);if(!valid)return false;
       // A declaration on the merged address is an additional storage view,
       // not a replacement for either incoming object's callback overlays.
-      for(auto *merge:merges)for(auto &view:a.sourceViews[merge])if(a.viewApplies(view,use)) {
+      for(auto *merge:merges)for(auto &view:a.sourceViews[merge])if(spanViewApplies(view,use)) {
         int64_t delta;
         if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
            !visit(view.record,delta,bytes))return false;
@@ -566,7 +596,7 @@ struct IndirectAnalysis {
       std::optional<std::pair<unsigned,int64_t>> enclosing;
       for(auto &candidate:a.sourceViews[base]) {
         int64_t embedding,delta;
-        if(!a.viewApplies(candidate,use) ||
+        if(!spanViewApplies(candidate,use) ||
            __builtin_sub_overflow(int64_t(0),candidate.offset,&embedding) ||
            !a.embeddedRecord(candidate.record,root,embedding))continue;
         if(__builtin_sub_overflow(offset,candidate.offset,&delta) || delta<0)return false;
@@ -581,7 +611,7 @@ struct IndirectAnalysis {
     if(!visit(root,offset,bytes))return false;
     for(auto &view:a.sourceViews[base]) {
       int64_t embedding,delta;
-      if(!a.viewApplies(view,use) || __builtin_sub_overflow(int64_t(0),view.offset,&embedding) ||
+      if(!spanViewApplies(view,use) || __builtin_sub_overflow(int64_t(0),view.offset,&embedding) ||
          !a.embeddedRecord(view.record,root,embedding))continue;
       if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
          !visit(view.record,delta,bytes))return false;
@@ -671,7 +701,7 @@ struct IndirectAnalysis {
     if(present)*present=false;
     auto found=a.sourceViews.find(base);if(found==a.sourceViews.end())return {};
     SmallVector<const Analysis::SourceView *,4> views;
-    for(auto &view:found->second)if(a.viewApplies(view,use))views.push_back(&view);
+    for(auto &view:found->second)if(spanViewApplies(view,use))views.push_back(&view);
     if(present)*present=!views.empty();
     std::optional<std::pair<unsigned,int64_t>> result;
     for(auto *outer:views) {
@@ -715,8 +745,10 @@ struct IndirectAnalysis {
       unsigned seed=a.objectType(base);bool seeded=seed && !a.objectAssumptions.count(base);
       if(seeded)a.objectAssumptions[base]=seed;
       std::set<Value *> leaves,merges;bool data=spanInputs(base,leaves,merges);
-      for(auto *input:leaves)if(data)data=nonCodeSpan(input,bytes,offset,use);
-      for(auto *merge:merges)for(auto &view:a.sourceViews[merge])if(data && a.viewApplies(view,use)) {
+      if(data)data=visitSpanInputs(base,leaves,[&](auto *input) {
+        return nonCodeSpan(input,bytes,offset,use);
+      });
+      for(auto *merge:merges)for(auto &view:a.sourceViews[merge])if(data && spanViewApplies(view,use)) {
         int64_t delta;
         data=!__builtin_sub_overflow(offset,view.offset,&delta) && delta>=0 &&
           dataSpan(view.record,delta,bytes);
@@ -752,7 +784,7 @@ struct IndirectAnalysis {
         // span, even when it fits entirely inside the original data view.
         for(auto &view:a.sourceViews[base]) {
           int64_t embedding,delta;
-          if(!a.viewApplies(view,use ? use : dyn_cast<Instruction>(address)) ||
+          if(!spanViewApplies(view,use ? use : dyn_cast<Instruction>(address)) ||
              __builtin_sub_overflow(int64_t(0),view.offset,&embedding) ||
              !a.embeddedRecord(view.record,root,embedding))continue;
           if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
@@ -769,7 +801,7 @@ struct IndirectAnalysis {
       auto found=a.sourceViews.find(base);
       if(found!=a.sourceViews.end())for(auto &candidate:found->second) {
         int64_t embedding,delta;
-        if(!a.viewApplies(candidate,use ? use : dyn_cast<Instruction>(address)) ||
+        if(!spanViewApplies(candidate,use ? use : dyn_cast<Instruction>(address)) ||
            __builtin_sub_overflow(int64_t(0),candidate.offset,&embedding) ||
            !a.embeddedRecord(candidate.record,root,embedding))continue;
         if(__builtin_sub_overflow(offset,candidate.offset,&delta) || delta<0)return false;
