@@ -44,7 +44,33 @@ static cl::list<std::string> ScalarGlobalInputs("scalar-global-input",cl::ZeroOr
     cl::desc("native diagnostic input: global=raw-byte-file"));
 struct WriterField {int64_t offset;IntegerType *type;std::optional<int64_t> selfTarget=std::nullopt;bool zeroWrite=false;
   std::optional<unsigned> targetArgument=std::nullopt;
-  std::optional<ConstantRange> inputRange=std::nullopt;};
+  std::optional<ConstantRange> inputRange=std::nullopt;
+  bool pointerBits=false, pointerLeaf=false;};
+// Diagnostic input domain: one level of private, read-only pointer slots.
+// Preserve the original loads; no borrowed objects or production contracts.
+static bool privatePointerLeaf(LoadInst &load) {
+  if(load.isAtomic() || !load.getType()->isPointerTy() ||
+      load.getType()->getPointerAddressSpace())return false;
+  bool read=false;
+  for(User *user:load.users()) {
+    if(isa<DbgVariableIntrinsic>(user))continue;
+    if(auto *compare=dyn_cast<ICmpInst>(user)) {
+      if(!compare->isEquality())return false;
+      continue;
+    }
+    auto *child=dyn_cast<LoadInst>(user);
+    if(!child || child->getPointerOperand()!=&load || child->isAtomic() ||
+        !child->getType()->isPointerTy() || child->getType()->getPointerAddressSpace())return false;
+    for(User *leafUser:child->users()) {
+      if(isa<DbgVariableIntrinsic>(leafUser))continue;
+      auto *compare=dyn_cast<ICmpInst>(leafUser);
+      if(!compare || !compare->isEquality() || !isa<ConstantPointerNull>(
+          compare->getOperand(compare->getOperand(0)==child ? 1 : 0)))return false;
+    }
+    read=true;
+  }
+  return read;
+}
 class WriterReferences : public ValueMaterializer {
   Module &module;
   Function &original;
@@ -212,6 +238,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
   DenseMap<Value *,SmallVector<int64_t,4>> seen;
   auto append=[](auto &fields,WriterField field,bool writing=false) {
     for(auto &old:fields)if(old.offset==field.offset && old.type==field.type) {
+      old.pointerBits|=field.pointerBits;old.pointerLeaf|=field.pointerLeaf;
       if(field.inputRange) {
         old.inputRange=old.inputRange ? old.inputRange->intersectWith(*field.inputRange) : field.inputRange;
         if(old.inputRange->isEmptySet())return false;
@@ -302,6 +329,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
               if(to<0 || uint64_t(to)>=view.bytes ||
                   layout.getPointerSize(0)>view.bytes-uint64_t(to))return std::nullopt;
               WriterField field{to,IntegerType::get(argument.getContext(),layout.getPointerSizeInBits(0))};
+              field.pointerBits=true;
               if(!append(view.fields,field) || !append(view.writes,field,true))return std::nullopt;
             }
             continue;
@@ -385,7 +413,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
       if(auto *load=dyn_cast<LoadInst>(user)) {
         if(load->isAtomic())return std::nullopt;
         address=load->getPointerOperand();integer=dyn_cast<IntegerType>(load->getType());
-        if(!integer && ebpfos::numericPointerRead(*load))
+        if(!integer && (ebpfos::numericPointerRead(*load) || privatePointerLeaf(*load)))
           integer=IntegerType::get(load->getContext(),layout.getPointerSizeInBits(0));
       }
       if(auto *store=dyn_cast<StoreInst>(user)) {
@@ -415,11 +443,14 @@ static std::optional<WriterView> writerView(Argument &argument) {
           uint64_t(offset)>=view.bytes ||
           layout.getTypeStoreSize(integer).getFixedValue()>view.bytes-uint64_t(offset))return std::nullopt;
       WriterField field{offset,integer};
-      if(auto *load=dyn_cast<LoadInst>(user))
+      if(auto *load=dyn_cast<LoadInst>(user)) {
+        field.pointerBits=load->getType()->isPointerTy();
+        field.pointerLeaf=privatePointerLeaf(*load);
         if(auto *range=load->getMetadata(LLVMContext::MD_range)) {
           field.inputRange=getConstantRangeFromMetadata(*range);
           if(field.inputRange->isEmptySet())return std::nullopt;
         }
+      }
       auto *store=dyn_cast<StoreInst>(user);
       auto *constant=store ? dyn_cast<Constant>(store->getValueOperand()) : nullptr;
       field.zeroWrite=write && constant && constant->isNullValue();
@@ -477,8 +508,13 @@ int main(int argc,char **argv) {
     auto *viewType=pointeeDescription(*viewRoot->getArg(arg.getArgNo()));
     if(!originalType || !viewType || originalType->getSizeInBits()!=viewType->getSizeInBits() ||
         originalType->getSizeInBits()/8>view->bytes)return 2;
-    outputs+=view->fields.size();writes+=view->writes.size();views.try_emplace(arg.getArgNo(),std::move(*view));
+    outputs+=view->fields.size();
+    writes+=view->writes.size();views.try_emplace(arg.getArgNo(),std::move(*view));
   }
+  unsigned leafCount=0;
+  for(auto &[index,view]:views)for(auto field:view.fields)leafCount+=field.pointerLeaf;
+  if(leafCount)for(auto &[index,view]:views)
+    for(auto field:view.fields)outputs+=field.pointerBits && !field.selfTarget;
   bool window=ObservationSelector || ObservationStart.getNumOccurrences()!=0;
   if(ObservationSelector && ObservationStart.getNumOccurrences())return 2;
   if(!writes || !outputs || (!window && outputs>5) || ObservationStart>=outputs) {
@@ -518,8 +554,23 @@ int main(int argc,char **argv) {
   b.SetInsertPoint(BasicBlock::Create(context,"entry",entry));
   auto *request=ArrayType::get(b.getInt64Ty(),6);
   struct Observation {Value *address;IntegerType *type;Value *selfTarget;
-    std::optional<unsigned> targetArgument;int64_t targetOffset;};
+    std::optional<unsigned> targetArgument;int64_t targetOffset;
+    bool pointerBits=false,pointerDomain=false;};
   SmallVector<Value *,5> args;SmallVector<Observation,5> observations;
+  SmallVector<Value *,8> leaves;
+  if(leafCount) {
+    auto *storage=ArrayType::get(b.getInt64Ty(),leafCount);
+    auto *data=new GlobalVariable(*unit,storage,false,GlobalValue::InternalLinkage,
+        ConstantAggregateZero::get(storage),"__u_writer_leaf");
+    data->setAlignment(Align(8));
+    for(unsigned i=0;i<leafCount;++i) {
+      auto *address=b.CreateConstInBoundsGEP2_32(storage,data,0,i);
+      auto *word=b.CreateAlignedLoad(b.getInt64Ty(),b.CreateConstInBoundsGEP2_32(
+          request,entry->getArg(0),0,(WriterInputWord%5+i)%5),Align(8));
+      b.CreateAlignedStore(word,address,Align(8));leaves.push_back(address);
+    }
+    errs()<<"WRITER_PRIVATE_POINTER_LEAVES "<<leafCount<<'\n';
+  }
   for(Argument &arg:root->args()) {
     auto found=views.find(arg.getArgNo());
     if(found==views.end()) {
@@ -561,6 +612,16 @@ int main(int argc,char **argv) {
       // Ordinary scalar observations still receive varying input words.
       Value *initial=field.selfTarget ? ConstantInt::get(field.type,0) :
           b.CreateZExtOrTrunc(word,field.type);
+      if(field.pointerLeaf) {
+        // Vary aliasing among independently owned leaf slots, always supplying
+        // a valid address for the source's unconditional dereference. Each
+        // leaf's contents independently vary between zero and opaque bits.
+        auto *choice=b.CreateURem(word,b.getInt64(leaves.size()));
+        Value *leaf=leaves.front();
+        for(unsigned n=1;n<leaves.size();++n)
+          leaf=b.CreateSelect(b.CreateICmpEQ(choice,b.getInt64(n)),leaves[n],leaf);
+        initial=b.CreatePtrToInt(leaf,field.type);
+      }
       // Source range metadata constrains defined input values (notably C
       // Boolean storage). Select that test domain equally in both guests;
       // retain the original body and give it no new assumptions or guards.
@@ -570,12 +631,22 @@ int main(int argc,char **argv) {
         initial=b.CreateAdd(b.CreateURem(initial,ConstantInt::get(field.type,size)),
             ConstantInt::get(field.type,field.inputRange->getLower()));
       }
-      b.CreateAlignedStore(initial,address,Align(1));
+      // These private pointer slots have an eight-byte aligned global base
+      // and complete slot offsets. Avoid decomposing an address into byte
+      // shifts: the stock checker rightly rejects arithmetic on capabilities.
+      if(field.pointerLeaf && field.offset%8)return 2;
+      b.CreateAlignedStore(initial,address,field.pointerLeaf ? Align(8) : Align(1));
     }
-    for(auto field:view.fields)observations.push_back({
+    for(auto field:view.fields) {
+      Observation observation{
         b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)}),field.type,
         field.selfTarget && !field.targetArgument ? b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(*field.selfTarget)}) : nullptr,
-        field.targetArgument,field.selfTarget.value_or(0)});
+        field.targetArgument,field.selfTarget.value_or(0),field.pointerBits && leafCount && !field.selfTarget};
+      observations.push_back(observation);
+      // Separate domain and value observations distinguish a relocated leaf
+      // identity from equal numeric bits; no hashing or lossy boolean output.
+      if(observation.pointerBits) {observation.pointerDomain=true;observations.push_back(observation);}
+    }
     // For a direct, address-only input, exercise NULL and the independently
     // owned source-sized object. Never null a source nonnull/dereferenceable
     // promise or a derived address (inbounds arithmetic has a separate domain).
@@ -613,10 +684,20 @@ int main(int argc,char **argv) {
     if(start+i>=observations.size()) {
       b.CreateAlignedStore(b.getInt64(0),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));continue;
     }
-    auto [address,type,selfTarget,targetArgument,targetOffset]=observations[start+i];
+    auto [address,type,selfTarget,targetArgument,targetOffset,pointerBits,pointerDomain]=observations[start+i];
     if(targetArgument)selfTarget=b.CreateInBoundsGEP(b.getInt8Ty(),args[*targetArgument],b.getInt64(targetOffset));
     Value *word=selfTarget ? b.CreateICmpEQ(b.CreateAlignedLoad(PointerType::get(context,0),address,Align(1)),selfTarget) :
         b.CreateAlignedLoad(type,address,Align(1));
+    if(pointerBits) {
+      Value *bits=b.CreateAlignedLoad(b.getInt64Ty(),address,Align(1));
+      Value *domain=b.getInt64(0),*value=bits;
+      for(unsigned n=0;n<leaves.size();++n) {
+        auto *same=b.CreateICmpEQ(bits,b.CreatePtrToInt(leaves[n],b.getInt64Ty()));
+        domain=b.CreateSelect(same,b.getInt64(1),domain);
+        value=b.CreateSelect(same,b.getInt64(n),value);
+      }
+      word=pointerDomain ? domain : value;
+    }
     if(targetArgument) {
       auto *bits=b.CreateAlignedLoad(PointerType::get(context,0),address,Align(1));
       // NULL and identity must be distinct when the supplied input is NULL.

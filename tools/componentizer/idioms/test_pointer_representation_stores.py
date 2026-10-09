@@ -43,6 +43,38 @@ void escaped_bits(const struct source *s,struct report *d) { char *bits=s->begin
 void unknown_bits(const struct source *s,struct report *d) { char *bits=s->begin;consume(bits);d->begin=bits; }
 void unknown_dest(const struct source *s) { *unknown_slot()=s->begin; }
 char *returned_bits(const struct source *s,struct report *d) { char *bits=s->begin;d->begin=bits;return bits; }
+struct slots { char *item[4]; };
+struct owned_slots { char *item[4] __attribute__((btf_decl_tag("owner"))); };
+struct frozen_slots { char *const item[4]; };
+union mixed_slots { char *item[4]; word scalar[4]; };
+void indexed_bits(const struct slots *s,struct slots *d,word n) {
+    if(n<4)d->item[n]=s->item[n];
+}
+void indexed_volatile_bits(const volatile struct slots *s,volatile struct slots *d,word n) {
+    if(n<4)d->item[n]=s->item[n];
+}
+void loop_bits(const struct slots *s,struct slots *d) {
+    for(word i=0;i<4;++i)d->item[i]=s->item[i];
+}
+void unbounded_slots(const struct slots *s,struct slots *d,word n) { d->item[n]=s->item[n]; }
+void partial_slots(const struct slots *s,struct slots *d,word n) {
+    if(n<3)*(char **)((char *)&d->item[n]+4)=s->item[n];
+}
+void owned_sequence(const struct slots *s,struct owned_slots *d,word n) {
+    if(n<4)d->item[n]=s->item[n];
+}
+void const_sequence(const struct slots *s,struct frozen_slots *d,word n) {
+    if(n<4)((char **)d->item)[n]=s->item[n];
+}
+void mixed_sequence(const struct slots *s,union mixed_slots *d,word n) {
+    if(n<4)d->item[n]=s->item[n];
+}
+word followed_sequence(const struct slots *s,struct slots *d,word n) {
+    if(n>=4)return 0;char *p=s->item[n];d->item[n]=p;return *p;
+}
+void escaped_sequence(const struct slots *s,struct slots *d,word n) {
+    if(n<4){char *p=s->item[n];d->item[n]=p;consume(p);}
+}
 '''
 
 def main():
@@ -64,9 +96,12 @@ def main():
         run(after+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(after+'.bc'),'-o',a.out/(after+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('copy_bits','compared_bits','volatile_bits','incoming','returned_bits')
+    accepted=('copy_bits','compared_bits','volatile_bits','incoming','returned_bits',
+              'indexed_bits','indexed_volatile_bits','loop_bits')
     excluded=('incoming_owned','incoming_type_owned','type_owned_bits','incoming_followed','incoming_returned','incoming_escaped','incoming_unknown','owned_bits','frozen_bits','const_record','union_bits','partial_bits',
-              'optional_bits','followed_bits','escaped_bits','unknown_bits')
+              'optional_bits','followed_bits','escaped_bits','unknown_bits',
+              'unbounded_slots','partial_slots','owned_sequence','const_sequence',
+              'mixed_sequence','followed_sequence','escaped_sequence')
     for name in accepted:assert (functions[name],'arg:nonnull',1) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',1) not in tags,name
     ir=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-'])

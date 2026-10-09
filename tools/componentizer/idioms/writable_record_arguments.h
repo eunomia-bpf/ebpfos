@@ -324,8 +324,8 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       // Loaded bits and closed argument observations retain their original
       // stores. The writable slot does not consume an incoming reference or
       // establish a type/lifetime for any subsequent pointer interpretation.
-      bool copiedSlot = range.low==range.high && store && !store->isAtomic() &&
-          scalar->isPointerTy() && pointerSpan(offset,bytes.getFixedValue()) &&
+      bool copiedSlot = store && !store->isAtomic() && scalar->isPointerTy() &&
+          writerPointerSlots(range,value,bytes.getFixedValue(),layout,pointerSpan) &&
           (loadedPointerRepresentation(*store->getValueOperand()) ||
            argumentPointerRepresentation(*store->getValueOperand()));
       // Compare a complete unowned address slot as integer bits only when
@@ -338,8 +338,13 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
           numericAddressUses(*read);
       if (scalar->isPointerTy()) {
         auto *load = dyn_cast<LoadInst>(user);
-        if ((!literalSlot && range.low!=range.high) || (!literalSlot && !copiedSlot && (!load || load->isAtomic() || (!numericPointerRead(*load) && !checkedPointerRead(*load)) ||
-            !pointerSpan(offset, bytes.getFixedValue())))) return false;
+        bool numericRead=load && !load->isAtomic() && numericPointerRead(*load) &&
+            writerPointerSlots(range,value,bytes.getFixedValue(),layout,pointerSpan);
+        // Only numeric representations can use a bounded slot sequence.
+        // A checked pointee-read graph keeps its existing fixed-slot rule.
+        bool checkedRead=load && !load->isAtomic() && range.low==range.high &&
+            checkedPointerRead(*load) && pointerSpan(offset,bytes.getFixedValue());
+        if(!literalSlot && !copiedSlot && !numericRead && !checkedRead)return false;
       } else if (!literalSlot && !numericSlotRead && !scalarInterval(range, bytes.getFixedValue(),value)) {
         if(range.low!=range.high)return false;
         // LLVM combines adjacent scalar fields into integer accesses. Prove
