@@ -353,7 +353,20 @@ struct IndirectAnalysis {
       if(!btf_is_array(t))break;
       type=btf_array(t)->type;
     }
-    return record && dataSpan(root,uint64_t(low),uint64_t(high-low)+bytes);
+    uint64_t span=uint64_t(high-low)+bytes;
+    if(!record || !dataSpan(root,uint64_t(low),span))return false;
+    // The bounded interval has the same native overlays as a constant
+    // access. A range inside the data view can still reach an enclosing
+    // union's callback, so check every applicable parent over the whole range.
+    for(auto &view:a.sourceViews[base]) {
+      int64_t embedding,delta;
+      if(!a.viewApplies(view,use ? use : dyn_cast<Instruction>(address)) ||
+         __builtin_sub_overflow(int64_t(0),view.offset,&embedding) ||
+         !a.embeddedRecord(view.record,root,embedding))continue;
+      if(__builtin_sub_overflow(low,view.offset,&delta) || delta<0 ||
+         !dataSpan(view.record,delta,span))return false;
+    }
+    return true;
   }
   bool nonCodeSpan(Value *address,uint64_t bytes,int64_t displacement=0,Instruction *use=nullptr) {
     if(a.conflictingLocal(address))return false;

@@ -952,13 +952,21 @@ int main(int argc,char **argv) {
   int ambiguousUnionParent=overlayParent("union_ambiguous_parent",unionCallback,true);
   int arrayUnionParent=overlayParent("union_callback_array_parent",unionCallback,false,true);
   if(unionParent<0 || badUnionParent<0 || ambiguousUnionParent<0 || arrayUnionParent<0)return 2;
-  auto *unionControl=Function::Create(FunctionType::get(builder.getVoidTy(),{add->getType()},false),
+  auto *unionControl=Function::Create(FunctionType::get(builder.getVoidTy(),{add->getType(),builder.getInt64Ty()},false),
     GlobalValue::InternalLinkage,"native_union_code_store_controls",*module);
   IRBuilder<> unionBuilder(BasicBlock::Create(context,"entry",unionControl));
   auto *unionBase=unionControl->getArg(0);
   auto *unionDefinition=cast<Instruction>(unionBuilder.CreateConstGEP1_64(builder.getInt8Ty(),unionBase,-8));
   auto *unionAddress=unionBuilder.CreateConstGEP1_64(builder.getInt8Ty(),unionBase,8);
-  auto *unionStore=unionBuilder.CreateStore(target,unionAddress);unionBuilder.CreateRetVoid();
+  auto *unionStore=unionBuilder.CreateStore(target,unionAddress);
+  auto *unionIndex=unionControl->getArg(1);
+  auto *unionDataIndex=unionBuilder.CreateAnd(unionIndex,unionBuilder.getInt64(7));
+  auto *unionDataAddress=unionBuilder.CreateGEP(unionBuilder.getInt8Ty(),unionBase,unionDataIndex);
+  auto *unionCodeIndex=unionBuilder.CreateMul(
+    unionBuilder.CreateAnd(unionIndex,unionBuilder.getInt64(1)),unionBuilder.getInt64(8));
+  auto *unionIndexedAddress=unionBuilder.CreateGEP(unionBuilder.getInt8Ty(),unionBase,unionCodeIndex);
+  auto *unionIndexedStore=unionBuilder.CreateStore(unionBuilder.getInt64(0),unionIndexedAddress);
+  unionBuilder.CreateRetVoid();
   recovered.objectAssumptions[unionBase]=unionData;
   recovered.sourceViews[unionBase]={{unionBase,-8,unsigned(unionParent),{unionDefinition}}};
   auto projected=recovered.addressField(unionAddress,0,unionStore);
@@ -970,6 +978,11 @@ int main(int argc,char **argv) {
      unionEffects.nonCodeSpan(unionAddress,8,0,unionStore) ||
      unionEffects.nonCodeSpan(unionBase,16,0,unionStore)) {
     errs()<<"native union callback projection/span controls failed\n";return 1;
+  }
+  if(!unionEffects.nonCodeSpan(unionDataAddress,1,0,unionIndexedStore) ||
+     unionEffects.nonCodeSpan(unionIndexedAddress,8,0,unionIndexedStore) ||
+     unionEffects.boundedDataSpan(unionIndexedAddress,8,0,unionIndexedStore)) {
+    errs()<<"bounded native union span ignored enclosing callback storage\n";return 1;
   }
   for(unsigned parent:{unsigned(badUnionParent),unsigned(ambiguousUnionParent),unsigned(arrayUnionParent)}) {
     recovered.sourceViews[unionBase][0].record=parent;
