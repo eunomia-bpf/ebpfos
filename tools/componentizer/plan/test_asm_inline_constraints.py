@@ -13,6 +13,28 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_gs_load_preserves_requested_memory_clobbers(self):
+        for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
+            source=f'''@word = global i{bits} 0, section ".data..percpu", align 8, !ebpfos.percpu.gs-only !0
+@__per_cpu_offset = constant [2 x i64] zeroinitializer
+!0 = !{{}}
+define i{bits} @read() {{
+%value=call i{bits} asm sideeffect "mov{suffix} %gs:$1,$0", "=r,*m,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) @word)
+ret i{bits} %value
+}}'''
+            lifted,_=self.lower(source,passes="p-x86-lower,verify")
+            self.assertNotIn('mov'+suffix+' %gs:',lifted)
+            self.assertIn('load volatile i'+str(bits),lifted)
+            self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+            precise,_=self.lower(source.replace('~{memory},',''),passes="p-x86-lower,verify")
+            self.assertNotIn('mov'+suffix+' %gs:',precise)
+            self.assertNotIn('asm sideeffect "", "~{memory}"',precise)
+            for control in (source.replace('asm sideeffect','asm sideeffect unwind'),
+                            source.replace('ret i'+str(bits)+' %value', 'ret i'+str(bits)+' %value').replace('(ptr elementtype(i'+str(bits)+') @word)','(ptr elementtype(i'+str(bits)+') @word) ["deopt"(i32 1)]')):
+                retained,_=self.lower(control,passes="p-x86-lower,verify")
+                self.assertIn('mov'+suffix+' %gs:',retained)
+                self.assertNotIn('load volatile',retained)
+
     def test_xadd_preserves_source_alignment_volatility_and_clobbers(self):
         for bits,suffix in ((32,'l'),(64,'q')):
             assembly=f'%old=call i{bits} asm sideeffect "lock; xadd{suffix} $0,$1", "=r,=*m,0,*m,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %p,i{bits} %delta,ptr elementtype(i{bits}) %p)'

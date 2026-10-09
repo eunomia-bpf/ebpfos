@@ -1710,7 +1710,9 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
 
 static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
                            std::string *liftedOpcode = nullptr) {
-  if (!isa<CallInst>(call) || !call->getType()->isIntegerTy() ||
+  if (!isa<CallInst>(call) || assembly->canThrow() ||
+      assembly->getDialect() != InlineAsm::AD_ATT ||
+      call->getNumOperandBundles() || !call->getType()->isIntegerTy() ||
       call->arg_size() != 1)
     return false;
   unsigned bits = call->getType()->getIntegerBitWidth();
@@ -1720,7 +1722,7 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
   if (!memory->getType()->isPointerTy()) return false;
   std::vector<BoundOperand> operands;
   unsigned outputs = 0, inputs = 0;
-  bool symbolic = false;
+  bool symbolic = false, memoryClobber = false;
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
@@ -1730,6 +1732,7 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
            constraint.Codes.front() != "{flags}" &&
            constraint.Codes.front() != "{cc}"))
         return false;
+      memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
     }
     if (constraint.isMultipleAlternative || constraint.Codes.size() != 1)
@@ -1802,12 +1805,19 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
           "GS")
     return false;
   IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
   memory = gsCurrentCpuPointer(builder, memory, bits, x86_effects::CpuAccess::Read);
   if (!memory) return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
+  // GS selection binds storage identity. It does not consume the source's
+  // compiler memory clobber, which orders accesses outside this operand too.
+  auto *barrier = InlineAsm::get(FunctionType::get(builder.getVoidTy(), false),
+                                "", "~{memory}", true);
+  if (memoryClobber) builder.CreateCall(barrier);
   auto *value = builder.CreateLoad(call->getType(), memory, true);
   value->setAlignment(Align(1));
+  if (memoryClobber) builder.CreateCall(barrier);
   call->replaceAllUsesWith(value);
   call->eraseFromParent();
   return true;
