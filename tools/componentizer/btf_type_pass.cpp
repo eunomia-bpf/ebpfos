@@ -9,6 +9,7 @@
 #include "idioms/checked_pointer_reads.h"
 #include "idioms/read_loads.h"
 #include "idioms/global_read_address_cells.h"
+#include "idioms/loaded_word_reads.h"
 #include "idioms/writable_record_arguments.h"
 #include "idioms/writable_source_record_arguments.h"
 #include "idioms/optional_record_writers.h"
@@ -1546,6 +1547,15 @@ static unsigned readonlyChains(Module &module) {
       if(ebpfos::chainReads(*load,function,reads)) {
         selected.insert(load);selected.insert(reads.begin(),reads.end());
       }
+    }
+    // Integer fields can decode a read address while their other scalar uses
+    // remain outside a read graph. Keep the field load and all its numeric
+    // consumers; check only the complete decoded pointer-use graph.
+    for (Instruction &instruction:instructions(function)) {
+      auto *pointer=dyn_cast<IntToPtrInst>(&instruction);
+      if(!pointer || !ebpfos::loadedWordReadAddress(*pointer))continue;
+      SmallVector<LoadInst *,8> reads;
+      if(ebpfos::chainReads(*pointer,function,reads,true))selected.insert(reads.begin(),reads.end());
     }
     // An ordinary compiled global can also return address bits. Its retained
     // source result carries no pointee capability: outline every load in the

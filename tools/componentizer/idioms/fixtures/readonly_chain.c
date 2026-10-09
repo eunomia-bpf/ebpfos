@@ -48,6 +48,20 @@ __attribute__((noinline)) word v_read_span_byte(const unsigned char *p) { return
 #ifdef INTEGER_INPUT_READ_CONTROL
 static word integer_words[8];
 volatile word integer_input_bits;
+#ifdef LOADED_WORD_READ_CONTROL
+struct encoded_input { volatile word bits; };
+__attribute__((noinline)) const word *v_loaded_word_lookup(word index)
+{
+    return (const word *)(integer_input_bits+(index&7)*sizeof(word));
+}
+__attribute__((noinline)) word v_read_loaded_word(const struct encoded_input *input)
+{
+    if (!input) return 0x13579UL;
+    word bits=input->bits;
+    if (bits&1) return *(const volatile word *)(bits&~7UL);
+    return *v_loaded_word_lookup(bits>>3);
+}
+#endif
 __attribute__((noinline)) word v_read_integer_word(word address,unsigned int offset)
 {
     if (!address) return 0x13579UL;
@@ -316,8 +330,15 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     integer_input_bits=(word)&integer_words[0];
     word base=integer_input_bits;
     word bits=input[0]&8 ? 0 : base | (input[0]&7);
+#ifdef LOADED_WORD_READ_CONTROL
+    struct encoded_input encoded={input[0]&1 ?
+        (base+(input[0]&7)*sizeof(word))|1 : (input[0]&7)<<3};
+    input[2]=v_read_loaded_word(input[0]&8 ? (void *)0 : &encoded);
+    input[3]=v_read_integer_ordered((long)bits,(unsigned int)input[0]);
+#else
     input[2]=v_read_integer_word(bits,(unsigned int)input[0]);
     input[3]=v_read_integer_ordered((long)bits,(unsigned int)input[0]);
+#endif
     input[4]=bits ? integer_words[input[0]&7] : 0;
     input[5]=bits ? input[0]&7 : 0;
 #elif defined(GLOBAL_ADDRESS_WORD_CONTROL)
