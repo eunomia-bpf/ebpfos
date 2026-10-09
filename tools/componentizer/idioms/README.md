@@ -110,6 +110,16 @@ facts are dropped when converting an input to an integer; special memory calling
 conventions, writes, atomics, escapes and annotated source types stay excluded.
 `test_address_value_arguments.py` checks both module orders and extraction.
 
+Pointer-derived integer indices into the same closed read graph also use these
+address words. The index retains its source arithmetic, including negative
+offsets and narrow integer operations; each resulting read is checked separately.
+Loaded address words keep their existing input interface. Preparation retains
+the reader requirement across extraction, and lowering rechecks available bodies
+before changing callee interfaces. Already packed argument records retain their
+memory interface on repeated lowering. Indexed writes, atomics, escapes, unknown
+calls and unrelated tagged bases stay excluded. The address and read-chain tests
+cover these cases; WK measures whole-image admissions.
+
 ## Wide integer arithmetic
 
 `wide_integer.cpp` supplies `ebpfos-wide-integers`, run after optimization.

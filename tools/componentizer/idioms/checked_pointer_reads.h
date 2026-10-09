@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "numeric_pointer_reads.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
 
 namespace ebpfos {
@@ -110,9 +111,23 @@ inline bool loadedReadAddress(Value &root) {
 }
 
 inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &reads,
-                       bool scalarView=false,bool describe=false) {
+                       bool scalarView=false,bool describe=false,bool *numericIndices=nullptr) {
   SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
-  bool pointerLoad=isa<LoadInst>(root),wordAddress=false,returnedPointer=false,observed=false;
+  SmallPtrSet<Value *,32> incomingViews;
+  if(isa<Argument>(root))incomingViews.insert(&root);
+  bool pointerLoad=isa<LoadInst>(root),wordAddress=false,returnedPointer=false,observed=false,indexed=false;
+  auto numericReadIndices=[&](Value &bits,bool incoming=false) {
+    return numericAddressUses(bits,[&](User &user,Value &,Use &use) {
+      auto *gep=dyn_cast<GetElementPtrInst>(&user);
+      // An index contributes an integer offset, not an address capability.
+      // Its base must already belong to this closed pointer graph. Follow
+      // every resulting address use too, so an indexed write cannot hide
+      // behind a numeric observation of the input pointer.
+      if(!gep || &use==&gep->getOperandUse(0) || gep->getPointerAddressSpace() ||
+          !seen.contains(getUnderlyingObject(gep->getPointerOperand())))return false;
+      wordAddress=true;indexed|=incoming;pending.push_back(gep);return true;
+    });
+  };
   while (!pending.empty()) {
     auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
     for (Use &use:value->uses()) {
@@ -134,22 +149,25 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
         // truncations, writes and escapes keep their existing obligations.
         if (auto *pointer=dyn_cast<IntToPtrInst>(user)) {
           if (pointer->getAddressSpace()!=0)return false;
+          if(incomingViews.contains(value))incomingViews.insert(pointer);
           pending.push_back(pointer);continue;
         }
         auto *instruction=dyn_cast<Instruction>(user);
         if (instruction && readAddressWordStep(*instruction,*value)) {
+          if(incomingViews.contains(value))incomingViews.insert(instruction);
           pending.push_back(instruction);continue;
         }
         if (auto *ret=dyn_cast<ReturnInst>(user)) {
           if (ret->getReturnValue()==value && ret->getFunction()->getReturnType()->isIntegerTy())continue;
         }
         if (instruction && ebpfos::numericAddressOperation(*instruction) &&
-            ebpfos::numericAddressUses(*instruction))continue;
+            numericReadIndices(*instruction,incomingViews.contains(value)))continue;
         return false;
       }
       if (auto *integer=dyn_cast<PtrToIntInst>(user)) {
         if (integer->getPointerOperand()!=value)return false;
-        if (!ebpfos::numericAddressUses(*integer)) {
+        if(incomingViews.contains(value))incomingViews.insert(integer);
+        if (!numericReadIndices(*integer,incomingViews.contains(value))) {
           if (!integer->getType()->isIntegerTy(64))return false;
           wordAddress=true;pending.push_back(integer);
         }
@@ -172,13 +190,16 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
       }
       if (auto *gep=dyn_cast<GetElementPtrInst>(user)) {
         if (gep->getPointerOperand()!=value)return false;
+        if(incomingViews.contains(value))incomingViews.insert(gep);
         pending.push_back(gep);continue;
       }
       if (auto *cast=dyn_cast<BitCastInst>(user)) {
         if (!cast->getType()->isPointerTy())return false;
+        if(incomingViews.contains(value))incomingViews.insert(cast);
         pending.push_back(cast);continue;
       }
       if (isa<PHINode>(user) || isa<SelectInst>(user)) {
+        if(incomingViews.contains(value))incomingViews.insert(cast<Instruction>(user));
         pending.push_back(cast<Instruction>(user));continue;
       }
       auto *call=dyn_cast<CallInst>(user);
@@ -199,9 +220,11 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
         if (!contract.isStringAttribute() || contract.getValueAsString()!="read")return false;
         observed=true;continue;
       }
+      if(incomingViews.contains(value))incomingViews.insert(&formal);
       pending.push_back(&formal);
     }
   }
+  if(numericIndices)*numericIndices=indexed;
   if (describe)return observed;
   return (pointerLoad || scalarView || wordAddress) &&
       (!reads.empty() || (returnedPointer && isa<LoadInst>(root)));

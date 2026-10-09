@@ -389,6 +389,13 @@ const struct node *unknown_reader(const struct node *p) { return unknown_result(
 const struct node __attribute__((btf_type_tag("owner"))) *tagged_result(const struct node *p) { return p; }
 const struct node *tagged_input(const struct node __attribute__((btf_type_tag("owner"))) *p) { return p; }
 const struct node *short_roundtrip(const struct node *p) { return (const struct node *)(word)(unsigned)(word)p; }
+__attribute__((noinline)) word indexed_read(const struct node *p,word n) {
+    return p[(((word)p>>4)^n)&3].value;
+}
+word indexed_forward(const struct node *p,word n) { return indexed_read(p,n)^p->value; }
+word indexed_loaded(const struct node *p,word n) {
+    const struct node *q=p->next;return q[(((word)q>>4)^n)&3].value;
+}
 ''')
     returned_bc=a.out/'returned-source.bc'
     run('returned-source',['clang-18','-target','bpf','-O1','-g','-fno-delete-null-pointer-checks',
@@ -409,6 +416,15 @@ const struct node *short_roundtrip(const struct node *p) { return (const struct 
     for name in returning:
         prototype=next(l for l in lowered_text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
         assert 'ebpfos.source.value-abi' in prototype and '%scalar_tail' in prototype,prototype
+    for name in ('indexed_read','indexed_forward'):
+        prototype=next(l for l in returned_text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
+        assert '"ebpfos.address.value"="read"' in prototype and '"ebpfos.read.graph"="read"' in prototype,prototype
+        prototype=next(l for l in lowered_text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
+        assert 'ebpfos.source.value-abi' in prototype and '%scalar_tail' in prototype,prototype
+    loaded_header=next(l for l in returned_text.splitlines() if l.startswith('define ') and '@indexed_loaded(' in l)
+    assert '"ebpfos.address.value"="read"' not in loaded_header,loaded_header
+    run('returned-index-repeat',[*opt,lowered,'-o',a.out/'returned-index-repeat.bc'])
+    assert lowered.read_bytes()==(a.out/'returned-index-repeat.bc').read_bytes()
     identity_body=re.search(r'^define[^\n]+@identity\(.*?^}',returned_text,re.M|re.S).group()
     (a.out/'returned-caller-first.ll').write_text(returned_text.replace(identity_body,'')+'\n'+identity_body+'\n')
     run('returned-caller-first-lower',[*opt,a.out/'returned-caller-first.ll','-o',a.out/'returned-caller-first.bc'])
@@ -459,7 +475,7 @@ const struct node *short_roundtrip(const struct node *p) { return (const struct 
     extracted=a.out/'returned-extracted'
     run('returned-extract',[a.units.resolve(),'--input',a.out/'returned-promised-prepared/linked.bc','--out',extracted])
     rows=list(csv.DictReader((extracted/'functions-0.tsv').open(),delimiter='\t'))
-    for name in ('identity','forwarded'):
+    for name in ('identity','forwarded','indexed_read','indexed_forward'):
         row=next(row for row in rows if row['function']==name)
         lowered=a.out/('returned-extracted-'+name+'.bc')
         run('returned-extracted-'+name+'-lower',[*opt,extracted/(row['id']+'.bc'),'-o',lowered])
@@ -468,6 +484,9 @@ const struct node *short_roundtrip(const struct node *p) { return (const struct 
         assert '%scalar_tail' in header,header
         if name=='forwarded':
             declaration=next(l for l in text.splitlines() if l.startswith('declare ') and '@identity(' in l)
+            assert 'ptr nocapture readonly' in declaration and 'ebpfos.source.value-abi' in declaration,declaration
+        if name=='indexed_forward':
+            declaration=next(l for l in text.splitlines() if l.startswith('declare ') and '@indexed_read(' in l)
             assert 'ptr nocapture readonly' in declaration and 'ebpfos.source.value-abi' in declaration,declaration
     summary = {'positive_cases': sum(case[-1] for case in cases), 'excluded_cases': sum(not case[-1] for case in cases),
                'read_address_argument_type_checks': True, 'idempotent': True,
@@ -484,6 +503,8 @@ const struct node *short_roundtrip(const struct node *p) { return (const struct 
                'explicit_narrow_address_roundtrip_excluded':True,
                'pointer_promises_do_not_change_prepared_result_interface':True,
                'returned_views_lower_in_either_module_order_and_after_extraction':True,
+               'pointer_derived_indices_use_prepared_address_words_after_extraction':True,
+               'loaded_indices_keep_input_interface_and_packed_records_are_not_repacked':True,
                'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

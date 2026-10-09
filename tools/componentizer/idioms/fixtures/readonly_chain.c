@@ -4,6 +4,25 @@ typedef unsigned long word;
 struct node { struct node *volatile next; word value; };
 static struct node head, tail;
 
+#ifdef ADDRESS_INDEX_READ_CONTROL
+struct index_item { volatile word value; word guard; };
+static struct index_item indexed[8];
+__attribute__((noinline)) word v_read_index_leaf(const struct index_item *p,word selector,
+    word salt,word second,word third,word base_bits)
+{
+    if (!p) return 0x13579UL;
+    word rank=((word)p-base_bits)>>4;
+    word offset=(rank^selector)&3;
+    return p[-(long)offset].value ^ salt ^ (second+third);
+}
+__attribute__((noinline)) word v_read_index_forward(const struct index_item *p,word selector,
+    word salt,word second,word third,word base_bits)
+{
+    word result=v_read_index_leaf(p,selector,salt,second,third,base_bits);
+    return p ? result+p->guard : result;
+}
+#endif
+
 #ifdef INCOMING_READ_RESULT_CONTROL
 __attribute__((noinline)) const struct node *v_read_incoming_view(const struct node *p,word selector)
 {
@@ -152,7 +171,20 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     head.value = input[2];
     tail.next = (void *)0;
     tail.value = input[1];
-#if defined(INCOMING_READ_RESULT_CONTROL)
+#if defined(ADDRESS_INDEX_READ_CONTROL)
+    for (word i=0;i<8;++i) {
+        indexed[i].value=input[1]+i*0x1020304050607UL;
+        indexed[i].guard=input[2]^i;
+    }
+    word start=3+(input[0]&4);
+    const struct index_item *p=input[0]&8 ? (void *)0 : &indexed[start];
+    word base_bits=(word)&indexed[0];
+    word offset=((start^input[0])&3);
+    input[2]=v_read_index_leaf(p,input[0],input[3],input[4],input[5],base_bits);
+    input[3]=v_read_index_forward(p,input[0],input[3],input[4],input[5],base_bits);
+    input[4]=p ? indexed[start-offset].value : 0;
+    input[5]=p ? start-offset : 0;
+#elif defined(INCOMING_READ_RESULT_CONTROL)
     const struct node *view=v_read_incoming_view(input[0] & 8 ? (void *)0 : &head,input[3]);
     const unsigned char *byte=v_read_member_view(view,input[4]);
     input[2]=view!=(void *)0;

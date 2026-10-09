@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Read pointer-derived integer indices through checked readers; carry incoming addresses in the existing argument record and retain source linking types | Pending next WK full run. Whole-image preparation adds four reader interfaces: `set_ps_flags`, `is_free_buddy_page`, `find_entry`, `find_subdir`; LLVM type/argument verification passes. The two core page functions gain checked reads; no isolated compilation gain | Existing read control compiled as separate units: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 NULL and 2,048 live inputs, backward offsets 0–3 and all eight elements. Four globals independently accepted; previous compiler rejects the negative offset |
 | Carry incoming or mixed returned read views through caller-owned address words; check reads separately and retain source linking types | Pending next WK full run. Whole-image preparation describes 94 functions; LLVM type/argument verification passes. Core `strchr`, `strnchr` and `__next_zones_zonelist` gain checked reads and scalar result-compatible inputs; no isolated compilation gain | Existing read control, compiled as separate units: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,496 NULL and 1,600 live results, all eight byte offsets. Eight globals independently accepted; previous compiler cannot pass the returned scalar into the next reader's pointer interface |
 | Retain a writer's complete source extent when it also calls a closed reader through an exact record or const subobject view | Pending next WK full run. Whole-image LLVM verification adds 12 writer contracts, none lost; core `mark_ptr_or_null_reg` gains its 112-byte contract and passes the linked non-null call check that failed previously | Existing link control compiled as separate units: 4,096 paired native/eBPF KVM cases, zero differences across six words; all eight tags, NULL/live cursors and limits 0–3. Six globals independently accepted; previous compiler rejects nullable writable memory |
 | Check closed scalar-only reads through ordinary readers; erase native record identity only from the physical read interface, retaining source linking types | Pending next WK full run. Whole-image LLVM verification adds 4,968 checked reads; core `ip6_string` gains three while retaining stores, masks, shifts and joins | Existing read control: 4,096 paired native/eBPF KVM cases, zero differences across six words; volatile 8/16/32/64-bit fields, union-byte selection, signed bitfields and NULL-preserving forwarding. Eight globals independently accepted |
@@ -644,3 +645,10 @@ regressions, separate KVM boots and stock logs, exact source/binary snapshots).
 Compiler base `8b49eaef` plus this rule; other stages frozen from WK `091650`.
 Core execution and WK admission increase remain unmeasured; canonical files are
 referenced only. The KVM execution image is the separately identified #108 image.
+
+Indexed-read raw: `results/v-nullable-types-20261009.tar.gz` (whole-image LLVM
+checks, core compiler comparisons, extraction/index/exclusion/repeat-pass tests,
+separate native/eBPF KVM boots, baseline negative-offset failure, exact compiler
+sources/binaries and commands). Compiler base `815b5264` plus the two type rules;
+other stages frozen from WK `091650`. Core execution and WK admission increase
+remain unmeasured. Canonical files are referenced only.

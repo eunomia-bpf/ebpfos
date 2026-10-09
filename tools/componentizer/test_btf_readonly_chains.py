@@ -312,6 +312,45 @@ def main():
     native = json.loads(run('native-lower', [*lower, a.out / 'native.bc', '-o', a.out / 'native-after.bc']))
     assert native['read_chain_loads'] == 0
     run('native-unchanged', ['llvm-diff-18', a.out / 'native.bc', a.out / 'native-after.bc'])
+    # Pointer bits may compute an ordinary integer index into the same closed
+    # read graph. Follow the indexed address too; neither an unrelated tagged
+    # base nor a write can obtain permission from the numeric observation.
+    (a.out/'indices.c').write_text(r'''
+typedef unsigned long word;
+struct item { const struct item *next; volatile word value; };
+word self_index(const struct item *p) { return p[((word)p>>4)&3].value; }
+word reverse_index(const struct item *p) { return p[-(long)(((word)p>>4)&3)].value; }
+word narrow_index(const struct item *p,unsigned n) {
+    unsigned i=(unsigned)(word)p+n;return p[(i>>4)&3].value;
+}
+word loaded_index(const struct item *p) {
+    const struct item *q=p->next;return q[((word)q>>4)&3].value;
+}
+__attribute__((noinline)) word index_leaf(const struct item *p) { return self_index(p); }
+word forward_index(const struct item *p) { return index_leaf(p)^p->value; }
+void index_write(const struct item *p,word n) { ((struct item *)p)[((word)p>>4)&3].value=n; }
+word index_atomic(const struct item *p) {
+    return __atomic_load_n(&p[((word)p>>4)&3].value,__ATOMIC_RELAXED);
+}
+word unrelated_index(const struct item *p,const struct item __attribute__((btf_type_tag("owner"))) *q) {
+    return q[((word)p>>4)&3].value;
+}
+extern word unknown_index(const struct item *);
+word index_unknown(const struct item *p) { return unknown_index(&p[((word)p>>4)&3]); }
+const struct item *saved_index;
+word index_escape(const struct item *p) { saved_index=&p[((word)p>>4)&3];return p->value; }
+''')
+    run('indices-source',[*compile_source,'-target','bpf',a.out/'indices.c','-o',a.out/'indices.bc'])
+    run('indices-lower',[*lower,a.out/'indices.bc','-o',a.out/'indices-checked.bc'])
+    index_ir=run('indices-ir',['llvm-dis-18',a.out/'indices-checked.bc','-o','-'])
+    index_bodies=dict(re.findall(r'^define[^\n]*@([^ (]+)[^\n]*\{\n(.*?)^}',index_ir,re.M|re.S))
+    for name in ('self_index','reverse_index','narrow_index','loaded_index','index_leaf','forward_index'):
+        assert '@__ebpfos_read_' in index_bodies[name] and not re.search(r'\bload\b',index_bodies[name]),name
+    for name in ('index_write','index_atomic','unrelated_index','index_unknown','index_escape'):
+        assert '@__ebpfos_read_' not in index_bodies[name],name
+    assert 'lshr i32' in index_bodies['narrow_index'] and 'trunc i64' in index_bodies['narrow_index']
+    run('indices-repeat',[*lower,a.out/'indices-checked.bc','-o',a.out/'indices-repeat.bc'])
+    assert (a.out/'indices-checked.bc').read_bytes()==(a.out/'indices-repeat.bc').read_bytes()
     summary = dict(loads_outlined=first['read_chain_loads'], widths=[8, 16, 32, 64],
         volatile_and_alignment_preserved=True, barriers_preserved=True,
         no_readonly_attribute_required=True, global_untrusted_void_contracts=True,
@@ -323,6 +362,8 @@ def main():
         boolean_discriminators_preserve_address_choices=True,
         source_full_width_masks_retained=True,
         actual_nonword_intermediates_excluded=True,
+        numeric_indices_follow_same_read_graph=True, narrow_integer_indices_preserved=True,
+        indexed_writes_atomic_reads_unknowns_escapes_and_unrelated_tagged_bases_excluded=True,
         stores_and_unknown_calls_excluded=True,
         writes_atomic_reads_escapes_and_annotations_excluded=True,
         source_signatures_retained=True, odr_reads_merged=True, idempotent=True, native_unchanged=True,

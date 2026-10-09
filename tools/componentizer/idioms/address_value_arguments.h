@@ -12,6 +12,7 @@
 #include "checked_read_body.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/ValueHandle.h"
 #include "llvm/Transforms/Utils/LowerMemIntrinsics.h"
 
 namespace ebpfos {
@@ -207,8 +208,28 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
   if (layout.getPointerSizeInBits(0) != 64 || layout.isNonIntegralAddressSpace(0)) return 0;
   SmallVector<Function *, 16> functions;
   for (Function &function : module) functions.push_back(&function);
+  // Prove index readers and recheck prepared reader slots before changing any
+  // callee interface or outlining its loads. Keep only each owner's loads;
+  // actual callees remain independently compiled and verified.
+  DenseMap<Argument *,SmallVector<WeakTrackingVH,8>> indexedReaders;
+  for(Function *function:functions) {
+    if(function->isDeclaration() || function->hasFnAttribute("ebpfos.scalar-tail"))continue;
+    for(Argument &argument:function->args()) {
+      SmallVector<LoadInst *,8> reads;bool indexed=false;
+      auto profile=function->getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.address.value");
+      bool prepared=profile.isStringAttribute() && profile.getValueAsString()=="read";
+      if(readGraphSourceArgument(argument) &&
+          chainReads(argument,*function,reads,true,true,&indexed) && (indexed || prepared)) {
+        auto &saved=indexedReaders[&argument];
+        for(LoadInst *read:reads)saved.emplace_back(read);
+      }
+    }
+  }
   unsigned changed = 0;
   for (Function *old : functions) {
+    // The caller-owned tail already has its complete memory ABI. Its address
+    // is not another source address input to transport in a nested record.
+    if(old->hasFnAttribute("ebpfos.scalar-tail"))continue;
     if ((describeOnly && old->isDeclaration()) || old->isVarArg() ||
         old->hasFnAttribute(Attribute::Naked) || old->hasFnAttribute(Attribute::AllocSize)) continue;
     auto *result = old->getReturnType();
@@ -234,8 +255,9 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           argument.getType()->isPointerTy() &&
           readAddressArgument(argument,reads,nullptr,nullptr,&returned) && returned;
       return argument.getType()->isPointerTy() &&
-          (returnedRead || exchangeAddressArgument(argument) || userAddressArgument(argument) || (old->isDeclaration() &&
+          (returnedRead || indexedReaders.contains(&argument) || exchangeAddressArgument(argument) || userAddressArgument(argument) || (old->isDeclaration() &&
            descriptor.isStringAttribute() && (descriptor.getValueAsString()=="exchange" || descriptor.getValueAsString()=="user" ||
+               descriptor.getValueAsString()=="read" ||
                (addressResult && descriptor.getValueAsString()=="read-result"))));
     });
     if (!wide && !representations) continue;
@@ -273,7 +295,8 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       bool read = !old->isDeclaration() && readAddressArgument(argument, argumentReads);
       bool returnedRead = addressResult && !old->isDeclaration() &&
           readAddressArgument(argument,argumentReads,nullptr,nullptr,&returned) && returned;
-      read |= returnedRead;
+      bool indexedRead=indexedReaders.contains(&argument);
+      read |= returnedRead || indexedRead;
       bool returnedDescriptor = addressResult && descriptor.isStringAttribute() &&
           descriptor.getValueAsString() == "read-result";
       bool readDescriptor = returnedDescriptor ||
@@ -286,7 +309,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           descriptor.isStringAttribute() && descriptor.getValueAsString()=="exchange";
       bool userAddress = !old->isDeclaration() ? userAddressArgument(argument) :
           descriptor.isStringAttribute() && descriptor.getValueAsString()=="user";
-      if (!wide && !exchange && !userAddress && !returnedRead && !returnedDescriptor) continue;
+      if (!wide && !exchange && !userAddress && !returnedRead && !indexedRead && !readDescriptor) continue;
       if (old->isDeclaration()) { unused = discard; read = readDescriptor;returnedRead=returnedDescriptor; }
       // Extraction and later optimization must use the prepared slot choice.
       // If its reads disappear, retain the same physical address-word ABI.
@@ -310,12 +333,12 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           // retaining them on an integer would be invalid. In particular,
           // literal string callers may carry dereferenceable while the
           // extracted root has no callers. Both must choose the same ABI.
-          if (returnedRead && attribute.isIntAttribute()) {
+          if ((returnedRead || indexedRead || (old->isDeclaration() && readDescriptor)) && attribute.isIntAttribute()) {
             auto kind=attribute.getKindAsEnum();
             return kind==Attribute::Alignment || kind==Attribute::Dereferenceable ||
                 kind==Attribute::DereferenceableOrNull;
           }
-          if (returnedRead && attribute.isEnumAttribute() &&
+          if ((returnedRead || indexedRead || (old->isDeclaration() && readDescriptor)) && attribute.isEnumAttribute() &&
               attribute.getKindAsEnum()==Attribute::NoAlias) return true;
           return !attribute.isStringAttribute() && attribute.isEnumAttribute() &&
               (attribute.getKindAsEnum() == Attribute::NoUndef ||
@@ -376,9 +399,9 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       }
       if (eligible && (unused || read || observed || (userAddress && describeOnly) || (old->isDeclaration() && described))) {
         if (read) {
-          if (returnedRead) {
+          if (returnedRead || indexedRead || (!wide && readDescriptor)) {
             selected.push_back(argument.getArgNo());readers.push_back(argument.getArgNo());
-            returnedReaders.push_back(argument.getArgNo());continue;
+            if(returnedRead)returnedReaders.push_back(argument.getArgNo());continue;
           }
           if (!describedReads || readDescriptor) readCandidates.push_back(argument.getArgNo());
           continue;
@@ -425,6 +448,9 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         readAddressArgument(*old->getArg(index), reads,nullptr,nullptr,
             is_contained(returnedReaders,index) ? &returned : nullptr);
         selectedReads.insert(reads.begin(), reads.end());
+        if(auto found=indexedReaders.find(old->getArg(index));found!=indexedReaders.end())
+          for(auto &value:found->second)
+            if(auto *load=dyn_cast_or_null<LoadInst>(value))selectedReads.insert(load);
       }
     }
     if (describeOnly) {
