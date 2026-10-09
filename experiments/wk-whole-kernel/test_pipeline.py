@@ -4,11 +4,32 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from pipeline import recorded_stages, discard_changed_preparations
 import run
 
 
 class PipelineRecovery(unittest.TestCase):
+    def test_saved_late_stage_failure_survives_recovery(self):
+        # A new diagnostic pass ran after types, before codegen. Recovery
+        # must retain its rejection even when today's wiring differs.
+        for stage in ['assembly-requirements','later-saved-diagnostic']:
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp); logs=root/'link/7'; logs.mkdir(parents=True)
+                text='error: unlowered x86 assembly: exception opcode=MOV64rm type=3'
+                for name,rc in [('types',0),(stage,1)]:
+                    with gzip.open(logs/(name+'.gz'),'wt') as stream:
+                        json.dump(dict(rc=rc),stream); stream.write('\n'+(text if rc else ''))
+                recipe=[['types',[], 'saved-types'],[stage,[], 'saved-diagnostic']]
+                row=dict(id=7,compiled=True,admitted=False,verification='pending')
+                with patch.object(run,'FROZEN_STAGES',recipe):
+                    self.assertTrue(run.recover_preparation(root,row))
+                self.assertEqual(row['verification'],'link_failure')
+                self.assertEqual(row['verifier_class'],'linked_'+stage)
+                self.assertEqual(row['verifier_message'],text)
+                self.assertFalse(row['admitted'])
+                self.assertFalse((root/'load-objects/7.o.gz').exists())
+
     def test_legacy_recipe_comes_from_real_saved_commands(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); (root/'rows').mkdir(); (root/'compile/7').mkdir(parents=True)

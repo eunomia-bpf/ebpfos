@@ -679,7 +679,7 @@ def recover_preparation(run, row):
         else:
             row['verification'] = 'ready'
             return True
-    for stage in ['source','driver','idioms','assembly','optimize','types','codegen']:
+    for stage in ['source','driver',*[s[0] for s in stages(None,None,None)],'codegen']:
         log = run/'link'/str(index)/(stage+'.gz')
         if not log.exists(): continue
         try:
@@ -751,10 +751,13 @@ def resume_loads(args):
 
 def resume_verification(args):
     """Recover complete KVM records and retry only loads missing records."""
+    global FROZEN_STAGES
     run = args.resume_verification.resolve()
     build = ROOT/'.build/wk-whole-kernel'/run.name.removeprefix('wk-')
     with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
     configure_image(args, identity)
+    from pipeline import recorded_stages
+    FROZEN_STAGES = recorded_stages(run, identity)
     with gzip.open(run/'functions.tsv.gz', 'rt') as stream: inventory = list(csv.DictReader(stream, delimiter='\t'))
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
     rows = {}
@@ -765,7 +768,7 @@ def resume_verification(args):
         if row['compiled'] and not (run/'load-objects'/f'{index}.o.gz').exists():
             # The interrupted run completed preparation. Retain its real first
             # source/driver/lowering failure rather than inventing a load.
-            for stage in ['source','driver','idioms','assembly','optimize','types','codegen']:
+            for stage in ['source','driver',*[s[0] for s in FROZEN_STAGES],'codegen']:
                 log = run/'link'/str(index)/(stage+'.gz')
                 if not log.exists(): continue
                 with gzip.open(log,'rt') as stream: command = json.loads(stream.readline()); text = stream.read()
