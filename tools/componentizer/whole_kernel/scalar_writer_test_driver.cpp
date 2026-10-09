@@ -41,6 +41,8 @@ static cl::opt<bool> WriterSharedInputs("writer-shared-inputs",cl::init(false),
     cl::desc("diagnostic equal input columns for separate argument objects"));
 static cl::opt<uint64_t> ScalarInputLimit("scalar-input-limit",cl::init(0));
 static cl::opt<bool> InstructionEffects("instruction-effects",cl::init(false));
+static cl::opt<bool> PerCpuScalarStorage("percpu-scalar-storage",cl::init(false),
+    cl::desc("diagnostic private scalar CPU templates / compiled instance arrays"));
 // Diagnostic inputs only: an independently owned, pointer-free global image
 // for native assembly which reads configuration (e.g. CPU feature bits).
 // This neither supplies storage to compiled kernel code nor changes a body.
@@ -110,6 +112,8 @@ class WriterReferences : public ValueMaterializer {
   ValueToValueMapTy mapping;
 public:
   bool hasStorage=false;
+  struct CpuScalar { GlobalVariable *storage; IntegerType *type; bool padded; unsigned instances; };
+  SmallVector<CpuScalar,4> cpuScalars;
   explicit WriterReferences(Module &m,Function &f,ArrayRef<Function *> b):module(m),original(f),bodies(b) {}
   static bool scalarStorage(Type *type) {
     if(type->isIntegerTy())return type->getIntegerBitWidth()<=64;
@@ -156,6 +160,40 @@ public:
     // objects or supply storage for source writes or pointer representations.
     if(auto *global=dyn_cast<GlobalVariable>(value)) {
       if(auto *copy=globals.lookup(global))return copy;
+      // Diagnostic input objects only. Native GS runs with its private
+      // template at GS base zero; compiled code uses the normal instance
+      // array and CPU helper. Never replace the source instructions or turn
+      // pointer-valued state into a capability.
+      if(PerCpuScalarStorage && InstructionEffects && global->hasInitializer() &&
+          !global->isConstant() && !global->getAddressSpace() && !global->isThreadLocal()) {
+        Type *type=global->getValueType();unsigned instances=0;bool padded=false;
+        if(Native && global->getSection().starts_with(".data..percpu")) {
+          // The original source template is one scalar, not a native kernel
+          // object borrowed by the diagnostic process.
+        } else if(!Native && global->getMetadata("ebpfos.percpu.source")) {
+          auto *array=dyn_cast<ArrayType>(type);
+          if(array) {
+            instances=array->getNumElements();type=array->getElementType();
+            if(auto *record=dyn_cast<StructType>(type); record && record->getNumElements()==2) {
+              auto *tail=dyn_cast<ArrayType>(record->getElementType(1));
+              if(tail && tail->getElementType()->isIntegerTy(8)) {
+                padded=true;type=record->getElementType(0);
+              }
+            }
+          }
+        } else type=nullptr;
+        auto *integer=dyn_cast_or_null<IntegerType>(type);
+        if(integer && integer->getBitWidth()<=64 &&
+            (Native || instances) && scalarInitializer(global->getInitializer())) {
+          auto *copy=new GlobalVariable(module,global->getValueType(),false,
+              GlobalValue::InternalLinkage,global->getInitializer(),global->getName());
+          copy->setAlignment(global->getAlign().valueOrOne());
+          globals[global]=copy;cpuScalars.push_back({copy,integer,padded,instances});
+          errs()<<"WRITER_PRIVATE_CPU_SCALAR "<<global->getName()
+                <<" instances="<<instances<<" bits="<<integer->getBitWidth()<<'\n';
+          return copy;
+        }
+      }
       for(StringRef input:ScalarGlobalInputs) {
         auto [name,path]=input.split('=');
         if(name!=global->getName())continue;
@@ -584,6 +622,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
 }
 int main(int argc,char **argv) {
   cl::ParseCommandLineOptions(argc,argv);
+  if(PerCpuScalarStorage && (!InstructionEffects || !MemoryInput || Control!="valid"))return 2;
   if(!ScalarGlobalInputs.empty() && (!Native || !InstructionEffects))return 2;
   if(!MemoryInput || (Control!="valid" && Control!="null" && Control!="readonly" && Control!="undersized") ||
       (Native && Control!="valid"))return 2;
@@ -628,13 +667,22 @@ int main(int argc,char **argv) {
         (field.selfTarget && field.literalPointerBits);
   bool window=ObservationSelector || ObservationStart.getNumOccurrences()!=0;
   if(ObservationSelector && ObservationStart.getNumOccurrences())return 2;
-  if(!writes || !outputs || (!window && outputs>5) || ObservationStart>=outputs) {
+  if(!PerCpuScalarStorage &&
+      (!writes || !outputs || (!window && outputs>5) || ObservationStart>=outputs)) {
     errs()<<"writer test requires a write and a valid scalar observation window\n";return 2;
   }
   SmallVector<Function *,8> closure{original};SmallPtrSet<Function *,16> seenFunctions{original};
   for(unsigned index=0;index<closure.size();++index)
     for(Instruction &i:instructions(closure[index]))if(auto *call=dyn_cast<CallBase>(&i)) {
       if(InstructionEffects && call->isInlineAsm())continue;
+      if(PerCpuScalarStorage && !Native && call->arg_empty() && call->getType()->isIntegerTy(32)) {
+        // Only the ordinary stock current-CPU helper emitted by the CPU
+        // storage lowering is an available non-function call here.
+        auto *cast=dyn_cast<ConstantExpr>(call->getCalledOperand());
+        auto *id=cast && cast->getOpcode()==Instruction::IntToPtr ?
+            dyn_cast<ConstantInt>(cast->getOperand(0)) : nullptr;
+        if(id && id->equalsInt(8))continue;
+      }
       auto *callee=call->getCalledFunction();
       if(callee && callee->isIntrinsic())continue;
       if(!callee || callee->isDeclaration() || callee->isVarArg() || call->hasOperandBundles()) {
@@ -654,6 +702,7 @@ int main(int argc,char **argv) {
   WriterReferences references(*unit,*original,closure);
   auto *root=cast<Function>(references.materialize(original));
   if(references.hasStorage)return 2; // No borrowed mutable kernel state.
+  if(PerCpuScalarStorage && references.cpuScalars.empty())return 2;
   root->setLinkage(GlobalValue::ExternalLinkage);root->removeFnAttr(Attribute::AlwaysInline);
   root->addFnAttr(Attribute::NoInline);
   for(StringRef name:{"fentry-call","fentry-record","patchable-function-entry","patchable-function-prefix"})root->removeFnAttr(name);
@@ -836,6 +885,30 @@ int main(int argc,char **argv) {
       } else args.push_back(b.CreateSelect(b.CreateICmpEQ(word,b.getInt64(0)),
           ConstantPointerNull::get(cast<PointerType>(arg.getType())),data));
     } else args.push_back(data);
+  }
+  if(PerCpuScalarStorage) {
+    llvm::sort(references.cpuScalars,[](const auto &a,const auto &c) {
+      return a.storage->getName()<c.storage->getName();
+    });
+    unsigned column=0;
+    for(auto scalar:references.cpuScalars) {
+      Value *address=scalar.storage;
+      if(!Native) {
+        auto *helper=ConstantExpr::getIntToPtr(b.getInt64(8),b.getPtrTy());
+        auto *cpu=b.CreateCall(FunctionType::get(b.getInt32Ty(),false),helper,{});
+        address=b.CreateGEP(scalar.storage->getValueType(),address,{b.getInt32(0),cpu});
+        if(scalar.padded) {
+          auto *array=cast<ArrayType>(scalar.storage->getValueType());
+          address=b.CreateStructGEP(array->getElementType(),address,0);
+        }
+      }
+      auto *slot=b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,column++%5);
+      Value *initial=b.CreateZExtOrTrunc(b.CreateAlignedLoad(b.getInt64Ty(),slot,Align(8)),scalar.type);
+      b.CreateAlignedStore(initial,address,Align(1));
+      observations.push_back({address,scalar.type,nullptr,std::nullopt,0});
+      ++outputs;++writes;
+    }
+    if((!window && outputs>5) || ObservationStart>=outputs)return 2;
   }
   auto *call=b.CreateCall(root,args);call->setCallingConv(root->getCallingConv());
   auto emitObservations=[&](unsigned start) {

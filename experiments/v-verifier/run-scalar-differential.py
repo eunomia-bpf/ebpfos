@@ -57,6 +57,8 @@ def main():
     parser.add_argument('--scalar-input-limit', type=int,
                         help='writer diagnostic: select scalar inputs in 1..N on both sides')
     parser.add_argument('--instruction-effects', action='store_true')
+    parser.add_argument('--percpu-scalar-storage', action='store_true',
+                        help='diagnostic private scalar CPU templates / compiled instance arrays')
     parser.add_argument('--native-scalar-global-input', action='append', default=[],
                         help='diagnostic native configuration: global=raw-byte-file')
     parser.add_argument('--pin-cpu', type=int,
@@ -78,6 +80,8 @@ def main():
         parser.error('--memory-input requires an original source unit')
     if a.native_scalar_global_input and (not a.memory_input or not a.instruction_effects):
         parser.error('--native-scalar-global-input requires --memory-input and --instruction-effects')
+    if a.percpu_scalar_storage and (not a.memory_input or not a.instruction_effects):
+        parser.error('--percpu-scalar-storage requires --memory-input and --instruction-effects')
     if a.bpf_control_bitcode and not a.control_source:
         parser.error('--bpf-control-bitcode requires --control-source')
     if a.scalar_input_limit is not None and (not a.memory_input or
@@ -144,6 +148,8 @@ def main():
             memory_options += ['--scalar-input-limit',str(a.scalar_input_limit)]
         if a.instruction_effects:
             memory_options += ['--instruction-effects']
+        if a.percpu_scalar_storage:
+            memory_options += ['--percpu-scalar-storage']
         native_inputs = ['--scalar-global-input='+value for value in a.native_scalar_global_input]
         command('native-source', [a.build / 'driver', '--native', *memory_options, *native_inputs, '--input',
             a.canonical / 'linked-ir.bc', '--entry', a.entry, '--out', a.build / 'native.bc'])
@@ -303,6 +309,7 @@ while true; do /bin/busybox sleep 60; done
     differences = sum(left != right for left, right in zip(native, bpf))
     result = {'entry': a.entry, 'paired_cases': a.cases, 'differences': differences,
         'scalar_input_limit': a.scalar_input_limit,
+        'percpu_scalar_storage': a.percpu_scalar_storage,
         'observation_start': a.observation_start, 'observation_selector': a.observation_selector,
         'writer_view': str(a.writer_view) if a.writer_view else None, 'pinned_guest_cpu': a.pin_cpu,
         'verifier_entry': a.verifier_entry or a.entry,
