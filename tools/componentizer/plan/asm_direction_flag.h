@@ -137,9 +137,12 @@ inline DirectionFlag controlFlowDirection(CallBase &call,StringRef text,Directio
   auto records=readLinuxSections(object);
   if (!records) {consumeError(records.takeError());return DirectionFlag::Unknown;}
   for (const auto &record:*records) {
-    // Exception recovery and mutable jump labels require their own state
-    // transfer rules; ordinary branches do not establish those semantics.
-    if (record.kind!=".altinstructions" || !features) return DirectionFlag::Unknown;
+    // The object decoder below accepts only the REP handlers that leave DF
+    // unchanged. Other exception register states and mutable keys remain
+    // unknown; an ordinary control transfer cannot establish their semantics.
+    if (record.kind==".altinstructions") {
+      if (!features) return DirectionFlag::Unknown;
+    } else if (record.kind!="__ex_table") return DirectionFlag::Unknown;
   }
   ObjectDecoder decoder;
   std::optional<uint64_t> exits;
@@ -285,7 +288,7 @@ class SourceDirectionFlags {
 public:
   explicit SourceDirectionFlags(std::set<std::string> summaries={},const MachineFeatures *features=nullptr):
       summaries(std::move(summaries)),features(features) {}
-  bool clearBefore(CallInst &site) {
+  bool clearBefore(CallBase &site) {
     Function &function=*site.getFunction();auto found=cache.find(&function);
     if (found==cache.end()) {
       std::map<const Instruction *,DirectionFlag> before;

@@ -1132,7 +1132,7 @@ struct Lower : PassInfoMixin<Lower> {
     const bool x86Source = Triple(M.getTargetTriple()).getArch() == Triple::x86_64;
     // Record source DF facts before replacing any calls or changing the CFG.
     // C entries establish DF=0; set/unknown paths cannot authorize MOVS/STOS.
-    SmallPtrSet<const CallInst *,32> clearDirectionSites;
+    SmallPtrSet<const CallBase *,32> clearDirectionSites;
     if (x86Source) {
       std::set<std::string> summaries;
       for (Function &function:M)
@@ -1141,7 +1141,7 @@ struct Lower : PassInfoMixin<Lower> {
       asm_lifter::SourceDirectionFlags directions(std::move(summaries),
           machineFeatures?&*machineFeatures:nullptr);
       for (Function &function:M) for (Instruction &instruction:instructions(function))
-        if (auto *call=dyn_cast<CallInst>(&instruction))
+        if (auto *call=dyn_cast<CallBase>(&instruction))
           if (call->isInlineAsm() && directions.clearBefore(*call)) clearDirectionSites.insert(call);
     }
     M.setDataLayout(bpf);
@@ -1269,7 +1269,7 @@ struct Lower : PassInfoMixin<Lower> {
               asm_lifter::lift(call, assembly) ||
               asm_lifter::liftInlineComputation(call, assembly, nullptr,
                   machineFeatures?&*machineFeatures:nullptr,
-                  &deadRegisterOps,clearDirectionSites.count(dyn_cast<CallInst>(call)))) { ++changed; continue; }
+                  &deadRegisterOps,clearDirectionSites.count(call))) { ++changed; continue; }
           // Keep unsupported source instructions explicit. In particular,
           // do not bypass MC's memory, ABI or exception checks by matching
           // an old assembly-template table or replacing a complete helper.

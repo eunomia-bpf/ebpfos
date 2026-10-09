@@ -141,6 +141,7 @@ public:
         continue;
       }
       std::vector<uint64_t> successors;
+      if (item.recovery) successors.push_back(*item.recovery);
       if (desc.isBranch()) {
         if (!item.branch) return fail("local frame has an external transfer");
         successors.push_back(*item.branch);

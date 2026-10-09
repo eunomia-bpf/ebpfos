@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""One REP MOVSB differential family check in separate native/eBPF KVM guests."""
+import argparse
+import base64
+import gzip
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import time
+
+ROOT=Path(__file__).resolve().parents[2]
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    for name in ('kernel-build','admission-build','native-image','plugin','bindings','lifter','build','out'):
+        parser.add_argument('--'+name,type=Path,required=True)
+    parser.add_argument('--compile-only',action='store_true',help='prepare only this family test object')
+    args=argparse.Namespace(**{k:v.resolve() if isinstance(v,Path) else v
+                              for k,v in vars(parser.parse_args()).items()})
+    args.build.mkdir(parents=True,exist_ok=True);args.out.mkdir(parents=True,exist_ok=True)
+    commands=[]
+
+    def command(name,argv):
+        argv=list(map(str,argv));commands.append(dict(name=name,argv=argv,cwd=str(args.kernel_build)))
+        (args.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+        with (args.out/(name+'.log')).open('wb') as log:
+            subprocess.run(argv,cwd=args.kernel_build,env=dict(os.environ,
+                EBPFOS_TYPE_BTF=str(args.admission_build/'vmlinux')),stdout=log,
+                stderr=subprocess.STDOUT,check=True)
+
+    def guest(name,image,object=None):
+        fs=args.build/('rootfs-'+name)
+        for directory in ('bin','dev','proc','sys'): (fs/directory).mkdir(parents=True,exist_ok=True)
+        shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
+        native=name=='native'
+        if not native:
+            shutil.copyfile(args.build/'runner',fs/'run');(fs/'run').chmod(0o755)
+            shutil.copyfile(object or args.build/'closure.o',fs/'closure.o')
+        script='''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+/bin/busybox dmesg -n 1
+'''
+        if not native:
+            script+='/run '+('--load-only' if object else '')+' > /execution.log 2>&1\nstatus=$?\n'
+            for kind in ('execution','verifier'):
+                script+=f'echo {kind.upper()}_BEGIN\n/bin/busybox gzip -c /{kind}.log | /bin/busybox base64\necho {kind.upper()}_END\n'
+            script+='echo REP_RC=$status\n'
+        script+='echo GUEST_DONE\nwhile true; do /bin/busybox sleep 1; done\n'
+        (fs/'init').write_text(script);(fs/'init').chmod(0o755)
+        listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
+        cpio=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,
+            input=listing,capture_output=True,check=True).stdout
+        initrd=args.build/(name+'-initramfs.gz');initrd.write_bytes(gzip.compress(cpio,compresslevel=1))
+        argv=list(map(str,['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','2','-m','2048',
+            '-kernel',image,'-initrd',initrd,'-append',
+            'console=ttyS0 loglevel=7 panic=-1 kunit.enable=0 init=/init','-nographic','-no-reboot']))
+        commands.append(dict(name=name+'-kvm',argv=argv))
+        (args.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+        path=args.out/(name+'-kvm.log')
+        with path.open('w') as log:
+            process=subprocess.Popen(argv,stdout=log,stderr=subprocess.STDOUT)
+            try:
+                deadline=time.monotonic()+300
+                while process.poll() is None and time.monotonic()<deadline:
+                    if 'GUEST_DONE' in path.read_text():break
+                    time.sleep(.2)
+            finally:
+                process.terminate()
+                try:process.wait(timeout=10)
+                except subprocess.TimeoutExpired:process.kill();process.wait()
+        text=path.read_text()
+        if 'GUEST_DONE' not in text:raise RuntimeError(name+' did not finish')
+        if native:
+            cases=['CASE '+line.split('REP_CASE ',1)[1].strip() for line in text.splitlines() if 'REP_CASE ' in line]
+            (args.out/'native-cases.log').write_text('\n'.join(cases)+'\n');return cases
+        for kind in ('execution','verifier'):
+            begin,end=kind.upper()+'_BEGIN',kind.upper()+'_END'
+            data=gzip.decompress(base64.b64decode(text.split(begin,1)[1].split(end,1)[0]))
+            (args.out/(name+'-'+kind+'.log')).write_bytes(data)
+        if object:
+            if 'REP_RC=1' not in text or 'invalid access to map value' not in (args.out/(name+'-verifier.log')).read_text():
+                raise RuntimeError('expected typed footprint rejection: '+name)
+            return []
+        if 'REP_RC=0' not in text:raise RuntimeError('eBPF load/execution failed')
+        return [line for line in (args.out/(name+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
+
+    saved=(args.kernel_build/'kernel/ebpfos/.fault_rep.o.cmd').read_text().splitlines()[0]
+    flags=shlex.split(saved.split(':=',1)[1]);flags[flags.index('-o')+1]=str(args.build/'driver.bc')
+    flags[-1]=str(ROOT/'experiments/p-inline-asm/fault_rep_driver.c')
+    command('driver',flags)
+    command('bind',['opt-18','-load-pass-plugin='+str(args.bindings),
+        '-passes=ebpfos-koperation-bindings,verify',args.build/'driver.bc','-o',args.build/'bound.bc'])
+    (args.build/'symbols.txt').write_text('copy_mc_enhanced_fast_string\n')
+    command('file-lift',[args.lifter,args.build/'bound.bc',args.kernel_build/'arch/x86/lib/copy_mc_64.o',
+        args.build/'symbols.txt',args.build/'file.bc',args.out/'file-report.json',
+        '--features','/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv'])
+    passes='p-x86-lower,default<O2>,p-x86-memory-lower,p-x86-require-lowered,verify'
+    command('lift',['opt-18','-load-pass-plugin='+str(args.plugin),
+        '-internalize-public-api-list=write_closure_driver,closure_license,closure_answer',
+        '-passes=internalize,'+passes,
+        args.build/'file.bc','-o',args.build/'lifted.bc'])
+    command('ir',['opt-18','-S',args.build/'lifted.bc','-o',args.out/'lifted.ll'])
+    command('codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
+        args.build/'lifted.bc','-o',args.build/'closure.o'])
+    command('runner',['clang-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
+        ROOT/'experiments/u-imports/write_closure_runner.c',
+        '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',args.build/'runner'])
+    if args.compile_only:
+        print('REP family object compiled; admission and execution unmeasured')
+        return
+    native=guest('native',args.native_image)
+    bpf=guest('bpf',args.admission_build/'arch/x86/boot/bzImage')
+    for short in ('source','destination'):
+        source=fr'''#include <asm/asm.h>
+#define SEC(name) __attribute__((section(name),used))
+unsigned char source[{7 if short=='source' else 8}] SEC(".data.source")={{1}};
+unsigned char destination[{7 if short=='destination' else 8}] SEC(".data.destination")={{0}};
+SEC("syscall") int write_closure_driver(void *context) {{
+ void *dest=destination; const void *src=source; unsigned long count=8;
+ asm volatile("1: rep movsb\n2:\n" _ASM_EXTABLE_TYPE(1b,2b,EX_TYPE_UACCESS)
+ : "+D"(dest), "+S"(src), "+c"(count) : : "memory"); return count;
+}}
+char closure_license[] SEC("license")="GPL";
+'''
+        name='short-'+short;(args.out/(name+'.c')).write_text(source)
+        cflags=flags.copy();cflags[cflags.index('-o')+1]=str(args.build/(name+'.bc'));cflags[-1]=str(args.out/(name+'.c'))
+        command(name+'-compile',cflags)
+        command(name+'-lift',['opt-18','-load-pass-plugin='+str(args.bindings),'-load-pass-plugin='+str(args.plugin),
+            '-passes=ebpfos-koperation-bindings,'+passes,args.build/(name+'.bc'),'-o',args.build/(name+'-lifted.bc')])
+        command(name+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
+            args.build/(name+'-lifted.bc'),'-o',args.build/(name+'.o')])
+        guest(name,args.admission_build/'arch/x86/boot/bzImage',args.build/(name+'.o'))
+    differences=[(a,b) for a,b in zip(native,bpf) if a!=b]
+    summary=dict(native_cases=len(native),bpf_cases=len(bpf),differences=len(differences),
+        scope='valid typed sources/destinations; partial fault and MCE recovery untested',
+        controls='stock source and destination bounds rejection',image_admission_delta='unmeasured')
+    (args.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    (args.out/'differences.json').write_text(json.dumps(differences,indent=2)+'\n')
+    for name in ('driver.bc','file.bc','lifted.bc','closure.o'):shutil.copyfile(args.build/name,args.out/name)
+    if len(native)!=1024 or len(bpf)!=1024 or differences:raise RuntimeError('REP differential mismatch')
+    print(json.dumps(summary))
+
+
+if __name__=='__main__':main()

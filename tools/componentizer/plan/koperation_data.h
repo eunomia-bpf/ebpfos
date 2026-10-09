@@ -680,12 +680,14 @@ inline void emitPointerTags(StringRef directory) {
 
 } // namespace koperation_data
 #include "fault_load_data.h"
+#include "fault_rep_data.h"
 namespace koperation_data {
 inline void emitAll(StringRef directory) {
   if (std::error_code error=sys::fs::create_directories(directory))
     report_fatal_error(Twine("KOperation directory: ")+error.message());
   emitOpcodes(directory); emitAtomic(directory,64); emitAtomic(directory,32);
   emitFaultLoadData(directory);
+  emitFaultRepData(directory);
   emitBits(directory); emitSimple(directory); emitPointerTags(directory);
   emitBtfBindings(directory);
 }

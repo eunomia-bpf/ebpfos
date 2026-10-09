@@ -18,6 +18,8 @@ struct FunctionInstruction {
   uint64_t offset=0, size=0;
   MCInst inst;
   std::optional<uint64_t> branch;
+  std::optional<uint64_t> recovery;
+  uint32_t exceptionData=0;
   std::string relocationTarget,externalFunction;
   bool hasRelocation=false, externalFunctionDefined=false;
   std::optional<SectionLocation> data;
@@ -122,12 +124,6 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
   auto records=readLinuxSections(object);if (!records) return records.takeError();
   for (const auto &record:*records) {
     if (record.original.section!=start.section || record.original.offset<start.offset || record.original.offset>=start.offset+length) continue;
-    if (record.kind=="__ex_table")
-      return createStringError(inconvertibleErrorCode(),
-          "exception recovery required at offset %llu: type/data %u, fixup section %s offset %llu",
-          (unsigned long long)(record.original.offset-start.offset),record.data,
-          cantFail(record.replacement.section.getName()).str().c_str(),
-          (unsigned long long)record.replacement.offset);
     if (record.kind=="__jump_table")
       return createStringError(inconvertibleErrorCode(),"jump-label site requires mutable typed key binding");
   }
@@ -156,6 +152,27 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     cursor=site+patch.length;
   }
   if (auto error=append({start.section,start.offset+cursor},length-cursor,cursor)) return std::move(error);
+  for (const auto &record:*records) {
+    if (record.kind!="__ex_table" || record.original.section!=start.section ||
+        record.original.offset<start.offset || record.original.offset>=start.offset+length) continue;
+    uint64_t offset=record.original.offset-start.offset;
+    auto instruction=llvm::find_if(instructions,[&](const auto &item) {return item.offset==offset;});
+    // REP MOVSB defines the partial-progress registers itself. Its default
+    // Linux fixup leaves those registers and flags unchanged. Other faulting
+    // opcodes/handlers retain their existing explicit requirements.
+    if (instruction==instructions.end() || instruction->recovery ||
+        decoder.opcodes->getName(instruction->inst.getOpcode())!="MOVSB" ||
+        instruction->inst.getFlags()!=decoder.repeatPrefix ||
+        (record.data!=3 && record.data!=14) || record.replacement.section!=start.section ||
+        record.replacement.offset<start.offset || record.replacement.offset>=start.offset+length)
+      return createStringError(inconvertibleErrorCode(),
+          "exception recovery required at offset %llu: type/data %u, fixup section %s offset %llu",
+          (unsigned long long)offset,record.data,
+          cantFail(record.replacement.section.getName()).str().c_str(),
+          (unsigned long long)record.replacement.offset);
+    instruction->recovery=record.replacement.offset-start.offset;
+    instruction->exceptionData=record.data;
+  }
   return instructions;
 }
 
@@ -442,6 +459,11 @@ public:
       const auto &item=instructions[i];indices[item.offset]=i;
       auto &desc=decoder.opcodes->get(item.inst.getOpcode());
       if (item.branch) boundaries.insert(*item.branch);
+      if (item.recovery) {
+        boundaries.insert(*item.recovery);
+        if (i+1>=instructions.size()) return fail("exception instruction lacks a success successor");
+        boundaries.insert(instructions[i+1].offset);
+      }
       if ((desc.isBranch() || desc.isReturn()) && i+1<instructions.size())
         boundaries.insert(instructions[i+1].offset);
       if (desc.isCall()) {
@@ -558,6 +580,11 @@ public:
         if (opcode=="POP64r") --depth;
         if (depth<0 || depth>64) return fail("unsupported save-stack extent");
         if (desc.isReturn()) {if (depth) return fail("unbalanced save stack");break;}
+        if (item.recovery) {
+          successors.push_back(*item.recovery);
+          successors.push_back(instructions[i+1].offset);
+          break;
+        }
         if (desc.isBranch()) {
           if (!item.branch) {if (depth) return fail("tail call with an unbalanced save stack");break;}
           successors.push_back(*item.branch);
@@ -603,6 +630,31 @@ public:
             return fail("string instruction needs a 64-bit flat address context");
           unsigned bytes=opcode.ends_with("B")?1:opcode.ends_with("W")?2:opcode.ends_with("L")?4:8;
           bool repeat=prefixes==decoder.repeatPrefix;
+          if (item.recovery) {
+            unsigned descriptor=koperation_data::descriptorId(*function.getParent(),"fault_rep_movsb");
+            if (!descriptor) return fail("REP MOVSB exception recovery requires its image descriptor");
+            if (opcode!="MOVSB" || !repeat || (item.exceptionData!=3 && item.exceptionData!=14))
+              return fail("unsupported string exception register state");
+            returnDirections.emplace_back(flag(5));
+            Value *dest=read(registerNumber("RDI")),*source=read(registerNumber("RSI")),
+                *count=read(registerNumber("RCX"));
+            if (!dest || !source || !count) return fail(error);
+            Value *remaining=koperation_data::emitKoperation(builder,descriptor,
+                (uint64_t(descriptor)<<8)|item.exceptionData,
+                {builder.CreateIntToPtr(dest,builder.getPtrTy()),count,
+                 builder.CreateIntToPtr(source,builder.getPtrTy())},64,true);
+            Value *copied=builder.CreateSub(count,remaining);
+            auto advance=[&](Value *address) {
+              return builder.CreatePtrToInt(builder.CreateGEP(builder.getInt8Ty(),
+                  builder.CreateIntToPtr(address,builder.getPtrTy()),copied),builder.getInt64Ty());
+            };
+            if (!write(registerNumber("RCX"),remaining) ||
+                !write(registerNumber("RDI"),advance(dest)) ||
+                !write(registerNumber("RSI"),advance(source))) return fail(error);
+            builder.CreateCondBr(builder.CreateICmpNE(remaining,builder.getInt64(0)),
+                blocks[*item.recovery],blocks[instructions[i+1].offset]);
+            break;
+          }
           BasicBlock *loop=nullptr,*next=nullptr;
           if (repeat) {
             loop=BasicBlock::Create(function.getContext(),"rep.test",&function);
