@@ -760,11 +760,11 @@ struct Analysis {
       if(offset<0) {
         if(!child || !embeddedRecord(parent,child,-offset))continue;
       } else {
-        // An erased C pointer cast can retain its complete source record only
-        // as a debug value at the same SSA address. This describes field
-        // accesses; it grants no bounds, non-NULL or allocation authority.
-        // A known different nominal object cannot acquire this record view.
-        if(child && child!=parent)continue;
+        // A retained source record at the same SSA address can describe an
+        // erased pointer or its exact native first-member container. As for
+        // a negative container_of adjustment, unrelated equal layouts supply
+        // no view. This grants no bounds, non-NULL or allocation authority.
+        if(child && child!=parent && !embeddedRecord(parent,child,0))continue;
         if(!child) {
           auto found=uniqueRecordViews.find(parent);
           if(found==uniqueRecordViews.end()) {

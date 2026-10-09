@@ -1147,7 +1147,66 @@ int main(int argc,char **argv) {
      !bitEffects.residence(bitCode).first || bitEffects.nonCodeSpan(bitCode,8)) {
     errs()<<"native bitfield current CPU span controls failed\n";return 1;
   }
+  // A native parent whose first member is a record shares that member's
+  // address. Index the retained source declaration, then check accesses
+  // beyond the member, including the parent's callback and final boundary.
+  int firstParent=btf__add_struct(types.data,"effect_first_member_parent",24);
+  if(firstParent<0 || btf__add_field(types.data,"interior",interior,0,0)<0 ||
+     btf__add_field(types.data,"run",code,64,0)<0 ||
+     btf__add_field(types.data,"tail",word,128,0)<0 ||
+     btf__add_ptr(types.data,firstParent)<0)return 2;
+  DIBuilder firstDebug(*module);
+  auto *firstFile=reader->getSubprogram()->getFile();
+  auto *firstWord=firstDebug.createBasicType("span_word",64,dwarf::DW_ATE_signed);
+  auto *firstChild=firstDebug.createStructType(firstFile,"effect_interior",firstFile,0,64,64,
+    DINode::FlagZero,nullptr,firstDebug.getOrCreateArray({firstDebug.createMemberType(
+      firstFile,"value",firstFile,0,64,64,0,DINode::FlagZero,firstWord)}));
+  auto *firstCode=firstDebug.createPointerType(target->getSubprogram()->getType(),64,64);
+  auto *firstRecord=firstDebug.createStructType(firstFile,"effect_first_member_parent",firstFile,0,192,64,
+    DINode::FlagZero,nullptr,firstDebug.getOrCreateArray({
+      firstDebug.createMemberType(firstFile,"interior",firstFile,0,64,64,0,DINode::FlagZero,firstChild),
+      firstDebug.createMemberType(firstFile,"run",firstFile,0,64,64,64,DINode::FlagZero,firstCode),
+      firstDebug.createMemberType(firstFile,"tail",firstFile,0,64,64,128,DINode::FlagZero,firstWord)}));
+  auto *firstPointer=firstDebug.createPointerType(firstRecord,64,64);
+  auto *firstFunction=Function::Create(FunctionType::get(builder.getVoidTy(),{add->getType()},false),
+    GlobalValue::InternalLinkage,"native_first_member_view_controls",*module);
+  auto *firstScope=firstDebug.createFunction(firstFile,firstFunction->getName(),firstFunction->getName(),
+    firstFile,0,firstDebug.createSubroutineType(firstDebug.getOrCreateTypeArray({nullptr,
+      firstDebug.createPointerType(firstChild,64,64)})),0,DINode::FlagZero,DISubprogram::SPFlagDefinition);
+  firstScope->replaceUnit(reader->getSubprogram()->getUnit());
+  firstFunction->setSubprogram(firstScope);
+  IRBuilder<> firstBuilder(BasicBlock::Create(context,"entry",firstFunction));
+  auto *firstRoot=firstFunction->getArg(0);
+  auto *firstTail=firstBuilder.CreateConstGEP1_64(firstBuilder.getInt8Ty(),firstRoot,16);
+  auto *firstMemberCallback=firstBuilder.CreateConstGEP1_64(firstBuilder.getInt8Ty(),firstRoot,8);
+  auto *firstUse=firstBuilder.CreateStore(firstBuilder.getInt64(0),firstTail);
+  auto *firstReturn=firstBuilder.CreateRetVoid();
+  firstDebug.insertDbgValueIntrinsic(firstRoot,firstDebug.createAutoVariable(firstScope,"parent",firstFile,0,
+    firstPointer),firstDebug.createExpression(),DILocation::get(context,0,0,firstScope),firstUse);
+  firstDebug.finalize();
+  uint32_t firstSize=0;auto *firstRaw=btf__raw_data(types.data,&firstSize);if(!firstRaw)return 2;
+  auto firstPath=std::string(argv[2])+".first-member.btf";
+  raw_fd_ostream firstOutput(firstPath,error);if(error)return 2;
+  firstOutput.write(static_cast<const char *>(firstRaw),firstSize);firstOutput.close();
+  Analysis firstSource(*module,firstPath.c_str(),false);
+  ImageTypes firstTypes(firstPath.c_str(),module->getDataLayout());
+  firstSource.objectAssumptions[firstRoot]=interior;
+  firstSource.indexSourceViews(firstTypes);
+  IndirectAnalysis firstEffects(firstSource);
+  if(!firstEffects.nonCodeSpan(firstTail,8,0,firstUse) ||
+     firstEffects.nonCodeSpan(firstTail,9,0,firstUse) ||
+     firstEffects.nonCodeSpan(firstMemberCallback,1,0,firstUse) ||
+     firstEffects.nonCodeSpan(firstRoot,1,-1,firstUse)) {
+    errs()<<"native first-member container view lost data/code extents\n";return 1;
+  }
+  // Same-sized source objects that are not this parent's actual member
+  // cannot use its declaration to widen their field or effect domain.
+  firstSource.objectAssumptions[firstRoot]=expected;
+  firstSource.indexSourceViews(firstTypes);
+  if(firstEffects.nonCodeSpan(firstTail,8,0,firstUse) ||
+     firstEffects.nonCodeSpan(firstMemberCallback,1,0,firstReturn))return 1;
   if(verifyModule(*module,&errs()))return 1;
+  outs()<<"Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass\n";
   outs()<<"Union code stores use the unique overlapping native callback field; data spans check every applicable parent; ambiguous/incompatible/non-dominating/unembedded views refused: pass\n";
   outs()<<"Containing native source views combine only at exact embedded offsets; constant/bounded spans preserve callbacks and refuse unrelated views/overruns: pass\n";
   outs()<<"Complete native bitfield storage retains per-CPU data/callback spans; overlapping bits/code, narrow integers and pointer/byte-array replacements refused: pass\n";

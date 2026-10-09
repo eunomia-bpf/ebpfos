@@ -2,27 +2,29 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Decode every alternative and auxiliary instruction; retain reads and exclude writes only when none exist | 0 credited; next WK full run pending | KVM pending |
+| Retain the native enclosing record for an exact first-member container | 0 credited; next WK full run pending | KVM pending |
 
-Whole-image lowering: **24,415 → 23,158** unattributed writes (**1,257 fewer**).
-Write summaries change in **543 functions / 43 CORE members**, removing
-**110 CORE effects**, including memory-fault, page-table, TLB and context-switch paths.
-The compiler checks ELF record extents, instruction boundaries, actual callbr exits
-and relocation operand roles. Feature-byte reads remain reads. Calls, writes,
-indirect branches, literal code bytes and malformed records remain opaque.
-Source instructions, control flow and LLVM memory attributes remain intact.
+Whole-image unknown writes: **23,158 → 22,771**. The compiler attributes
+**395 effects in 166 functions** and retains **eight additional unknown effects**
+when the enclosing source view exposes more storage. CORE accounts for
+**17 removed effects**: `perf_event_sync_stat` (8), `prep_compound_page` (6),
+`rwsem_mark_wake` (3). Native embedding and dominating source declarations
+retain callback overlays; unrelated records and out-of-bounds spans remain refused.
 
-Both compiler suites, native-type/MC controls, canonical LLVM verification and
-merged compiler build pass. Expanded controls fail on the baseline. Initial
-undersized control sites and auxiliary-section refusals are retained; no execution claimed.
-No additional call set closes: **36 indirect calls lowered / 3,514 unresolved**;
-all **374 static bindings** remain open. Known targets and the [ranked queue](PRIORITY.md)
-are unchanged. Latest completed WK: **2,382 admitted / 2,228 closure-complete**;
-SC barriers **2,167 indirect failures / 133 unresolved bindings**. No gain attributed.
+Eight more callback fields and three additional targets are discovered.
+No target set closes: **36 indirect calls lowered / 3,514 unresolved**;
+all **374 static bindings** remain open. Leading [CORE priorities](PRIORITY.md)
+and unresolved owner counts are unchanged. Latest completed WK:
+**2,382 admitted / 2,228 closure-complete**; no gain attributed.
 
-Raw: `results/sc-alternative-control-effects-20261009.tar.gz`: `summary.json`, `checks.json`,
+Both compiler suites, native-type controls, canonical LLVM verification and
+merged compiler build pass; the extended controls fail on the baseline.
+A mixed-generation dependency-plugin abort and initial control defects are
+retained. These are compiler checks; no execution claimed.
+
+Raw: `results/sc-source-domains-20261009.tar.gz`: `summary.json`, `checks.json`,
 `compare.py`, before/guarded reports, removed/added effects, CORE membership,
-frozen sources, controls, build/suite/pipeline logs, refusal diagnostics and `source.diff`.
-Baseline reports come from the previous fixed-dependency replay in
-`results/sc-bit-string-effects-20261009.tar.gz` (its guarded reports).
-Canonical inputs remain in place; expanded outputs removed.
+frozen sources, controls, build/suite/pipeline logs and source diagnostics.
+Baseline: previous fixed-dependency replay in
+`results/sc-alternative-control-effects-20261009.tar.gz` (guarded reports).
+Canonical inputs stay in place; expanded outputs removed.
