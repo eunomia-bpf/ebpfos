@@ -242,8 +242,32 @@ def main():
     for key,expected in [('__SCK__red',{'red_target','red_stored'}),('__SCK__blue',{'blue_target','blue_stored'})]:
         assert {r['function'] for r in rows[key]['known_targets']}==expected
         assert 'unattributed_memory_writes' in rows[key]['unknown']
-        assert len(rows[key]['update_effects'])==1
+        assert {e['function'] for e in rows[key]['update_effects']}=={'update_from','update_described','update_given'}
     print('Mutable callback initializers/stores remain paired to actual objects; binding stays open: pass')
+    for flag in ('DESCRIPTOR_KEY_STORE','DESCRIPTOR_UNKNOWN_STORE','DESCRIPTOR_KEY_COPY',
+                 'DESCRIPTOR_PARTIAL_KEY_WRITE','DESCRIPTOR_ATOMIC_KEY_WRITE','DESCRIPTOR_OTHER_FIELD_WRITE'):
+        stem=flag.lower()
+        run(['clang','-O1','-g','-D'+flag,'-emit-llvm','-c',fixture,'-o',out/(stem+'.bc')])
+        run(['clang','-target','bpf','-O1','-g','-D'+flag,'-c',fixture,'-o',out/(stem+'.o')])
+        stored_env={**paired_env,'EBPFOS_STATIC_CALL_BTF':str(out/(stem+'.o')),
+                    'EBPFOS_STATIC_CALL_OUT':str(out/(stem+'.json'))}
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-static-call-discovery,verify',out/(stem+'.bc'),'-disable-output'],env=stored_env)
+        stored={r['key']:r for r in json.loads((out/(stem+'.json')).read_text())['bindings']}
+        red={r['function'] for r in stored['__SCK__red']['known_targets']}
+        assert {'red_target','red_stored'}<=red
+        if flag in ('DESCRIPTOR_KEY_STORE','DESCRIPTOR_KEY_COPY',
+                 'DESCRIPTOR_PARTIAL_KEY_WRITE','DESCRIPTOR_ATOMIC_KEY_WRITE'):
+            assert 'blue_target' in red, 'a key store lost its residual callback domain'
+        for key in ('__SCK__red','__SCK__blue'):
+            assert 'unassociated_update_sites' in stored[key]['unknown']
+            assert 'unattributed_memory_writes' in stored[key]['unknown']
+        if flag=='DESCRIPTOR_OTHER_FIELD_WRITE':
+            assert 'blue_target' not in red, 'a write to another field destroyed the key/value pairing'
+            assert 'red_stored' in {r['function'] for r in stored['__SCK__blue']['known_targets']}
+        if flag=='DESCRIPTOR_UNKNOWN_STORE':
+            assert 'parameter_flow' in stored['__SCK__red']['unknown']
+    print('Initialized key/value reads stay paired; key stores and unknown public inputs remain open: pass')
     # Reuse the source image and its BTF: a complete native record copy must
     # contribute to static updates just as it contributes to indirect calls.
     ir=subprocess.check_output(['llvm-dis',str(out/'paired.bc'),'-o','-']).decode()

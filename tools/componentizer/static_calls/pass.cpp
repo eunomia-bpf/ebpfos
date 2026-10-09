@@ -1056,7 +1056,13 @@ struct Analysis {
     }
     return nullptr;
   }
-  struct CallContext { CallBase *call; const CallContext *parent; };
+  struct CallContext {
+    CallBase *call; const CallContext *parent;
+    // A discovery-only partition of one source read. It identifies a
+    // possible initialized object, never an actual pointer or a closed input.
+    Value *sourceRoot=nullptr; GlobalVariable *sourceObject=nullptr;
+    int64_t sourceOffset=0;
+  };
   using LoadEffect=std::function<bool(LoadInst *,Flow &,const CallContext *)>;
   void indexSourceInputs(CallBase *call,Function *callee) {
     SmallVector<Value *> actuals(call->args());std::set<Function *> seen;
@@ -1093,6 +1099,9 @@ struct Analysis {
     if(depth>24)return {nullptr,0};
     v=v->stripPointerCastsAndAliases();
     if(auto *global=dyn_cast<GlobalVariable>(v))return {global,0};
+    for(auto *frame=context;frame;frame=frame->parent)
+      if(v==frame->sourceRoot && frame->sourceObject)
+        return {frame->sourceObject,frame->sourceOffset};
     if(auto *arg=dyn_cast<Argument>(v)) {
       if(auto *actual=context ? actualArgument(context->call,arg) : nullptr)
         return constantAddress(actual,context->parent,depth+1);
@@ -1382,6 +1391,148 @@ struct Analysis {
     } else out.unknown.insert("unresolved_key_value");
     active.erase(v);
   }
+  std::map<Field,bool> partitionableKeyFields;
+  bool embeddedProducerRecord(unsigned type,unsigned wanted,std::set<unsigned> &seen) {
+    type=btf.strip(type);if(!seen.insert(type).second)return false;
+    if(llvm::is_contained(producerRecords(wanted),type))return true;
+    auto *record=btf.type(type);if(!record)return false;
+    if(btf_is_array(record))return embeddedProducerRecord(btf_array(record)->type,wanted,seen);
+    if(btf_is_struct(record) || btf_is_union(record))
+      for(unsigned i=0;i<btf_vlen(record);++i)
+        if(embeddedProducerRecord(btf_members(record)[i].type,wanted,seen))return true;
+    return false;
+  }
+  bool producerKeyOverlap(unsigned type,int64_t offset,std::optional<uint64_t> bytes,
+                          Field field,unsigned depth=0) {
+    type=btf.strip(type);std::set<unsigned> seen;
+    if(!embeddedProducerRecord(type,field.first,seen))return false;
+    if(bytes && !*bytes)return false;
+    auto extent=btf__resolve_size(btf.data,type);
+    // Unknown lengths, overruns and incomplete descriptions retain the
+    // original candidate domain. A native field name alone supplies no bound.
+    if(depth>24 || !bytes || extent<0 || offset<0 || uint64_t(offset)>uint64_t(extent) ||
+       *bytes>uint64_t(extent)-uint64_t(offset))return true;
+    if(llvm::is_contained(producerRecords(field.first),type))
+      return offset<field.second+8 && field.second<int64_t(uint64_t(offset)+*bytes);
+    auto *record=btf.type(type);
+    if(btf_is_array(record)) {
+      auto *array=btf_array(record);auto stride=btf__resolve_size(btf.data,array->type);
+      if(stride<=0)return true;
+      uint64_t first=offset/stride,last=(uint64_t(offset)+*bytes-1)/stride;
+      if(first!=last && last-first>1)return true;
+      for(uint64_t index=first;index<=last;++index) {
+        uint64_t begin=std::max<uint64_t>(uint64_t(offset),index*stride);
+        uint64_t end=std::min<uint64_t>(uint64_t(offset)+*bytes,(index+1)*stride);
+        if(producerKeyOverlap(array->type,begin-index*stride,end-begin,field,depth+1))return true;
+      }
+    } else if(btf_is_struct(record) || btf_is_union(record)) {
+      for(unsigned i=0;i<btf_vlen(record);++i) {
+        auto &member=btf_members(record)[i];auto start=btf_member_bit_offset(record,i)/8;
+        auto size=btf__resolve_size(btf.data,member.type);
+        if(size<0)return true;
+        uint64_t begin=std::max<uint64_t>(uint64_t(offset),uint64_t(start));
+        uint64_t end=std::min<uint64_t>(uint64_t(offset)+*bytes,uint64_t(start)+size);
+        if(begin<end && producerKeyOverlap(member.type,begin-start,end-begin,field,depth+1))return true;
+      }
+    }
+    return false;
+  }
+  bool partitionableKeyField(Field wanted) {
+    auto found=partitionableKeyFields.find(wanted);
+    if(found!=partitionableKeyFields.end())return found->second;
+    // Pointer stores have a residual key domain below. Copies, clears,
+    // partial writes and atomic replacements of this key have no key-value
+    // producer summary: retain the ordinary cross-product for them. Stores
+    // to other fields of the same record do not modify this key.
+    for(auto &owner:m)for(auto &instruction:instructions(owner)) {
+      Value *address=nullptr;std::optional<uint64_t> bytes;
+      if(auto *memory=dyn_cast<MemIntrinsic>(&instruction)) {
+        address=memory->getRawDest();
+        if(auto *length=dyn_cast<ConstantInt>(memory->getLength());length && length->getValue().getActiveBits()<=64)
+          bytes=length->getZExtValue();
+      }
+      Type *written=nullptr;
+      if(auto *atomic=dyn_cast<AtomicRMWInst>(&instruction))
+        {address=atomic->getPointerOperand();written=atomic->getValOperand()->getType();}
+      if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction))
+        {address=atomic->getPointerOperand();written=atomic->getNewValOperand()->getType();}
+      if(auto *store=dyn_cast<StoreInst>(&instruction);store && !store->getValueOperand()->getType()->isPointerTy())
+        {address=store->getPointerOperand();written=store->getValueOperand()->getType();}
+      if(!address)continue;
+      if(written) {
+        auto size=m.getDataLayout().getTypeStoreSize(written);
+        if(!size.isScalable())bytes=size.getFixedValue();
+      }
+      int64_t offset=0;auto *root=GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout());
+      auto field=addressField(address,0,&instruction);
+      bool overlaps=producerKeyOverlap(objectType(root),offset,bytes,wanted);
+      if(!overlaps && llvm::is_contained(producerRecords(wanted.first),field.first))
+        overlaps=producerKeyOverlap(field.first,field.second,bytes,wanted);
+      if(overlaps){partitionableKeyFields[wanted]=false;return false;}
+    }
+    partitionableKeyFields[wanted]=true;return true;
+  }
+  struct UpdateValue { GlobalVariable *key; Flow value; };
+  std::vector<UpdateValue> updateValues(CallBase *call,const KeySet &destination,
+                                       const CallContext *context,const LoadEffect *loads) {
+    auto value=effectFlow(call->getArgOperand(2),context,loads);
+    auto ordinary=[&] {
+      std::vector<UpdateValue> out;
+      for(auto *key:destination.keys)out.push_back({key,value});
+      return out;
+    };
+    auto *keyLoad=dyn_cast<LoadInst>(call->getArgOperand(0)->stripPointerCastsAndAliases());
+    if(!keyLoad || !keyLoad->getType()->isPointerTy() || keyLoad->isAtomic() ||
+       keyLoad->isVolatile() || constantAddress(keyLoad->getPointerOperand(),context).first)
+      return ordinary();
+    int64_t offset=0;
+    auto *root=GetPointerBaseWithConstantOffset(keyLoad->getPointerOperand(),offset,m.getDataLayout());
+    auto field=addressField(keyLoad->getPointerOperand(),0,keyLoad);
+    // Partition only a projection of the actual native record. An erased
+    // address or a different enclosing view does not identify these objects.
+    if(!field.first || objectType(root)!=field.first || offset!=field.second ||
+       !partitionableKeyField(field))return ordinary();
+    auto objects=initializerObjects(keyLoad->getPointerOperand(),field);
+    if(objects.empty())return ordinary();
+    std::vector<UpdateValue> out;std::set<GlobalVariable *> covered;
+    for(auto [object,at]:objects) {
+      SmallVector<CallContext,8> projected;
+      for(auto *frame=context;frame;frame=frame->parent)projected.push_back(*frame);
+      // The terminal source function can be public. Its hypothetical object
+      // read still supplies no closed input set or actual pointer guarantee.
+      projected.push_back({nullptr,nullptr});
+      for(unsigned i=0;i<projected.size();++i)
+        projected[i].parent=i+1<projected.size() ? &projected[i+1] : nullptr;
+      Value *sourceRoot=root;
+      for(auto &frame:projected) {
+        frame.sourceRoot=sourceRoot;frame.sourceObject=object;frame.sourceOffset=at-offset;
+        auto *argument=dyn_cast<Argument>(sourceRoot->stripPointerCastsAndAliases());
+        auto *actual=argument ? actualArgument(frame.call,argument) : nullptr;
+        if(!actual)break;
+        // When the callback actual is read in the caller, retain the same
+        // object partition on the matching source argument there as well.
+        sourceRoot=actual->stripPointerCastsAndAliases();
+      }
+      std::set<Value *> active;KeySet keys;keyFlow(keyLoad,keys,active,0,&projected.front());
+      auto stored=effectFlow(call->getArgOperand(2),&projected.front(),loads);
+      for(auto *key:keys.keys){out.push_back({key,stored});covered.insert(key);}
+    }
+    // A key stored through an arbitrary instance can select a dynamically
+    // created object outside the initialized partitions. Retain its entire
+    // value domain. Unknown key writers remain unassociated in discover().
+    std::set<GlobalVariable *> residual;
+    for(auto source:producerStores(field)) {
+      std::set<Function *> path;unsigned count=0;
+      contexts(source.instruction->getFunction(),path,count,[&](const CallContext *frame) {
+        std::set<Value *> active;KeySet keys;
+        keyFlow(source.instruction->getValueOperand(),keys,active,0,frame);
+        residual.insert(keys.keys.begin(),keys.keys.end());
+      });
+    }
+    for(auto *key:destination.keys)if(!covered.count(key))residual.insert(key);
+    for(auto *key:residual)out.push_back({key,value});
+    return out;
+  }
   void discover(const LoadEffect *loads=nullptr) {
     // Macro prefixes identify declared Linux symbols; no source/assembly text is parsed.
     for(auto &g:m.globals())if(g.getName().starts_with("__SCK__")) {
@@ -1418,9 +1569,10 @@ struct Analysis {
               r["destination"]=json::Object{{"known_keys",strings(names)},{"closed",false},{"unknown",strings(destination.unknown)}};
               unassociated.push_back(std::move(r));
             }
-            for(auto *key:destination.keys){auto &b=bindings.at(key);
+            for(auto &update:updateValues(c,destination,context,loads)) {
+              auto &b=bindings.at(update.key);
               if(std::find(b.updates.begin(),b.updates.end(),c)==b.updates.end())b.updates.push_back(c);
-              b.updateEffects.emplace_back(c,value);merge(b,value);
+              b.updateEffects.emplace_back(c,update.value);merge(b,update.value);
             }
           });
         }

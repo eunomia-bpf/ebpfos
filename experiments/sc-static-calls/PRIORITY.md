@@ -51,3 +51,10 @@ V, none SC. The complete-record producer rule recovers 116 tracepoint keys and
 1,018 field target entries, retaining their writer dependencies. Neither
 leading binding closes; full WK acceptance and differential execution remain
 pending. Evidence: `results/sc-hub-binding-effects-20261009.tar.gz`.
+
+The source-object pairing rule removes exactly 95,790 cross-object iterator
+edges across 310 tracepoint bindings. Own iterators, probe candidates, update
+writers, prototypes and unknown effects remain. Neither APIC read nor clock
+read closes; all 20,122 unassigned writes remain. WK's next graph must update
+this frozen ranking. Raw: `results/sc-paired-source-updates-20261009.tar.gz`
+(`comparison.json`, `source-coverage.json`).

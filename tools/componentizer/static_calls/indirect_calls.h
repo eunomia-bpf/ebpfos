@@ -1363,6 +1363,9 @@ struct IndirectAnalysis {
   }
   GlobalVariable *sourceObject(Value *address,const Analysis::CallContext *context,unsigned depth=0) {
     if(depth>24)return nullptr;
+    for(auto *frame=context;frame;frame=frame->parent)
+      if(frame->sourceObject)
+        if(auto exact=a.constantAddress(address,context);exact.first)return exact.first;
     address=address->stripPointerCastsAndAliases();
     if(auto *global=dyn_cast<GlobalVariable>(address))return global;
     if(auto *arg=dyn_cast<Argument>(address)) {

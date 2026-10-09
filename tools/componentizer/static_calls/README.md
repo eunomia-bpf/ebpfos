@@ -70,6 +70,15 @@ Union indexing recovers candidates without proving an active member or closing
 alias effects. Constant LLVM GEPs also retain initializers of the exact source
 storage type when an image VAR record is unavailable.
 
+When an update loads its key and callback from the same source record, discovery
+partitions those reads by initialized object. The partition follows matching
+actual arguments into a private wrapper's caller. Key stores keep their whole
+residual callback domain; copies, partial writes and atomic replacements that
+may overlap the key retain the ordinary domain. Writes to other fields do not
+break the pairing. This refines candidate dependencies only: public inputs,
+mutable key memory and unattributed writes remain unresolved, and no object
+projection becomes a pointer fact or a closed binding.
+
 Discovery includes `tracepoint_probe_register_prio_may_exist`, alongside
 register, priority-register and unregister. Complete producing flows and
 private caller paths are stored once in `registration_effects`; per-binding
