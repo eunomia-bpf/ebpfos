@@ -1205,7 +1205,73 @@ int main(int argc,char **argv) {
   firstSource.indexSourceViews(firstTypes);
   if(firstEffects.nonCodeSpan(firstTail,8,0,firstUse) ||
      firstEffects.nonCodeSpan(firstMemberCallback,1,0,firstReturn))return 1;
+  // Duplicate native definitions cannot identify a callback field. A
+  // complete stack declaration can nevertheless exclude data effects by
+  // checking every matching record, including records with erased code.
+  int consensusDuplicate=btf__add_struct(types.data,"effect_first_member_parent",24);
+  if(consensusDuplicate<0 || btf__add_field(types.data,"interior",interior,0,0)<0 ||
+     btf__add_field(types.data,"run",code,64,0)<0 ||
+     btf__add_field(types.data,"tail",word,128,0)<0)return 2;
+  DIBuilder consensusDebug(*module);
+  auto *consensusFunction=Function::Create(FunctionType::get(builder.getVoidTy(),{builder.getInt64Ty()},false),
+    GlobalValue::InternalLinkage,"native_ambiguous_record_effect_controls",*module);
+  auto *consensusScope=consensusDebug.createFunction(firstFile,consensusFunction->getName(),consensusFunction->getName(),
+    firstFile,0,consensusDebug.createSubroutineType(consensusDebug.getOrCreateTypeArray({nullptr,firstWord})),
+    0,DINode::FlagZero,DISubprogram::SPFlagDefinition);
+  consensusScope->replaceUnit(reader->getSubprogram()->getUnit());consensusFunction->setSubprogram(consensusScope);
+  IRBuilder<> consensusBuilder(BasicBlock::Create(context,"entry",consensusFunction));
+  auto *consensusLayout=StructType::get(StructType::get(builder.getInt64Ty()),target->getType(),builder.getInt64Ty());
+  auto *consensusLocal=consensusBuilder.CreateAlloca(consensusLayout);
+  auto *consensusMany=consensusBuilder.CreateAlloca(consensusLayout,consensusBuilder.getInt64(2));
+  auto *consensusFragment=consensusBuilder.CreateAlloca(consensusLayout);
+  auto *consensusDrift=consensusBuilder.CreateAlloca(StructType::get(builder.getInt64Ty(),builder.getInt64Ty(),target->getType()));
+  auto *consensusTail=consensusBuilder.CreateConstGEP1_64(builder.getInt8Ty(),consensusLocal,16);
+  auto *consensusCode=consensusBuilder.CreateConstGEP1_64(builder.getInt8Ty(),consensusLocal,8);
+  auto *consensusIndex=consensusBuilder.CreateAnd(consensusFunction->getArg(0),consensusBuilder.getInt64(7));
+  auto *consensusBounded=consensusBuilder.CreateGEP(builder.getInt8Ty(),consensusTail,consensusIndex);
+  auto *consensusUnbounded=consensusBuilder.CreateGEP(builder.getInt8Ty(),consensusTail,consensusFunction->getArg(0));
+  auto *consensusUse=consensusBuilder.CreateStore(consensusBuilder.getInt64(0),consensusTail);
+  for(auto *allocation:{consensusLocal,consensusMany,consensusFragment,consensusDrift})
+    consensusBuilder.CreateCall(observer,{allocation});
+  auto *consensusReturn=consensusBuilder.CreateRetVoid();
+  unsigned consensusVariable=0;
+  for(auto *allocation:{consensusLocal,consensusMany,consensusFragment,consensusDrift}) {
+    auto *description=consensusDebug.createAutoVariable(consensusScope,"record"+std::to_string(consensusVariable++),
+      firstFile,0,firstRecord);
+    auto *expression=allocation==consensusFragment ? consensusDebug.createExpression({dwarf::DW_OP_LLVM_fragment,0,64}) :
+      consensusDebug.createExpression();
+    consensusDebug.insertDeclare(allocation,description,expression,DILocation::get(context,0,0,consensusScope),consensusUse);
+  }
+  consensusDebug.finalize();
+  uint32_t consensusSize=0;auto *consensusRaw=btf__raw_data(types.data,&consensusSize);if(!consensusRaw)return 2;
+  auto consensusPath=std::string(argv[2])+".ambiguous-effect.btf";
+  raw_fd_ostream consensusOutput(consensusPath,error);if(error)return 2;
+  consensusOutput.write(static_cast<const char *>(consensusRaw),consensusSize);consensusOutput.close();
+  Analysis consensusSource(*module,consensusPath.c_str(),false);IndirectAnalysis consensusEffects(consensusSource);
+  if(consensusSource.objectType(consensusLocal) || consensusEffects.residence(consensusCode,consensusUse).first ||
+     !consensusEffects.nonCodeSpan(consensusTail,8,0,consensusUse) ||
+     !consensusEffects.nonCodeSpan(consensusBounded,1,0,consensusUse) ||
+     consensusEffects.nonCodeSpan(consensusTail,9,0,consensusUse) ||
+     consensusEffects.nonCodeSpan(consensusBounded,2,0,consensusUse) ||
+     consensusEffects.nonCodeSpan(consensusUnbounded,1,0,consensusUse) ||
+     consensusEffects.nonCodeSpan(consensusCode,1,0,consensusUse) ||
+     consensusEffects.nonCodeSpan(consensusLocal,1,-1,consensusUse) ||
+     consensusEffects.nonCodeSpan(consensusMany,1,0,consensusUse) ||
+     consensusEffects.nonCodeSpan(consensusFragment,1,0,consensusUse) ||
+     consensusEffects.nonCodeSpan(consensusDrift,1,0,consensusUse)) {
+    errs()<<"ambiguous native stack record data/code span controls failed\n";return 1;
+  }
+  consensusEffects.erasedCodeFields.insert({unsigned(consensusDuplicate),2});
+  if(consensusEffects.nonCodeSpan(consensusTail,1,0,consensusUse))return 1;
+  consensusEffects.erasedCodeFields.clear();
+  consensusBuilder.SetInsertPoint(consensusReturn);
+  auto *consensusBits=consensusBuilder.CreateLoad(builder.getInt64Ty(),consensusTail);
+  auto *consensusCallee=consensusBuilder.CreateIntToPtr(consensusBits,target->getType());
+  consensusBuilder.CreateCall(target->getFunctionType(),consensusCallee,{builder.getInt64(0)});
+  Analysis erasedConsensus(*module,consensusPath.c_str(),false);IndirectAnalysis erasedConsensusEffects(erasedConsensus);
+  if(erasedConsensusEffects.nonCodeSpan(consensusTail,8,0,consensusReturn))return 1;
   if(verifyModule(*module,&errs()))return 1;
+  outs()<<"Ambiguous native record allocations exclude effects only across every matching source view; callback/erased slots, fragments, physical drift, multiple objects and overruns remain unknown: pass\n";
   outs()<<"Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass\n";
   outs()<<"Union code stores use the unique overlapping native callback field; data spans check every applicable parent; ambiguous/incompatible/non-dominating/unembedded views refused: pass\n";
   outs()<<"Containing native source views combine only at exact embedded offsets; constant/bounded spans preserve callbacks and refuse unrelated views/overruns: pass\n";

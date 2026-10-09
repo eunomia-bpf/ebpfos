@@ -344,6 +344,22 @@ struct IndirectAnalysis {
     }
     return btf_is_int(t) || btf_is_enum(t) || btf_is_enum64(t) || btf_is_float(t);
   }
+  bool localRecordDataSpan(AllocaInst *local,uint64_t offset,uint64_t bytes,Instruction *use) {
+    auto found=a.localEffectStorage.find(local);
+    if(found==a.localEffectStorage.end() || found->second.empty() ||
+       a.conflictingLocal(local) || erasedCodeObjects.count(local))return false;
+    auto extent=a.m.getDataLayout().getTypeAllocSize(local->getAllocatedType());
+    if(extent.isScalable() || offset>extent.getFixedValue() || bytes>extent.getFixedValue()-offset)return false;
+    // Every matching nominal record is a possible source storage view. Do
+    // not choose one by its layout or use this proof to discover a callee.
+    for(auto record:found->second)if(!dataSpan(record,offset,bytes))return false;
+    for(auto &view:a.sourceViews[local])if(a.viewApplies(view,use)) {
+      int64_t delta;
+      if(offset>INT64_MAX || __builtin_sub_overflow(int64_t(offset),view.offset,&delta) ||
+         delta<0 || !dataSpan(view.record,delta,bytes))return false;
+    }
+    return true;
+  }
   bool boundedDataSpan(Value *address,uint64_t bytes,int64_t displacement=0,Instruction *use=nullptr) {
     // Enclose every possible byte offset of the GEP chain. A bounded index
     // is not enough: the whole access interval must avoid all code slots and
@@ -385,6 +401,8 @@ struct IndirectAnalysis {
     }
     uint64_t span=uint64_t(high-low)+bytes;
     if(!record) {
+      if(auto *local=dyn_cast<AllocaInst>(base);local && a.localEffectStorage.count(local))
+        return localRecordDataSpan(local,low,span,use ? use : dyn_cast<Instruction>(address));
       auto view=enclosingSourceView(base,use ? use : dyn_cast<Instruction>(address));int64_t delta;
       return view && !__builtin_sub_overflow(low,view->second,&delta) && delta>=0 &&
         dataSpan(view->first,delta,span);
@@ -509,6 +527,8 @@ struct IndirectAnalysis {
         if(!native.isScalable() && size>0 && uint64_t(size)==native.getFixedValue())
           return offset>=0 && dataSpan(root,offset,bytes);
       }
+      if(a.localEffectStorage.count(local))
+        return offset>=0 && localRecordDataSpan(local,offset,bytes,use ? use : dyn_cast<Instruction>(address));
       uint64_t extent=0;
       if(localDataStorage(local,extent))
         return offset>=0 && uint64_t(offset)<=extent && bytes<=extent-uint64_t(offset);

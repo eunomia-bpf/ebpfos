@@ -94,6 +94,10 @@ struct Analysis {
   std::map<Value *,Flow> flows;
   DenseMap<GlobalVariable *,Address> sourceStorage;
   DenseMap<AllocaInst *,unsigned> localStorage;
+  // Ambiguous native record identities remain unavailable to call/value
+  // discovery. Effects can still exclude a span when every complete source
+  // declaration and matching native record says it contains no code.
+  DenseMap<AllocaInst *,SmallVector<unsigned,2>> localEffectStorage;
   std::set<AllocaInst *> localConflicts;
   std::map<Value *,unsigned> objectAssumptions;
   std::set<Value *> objectTypePath;
@@ -315,7 +319,30 @@ struct Analysis {
     // pointer cast or a register ABI. Require the whole native storage
     // graph and LLVM allocation to agree. Fragments, variable/multiple
     // objects and contradictory descriptions cannot supply an object type.
-    std::set<AllocaInst *> rejected;std::map<AllocaInst *,unsigned> matched;
+    std::set<AllocaInst *> rejected,effectRejected;std::map<AllocaInst *,unsigned> matched;
+    DenseMap<DIType *,SmallVector<unsigned,2>> effectCandidates;
+    auto recordCandidates=[&](DIType *source)->const SmallVector<unsigned,2> & {
+      auto found=effectCandidates.find(source);
+      if(found!=effectCandidates.end())return found->second;
+      DIType *recordSource=source;
+      while(auto *qualifier=dyn_cast_or_null<DIDerivedType>(recordSource)) {
+        auto tag=qualifier->getTag();
+        if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+           tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+        recordSource=qualifier->getBaseType();
+      }
+      SmallVector<unsigned,2> candidates;
+      auto *record=dyn_cast_or_null<DICompositeType>(recordSource);
+      if(record && !record->isForwardDecl() && record->getSizeInBits() &&
+         (record->getTag()==dwarf::DW_TAG_structure_type || record->getTag()==dwarf::DW_TAG_union_type))
+        for(auto id:types.image.find(record->getTag()==dwarf::DW_TAG_structure_type ?
+            BTF_KIND_STRUCT : BTF_KIND_UNION,record->getName())) {
+          std::set<std::pair<unsigned,DIType *>> seen;
+          if(!types.declarationTags.count(id) && types.describes(id,recordSource,seen,true,true))
+            candidates.push_back(id);
+        }
+      return effectCandidates.try_emplace(source,std::move(candidates)).first->second;
+    };
     for(auto &f:m)for(auto &i:instructions(f)) {
       Value *address=nullptr;DILocalVariable *variable=nullptr;DIExpression *expression=nullptr;
       if(auto *decl=dyn_cast<DbgDeclareInst>(&i)) {
@@ -331,6 +358,15 @@ struct Analysis {
       auto *local=address ? dyn_cast<AllocaInst>(address->stripPointerCasts()) : nullptr;
       if(!local)continue;
       auto *count=dyn_cast<ConstantInt>(local->getArraySize());
+      auto &records=recordCandidates(variable->getType());
+      bool effectValid=expression->getNumElements()==0 && local->getAddressSpace()==0 &&
+        count && count->isOne() && !records.empty();
+      for(auto record:records)effectValid &= matchesStorage(types,local->getAllocatedType(),record);
+      if(!effectValid)effectRejected.insert(local);
+      else for(auto record:records) {
+        auto &views=localEffectStorage[local];
+        if(!llvm::is_contained(views,record))views.push_back(record);
+      }
       unsigned candidate=types.debugStorageRecord(variable->getType());
       if(!candidate)candidate=types.fromDebug(variable->getType());
       bool valid=expression->getNumElements()==0 && local->getAddressSpace()==0 &&
@@ -347,6 +383,7 @@ struct Analysis {
       localStorage[local]=candidate;
     }
     for(auto *local:rejected)localStorage[local]=0;
+    for(auto *local:effectRejected)localEffectStorage.erase(local);
   }
   bool conflictingLocal(Value *address) {
     std::set<Value *> seen;
