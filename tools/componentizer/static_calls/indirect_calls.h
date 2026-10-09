@@ -146,8 +146,11 @@ struct IndirectAnalysis {
     auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     // An exact transport slot can protect every native alternative without
     // choosing a call field. Otherwise protect the whole source address.
-    if(auto views=a.effectSourceViews.find(base);
-       views!=a.effectSourceViews.end() && !views->second.empty()) {
+    auto views=a.effectSourceViews.find(base);
+    auto *local=dyn_cast<AllocaInst>(base);
+    auto stack=local ? a.localEffectStorage.find(local) : a.localEffectStorage.end();
+    if((views!=a.effectSourceViews.end() && !views->second.empty()) ||
+       (stack!=a.localEffectStorage.end() && !stack->second.empty())) {
       if(!markAlternativeCodeSlots(base,offset,use))erasedCodeObjects.insert(base);
       return;
     }
@@ -199,7 +202,7 @@ struct IndirectAnalysis {
     if(auto *store=dyn_cast_or_null<StoreInst>(use))value=store->getValueOperand()->getType();
     if(auto *store=dyn_cast_or_null<AtomicRMWInst>(use))value=store->getValOperand()->getType();
     if(auto *store=dyn_cast_or_null<AtomicCmpXchgInst>(use))value=store->getNewValOperand()->getType();
-    if(!value || !value->isSized())return false;
+    if(!value || !value->isSized() || a.conflictingLocal(base))return false;
     auto bytes=a.m.getDataLayout().getTypeStoreSize(value);
     if(bytes.isScalable() || bytes.getFixedValue()!=8)return false;
     // A private formal's declaration cannot replace its actual inputs.
@@ -213,6 +216,21 @@ struct IndirectAnalysis {
       }
       return true;
     };
+    if(auto *local=dyn_cast<AllocaInst>(base)) {
+      auto found=a.localEffectStorage.find(local);
+      if(found!=a.localEffectStorage.end() && !found->second.empty()) {
+        auto *count=dyn_cast<ConstantInt>(local->getArraySize());
+        auto extent=a.m.getDataLayout().getTypeAllocSize(local->getAllocatedType());
+        if(!local->isStaticAlloca() || local->getAddressSpace() || !count || !count->isOne() ||
+           extent.isScalable() || offset<0)return false;
+        for(auto record:found->second) {
+          auto native=btf__resolve_size(a.btf.data,record);
+          if(native<=0 || uint64_t(native)!=extent.getFixedValue() ||
+             !transportSlots(record,offset,bytes.getFixedValue(),slots))return false;
+        }
+        present=true;
+      }
+    }
     if(!visit(a.effectSourceViews[base]) || !present || !visit(a.sourceViews[base]))return false;
     // Publish only after every overlapping native view identifies a complete
     // slot. Erased fields retain code bits; callback fields already carry
@@ -734,6 +752,23 @@ struct IndirectAnalysis {
     }
     if(auto *argument=dyn_cast<Argument>(base);argument && a.closedInputs(argument->getParent()))
       return argumentSpanDomains(argument,bytes,offset,use,visit);
+    if(auto *local=dyn_cast<AllocaInst>(base)) {
+      auto found=a.localEffectStorage.find(local);
+      if(found!=a.localEffectStorage.end() && !found->second.empty()) {
+        auto extent=a.m.getDataLayout().getTypeAllocSize(local->getAllocatedType());
+        if(extent.isScalable() || offset<0 || uint64_t(offset)>extent.getFixedValue() ||
+           bytes>extent.getFixedValue()-uint64_t(offset))return false;
+        // These views describe storage only. Retain every candidate's code
+        // fields without choosing a nominal call identity or prototype.
+        for(auto record:found->second)if(!visit(record,offset,bytes))return false;
+        for(auto &view:a.sourceViews[local])if(spanViewApplies(view,use)) {
+          int64_t delta;
+          if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+             !visit(view.record,delta,bytes))return false;
+        }
+        return true;
+      }
+    }
     unsigned root=a.objectType(base);auto *native=a.btf.type(a.btf.strip(root));
     if(!root) {
       // The same complete, dominating native declaration used to classify

@@ -212,6 +212,13 @@ Bounds, callback overlays and
 declaration dominance remain required; no field, prototype or callee is
 selected from these effect views, and no pointer authority is supplied.
 
+Fixed stack records can also describe memory effects when their complete field
+layout matches BTF but pointer members' pointee graphs differ. Pointer tags,
+qualifiers, nominal pointee names and code/data distinctions remain checked;
+every matching storage alternative constrains the span. Exact code slots and
+unknown callback writes retain those alternatives. Call discovery still
+requires the complete source graph and actual BTF prototype.
+
 When a write overlaps callbacks, every matching native field retains its
 unknown stored value. The analysis scopes the write only after all storage
 views cover its complete span; full zero clears contribute NULL to all

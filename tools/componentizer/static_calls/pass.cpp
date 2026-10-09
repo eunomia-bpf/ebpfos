@@ -319,6 +319,81 @@ struct Analysis {
       if(size>0 && offset<size*a->nelems)return atOffset(a->type,offset%size);}
     return offset==0 ? id : 0;
   }
+  // Memory effects depend on the allocation's storage, not the layouts behind
+  // its pointer members. Keep this proof out of objectType/addressField: a
+  // matching storage view cannot select a callback prototype or producer set.
+  bool effectStorageDescription(ImageTypes &types,unsigned id,DIType *source,
+      std::set<std::pair<unsigned,DIType *>> &seen) {
+    if(!id || !source)return !id && !source;
+    auto *native=types.image.type(id);if(!native)return false;
+    if(!seen.insert({id,source}).second)return true;
+    auto *derived=dyn_cast<DIDerivedType>(source);
+    if(btf_is_typedef(native) || btf_is_const(native) || btf_is_volatile(native) || btf_is_restrict(native)) {
+      unsigned tag=btf_is_typedef(native) ? dwarf::DW_TAG_typedef : btf_is_const(native) ?
+        dwarf::DW_TAG_const_type : btf_is_volatile(native) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
+      return derived && source->getTag()==tag && (!btf_is_typedef(native) || source->getName()==types.image.name(id)) &&
+        effectStorageDescription(types,native->type,derived->getBaseType(),seen);
+    }
+    if(btf_is_ptr(native)) {
+      if(!derived || source->getTag()!=dwarf::DW_TAG_pointer_type ||
+         source->getSizeInBits()!=m.getDataLayout().getPointerSizeInBits(0))return false;
+      std::vector<std::string> tags;
+      std::function<bool(unsigned,DIType *)> pointee=[&](unsigned next,DIType *description) {
+        if(!next || !description)return !next && !description;
+        auto *type=types.image.type(next);if(!type)return false;
+        if(btf_is_type_tag(type)) {tags.push_back(types.image.name(next));return pointee(type->type,description);}
+        if(btf_is_typedef(type) || btf_is_const(type) || btf_is_volatile(type) || btf_is_restrict(type)) {
+          auto *qualifier=dyn_cast<DIDerivedType>(description);
+          unsigned tag=btf_is_typedef(type) ? dwarf::DW_TAG_typedef : btf_is_const(type) ?
+            dwarf::DW_TAG_const_type : btf_is_volatile(type) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
+          return qualifier && qualifier->getTag()==tag && (!btf_is_typedef(type) || description->getName()==types.image.name(next)) &&
+            pointee(type->type,qualifier->getBaseType());
+        }
+        // Preserve the distinction between code and data pointers. Prototype
+        // differences remain unavailable to target discovery; all matching
+        // storage alternatives below retain their own unknown callback writes.
+        if(btf_is_func_proto(type))return isa<DISubroutineType>(description);
+        if(isa<DISubroutineType>(description))return false;
+        if(btf_is_struct(type) || btf_is_union(type) || btf_is_fwd(type)) {
+          auto *record=dyn_cast<DICompositeType>(description);
+          bool isUnion=btf_is_union(type) || (btf_is_fwd(type) && btf_kflag(type));
+          return record && record->getTag()==(isUnion ? dwarf::DW_TAG_union_type : dwarf::DW_TAG_structure_type) &&
+            record->getName()==types.image.name(next);
+        }
+        return types.describes(next,description);
+      };
+      return pointee(native->type,derived->getBaseType()) && tags==ImageTypes::pointerTags(derived);
+    }
+    if(btf_is_struct(native) || btf_is_union(native)) {
+      auto *record=dyn_cast<DICompositeType>(source);
+      if(!record || record->isForwardDecl() || record->getTag()!=(btf_is_union(native) ?
+         dwarf::DW_TAG_union_type : dwarf::DW_TAG_structure_type) ||
+         record->getName()!=types.image.name(id) || record->getSizeInBits()!=uint64_t(native->size)*8)return false;
+      SmallVector<DIDerivedType *,16> members;
+      for(auto *element:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(element);
+         member && member->getTag()==dwarf::DW_TAG_member && !member->isStaticMember())members.push_back(member);
+      if(members.size()!=btf_vlen(native))return false;
+      for(unsigned index=0;index<members.size();++index) {
+        auto field=btf_members(native)[index];auto *member=members[index];
+        auto bytes=btf__resolve_size(types.image.data,field.type);auto bits=btf_member_bitfield_size(native,index);
+        if(bytes<0 || member->getName()!=btf__name_by_offset(types.image.data,field.name_off) ||
+           member->getOffsetInBits()!=btf_member_bit_offset(native,index) ||
+           member->getSizeInBits()!=(bits ? bits : uint64_t(bytes)*8) ||
+           !effectStorageDescription(types,field.type,member->getBaseType(),seen))return false;
+      }
+      return true;
+    }
+    if(btf_is_array(native)) {
+      auto *array=dyn_cast<DICompositeType>(source);
+      if(!array || array->getTag()!=dwarf::DW_TAG_array_type || array->getElements().size()!=1)return false;
+      auto *range=dyn_cast<DISubrange>(array->getElements()[0]);
+      auto *count=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+      bool flexible=count && count->getValue().isAllOnes() && !array->getSizeInBits() && !btf_array(native)->nelems;
+      return count && (flexible || (count->getValue().isIntN(32) && count->getZExtValue()==btf_array(native)->nelems)) &&
+        effectStorageDescription(types,btf_array(native)->type,array->getBaseType(),seen);
+    }
+    return types.describes(id,source);
+  }
   void indexLocalStorage(ImageTypes &types) {
     // A debug declaration describes this allocation's contents, not a
     // pointer cast or a register ABI. Require the whole native storage
@@ -343,7 +418,7 @@ struct Analysis {
         for(auto id:types.image.find(record->getTag()==dwarf::DW_TAG_structure_type ?
             BTF_KIND_STRUCT : BTF_KIND_UNION,record->getName())) {
           std::set<std::pair<unsigned,DIType *>> seen;
-          if(!types.declarationTags.count(id) && types.describes(id,recordSource,seen,true,true))
+          if(!types.declarationTags.count(id) && effectStorageDescription(types,id,recordSource,seen))
             candidates.push_back(id);
         }
       return effectCandidates.try_emplace(source,std::move(candidates)).first->second;

@@ -997,8 +997,51 @@ int main(int argc,char **argv) {
   if(otherDescriptions.size()!=1)return 2;
   declare(stackConflict,otherDescriptions.front()->getVariable()->getType(),localDebug.createExpression());
   declare(stackNamedConflict,otherDescriptions.front()->getVariable()->getType(),localDebug.createExpression());
+  // The core's xa_state allocation has a complete matching storage layout,
+  // but its pointer members' pointee graphs do not match the native graph.
+  // Storage effects can retain callback bytes without selecting that graph
+  // as an object identity or accepting a mismatched function prototype.
+  auto *linkedDescription=dyn_cast<DICompositeType>(linkedType);if(!linkedDescription)return 2;
+  auto *originalData=dyn_cast<DIDerivedType>(linkedDescription->getElements()[0]);
+  auto *originalCode=dyn_cast<DIDerivedType>(linkedDescription->getElements()[1]);
+  if(!originalData || !originalCode)return 2;
+  auto *differentSignature=localDebug.createSubroutineType(localDebug.getOrCreateTypeArray(
+    {numberType,localDebug.createPointerType(numberType,64)}));
+  auto storageDescription=[&](DIType *pointer) {
+    auto *codeMember=localDebug.createMemberType(localScope,originalCode->getName(),localFile,0,
+      originalCode->getSizeInBits(),originalCode->getAlignInBits(),originalCode->getOffsetInBits(),
+      originalCode->getFlags(),pointer);
+    SmallVector<Metadata *,8> members;
+    for(auto *member:linkedDescription->getElements())members.push_back(member);
+    members[1]=codeMember;
+    return localDebug.createStructType(localScope,linkedDescription->getName(),localFile,0,
+      linkedDescription->getSizeInBits(),linkedDescription->getAlignInBits(),linkedDescription->getFlags(),
+      nullptr,localDebug.getOrCreateArray(members));
+  };
+  IRBuilder<> storageAllocations(entry->getTerminator());
+  auto *localStorageOnly=storageAllocations.CreateAlloca(literalRecord,nullptr,"stack_storage_only");
+  auto *wrongPointerKind=storageAllocations.CreateAlloca(literalRecord,nullptr,"stack_wrong_pointer_kind");
+  declare(localStorageOnly,storageDescription(localDebug.createPointerType(differentSignature,64)),localDebug.createExpression());
+  declare(wrongPointerKind,storageDescription(localDebug.createPointerType(numberType,64)),localDebug.createExpression());
+  auto *localStorageOnlyCode=builder.CreateStructGEP(literalRecord,localStorageOnly,1);
+  auto *wrongPointerCode=builder.CreateStructGEP(literalRecord,wrongPointerKind,1);
+  builder.CreateStore(firstCallback,localStorageOnlyCode);builder.CreateStore(firstCallback,wrongPointerCode);
   localDebug.finalize();
   Analysis stackSource(*module,argv[2],false);IndirectAnalysis stackEffects(stackSource);
+  errs()<<"storage_effect_views="<<stackSource.localEffectStorage[localStorageOnly].size()<<" object="<<stackSource.objectType(localStorageOnly)
+    <<" field="<<stackSource.addressField(localStorageOnlyCode).first<<" erased="<<stackEffects.erasedCodeObjects.count(localStorageOnly)
+    <<" data="<<stackEffects.nonCodeSpan(localStorageOnly,8)<<" crossing="<<stackEffects.nonCodeSpan(localStorageOnly,9)
+    <<" code="<<stackEffects.nonCodeSpan(localStorageOnlyCode,1)<<" wrong_views="<<stackSource.localEffectStorage[wrongPointerKind].size()<<"\n";
+  if(stackSource.objectType(localStorageOnly) || stackSource.addressField(localStorageOnlyCode).first ||
+     stackSource.localEffectStorage[localStorageOnly].empty() ||
+     !stackEffects.nonCodeSpan(localStorageOnly,8) || stackEffects.nonCodeSpan(localStorageOnly,9) ||
+     stackEffects.nonCodeSpan(localStorageOnlyCode,1) || stackEffects.nonCodeSpan(localStorageOnly,module->getDataLayout().getTypeAllocSize(literalRecord).getFixedValue()+1) ||
+     !stackSource.localEffectStorage[wrongPointerKind].empty() || stackEffects.nonCodeSpan(wrongPointerKind,8)) {
+    errs()<<"native storage-only pointer graph lost callback bytes or selected a call identity\n";return 1;
+  }
+  json::Object storageWrite=stackSource.site(cast<Instruction>(localStorageOnlyCode));
+  if(!stackEffects.scopeUnknownWrite(localStorageOnlyCode,1,cast<Instruction>(localStorageOnlyCode),storageWrite))return 1;
+  outs()<<"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass\n";
   if(!stackSource.objectType(stackNumber) || stackSource.objectType(stackRecord)!=stackSource.objectType(linked) ||
      stackSource.objectType(stackFragment) || stackSource.objectType(stackWrong) ||
      stackSource.objectType(stackMany) || stackSource.objectType(stackDynamic) ||
