@@ -1,23 +1,23 @@
 # BusyBox kernel: whole-image measurement
 
-**Stock own-body admitted 2,347/20,965 (11.19%);
-closure-complete 2,194/20,965 (10.47%)
+**Stock own-body admitted 2,382/20,965 (11.36%);
+closure-complete 2,228/20,965 (10.63%)
 over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
 
 
 | Metric | Current full batch |
 | --- | ---: |
-| Original IR functions measured / compiled | 20,965 / 13,758 |
-| Own-body admitted / closure-complete | 2347 / 2194 |
-| Auxiliary measured / compiled / admitted | 327 / 211 / 10 |
-| Common-core measured / compiled / admitted / closure-complete (of 2142) | 2140 / 780 / 39 / 32 |
+| Original IR functions measured / compiled | 20,965 / 13,761 |
+| Own-body admitted / closure-complete | 2382 / 2228 |
+| Auxiliary measured / compiled / admitted | 327 / 210 / 11 |
+| Common-core measured / compiled / admitted / closure-complete (of 2142) | 2140 / 780 / 42 / 36 |
 
 Compiler: `Ubuntu LLVM version 18.1.3`. Stock verifier on guest image SHA256 `b068d04e3e74`, BTF `2148e80a7b61`; unchanged limits.
 Guest build: `/workspaces/canonical/20261006-2d3e88d9f`.
 Source IR/BTF: `/workspaces/canonical/20261006-2d3e88d9f/`;
 [WK report](../wk-whole-kernel/STATUS.md).
 Frozen configured image: 21,462 ELF functions (497 lack original IR);
-closure-complete 2,202/21,462 (10.26%),
+closure-complete 2,236/21,462 (10.42%),
 including auxiliaries. 20,994 image names measured; other bodies
 remain unmeasured. The changed persistent ELF is not recounted.
 
@@ -25,12 +25,12 @@ remain unmeasured. The changed persistent ELF is not recounted.
 
 | Failure stage | Functions | Leading classes |
 | --- | ---: | --- |
-| libbpf_failure | 9,359 | unresolved_symbol: 9,341; elf_section: 18 |
-| codegen | 5,038 | x86 inline assembly reached BPF backend: 4,328 |
+| libbpf_failure | 9,357 | unresolved_symbol: 9,339; elf_section: 18 |
+| codegen | 5,035 | x86 inline assembly reached BPF backend: 4,325 |
 | types | 2,169 | LLVM ERROR: unresolved indirect call target set before BPF code generation: 2,167 |
-| verifier_failure | 1,035 | pointer_provenance: 374 |
-| not_checked | 937 | load_entry: 935 |
-| link_failure | 79 | linked_types: 50 |
+| verifier_failure | 981 | pointer_provenance: 341 |
+| not_checked | 954 | load_entry: 952 |
+| link_failure | 86 | linked_types: 57 |
 | not_global | 1 | global_linkage: 1 |
 
 Loads require compiled callees. Classes are diagnostic observations.
@@ -48,10 +48,10 @@ WK/M2 closure count agreement: True. Historical fixtures add no coverage.
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
-| Whole-batch change | 96 gained, 4 lost; net +92. No per-rule attribution. | Owner's representative native/BPF KVM test required |
+| Whole-batch change | 35 gained, 0 lost; net +35. No per-rule attribution. | Owner's representative native/BPF KVM test required |
 
-Raw WK rows/graph/KVM logs:`results/wk-20261008T191144Z`; M2 join:`results/m2-wk-full-191144-20261008.tar.gz`.
-Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261008T191144Z --out results/m2-wk-full-191144-20261008 --publish`.
+Raw WK rows/graph/KVM logs:`results/wk-20261008T215402Z`; M2 join:`results/m2-wk-full-215402-20261009.tar.gz`.
+Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261008T215402Z --out results/m2-wk-full-215402-20261009 --publish`.
 [Historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
