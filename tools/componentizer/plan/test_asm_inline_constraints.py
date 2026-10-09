@@ -2,6 +2,7 @@
 """Host diagnostics for MC constraint binding; execution evidence is in KVM."""
 import os
 import base64
+import ctypes
 import json
 from pathlib import Path
 import subprocess
@@ -271,6 +272,70 @@ ret void
         retained,_=self.lower(pointer_slots)
         self.assertIn('lock;',retained)
         self.assertNotIn('atomicrmw',retained)
+
+    def test_locked_byte_flags_use_the_updated_byte(self):
+        cases=[]
+        for operation in ('or','and','xor'):
+            for bits in (32,64):
+                for offset in range(bits//8):
+                    for flag in ('s','z','e'):
+                        for flag_first in (False,True):
+                            output='={@cc'+flag+'}'
+                            constraints=(output+',=*m' if flag_first else '=*m,'+output)+',iq,*m,~{memory},~{flags}'
+                            operand=1 if flag_first else 0
+                            body=f'''define i8 @update(ptr %p,i8 %mask) {{
+%before=load volatile i{bits},ptr %p,align {bits//8}
+%byte=getelementptr inbounds i8,ptr %p,i64 {offset}
+%flag=call i8 asm sideeffect "lock; {operation}b $2,${operand}", "{constraints}"(ptr elementtype(i8) %byte,i8 %mask,ptr elementtype(i8) %byte)
+ret i8 %flag
+}}'''
+                            with self.subTest(operation=operation,bits=bits,offset=offset,flag=flag,flag_first=flag_first):
+                                lifted,_=self.lower(body)
+                                self.assertNotIn('lock;',lifted)
+                                self.assertIn('atomicrmw volatile '+operation,lifted)
+                                self.assertIn('seq_cst, align 4',lifted)
+                                self.assertNotIn(f'ptr align {bits//8} %p',lifted)
+                            name='update_'+str(len(cases))
+                            cases.append((name,body.replace('@update(',f'@{name}('),operation,bits,offset,flag))
+        # Check values rather than the optimized comparison's IR width.
+        # Sign extraction may become a shift; zero testing may become an i32
+        # comparison. Both must describe the byte, including nonzero neighbors.
+        module,_=self.lower('\n'.join(case[1] for case in cases))
+        with tempfile.TemporaryDirectory() as temporary:
+            out=Path(temporary);source=out/'flags.ll';library=out/'flags.so'
+            source.write_text(module)
+            subprocess.run(['clang-18','-target','x86_64-linux-gnu','-O2','-shared','-fPIC',
+                            source,'-o',library],check=True,capture_output=True)
+            loaded=ctypes.CDLL(str(library))
+            for name,_,operation,bits,offset,flag in cases:
+                update=getattr(loaded,name)
+                update.argtypes=[ctypes.c_void_p,ctypes.c_uint8];update.restype=ctypes.c_uint8
+                integer=ctypes.c_uint32 if bits==32 else ctypes.c_uint64
+                limit=(1<<bits)-1
+                for initial in (0,limit,0x8080808080808080&limit,0x7f7f7f7f7f7f7f7f&limit,
+                                0x0123456789abcdef&limit):
+                    for mask in (0,1,0x7f,0x80,0xff):
+                        words=(integer*2)(initial,limit)
+                        byte=(initial>>(offset*8))&255
+                        changed=byte|mask if operation=='or' else byte&mask if operation=='and' else byte^mask
+                        expected=(changed>>7) if flag=='s' else int(changed==0)
+                        self.assertEqual(update(words,mask),expected,(name,initial,mask))
+                        self.assertEqual(words[0],(initial&~(255<<(offset*8)))|(changed<<(offset*8)))
+                        self.assertEqual(words[1],limit)
+        for control in (body.replace('align 8','align 1'),
+                        body.replace('load volatile i64,ptr %p','load volatile i64,ptr null'),
+                        body.replace('~{memory},',''),
+                        body.replace('lock; ',''),
+                        body.replace('{@cce}','{@ccp}')):
+            retained,_=self.lower(control)
+            self.assertIn('asm sideeffect',retained)
+            self.assertNotIn('atomicrmw',retained)
+        # The same known scalar-cell proof is used when the flag comes first.
+        global_body=body.replace('define i8 @update(ptr %p,i8 %mask)',
+                                '@word=global i64 0,align 8\ndefine i8 @update(i8 %mask)').replace('ptr %p','ptr @word')
+        lifted,_=self.lower(global_body)
+        self.assertNotIn('lock;',lifted)
+        self.assertIn('atomicrmw volatile xor',lifted)
 
     def test_indexed_gs_loads_keep_the_original_bounded_address(self):
         for bits,suffix in ((32,'l'),(64,'q')):

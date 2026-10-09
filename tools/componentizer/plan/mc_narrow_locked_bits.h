@@ -72,11 +72,13 @@ inline std::optional<IntegerWord> sourceIntegerWord(Value *memory,CallBase *call
 }
 
 inline bool liftNarrowLockedBits(CallBase *call,InlineAsm *assembly) {
-  if (!isa<CallInst>(call) || !call->getType()->isVoidTy() ||
+  if (!isa<CallInst>(call) ||
+      (!call->getType()->isVoidTy() && !call->getType()->isIntegerTy(8)) ||
       !assembly->hasSideEffects() || assembly->canThrow() ||
       assembly->getDialect()!=InlineAsm::AD_ATT || call->getNumOperandBundles()) return false;
   Value *memory=nullptr,*duplicate=nullptr,*mask=nullptr;
-  bool output=false,clobber=false,immediate=false;unsigned argument=0;
+  bool output=false,clobber=false,immediate=false,signFlag=false,zeroFlag=false;
+  unsigned argument=0;
   std::vector<BoundOperand> bound;
   for (const auto &constraint:assembly->ParseConstraints()) {
     if (constraint.isMultipleAlternative) return false;
@@ -85,6 +87,15 @@ inline bool liftNarrowLockedBits(CallBase *call,InlineAsm *assembly) {
       StringRef code=constraint.Codes.front();
       if (code=="{memory}") clobber=true;
       else if (code!="{flags}" && code!="{cc}" && code!="{dirflag}" && code!="{fpsr}") return false;
+      continue;
+    }
+    if (constraint.Type==InlineAsm::isOutput && !constraint.isIndirect &&
+        constraint.Codes.size()==1 && !signFlag && !zeroFlag &&
+        call->getType()->isIntegerTy(8)) {
+      StringRef code=constraint.Codes.front();
+      if (code!="{@ccs}" && code!="{@ccz}" && code!="{@cce}") return false;
+      signFlag=code=="{@ccs}";zeroFlag=!signFlag;
+      bound.emplace_back();
       continue;
     }
     if (argument>=call->arg_size()) return false;
@@ -116,7 +127,8 @@ inline bool liftNarrowLockedBits(CallBase *call,InlineAsm *assembly) {
     } else return false;
     bound.push_back(std::move(operand));
   }
-  if (!output || !memory || !duplicate || !mask || !clobber || argument!=call->arg_size() ||
+  if (!output || !memory || !duplicate || !mask || !clobber ||
+      (signFlag || zeroFlag)!=call->getType()->isIntegerTy(8) || argument!=call->arg_size() ||
       memory->stripPointerCasts()!=duplicate->stripPointerCasts()) return false;
   std::string text;if (!expand(assembly->getAsmString(),bound,text,true)) return false;
   SmallVector<MCInst> instructions;std::unique_ptr<MCRegisterInfo> registers;
@@ -159,7 +171,14 @@ inline bool liftNarrowLockedBits(CallBase *call,InlineAsm *assembly) {
   Value *address=builder.CreateGEP(builder.getInt8Ty(),word->base,builder.getInt64(word->offset));
   auto *barrier=InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true);
   builder.CreateCall(barrier);
-  x86_effects::emitLockedArithmetic(builder,operation,address,wide,Align(4));
-  builder.CreateCall(barrier);call->eraseFromParent();return true;
+  Value *updated=x86_effects::emitLockedArithmetic(builder,operation,address,wide,Align(4)).newValue;
+  builder.CreateCall(barrier);
+  if (signFlag || zeroFlag) {
+    // SF/ZF belong to the byte instruction, not its containing atomic word.
+    Value *result=builder.CreateTrunc(builder.CreateLShr(updated,shift),builder.getInt8Ty());
+    Value *flag=x86_effects::arithmeticFlag(builder,result,signFlag);
+    call->replaceAllUsesWith(builder.CreateZExt(flag,builder.getInt8Ty()));
+  }
+  call->eraseFromParent();return true;
 }
 } // namespace asm_lifter
