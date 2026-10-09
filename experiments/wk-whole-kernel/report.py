@@ -208,12 +208,14 @@ def compiler_cause(row, text):
 
 
 def enrich_compiler_failures(run, rows):
+    from run import message
     with RawDirectory(run/'compile') as raw:
         for row in rows:
             if row['compiled']: continue
             data = raw.read(f'{row["id"]}/{row["compiler_stage"]}.gz')
             text = row.get('compiler_message', '')
             if data is not None: text = gzip.decompress(data).decode().split('\n', 1)[-1]
+            row['compiler_message'] = message(text)
             row.pop('compiler_cause', None)
             row['compiler_cause'], row['compiler_diagnostic'] = compiler_cause(row, text)
 

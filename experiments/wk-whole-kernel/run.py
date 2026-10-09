@@ -199,7 +199,7 @@ def instruction_count(obj, function):
 def message(text):
     lines = text.splitlines()
     for line in lines:
-        if re.search(r'LLVM ERROR:|error:|BATCH_TIMEOUT|Cannot select|unsupported|too many args', line, re.I):
+        if re.search(r'(?:^|\s)(?:LLVM ERROR:|error:)|BATCH_TIMEOUT|Cannot select|unsupported|too many args', line, re.I):
             return line.strip()[:1000]
     return next((l.strip()[:1000] for l in reversed(lines) if l.strip()), '')
 

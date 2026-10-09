@@ -319,6 +319,16 @@ processed 12 insns (limit 1000000)
             self.assertEqual(normalized, 'types: '+fatal)
             self.assertEqual(diagnostic, fatal)
             self.assertEqual(owner(normalized, []), 'SC')
+            self.assertEqual(run.message(text), fatal)
+            with tempfile.TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                log = folder/'compile/1/types.gz'
+                log.parent.mkdir(parents=True)
+                log.write_bytes(gzip.compress((json.dumps(dict(rc=1))+'\n'+text).encode()))
+                saved = dict(row, id=1, compiler_message=text.splitlines()[0])
+                enrich_compiler_failures(folder, [saved])
+                self.assertEqual(saved['compiler_message'], fatal)
+                self.assertEqual(saved['compiler_cause'], normalized)
 
     def test_assembly_pool_and_opcode_owner(self):
         row = dict(compiled=False,compiler_stage='codegen')
