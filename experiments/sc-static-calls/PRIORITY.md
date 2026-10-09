@@ -1,6 +1,6 @@
 # SC call barriers, ranked against CORE.md
 
-WK 004617 graph and current CORE.md membership:
+WK 035116 graph and current CORE.md membership:
 **2,081 core image members / 21,462 image roots**.
 Each count is distinct roots reaching an unresolved owner. Sets overlap;
 these are priorities, not admissions. Indirect sites use the current C++
@@ -23,21 +23,21 @@ Static owners are actual graph edges to open bound entries.
 | `__SCK__apic_call_read` | 1,485 | 14,368 |
 
 Clocksource has five observed targets; its writer effects remain open.
-APIC read also blocks **8,828 compiled functions** in WK, a separate measure;
+APIC read also blocks **8,548 compiled functions** in WK, a separate measure;
 its unknown update destinations remain open. Core callback sets include five
 scheduling targets in `balance_callback.func` and 72 targets in
 `callback_head.func`; neither set closes yet.
 
-Raw: `results/sc-register-state-effects-20261009.tar.gz:priority/`: `summary.json`,
+Raw: `results/sc-readonly-stack-effects-20261009.tar.gz:priority/`: `summary.json`,
 `ranked-bindings.json`, `ranked-bindings.tsv`, C++ report projections,
 `projection-inputs.json`, `project.py`, `rank-calls.py`, `report.log`.
 M2's SCC tool passes **76,710** independent root membership checks;
 337 static binding owner sets come from actual WK graph edges.
-Graph: `results/wk-20261009T004617Z/functions.tsv.gz`;
-CORE membership: `results/m2-core-wk-004617-20261009.tar.gz`.
+Graph: `results/wk-20261009T035116Z/functions.tsv.gz`;
+CORE membership: `results/m2-core-wk-035116-20261009.tar.gz`.
 No new census or canonical copy.
 
-Register query effects preserve the call-owner/field/target projection and
+Read-only stack observer effects preserve the call-owner/field/target projection and
 static report; no set closes. Unknown incoming storage and remaining writer
 effects keep the core callback sets open. Comparison:
-`results/sc-register-state-effects-20261009.tar.gz:priority-projection.json`.
+`results/sc-readonly-stack-effects-20261009.tar.gz:priority-projection.json`.

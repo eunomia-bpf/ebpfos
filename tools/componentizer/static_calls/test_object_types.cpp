@@ -422,7 +422,62 @@ int main(int argc,char **argv) {
   auto *codeClear=builder.CreateMemSet(localView,builder.getInt8(0),prefixLength,Align(1));
   auto *wrappedLength=builder.CreateSelect(condition,builder.getInt64(-1),builder.getInt64(4));
   auto *wrappedClear=builder.CreateMemSet(plainBits,builder.getInt8(0),wrappedLength,Align(1));
+  // Readonly, noncapturing calls do not open a private stack writer set.
+  // Each alias argument must satisfy both properties; ordering and opaque
+  // effects elsewhere in the callee are still separate source effects.
+  builder.SetInsertPoint(&*entry->getFirstInsertionPt());
+  auto *readSafe=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"readonly_local");
+  auto *readNone=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"readnone_local");
+  auto *readCapture=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"captured_readonly_local");
+  auto *writeSafe=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"writable_nocapture_local");
+  auto *readAlias=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"mixed_alias_local");
+  auto *readBundle=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"bundled_readonly_local");
+  auto *readCode=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"readonly_code_local");
+  auto *readNative=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"readonly_native_code_local");
+  builder.SetInsertPoint(exit->getTerminator());
+  for(auto *local:{readSafe,readNone,readCapture,writeSafe,readAlias,readBundle,readNative})
+    builder.CreateStore(builder.getInt64(0),local);
+  builder.CreateStore(codeBits,readCode);
+  auto readerCall=module->getOrInsertFunction("readonly_storage_reader",
+    FunctionType::get(builder.getVoidTy(),{localWord->getType(),localWord->getType()},false));
+  auto observe=[&](Value *pointer,bool readonly,bool nocapture,bool bundle=false) {
+    SmallVector<OperandBundleDef> bundles;
+    if(bundle)bundles.emplace_back("deopt",std::vector<Value *>{pointer});
+    auto *call=builder.CreateCall(readerCall,{pointer,ConstantPointerNull::get(cast<PointerType>(pointer->getType()))},bundles);
+    if(readonly)call->addParamAttr(0,Attribute::ReadOnly);
+    if(nocapture)call->addParamAttr(0,Attribute::NoCapture);
+    return call;
+  };
+  observe(readSafe,true,true);
+  auto *noMemory=observe(readNone,false,true);noMemory->setDoesNotAccessMemory();
+  observe(readCapture,true,false);observe(writeSafe,false,true);
+  auto *aliasCall=observe(readAlias,true,true);aliasCall->setArgOperand(1,readAlias);
+  aliasCall->addParamAttr(1,Attribute::NoCapture);
+  observe(readBundle,true,true,true);observe(readCode,true,true);
+  auto nativeReader=module->getOrInsertFunction("readonly_native_storage_reader",
+    FunctionType::get(builder.getVoidTy(),{localWord->getType()},false));
+  auto *nativeFormal=cast<Function>(nativeReader.getCallee())->getArg(0);
+  recovered.sourceViews[nativeFormal].push_back({nativeFormal,0,expected,{}});
+  auto *nativeCall=builder.CreateCall(nativeReader,{readNative});
+  nativeCall->addParamAttr(0,Attribute::ReadOnly);nativeCall->addParamAttr(0,Attribute::NoCapture);
   IndirectAnalysis localEffects(recovered);
+  errs()<<"readonly_stack safe="<<localEffects.privateDataAccess(readSafe,builder.getInt64Ty())
+    <<" readnone="<<localEffects.privateDataAccess(readNone,builder.getInt64Ty())
+    <<" captured="<<localEffects.privateDataAccess(readCapture,builder.getInt64Ty())
+    <<" writable="<<localEffects.privateDataAccess(writeSafe,builder.getInt64Ty())
+    <<" alias="<<localEffects.privateDataAccess(readAlias,builder.getInt64Ty())
+    <<" bundle="<<localEffects.privateDataAccess(readBundle,builder.getInt64Ty())
+    <<" code="<<localEffects.privateDataAccess(readCode,builder.getInt64Ty())
+    <<" native="<<localEffects.privateDataAccess(readNative,builder.getInt64Ty())<<'\n';
+  if(!localEffects.privateDataAccess(readSafe,builder.getInt64Ty()) ||
+     !localEffects.privateDataAccess(readNone,builder.getInt64Ty()) ||
+     localEffects.privateDataAccess(readCapture,builder.getInt64Ty()) ||
+     localEffects.privateDataAccess(writeSafe,builder.getInt64Ty()) ||
+     localEffects.privateDataAccess(readAlias,builder.getInt64Ty()) ||
+     localEffects.privateDataAccess(readBundle,builder.getInt64Ty()) ||
+     localEffects.privateDataAccess(readCode,builder.getInt64Ty()) ||
+     localEffects.privateDataAccess(readNative,builder.getInt64Ty()))return 1;
+
   if(!localEffects.privateDataAccess(localWord,builder.getInt64Ty()) ||
      !localEffects.nonCodeSpan(localWord,8) || localEffects.nonCodeSpan(localWord,9) ||
      !localEffects.nonCodeSpan(localPart,4) || !localEffects.nonCodeSpan(localBytes,16) ||

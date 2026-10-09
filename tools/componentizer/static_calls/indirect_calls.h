@@ -777,6 +777,25 @@ struct IndirectAnalysis {
           known &= isa<DbgInfoIntrinsic>(intrinsic) ||
             intrinsic->getIntrinsicID()==Intrinsic::lifetime_start ||
             intrinsic->getIntrinsicID()==Intrinsic::lifetime_end;
+        } else if(auto *call=dyn_cast<CallBase>(user)) {
+          // An observer cannot add a writer or retain an alias of this
+          // private object. Check every actual argument occurrence; another
+          // alias argument, operand bundle or native callback view still
+          // opens the object. The call's other memory effects remain intact.
+          bool observed=false;
+          if(call->isInlineAsm() || call->hasOperandBundles() ||
+             call->getCalledOperand()==pointer)known=false;
+          for(unsigned index=0;index<call->arg_size();++index)if(call->getArgOperand(index)==pointer) {
+            observed=true;
+            known &= call->doesNotCapture(index) &&
+              (call->onlyReadsMemory() || call->onlyReadsMemory(index)) && span(pointer,0,call);
+            if(auto *callee=function(call->getCalledOperand());callee && index<callee->arg_size()) {
+              auto *formal=callee->getArg(index);
+              if(unsigned native=a.objectType(formal))known &= !containsCodeStorage(native);
+              for(auto &view:a.sourceViews[formal])known &= !containsCodeStorage(view.record);
+            }
+          }
+          known &= observed;
         } else known=false;
       }
     }
