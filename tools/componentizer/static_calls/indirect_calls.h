@@ -535,7 +535,18 @@ struct IndirectAnalysis {
     if(auto *argument=dyn_cast<Argument>(base);argument && a.closedInputs(argument->getParent()))
       return argumentSpanFields(argument,bytes,offset,use,affected);
     unsigned root=a.objectType(base);auto *native=a.btf.type(a.btf.strip(root));
-    if(offset<0 || erasedCodeObjects.count(base) || !native ||
+    if(erasedCodeObjects.count(base))return false;
+    if(!root) {
+      // The same complete, dominating native declaration used to classify
+      // data spans can retain unknown code writes on an erased address.
+      // All applicable views must fit one actual containing source record.
+      // This supplies an effect identity, never a pointer type or a target.
+      auto view=enclosingSourceView(base,use);
+      int64_t delta;
+      return view && !__builtin_sub_overflow(offset,view->second,&delta) &&
+        delta>=0 && codeSpanFields(view->first,delta,bytes,affected);
+    }
+    if(offset<0 || !native ||
        (!btf_is_struct(native) && !btf_is_union(native) && !btf_is_array(native)))return false;
     if(!codeSpanFields(root,offset,bytes,affected))return false;
     for(auto &view:a.sourceViews[base]) {

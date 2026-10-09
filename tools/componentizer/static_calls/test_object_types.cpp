@@ -1670,7 +1670,39 @@ int main(int argc,char **argv) {
   if(erasedStorageEffects.scopeUnknownWrite(erasedCrossing->getPointerOperand(),2,erasedCrossing,crossingWrite) ||
      erasedStorageEffects.scopeUnknownWrite(erasedUnknown->getPointerOperand(),4,erasedUnknown,unknownWrite) ||
      erasedStorageEffects.scopedWrites.size()!=scopesBefore || verifyModule(erasedModule,&errs()))return 1;
+  // An erased SSA address has no pointee identity. Its complete native
+  // source declaration can identify effects, including every callback view,
+  // without changing the address's type or discovering a call target.
+  erasedSource.sourceStorage.erase(erasedBytes);
+  if(erasedSource.objectType(erasedBytes))return 1;
+  auto nativeViewWrite=erasedSource.site(erasedOverlay);
+  bool scopedNativeView=erasedStorageEffects.scopeUnknownWrite(erasedBytes,4,erasedOverlay,nativeViewWrite);
+  errs()<<"erased_address_native_view_scope="<<scopedNativeView<<"\n";
+  if(!scopedNativeView || erasedSource.objectType(erasedBytes) ||
+     erasedStorageEffects.scopedWrites.back().getAsObject()->getArray("fields")->size()!=2 ||
+     erasedStorageEffects.fields.count({unsigned(erasedStorage),0}) ||
+     !erasedStorageEffects.fields.at({unsigned(erasedNative),0}).unknown.count("unresolved_field_write"))return 1;
+  auto nativeViewScopes=erasedStorageEffects.scopedWrites.size();
+  erasedSource.sourceViews[erasedBytes].push_back({erasedBytes,0,unsigned(erasedNative),{erasedHalf}});
+  auto nestedNativeWrite=erasedSource.site(erasedOverlay);
+  if(!erasedStorageEffects.scopeUnknownWrite(erasedBytes,4,erasedOverlay,nestedNativeWrite))return 1;
+  int unrelatedNativeView=btf__add_struct(erasedSource.btf.data,"unrelated_native_view",8);
+  if(unrelatedNativeView<0 || btf__add_field(erasedSource.btf.data,"run",erasedCallback,0,0)<0)return 2;
+  erasedSource.sourceViews[erasedBytes].push_back({erasedBytes,0,unsigned(unrelatedNativeView),{erasedHalf}});
+  auto conflictingNativeWrite=erasedSource.site(erasedOverlay);
+  if(erasedStorageEffects.scopeUnknownWrite(erasedBytes,4,erasedOverlay,conflictingNativeWrite))return 1;
+  erasedSource.sourceViews[erasedBytes]={{erasedBytes,0,unsigned(erasedParent),{erasedOverlay}}};
+  auto undominatedNativeWrite=erasedSource.site(erasedHalf);
+  if(erasedStorageEffects.scopeUnknownWrite(erasedBytes,4,erasedHalf,undominatedNativeWrite))return 1;
+  erasedSource.sourceViews[erasedBytes]={{erasedBytes,-7,unsigned(erasedParent),{erasedHalf}}};
+  auto overrunNativeWrite=erasedSource.site(erasedOverlay);
+  if(erasedStorageEffects.scopeUnknownWrite(erasedBytes,4,erasedOverlay,overrunNativeWrite))return 1;
+  erasedSource.sourceViews.erase(erasedBytes);
+  auto missingNativeWrite=erasedSource.site(erasedOverlay);
+  if(erasedStorageEffects.scopeUnknownWrite(erasedBytes,4,erasedOverlay,missingNativeWrite) ||
+     erasedStorageEffects.scopedWrites.size()!=nativeViewScopes+1)return 1;
   if(verifyModule(*module,&errs()))return 1;
+  outs()<<"Erased addresses retain unknown effects on complete dominating native views; containing callback overlays preserved, conflicting/missing/non-dominating views and overruns refused: pass\n";
   outs()<<"Unknown code bits retain their bounded native storage field without a guessed prototype or binding; callback overlays preserved, overruns and unknown addresses refused: pass\n";
   outs()<<"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass\n";
   outs()<<"Closed private pointer inputs preserve every actual native parent's callback overlays and formal declarations; unknown/cyclic/external inputs remain open: pass\n";

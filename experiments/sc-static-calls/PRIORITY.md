@@ -37,8 +37,9 @@ Graph: `results/wk-20261009T035116Z/functions.tsv.gz`;
 CORE membership: `results/m2-core-wk-035116-20261009.tar.gz`.
 No new census or canonical copy.
 
-Bounded writes to erased code storage preserve the call-owner/field/target
-projection and static report; this ranking is unchanged. The rule scopes
-72 unknown writer effects (three CORE sites) without granting a callable
-prototype. Remaining writers keep the leading bindings open. Comparison:
-`results/sc-address-transport-20261009.tar.gz:priority-projection.json`.
+Complete native views on erased addresses preserve known call targets,
+prototypes and dispatches; this ranking is unchanged. The rule scopes 242
+writer effects (206 CORE sites) and records 23 additional opaque call effects.
+Four newly observed native callback fields have unknown producers and no
+call/dispatch sites. Remaining writers keep the leading bindings open.
+Comparison: `results/sc-native-view-effects-20261009.tar.gz:priority-projection.json`.
