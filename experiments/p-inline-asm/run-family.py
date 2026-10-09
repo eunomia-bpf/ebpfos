@@ -28,7 +28,7 @@ parser.add_argument('--xadd-descriptor',action='store_true',help='XADD family: o
 parser.add_argument('--bit-descriptor',action='store_true',help='LOCK BTS/BTR64 family: omit source alignment facts and check signed bit-string addressing with existing recipes')
 parser.add_argument('--exchange-descriptor',action='store_true',help='XCHG family: omit helper alignment facts and check rejection of actually misaligned words')
 parser.add_argument('--late-memory',action='store_true',help='retry MC memory rules after the normal optimizer')
-parser.add_argument('--following-alignment',action='store_true',help='exchange family: require the following source access to prove argument alignment')
+parser.add_argument('--following-alignment',action='store_true',help='exchange or narrow-bits family: use following source accesses for alignment/span facts')
 parser.add_argument('--family',choices=('local-bits','locked-addsub','locked-incdec','locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
 args=parser.parse_args()
 admission_btf=args.admission_kernel_build.resolve()/'vmlinux' if args.admission_kernel_build else args.canonical/'vmlinux.btf'
@@ -112,8 +112,8 @@ try:
         defines+=['-DEXCHANGE_DESCRIPTOR_DRIVER']
     if args.late_memory:defines+=['-DLATE_MEMORY_DRIVER']
     if args.following_alignment:
-        if args.family!='memory-exchange':raise ValueError('--following-alignment requires memory-exchange')
-        defines+=['-DFOLLOWING_ALIGNMENT_DRIVER']
+        if args.family not in ('memory-exchange','narrow-bits'):raise ValueError('--following-alignment requires memory-exchange or narrow-bits')
+        defines+=['-DNARROW_FOLLOWING_DRIVER' if args.family=='narrow-bits' else '-DFOLLOWING_ALIGNMENT_DRIVER']
     command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',*defines,'-emit-llvm','-c',source,'-o',build/'driver.bc'])
     native_objects=[]
     if args.family in ('sha256','avx2','indexed-frames','calls','machine-queries','fences','cache'):

@@ -900,11 +900,14 @@ ret i{bits} %before
                                     body.replace(access,access.replace('ptr %p','ptr %other')),
                                     body.replace(access,access.replace(f'align {bits//8}','align 1')),
                                     body.replace(f'i64 {offset}',f'i64 {bits//8}'),
-                                    body.replace(f'i64 {offset}','i64 -1'),
-                                    body.replace(access+'\n','').replace(assembly,assembly+'\n'+access)):
+                                    body.replace(f'i64 {offset}','i64 -1')):
                         retained,_=self.lower(control.replace(f'ret i{bits} %before',f'ret i{bits} 0'))
                         self.assertIn('lock;',retained)
                         self.assertNotIn('atomicrmw',retained)
+                    following=body.replace(access+'\n','').replace(assembly,assembly+'\n'+access)
+                    lifted,_=self.lower(following)
+                    self.assertNotIn('lock;',lifted)
+                    self.assertIn('atomicrmw volatile',lifted)
         # The aligned scalar store supplies the same complete source region.
         stored=body.replace(access,f'store volatile i{bits} 0,ptr %p,align {bits//8}').replace(f'ret i{bits} %before',f'ret i{bits} 0')
         lifted,_=self.lower(stored)
@@ -1162,6 +1165,37 @@ ret {result}{' %flag' if flag else ''}
                     retained,_=self.lower(control)
                     self.assertIn('asm sideeffect',retained)
                     self.assertNotIn('atomicrmw',retained)
+
+    def test_locked_byte_masks_reuse_guaranteed_following_reads(self):
+        for operation in ('or','and','xor'):
+            body=f'''define void @update(ptr %p,ptr %other,i8 %mask,i1 %choice) {{
+%byte=getelementptr inbounds i8,ptr %p,i64 6
+call void asm sideeffect "lock; {operation}b $1,$0", "=*m,q,*m,~{{flags}}"(ptr elementtype(i8) %byte,i8 %mask,ptr elementtype(i8) %byte)
+br i1 %choice,label %left,label %right
+left:
+%a=load volatile i64,ptr %p,align 8
+ret void
+right:
+%address=getelementptr inbounds i8,ptr %p,i64 4
+%b=load volatile i32,ptr %address,align 4
+ret void
+}}'''
+            lifted,_=self.lower(body)
+            self.assertNotIn('lock;',lifted)
+            self.assertIn('atomicrmw volatile '+operation,lifted)
+            self.assertIn('seq_cst, align 4',lifted)
+            for control in (body.replace('%b=load volatile i32,ptr %address,align 4',''),
+                            body.replace('ptr %address,align 4','ptr %other,align 4'),
+                            body.replace('i64 6','i64 8'),
+                            body.replace('align 4','align 1'),
+                            body.replace('right:\n','right:\nstore i64 0,ptr %p,align 8\n'),
+                            body.replace('right:\n','right:\ncall void @stop()\n')+'\ndeclare void @stop()',
+                            body.replace('right:\n','right:\nbr label %right\ndead:\n'),
+                            body.replace('right:\n','right:\nret void\ndead:\n'),
+                            body.replace('asm sideeffect','asm sideeffect unwind')):
+                retained,_=self.lower(control)
+                self.assertIn('lock;',retained)
+                self.assertNotIn('atomicrmw',retained)
 
     def test_indexed_gs_loads_keep_the_original_bounded_address(self):
         for bits,suffix in ((32,'l'),(64,'q')):

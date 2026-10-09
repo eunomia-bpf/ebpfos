@@ -440,6 +440,44 @@ static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *address,
   return x86_effects::cpuStorageAddress(builder, address, bits, access);
 }
 
+// All continuations must reach an observed source access before an exit,
+// throwing/non-returning operation or unchecked cycle. Postdominance alone
+// would also accept a path which loops forever without making the access.
+static bool guaranteedFollowingAccess(CallBase *site,
+    const SmallPtrSetImpl<Instruction *> &accesses, bool unchangedMemory=false) {
+  auto *assembly = dyn_cast<InlineAsm>(site->getCalledOperand());
+  if (site->doesNotReturn() || (assembly && assembly->canThrow())) return false;
+  DenseMap<BasicBlock *, unsigned> state;
+  std::function<bool(Instruction *)> reachesAccess;
+  std::function<bool(BasicBlock *)> visit = [&](BasicBlock *block) {
+    auto found = state.find(block);
+    if (found != state.end()) return found->second == 2;
+    state[block] = 1;
+    bool result = reachesAccess(&block->front());
+    state[block] = result ? 2 : 3;
+    return result;
+  };
+  reachesAccess = [&](Instruction *first) {
+    for (Instruction *next = first; next; next = next->getNextNode()) {
+      if (accesses.contains(next)) return true;
+      // A later read cannot establish initialized neighboring bytes if an
+      // intervening write might have supplied their contents.
+      if (unchangedMemory && next->mayWriteToMemory()) {
+        auto *call = dyn_cast<CallBase>(next);
+        if (!call || !call->onlyAccessesInaccessibleMemory()) return false;
+      }
+      if (isa<BranchInst>(next) || isa<SwitchInst>(next)) {
+        for (BasicBlock *successor : successors(next->getParent()))
+          if (!visit(successor)) return false;
+        return true;
+      }
+      if (!isGuaranteedToTransferExecutionToSuccessor(next)) return false;
+    }
+    return false;
+  };
+  return reachesAccess(site->getNextNode());
+}
+
 // An executed LLVM memory access already requires its declared alignment.
 // Transfer it only between proved offsets of the identical SSA base;
 // this adds no contract to the function's callers or to another control path.
@@ -564,34 +602,7 @@ static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
   BasicBlock *block = site->getParent();
   if (dominators.isReachableFromEntry(block) && !unchecked.contains(block))
     return Align(required);
-  if (!site->doesNotReturn() && (!assembly || !assembly->canThrow())) {
-    // Every possible continuation must execute a matching aligned access
-    // before it can exit, stop, throw or traverse an unchecked cycle. The
-    // source address stays the same SSA value; no condition is invented.
-    DenseMap<BasicBlock *, unsigned> state;
-    std::function<bool(Instruction *)> reachesAccess;
-    std::function<bool(BasicBlock *)> visit = [&](BasicBlock *block) {
-      auto found = state.find(block);
-      if (found != state.end()) return found->second == 2;
-      state[block] = 1;
-      bool result = reachesAccess(&block->front());
-      state[block] = result ? 2 : 3;
-      return result;
-    };
-    reachesAccess = [&](Instruction *first) {
-      for (Instruction *next = first; next; next = next->getNextNode()) {
-        if (establishesAlignment.contains(next)) return true;
-        if (isa<BranchInst>(next) || isa<SwitchInst>(next)) {
-          for (BasicBlock *successor : successors(next->getParent()))
-            if (!visit(successor)) return false;
-          return true;
-        }
-        if (!isGuaranteedToTransferExecutionToSuccessor(next)) return false;
-      }
-      return false;
-    };
-    if (reachesAccess(site->getNextNode())) return Align(required);
-  }
+  if (guaranteedFollowingAccess(site, establishesAlignment)) return Align(required);
   return known;
 }
 

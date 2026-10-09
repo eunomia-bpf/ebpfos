@@ -36,9 +36,10 @@ inline std::optional<IntegerCell> initializedIntegerCell(Type *type,
   return {};
 }
 
-// A dominating full-width scalar access already requires the whole region
-// and its alignment. Reuse that source fact only at constant offsets of the
-// identical SSA base. The verifier still checks the original access and the
+// A dominating full-width scalar access, or a full-width read guaranteed on
+// every continuation before any write, already requires the initialized
+// region and its alignment. Reuse that source fact only at constant offsets
+// of the identical SSA base. The verifier still checks the original access and the
 // atomic word; no pointer contract or object extent is added.
 inline std::optional<IntegerWord> sourceIntegerWord(Value *memory,CallBase *call) {
   const auto &layout=call->getModule()->getDataLayout();
@@ -49,6 +50,8 @@ inline std::optional<IntegerWord> sourceIntegerWord(Value *memory,CallBase *call
   // integer load through a cast must not bypass a pointer-valued template.
   if (isa<GlobalVariable>(getUnderlyingObject(base))) return {};
   DominatorTree dominators(*call->getFunction());
+  std::map<uint64_t, SmallPtrSet<Instruction *, 8>> followingReads;
+  std::map<uint64_t, unsigned> shifts;
   for (auto &instruction:instructions(*call->getFunction())) {
     Value *address=nullptr;Type *type=nullptr;Align alignment(1);
     if (auto *load=dyn_cast<LoadInst>(&instruction)) {
@@ -58,7 +61,7 @@ inline std::optional<IntegerWord> sourceIntegerWord(Value *memory,CallBase *call
     }
     if (!address || address->getType()->getPointerAddressSpace() ||
         (!type->isIntegerTy(32) && !type->isIntegerTy(64)) ||
-        !dominators.dominates(&instruction,call)) continue;
+        (!dominators.dominates(&instruction,call) && !isa<LoadInst>(instruction))) continue;
     APInt accessOffset(64,0);
     if (address->stripAndAccumulateConstantOffsets(layout,accessOffset,false)!=base) continue;
     APInt difference=byteOffset-accessOffset;
@@ -66,8 +69,15 @@ inline std::optional<IntegerWord> sourceIntegerWord(Value *memory,CallBase *call
     if (difference.isNegative() || difference.uge(bytes)) continue;
     uint64_t offset=difference.getZExtValue()/4*4;
     if (commonAlignment(alignment,offset)<Align(4)) continue;
-    return IntegerWord{address,offset,unsigned(difference.getZExtValue()%4*8)};
+    uint64_t start=(accessOffset+APInt(64,offset)).getZExtValue();
+    unsigned shift=unsigned(difference.getZExtValue()%4*8);
+    if (dominators.dominates(&instruction,call)) return IntegerWord{base,start,shift};
+    followingReads[start].insert(&instruction);
+    shifts[start]=shift;
   }
+  for (const auto &entry:followingReads)
+    if (guaranteedFollowingAccess(call,entry.second,true))
+      return IntegerWord{base,entry.first,shifts.at(entry.first)};
   return {};
 }
 

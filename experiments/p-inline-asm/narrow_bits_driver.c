@@ -8,12 +8,19 @@ struct answer {int result;unsigned untouched;unsigned long values[4];};
 struct answer closure_answer SEC(".bss.answer");
 static struct {unsigned long before;unsigned words32[2];unsigned long middle,words64[2],after;}
  state SEC(".data.words")={0xa53c7812fedcba09UL,{0,0},0x0123456789abcdefUL,{0,0},0xdeadbeef01234567UL};
+#ifdef NARROW_FOLLOWING_DRIVER
+#define READ_AFTER(pointer) ((void)*(volatile __typeof__(*(pointer)) *)(pointer))
+#define READ_BEFORE(pointer) ((void)0)
+#else
+#define READ_AFTER(pointer) ((void)0)
+#define READ_BEFORE(pointer) ((void)*(volatile __typeof__(*(pointer)) *)(pointer))
+#endif
 #define CHANGE(pointer,offset,constraint) do { \
  unsigned char *byte=(unsigned char *)(pointer)+offset; \
  _Bool sign_or,zero_and,sign_xor; \
- asm volatile("lock orb %b2,%1" : "=@ccs"(sign_or),"+m"(*byte) : constraint((unsigned long)mask) : "memory"); \
- asm volatile("lock andb %b2,%0" : "+m"(*byte),"=@ccz"(zero_and) : constraint((unsigned long)keep)); \
- asm volatile("lock; xorb %b2,%1" : "=@ccs"(sign_xor),"+m"(*byte) : constraint((unsigned long)flip)); \
+ asm volatile("lock orb %b2,%1" : "=@ccs"(sign_or),"+m"(*byte) : constraint((unsigned long)mask) : "memory"); READ_AFTER(pointer); \
+ asm volatile("lock andb %b2,%0" : "+m"(*byte),"=@ccz"(zero_and) : constraint((unsigned long)keep)); READ_AFTER(pointer); \
+ asm volatile("lock; xorb %b2,%1" : "=@ccs"(sign_xor),"+m"(*byte) : constraint((unsigned long)flip)); READ_AFTER(pointer); \
  flags=sign_or|((unsigned)zero_and<<1)|((unsigned)sign_xor<<2); \
 } while(0)
 #define LOW_BYTES(pointer,constraint) \
@@ -26,7 +33,7 @@ static struct {unsigned long before;unsigned words32[2];unsigned long middle,wor
 // carries no added alignment/extent contract; the byte lifter reuses this
 // dominating scalar access, then the stock verifier checks both accesses.
 __attribute__((noinline)) static unsigned update32(unsigned *pointer,unsigned seed) {
- (void)*(volatile unsigned *)pointer;
+ READ_BEFORE(pointer);
  unsigned flags=0;
  unsigned char mask=(unsigned char)(seed*11U^(seed>>3));
  unsigned char keep=(unsigned char)~(seed*7U),flip=(unsigned char)(seed*3U+1);
@@ -37,7 +44,7 @@ __attribute__((noinline)) static unsigned update32(unsigned *pointer,unsigned se
  return flags;
 }
 __attribute__((noinline)) static unsigned update64(unsigned long *pointer,unsigned seed) {
- (void)*(volatile unsigned long *)pointer;
+ READ_BEFORE(pointer);
  unsigned flags=0;
  unsigned char mask=(unsigned char)(seed*11U^(seed>>3));
  unsigned char keep=(unsigned char)~(seed*7U),flip=(unsigned char)(seed*3U+1);
