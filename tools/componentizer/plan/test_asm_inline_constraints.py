@@ -273,6 +273,56 @@ ret void
         self.assertIn('lock;',retained)
         self.assertNotIn('atomicrmw',retained)
 
+    def test_late_memory_lowering_reuses_optimized_register_addresses(self):
+        for bits,suffix in ((32,'l'),(64,'q')):
+            for operation in ('inc','dec','add','sub'):
+                for flag in ('s','z'):
+                    operand='$2,$0' if operation in ('add','sub') else '$0'
+                    constraints='=*m,={@cc'+flag+'},'+('r,' if operation in ('add','sub') else '')+'*m,~{memory},~{flags}'
+                    arguments=f'ptr elementtype(i{bits}) %p,'+(f'i{bits} %delta,' if operation in ('add','sub') else '')+f'ptr elementtype(i{bits}) %p'
+                    body=f'''@words=global [2 x i{bits}] zeroinitializer,align {bits//8}
+define i8 @late(i64 %input,i{bits} %delta) {{
+%index=and i64 %input,1
+%p=call ptr asm "leaq ($1,$2,{bits//8}),$0", "=r,r,r,~{{flags}}"(ptr @words,i64 %index)
+%flag=call i8 asm sideeffect "lock; {operation}{suffix} {operand}", "{constraints}"({arguments})
+ret i8 %flag
+}}'''
+                    early,_=self.lower(body)
+                    self.assertIn('lock;',early)
+                    late,_=self.lower(body,passes='p-x86-lower,default<O2>,p-x86-memory-lower,verify')
+                    self.assertNotIn('lock;',late)
+                    self.assertIn('atomicrmw volatile',late)
+                    self.assertNotIn('load volatile',late)
+                    for control in (body.replace(f'align {bits//8}','align 1'),
+                                    body.replace('~{memory},',''),
+                                    body.replace(f'{operation}{suffix} {operand}',f'{operation}{suffix} {operand}; .byte 0x90')):
+                        retained,_=self.lower(control,passes='p-x86-lower,default<O2>,p-x86-memory-lower,verify')
+                        self.assertIn('lock;',retained)
+                        self.assertNotIn('atomicrmw',retained)
+        # Each visit applies the same private-word bounds, not the old split.
+        body='''define i64 @private(i64 %input,i64 %initial) {
+%p=alloca i64,align 8
+store i64 %initial,ptr %p,align 8
+%source=or i64 %input,128
+%index=call i64 asm "bsfq $1,$0", "=r,r,~{flags}"(i64 %source)
+call void asm sideeffect "btsq $1,$0", "*m,r,~{memory},~{flags}"(ptr elementtype(i64) %p,i64 %index)
+%out=load i64,ptr %p,align 8
+ret i64 %out
+}'''
+        early,_=self.lower(body)
+        self.assertIn('btsq',early)
+        late,_=self.lower(body,passes='p-x86-lower,default<O2>,p-x86-memory-lower,verify')
+        self.assertNotIn('btsq',late)
+        self.assertIn('load volatile',late)
+        retained,_=self.lower(body.replace('i64 %index)','i64 %input)'),
+                              passes='p-x86-lower,default<O2>,p-x86-memory-lower,verify')
+        self.assertIn('btsq',retained)
+        self.assertNotIn('load volatile',retained)
+        repeated,_=self.lower(body,passes='p-x86-lower,default<O2>,p-x86-memory-lower,p-x86-memory-lower,verify')
+        stable=lambda text:[line for line in text.splitlines() if not
+                            (line.startswith('; ModuleID') or line.startswith('source_filename'))]
+        self.assertEqual(stable(late),stable(repeated))
+
     def test_private_bit_updates_return_carry_within_the_same_allocation(self):
         declarations='@published=global ptr null\ndeclare void @escape(ptr)\n'
         cases=[]
@@ -1008,7 +1058,7 @@ ret i64 %answer
             self.assertIn('call i64 @llvm.read_register',retained)
             self.assertIn('call void @llvm.write_register',retained)
 
-    def lower(self,body,features=None,legacy_table=""):
+    def lower(self,body,features=None,legacy_table="",passes="p-x86-lower,default<O2>,verify"):
         with tempfile.TemporaryDirectory() as temporary:
             out=Path(temporary);source=out/'input.ll';result=out/'output.ll'
             source.write_text('target triple = "x86_64-pc-linux-gnu"\n'+body)
@@ -1018,7 +1068,7 @@ ret i64 %answer
                 feature_file=out/'features.tsv'
                 feature_file.write_text(''.join(f'{bit}\t{value}\n' for bit,value in features.items()))
                 env['EBPFOS_ASM_FILES_FEATURES']=str(feature_file)
-            subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),'-passes=p-x86-lower,default<O2>,verify',
+            subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),'-passes='+passes,
                 '-S',source,'-o',result],env=env,check=True,capture_output=True)
             return result.read_text(),out
     def test_locked_bit_updates_use_the_atomic_old_word(self):

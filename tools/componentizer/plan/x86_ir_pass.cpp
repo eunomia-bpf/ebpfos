@@ -67,6 +67,34 @@ struct EmitKoperationData : PassInfoMixin<EmitKoperationData> {
   }
 };
 
+// The first MC pass may leave a memory instruction whose address is the
+// result of a lifted register calculation. After normal optimization has
+// inlined that calculation, retry the same opcode rules and proofs. This
+// pass emits direct IR memory effects; it creates no computational helpers.
+struct LowerMemory : PassInfoMixin<LowerMemory> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    SmallVector<CallBase *> sites;
+    for (Function &function : module)
+      for (Instruction &instruction : instructions(function))
+        if (auto *call = dyn_cast<CallBase>(&instruction))
+          if (isa<InlineAsm>(call->getCalledOperand()) &&
+              !ebpfos::koperationFunction(*call)) sites.push_back(call);
+    unsigned changed = 0;
+    SmallPtrSet<const Instruction *, 32> privateBitAccesses;
+    for (CallBase *call : sites) {
+      auto *assembly = cast<InlineAsm>(call->getCalledOperand());
+      if (asm_lifter::liftNarrowLockedBits(call, assembly) ||
+          asm_lifter::liftLockedMemoryBitUpdate(call, assembly) ||
+          asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
+          asm_lifter::liftCmpxchg(call, assembly) ||
+          asm_lifter::liftXadd(call, assembly) ||
+          asm_lifter::liftMemoryRmw(call, assembly)) ++changed;
+    }
+    errs() << "P_X86_MEMORY_LOWER changed=" << changed << '\n';
+    return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
+
 static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchInvlpgKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchRdseed64Koperation(CallBase *call, InlineAsm *assembly);
@@ -1469,6 +1497,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                 if (name == "p-x86-bug-flags") { MPM.addPass(BugFlags()); return true; }
                 if (name == "p-x86-closure") { MPM.addPass(Closure()); return true; }
                 if (name == "p-x86-lower") { MPM.addPass(Lower()); return true; }
+                if (name == "p-x86-memory-lower") { MPM.addPass(LowerMemory()); return true; }
                 if (name == "p-x86-coalesce-line-locations") { MPM.addPass(CoalesceLineLocations()); return true; }
                 return false;
               }); }};
