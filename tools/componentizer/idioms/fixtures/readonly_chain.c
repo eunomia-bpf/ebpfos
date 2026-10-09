@@ -69,7 +69,7 @@ __attribute__((noinline)) word v_read_index_forward(const struct index_item *p,w
 }
 #endif
 
-#ifdef INCOMING_READ_RESULT_CONTROL
+#if defined(INCOMING_READ_RESULT_CONTROL) || defined(SCALAR_RETURNED_VIEW_CONTROL)
 __attribute__((noinline)) const struct node *v_read_incoming_view(const struct node *p,word selector)
 {
     if (!p) return (void *)0;
@@ -83,6 +83,20 @@ __attribute__((noinline)) const unsigned char *v_read_member_view(const struct n
 __attribute__((noinline)) word v_read_result_byte(const unsigned char *p)
 {
     return p ? *p : 0x13579UL;
+}
+#endif
+
+
+#ifdef SCALAR_RETURNED_VIEW_CONTROL
+__attribute__((noinline)) word v_read_view_consumer(const struct node *p,word selector)
+{
+    const struct node *view=v_read_incoming_view(p,selector);
+    const unsigned char *byte=v_read_member_view(view,selector >> 4);
+    return (view ? view->value : 0x2468UL) ^ v_read_result_byte(byte);
+}
+__attribute__((noinline)) word v_read_view_forward(const struct node *p,word selector)
+{
+    return v_read_view_consumer(p,selector) + (p ? p->value : 0x13579UL);
 }
 #endif
 
@@ -250,6 +264,12 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     input[3]=v_read_index_forward(p,input[0],input[3],input[4],input[5],base_bits);
     input[4]=p ? indexed[start-offset].value : 0;
     input[5]=p ? start-offset : 0;
+#elif defined(SCALAR_RETURNED_VIEW_CONTROL)
+    const struct node *p=input[0] & 8 ? (void *)0 : &head;
+    input[2]=v_read_view_consumer(p,input[3]);
+    input[3]=v_read_view_forward(p,input[4]);
+    input[4]=head.value;
+    input[5]=tail.value;
 #elif defined(INCOMING_READ_RESULT_CONTROL)
     const struct node *view=v_read_incoming_view(input[0] & 8 ? (void *)0 : &head,input[3]);
     const unsigned char *byte=v_read_member_view(view,input[4]);

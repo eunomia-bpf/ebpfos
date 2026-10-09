@@ -369,12 +369,38 @@ __attribute__((noinline)) const struct node *identity(const struct node *p) {
     return p && *(const volatile word *)&p->value == ~(word)0 ? 0 : p;
 }
 const struct node *incoming(const struct node *p,word n) { return p && (p->value & n) ? p : 0; }
-const unsigned char *member(const struct node *p,word n) {
+__attribute__((noinline)) const unsigned char *member(const struct node *p,word n) {
     return p && p->value != ~n ? (const unsigned char *)&p->value+(n&7) : 0;
 }
 const struct node *mixed(const struct node *p,word n) { return !p || (p->value & n) ? p : p->next; }
 const struct node *forwarded(const struct node *p,word n) {
     const struct node *q=identity(p);return q && (q->value & n) ? q : 0;
+}
+__attribute__((noinline)) word view_consumer(const struct node *p,word n) {
+    const struct node *q=identity(p);return q ? q->value ^ n : n;
+}
+word view_scalar_forward(const struct node *p,word n) { return view_consumer(p,n) + n; }
+__attribute__((noinline)) word view_scalar_bits(const struct node *p) { return (word)identity(p); }
+word view_scalar_decode(const struct node *p) {
+    const struct node *q=(const struct node *)view_scalar_bits(p);return q ? q->value : 0;
+}
+word view_scalar_decode_write(const struct node *p,word n) {
+    struct node *q=(struct node *)view_scalar_bits(p);q->value=n;return n;
+}
+word view_scalar_member(const struct node *p,word n) {
+    const unsigned char *q=member(p,n);return q ? *q : n;
+}
+word view_scalar_write(const struct node *p,word n) {
+    struct node *q=(struct node *)identity(p);q->value=n;return n;
+}
+word view_scalar_escape(const struct node *p,word n) {
+    saved_result=identity(p);return n;
+}
+word view_scalar_unknown(const struct node *p,word n) {
+    const struct node *q=unknown_result(p);return q ? q->value : n;
+}
+word view_scalar_atomic(const struct node *p,word n) {
+    const struct node *q=identity(p);return __atomic_load_n(&q->value,__ATOMIC_RELAXED) ^ n;
 }
 const struct node *loaded(const struct node *p) { return p->next; }
 const struct node *hidden_write(const struct node *p,word n) {
@@ -403,9 +429,11 @@ word indexed_loaded(const struct node *p,word n) {
     returned_prepared=a.out/'returned-prepared'
     run('returned-prepare',[a.units.resolve(),'--prepare','--input',returned_bc,'--out',returned_prepared])
     returned_text=run('returned-described',['llvm-dis-18',returned_prepared/'linked.bc','-o','-'])
-    returning=('identity_only','identity','incoming','member','mixed','forwarded','short_roundtrip')
+    returning=('identity_only','identity','incoming','member','mixed','forwarded','short_roundtrip',
+               'view_consumer','view_scalar_forward','view_scalar_member','view_scalar_bits','view_scalar_decode')
     excluded=('loaded','hidden_write','writer','atomic_reader','escaped','unknown_reader',
-              'tagged_result','tagged_input')
+              'tagged_result','tagged_input','view_scalar_write','view_scalar_escape',
+              'view_scalar_unknown','view_scalar_atomic','view_scalar_decode_write')
     for name in (*returning,*excluded):
         prototype=next(l for l in returned_text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
         assert ('"ebpfos.address.value"="read-result"' in prototype)==(name in returning),name
@@ -475,7 +503,8 @@ word indexed_loaded(const struct node *p,word n) {
     extracted=a.out/'returned-extracted'
     run('returned-extract',[a.units.resolve(),'--input',a.out/'returned-promised-prepared/linked.bc','--out',extracted])
     rows=list(csv.DictReader((extracted/'functions-0.tsv').open(),delimiter='\t'))
-    for name in ('identity','forwarded','indexed_read','indexed_forward'):
+    for name in ('identity','forwarded','indexed_read','indexed_forward',
+                 'view_consumer','view_scalar_forward','view_scalar_member'):
         row=next(row for row in rows if row['function']==name)
         lowered=a.out/('returned-extracted-'+name+'.bc')
         run('returned-extracted-'+name+'-lower',[*opt,extracted/(row['id']+'.bc'),'-o',lowered])
@@ -500,6 +529,7 @@ word indexed_loaded(const struct node *p,word n) {
                'unused_call_preserves_operand_effects': True,
                'returned_view_profiles':len(returning),'excluded_returned_view_profiles':len(excluded),
                'returned_call_results_checked_for_writes':True,
+               'scalar_return_callers_close_returned_view_uses':True,
                'explicit_narrow_address_roundtrip_excluded':True,
                'pointer_promises_do_not_change_prepared_result_interface':True,
                'returned_views_lower_in_either_module_order_and_after_extraction':True,

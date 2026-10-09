@@ -161,6 +161,11 @@ inline bool readAddressArgument(llvm::Argument &argument,
       if (returnedAddress && call->getType()->isPointerTy()) {
         if (!addressRepresentationResult(*callee)) return false;
         pending.push_back(call);
+      } else if (returnedAddress && call->getType()->isIntegerTy(64) &&
+                 integerAddressUse(*call)) {
+        // Scalar wrappers can return address bits. Reconstructed uses still
+        // belong to this graph; a wrapper must not conceal a write or escape.
+        pending.push_back(call);
       }
       if (callee->isDeclaration()) {
         auto contract=callee->getAttributes().getParamAttr(index,"ebpfos.read.graph");
@@ -244,21 +249,21 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     unsigned pointers = 0;
     for (Argument &argument : old->args()) pointers += argument.getType()->isPointerTy();
     bool wide = old->arg_size() > 5 && pointers > 4;
-    bool addressResult = addressRepresentationResult(*old);
     // Closed exchange inputs and user-address copies need caller-owned
-    // words even when the original register ABI fits, including read views
-    // returned through the stock global scalar result ABI.
+    // words even when the original register ABI fits. A scalar-return caller
+    // can consume a callee's returned input view too; close both the formal
+    // and call-result uses before selecting this representation interface.
     bool representations = llvm::any_of(old->args(), [&](Argument &argument) {
       auto descriptor=old->getAttributes().getParamAttr(argument.getArgNo(), "ebpfos.address.value");
       SmallPtrSet<LoadInst *,32> reads;bool returned=false;
-      bool returnedRead=addressResult && !old->isDeclaration() &&
+      bool returnedRead=!old->isDeclaration() &&
           argument.getType()->isPointerTy() &&
           readAddressArgument(argument,reads,nullptr,nullptr,&returned) && returned;
       return argument.getType()->isPointerTy() &&
           (returnedRead || indexedReaders.contains(&argument) || exchangeAddressArgument(argument) || userAddressArgument(argument) || (old->isDeclaration() &&
            descriptor.isStringAttribute() && (descriptor.getValueAsString()=="exchange" || descriptor.getValueAsString()=="user" ||
                descriptor.getValueAsString()=="read" ||
-               (addressResult && descriptor.getValueAsString()=="read-result"))));
+               descriptor.getValueAsString()=="read-result")));
     });
     if (!wide && !representations) continue;
     auto *scope = old->getSubprogram();
@@ -293,11 +298,11 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       SmallPtrSet<LoadInst *, 32> argumentReads;
       bool returned=false;
       bool read = !old->isDeclaration() && readAddressArgument(argument, argumentReads);
-      bool returnedRead = addressResult && !old->isDeclaration() &&
+      bool returnedRead = !old->isDeclaration() &&
           readAddressArgument(argument,argumentReads,nullptr,nullptr,&returned) && returned;
       bool indexedRead=indexedReaders.contains(&argument);
       read |= returnedRead || indexedRead;
-      bool returnedDescriptor = addressResult && descriptor.isStringAttribute() &&
+      bool returnedDescriptor = descriptor.isStringAttribute() &&
           descriptor.getValueAsString() == "read-result";
       bool readDescriptor = returnedDescriptor ||
           (descriptor.isStringAttribute() && descriptor.getValueAsString() == "read");
