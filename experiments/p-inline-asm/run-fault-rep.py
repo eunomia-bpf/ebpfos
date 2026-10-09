@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--family',choices=('rep','store','stream','rdmsr'),default='rep')
+    parser.add_argument('--family',choices=('rep','store','stream','rdmsr','wrmsr'),default='rep')
     for name in ('kernel-build','admission-build','native-image','plugin','bindings','lifter','build','out'):
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--compile-only',action='store_true',help='prepare only this family test object')
@@ -24,6 +24,8 @@ def main():
                               for k,v in vars(parser.parse_args()).items()})
     args.build.mkdir(parents=True,exist_ok=True);args.out.mkdir(parents=True,exist_ok=True)
     rdmsr=args.family=='rdmsr'
+    wrmsr=args.family=='wrmsr'
+    msr=rdmsr or wrmsr
     store=args.family in ('store','stream')
     streaming=args.family=='stream'
     commands=[]
@@ -62,10 +64,10 @@ def main():
         cpio=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,
             input=listing,capture_output=True,check=True).stdout
         initrd=args.build/(name+'-initramfs.gz');initrd.write_bytes(gzip.compress(cpio,compresslevel=1))
-        argv=list(map(str,['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','2','-m','2048',
+        argv=list(map(str,['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','1' if wrmsr else '2','-m','2048',
             '-kernel',image,'-initrd',initrd,'-append',
             'console=ttyS0 loglevel=7 panic=-1 kunit.enable=0 init=/init'+
-            (' rdmsr_native' if native and rdmsr else ' fault_store_native' if native and store else ''),'-nographic','-no-reboot']))
+            (' wrmsr_native' if native and wrmsr else ' rdmsr_native' if native and rdmsr else ' fault_store_native' if native and store else ''),'-nographic','-no-reboot']))
         commands.append(dict(name=name+'-kvm',argv=argv))
         (args.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
         path=args.out/(name+'-kvm.log')
@@ -83,7 +85,7 @@ def main():
         text=path.read_text()
         if 'GUEST_DONE' not in text:raise RuntimeError(name+' did not finish')
         if native:
-            prefix='RDMSR_CASE ' if rdmsr else 'STORE_CASE ' if store else 'REP_CASE '
+            prefix='WRMSR_CASE ' if wrmsr else 'RDMSR_CASE ' if rdmsr else 'STORE_CASE ' if store else 'REP_CASE '
             cases=['CASE '+line.split(prefix,1)[1].strip() for line in text.splitlines() if prefix in line]
             (args.out/'native-cases.log').write_text('\n'.join(cases)+'\n');return cases
         for kind in ('execution','verifier'):
@@ -100,13 +102,13 @@ def main():
 
     saved=(args.kernel_build/('kernel/ebpfos/.fault_stores.o.cmd' if store else 'kernel/ebpfos/.fault_rep.o.cmd')).read_text().splitlines()[0]
     flags=shlex.split(saved.split(':=',1)[1]);flags[flags.index('-o')+1]=str(args.build/'driver.bc')
-    flags[-1]=str(ROOT/'experiments/p-inline-asm'/('rdmsr_driver.c' if rdmsr else 'fault_store_driver.c' if store else 'fault_rep_driver.c'))
+    flags[-1]=str(ROOT/'experiments/p-inline-asm'/('wrmsr_driver.c' if wrmsr else 'rdmsr_driver.c' if rdmsr else 'fault_store_driver.c' if store else 'fault_rep_driver.c'))
     if streaming:flags.insert(1,'-DSTREAMING_STORES')
     command('driver',flags)
     command('bind',['opt-18','-load-pass-plugin='+str(args.bindings),
         '-passes=ebpfos-koperation-bindings,verify',args.build/'driver.bc','-o',args.build/'bound.bc'])
     (args.build/'symbols.txt').write_text('copy_mc_enhanced_fast_string\n')
-    if not store and not rdmsr:
+    if not store and not msr:
         command('file-lift',[args.lifter,args.build/'bound.bc',args.kernel_build/'arch/x86/lib/copy_mc_64.o',
             args.build/'symbols.txt',args.build/'file.bc',args.out/'file-report.json',
             '--features','/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv'])
@@ -127,7 +129,7 @@ def main():
         return
     native=guest('native',args.native_image)
     bpf=guest('bpf',args.admission_build/'arch/x86/boot/bzImage')
-    for short in (() if store or rdmsr else ('source','destination')):
+    for short in (() if store or msr else ('source','destination')):
         source=fr'''#include <asm/asm.h>
 #define SEC(name) __attribute__((section(name),used))
 unsigned char source[{7 if short=='source' else 8}] SEC(".data.source")={{1}};
@@ -196,9 +198,18 @@ char closure_license[] SEC("license")="GPL";
                 args.build/(name+'-lifted.bc'),'-o',args.build/(name+'.o')])
             guest(name,args.admission_build/'arch/x86/boot/bzImage',args.build/(name+'.o'))
     differences=[(a,b) for a,b in zip(native,bpf) if a!=b]
+    if wrmsr:
+        for line in native+bpf:
+            _,function,seed,carry,flags,low,high,error,index=line.split()
+            function,seed,carry,flags,low,high,error,index=map(int,(function,seed,carry,flags,low,high,error,index))
+            fault=seed&1
+            expected_error=(1<<64)-5 if fault else 0 if function else 0xa5a5ffff00000000^seed
+            if (flags&~1 or error!=expected_error or
+                    carry!=int(bool(fault or not function)) or (flags&1)!=int(not fault)):
+                raise RuntimeError('safe WRMSR state mismatch: '+line)
     summary=dict(native_cases=len(native),bpf_cases=len(bpf),differences=len(differences),
-        scope='safe RDMSR success/fault, full result/error registers and preserved source flags; stable MSRs only' if rdmsr else 'MOVNTI32/64 + SFENCE, typed destinations; faults and concurrent ordering untested' if streaming else 'valid typed MOV sources/destinations; recovery untested' if store else 'valid typed sources/destinations; partial fault and MCE recovery untested',
-        controls='MC controls for handler data, register overlap and missing image descriptor' if rdmsr else 'stock undersized/null destination rejection' if streaming else 'stock undersized/null source and destination rejection' if store else 'stock source and destination bounds rejection',image_admission_delta='unmeasured')
+        scope='safe WRMSR success/fault, original register/error and flags; TSC_AUX restored, invalid MSR faults, one guest CPU' if wrmsr else 'safe RDMSR success/fault, full result/error registers and preserved source flags; stable MSRs only' if rdmsr else 'MOVNTI32/64 + SFENCE, typed destinations; faults and concurrent ordering untested' if streaming else 'valid typed MOV sources/destinations; recovery untested' if store else 'valid typed sources/destinations; partial fault and MCE recovery untested',
+        controls='MC controls for handler data, register overlap and missing image descriptor' if msr else 'stock undersized/null destination rejection' if streaming else 'stock undersized/null source and destination rejection' if store else 'stock source and destination bounds rejection',image_admission_delta='unmeasured')
     (args.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     (args.out/'differences.json').write_text(json.dumps(differences,indent=2)+'\n')
     for name in ('driver.bc','file.bc','lifted.bc','closure.o'):shutil.copyfile(args.build/name,args.out/name)

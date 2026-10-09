@@ -229,11 +229,11 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     bool protectedPrefetch=opcode=="PREFETCHT0" && !instruction->inst.getFlags() &&
         record.data==1 && record.replacement.section==record.original.section &&
         record.replacement.offset==record.original.offset+instruction->size;
-    // EX_TYPE_RDMSR_SAFE packs the error register in bits 8..11. Linux
-    // zeros full AX/DX and writes -EIO to that register before the fixup.
+    // Safe MSR types pack the error register in bits 8..11. Linux writes
+    // -EIO to it on fault; only RDMSR also zeros full AX/DX.
     // Flags/immediates and execution-stack outputs need separate semantics.
-    bool safeMsr=opcode=="RDMSR" && !instruction->inst.getFlags() &&
-        (record.data&255)==11 && !(record.data&0xfffff000U) &&
+    bool safeMsr=(opcode=="RDMSR" || opcode=="WRMSR") && !instruction->inst.getFlags() &&
+        (record.data&255)==(opcode=="RDMSR"?11:10) && !(record.data&0xfffff000U) &&
         ((record.data>>8)&15)!=4 && ((record.data>>8)&15)!=5;
     bool scalarStore=false,scalarLoad=false;
     for (unsigned width:{8U,16U,32U,64U}) {
@@ -745,33 +745,43 @@ public:
               {builder.CreateIntToPtr(address,builder.getPtrTy())},64,true);
           builder.CreateBr(blocks[*item.recovery]);break;
         }
-        if (item.recovery && opcode=="RDMSR") {
-          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),"rdmsr");
-          if (!descriptor) return fail("safe RDMSR requires its image descriptor");
-          if (inst.getNumOperands() || (item.exceptionData&255)!=11 ||
+        if (item.recovery && (opcode=="RDMSR" || opcode=="WRMSR")) {
+          bool writing=opcode=="WRMSR";
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),writing?"wrmsr":"rdmsr");
+          if (!descriptor) return fail(Twine("safe ")+opcode+" requires its image descriptor");
+          if (inst.getNumOperands() || (item.exceptionData&255)!=(writing?10:11) ||
               (item.exceptionData&0xfffff000U) || ((item.exceptionData>>8)&15)==4 || ((item.exceptionData>>8)&15)==5)
-            return fail("unsupported RDMSR exception register state");
+            return fail("unsupported MSR exception register state");
           Value *index=read(registerNumber("ECX"));if (!index) return fail(error);
-          IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
-          auto *status=entry.CreateAlloca(builder.getInt32Ty(),nullptr,"asm.msr.error");
-          builder.CreateStore(builder.getInt32(0),status);
-          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,
-              descriptor,{index,status},64,true));
-          ebpfos::describeKoperationMemory(*cast<CallInst>(result->getAggregateOperand()),1,4,true);
-          Value *fault=builder.CreateLoad(builder.getInt32Ty(),status);
+          Value *result=nullptr,*fault=nullptr;
+          if (writing) {
+            Value *low=read(registerNumber("EAX")),*high=read(registerNumber("EDX"));
+            if (!low || !high) return fail(error);
+            Value *value=builder.CreateOr(builder.CreateZExt(low,builder.getInt64Ty()),
+                builder.CreateShl(builder.CreateZExt(high,builder.getInt64Ty()),32));
+            fault=koperation_data::emitKoperation(builder,descriptor,descriptor,{index,value},32,true);
+          } else {
+            IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
+            auto *status=entry.CreateAlloca(builder.getInt32Ty(),nullptr,"asm.msr.error");
+            builder.CreateStore(builder.getInt32(0),status);
+            auto *value=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,
+                descriptor,{index,status},64,true));
+            ebpfos::describeKoperationMemory(*cast<CallInst>(value->getAggregateOperand()),1,4,true);
+            result=value;fault=builder.CreateLoad(builder.getInt32Ty(),status);
+          }
           auto *success=BasicBlock::Create(function.getContext(),"asm.msr.success",&function);
           auto *recovery=BasicBlock::Create(function.getContext(),"asm.msr.recovery",&function);
           builder.CreateCondBr(builder.CreateICmpNE(fault,builder.getInt32(0)),recovery,success);
           builder.SetInsertPoint(success);
-          if (!write(registerNumber("EAX"),builder.CreateTrunc(result,builder.getInt32Ty())) ||
-              !write(registerNumber("EDX"),builder.CreateTrunc(builder.CreateLShr(result,32),builder.getInt32Ty())))
+          if (!writing && (!write(registerNumber("EAX"),builder.CreateTrunc(result,builder.getInt32Ty())) ||
+              !write(registerNumber("EDX"),builder.CreateTrunc(builder.CreateLShr(result,32),builder.getInt32Ty()))))
             return fail(error);
           builder.CreateBr(blocks[instructions[i+1].offset]);
           builder.SetInsertPoint(recovery);
           static const char *fullRegisters[]={"RAX","RCX","RDX","RBX","RSP","RBP","RSI","RDI",
               "R8","R9","R10","R11","R12","R13","R14","R15"};
-          if (!write(registerNumber("RAX"),builder.getInt64(0)) ||
-              !write(registerNumber("RDX"),builder.getInt64(0)) ||
+          if ((!writing && (!write(registerNumber("RAX"),builder.getInt64(0)) ||
+              !write(registerNumber("RDX"),builder.getInt64(0)))) ||
               !write(registerNumber(fullRegisters[(item.exceptionData>>8)&15]),
                   builder.CreateSExt(fault,builder.getInt64Ty()))) return fail(error);
           // The exception handler preserves source arithmetic flags. The
