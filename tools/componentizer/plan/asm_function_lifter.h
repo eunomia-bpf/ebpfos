@@ -851,6 +851,33 @@ public:
         bool done=false;
         for (unsigned bits:{8U,16U,32U,64U}) {
           std::string width=std::to_string(bits);
+          bool conditionalMemory=opcode=="CMOV"+width+"rm";
+          if (bits!=8 && (conditionalMemory || opcode=="CMOV"+width+"rr")) {
+            unsigned conditionIndex=conditionalMemory?7:3;
+            if (inst.getNumOperands()!=conditionIndex+1 ||
+                !inst.getOperand(0).isReg() || !inst.getOperand(1).isReg() ||
+                inst.getOperand(0).getReg()!=inst.getOperand(1).getReg() ||
+                !inst.getOperand(conditionIndex).isImm() ||
+                inst.getOperand(conditionIndex).getImm()<0 ||
+                inst.getOperand(conditionIndex).getImm()>15 ||
+                (!conditionalMemory && !inst.getOperand(2).isReg()))
+              return fail("invalid conditional-move operand");
+            Value *previous=read(inst.getOperand(1).getReg()),*source=nullptr;
+            if (conditionalMemory) {
+              // CMOV reads its memory source even when the condition is false.
+              // Keep that access outside the select and retain source volatility.
+              Value *address=memoryAddress(inst,2,bits/8,true);
+              if (!address) return fail(error);
+              source=loadWord(bits,builder.CreateIntToPtr(address,builder.getPtrTy()));
+            } else source=read(inst.getOperand(2).getReg());
+            Value *test=condition(inst.getOperand(conditionIndex).getImm());
+            if (!previous || !source || !test ||
+                !write(inst.getOperand(0).getReg(),builder.CreateSelect(test,source,previous)))
+              return fail(error);
+            // Flags are unchanged; write() retains 16-bit upper lanes and
+            // clears the upper half of a 32-bit destination on either outcome.
+            done=true;break;
+          }
           if ((bits==32 || bits==64) && opcode=="BSWAP"+width+"r") {
             if (inst.getNumOperands()!=2 || !inst.getOperand(0).isReg() || !inst.getOperand(1).isReg())
               return fail("invalid byte-swap operand");

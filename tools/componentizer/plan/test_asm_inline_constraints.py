@@ -13,6 +13,33 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_conditional_moves_share_flags_and_register_aliases(self):
+        conditions=('o','no','b','ae','e','ne','be','a','s','ns','p','np','l','ge','le','g')
+        for bits,modifier in ((16,'w'),(32,'k'),(64,'q')):
+            for code in conditions:
+                for memory in (False,True):
+                    operand='$3' if memory else '${3:'+modifier+'}'
+                    source=f"""define {{i64,i8}} @choose(i64 %old,i64 %left,i64 %right,i64 %value,ptr %p) {{
+%pair=call {{i64,i8}} asm sideeffect "cmp{dict(w='w',k='l',q='q')[modifier]} ${{4:{modifier}}},${{2:{modifier}}}; cmov{code}{dict(w='w',k='l',q='q')[modifier]} {operand},${{0:{modifier}}}", "=r,={{@cc{code}}},r,{('*m' if memory else 'r')},r,0,~{{memory}},~{{flags}}"(i64 %left,{('ptr elementtype(i'+str(bits)+') %p' if memory else 'i64 %value')},i64 %right,i64 %old)
+ret {{i64,i8}} %pair
+}}"""
+                    lifted,_=self.lower(source)
+                    self.assertNotIn('cmov',lifted)
+                    self.assertIn('select i1',lifted)
+                    if memory:
+                        self.assertIn('load volatile i'+str(bits),lifted)
+                        self.assertNotIn('br i1',lifted)
+                    if bits==16:
+                        self.assertIn('-65536',lifted)
+                    elif bits==32:
+                        self.assertTrue('zext i32' in lifted or '4294967295' in lifted)
+        # Unbound incoming flags and segmented memory remain explicit.
+        for text,arguments,constraints in (
+            ('cmovbq $2,$0','i64 %old,i64 %value','=r,0,r'),
+            ('cmpq $2,$1; cmovbq %gs:($3),$0','i64 %left,i64 %right,ptr %p,i64 %old','=r,r,r,r,0')):
+            retained,_=self.lower('define i64 @control(i64 %old,i64 %left,i64 %right,i64 %value,ptr %p) {\n%r=call i64 asm sideeffect "'+text+'", "'+constraints+'"('+arguments+')\nret i64 %r\n}')
+            self.assertIn('cmovbq',retained)
+
     def test_locked_logical_memory_instructions(self):
         for bits,suffix in ((32,'l'),(64,'q')):
             for operation in ('and','or','xor'):

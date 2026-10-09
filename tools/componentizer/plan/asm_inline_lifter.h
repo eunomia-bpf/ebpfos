@@ -108,6 +108,8 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
     }
     if (desc.mayLoad() || scalarStore) {
       bool scalar=false;
+      for (unsigned bits:{16U,32U,64U})
+        scalar|=opcode=="CMOV"+std::to_string(bits)+"rm";
       for (unsigned bits:{8U,16U,32U,64U}) {
         std::string width=std::to_string(bits);
         for (StringRef operation:{"MOV","ADD","SUB","ADC","SBB","AND","OR","XOR","IMUL","CMP","TEST"})
