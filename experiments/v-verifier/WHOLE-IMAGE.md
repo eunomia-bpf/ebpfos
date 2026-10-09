@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Keep caller-owned source return views on the caller debug frame after ordinary inlining | Pending next WK full run. WK `035116` reports 126 carrier failures, including 70 previously compiled functions; whole-image LLVM verification now passes and `console_on_rootfs` emits BPF through WK stages | Existing argument control: 4,096 paired native/eBPF KVM cases, zero differences; 2,048 NULL and 2,048 encoded errors. Named global independently accepted; old pass reproduces the debug-scope error; executable IR unchanged |
 | Recover promoted pointer parameters from exact source field loads at every direct caller; retain the original logical prototype before extraction | Pending next WK full run. Preparation projects 25 pointer values in 15 functions and passes whole-image LLVM verification; these are not admissions. Core `check_reg_type` and `__process_kf_arg_ptr_to_graph_root` now emit BPF through WK's compiler stages | Existing argument control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 NULL/live and direct/record-caller cases each. Promoted function, callers and readers independently accepted. Previous compiler fails stack arguments; incompatible pointer-field targets still fail linking |
 | Make LLVM by-value record copies explicit in private callee storage; retain complete source prototypes before extraction | Pending next WK full run. Whole-image LLVM verification passes; six lowered arguments are not admissions. Core `arg_track_join` loses its stack-argument failure but still fails aggregate-return codegen | Existing argument control: 4,096 paired native/eBPF KVM cases, zero differences across six words, including an aliased output, private volatile writes and initialized padding. Root and reader independently accepted; previous compiler fails the by-value ABI; incompatible source members still fail linking |
 | Pack inputs of pointer-returning functions; describe the physical return register as integer bits and retain the source pointer prototype for linking | Pending next WK full run. Core `mempool_create_node_noprof` now emits BPF through WK's compiler stages. Whole-image LLVM verification passes; 35 additional packed functions are not admissions | 4,096 paired native/eBPF KVM cases, zero differences across six words: 1,300 NULL and 2,796 encoded errors. Named global independently accepted. Previous compiler fails stack arguments or the stock pointer-return prototype check; source return-record mismatches still fail linking |
@@ -543,3 +544,10 @@ Promoted-pointer raw: `results/v-promoted-pointer-fields-20261009.tar.gz`
 The KVM run uses WK's full source-type recovery; initial input-selection and
 narrow type-pass rejections are retained. Core execution and WK admission delta
 are unmeasured; executable values and stock verifier limits are unchanged.
+
+Type-ABI raw: `results/v-type-abi-20261009.tar.gz`
+(`host-returns-only/`, `host-final-extracted/`, `regression-*/`,
+`differential-returns/`, `differential-named/`, `baseline-forward/`, `core-*/`,
+whole-image LLVM logs, WK rows, coverage/observation JSON, compiler snapshots
+and artefacts). Core execution and both WK admission deltas remain unmeasured;
+initial diagnostics are retained. Canonical IR/BTF/images are referenced only.

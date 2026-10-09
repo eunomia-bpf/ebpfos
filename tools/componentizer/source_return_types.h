@@ -55,6 +55,11 @@ inline unsigned carrySourceReturnTypes(llvm::Module &module) {
           scope->getLine(), result, false, llvm::DINode::FlagArtificial);
       retained.emplace_back(scope, view);
       auto location = call->getDebugLoc();
+      // The artificial variable belongs to this caller. An inlined call's
+      // innermost location belongs to another function; use its caller frame
+      // so the variable and its dbg.value describe the same subprogram.
+      while (location && location->getScope()->getSubprogram() != scope)
+        location = location->getInlinedAt();
       if (!location) location = llvm::DILocation::get(module.getContext(), scope->getLine(), 0, scope);
       // Caller scope keeps the view live after the callee's lexical scope ends.
       debug.insertDbgValueIntrinsic(call, view, debug.createExpression(), location, call->getNextNode());

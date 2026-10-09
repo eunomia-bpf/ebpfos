@@ -25,6 +25,31 @@ __attribute__((noinline)) word six_with_reads(const volatile word *p,
   return *p*13 + *q*23 + *r*31 + *s*47 + *t*67 + seed*29;
 }
 struct node { const struct node *volatile next; volatile word value; };
+#if defined(ADDRESS_COPY_CONTROL) || defined(RETURN_VIEW_CONTROL)
+__attribute__((noinline)) static struct node *error_node(word seed) {
+  return seed & 1 ? (struct node *)0 : (struct node *)(0UL - ((seed >> 1) % 4095 + 1));
+}
+static inline word observed_error(word seed) { return (word)error_node(seed); }
+#endif
+#ifdef ADDRESS_COPY_CONTROL
+// A read-only address forwards in the second slot of an ordinary function;
+// its loaded pointer is observed through an unowned output field.
+__attribute__((noinline)) static void copy_node(struct node *out,
+    const struct node *input) {
+  out->next = input->next;
+  out->value = input->value;
+}
+__attribute__((noinline)) word six_with_copy(const struct node *input,
+    volatile word *q, volatile word *r, volatile word *s,
+    struct node *out, word seed) {
+  if (!input) return seed;
+  copy_node(out, input);
+  *q = out->value + seed * 13;
+  *r ^= out->value * 17;
+  *s += *q + *r;
+  return out->value * 31 + *q * 47 + *r * 67 + *s * 127 + seed;
+}
+#endif
 __attribute__((noinline)) word six_with_chain(const struct node *p,
     const volatile word *q, const volatile word *r, const volatile word *s,
     const volatile word *t, word seed) {
@@ -59,6 +84,39 @@ __attribute__((noinline)) word nine(word x, int y, word a, unsigned b,
 struct context { word args[5]; word result; };
 __attribute__((section("syscall"))) int __v_scalar_driver(struct context *ctx) {
   word p = ctx->args[2] ^ ctx->args[4], q = ctx->args[3] + ctx->args[1];
+#ifdef RETURN_VIEW_CONTROL
+  ctx->result = observed_error(ctx->args[0]) * 257 +
+      ctx->args[1] * 17 + ctx->args[2] * 31 + ctx->args[3] * 47 + ctx->args[4] * 67;
+  return 0;
+#elif defined(ADDRESS_COPY_CONTROL)
+  volatile word *words = ctx->args;
+  word seed = words[0];
+  struct node leaf = { (const struct node *)0, p };
+  struct node root = { (const struct node *)0, q };
+  struct node copied = { (const struct node *)0, words[2] };
+  if (seed & 2) root.next = &leaf;
+  struct node *out;
+  volatile word *last = &words[4];
+  if (seed & 8) last = &words[3];
+  if (seed & 4) {
+    out = &root;
+    if (seed & 1)
+      ctx->result = six_with_copy(&root, &words[2], &words[3], last, out, seed);
+    else
+      ctx->result = six_with_copy((const struct node *)0, &words[2], &words[3], last, out, seed);
+  } else {
+    out = &copied;
+    if (seed & 1)
+      ctx->result = six_with_copy(&root, &words[2], &words[3], last, out, seed);
+    else
+      ctx->result = six_with_copy((const struct node *)0, &words[2], &words[3], last, out, seed);
+  }
+  // Compare stable values across the separate native and BPF address spaces.
+  words[0] = out->next != (const struct node *)0;
+  words[1] = out->value;
+  ctx->result ^= observed_error(seed) * 257;
+  return 0;
+#else
   if (ctx->args[0] & 2048) {
     volatile word *words = ctx->args;
     if (words[0] & 8)
@@ -110,5 +168,6 @@ __attribute__((section("syscall"))) int __v_scalar_driver(struct context *ctx) {
       (signed char)ctx->args[3], (unsigned short)ctx->args[4],
       (ctx->args[0] & 7) == 1 ? (const word *)0 : &q, ctx->args[4]);
   return 0;
+#endif
 }
 char __v_license[] __attribute__((section("license"))) = "GPL";
