@@ -257,10 +257,10 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       if(auto *call=dyn_cast<CallBase>(user)) {
         if(range.low!=range.high)return false;
         if(uint64_t extent=requiredWriterDeclarationExtent(*call,use)) {
-          // The entire callee extent must fit declared mutable scalar bytes.
-          // A declaration supplies no field identity or pointer authority;
-          // pointer slots, qualifiers and uncovered bytes remain excluded.
-          if(!scalarInterval(range,extent,value))return false;
+          // Scalar extents need scalar storage. A mixed record also needs
+          // the callee's retained exact source subobject, checked by the
+          // forwarding analysis; extent alone grants no pointer-slot access.
+          if(!scalarInterval(range,extent,value) && !forwardView(*call,use,offset))return false;
           writes=true;continue;
         }
         auto *formal=forwardView(*call,use,offset);

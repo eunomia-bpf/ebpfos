@@ -4,6 +4,7 @@
 #include "writable_scalar_arguments.h"
 #include "source_pointer_storage.h"
 #include "numeric_union_storage.h"
+#include "../component_link/unit_types.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/DebugProgramInstruction.h"
@@ -214,7 +215,10 @@ inline bool mutableRecordSubobject(llvm::DIType *type,uint64_t offset,
       !record->getSizeInBits() || record->getSizeInBits()%8 ||
       offset>=record->getSizeInBits()/8 ||
       wanted->getSizeInBits()/8>record->getSizeInBits()/8-offset)return false;
-  if(!offset && record==wanted)return true;
+  if(!offset) {
+    std::set<std::pair<DIType *,DIType *>> seen;
+    if(component_link::sameSourceType(record,wanted,seen))return true;
+  }
   if(record->getTag()==dwarf::DW_TAG_array_type) {
     auto *element=mutableStorageType(record->getBaseType());
     uint64_t bits=element ? element->getSizeInBits() : 0;
@@ -255,15 +259,24 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
       [&](CallBase &call,Use &use,int64_t offset)->Argument * {
         auto *callee=call.getCalledFunction();
         if(offset<0 || !call.isArgOperand(&use) || call.hasOperandBundles() || !callee ||
-            callee->isDeclaration() || callee->isInterposable() || callee->isVarArg())return nullptr;
+            callee->isInterposable() || callee->isVarArg())return nullptr;
         unsigned index=call.getArgOperandNo(&use);if(index>=callee->arg_size())return nullptr;
         auto *formal=callee->getArg(index);
         // Exact declared subobjects retain their source fields, qualifiers and
         // extent. Analyze every callee use against the original caller object;
         // NULL guards, unknown calls, escapes and pointer fields still fail.
-        auto *source=scalarArgumentSource(*formal);
+        auto *source=callee->isDeclaration() ? requiredWriterDeclarationSource(call,use) :
+            scalarArgumentSource(*formal);
         if(auto *child=writableSourceRecordType(*formal,source); child &&
-            mutableRecordSubobject(record,uint64_t(offset),child))return formal;
+            mutableRecordSubobject(record,uint64_t(offset),child)) {
+          if(!callee->isDeclaration())return formal;
+          auto contract=callee->getAttributes().getParamAttr(index,"ebpfos.record.writer.extent");
+          uint64_t extent=requiredWriterDeclarationExtent(call,use);
+          return extent && contract.isStringAttribute() &&
+              contract.getValueAsString()==std::to_string(child->getSizeInBits()/8) &&
+              extent==child->getSizeInBits()/8 ? formal : nullptr;
+        }
+        if(callee->isDeclaration())return nullptr;
         // A scalar member remains part of the caller's complete record. The
         // real callee must independently have a closed one-scalar writer
         // graph; its exact extent must fit mutable scalar storage here. Do

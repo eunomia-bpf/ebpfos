@@ -48,12 +48,20 @@ public:
       // A physical scalar ABI still carries the callable's logical source
       // types for component linking. Keep both on extracted declarations.
       auto *original = f->getMetadata("ebpfos.source.value-abi");
+      // A real image body returning address bits keeps its logical result on
+      // the declaration. An unavailable extern's pointer spelling is not a
+      // compiled scalar-result contract.
+      if (!original && !f->isDeclaration() && ebpfos::addressRepresentationResult(*f))
+        original=MDNode::get(unit.getContext(),{f->getSubprogram()->getType()});
       if (original) copy->setMetadata("ebpfos.source.value-abi", original);
       bool readProfile = llvm::any_of(f->args(), [&](Argument &argument) {
         auto profile=f->getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.read.graph");
         return profile.isStringAttribute() && profile.getValueAsString()=="read";
       });
-      if (original || readProfile) {
+      bool recordWriter=llvm::any_of(f->args(),[&](Argument &argument) {
+        return f->getAttributes().hasParamAttr(argument.getArgNo(),"ebpfos.record.writer.extent");
+      });
+      if (original || readProfile || recordWriter || ebpfos::addressRepresentationResult(*f)) {
         if (auto *scope = f->getSubprogram())
           copy->setSubprogram(DISubprogram::get(unit.getContext(), scope->getScope(),
               scope->getName(), scope->getLinkageName(), scope->getFile(), scope->getLine(),

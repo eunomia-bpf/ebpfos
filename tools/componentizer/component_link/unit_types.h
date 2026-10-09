@@ -14,7 +14,8 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
   auto stripAliases = [](DIType *type) {
     std::set<DIType *> visited;
     while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
-      if (derived->getTag() != dwarf::DW_TAG_typedef || !visited.insert(type).second) break;
+      if (derived->getTag() != dwarf::DW_TAG_typedef || !derived->getAnnotations().empty() ||
+          !visited.insert(type).second) break;
       type = derived->getBaseType();
     }
     return type;
@@ -26,6 +27,7 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
   auto *a = dyn_cast<DICompositeType>(left), *b = dyn_cast<DICompositeType>(right);
   // A forward declaration has no field-layout evidence. Preserve that limit:
   // it is not evidence of a complete layout match or verifier admission.
+  if(a && b && a->getAnnotations().get()!=b->getAnnotations().get())return false;
   if (a && b && (a->isForwardDecl() || b->isForwardDecl()))
     return a->getName() == b->getName();
   if (left->getSizeInBits() != right->getSizeInBits() ||
@@ -38,7 +40,11 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
   }
   if (auto *derived = dyn_cast<DIDerivedType>(left)) {
     auto *other = dyn_cast<DIDerivedType>(right);
-    if (!other || (derived->getTag() == dwarf::DW_TAG_member &&
+    if (!other || derived->getAnnotations().get()!=other->getAnnotations().get() ||
+        derived->getDWARFAddressSpace()!=other->getDWARFAddressSpace() ||
+        derived->isBitField()!=other->isBitField() ||
+        (derived->isBitField() && derived->getStorageOffsetInBits()!=other->getStorageOffsetInBits()) ||
+        (derived->getTag() == dwarf::DW_TAG_member &&
                    derived->getName() != other->getName())) return false;
     return sameSourceType(derived->getBaseType(), other->getBaseType(), seen);
   }
@@ -70,8 +76,14 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
     } else if (auto *enumerator = dyn_cast<DIEnumerator>(element)) {
       auto *next = dyn_cast<DIEnumerator>(other);
       if (!next || enumerator->getName() != next->getName() ||
-          enumerator->getValue() != next->getValue() ||
           enumerator->isUnsigned() != next->isUnsigned()) return false;
+      // Debug metadata may spell the same enumerator at different APInt
+      // widths after type recovery. Compare its mathematical signed/unsigned
+      // value, without asserting equal serialization widths.
+      const auto &value=enumerator->getValue(),&otherValue=next->getValue();
+      unsigned width=std::max(value.getBitWidth(),otherValue.getBitWidth());
+      if(enumerator->isUnsigned() ? value.zextOrTrunc(width)!=otherValue.zextOrTrunc(width) :
+          value.sextOrTrunc(width)!=otherValue.sextOrTrunc(width))return false;
     } else return false; // No guessed layout for unmodelled metadata.
   }
   return true;

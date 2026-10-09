@@ -5,6 +5,7 @@
 #include "../component_link/unit_types.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/IR/DIBuilder.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
@@ -17,6 +18,26 @@ static bool save(Module &module,const char *path) {
   WriteBitcodeToFile(module,stream);return true;
 }
 int main(int argc,char **argv) {
+  if(argc==2 && StringRef(argv[1])=="source-layout") {
+    LLVMContext context;Module module("source-layout",context);DIBuilder debug(module);
+    auto *file=debug.createFile("source-layout.c",".");
+    auto *base=debug.createBasicType("word",64,dwarf::DW_ATE_signed);
+    auto type=[&](APInt bits,bool isUnsigned) {
+      auto *value=DIEnumerator::get(context,bits,isUnsigned,"VALUE");
+      return debug.createEnumerationType(nullptr,"status",file,1,64,64,
+          debug.getOrCreateArray({value}),base);
+    };
+    auto equal=[&](APInt left,APInt right,bool isUnsigned) {
+      std::set<std::pair<DIType *,DIType *>> seen;
+      return component_link::sameSourceType(type(left,isUnsigned),type(right,isUnsigned),seen);
+    };
+    if(!equal(APInt(8,255),APInt(64,UINT64_MAX),false) ||
+        !equal(APInt(8,255),APInt(64,255),true) ||
+        equal(APInt(8,128),APInt(64,128),false) ||
+        equal(APInt(8,255),APInt(64,UINT64_MAX),true))return 10;
+    debug.finalize();outs()<<"SOURCE_LAYOUT_ENUM_WIDTHS_PASS signed and unsigned values preserved\n";
+    return 0;
+  }
   if(argc!=6)return 1;
   LLVMContext context;SMDiagnostic error;
   auto module=parseIRFile(argv[2],error,context);

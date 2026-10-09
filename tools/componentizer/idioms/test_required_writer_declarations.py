@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Retained writer requirements survive extraction without granting effects."""
-import argparse,json,os,struct,subprocess,sys
+import argparse,csv,json,os,re,struct,subprocess,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from test_abi_frame_types import btf_types
@@ -13,6 +13,20 @@ struct outer { void *unused; struct child child; word tail; };
 struct pointer_slot { void *value; };
 struct qualified { const struct child child; };
 struct tagged { struct child child __attribute__((btf_decl_tag("owner"))); };
+struct mixed { word value; struct child *link; };
+struct mixed_outer { word guard; struct mixed item[2]; word tail; };
+struct wrong_mixed { struct child *link; word value; };
+struct const_mixed { const struct mixed item; };
+struct owned_mixed { struct mixed item __attribute__((btf_decl_tag("owner"))); };
+__attribute__((noinline)) void mixed_writer(struct mixed *p,word n) { p->value=n;p->link=0; }
+void mixed_forward(struct mixed *p,word n) { mixed_writer(p,n); }
+void mixed_member(struct mixed_outer *p,word n) { mixed_writer(&p->item[0],n); }
+void mixed_element(struct mixed_outer *p,word n) { mixed_writer(&p->item[1],n); }
+void mixed_wrong(struct wrong_mixed *p,word n) { mixed_writer((struct mixed *)p,n); }
+void mixed_const(struct const_mixed *p,word n) { mixed_writer((struct mixed *)&p->item,n); }
+void mixed_owned(struct owned_mixed *p,word n) { mixed_writer(&p->item,n); }
+void mixed_offset(struct mixed *p,word n) { mixed_writer((struct mixed *)((char *)p+8),n); }
+void mixed_optional(struct mixed *p,word n) { if(p)mixed_writer(p,n); }
 struct child *saved;
 extern void unavailable(word *p,word n);
 __attribute__((noinline)) void scalar_writer(word *p,word n) { if(n&1)*p=n; }
@@ -37,6 +51,7 @@ def main():
     p=argparse.ArgumentParser(__doc__)
     p.add_argument('--plugin',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--units',type=Path,required=True)
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
     def run(label,args,env=None):
         args=list(map(str,args));r=subprocess.run(args,capture_output=True,text=True,env=env)
@@ -49,6 +64,7 @@ def main():
     run('helper-build',['clang++-18',*flags,'-std=c++17','-O2',root/'idioms/writer_unit_test.cpp',
                         '-I'+str(root.parents[1]/'kernel/tools/lib'),'-l:libbpf.so.1',
                         '-lelf','-lz','-lzstd','-o',a.out/'helper'])
+    run('source-layout-enums',[a.out.resolve()/'helper','source-layout'])
     (a.out/'source.c').write_text(SOURCE)
     run('source',['clang-18','-target','bpf','-mcpu=v3','-O1','-g','-fno-delete-null-pointer-checks',
                   '-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
@@ -77,6 +93,54 @@ def main():
         ir=run(name+'-ir',['llvm-dis-18',directory/'typed.bc','-o','-'])
         definition=next(line for line in ir.splitlines() if line.startswith('define ') and '@'+name+'(' in line)
         assert 'nonnull' not in definition and 'dereferenceable' not in definition,definition
+    # Use production whole-image extraction for mixed records. Strip only the
+    # caller's descriptor to reproduce the observed missing-caller-contract
+    # case; the original callee requirement and source declaration remain.
+    run('prepare',[a.units.resolve(),'--prepare','--input',a.out/'source.bc','--out',a.out/'prepared'])
+    run('inventory',[a.units.resolve(),'--inventory','--input',a.out/'prepared/linked.bc','--out',a.out/'inventory'])
+    inventory=list(csv.DictReader((a.out/'inventory/functions-0.tsv').open(),delimiter='\t'))
+    mixed_accepted=('mixed_forward','mixed_member','mixed_element')
+    mixed_excluded=('mixed_wrong','mixed_const','mixed_owned','mixed_offset','mixed_optional')
+    for name in (*mixed_accepted,*mixed_excluded):
+        directory=a.out/name;directory.mkdir(exist_ok=True);row=next(r for r in inventory if r['function']==name)
+        run(name+'-extract',[a.units.resolve(),'--input',a.out/'prepared/linked.bc','--start',row['id'],'--count',1,'--out',directory])
+        text=run(name+'-disassemble',['llvm-dis-18',directory/(row['id']+'.bc'),'-o','-'])
+        text=re.sub(r'(^define [^\n]*@'+name+r'\([^\n]*)',lambda m:re.sub(r' "ebpfos.record.writer.extent"="[0-9]+"','',m[0]),text,flags=re.M)
+        (directory/'unit.ll').write_text(text)
+        run(name+'-typed',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',directory/'unit.ll','-o',directory/'typed.bc'],env)
+        run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',directory/'typed.bc','-o',directory/'typed.o'])
+        types=btf_types(directory/'typed.o');function=next(i for i,t in types.items() if t['kind']==12 and t['name']==name)
+        assert any(t['kind']==17 and t['target']==function and t['name']=='arg:nonnull' for t in types.values())==(name in mixed_accepted),name
+        run(name+'-instructions',['llvm-diff-18',directory/'unit.ll',directory/'typed.bc'])
+    # An extent alone must not reinterpret pointer storage as a mixed record.
+    text=(a.out/'mixed_forward/unit.ll').read_text()
+    variants_mixed={'missing_source':re.sub(r'^(declare) !dbg ![0-9]+([^\n]*@mixed_writer)',r'\1\2',text,flags=re.M),
+                    'wrong_record_extent':text.replace('"ebpfos.record.writer.extent"="16"','"ebpfos.record.writer.extent"="15"')}
+    # Extraction clones the same named layout. A qualifier change in just
+    # one clone must still refuse forwarding that storage to the writer.
+    maximum=max(map(int,re.findall(r'^!([0-9]+) =',text,re.M)))+1
+    line=next(l for l in text.splitlines() if 'DIDerivedType(tag: DW_TAG_member, name: "link"' in l)
+    annotated=text.replace(line,line[:-1]+', annotations: !'+str(maximum)+')')
+    annotated+='\n!'+str(maximum)+' = !{!'+str(maximum+1)+'}\n!'+str(maximum+1)+' = !{!"btf_decl_tag", !"owner"}\n'
+    variants_mixed['changed_field_annotation']=annotated
+    scalar=next(l for l in text.splitlines() if 'DIDerivedType(tag: DW_TAG_member, name: "value"' in l)
+    source_id=int(re.search(r'baseType: !([0-9]+)',scalar)[1])
+    alias=next(l for l in text.splitlines() if l.startswith('!'+str(source_id)+' = '))
+    aliased=text.replace(scalar,re.sub(r'baseType: ![0-9]+','baseType: !'+str(maximum),scalar))
+    aliased+='\n'+alias.replace('!'+str(source_id)+' = ','!'+str(maximum)+' = ',1)[:-1]+', annotations: !'+str(maximum+1)+')\n'
+    aliased+='!'+str(maximum+1)+' = !{!'+str(maximum+2)+'}\n!'+str(maximum+2)+' = !{!"btf_decl_tag", !"owner"}\n'
+    variants_mixed['changed_typedef_annotation']=aliased
+    pointer_id=int(re.search(r'baseType: !([0-9]+)',line)[1])
+    pointer=next(l for l in text.splitlines() if l.startswith('!'+str(pointer_id)+' = '))
+    foreign=text.replace(line,re.sub(r'baseType: ![0-9]+','baseType: !'+str(maximum),line))
+    foreign+='\n'+pointer.replace('!'+str(pointer_id)+' = ','!'+str(maximum)+' = ',1)[:-1]+', dwarfAddressSpace: 1)\n'
+    variants_mixed['changed_address_space']=foreign
+    for name,text in variants_mixed.items():
+        (a.out/(name+'.ll')).write_text(text)
+        run(name+'-typed',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/(name+'.ll'),'-o',a.out/(name+'.bc')],env)
+        run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
+        types=btf_types(a.out/(name+'.o'));function=next(i for i,t in types.items() if t['kind']==12 and t['name']=='mixed_forward')
+        assert not any(t['kind']==17 and t['target']==function and t['name']=='arg:nonnull' for t in types.values()),name
     # Malformed/inconsistent extents and interposable declarations supply none.
     unit=run('extent-source',['llvm-dis-18',a.out/'scalar_forward/unit.bc','-o','-'])
     assert '"ebpfos.scalar.writer.extent"="8"' in unit
@@ -92,7 +156,7 @@ def main():
         run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
         types=btf_types(a.out/(name+'.o'));function=next(i for i,t in types.items() if t['kind']==12 and t['name']=='scalar_forward')
         assert not any(t['kind']==17 and t['target']==function and t['name']=='arg:nonnull' for t in types.values()),name
-    summary=dict(contracts=len(accepted),excluded_views=len(excluded),excluded_descriptors=len(variants),
+    summary=dict(contracts=len(accepted),mixed_record_contracts=len(mixed_accepted),excluded_mixed_views=len(mixed_excluded),excluded_mixed_descriptors=len(variants_mixed),enum_serialization_width_checks=4,excluded_views=len(excluded),excluded_descriptors=len(variants),
                  original_instructions_and_executable_bytes_retained=True,llvm_nonnull_added=False,
                  stock_admission_claim=False,kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))

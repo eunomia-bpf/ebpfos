@@ -1527,6 +1527,16 @@ static unsigned readonlyChains(Module &module) {
         selected.insert(load);selected.insert(reads.begin(),reads.end());
       }
     }
+    // An ordinary compiled global can also return address bits. Its retained
+    // source result carries no pointee capability: outline every load in the
+    // complete closed use graph just as for a loaded pointer field. Keep the
+    // call, its effects, all decoding operations and every source store.
+    for (Instruction &instruction:instructions(function)) {
+      auto *call=dyn_cast<CallInst>(&instruction);
+      if(!call || !ebpfos::loadedReadAddress(*call))continue;
+      SmallVector<LoadInst *,8> reads;
+      if(ebpfos::chainReads(*call,function,reads,true))selected.insert(reads.begin(),reads.end());
+    }
     // A pointer cell in mapped source globals supplies address bits, not
     // authority for the object it points at. Keep that cell load unchanged;
     // outline only the closed read graph reached through its loaded value.

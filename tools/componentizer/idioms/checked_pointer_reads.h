@@ -42,8 +42,8 @@ inline bool readAddressWordStep(Instruction &instruction,Value &address) {
 // A saved read cursor contains loaded address representations. Establish its
 // SSA origins separately from its uses so saving a cursor and reading through
 // it do not recursively depend on one another. Every origin must be a
-// non-atomic word/pointer load or a source numeric offset; incoming pointer
-// arguments, globals, narrow address steps and unknown call results fail.
+// non-atomic load, typed scalar-result call or source numeric offset; incoming pointer
+// arguments, globals, narrow address steps and unidentified call results fail.
 // This establishes bits only, never a pointee, reference or writable address.
 inline bool loadedReadAddress(Value &root) {
   if (!root.getType()->isPointerTy() || root.getType()->getPointerAddressSpace())return false;
@@ -58,6 +58,18 @@ inline bool loadedReadAddress(Value &root) {
     if ((!type->isPointerTy() || type->getPointerAddressSpace()) && !type->isIntegerTy(64))return false;
     if (auto *load=dyn_cast<LoadInst>(value)) {
       if(load->isAtomic())return false;
+      loaded=true;continue;
+    }
+    if(auto *call=dyn_cast<CallInst>(value)) {
+      auto *callee=call->getCalledFunction();
+      // The ordinary global ABI returns an integral address representation.
+      // Its retained unannotated source result supplies bits, never a pointee;
+      // stock verification checks the actual callee and every subsequent read.
+      if(call->hasOperandBundles() || call->isMustTailCall() || !callee ||
+          callee->isIntrinsic() || callee->isInterposable() ||
+          call->getFunctionType()!=callee->getFunctionType() ||
+          (!callee->isDeclaration() ? !addressRepresentationResult(*callee) :
+           !callee->getMetadata("ebpfos.source.value-abi") || !addressRepresentationResult(*callee)))return false;
       loaded=true;continue;
     }
     if(isa<ConstantPointerNull>(value) || isa<ConstantInt>(value))continue;

@@ -27,6 +27,11 @@ word keyed_atomic(struct record *p,word key) { p->value=7;return __atomic_fetch_
 word keyed_unknown(struct record *p,word key) { p->value=7;return unknown((struct child *)((word)p->link^key)); }
 word narrow_address(struct record *p,word high,unsigned delta) { p->value=7;unsigned bits=(unsigned)(word)p->link+delta;return *(word *)((word)bits|high); }
 
+__attribute__((noinline)) struct child *typed_cursor_result(struct record *p) { p->value^=1;return p->link; }
+word typed_call_cursor(struct record *p) { struct child *q=typed_cursor_result(p);q=(struct child *)((word)q&~7UL);p->link=q;p->value=q?q->value:0;return p->value; }
+word typed_call_write(struct record *p) { struct child *q=typed_cursor_result(p);p->link=q;return ++q->value; }
+word typed_call_atomic(struct record *p) { struct child *q=typed_cursor_result(p);p->link=q;return __atomic_fetch_add(&q->value,1,__ATOMIC_RELAXED); }
+word typed_call_unknown(struct record *p) { struct child *q=typed_cursor_result(p);p->link=q;return unknown(q); }
 word saved_cursor(struct record *p) { struct child *q=p->link;word v=q->value;p->link=q->next;p->value=v;return v; }
 word decoded_cursor(struct record *p) { struct child *q=(struct child *)((word)p->link&~7UL);p->link=q;p->value=q->value;return p->value; }
 word joined_cursor(struct record *p,word n) { struct child *q=p->link;struct child *r=n&1?q:q->next;p->link=r;p->value=r?r->value:0;return p->value; }
@@ -66,7 +71,7 @@ def main():
   run(after,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/(before+'.bc'),'-o',a.out/(after+'.bc')],env)
   run(after+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(after+'.bc'),'-o',a.out/(after+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12};tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
- accepted=('read_write','guarded','nested','roundtrip','volatile_slot','overlay','returned','returned_nested','returned_join','split_bits','keyed_bits','dynamic_mask','saved_cursor','decoded_cursor','joined_cursor','looping_cursor','saved_returned');excluded=('pointee_write','pointee_atomic','escaped','unknown_call','optional','owned','frozen','tagged_result','type_owned_result','split_write','keyed_atomic','keyed_unknown','narrow_address','saved_write','saved_unknown','incoming_join','saved_narrow','call_cursor')
+ accepted=('read_write','guarded','nested','roundtrip','volatile_slot','overlay','returned','returned_nested','returned_join','split_bits','keyed_bits','dynamic_mask','saved_cursor','decoded_cursor','joined_cursor','looping_cursor','saved_returned','typed_cursor_result','typed_call_cursor');excluded=('pointee_write','pointee_atomic','escaped','unknown_call','optional','owned','frozen','tagged_result','type_owned_result','split_write','keyed_atomic','keyed_unknown','narrow_address','saved_write','saved_unknown','incoming_join','saved_narrow','call_cursor','typed_call_write','typed_call_atomic','typed_call_unknown')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  ir=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-']);original=run('source-ir',['llvm-dis-18',a.out/'source.bc','-o','-'])

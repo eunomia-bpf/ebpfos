@@ -23,6 +23,30 @@ __attribute__((noinline)) word v_read_saved_cursor(struct cursor *p,word limit)
     }
     return p->total;
 }
+#ifdef SAVED_READ_FORWARD_CONTROL
+__attribute__((noinline)) struct node *v_read_saved_step(struct cursor *p)
+{
+    struct node *q=(struct node *)((word)p->node & ~7UL);
+    p->node=q;
+    if (!q) return (void *)0;
+    p->total+=q->value;
+    struct node *next=q->next;
+    p->node=next;
+    return next;
+}
+__attribute__((noinline)) word v_read_saved_forward(struct cursor *p,word limit)
+{
+    word observed=0;
+    for (word i=0;i<4 && i<limit;++i) {
+        struct node *q=v_read_saved_step(p);
+        q=(struct node *)((word)q & ~7UL);
+        p->node=q;
+        if (!q) break;
+        observed^=q->value;
+    }
+    return p->total ^ observed;
+}
+#endif
 #endif
 
 #ifdef FORWARDED_READ_CONTROL
@@ -80,7 +104,11 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     // Obtain address bits through the same compiled field-reader export.
     word bits=v_read_cursor_bits(&state) | (input[0] & 7);
     state.node=(struct node *)bits;
+#ifdef SAVED_READ_FORWARD_CONTROL
+    input[2]=v_read_saved_forward(&state,(input[0] >> 4) & 3);
+#else
     input[2]=v_read_saved_cursor(&state,(input[0] >> 4) & 3);
+#endif
     input[3]=state.total;
     bits=v_read_cursor_bits(&state);
     input[4]=bits==0;
