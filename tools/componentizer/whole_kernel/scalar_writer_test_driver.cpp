@@ -18,6 +18,7 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "../idioms/numeric_pointer_reads.h"
+#include "../idioms/pointer_exchange_values.h"
 #include "../idioms/literal_pointer_storage.h"
 #include "../idioms/writable_byte_arguments.h"
 #include "fixed_writer_addresses.h"
@@ -45,7 +46,31 @@ static cl::list<std::string> ScalarGlobalInputs("scalar-global-input",cl::ZeroOr
 struct WriterField {int64_t offset;IntegerType *type;std::optional<int64_t> selfTarget=std::nullopt;bool zeroWrite=false;
   std::optional<unsigned> targetArgument=std::nullopt;
   std::optional<ConstantRange> inputRange=std::nullopt;
-  bool pointerBits=false, pointerLeaf=false;};
+  bool pointerBits=false, pointerLeaf=false; uint64_t tagMask=0;};
+// Diagnostic relocation domain for incoming addresses with low tag bits.
+// Private argument objects are aligned to eight bytes. Retain both identity
+// and every tag bit in separate observations; unexpected words stay visible.
+struct ExchangeTarget {unsigned argument;uint64_t mask;};
+static std::optional<ExchangeTarget> exchangeTarget(Value *value,unsigned depth=0) {
+  if(depth>32)return std::nullopt;
+  if(auto *argument=dyn_cast<Argument>(value);argument && argument->getType()->isPointerTy())
+    return ExchangeTarget{argument->getArgNo(),0};
+  if(auto *conversion=dyn_cast<PtrToIntInst>(value))return exchangeTarget(conversion->getPointerOperand(),depth+1);
+  if(auto *conversion=dyn_cast<IntToPtrInst>(value))return exchangeTarget(conversion->getOperand(0),depth+1);
+  if(auto *choice=dyn_cast<SelectInst>(value)) {
+    auto left=exchangeTarget(choice->getTrueValue(),depth+1),right=exchangeTarget(choice->getFalseValue(),depth+1);
+    if(left && right && left->argument==right->argument)return ExchangeTarget{left->argument,left->mask|right->mask};
+  }
+  if(auto *operation=dyn_cast<BinaryOperator>(value);operation && operation->getOpcode()==Instruction::Or) {
+    for(unsigned index=0;index<2;++index) {
+      auto *constant=dyn_cast<ConstantInt>(operation->getOperand(index));
+      auto target=exchangeTarget(operation->getOperand(1-index),depth+1);
+      if(constant && constant->getValue().getActiveBits()<=3 && target)
+        return ExchangeTarget{target->argument,target->mask|constant->getZExtValue()};
+    }
+  }
+  return std::nullopt;
+}
 // Diagnostic input domain: one level of private, read-only pointer slots.
 // Preserve the original loads; no borrowed objects or production contracts.
 static bool privatePointerLeaf(LoadInst &load) {
@@ -238,7 +263,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
   DenseMap<Value *,SmallVector<int64_t,4>> seen;
   auto append=[](auto &fields,WriterField field,bool writing=false) {
     for(auto &old:fields)if(old.offset==field.offset && old.type==field.type) {
-      old.pointerBits|=field.pointerBits;old.pointerLeaf|=field.pointerLeaf;
+      old.pointerBits|=field.pointerBits;old.pointerLeaf|=field.pointerLeaf;old.tagMask|=field.tagMask;
       if(field.inputRange) {
         old.inputRange=old.inputRange ? old.inputRange->intersectWith(*field.inputRange) : field.inputRange;
         if(old.inputRange->isEmptySet())return false;
@@ -249,7 +274,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
       // different targets; a boolean identity comparison would hide those.
       if(old.selfTarget && !field.selfTarget && (!writing || field.zeroWrite))return true;
       if(field.selfTarget && !old.selfTarget && (!writing || old.zeroWrite)) {
-        old.selfTarget=field.selfTarget;old.targetArgument=field.targetArgument;old.zeroWrite=false;return true;
+        old.selfTarget=field.selfTarget;old.targetArgument=field.targetArgument;old.zeroWrite=false;old.tagMask=field.tagMask;return true;
       }
       return false;
     }
@@ -297,6 +322,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
       if(auto *cast=dyn_cast<BitCastInst>(user)) {pending.push_back({cast,offset});continue;}
       if(auto *integer=dyn_cast<PtrToIntInst>(user)) {
         if(integer->getPointerOperand()!=value || integer->getType()->getIntegerBitWidth()!=64)return std::nullopt;
+        if(ebpfos::numericExchangeUses(*integer))continue;
         for(User *observation:integer->users()) {
           if(isa<DbgVariableIntrinsic>(observation))continue;
           if(auto *difference=dyn_cast<BinaryOperator>(observation);
@@ -428,6 +454,14 @@ static std::optional<WriterView> writerView(Argument &argument) {
       // this checks sequential results, not concurrent linearizability.
       if(auto *rmw=dyn_cast<AtomicRMWInst>(user)) {
         address=rmw->getPointerOperand();integer=dyn_cast<IntegerType>(rmw->getValOperand()->getType());write=true;
+        if(rmw->getOperation()==AtomicRMWInst::Xchg && rmw->getMetadata("ebpfos.pointer.representation.exchange")) {
+          auto target=exchangeTarget(rmw->getValOperand());
+          if(!target || address!=value || !integer || !integer->isIntegerTy(64) ||
+              offset<0 || uint64_t(offset)>=view.bytes || 8>view.bytes-uint64_t(offset))return std::nullopt;
+          WriterField field{offset,integer,0};field.targetArgument=target->argument;field.tagMask=target->mask;
+          if(!append(view.fields,field) || !append(view.writes,field,true))return std::nullopt;
+          continue;
+        }
       }
       if(auto *exchange=dyn_cast<AtomicCmpXchgInst>(user)) {
         address=exchange->getPointerOperand();integer=dyn_cast<IntegerType>(exchange->getCompareOperand()->getType());write=true;
@@ -513,8 +547,8 @@ int main(int argc,char **argv) {
   }
   unsigned leafCount=0;
   for(auto &[index,view]:views)for(auto field:view.fields)leafCount+=field.pointerLeaf;
-  if(leafCount)for(auto &[index,view]:views)
-    for(auto field:view.fields)outputs+=field.pointerBits && !field.selfTarget;
+  for(auto &[index,view]:views)
+    for(auto field:view.fields)outputs+=(leafCount && field.pointerBits && !field.selfTarget) || field.tagMask;
   bool window=ObservationSelector || ObservationStart.getNumOccurrences()!=0;
   if(ObservationSelector && ObservationStart.getNumOccurrences())return 2;
   if(!writes || !outputs || (!window && outputs>5) || ObservationStart>=outputs) {
@@ -555,7 +589,7 @@ int main(int argc,char **argv) {
   auto *request=ArrayType::get(b.getInt64Ty(),6);
   struct Observation {Value *address;IntegerType *type;Value *selfTarget;
     std::optional<unsigned> targetArgument;int64_t targetOffset;
-    bool pointerBits=false,pointerDomain=false;};
+    bool pointerBits=false,pointerDomain=false;uint64_t tagMask=0;};
   SmallVector<Value *,5> args;SmallVector<Observation,5> observations;
   SmallVector<Value *,8> leaves;
   if(leafCount) {
@@ -641,22 +675,22 @@ int main(int argc,char **argv) {
       Observation observation{
         b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)}),field.type,
         field.selfTarget && !field.targetArgument ? b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(*field.selfTarget)}) : nullptr,
-        field.targetArgument,field.selfTarget.value_or(0),field.pointerBits && leafCount && !field.selfTarget};
+        field.targetArgument,field.selfTarget.value_or(0),field.pointerBits && leafCount && !field.selfTarget,false,field.tagMask};
       observations.push_back(observation);
       // Separate domain and value observations distinguish a relocated leaf
       // identity from equal numeric bits; no hashing or lossy boolean output.
-      if(observation.pointerBits) {observation.pointerDomain=true;observations.push_back(observation);}
+      if(observation.pointerBits || observation.tagMask) {observation.pointerDomain=true;observations.push_back(observation);}
     }
     // For a direct, address-only input, exercise NULL and the independently
     // owned source-sized object. Never null a source nonnull/dereferenceable
     // promise or a derived address (inbounds arithmetic has a separate domain).
     bool nullableBits=view.fields.empty() && !arg.hasNonNullAttr() &&
-        !arg.getDereferenceableBytes() && ebpfos::argumentPointerRepresentation(arg) &&
+        !arg.getDereferenceableBytes() && (ebpfos::exchangeAddressArgument(*viewRoot->getArg(arg.getArgNo())) || (ebpfos::argumentPointerRepresentation(arg) &&
         llvm::all_of(arg.users(),[&](User *user) {
           if(isa<DbgVariableIntrinsic>(user))return true;
           auto *store=dyn_cast<StoreInst>(user);
           return store && store->getValueOperand()==&arg;
-        });
+        })));
     // A read-only source object may be optional when every original transfer
     // is dominated by its non-null branch. Exercise that branch and NULL;
     // parameter promises alone are not evidence for a NULL test domain.
@@ -673,8 +707,23 @@ int main(int argc,char **argv) {
         });
     if(nullableBits || optionalSource) {
       auto *slot=b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,arg.getArgNo()%5);
-      auto *word=b.CreateAlignedLoad(b.getInt64Ty(),slot,Align(8));
-      args.push_back(b.CreateSelect(b.CreateICmpEQ(word,b.getInt64(0)),
+      Value *word=b.CreateAlignedLoad(b.getInt64Ty(),slot,Align(8));
+      // Representation-only atomic inputs need both NULL and a private
+      // object in the finite test set, rather than waiting for random u64 zero.
+      if(nullableBits && ebpfos::exchangeAddressArgument(*viewRoot->getArg(arg.getArgNo())))
+        word=b.CreateAnd(word,b.getInt64(1));
+      if(nullableBits && ebpfos::exchangeAddressArgument(*viewRoot->getArg(arg.getArgNo()))) {
+        // Keep this test-input choice as control flow: BPF's select combine
+        // otherwise masks the address, which the stock checker rejects.
+        auto *slot=b.CreateAlloca(arg.getType());slot->setAlignment(Align(8));
+        auto *zero=BasicBlock::Create(context,"input.null",entry);
+        auto *live=BasicBlock::Create(context,"input.object",entry);
+        auto *join=BasicBlock::Create(context,"input.join",entry);
+        b.CreateCondBr(b.CreateICmpEQ(word,b.getInt64(0)),zero,live);
+        b.SetInsertPoint(zero);b.CreateAlignedStore(ConstantPointerNull::get(cast<PointerType>(arg.getType())),slot,Align(8),true);b.CreateBr(join);
+        b.SetInsertPoint(live);b.CreateAlignedStore(data,slot,Align(8),true);b.CreateBr(join);
+        b.SetInsertPoint(join);args.push_back(b.CreateAlignedLoad(arg.getType(),slot,Align(8),true));
+      } else args.push_back(b.CreateSelect(b.CreateICmpEQ(word,b.getInt64(0)),
           ConstantPointerNull::get(cast<PointerType>(arg.getType())),data));
     } else args.push_back(data);
   }
@@ -684,7 +733,7 @@ int main(int argc,char **argv) {
     if(start+i>=observations.size()) {
       b.CreateAlignedStore(b.getInt64(0),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));continue;
     }
-    auto [address,type,selfTarget,targetArgument,targetOffset,pointerBits,pointerDomain]=observations[start+i];
+    auto [address,type,selfTarget,targetArgument,targetOffset,pointerBits,pointerDomain,tagMask]=observations[start+i];
     if(targetArgument)selfTarget=b.CreateInBoundsGEP(b.getInt8Ty(),args[*targetArgument],b.getInt64(targetOffset));
     Value *word=selfTarget ? b.CreateICmpEQ(b.CreateAlignedLoad(PointerType::get(context,0),address,Align(1)),selfTarget) :
         b.CreateAlignedLoad(type,address,Align(1));
@@ -704,6 +753,16 @@ int main(int argc,char **argv) {
       // Unexpected non-NULL bits also stay visible instead of collapsing to 0.
       word=b.CreateSelect(b.CreateIsNull(bits),b.getInt64(0),
           b.CreateSelect(b.CreateICmpEQ(bits,selfTarget),b.getInt64(1),b.getInt64(2)));
+    }
+    if(tagMask && targetArgument) {
+      auto *bits=b.CreateAlignedLoad(b.getInt64Ty(),address,Align(8));
+      auto *untagged=b.CreateAnd(bits,b.getInt64(~tagMask));
+      auto *same=b.CreateICmpEQ(untagged,b.CreatePtrToInt(selfTarget,b.getInt64Ty()));
+      auto *domain=b.CreateSelect(b.CreateICmpEQ(untagged,b.getInt64(0)),b.getInt64(0),
+          b.CreateSelect(same,b.getInt64(1),b.getInt64(2)));
+      auto *known=b.CreateICmpNE(domain,b.getInt64(2));
+      // A foreign word is reported in full, never folded to an identity bit.
+      word=pointerDomain ? domain : b.CreateSelect(known,b.CreateAnd(bits,b.getInt64(tagMask)),bits);
     }
     b.CreateAlignedStore(b.CreateZExtOrTrunc(word,b.getInt64Ty()),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));
   }
@@ -733,7 +792,7 @@ int main(int argc,char **argv) {
   auto *scope=debug.createFunction(file,entry->getName(),entry->getName(),file,1,signature,1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
   scope->replaceUnit(cu);entry->setSubprogram(scope);
   debug.createParameterVariable(scope,"ctx",1,file,1,cast<DIType>(signature->getTypeArray()[1]),true);
-  for(Instruction &i:entry->getEntryBlock())i.setDebugLoc(DILocation::get(context,1,0,scope));debug.finalize();
+  for(Instruction &i:instructions(entry))i.setDebugLoc(DILocation::get(context,1,0,scope));debug.finalize();
   if(!Native) {
     auto *license=new GlobalVariable(*unit,ArrayType::get(b.getInt8Ty(),4),true,GlobalValue::ExternalLinkage,ConstantDataArray::getString(context,"GPL"),"__u_license");license->setSection("license");
   }

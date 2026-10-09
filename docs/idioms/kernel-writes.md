@@ -43,6 +43,16 @@ the caller's reference obligations. Partial slots, mixed unions, const and
 tagged storage remain excluded. Original accesses and source linking types
 remain; verified callers provide the entire non-null writable object.
 
+
+A pointer-valued XCHG can use an eight-byte integer XCHG when its destination
+is a complete mutable unowned slot and both input and old-result uses remain
+representation-only. Preserve alignment, volatility, sync scope and ordering;
+there is no acquire/release ownership operation. Closed incoming address bits
+use the existing caller-owned argument packet even for short signatures, with
+the logical source prototype retained. Stock verification still checks the
+actual writable extent; loaded addresses, annotated inputs and pointee escapes
+are excluded. This equivalence requires integral 64-bit pointers.
+
 A union interval can supply mutable scalar bytes when every declared
 alternative covers that same interval with scalar storage. Other bytes in
 those alternatives may contain pointers; they grant no additional access.

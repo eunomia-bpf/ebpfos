@@ -12,6 +12,7 @@
 #include "idioms/writable_scalar_arguments.h"
 #include "idioms/writable_byte_arguments.h"
 #include "idioms/fixed_memory_equality.h"
+#include "idioms/pointer_exchange_values.h"
 #include "plan/koperation_result.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
@@ -831,7 +832,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     debug.finalize();
     unsigned pointerDifferences=ebpfos::lowerSameObjectPointerDifferences(module);
     unsigned memoryEqualities=ebpfos::lowerFixedMemoryEquality(module);
-    changed |= pointerDifferences!=0 || memoryEqualities!=0;
+    unsigned pointerExchanges=ebpfos::lowerPointerExchangeValues(module);
+    changed |= pointerDifferences!=0 || memoryEqualities!=0 || pointerExchanges!=0;
     // Infer the required incoming record extents while the original loads
     // still describe representation copies. Keep those ABI requirements
     // across ordinary scalar-returning read lowering, without LLVM nonnull.
@@ -848,7 +850,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
         {"forward_enums",enums},{"read_chain_loads",chainLoads},
         {"same_object_pointer_differences",pointerDifferences},
-        {"fixed_memory_equalities",memoryEqualities}})<<'\n';
+        {"fixed_memory_equalities",memoryEqualities},{"pointer_exchanges",pointerExchanges}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
@@ -1415,11 +1417,13 @@ struct CallTypes : PassInfoMixin<CallTypes> {
     ImageTypes types(path,module.getDataLayout());
     unsigned differences=ebpfos::lowerSameObjectPointerDifferences(module);
     unsigned equalities=ebpfos::lowerFixedMemoryEquality(module);
+    unsigned exchanges=ebpfos::lowerPointerExchangeValues(module);
     unsigned unused=0,tagged=callParameters(module,types,unused);
     if (verifyModule(module,&errs()))report_fatal_error("invalid BTF call argument descriptions");
     outs()<<json::Value(json::Object{{"call_parameters",tagged},{"unused_pointer_operands",unused},
-        {"same_object_pointer_differences",differences},{"fixed_memory_equalities",equalities}})<<'\n';
-    return tagged || unused || differences || equalities ? PreservedAnalyses::none() : PreservedAnalyses::all();
+        {"same_object_pointer_differences",differences},{"fixed_memory_equalities",equalities},
+        {"pointer_exchanges",exchanges}})<<'\n';
+    return tagged || unused || differences || equalities || exchanges ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 

@@ -2,6 +2,7 @@
 
 | Rule / step | Whole-image output | Newly admitted | Differential test |
 | --- | --- | --- | --- |
+| Full unowned pointer XCHG lowers to integer XCHG; closed address-bit inputs use caller-owned packets, including short signatures; ordering retained | All **168** latest WK writer failures paired: **165 → 165 compiled / 20 → 21 admitted**, no losses; **330 complete stock load records** | Core locking `rt_mutex_init_proxy_locked`: **0 → 1**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged native body, **4,096 pairs / four original views plus tag bits / zero mismatches**, **1,984 NULL / 2,112 private-object inputs**; exact object canonical stock-admitted; 31-byte caller rejected against 32 bytes |
 | Bounded arrays of complete unowned pointer-representation slots retain original indexed reads and stores; every reachable slot is checked | All **168** latest WK writer failures paired: **165 → 165 compiled / 18 → 20 admitted**, no losses; **330 complete stock load records** | Core RCU `rcu_segcblist_advance` and `rcu_segcblist_accelerate`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged native accelerator, **4,096 pairs / 10 original views / three windows / zero mismatches**, including **4,010 write cases**; exact object canonical stock-admitted; 119-byte caller rejected against 120 bytes |
 | Fixed bounded `bcmp`/`memcmp` equality exposes exact bytes; full unowned address slots stay numeric, with closed source readers and bounded writer contracts | All **168** latest WK writer failures paired: **165 → 165 compiled / 15 → 16 admitted**, no losses; **330 complete stock load records** | Core verifier `maybe_widen_reg`: **0 → 1**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged native body and comparators, **4,096 pairs / 34 original views / seven windows / zero mismatches**, including **19 guarded-write cases**; exact object canonical stock-admitted; 111-byte output rejected against 112 bytes |
 | Same-object pointer differences retain scalar byte offsets through acyclic PHI/select paths; closed record output joins require every incoming extent | All **170** latest WK writer failures paired: **167 → 167 compiled / 20 → 23 admitted**, no losses; **334 complete stock load records** | Core BPF `array_map_gen_lookup`, `percpu_array_map_gen_lookup`, `array_of_map_gen_lookup`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged native emitter, **4,096 pairs, 44 original views across nine windows, zero mismatches**; all three return outcomes in every window; exact object stock-admitted; 79-byte caller rejected against 80 bytes |
@@ -628,6 +629,19 @@
 - Frame-address raw: `results/u-frame-address-20261008-pilot.tar.gz`; **104 LLVM/MC controls** (including transitive pure-call contracts). L1 `b2d4ace48` emits one MOV for each descriptor; unsigned proof results grant no pointer authority. Depths above zero, tail-call-reachable programs and exception callbacks remain unsupported. Code/stack addresses relocate: the differential compares identity and ordering, not numeric addresses across guests. The first load exposed a missing proof-service binding; the fixed registration passes. The final transitive-contract rule was rerun with the same 1,024 zero-mismatch pairs and scalar rejection; raw: `results/u-frame-address-20261008-chain.tar.gz`. Whole-image A/B orchestration and results: `results/u-frame-address-20261008/`. Latest canonical WK is **13,736 compiled / 1,759 admitted / 1,648 closure-complete**; this rule is still a candidate until the paired full-image admission delta is known.
 
   Both snapshot MOVs carry P's source-DF preservation fact. The regenerated differential object is byte-identical to the stock-loaded, executed chain pilot (`de8f112ffe30…`); final 104 controls pass. Raw: `results/u-frame-address-20261008-direction.tar.gz`.
+
+- Pointer-exchange raw: `results/u-writer-next3-20261009.tar.gz`; summary:
+  `results/u-writer-next3-20261009/summary.json`. Five lowered and nine excluded
+  LLVM controls, existing pointer-storage and argument-packet regressions pass.
+  The same execution object (`448fb15edcaa…`) passes the original canonical
+  stock image and runs on the unchanged-checker NET=y variant. Native LLVM body
+  diff is zero. The private constructor clears its wait tree before reading it;
+  the tagged-owner branch and concurrent lock behavior are not claimed. The
+  first NULL-input driver exposed BPF select masking of an address; explicit
+  diagnostic input branches fix it, with raw failure retained. No product
+  runtime guard, native binding or verifier change. Latest completed WK remains
+  **13,423 compiled / 2,576 admitted / 2,392 closure-complete**; full acceptance
+  awaits the next matching WK run.
 
 - Numeric address raw: `results/u-address-writers-20261008.tar.gz`; summary:
   `results/u-address-writers-20261008/summary.json`. **Seven contracts / 14

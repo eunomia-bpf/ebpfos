@@ -10,13 +10,14 @@ namespace ebpfos {
 // An ordinary full-slot copy observes address bits, without establishing an
 // owned reference or pointee access. Only declared mutable, unannotated output
 // pointer slots qualify; the stock verifier still checks actual writable bytes.
-inline bool pointerRepresentationStore(llvm::StoreInst &store) {
+inline bool pointerRepresentationStorage(llvm::Value *address) {
   using namespace llvm;
-  auto *value=store.getValueOperand();
-  auto *address=store.getPointerOperand();
-  if(store.isAtomic() || !value->getType()->isPointerTy() ||
-      value->getType()->getPointerAddressSpace() || address->getType()->getPointerAddressSpace())return false;
-  const auto &layout=store.getModule()->getDataLayout();
+  if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace())return false;
+  auto *instruction=dyn_cast<Instruction>(address);
+  auto *formal=dyn_cast<Argument>(address);
+  auto *module=instruction ? instruction->getModule() : formal ? formal->getParent()->getParent() : nullptr;
+  if(!module)return false;
+  const auto &layout=module->getDataLayout();
   if(layout.getPointerSize(0)!=8)return false;
   auto destination=joinedWriterOffsets(address);
   auto *argument=destination ? destination->root : nullptr;
@@ -33,5 +34,11 @@ inline bool pointerRepresentationStore(llvm::StoreInst &store) {
       [&](uint64_t offset,uint64_t bytes) {
         return pointerSourceSpan(pointer->getBaseType(),offset,bytes,8);
       });
+}
+inline bool pointerRepresentationStore(llvm::StoreInst &store) {
+  auto *value=store.getValueOperand();
+  return !store.isAtomic() && value->getType()->isPointerTy() &&
+      !value->getType()->getPointerAddressSpace() &&
+      pointerRepresentationStorage(store.getPointerOperand());
 }
 } // namespace ebpfos

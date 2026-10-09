@@ -37,7 +37,11 @@ Shape shape(FunctionType *type, AttributeList attributes = {}) {
   return result;
 }
 bool eligible(FunctionType *type, AttributeList attributes = {}) {
-  if (type->isVarArg() || type->getNumParams() <= 5) return false;
+  if (type->isVarArg()) return false;
+  bool addressWord = false;
+  for (unsigned i=0;i<type->getNumParams();++i)
+    addressWord |= attributes.hasParamAttr(i,"ebpfos.address.word");
+  if (type->getNumParams()<=5 && !addressWord) return false;
   auto word = [](Type *t) {
     return (t->isIntegerTy() && t->getIntegerBitWidth() <= 64) ||
            (t->isPointerTy() && t->getPointerAddressSpace() == 0);

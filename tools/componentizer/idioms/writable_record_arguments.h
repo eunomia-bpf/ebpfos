@@ -336,6 +336,10 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       bool numericSlotRead=read && !read->isAtomic() && scalar->isIntegerTy() &&
           range.low==range.high && pointerSpan(offset,bytes.getFixedValue()) &&
           numericAddressUses(*read);
+      auto *exchange=dyn_cast<AtomicRMWInst>(user);
+      bool numericExchange=exchange && exchange->getOperation()==AtomicRMWInst::Xchg &&
+          scalar->isIntegerTy(64) && exchange->getMetadata("ebpfos.pointer.representation.exchange") &&
+          writerPointerSlots(range,value,8,layout,pointerSpan) && numericAddressUses(*exchange);
       if (scalar->isPointerTy()) {
         auto *load = dyn_cast<LoadInst>(user);
         bool numericRead=load && !load->isAtomic() && numericPointerRead(*load) &&
@@ -345,7 +349,7 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         bool checkedRead=load && !load->isAtomic() && range.low==range.high &&
             checkedPointerRead(*load) && pointerSpan(offset,bytes.getFixedValue());
         if(!literalSlot && !copiedSlot && !numericRead && !checkedRead)return false;
-      } else if (!literalSlot && !numericSlotRead && !scalarInterval(range, bytes.getFixedValue(),value)) {
+      } else if (!literalSlot && !numericSlotRead && !numericExchange && !scalarInterval(range, bytes.getFixedValue(),value)) {
         if(range.low!=range.high)return false;
         // LLVM combines adjacent scalar fields into integer accesses. Prove
         // the original byte span without splitting the operation: each byte

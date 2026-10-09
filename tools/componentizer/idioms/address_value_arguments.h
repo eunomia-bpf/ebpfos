@@ -5,6 +5,7 @@
 #include "readonly_source_types.h"
 #include "numeric_address_uses.h"
 #include "numeric_pointer_reads.h"
+#include "pointer_exchange_values.h"
 #include "read_loads.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/IR/IRBuilder.h"
@@ -192,7 +193,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
   for (Function &function : module) functions.push_back(&function);
   unsigned changed = 0;
   for (Function *old : functions) {
-    if ((describeOnly && old->isDeclaration()) || old->isVarArg() || old->arg_size() <= 5 ||
+    if ((describeOnly && old->isDeclaration()) || old->isVarArg() ||
         old->hasFnAttribute(Attribute::Naked) || old->hasFnAttribute(Attribute::AllocSize)) continue;
     auto *result = old->getReturnType();
     if (!result->isVoidTy() &&
@@ -205,7 +206,16 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         })) continue;
     unsigned pointers = 0;
     for (Argument &argument : old->args()) pointers += argument.getType()->isPointerTy();
-    if (pointers <= 4) continue;
+    bool wide = old->arg_size() > 5 && pointers > 4;
+    // A closed representation-only atomic input also needs a word in
+    // caller-owned storage even when the original register ABI fits.
+    bool exchanges = llvm::any_of(old->args(), [&](Argument &argument) {
+      auto descriptor=old->getAttributes().getParamAttr(argument.getArgNo(), "ebpfos.address.value");
+      return argument.getType()->isPointerTy() &&
+          (exchangeAddressArgument(argument) || (old->isDeclaration() &&
+           descriptor.isStringAttribute() && descriptor.getValueAsString()=="exchange"));
+    });
+    if (!wide && !exchanges) continue;
     auto *scope = old->getSubprogram();
     if (!scope || !scope->getType() || scope->getType()->getTypeArray().size() != old->arg_size() + 1) continue;
     SmallVector<CallInst *, 8> callers;
@@ -238,8 +248,11 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       bool readDescriptor = descriptor.isStringAttribute() && descriptor.getValueAsString() == "read";
       bool discard = descriptor.isStringAttribute() && descriptor.getValueAsString() == "unused";
       bool described = descriptor.isStringAttribute() &&
-          (descriptor.getValueAsString() == "i64" || discard || readDescriptor);
+          (descriptor.getValueAsString() == "i64" || descriptor.getValueAsString() == "exchange" || discard || readDescriptor);
       if (old->isDeclaration() && !described) continue;
+      bool exchange = !old->isDeclaration() ? exchangeAddressArgument(argument) :
+          descriptor.isStringAttribute() && descriptor.getValueAsString()=="exchange";
+      if (!wide && !exchange) continue;
       if (old->isDeclaration()) { unused = discard; read = readDescriptor; }
       // Extraction and later optimization must use the prepared slot choice.
       // If its reads disappear, retain the same physical address-word ABI.
@@ -370,7 +383,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       // body is checked again, and declarations use that same physical ABI.
       unsigned newReaders = 0;
       for (unsigned index : selected) {
-        StringRef value = is_contained(discarded, index) ? "unused" : is_contained(readers, index) ? "read" : "i64";
+        StringRef value = is_contained(discarded, index) ? "unused" : is_contained(readers, index) ? "read" : exchangeAddressArgument(*old->getArg(index)) ? "exchange" : "i64";
         auto original = old->getAttributes().getParamAttr(index, "ebpfos.address.value");
         if (original.isStringAttribute() && original.getValueAsString() == value) continue;
         old->addParamAttr(index, Attribute::get(module.getContext(), "ebpfos.address.value", value));
