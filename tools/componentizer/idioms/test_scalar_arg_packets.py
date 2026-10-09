@@ -91,6 +91,11 @@ def main():
                             if line.startswith('define') and '@six_with_unused(' in line)
     assert unused_prototype.count('ptr ') == 3 and unused_prototype.count(',') == 4
     assert '__ebpfos_unused_argument' in text
+    read_prototype = next(line for line in text.splitlines()
+                          if line.startswith('define') and '@six_with_reads(' in line)
+    assert read_prototype.count('ptr ') == 5  # Four memory inputs and the tail.
+    assert 'r1,2,3,4,;' in text  # The read address and seed occupy tail words.
+    assert '__ebpfos_read_64_a8_volatile' in text and 'ebpfos.checked.read' in text
     run('pointer-repeat', [*opt, pointer_fixed, '-o', a.out / 'pointers-twice.bc'])
     assert pointer_fixed.read_bytes() == (a.out / 'pointers-twice.bc').read_bytes()
     run('pointer-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', pointer_fixed,

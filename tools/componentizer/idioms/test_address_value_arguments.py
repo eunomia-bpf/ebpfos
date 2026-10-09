@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Numeric-only/unused pointer arguments and extracted ABI; WK owns admission."""
+"""Address arguments and extracted logical ABI; WK owns admission."""
 import argparse
 import csv
 import json
+import resource
 from pathlib import Path
 import subprocess
 
@@ -13,6 +14,7 @@ def main():
         parser.add_argument('--' + name, type=Path, required=True)
     a = parser.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     commands = []
 
     def run(label, argv, fail=False):
@@ -50,8 +52,8 @@ EXTRA
 !14 = !DILocation(line: 1, column: 1, scope: !4)
 '''.replace('FIRST', attributes).replace('FN', '')
             .replace('BODY', '\n'.join(line + ', !dbg !14' for line in
-                ('%keep_b = load volatile i64, ptr %b\n %keep_c = load volatile i64, ptr %c\n'
-                 ' %keep_d = load volatile i64, ptr %d\n %keep_e = load volatile i64, ptr %e\n' + body).splitlines()))
+                ('store volatile i64 %n, ptr %b\n store volatile i64 %n, ptr %c\n'
+                 ' store volatile i64 %n, ptr %d\n store volatile i64 %n, ptr %e\n' + body).splitlines()))
             .replace('EXTRA', extra).replace('SIGNATURE', signature or '!3, !3, !3, !3, !3, !2')
             .replace('ANNOTATION', tag))
         return p
@@ -82,7 +84,12 @@ define i64 @caller(i64 %n, ptr %memory) {
  ret i64 %r
 }
 ''', '', None, '', True),
-        ('load', '%x = load i64, ptr %a\n ret i64 %x', '', '', None, '', False),
+        ('load', '%x = load i64, ptr %a\n ret i64 %x', '', '', None, '', True),
+        ('nonnull-read', '%x = load i64, ptr %a\n ret i64 %x', '', 'nonnull', None, '', True),
+        ('volatile-read', '%p = getelementptr i8, ptr %a, i64 %n\n %x = load volatile i8, ptr %p, align 1\n %z = zext i8 %x to i64\n ret i64 %z', '', '', None, '', True),
+        ('atomic-read', '%x = load atomic i64, ptr %a seq_cst, align 8\n ret i64 %x', '', '', None, '', False),
+        ('pointer-read', '%p = load ptr, ptr %a\n %x = ptrtoint ptr %p to i64\n ret i64 %x', '', '', None, '', False),
+        ('read-escape', '%x = load i64, ptr %a\n %z = call i64 @observer(ptr %a)\n ret i64 %x', 'declare i64 @observer(ptr)', '', None, '', False),
         ('store', 'store i64 %n, ptr %a\n ret i64 %n', '', '', None, '', False),
         ('forward', '%x = call i64 @observer(ptr %a)\n ret i64 %x', 'declare i64 @observer(ptr)', '', None, '', False),
         ('pointer-test', '%x = ptrtoint ptr %a to i64\n %p = icmp eq ptr %a, null\n %r = select i1 %p, i64 0, i64 %x\n ret i64 %r', '', '', None, '', False),
@@ -107,6 +114,9 @@ define i64 @caller(i64 %n, ptr %memory) {
             run(name + '-repeat', [*opt, output, '-o', a.out / (name + '-twice.bc')])
             twice = run(name + '-twice-ir', ['llvm-dis-18', a.out / (name + '-twice.bc'), '-o', '-'])
             assert text.splitlines()[1:] == twice.splitlines()[1:]
+            if name in ('load', 'volatile-read', 'nonnull-read'):
+                assert '__ebpfos_read_' in text and 'arg:untrusted' in text
+                assert 'read.address' in text and 'inttoptr' in text
             if name.startswith('unused'):
                 assert '__ebpfos_unused_argument' in text and 'ptrtoint' not in text
             if name == 'unused-call':
@@ -114,6 +124,27 @@ define i64 @caller(i64 %n, ptr %memory) {
         else:
             run(name + '-before', ['opt-18', '-passes=verify', p, '-o', a.out / (name + '-before.bc')])
             assert output.read_bytes() == (a.out / (name + '-before.bc')).read_bytes(), name
+    # Later optimization must retain the prepared slot choice, even when a
+    # different reader becomes eligible or the chosen load disappears. A
+    # marker never authorizes a changed body that now writes through the slot.
+    choice = source('read-choice', '%x = load i64, ptr %a\n %y = load i64, ptr %b\n %z = add i64 %x, %y\n ret i64 %z')
+    choice_text = choice.read_text().replace('ptr %b,', 'ptr "ebpfos.address.value"="read" %b,', 1)
+    choice_text = choice_text.replace('store volatile i64 %n, ptr %b, !dbg !14', '')
+    for name, text, expected in [
+        ('read-choice', choice_text, True),
+        ('read-choice-dead', choice_text.replace('%y = load i64, ptr %b', '%y = add i64 %n, 0'), True),
+        ('read-choice-write', choice_text.replace('%y = load i64, ptr %b',
+            'store volatile i64 %n, ptr %b, !dbg !14\n %y = load i64, ptr %b'), False),
+    ]:
+        p = a.out / (name + '.ll'); p.write_text(text)
+        output = a.out / (name + '.bc'); run(name, [*opt, p, '-o', output])
+        if expected:
+            lowered = run(name + '-ir', ['llvm-dis-18', output, '-o', '-'])
+            assert 'r0,2,3,4,;' in lowered and '__ebpfos_address_bits' in lowered
+        else:
+            baseline = a.out / (name + '-before.bc')
+            run(name + '-before', ['opt-18', '-passes=verify', p, '-o', baseline])
+            assert output.read_bytes() == baseline.read_bytes()
     # Callback tables retain their C function prototype during preparation.
     # The descriptor crosses extraction and is consumed on the exported body.
     prepared = a.out / 'escaped-prepared'
@@ -129,7 +160,9 @@ define i64 @caller(i64 %n, ptr %memory) {
     tables = {}
     for name, record, body in [('good', 'record_a', plain), ('bad', 'record_b', plain),
                                ('unused-good', 'record_a', 'ret i64 %n'),
-                               ('unused-bad', 'record_b', 'ret i64 %n')]:
+                               ('unused-bad', 'record_b', 'ret i64 %n'),
+                               ('read-good', 'record_a', '%x = load i64, ptr %a\n ret i64 %x'),
+                               ('read-bad', 'record_b', '%x = load i64, ptr %a\n ret i64 %x')]:
         p = source(name + '-link', body, '''
 define i64 @caller(i64 %n) {
  %p = inttoptr i64 %n to ptr
@@ -154,15 +187,17 @@ define i64 @caller(i64 %n) {
             run(name + '-' + function + '-lower', [*opt, original, '-o', lowered])
             tables[name][function] = lowered.resolve()
     (a.out / 'members').write_text('caller\nroot\n')
-    for name in ('good', 'bad', 'unused-good', 'unused-bad'):
-        caller = 'unused-good' if name.startswith('unused-') else 'good'
+    for name in ('good', 'bad', 'unused-good', 'unused-bad', 'read-good', 'read-bad'):
+        caller = name.rsplit('-', 1)[0] + '-good' if '-' in name else 'good'
         table = a.out / (name + '-table.tsv')
         table.write_text('function\tunit\ncaller\t' + str(tables[caller]['caller']) +
                          '\nroot\t' + str(tables[name]['root']) + '\n')
         run(name + '-link', [a.linker.resolve(), '--units', table.resolve(),
             '--members', (a.out / 'members').resolve(), '--out', (a.out / (name + '-linked.bc')).resolve(),
             '--graph', (a.out / (name + '-graph.tsv')).resolve()], fail=name.endswith('bad'))
-    summary = {'positive_cases': 7, 'excluded_cases': 14, 'idempotent': True,
+    summary = {'positive_cases': sum(case[-1] for case in cases), 'excluded_cases': sum(not case[-1] for case in cases),
+               'read_address_argument_type_checks': True, 'idempotent': True,
+               'prepared_reader_slot_retained_and_body_rechecked': True,
                'extracted_logical_abi_preserved': True, 'linker_refuses_pointer_record_mismatch': True,
                'callback_table_source_prototype_preserved': True,
                'unused_argument_linker_refuses_pointer_record_mismatch': True,

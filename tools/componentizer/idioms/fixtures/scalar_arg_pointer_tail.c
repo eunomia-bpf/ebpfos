@@ -9,6 +9,14 @@ __attribute__((noinline)) word six_with_unused(const word *p, const word *q,
   if (!p || !q) return seed;
   return *p * 13 + *q * 23 + seed * 29;
 }
+// Read-only inputs can use address words; each original load is checked in
+// a real global reader, including its source volatile width and alignment.
+__attribute__((noinline)) word six_with_reads(const volatile word *p,
+    const volatile word *q, const volatile word *r, const volatile word *s,
+    const volatile word *t, word seed) {
+  if (!p) return seed;
+  return *p*13 + *q*23 + *r*31 + *s*47 + *t*67 + seed*29;
+}
 __attribute__((noinline)) word address_words(word a, word b, word c, word d) {
   return (a & 7) + (b >> 32) * 17 + (c ^ d) * 257;
 }
@@ -28,6 +36,16 @@ __attribute__((noinline)) word nine(word x, int y, word a, unsigned b,
 struct context { word args[5]; word result; };
 __attribute__((section("syscall"))) int __v_scalar_driver(struct context *ctx) {
   word p = ctx->args[2] ^ ctx->args[4], q = ctx->args[3] + ctx->args[1];
+  if (ctx->args[0] & 512) {
+    volatile word *words = ctx->args;
+    if (words[0] & 8)
+      ctx->result = six_with_reads(&p, &q, &ctx->args[2], &ctx->args[3],
+          &ctx->args[4], words[0]);
+    else
+      ctx->result = six_with_reads((const volatile word *)0, &q, &ctx->args[2],
+          &ctx->args[3], &ctx->args[4], words[0]);
+    return 0;
+  }
   if (ctx->args[0] & 256) {
     ctx->result = six_with_unused((ctx->args[0] & 7) == 0 ? (const word *)0 : &p,
         (ctx->args[0] & 7) == 1 ? (const word *)0 : &q, (void *)&p,

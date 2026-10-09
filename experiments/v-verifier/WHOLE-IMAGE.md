@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Carry excess closed read-only addresses in the caller-owned argument record, retaining four pointer registers; check the source scalar loads in ordinary global readers and retain logical linking types | Pending next WK full run; five address slots in four canonical functions described, not admissions. `ZSTD_buildFSETable_body_bmi2` now emits BPF through WK's compiler stages; whole-image LLVM verification passes | Existing argument control extended with five volatile inputs: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 NULL and 2,048 live addresses. Root and reader independently accepted, limits unchanged. Previous compiler reproduces stack-argument failure; typed linker rejects different source records |
 | Describe by-value records split into exact LLVM pointer/scalar fields before extraction and ordinary argument packing; retain logical source layouts | Pending next WK full run; original `__copy_xstate_to_uabi_buf` now emits BPF through WK's compiler stages. Eight source prototypes projected, not admissions; whole-image LLVM verification passes | Generic split-record control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 NULL and 2,048 live field values. Global independently accepted; previous compiler reproduces stack-argument failure; linker rejects a different record layout |
 | Replace wholly unused excess pointer inputs with zero scalar arguments before packing; retain logical source types, caller operand effects and musttail prototypes | Pending next WK full run; `ftrace_cpudump_callback` and `irq_domain_xlate_onecell` now emit BPF through WK's compiler stages. Preparation retains native executable bytes | Existing argument control: 4,096 paired native/eBPF KVM cases, zero differences across six words; global independently accepted. Previous compiler reproduces stack-argument failures; linker still rejects different source pointer records for ignored arguments |
 | Pass numeric-only excess pointer arguments as their scalar address values; retain source pointer types across extracted declarations and ordinary scalar packing | Pending next WK full run; core `__bpf_trace_devres` now emits BPF with one original pointer, three scalar registers and two scalar slots. Preparation retains its native executable bytes | Existing address-argument control: 4,096 paired native/eBPF KVM cases, zero differences; global independently accepted. Previous compiler reproduces stack-argument codegen failure; linker still rejects different source pointer records |
@@ -478,6 +479,12 @@ Unused-argument raw: `results/v-unused-pointer-args-20261008.tar.gz`
 and verification logs, coverage/observation JSON, snapshots and compiler patch).
 Preparation adds 44 argument descriptions, not admissions; LLVM verification
 passes. Trace/IRQ execution and WK admission delta remain unmeasured.
+
+Read-address ABI raw: `results/v-read-address-abi-20261009.tar.gz`
+(`host-complete/`, `existing-complete/`, `differential-complete/`,
+`zstd-complete-compile/`, observations, whole-image preparation/verification,
+compiler snapshots and diagnostics, including the initial scalar-register rejection).
+Canonical source execution and WK admission delta remain unmeasured.
 
 Split-record raw: `results/v-fragment-abi-20261008.tar.gz`
 (`host-complete/`, `host-complete-final/`, `differential-complete/`,
