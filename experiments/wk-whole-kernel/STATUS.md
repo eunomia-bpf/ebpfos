@@ -35,4 +35,4 @@ U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call
 
 Audit: 114 KVM archives, 14,005 complete loads; four missing records retried individually. Named-body and independent graph recomputation agree; 196 failed loads retain named successes. Raw named deltas: `results/wk-20261009T151459Z/function-delta.json.gz`.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). Watcher PID 1720869 started `wk-20261009T181325Z` with subsequent compiler changes.
+Active `wk-20261009T181325Z`: **13,893/20,965 compiled**, **+3** versus the completed run, no losses: `bpf_mprog_attach`, `iget5_locked_rcu`, `ilookup5_nowait` (argument ABI). Own-body/closure pending; six-worker load preparation. Compressed compiler delta: `results/wk-20261009T181325Z/compiler-function-delta.json.gz`. Watcher PID 1720869 reruns compiler changes. Command: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
