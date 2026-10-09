@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Carry incoming or mixed returned read views through caller-owned address words; check reads separately and retain source linking types | Pending next WK full run. Whole-image preparation describes 94 functions; LLVM type/argument verification passes. Core `strchr`, `strnchr` and `__next_zones_zonelist` gain checked reads and scalar result-compatible inputs; no isolated compilation gain | Existing read control, compiled as separate units: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,496 NULL and 1,600 live results, all eight byte offsets. Eight globals independently accepted; previous compiler cannot pass the returned scalar into the next reader's pointer interface |
 | Retain a writer's complete source extent when it also calls a closed reader through an exact record or const subobject view | Pending next WK full run. Whole-image LLVM verification adds 12 writer contracts, none lost; core `mark_ptr_or_null_reg` gains its 112-byte contract and passes the linked non-null call check that failed previously | Existing link control compiled as separate units: 4,096 paired native/eBPF KVM cases, zero differences across six words; all eight tags, NULL/live cursors and limits 0–3. Six globals independently accepted; previous compiler rejects nullable writable memory |
 | Check closed scalar-only reads through ordinary readers; erase native record identity only from the physical read interface, retaining source linking types | Pending next WK full run. Whole-image LLVM verification adds 4,968 checked reads; core `ip6_string` gains three while retaining stores, masks, shifts and joins | Existing read control: 4,096 paired native/eBPF KVM cases, zero differences across six words; volatile 8/16/32/64-bit fields, union-byte selection, signed bitfields and NULL-preserving forwarding. Eight globals independently accepted |
 | Retain exact source records on extracted writer declarations; forward complete matching subobjects and check reads through compiled scalar address results | Pending next WK full run. Whole-image LLVM verification adds 885 checked reads; core `xas_find_conflict` and `xas_find` gain 56-byte state contracts and nine/eight checked reads, preserving stores, masks, joins and volatility | Existing link control, compiled as separate units: 4,096 paired native/eBPF KVM cases, zero differences across six words; all eight tags, NULL/live cursors and limits 0–3. Five globals independently accepted; previous compiler fails the required non-null call contract |
@@ -636,3 +637,10 @@ Writer/read-view raw: `results/v-type-views-20261009.tar.gz`
 (whole-image LLVM checks, exact compiler snapshots, WK prior rows, core compiler
 and linked-call comparisons, declaration/read/writer regressions, separate KVM
 boots and stock logs). Core execution and WK admission increase remain unmeasured.
+
+Returned-read-view raw: `results/v-read-results-20261009.tar.gz` (whole-image
+LLVM checks, core compiler comparisons, caller-fact/module-order/extraction
+regressions, separate KVM boots and stock logs, exact source/binary snapshots).
+Compiler base `8b49eaef` plus this rule; other stages frozen from WK `091650`.
+Core execution and WK admission increase remain unmeasured; canonical files are
+referenced only. The KVM execution image is the separately identified #108 image.

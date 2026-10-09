@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import re
 import resource
 from pathlib import Path
 import subprocess
@@ -354,6 +355,120 @@ define i64 @caller(i64 %n) {
         run(name + '-link', [a.linker.resolve(), '--units', table.resolve(),
             '--members', (a.out / 'members').resolve(), '--out', (a.out / (name + '-linked.bc')).resolve(),
             '--graph', (a.out / (name + '-graph.tsv')).resolve()], fail=name.endswith('bad'))
+    # Returned incoming views require address words even for a small register
+    # signature. The original source prototype survives; loads remain checked
+    # and a call returning a view must not conceal a subsequent write.
+    returned_source=a.out/'returned-source.c'
+    returned_source.write_text(r'''
+typedef unsigned long word;
+struct node { struct node *volatile next; word value; };
+extern const struct node *unknown_result(const struct node *);
+const struct node *saved_result;
+const struct node *identity_only(const struct node *p) { return p; }
+__attribute__((noinline)) const struct node *identity(const struct node *p) {
+    return p && *(const volatile word *)&p->value == ~(word)0 ? 0 : p;
+}
+const struct node *incoming(const struct node *p,word n) { return p && (p->value & n) ? p : 0; }
+const unsigned char *member(const struct node *p,word n) {
+    return p && p->value != ~n ? (const unsigned char *)&p->value+(n&7) : 0;
+}
+const struct node *mixed(const struct node *p,word n) { return !p || (p->value & n) ? p : p->next; }
+const struct node *forwarded(const struct node *p,word n) {
+    const struct node *q=identity(p);return q && (q->value & n) ? q : 0;
+}
+const struct node *loaded(const struct node *p) { return p->next; }
+const struct node *hidden_write(const struct node *p,word n) {
+    struct node *q=(struct node *)identity(p);q->value=n;return q;
+}
+const struct node *writer(const struct node *p,word n) { ((struct node *)p)->value=n;return p; }
+const struct node *atomic_reader(const struct node *p) {
+    return __atomic_load_n(&p->value,__ATOMIC_RELAXED) ? p : 0;
+}
+const struct node *escaped(const struct node *p) { saved_result=p;return p; }
+const struct node *unknown_reader(const struct node *p) { return unknown_result(p); }
+const struct node __attribute__((btf_type_tag("owner"))) *tagged_result(const struct node *p) { return p; }
+const struct node *tagged_input(const struct node __attribute__((btf_type_tag("owner"))) *p) { return p; }
+const struct node *short_roundtrip(const struct node *p) { return (const struct node *)(word)(unsigned)(word)p; }
+''')
+    returned_bc=a.out/'returned-source.bc'
+    run('returned-source',['clang-18','-target','bpf','-O1','-g','-fno-delete-null-pointer-checks',
+                           '-emit-llvm','-c',returned_source,'-o',returned_bc])
+    returned_prepared=a.out/'returned-prepared'
+    run('returned-prepare',[a.units.resolve(),'--prepare','--input',returned_bc,'--out',returned_prepared])
+    returned_text=run('returned-described',['llvm-dis-18',returned_prepared/'linked.bc','-o','-'])
+    returning=('identity_only','identity','incoming','member','mixed','forwarded','short_roundtrip')
+    excluded=('loaded','hidden_write','writer','atomic_reader','escaped','unknown_reader',
+              'tagged_result','tagged_input')
+    for name in (*returning,*excluded):
+        prototype=next(l for l in returned_text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
+        assert ('"ebpfos.address.value"="read-result"' in prototype)==(name in returning),name
+        if name in returning:assert '"ebpfos.read.graph"="read"' not in prototype,name
+    lowered=a.out/'returned-lowered.bc'
+    run('returned-lower',[*opt,returned_prepared/'linked.bc','-o',lowered])
+    lowered_text=run('returned-revised',['llvm-dis-18',lowered,'-o','-'])
+    for name in returning:
+        prototype=next(l for l in lowered_text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
+        assert 'ebpfos.source.value-abi' in prototype and '%scalar_tail' in prototype,prototype
+    identity_body=re.search(r'^define[^\n]+@identity\(.*?^}',returned_text,re.M|re.S).group()
+    (a.out/'returned-caller-first.ll').write_text(returned_text.replace(identity_body,'')+'\n'+identity_body+'\n')
+    run('returned-caller-first-lower',[*opt,a.out/'returned-caller-first.ll','-o',a.out/'returned-caller-first.bc'])
+    caller_first=run('returned-caller-first-ir',['llvm-dis-18',a.out/'returned-caller-first.bc','-o','-'])
+    forwarded_line=next(l for l in caller_first.splitlines() if l.startswith('define ') and '@forwarded(' in l)
+    assert '%scalar_tail' in forwarded_line,forwarded_line
+    # A stale descriptor cannot scalarize an available body that now writes.
+    changed=returned_text
+    writer_line=next(l for l in changed.splitlines() if l.startswith('define ') and '@writer(' in l)
+    changed=changed.replace(writer_line,writer_line.replace('@writer(ptr ', '@writer(ptr "ebpfos.address.value"="read-result" ',1))
+    (a.out/'returned-changed.ll').write_text(changed)
+    run('returned-changed',[*opt,a.out/'returned-changed.ll','-o',a.out/'returned-changed.bc'])
+    changed_text=run('returned-changed-ir',['llvm-dis-18',a.out/'returned-changed.bc','-o','-'])
+    writer_line=next(l for l in changed_text.splitlines() if l.startswith('define ') and '@writer(' in l)
+    assert '%scalar_tail' not in writer_line,writer_line
+    # LLVM's optimized C truncation is an exact full-width mask, which is a
+    # supported address representation. Keep explicit narrow SSA steps outside
+    # the graph instead of pretending that the optimized C still contains them.
+    narrow=returned_text.replace(' "ebpfos.address.value"="read-result"','')
+    narrow=narrow.replace('%3 = and i64 %2, 4294967295,',
+                          '%narrow = trunc i64 %2 to i32\n  %3 = zext i32 %narrow to i64,')
+    assert '%narrow = trunc i64 %2 to i32' in narrow
+    (a.out/'returned-narrow.ll').write_text(narrow)
+    run('returned-narrow-prepare',[a.units.resolve(),'--prepare','--input',a.out/'returned-narrow.ll',
+                                    '--out',a.out/'returned-narrow-prepared'])
+    narrow_text=run('returned-narrow-described',['llvm-dis-18',a.out/'returned-narrow-prepared/linked.bc','-o','-'])
+    narrow_line=next(l for l in narrow_text.splitlines() if l.startswith('define ') and '@short_roundtrip(' in l)
+    assert '"ebpfos.address.value"="read-result"' not in narrow_line,narrow_line
+    # Real strchr callers carry dereferenceable facts for literal strings.
+    # Such facts must not make preparation and the extracted root choose
+    # different physical interfaces; special calling conventions still fail.
+    promised=returned_text.replace(' "ebpfos.address.value"="read-result"','')
+    promised=promised.replace('call ptr @identity(ptr noundef %0)',
+                              'call ptr @identity(ptr noundef nonnull noalias align 8 dereferenceable(16) %0)')
+    assert 'nonnull noalias align 8 dereferenceable(16)' in promised
+    (a.out/'returned-promised.ll').write_text(promised)
+    run('returned-promised-prepare',[a.units.resolve(),'--prepare','--input',a.out/'returned-promised.ll',
+                                     '--out',a.out/'returned-promised-prepared'])
+    promised_text=run('returned-promised-described',['llvm-dis-18',a.out/'returned-promised-prepared/linked.bc','-o','-'])
+    identity_line=next(l for l in promised_text.splitlines() if l.startswith('define ') and '@identity(' in l)
+    assert '"ebpfos.address.value"="read-result"' in identity_line,identity_line
+    run('returned-promised-lower',[*opt,a.out/'returned-promised-prepared/linked.bc','-o',a.out/'returned-promised.bc'])
+    promised_lowered=run('returned-promised-ir',['llvm-dis-18',a.out/'returned-promised.bc','-o','-'])
+    identity_line=next(l for l in promised_lowered.splitlines() if l.startswith('define ') and '@identity(' in l)
+    assert '%scalar_tail' in identity_line,identity_line
+    # Production extraction must preserve the same interface when the caller
+    # sees only the prepared read-result declaration.
+    extracted=a.out/'returned-extracted'
+    run('returned-extract',[a.units.resolve(),'--input',a.out/'returned-promised-prepared/linked.bc','--out',extracted])
+    rows=list(csv.DictReader((extracted/'functions-0.tsv').open(),delimiter='\t'))
+    for name in ('identity','forwarded'):
+        row=next(row for row in rows if row['function']==name)
+        lowered=a.out/('returned-extracted-'+name+'.bc')
+        run('returned-extracted-'+name+'-lower',[*opt,extracted/(row['id']+'.bc'),'-o',lowered])
+        text=run('returned-extracted-'+name+'-ir',['llvm-dis-18',lowered,'-o','-'])
+        header=next(l for l in text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
+        assert '%scalar_tail' in header,header
+        if name=='forwarded':
+            declaration=next(l for l in text.splitlines() if l.startswith('declare ') and '@identity(' in l)
+            assert 'ptr nocapture readonly' in declaration and 'ebpfos.source.value-abi' in declaration,declaration
     summary = {'positive_cases': sum(case[-1] for case in cases), 'excluded_cases': sum(not case[-1] for case in cases),
                'read_address_argument_type_checks': True, 'idempotent': True,
                'pointer_result_and_source_prototype_retained': True,
@@ -364,6 +479,11 @@ define i64 @caller(i64 %n) {
                'callback_table_source_prototype_preserved': True,
                'unused_argument_linker_refuses_pointer_record_mismatch': True,
                'unused_call_preserves_operand_effects': True,
+               'returned_view_profiles':len(returning),'excluded_returned_view_profiles':len(excluded),
+               'returned_call_results_checked_for_writes':True,
+               'explicit_narrow_address_roundtrip_excluded':True,
+               'pointer_promises_do_not_change_prepared_result_interface':True,
+               'returned_views_lower_in_either_module_order_and_after_extraction':True,
                'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

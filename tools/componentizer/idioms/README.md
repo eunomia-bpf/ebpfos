@@ -100,6 +100,16 @@ need the retained read profile and matching logical source prototype. The call
 contributes no write, and member qualifiers and ownership annotations still match.
 `test_required_writer_declarations.py` covers both reader and writer forwarding.
 
+Readers returning an incoming or mixed pointer view carry its input address bits
+in the existing caller-owned argument record, including small signatures. Every
+read is checked by an ordinary compiled reader; the result supplies bits without
+memory authority. Preparation retains a separate `read-result` requirement and
+the logical source prototype across extracted declarations. Available bodies are
+rechecked, including uses of called readers' returned views. Pointer optimizer
+facts are dropped when converting an input to an integer; special memory calling
+conventions, writes, atomics, escapes and annotated source types stay excluded.
+`test_address_value_arguments.py` checks both module orders and extraction.
+
 ## Wide integer arithmetic
 
 `wide_integer.cpp` supplies `ebpfos-wide-integers`, run after optimization.

@@ -5,6 +5,7 @@
 #include "readonly_source_types.h"
 #include "numeric_address_uses.h"
 #include "numeric_pointer_reads.h"
+#include "checked_pointer_reads.h"
 #include "pointer_exchange_values.h"
 #include "user_address_values.h"
 #include "read_loads.h"
@@ -46,15 +47,18 @@ inline bool unusedAddressArgument(llvm::Argument &argument) {
 // Closed pointer chains retain their loaded bits; every downstream read is
 // checked too, so loading an address never grants memory authority.
 // Unused inputs become zero words. Writes, unknown memory operations,
-// pointer forwarding/returns and escaped callable interfaces remain unchanged.
+// escaped callable interfaces remain unchanged. A returned read view uses the
+// same caller-owned words so its address can reach the scalar result register.
 // Close the complete local address graph. The only forwarding permitted is
 // an ordinary reader emitted by this compiler, whose body is verified too.
-// Atomic reads, writes, pointer loads, returns and unknown calls stay excluded.
+// Atomic reads, writes and unknown calls stay excluded. Returning an address
+// requires a separate representation profile; it never supplies a pointee.
 
 inline bool readAddressArgument(llvm::Argument &argument,
                                 llvm::SmallPtrSetImpl<llvm::LoadInst *> &reads,
                                 llvm::SmallPtrSetImpl<llvm::Argument *> *forwarded = nullptr,
-                                llvm::SmallPtrSetImpl<llvm::MemCpyInst *> *copies = nullptr) {
+                                llvm::SmallPtrSetImpl<llvm::MemCpyInst *> *copies = nullptr,
+                                bool *returnedAddress = nullptr) {
   using namespace llvm;
   SmallVector<Value *, 16> pending{&argument}; SmallPtrSet<Value *, 32> seen;
   bool observed = false;
@@ -63,6 +67,36 @@ inline bool readAddressArgument(llvm::Argument &argument,
     for (Use &use : value->uses()) {
       auto *user = use.getUser();
       if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user)) continue;
+      if (auto *ret = dyn_cast<ReturnInst>(user); returnedAddress && ret &&
+          ret->getReturnValue() == value && value->getType()->isPointerTy() &&
+          addressRepresentationResult(*ret->getFunction())) {
+        // Loaded address results already cross the ordinary scalar read ABI.
+        // Only an incoming or mixed view needs a new argument-word interface.
+        *returnedAddress |= !loadedReadAddress(*value);
+        continue;
+      }
+      if (returnedAddress && value->getType()->isIntegerTy(64)) {
+        if (auto *pointer=dyn_cast<IntToPtrInst>(user)) {
+          if (pointer->getAddressSpace()) return false;
+          pending.push_back(pointer);continue;
+        }
+        auto *instruction=dyn_cast<Instruction>(user);
+        if (instruction && readAddressWordStep(*instruction,*value)) {
+          pending.push_back(instruction);continue;
+        }
+        if (instruction && numericAddressOperation(*instruction) &&
+            numericAddressUses(*instruction)) continue;
+        if (auto *ret=dyn_cast<ReturnInst>(user);ret &&
+            ret->getReturnValue()==value && ret->getFunction()->getReturnType()->isIntegerTy()) continue;
+        // A callee visited earlier in this module may already use address
+        // words. Follow its real body below, including its returned view.
+        auto *call=dyn_cast<CallInst>(user);
+        auto *callee=call ? call->getCalledFunction() : nullptr;
+        if (!callee || !call->isArgOperand(&use) ||
+            call->getArgOperandNo(&use)>=callee->arg_size() ||
+            !callee->getAttributes().hasParamAttr(call->getArgOperandNo(&use),
+                                                 "ebpfos.address.word")) return false;
+      }
       // An unowned output slot can observe loaded address representations.
       // This consumes only bits: neither the incoming address nor its loaded
       // value obtains writable memory authority through the argument record.
@@ -71,7 +105,11 @@ inline bool readAddressArgument(llvm::Argument &argument,
           loadedPointerRepresentation(*value)) continue;
       if (auto *integer = dyn_cast<PtrToIntInst>(user)) {
         if (integer->getPointerOperand() != value || !integer->getType()->isIntegerTy() ||
-            integer->getType()->getIntegerBitWidth() > 64 || !numericAddressUses(*integer)) return false;
+            integer->getType()->getIntegerBitWidth() > 64) return false;
+        if (!numericAddressUses(*integer)) {
+          if (!returnedAddress || !integer->getType()->isIntegerTy(64)) return false;
+          pending.push_back(integer);
+        }
         continue;
       }
       if (auto *load = dyn_cast<LoadInst>(user)) {
@@ -81,6 +119,8 @@ inline bool readAddressArgument(llvm::Argument &argument,
              !type->isIntegerTy(32) && !type->isIntegerTy(64) &&
              !(type->isPointerTy() && !type->getPointerAddressSpace()))) return false;
         if (type->isPointerTy()) pending.push_back(load);
+        else if (returnedAddress && type->isIntegerTy(64) && integerAddressUse(*load))
+          pending.push_back(load);
         reads.insert(load); observed = true; continue;
       }
       if (auto *gep = dyn_cast<GetElementPtrInst>(user)) {
@@ -115,9 +155,20 @@ inline bool readAddressArgument(llvm::Argument &argument,
       unsigned index = call->getArgOperandNo(&use);
       if (index >= callee->arg_size()) return false;
       auto &formal = *callee->getArg(index);
+      // Follow a reader's returned address as well as its input. Otherwise a
+      // caller could hide a write or escape behind a read-only forwarding call.
+      if (returnedAddress && call->getType()->isPointerTy()) {
+        if (!addressRepresentationResult(*callee)) return false;
+        pending.push_back(call);
+      }
       if (callee->isDeclaration()) {
         auto contract=callee->getAttributes().getParamAttr(index,"ebpfos.read.graph");
-        if (!contract.isStringAttribute() || contract.getValueAsString()!="read") return false;
+        auto representation=callee->getAttributes().getParamAttr(index,"ebpfos.address.value");
+        bool returnedRead=returnedAddress && representation.isStringAttribute() &&
+            representation.getValueAsString()=="read-result";
+        if ((!contract.isStringAttribute() || contract.getValueAsString()!="read") &&
+            !returnedRead) return false;
+        if (returnedRead) *returnedAddress=true;
         observed=true;
         continue;
       }
@@ -129,7 +180,16 @@ inline bool readAddressArgument(llvm::Argument &argument,
       // other scalar or output arguments. Only a retained whole-image contract
       // describes a declaration; available formals must satisfy the same
       // read/representation graph and exclude special memory ABIs.
-      auto *source = dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(formal, true)));
+      auto *description=scalarArgumentSource(formal,true);
+      if (returnedAddress && formal.getType()->isIntegerTy(64) && description &&
+          callee->getAttributes().hasParamAttr(index,"ebpfos.address.word")) {
+        auto *original=callee->getMetadata("ebpfos.source.value-abi");
+        auto *signature=original && original->getNumOperands()==1 ?
+            dyn_cast_or_null<DISubroutineType>(original->getOperand(0)) : nullptr;
+        if (!signature || signature->getTypeArray().size()!=callee->arg_size()+1) return false;
+        description=dyn_cast_or_null<DIType>(signature->getTypeArray()[index+1]);
+      }
+      auto *source = dyn_cast_or_null<DIDerivedType>(mutableStorageType(description));
       if (formal.hasByValAttr() || formal.hasInAllocaAttr() || formal.hasPreallocatedAttr() ||
           formal.hasStructRetAttr() || !source || source->getTag() != dwarf::DW_TAG_pointer_type ||
           source->getSizeInBits() != 64 || source->getDWARFAddressSpace() ||
@@ -138,7 +198,7 @@ inline bool readAddressArgument(llvm::Argument &argument,
       pending.push_back(&formal);
     }
   }
-  return observed;
+  return observed || (returnedAddress && *returnedAddress);
 }
 
 inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOnly = false) {
@@ -163,13 +223,20 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     unsigned pointers = 0;
     for (Argument &argument : old->args()) pointers += argument.getType()->isPointerTy();
     bool wide = old->arg_size() > 5 && pointers > 4;
+    bool addressResult = addressRepresentationResult(*old);
     // Closed exchange inputs and user-address copies need caller-owned
-    // words even when the original register ABI fits.
+    // words even when the original register ABI fits, including read views
+    // returned through the stock global scalar result ABI.
     bool representations = llvm::any_of(old->args(), [&](Argument &argument) {
       auto descriptor=old->getAttributes().getParamAttr(argument.getArgNo(), "ebpfos.address.value");
+      SmallPtrSet<LoadInst *,32> reads;bool returned=false;
+      bool returnedRead=addressResult && !old->isDeclaration() &&
+          argument.getType()->isPointerTy() &&
+          readAddressArgument(argument,reads,nullptr,nullptr,&returned) && returned;
       return argument.getType()->isPointerTy() &&
-          (exchangeAddressArgument(argument) || userAddressArgument(argument) || (old->isDeclaration() &&
-           descriptor.isStringAttribute() && (descriptor.getValueAsString()=="exchange" || descriptor.getValueAsString()=="user")));
+          (returnedRead || exchangeAddressArgument(argument) || userAddressArgument(argument) || (old->isDeclaration() &&
+           descriptor.isStringAttribute() && (descriptor.getValueAsString()=="exchange" || descriptor.getValueAsString()=="user" ||
+               (addressResult && descriptor.getValueAsString()=="read-result"))));
     });
     if (!wide && !representations) continue;
     auto *scope = old->getSubprogram();
@@ -187,11 +254,13 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     SmallVector<unsigned, 8> selected;
     SmallVector<unsigned, 8> discarded;
     SmallVector<unsigned, 8> readers;
+    SmallVector<unsigned, 8> returnedReaders;
     SmallVector<unsigned, 8> readCandidates;
     SmallPtrSet<LoadInst *, 32> selectedReads;
     bool describedReads = llvm::any_of(old->args(), [&](Argument &argument) {
       auto attribute = old->getAttributes().getParamAttr(argument.getArgNo(), "ebpfos.address.value");
-      return attribute.isStringAttribute() && attribute.getValueAsString() == "read";
+      return attribute.isStringAttribute() &&
+          (attribute.getValueAsString() == "read" || attribute.getValueAsString() == "read-result");
     });
     auto signature = scope->getType()->getTypeArray();
     for (Argument &argument : old->args()) {
@@ -200,8 +269,15 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       bool unused = unusedAddressArgument(argument);
       auto descriptor = old->getAttributes().getParamAttr(argument.getArgNo(), "ebpfos.address.value");
       SmallPtrSet<LoadInst *, 32> argumentReads;
+      bool returned=false;
       bool read = !old->isDeclaration() && readAddressArgument(argument, argumentReads);
-      bool readDescriptor = descriptor.isStringAttribute() && descriptor.getValueAsString() == "read";
+      bool returnedRead = addressResult && !old->isDeclaration() &&
+          readAddressArgument(argument,argumentReads,nullptr,nullptr,&returned) && returned;
+      read |= returnedRead;
+      bool returnedDescriptor = addressResult && descriptor.isStringAttribute() &&
+          descriptor.getValueAsString() == "read-result";
+      bool readDescriptor = returnedDescriptor ||
+          (descriptor.isStringAttribute() && descriptor.getValueAsString() == "read");
       bool discard = descriptor.isStringAttribute() && descriptor.getValueAsString() == "unused";
       bool described = descriptor.isStringAttribute() &&
           (descriptor.getValueAsString() == "i64" || descriptor.getValueAsString() == "exchange" || descriptor.getValueAsString() == "user" || discard || readDescriptor);
@@ -210,11 +286,13 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           descriptor.isStringAttribute() && descriptor.getValueAsString()=="exchange";
       bool userAddress = !old->isDeclaration() ? userAddressArgument(argument) :
           descriptor.isStringAttribute() && descriptor.getValueAsString()=="user";
-      if (!wide && !exchange && !userAddress) continue;
-      if (old->isDeclaration()) { unused = discard; read = readDescriptor; }
+      if (!wide && !exchange && !userAddress && !returnedRead && !returnedDescriptor) continue;
+      if (old->isDeclaration()) { unused = discard; read = readDescriptor;returnedRead=returnedDescriptor; }
       // Extraction and later optimization must use the prepared slot choice.
       // If its reads disappear, retain the same physical address-word ABI.
-      if (!old->isDeclaration() && readDescriptor && unused) { unused = false; read = true; }
+      if (!old->isDeclaration() && readDescriptor && unused) {
+        unused = false; read = true;returnedRead=returnedDescriptor;
+      }
       // Pointer promises and special ABI slots cannot become scalar promises.
       // Keep only noundef on the new integer; readonly/nocapture describe the
       // original pointer's unused memory capability and do not affect its bits.
@@ -227,11 +305,24 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
                 attribute.getKindAsString() == "ebpfos.address.value" ||
                 (attribute.getKindAsString() == "ebpfos.read.graph" &&
                  attribute.getValueAsString() == "read");
+          // These are optimizer facts about the original pointer, not a
+          // different calling convention. Drop them with the pointer value;
+          // retaining them on an integer would be invalid. In particular,
+          // literal string callers may carry dereferenceable while the
+          // extracted root has no callers. Both must choose the same ABI.
+          if (returnedRead && attribute.isIntAttribute()) {
+            auto kind=attribute.getKindAsEnum();
+            return kind==Attribute::Alignment || kind==Attribute::Dereferenceable ||
+                kind==Attribute::DereferenceableOrNull;
+          }
+          if (returnedRead && attribute.isEnumAttribute() &&
+              attribute.getKindAsEnum()==Attribute::NoAlias) return true;
           return !attribute.isStringAttribute() && attribute.isEnumAttribute() &&
               (attribute.getKindAsEnum() == Attribute::NoUndef ||
                attribute.getKindAsEnum() == Attribute::ReadOnly ||
                attribute.getKindAsEnum() == Attribute::ReadNone ||
                attribute.getKindAsEnum() == Attribute::NoCapture ||
+               attribute.getKindAsEnum() == Attribute::Returned ||
                attribute.getKindAsEnum() == Attribute::NonNull);
         });
       };
@@ -285,6 +376,10 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       }
       if (eligible && (unused || read || observed || (userAddress && describeOnly) || (old->isDeclaration() && described))) {
         if (read) {
+          if (returnedRead) {
+            selected.push_back(argument.getArgNo());readers.push_back(argument.getArgNo());
+            returnedReaders.push_back(argument.getArgNo());continue;
+          }
           if (!describedReads || readDescriptor) readCandidates.push_back(argument.getArgNo());
           continue;
         }
@@ -294,8 +389,8 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     }
     // A ptrtoint remains a pointer register to the BPF verifier. Read addresses
     // therefore belong only in the caller-owned argument record, never in a
-    // scalar register argument. Select just enough readers to leave four real
-    // pointer registers; scalar_arg_packets puts all other inputs in the tail.
+    // scalar register argument. Returning readers always use address words;
+    // other readers need slots only to leave four pointer registers.
     for (unsigned index : readCandidates) {
       if (pointers - selected.size() <= 4) break;
       selected.push_back(index); readers.push_back(index);
@@ -305,7 +400,9 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       SmallPtrSet<MemCpyInst *, 16> selectedCopies;
       for (unsigned index : readers) {
         SmallPtrSet<LoadInst *, 32> reads;
-        readAddressArgument(*old->getArg(index), reads, nullptr, &selectedCopies);
+        bool returned=false;
+        readAddressArgument(*old->getArg(index), reads, nullptr, &selectedCopies,
+            is_contained(returnedReaders,index) ? &returned : nullptr);
       }
       // The baseline TTI emits byte transfers, preserving copy length,
       // alignment and zero-length behavior without introducing native vectors.
@@ -324,7 +421,9 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       }
       for (unsigned index : readers) {
         SmallPtrSet<LoadInst *, 32> reads;
-        readAddressArgument(*old->getArg(index), reads);
+        bool returned=false;
+        readAddressArgument(*old->getArg(index), reads,nullptr,nullptr,
+            is_contained(returnedReaders,index) ? &returned : nullptr);
         selectedReads.insert(reads.begin(), reads.end());
       }
     }
@@ -332,6 +431,9 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       // Each extracted caller retains these read-only forwarding contracts;
       // definitions recheck the complete graph rather than trusting the tag.
       for (unsigned index : readers) {
+        // Returning an incoming view is a representation ABI, not the ordinary
+        // non-escaping read profile consumed by record writers.
+        if (is_contained(returnedReaders,index)) continue;
         SmallPtrSet<Argument *,32> forwarded;
         SmallPtrSet<LoadInst *,32> reads;
         if (!readAddressArgument(*old->getArg(index),reads,&forwarded)) continue;
@@ -343,12 +445,14 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       // body is checked again, and declarations use that same physical ABI.
       unsigned newReaders = 0;
       for (unsigned index : selected) {
-        StringRef value = is_contained(discarded, index) ? "unused" : is_contained(readers, index) ? "read" : exchangeAddressArgument(*old->getArg(index)) ? "exchange" : userAddressArgument(*old->getArg(index)) ? "user" : "i64";
+        StringRef value = is_contained(discarded, index) ? "unused" :
+            is_contained(returnedReaders,index) ? "read-result" :
+            is_contained(readers, index) ? "read" : exchangeAddressArgument(*old->getArg(index)) ? "exchange" : userAddressArgument(*old->getArg(index)) ? "user" : "i64";
         auto original = old->getAttributes().getParamAttr(index, "ebpfos.address.value");
         if (original.isStringAttribute() && original.getValueAsString() == value) continue;
         old->addParamAttr(index, Attribute::get(module.getContext(), "ebpfos.address.value", value));
         ++changed;
-        newReaders += value == "read";
+        newReaders += value == "read" || value == "read-result";
       }
       if (!old->getMetadata("ebpfos.source.value-abi"))
         old->setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {scope->getType()}));
@@ -368,6 +472,10 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           // real address bits only in caller-owned slots, including numeric
           // observations; zero values for ignored inputs may use registers.
           if (!is_contained(discarded, argument.getArgNo())) bits.addAttribute("ebpfos.address.word");
+          // Keep the read requirement while other source callers in this
+          // module still see this declaration's address-word interface.
+          if (is_contained(returnedReaders,argument.getArgNo()))
+            bits.addAttribute("ebpfos.address.value","read-result");
           source = AttributeSet::get(module.getContext(), bits);
         }
         parameters.push_back(source);

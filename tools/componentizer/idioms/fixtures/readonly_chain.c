@@ -4,6 +4,23 @@ typedef unsigned long word;
 struct node { struct node *volatile next; word value; };
 static struct node head, tail;
 
+#ifdef INCOMING_READ_RESULT_CONTROL
+__attribute__((noinline)) const struct node *v_read_incoming_view(const struct node *p,word selector)
+{
+    if (!p) return (void *)0;
+    return p->value & selector ? p : p->next;
+}
+__attribute__((noinline)) const unsigned char *v_read_member_view(const struct node *p,word selector)
+{
+    if (!p || p->value == ~selector) return (void *)0;
+    return (const unsigned char *)&p->value + (selector & 7);
+}
+__attribute__((noinline)) word v_read_result_byte(const unsigned char *p)
+{
+    return p ? *p : 0x13579UL;
+}
+#endif
+
 
 #ifdef SCALAR_READ_CONTROL
 struct scalar_record {
@@ -135,7 +152,14 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     head.value = input[2];
     tail.next = (void *)0;
     tail.value = input[1];
-#ifdef SCALAR_READ_CONTROL
+#if defined(INCOMING_READ_RESULT_CONTROL)
+    const struct node *view=v_read_incoming_view(input[0] & 8 ? (void *)0 : &head,input[3]);
+    const unsigned char *byte=v_read_member_view(view,input[4]);
+    input[2]=view!=(void *)0;
+    input[3]=view ? v_read_volatile_chain(view) : 0x13579UL;
+    input[4]=v_read_result_byte(byte);
+    input[5]=(word)byte & 7;
+#elif defined(SCALAR_READ_CONTROL)
     struct scalar_record state={.byte=input[1],.half=input[2],
         .integer=input[3],.whole=input[4],.choice.whole=input[5],
         .flag=input[0] >> 3,.signed_flag=(int)(input[3] & 511)-256};
