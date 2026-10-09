@@ -1,8 +1,10 @@
 # Whole-image batch
 
-Last completed run: compiled **13893/20,965**; own-body admitted **2809/20,965**; closure-complete **2584/20,965**. All-eBPF boot/BusyBox untested.
+Last completed `wk-20261009T181325Z`: compiled **13,893/20,965**; own-body admitted **2,809/20,965**; closure-complete **2,584/20,965**. All-eBPF boot/BusyBox untested.
 
 Delta from previous full run on the same IR/BTF/guest image: compiled +3 (3 gained/0 lost); own-body admitted +75 (82 gained/7 lost); closure-complete +47 (48 gained/1 lost). No per-rule attribution.
+
+Losses: `rcu_segcblist_advance` rejects at store PC34 without diagnostic (U); sole closure loss. Six bodies are unmeasured: `absent_pages_in_range`, `mark_ptr_or_null_reg` hit driver jump limits (U); `deferred_probe_timeout_setup`, `mount_param`, `rcu_expedited_store`, `rcu_normal_store` stop in drivers without diagnostic (V investigation). Both prior preparation losses are admitted again.
 
 Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
@@ -33,4 +35,4 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261009T181325Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
+Audit: 115 KVM archives, 14,040 complete loads; four missing records retried, six preparation retries completed. Independent named-body/graph audits agree; 227 failed loads retain named successes. Named deltas: `results/wk-20261009T181325Z/function-delta.json.gz`. Active `wk-20261009T212020Z` rebuilds compiler changes; watcher PID 1720869. Command: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
