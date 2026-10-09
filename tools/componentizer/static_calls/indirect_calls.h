@@ -441,6 +441,29 @@ struct IndirectAnalysis {
     }
     return !leaves.empty();
   }
+  bool argumentSpanFields(Argument *argument,uint64_t bytes,int64_t offset,
+                          Instruction *use,std::set<Field> &affected) {
+    if(spanArguments.size()>=24 || !spanArguments.insert(argument).second)return false;
+    bool valid=true;std::set<Field> incoming;
+    for(auto *call:a.effectCallers[argument->getParent()]) {
+      auto *actual=a.actualArgument(call,argument);
+      if(!actual || (!nonCodeSpan(actual,bytes,offset,call) &&
+          !writeSpanFields(actual,bytes,offset,call,incoming))){valid=false;break;}
+    }
+    // A private parameter's native declaration is another view of its
+    // incoming storage, not a replacement for the actual objects' parents.
+    unsigned root=a.objectType(argument);auto *native=a.btf.type(a.btf.strip(root));
+    if(valid && native && (btf_is_struct(native) || btf_is_union(native) || btf_is_array(native)))
+      valid=offset>=0 && codeSpanFields(root,offset,bytes,incoming);
+    for(auto &view:a.sourceViews[argument])if(valid && a.viewApplies(view,use)) {
+      int64_t delta;
+      valid=!__builtin_sub_overflow(offset,view.offset,&delta) && delta>=0 &&
+        codeSpanFields(view.record,delta,bytes,incoming);
+    }
+    spanArguments.erase(argument);
+    if(valid)affected.insert(incoming.begin(),incoming.end());
+    return valid;
+  }
   bool writeSpanFields(Value *address,uint64_t bytes,int64_t displacement,Instruction *use,std::set<Field> &affected) {
     if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace() ||
        a.conflictingLocal(address))return false;
@@ -464,6 +487,8 @@ struct IndirectAnalysis {
       if(__builtin_add_overflow(offset,cpu->offset,&offset))return false;
       base=cpu->object;
     }
+    if(auto *argument=dyn_cast<Argument>(base);argument && a.closedInputs(argument->getParent()))
+      return argumentSpanFields(argument,bytes,offset,use,affected);
     unsigned root=a.objectType(base);auto *native=a.btf.type(a.btf.strip(root));
     if(offset<0 || erasedCodeObjects.count(base) || !native ||
        (!btf_is_struct(native) && !btf_is_union(native) && !btf_is_array(native)))return false;
@@ -603,6 +628,12 @@ struct IndirectAnalysis {
       if(seeded)a.objectAssumptions.erase(base);
       spanMerges.erase(base);return data;
     }
+    if(auto *argument=dyn_cast<Argument>(base);argument && a.closedInputs(argument->getParent())) {
+      // Follow all retained source inputs before the nominal parameter type:
+      // equal child types may have different enclosing callback overlays.
+      std::set<Field> affected;
+      return argumentSpanFields(argument,bytes,offset,use,affected) && affected.empty();
+    }
     unsigned root=a.objectType(base);
     auto record=[&](unsigned type) {
       for(unsigned depth=0;depth<=24;++depth) {
@@ -679,21 +710,6 @@ struct IndirectAnalysis {
       uint64_t extent=0;
       if(localDataStorage(local,extent))
         return offset>=0 && uint64_t(offset)<=extent && bytes<=extent-uint64_t(offset);
-    }
-    if(auto *argument=dyn_cast<Argument>(base)) {
-      // A source scalar pointer alone says nothing about code storage.
-      // Instead prove this exact byte span in every actual argument of a
-      // closed private caller set, including retained specialization inputs.
-      // Recursive flows without a complete proof stay unknown.
-      if(a.closedInputs(argument->getParent()) && spanArguments.insert(argument).second) {
-        bool data=true;
-        for(auto *call:a.effectCallers[argument->getParent()]) {
-          auto *actual=a.actualArgument(call,argument);
-          if(!actual || !nonCodeSpan(actual,bytes,offset,call)){data=false;break;}
-        }
-        spanArguments.erase(argument);
-        if(data)return true;
-      }
     }
     bool present=false;
     auto view=enclosingSourceView(base,use ? use : dyn_cast<Instruction>(address),&present);

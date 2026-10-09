@@ -1340,6 +1340,60 @@ int main(int argc,char **argv) {
   errs()<<"equal_child_nested_view_data="<<nestedData<<" scoped="<<nestedScoped<<"\n";
   if(mergedDeclaredCode || nestedData || !nestedScoped)return 1;
   recovered.sourceViews.erase(equalData);
+  // A private helper receives the same native child from different parent
+  // objects. Its parameter declaration cannot erase a caller's union view.
+  auto privateSpan=[&](StringRef name) {
+    auto *helper=Function::Create(FunctionType::get(builder.getVoidTy(),{add->getType()},false),
+      GlobalValue::InternalLinkage,name,*module);
+    IRBuilder<> body(BasicBlock::Create(context,"entry",helper));
+    auto *slot=body.CreateConstGEP1_64(body.getInt8Ty(),helper->getArg(0),8);
+    auto *write=body.CreateStore(body.getInt8(1),slot);body.CreateRetVoid();
+    recovered.objectAssumptions[helper->getArg(0)]=mergeChild;
+    return std::make_pair(helper,write);
+  };
+  auto [privateOverlay,privateOverlayWrite]=privateSpan("private_parent_overlay_write");
+  auto [privateData,privateDataWrite]=privateSpan("private_parent_data_write");
+  IRBuilder<> inputBuilder(mergeFunction->getEntryBlock().getTerminator());
+  for(auto [helper,index]:{std::make_pair(privateOverlay,0U),std::make_pair(privateOverlay,2U),
+                         std::make_pair(privateData,0U),std::make_pair(privateData,1U)})
+    recovered.indexSourceInputs(inputBuilder.CreateCall(helper,{mergeFunction->getArg(index)}),helper);
+  IndirectAnalysis privateInputEffects(recovered);
+  auto *privateOverlaySlot=privateOverlayWrite->getPointerOperand();
+  auto *privateDataSlot=privateDataWrite->getPointerOperand();
+  bool privateOverlayData=privateInputEffects.nonCodeSpan(privateOverlaySlot,1,0,privateOverlayWrite);
+  bool privateOnlyData=privateInputEffects.nonCodeSpan(privateDataSlot,1,0,privateDataWrite);
+  json::Object privateWrite=recovered.site(privateOverlayWrite);
+  bool privateScoped=privateInputEffects.scopeUnknownWrite(privateOverlaySlot,1,privateOverlayWrite,privateWrite);
+  errs()<<"private_parameter_spans overlay_data="<<privateOverlayData
+    <<" data="<<privateOnlyData<<" scoped="<<privateScoped<<"\n";
+  if(privateOverlayData || !privateOnlyData || !privateScoped ||
+     !privateInputEffects.fields.at({unsigned(unionCallback),1}).unknown.count("unresolved_field_write")) {
+    errs()<<"private input lost an actual parent's callback overlay\n";return 1;
+  }
+  // A formal declaration can add an overlay even when all callers supply
+  // data objects. Refusing one actual must not publish the others' effects.
+  recovered.sourceViews[privateData->getArg(0)].push_back({privateData->getArg(0),-8,
+    unsigned(mergeParent),{cast<Instruction>(privateDataSlot)}});
+  json::Object declaredWrite=recovered.site(privateDataWrite);
+  if(privateInputEffects.nonCodeSpan(privateDataSlot,1,0,privateDataWrite) ||
+     !privateInputEffects.scopeUnknownWrite(privateDataSlot,1,privateDataWrite,declaredWrite))return 1;
+  recovered.sourceViews.erase(privateData->getArg(0));
+  recovered.indexSourceInputs(inputBuilder.CreateCall(privateOverlay,
+    {UndefValue::get(add->getType())}),privateOverlay);
+  json::Object unknownInputWrite=recovered.site(privateOverlayWrite);
+  auto privateScopedCount=privateInputEffects.scopedWrites.size();
+  if(privateInputEffects.nonCodeSpan(privateOverlaySlot,1,0,privateOverlayWrite) ||
+     privateInputEffects.scopeUnknownWrite(privateOverlaySlot,1,privateOverlayWrite,unknownInputWrite) ||
+     privateInputEffects.scopedWrites.size()!=privateScopedCount)return 1;
+  // Cyclic, missing and externally callable input sets remain open.
+  IRBuilder<> recursiveInput(privateDataWrite);
+  recovered.indexSourceInputs(recursiveInput.CreateCall(privateData,{privateData->getArg(0)}),privateData);
+  json::Object recursiveWrite=recovered.site(privateDataWrite);
+  if(privateInputEffects.nonCodeSpan(privateDataSlot,1,0,privateDataWrite) ||
+     privateInputEffects.scopeUnknownWrite(privateDataSlot,1,privateDataWrite,recursiveWrite))return 1;
+  privateData->setLinkage(GlobalValue::ExternalLinkage);
+  recovered.objectAssumptions[privateData->getArg(0)]=word;
+  if(privateInputEffects.nonCodeSpan(privateDataSlot,1,0,privateDataWrite))return 1;
   // A partial byte store into an ops slot remains an unknown producer of
   // that field. Its complete native extent does not poison an unrelated
   // ops record. Exercise discovery and propagation, not just span helpers.
@@ -1429,6 +1483,7 @@ int main(int argc,char **argv) {
      !openScopedEffects.fields.at({expected,0}).unknown.count("unattributed_memory_writes") ||
      verifyModule(scopedModule,&errs()))return 1;
   if(verifyModule(*module,&errs()))return 1;
+  outs()<<"Closed private pointer inputs preserve every actual native parent's callback overlays and formal declarations; unknown/cyclic/external inputs remain open: pass\n";
   outs()<<"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass\n";
   outs()<<"Decoded MC writes retain unknown values on every native callback span; multiple operands, union overlays and read effects preserved, mixed overruns/changed addresses remain global: pass\n";
   outs()<<"Bounded partial stores retain unknown producers on every native callback overlay; unrelated ops remain independent, overruns and erased inputs remain global: pass\n";

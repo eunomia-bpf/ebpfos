@@ -37,6 +37,7 @@ Graph: `results/wk-20261009T004617Z/functions.tsv.gz`;
 CORE membership: `results/m2-core-wk-191144-20261008.tar.gz`.
 No new census or canonical copy.
 
-Decoded assembly write domains preserve the call-owner/field/target projection
-and static report; no set closes. Comparison:
-`results/sc-assembly-write-domains-20261009.tar.gz:priority-projection.json`.
+Private pointer input span checks preserve the call-owner/field/target
+projection and static report; no set closes. Unknown incoming storage keeps
+the core callback sets open. Comparison:
+`results/sc-private-input-domains-20261009.tar.gz:priority-projection.json`.
