@@ -16,6 +16,9 @@ All **120 real assembly rows** were attempted together:
 **29 lifted / 47 weak C-body
 alias obligations / 44 unavailable**. SC owns trampolines.
 
+Full rerun active: `p-mc-configured-20261009T170515Z`; all 120 assembly rows
+and all 20,965 IR bodies, matching generated L1 image. Admission pending.
+
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | MC-decoded MOV8/16/32/64 loads bind Linux exception types 3/20, typed source footprints and recovery successors | Full WK admission pending; matched compiler replay now compiles `sized_strscpy`. `copy_from_kernel_nofault` retains unbound fault outputs and GS; `_prb_read_valid` retains GS | 65 host controls; 1,024 separate native/eBPF KVM pairs, zero differences; stock seven-byte-map and null-source rejections. Valid typed sources only; recovery untested. Raw: `results/p-fault-loads-20261009.tar.gz` |

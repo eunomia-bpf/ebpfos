@@ -19,3 +19,8 @@ All 120 file rows still have 29 lifted, 47 C-body alias obligations and 44
 unavailable. Full-image admission is pending; no closure gain is claimed.
 Raw compiler replay, KVM logs and prior failures:
 `results/p-fault-loads-20261009.tar.gz`.
+
+The stock privileged loader also permits uninitialized stack reads
+(`CAP_PERFMON`); an extra initialization guard was discarded. The restored
+proof repeated 1,024 KVM pairs with zero differences and both rejection
+controls. Diagnostic raw: `results/p-fault-init-20261009.tar.gz`.
