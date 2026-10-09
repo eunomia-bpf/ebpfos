@@ -456,7 +456,8 @@ static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
   DominatorTree dominators(*site->getFunction());
   // A later access in this block also constrains every defined execution of
   // the source instruction, provided nothing can leave or stop the block
-  // first. Do not infer this from postdominance across branches or loops.
+  // first. The later graph check also requires a finite path to an access;
+  // postdominance alone cannot exclude a path that loops forever.
   SmallPtrSet<Instruction *, 16> following;
   auto *assembly = dyn_cast<InlineAsm>(site->getCalledOperand());
   if (!site->doesNotReturn() && (!assembly || !assembly->canThrow()))
@@ -469,6 +470,7 @@ static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
       if (!isGuaranteedToTransferExecutionToSuccessor(next)) break;
     }
   SmallPtrSet<BasicBlock *, 32> established;
+  SmallPtrSet<Instruction *, 32> establishesAlignment;
   for (Instruction &instruction : instructions(*site->getFunction())) {
     Value *access = nullptr;
     Value *second = nullptr;
@@ -537,7 +539,10 @@ static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
       if (proved > fact) fact = proved;
     };
     observe(access, alignment); observe(second, secondAlignment);
-    if (fact.value() >= required) established.insert(instruction.getParent());
+    if (fact.value() >= required) {
+      established.insert(instruction.getParent());
+      establishesAlignment.insert(&instruction);
+    }
     if ((dominators.dominates(&instruction, site) ||
          following.contains(&instruction)) && fact > known) known = fact;
     if (known.value() >= required) return known;
@@ -559,6 +564,34 @@ static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
   BasicBlock *block = site->getParent();
   if (dominators.isReachableFromEntry(block) && !unchecked.contains(block))
     return Align(required);
+  if (!site->doesNotReturn() && (!assembly || !assembly->canThrow())) {
+    // Every possible continuation must execute a matching aligned access
+    // before it can exit, stop, throw or traverse an unchecked cycle. The
+    // source address stays the same SSA value; no condition is invented.
+    DenseMap<BasicBlock *, unsigned> state;
+    std::function<bool(Instruction *)> reachesAccess;
+    std::function<bool(BasicBlock *)> visit = [&](BasicBlock *block) {
+      auto found = state.find(block);
+      if (found != state.end()) return found->second == 2;
+      state[block] = 1;
+      bool result = reachesAccess(&block->front());
+      state[block] = result ? 2 : 3;
+      return result;
+    };
+    reachesAccess = [&](Instruction *first) {
+      for (Instruction *next = first; next; next = next->getNextNode()) {
+        if (establishesAlignment.contains(next)) return true;
+        if (isa<BranchInst>(next) || isa<SwitchInst>(next)) {
+          for (BasicBlock *successor : successors(next->getParent()))
+            if (!visit(successor)) return false;
+          return true;
+        }
+        if (!isGuaranteedToTransferExecutionToSuccessor(next)) return false;
+      }
+      return false;
+    };
+    if (reachesAccess(site->getNextNode())) return Align(required);
+  }
   return known;
 }
 

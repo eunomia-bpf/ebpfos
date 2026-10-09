@@ -13,6 +13,41 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_alignment_requires_a_finite_following_access_on_every_path(self):
+        assembly='%old=call i64 asm sideeffect "xchgq $0,$1", "=r,=*m,0,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,i64 %value,ptr elementtype(i64) %p)'
+        body='define i64 @exchange(ptr %p,ptr %other,i64 %value,i1 %condition) {\nentry: '+assembly+"""
+br i1 %condition,label %left,label %right
+left: %a=load volatile i64,ptr %p,align 8
+ret i64 %old
+right: %field=getelementptr inbounds i8,ptr %p,i64 16
+%b=load volatile i64,ptr %field,align 8
+ret i64 %old
+}
+"""
+        for branch in ('br i1 %condition,label %left,label %right',
+                       'switch i64 %value,label %left [i64 0,label %right]'):
+            source=body.replace('br i1 %condition,label %left,label %right',branch)
+            lifted,_=self.lower(source)
+            self.assertNotIn('xchgq',lifted)
+            self.assertIn('atomicrmw volatile xchg',lifted)
+        for control in (body.replace('%b=load volatile i64,ptr %field,align 8',''),
+                        body.replace('ptr %field,align 8','ptr %other,align 8'),
+                        body.replace('i64 16','i64 4'),
+                        body.replace('right: %field','right: call void @unknown()\n%field')+'declare void @unknown() nounwind\n',
+                        body.replace('right: %field','right: store volatile i8 1,ptr %other,align 1\n%field'),
+                        body.replace('right: %field','right: br i1 %condition,label %right,label %event\nevent: %field'),
+                        body.replace('right: %field','right: unreachable\ndead: %field')):
+            retained,_=self.lower(control)
+            self.assertIn('xchgq',retained)
+            self.assertNotIn('atomicrmw',retained)
+        guaranteed=body.replace('right: %field','right: call void @known()\n%field')+'declare void @known() nounwind willreturn\n'
+        lifted,_=self.lower(guaranteed)
+        self.assertNotIn('xchgq',lifted)
+        # An access before a backedge is finite; an unchecked cycle is not.
+        access_first=body.replace('ret i64 %old\nright:', 'br i1 %condition,label %left,label %exit\nexit: ret i64 %old\nright:')
+        lifted,_=self.lower(access_first)
+        self.assertNotIn('xchgq',lifted)
+
     def test_pointer_compare_exchange_retains_types_and_source_effects(self):
         for result,constraints,instruction in (
             ('ptr','={ax},=*m,r,0,*m,~{memory},~{flags}','lock; cmpxchgq $2,$1'),
@@ -208,11 +243,11 @@ ret i{bits} %old
                 retained,_=self.lower(control)
                 self.assertIn('xchg'+suffix,retained)
                 self.assertNotIn('atomicrmw',retained)
-            # A backedge access cannot prove the first unchecked iteration.
+            # A cycle that can bypass the access cannot prove the first iteration.
             loop=f'''define i{bits} @loop(ptr %p,i{bits} %value,i1 %repeat) {{
 entry: br label %header
 header: {assembly}
-br label %access
+br i1 %repeat,label %header,label %access
 access: %a=load volatile i{bits},ptr %p,align {bits//8}
 br i1 %repeat,label %header,label %exit
 exit: ret i{bits} %old
