@@ -984,6 +984,24 @@ int main(int argc,char **argv) {
      unionEffects.boundedDataSpan(unionIndexedAddress,8,0,unionIndexedStore)) {
     errs()<<"bounded native union span ignored enclosing callback storage\n";return 1;
   }
+  // One allocation can retain both its enclosing source declaration and
+  // an embedded prefix declaration. Exact native containment combines
+  // those views; the complete parent still protects its union callbacks.
+  recovered.objectAssumptions.erase(unionBase);
+  recovered.sourceViews[unionBase].push_back({unionBase,0,unsigned(unionData),{unionDefinition}});
+  if(!unionEffects.nonCodeSpan(unionBase,8,0,unionStore) ||
+     !unionEffects.nonCodeSpan(unionDataAddress,1,0,unionIndexedStore) ||
+     unionEffects.nonCodeSpan(unionAddress,8,0,unionStore) ||
+     unionEffects.nonCodeSpan(unionIndexedAddress,8,0,unionIndexedStore) ||
+     unionEffects.nonCodeSpan(unionBase,24,0,unionStore) ||
+     unionEffects.nonCodeSpan(unionBase,1,-9,unionStore)) {
+    errs()<<"compatible native source views lost their containing span\n";return 1;
+  }
+  recovered.sourceViews[unionBase].back().record=unionAlternative; // equal size, not a member of this parent
+  if(unionEffects.nonCodeSpan(unionBase,8,0,unionStore) ||
+     unionEffects.nonCodeSpan(unionDataAddress,1,0,unionIndexedStore))return 1;
+  recovered.sourceViews[unionBase].pop_back();
+  recovered.objectAssumptions[unionBase]=unionData;
   for(unsigned parent:{unsigned(badUnionParent),unsigned(ambiguousUnionParent),unsigned(arrayUnionParent)}) {
     recovered.sourceViews[unionBase][0].record=parent;
     if(recovered.addressField(unionAddress,0,unionStore)!=Analysis::Field{unsigned(unionData),8})return 1;
@@ -1060,6 +1078,7 @@ int main(int argc,char **argv) {
   }
   if(verifyModule(*module,&errs()))return 1;
   outs()<<"Union code stores use the unique overlapping native callback field; data spans check every applicable parent; ambiguous/incompatible/non-dominating/unembedded views refused: pass\n";
+  outs()<<"Containing native source views combine only at exact embedded offsets; constant/bounded spans preserve callbacks and refuse unrelated views/overruns: pass\n";
   outs()<<"Complete native bitfield storage retains per-CPU data/callback spans; overlapping bits/code, narrow integers and pointer/byte-array replacements refused: pass\n";
   outs()<<"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass\n";
   outs()<<"Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass\n";

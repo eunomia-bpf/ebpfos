@@ -354,6 +354,11 @@ struct IndirectAnalysis {
       type=btf_array(t)->type;
     }
     uint64_t span=uint64_t(high-low)+bytes;
+    if(!record) {
+      auto view=enclosingSourceView(base,use ? use : dyn_cast<Instruction>(address));int64_t delta;
+      return view && !__builtin_sub_overflow(low,view->second,&delta) && delta>=0 &&
+        dataSpan(view->first,delta,span);
+    }
     if(!record || !dataSpan(root,uint64_t(low),span))return false;
     // The bounded interval has the same native overlays as a constant
     // access. A range inside the data view can still reach an enclosing
@@ -367,6 +372,32 @@ struct IndirectAnalysis {
          !dataSpan(view.record,delta,span))return false;
     }
     return true;
+  }
+  std::optional<std::pair<unsigned,int64_t>> enclosingSourceView(Value *base,Instruction *use,bool *present=nullptr) {
+    if(present)*present=false;
+    auto found=a.sourceViews.find(base);if(found==a.sourceViews.end())return {};
+    SmallVector<const Analysis::SourceView *,4> views;
+    for(auto &view:found->second)if(a.viewApplies(view,use))views.push_back(&view);
+    if(present)*present=!views.empty();
+    std::optional<std::pair<unsigned,int64_t>> result;
+    for(auto *outer:views) {
+      bool complete=true;
+      for(auto *inner:views) {
+        if(outer->record==inner->record && outer->offset==inner->offset)continue;
+        int64_t embedding;
+        if(__builtin_sub_overflow(inner->offset,outer->offset,&embedding) ||
+           !a.embeddedRecord(outer->record,inner->record,embedding)) {complete=false;break;}
+      }
+      if(!complete)continue;
+      std::pair<unsigned,int64_t> candidate{outer->record,outer->offset};
+      if(result && *result!=candidate)return {};
+      result=candidate;
+    }
+    // Every applicable declaration must be an actual subobject of this
+    // native view at its exact byte offset. Equal layouts or unrelated
+    // casts do not select a containing object. This supplies no allocation,
+    // pointer authority or bounds to generated code.
+    return result;
   }
   bool nonCodeSpan(Value *address,uint64_t bytes,int64_t displacement=0,Instruction *use=nullptr) {
     if(a.conflictingLocal(address))return false;
@@ -467,20 +498,17 @@ struct IndirectAnalysis {
         if(data)return true;
       }
     }
-    std::optional<std::pair<unsigned,int64_t>> view;
-    auto found=a.sourceViews.find(base);
-    if(found!=a.sourceViews.end())for(auto &candidate:found->second) {
-      if(!a.viewApplies(candidate,use ? use : dyn_cast<Instruction>(address)))continue;
-      int64_t delta;
-      if(__builtin_sub_overflow(offset,candidate.offset,&delta) || delta<0 || !record(candidate.record))continue;
-      std::pair<unsigned,int64_t> span{candidate.record,delta};
-      if(view && *view!=span)return false;
-      view=span;
-    }
+    bool present=false;
+    auto view=enclosingSourceView(base,use ? use : dyn_cast<Instruction>(address),&present);
     // A native view also takes precedence for memory effects. Falling back
     // after its code-slot/extent refusal could treat a callback as data under
     // an unrelated LLVM record with the same physical layout.
-    if(view)return dataSpan(view->first,view->second,bytes);
+    if(view) {
+      int64_t delta;
+      return !__builtin_sub_overflow(offset,view->second,&delta) && delta>=0 &&
+        dataSpan(view->first,delta,bytes);
+    }
+    if(present)return false;
     if(a.mergeValue(base)) {
       // Different native records need no common nominal field identity to
       // exclude a write: the complete span must miss code on every incoming
