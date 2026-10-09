@@ -326,7 +326,7 @@ processed 12 insns (limit 1000000)
                      "error: couldn't allocate output register for constraint '{ax}'"]:
             normalized, _ = compiler_cause(row,text)
             self.assertEqual(normalized,'codegen: x86 inline assembly reached BPF backend')
-        self.assertEqual(owner(normalized,[]),'P')
+            self.assertEqual(owner(normalized,[]),'P')
         normalized, _ = compiler_cause(row,'LLVM ERROR: unimplemented opcode')
         self.assertEqual(normalized,'codegen: unimplemented opcode')
         self.assertEqual(owner(normalized,[]),'U')
