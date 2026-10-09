@@ -492,7 +492,10 @@ static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
   unsigned width = layout.getIndexSizeInBits(addressSpace);
   if (width > 64) return known;
   APInt offset(width, 0);
-  Value *base = pointer->stripAndAccumulateConstantOffsets(layout, offset, false);
+  // Alignment is an address residue, including when a plain GEP wraps.
+  // Stripping constant offsets does not need the optional inbounds promise;
+  // the original access still supplies the alignment and path obligation.
+  Value *base = pointer->stripAndAccumulateConstantOffsets(layout, offset, true);
   DominatorTree dominators(*site->getFunction());
   // A later access in this block also constrains every defined execution of
   // the source instruction, provided nothing can leave or stop the block
@@ -543,7 +546,7 @@ static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
         auto calculate = [&]() -> Align {
           if (address->getType()->getPointerAddressSpace() != addressSpace) return Align(1);
           APInt accessOffset(width, 0);
-          if (address->stripAndAccumulateConstantOffsets(layout, accessOffset, false) == base)
+          if (address->stripAndAccumulateConstantOffsets(layout, accessOffset, true) == base)
             return commonAlignment(requiredAlignment, (offset - accessOffset).getZExtValue());
           if (auto *choice = dyn_cast<SelectInst>(address))
             return std::min(prove(choice->getTrueValue()), prove(choice->getFalseValue()));

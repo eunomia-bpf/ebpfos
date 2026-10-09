@@ -676,6 +676,31 @@ ret void
             self.assertIn('lock;',retained)
             self.assertNotIn('atomicrmw volatile',retained)
 
+    def test_word_atomic_alignment_through_plain_constant_geps(self):
+        for bits,offset in ((32,4),(64,8),(64,-8),(64,24)):
+            suffix='l' if bits==32 else 'q'
+            exchange=f'%old=call i{bits} asm sideeffect "xchg{suffix} $0,$1", "=r,=*m,0,*m,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %word,i{bits} %value,ptr elementtype(i{bits}) %word)'
+            compare=f'%old=call i{bits} asm sideeffect "lock; cmpxchg{suffix} $2,$1", "={{ax}},=*m,r,0,*m,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %word,i{bits} %value,i{bits} 0,ptr elementtype(i{bits}) %word)'
+            for assembly in (exchange,compare):
+                for following in (False,True):
+                    witness=f'%seen=load volatile i{bits},ptr %p,align {bits//8}'
+                    body=f'''define i{bits} @update(ptr %p,ptr %other,i{bits} %value) {{
+%word=getelementptr i8,ptr %p,i64 {offset}
+{witness if not following else ''}
+{assembly}
+{witness if following else ''}
+ret i{bits} %old
+}}'''
+                    lifted,_=self.lower(body)
+                    text='"xchg'+suffix if assembly==exchange else '"lock; cmpxchg'+suffix
+                    self.assertNotIn(text,lifted)
+                    self.assertNotIn('ptr align',lifted)
+                    for control in (body.replace(f'i64 {offset}',f'i64 {offset+1}'),
+                                    body.replace('ptr %p,align','ptr %other,align'),
+                                    body.replace(f'align {bits//8}','align 1')):
+                        retained,_=self.lower(control)
+                        self.assertIn(text,retained)
+
     def test_locked_alignment_from_divisible_source_indices(self):
         assembly='%old=call i64 asm sideeffect "xchgq $0,$1", "=r,=*m,0,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,i64 %value,ptr elementtype(i64) %p)'
         for expression,element in (('%index=and i64 %input,-8','i8'),

@@ -28,7 +28,7 @@ parser.add_argument('--xadd-descriptor',action='store_true',help='XADD family: o
 parser.add_argument('--bit-descriptor',action='store_true',help='LOCK BTS/BTR64 family: omit source alignment facts and check signed bit-string addressing with existing recipes')
 parser.add_argument('--exchange-descriptor',action='store_true',help='XCHG family: omit helper alignment facts and check rejection of actually misaligned words')
 parser.add_argument('--late-memory',action='store_true',help='retry MC memory rules after the normal optimizer')
-parser.add_argument('--offset-fixture-plugin',type=Path,help='narrow-bits: test the same source addresses with GEP inbounds promises removed')
+parser.add_argument('--offset-fixture-plugin',type=Path,help='narrow-bits or following-paths: test the same source addresses with GEP inbounds promises removed')
 parser.add_argument('--atomic-witness',action='store_true',help='narrow-bits: original full-word atomic accesses establish the storage proof')
 parser.add_argument('--following-alignment',action='store_true',help='exchange or narrow-bits family: use following source accesses for alignment/span facts')
 parser.add_argument('--family',choices=('memory-logical','fault-prefetch','fault-movzx','constant-calls','shared-fixups','local-bits','locked-addsub','locked-incdec','locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
@@ -137,7 +137,7 @@ try:
         defines+=['-DNARROW_FOLLOWING_DRIVER' if args.family=='narrow-bits' else '-DFOLLOWING_ALIGNMENT_DRIVER']
     command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',*defines,'-emit-llvm','-c',source,'-o',build/'driver.bc'])
     if args.offset_fixture_plugin:
-        if args.family!='narrow-bits':raise ValueError('--offset-fixture-plugin requires narrow-bits')
+        if args.family not in ('narrow-bits','following-paths'):raise ValueError('--offset-fixture-plugin requires narrow-bits or following-paths')
         shutil.copy2(build/'driver.bc',out/'original-driver.bc')
         command('plain-offsets',['opt-18','-load-pass-plugin='+str(args.offset_fixture_plugin.resolve()),'-passes=p-narrow-offset-fixture,verify',build/'driver.bc','-o',build/'plain-offsets.bc'])
         (build/'plain-offsets.bc').replace(build/'driver.bc')
