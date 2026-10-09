@@ -55,6 +55,17 @@ contract over the unchanged areas. The compiler's per-variable instance
 arrays and CPU-argument replacement are retired; GS sites stay unresolved
 until the original-area producer and writable field view are admitted.
 
+The standard kfunc return contracts do not resolve the remaining address
+obligation: a scalar return remains scalar, an ordinary `void *` remains scalar, a
+record pointer becomes `PTR_TO_BTF_ID`, and `rdwr_buf_size` describes bounded
+memory starting **at the returned address** (`check_kfunc_args` and
+`check_kfunc_call` in `kernel/kernel/bpf/verifier.c`). The GS-loaded delta is
+not that address. Labeling it as the live section's pointer would give stock
+verification incorrect bounds; accepting a same-layout record BTF alone
+would not establish the producer either. The open problem is a sound stock
+contract for the actual delta/origin relation, CPU context and writable
+source fields, followed by the requested real typed-base read/write control.
+
 ## Historical evidence (superseded representations)
 
 The sections below record earlier scoped pilots and their limits. Their
