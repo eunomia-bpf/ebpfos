@@ -37,4 +37,4 @@ Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
 
 Audit: 13,876 KVM loads; named verdicts, compiler logs, closure and blocker rankings match (`whole-run-audit.json.gz`). Function delta (`function-delta.json.gz`): compiled 3 gained/0 lost; own-body 35 gained/0 lost; closure 34 gained/0 lost. Auxiliary `sha256_ni_transform` lost compilation to the stack limit; previously unadmitted. No per-rule attribution; owner differential tests required.
 
-Watcher active: `wk-20261009T004617Z`, compiling newer compiler changes.
+Active `wk-20261009T004617Z`: compiled **13794/20,965**, +33 gained/0 lost against the last full run; own-body/closure pending. Compressed compilation table/delta saved. Auxiliary `sha256_ni_transform` compiles again; previously admitted `int3_selftest_callee` and `nop_func` have no bodies in the new prepared inventory.
