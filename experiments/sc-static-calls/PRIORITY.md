@@ -1,6 +1,6 @@
 # SC call barriers, ranked against CORE.md
 
-WK 035116 graph and current CORE.md membership:
+WK 061904 graph and current CORE.md membership:
 **2,081 core image members / 21,462 image roots**.
 Each count is distinct roots reaching an unresolved owner. Sets overlap;
 these are priorities, not admissions. Indirect sites use the current C++
@@ -23,23 +23,22 @@ Static owners are actual graph edges to open bound entries.
 | `__SCK__apic_call_read` | 1,485 | 14,368 |
 
 Clocksource has five observed targets; its writer effects remain open.
-APIC read also blocks **8,548 compiled functions** in WK, a separate measure;
+APIC read also blocks **8,691 compiled functions** in WK, a separate measure;
 its unknown update destinations remain open. Core callback sets include five
 scheduling targets in `balance_callback.func` and 72 targets in
 `callback_head.func`; neither set closes yet.
 
-Raw: `results/sc-readonly-stack-effects-20261009.tar.gz:priority/`: `summary.json`,
-`ranked-bindings.json`, `ranked-bindings.tsv`, C++ report projections,
-`projection-inputs.json`, `project.py`, `rank-calls.py`, `report.log`.
-M2's SCC tool passes **76,710** independent root membership checks;
+Raw: `results/sc-containing-field-effects-20261009.tar.gz:priority/`:
+`summary.json`, `ranked-bindings.json`, `ranked-bindings.tsv`, C++ report
+projections, input hashes, orchestration scripts and compressed graph snapshot.
+M2's original SCC tool passes **76,710** independent root membership checks;
 337 static binding owner sets come from actual WK graph edges.
-Graph: `results/wk-20261009T035116Z/functions.tsv.gz`;
-CORE membership: `results/m2-core-wk-035116-20261009.tar.gz`.
+Graph: `results/wk-20261009T061904Z/functions.tsv.gz`;
+CORE membership: `results/m2-core-wk-061904-20261009.tar.gz`.
 No new census or canonical copy.
 
-Complete native views on erased addresses preserve known call targets,
-prototypes and dispatches; this ranking is unchanged. The rule scopes 242
-writer effects (206 CORE sites) and records 23 additional opaque call effects.
-Four newly observed native callback fields have unknown producers and no
-call/dispatch sites. Remaining writers keep the leading bindings open.
-Comparison: `results/sc-native-view-effects-20261009.tar.gz:priority-projection.json`.
+Containing source records preserve known call targets, prototypes and
+dispatches; this ranking is unchanged. The rule scopes 13 writer effects,
+including five writes in the core allocator, without deleting unknown values.
+Remaining global effects keep the leading bindings open. Comparison:
+`results/sc-containing-field-effects-20261009.tar.gz:priority-projection.json`.

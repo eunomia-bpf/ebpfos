@@ -1235,6 +1235,7 @@ int main(int argc,char **argv) {
   auto *firstTail=firstBuilder.CreateConstGEP1_64(firstBuilder.getInt8Ty(),firstRoot,16);
   auto *firstMemberCallback=firstBuilder.CreateConstGEP1_64(firstBuilder.getInt8Ty(),firstRoot,8);
   auto *firstUse=firstBuilder.CreateStore(firstBuilder.getInt64(0),firstTail);
+  auto *firstCallbackStore=firstBuilder.CreateStore(firstBuilder.getInt16(1),firstMemberCallback);
   auto *firstReturn=firstBuilder.CreateRetVoid();
   firstDebug.insertDbgValueIntrinsic(firstRoot,firstDebug.createAutoVariable(firstScope,"parent",firstFile,0,
     firstPointer),firstDebug.createExpression(),DILocation::get(context,0,0,firstScope),firstUse);
@@ -1254,6 +1255,51 @@ int main(int argc,char **argv) {
      firstEffects.nonCodeSpan(firstRoot,1,-1,firstUse)) {
     errs()<<"native first-member container view lost data/code extents\n";return 1;
   }
+  auto parentCallbackWrite=firstSource.site(firstCallbackStore);
+  bool parentCallbackScoped=firstEffects.scopeUnknownWrite(firstMemberCallback,2,firstCallbackStore,parentCallbackWrite);
+  errs()<<"native_parent_callback_scope="<<parentCallbackScoped<<"\n";
+  if(!parentCallbackScoped || firstSource.objectType(firstRoot)!=unsigned(interior) ||
+     !firstEffects.fields.at({unsigned(firstParent),1}).unknown.count("unresolved_field_write") ||
+     !firstEffects.fields.at({unsigned(firstParent),1}).writers.count(firstFunction) ||
+     firstEffects.scopedWrites.back().getAsObject()->getArray("fields")->size()!=1)return 1;
+  auto savedParentViews=firstSource.sourceViews[firstRoot];
+  auto parentCallbackScopes=firstEffects.scopedWrites.size();
+  int shortParent=btf__add_struct(firstSource.btf.data,"short_native_callback_parent",8);
+  if(shortParent<0 || btf__add_field(firstSource.btf.data,"interior",interior,0,0)<0)return 2;
+  int otherParent=btf__add_struct(firstSource.btf.data,"other_native_callback_parent",24);
+  if(otherParent<0 || btf__add_field(firstSource.btf.data,"interior",interior,0,0)<0 ||
+     btf__add_field(firstSource.btf.data,"run",code,64,0)<0 ||
+     btf__add_field(firstSource.btf.data,"tail",word,128,0)<0)return 2;
+  firstSource.sourceViews[firstRoot].push_back({firstRoot,0,unsigned(shortParent),{firstUse}});
+  auto shortParentWrite=firstSource.site(firstCallbackStore);
+  if(firstEffects.scopeUnknownWrite(firstMemberCallback,2,firstCallbackStore,shortParentWrite) ||
+     firstEffects.scopedWrites.size()!=parentCallbackScopes)return 1;
+  firstSource.sourceViews[firstRoot]=savedParentViews;
+  firstSource.sourceViews[firstRoot].push_back({firstRoot,0,unsigned(otherParent),{firstUse}});
+  auto ambiguousParentWrite=firstSource.site(firstCallbackStore);
+  if(firstEffects.scopeUnknownWrite(firstMemberCallback,2,firstCallbackStore,ambiguousParentWrite) ||
+     firstEffects.scopedWrites.size()!=parentCallbackScopes)return 1;
+  firstSource.sourceViews[firstRoot]=savedParentViews;
+  firstSource.sourceViews[firstRoot].front().definitions={firstCallbackStore};
+  auto lateParentWrite=firstSource.site(firstUse);
+  if(firstEffects.scopeUnknownWrite(firstMemberCallback,2,firstUse,lateParentWrite) ||
+     firstEffects.scopedWrites.size()!=parentCallbackScopes)return 1;
+  firstSource.sourceViews[firstRoot]=savedParentViews;
+  auto parentOverrunWrite=firstSource.site(firstCallbackStore);
+  if(firstEffects.scopeUnknownWrite(firstTail,9,firstCallbackStore,parentOverrunWrite) ||
+     firstEffects.scopedWrites.size()!=parentCallbackScopes)return 1;
+  int prefixParent=btf__add_struct(firstSource.btf.data,"prefix_native_callback_parent",16);
+  if(prefixParent<0 || btf__add_field(firstSource.btf.data,"run",code,0,0)<0 ||
+     btf__add_field(firstSource.btf.data,"interior",interior,64,0)<0)return 2;
+  firstSource.sourceViews[firstRoot]={{firstRoot,-8,unsigned(prefixParent),{firstUse}}};
+  IRBuilder<> prefixBuilder(firstReturn);
+  auto *prefixSlot=prefixBuilder.CreateConstGEP1_64(builder.getInt8Ty(),firstRoot,-8);
+  auto *prefixWrite=prefixBuilder.CreateStore(builder.getInt16(1),prefixSlot);
+  auto prefixCallbackWrite=firstSource.site(prefixWrite);
+  if(!firstEffects.scopeUnknownWrite(prefixSlot,2,prefixWrite,prefixCallbackWrite) ||
+     !firstEffects.fields.at({unsigned(prefixParent),0}).unknown.count("unresolved_field_write") ||
+     firstSource.objectType(firstRoot)!=unsigned(interior))return 1;
+  firstSource.sourceViews[firstRoot]=savedParentViews;
   // Same-sized source objects that are not this parent's actual member
   // cannot use its declaration to widen their field or effect domain.
   firstSource.objectAssumptions[firstRoot]=expected;
@@ -1702,6 +1748,7 @@ int main(int argc,char **argv) {
   if(erasedStorageEffects.scopeUnknownWrite(erasedBytes,4,erasedOverlay,missingNativeWrite) ||
      erasedStorageEffects.scopedWrites.size()!=nativeViewScopes+1)return 1;
   if(verifyModule(*module,&errs()))return 1;
+  outs()<<"Native containing records retain unknown callback writes before/after a child; ambiguous, smaller, non-dominating parents and overruns refused without partial effects: pass\n";
   outs()<<"Erased addresses retain unknown effects on complete dominating native views; containing callback overlays preserved, conflicting/missing/non-dominating views and overruns refused: pass\n";
   outs()<<"Unknown code bits retain their bounded native storage field without a guessed prototype or binding; callback overlays preserved, overruns and unknown addresses refused: pass\n";
   outs()<<"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass\n";

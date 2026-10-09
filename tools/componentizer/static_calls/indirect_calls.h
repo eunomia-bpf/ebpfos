@@ -546,8 +546,29 @@ struct IndirectAnalysis {
       return view && !__builtin_sub_overflow(offset,view->second,&delta) &&
         delta>=0 && codeSpanFields(view->first,delta,bytes,affected);
     }
-    if(offset<0 || !native ||
-       (!btf_is_struct(native) && !btf_is_union(native) && !btf_is_array(native)))return false;
+    if(!native || (!btf_is_struct(native) && !btf_is_union(native) && !btf_is_array(native)))return false;
+    auto extent=btf__resolve_size(a.btf.data,root);
+    bool interior=extent>=0 && offset>=0 && uint64_t(offset)<=uint64_t(extent) &&
+      bytes<=uint64_t(extent)-uint64_t(offset);
+    if(!interior) {
+      // A container_of source declaration can describe callback storage
+      // outside the pointer's native child, just as it describes data there.
+      // Retain every applicable actual parent and refuse any parent overrun.
+      std::optional<std::pair<unsigned,int64_t>> enclosing;
+      for(auto &candidate:a.sourceViews[base]) {
+        int64_t embedding,delta;
+        if(!a.viewApplies(candidate,use) ||
+           __builtin_sub_overflow(int64_t(0),candidate.offset,&embedding) ||
+           !a.embeddedRecord(candidate.record,root,embedding))continue;
+        if(__builtin_sub_overflow(offset,candidate.offset,&delta) || delta<0)return false;
+        auto size=btf__resolve_size(a.btf.data,candidate.record);
+        if(size<0 || uint64_t(delta)>uint64_t(size) || bytes>uint64_t(size)-uint64_t(delta))return false;
+        std::pair<unsigned,int64_t> span{candidate.record,delta};
+        if(enclosing && *enclosing!=span)return false;
+        enclosing=span;
+      }
+      return enclosing && codeSpanFields(enclosing->first,enclosing->second,bytes,affected);
+    }
     if(!codeSpanFields(root,offset,bytes,affected))return false;
     for(auto &view:a.sourceViews[base]) {
       int64_t embedding,delta;

@@ -18,6 +18,13 @@ Unknown parameters, encoded addresses and incomplete registration effects
 also remain open. No set becomes closed merely because its observed members
 are finite. These obligations apply to tracepoint probe storage as well.
 
+A retained containing source record can identify unknown callback writes
+outside a pointer's native child. Each parent must dominate the write,
+contain that exact native child at the declared offset and cover the entire
+write interval. An ambiguous parent or any parent overrun keeps the effect
+global. The actual native callback fields and their copy dependencies retain
+the unknown value; no pointee type, target or generated-code bound is added.
+
 Callback field copies are source-effect dependencies between nominal BTF
 record/member pairs. Initializers and stores seed their function/NULL sets;
 a worklist propagates those sets and unresolved inputs to a fixed point,
