@@ -6,6 +6,7 @@
 #include "numeric_address_uses.h"
 #include "numeric_pointer_reads.h"
 #include "pointer_exchange_values.h"
+#include "user_address_values.h"
 #include "read_loads.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/IR/IRBuilder.h"
@@ -207,15 +208,15 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     unsigned pointers = 0;
     for (Argument &argument : old->args()) pointers += argument.getType()->isPointerTy();
     bool wide = old->arg_size() > 5 && pointers > 4;
-    // A closed representation-only atomic input also needs a word in
-    // caller-owned storage even when the original register ABI fits.
-    bool exchanges = llvm::any_of(old->args(), [&](Argument &argument) {
+    // Closed exchange inputs and user-address copies need caller-owned
+    // words even when the original register ABI fits.
+    bool representations = llvm::any_of(old->args(), [&](Argument &argument) {
       auto descriptor=old->getAttributes().getParamAttr(argument.getArgNo(), "ebpfos.address.value");
       return argument.getType()->isPointerTy() &&
-          (exchangeAddressArgument(argument) || (old->isDeclaration() &&
-           descriptor.isStringAttribute() && descriptor.getValueAsString()=="exchange"));
+          (exchangeAddressArgument(argument) || userAddressArgument(argument) || (old->isDeclaration() &&
+           descriptor.isStringAttribute() && (descriptor.getValueAsString()=="exchange" || descriptor.getValueAsString()=="user")));
     });
-    if (!wide && !exchanges) continue;
+    if (!wide && !representations) continue;
     auto *scope = old->getSubprogram();
     if (!scope || !scope->getType() || scope->getType()->getTypeArray().size() != old->arg_size() + 1) continue;
     SmallVector<CallInst *, 8> callers;
@@ -248,11 +249,13 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       bool readDescriptor = descriptor.isStringAttribute() && descriptor.getValueAsString() == "read";
       bool discard = descriptor.isStringAttribute() && descriptor.getValueAsString() == "unused";
       bool described = descriptor.isStringAttribute() &&
-          (descriptor.getValueAsString() == "i64" || descriptor.getValueAsString() == "exchange" || discard || readDescriptor);
+          (descriptor.getValueAsString() == "i64" || descriptor.getValueAsString() == "exchange" || descriptor.getValueAsString() == "user" || discard || readDescriptor);
       if (old->isDeclaration() && !described) continue;
       bool exchange = !old->isDeclaration() ? exchangeAddressArgument(argument) :
           descriptor.isStringAttribute() && descriptor.getValueAsString()=="exchange";
-      if (!wide && !exchange) continue;
+      bool userAddress = !old->isDeclaration() ? userAddressArgument(argument) :
+          descriptor.isStringAttribute() && descriptor.getValueAsString()=="user";
+      if (!wide && !exchange && !userAddress) continue;
       if (old->isDeclaration()) { unused = discard; read = readDescriptor; }
       // Extraction and later optimization must use the prepared slot choice.
       // If its reads disappear, retain the same physical address-word ABI.
@@ -283,7 +286,8 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       auto *source = dyn_cast_or_null<DIType>(signature[argument.getArgNo() + 1]);
       SmallPtrSet<DIType *, 8> seen;
       while (auto *derived = dyn_cast_or_null<DIDerivedType>(source)) {
-        if (!seen.insert(source).second || !derived->getAnnotations().empty()) { eligible = false; break; }
+        if (!seen.insert(source).second || (!derived->getAnnotations().empty() &&
+            !(userAddress && derived==userAddressType(source)))) { eligible = false; break; }
         auto tag = derived->getTag();
         if (tag != dwarf::DW_TAG_typedef && tag != dwarf::DW_TAG_const_type &&
             tag != dwarf::DW_TAG_volatile_type && tag != dwarf::DW_TAG_restrict_type) break;
@@ -291,7 +295,8 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       }
       auto *pointer = dyn_cast_or_null<DIDerivedType>(source);
       eligible &= pointer && pointer->getTag() == dwarf::DW_TAG_pointer_type &&
-          pointer->getSizeInBits() == 64 && pointer->getAnnotations().empty();
+          pointer->getSizeInBits() == 64 &&
+          (pointer->getAnnotations().empty() || (userAddress && userAddressType(pointer)));
       auto inspect = [&](DILocalVariable *variable) {
         if (variable->getScope() != scope || variable->getArg() != argument.getArgNo() + 1) return;
         eligible &= variable->getType() == signature[argument.getArgNo() + 1];
@@ -313,7 +318,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         if (auto *variable = dyn_cast<DILocalVariable>(node)) inspect(variable);
       for (User *user : argument.users()) {
         if (auto *value = dyn_cast<DbgVariableIntrinsic>(user)) { inspect(value->getVariable()); continue; }
-        if (read || unused) continue;
+        if (read || unused || (userAddress && describeOnly)) continue;
         auto *conversion = dyn_cast<PtrToIntInst>(user);
         eligible &= conversion && conversion->getType()->isIntegerTy() &&
             conversion->getType()->getIntegerBitWidth() <= 64;
@@ -323,7 +328,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         if (auto *value = dyn_cast<DbgVariableIntrinsic>(&instruction)) inspect(value->getVariable());
         for (DPValue &value : instruction.getDbgValueRange()) inspect(value.getVariable());
       }
-      if (eligible && (unused || read || observed || (old->isDeclaration() && described))) {
+      if (eligible && (unused || read || observed || (userAddress && describeOnly) || (old->isDeclaration() && described))) {
         if (read) {
           if (!describedReads || readDescriptor) readCandidates.push_back(argument.getArgNo());
           continue;
@@ -383,7 +388,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       // body is checked again, and declarations use that same physical ABI.
       unsigned newReaders = 0;
       for (unsigned index : selected) {
-        StringRef value = is_contained(discarded, index) ? "unused" : is_contained(readers, index) ? "read" : exchangeAddressArgument(*old->getArg(index)) ? "exchange" : "i64";
+        StringRef value = is_contained(discarded, index) ? "unused" : is_contained(readers, index) ? "read" : exchangeAddressArgument(*old->getArg(index)) ? "exchange" : userAddressArgument(*old->getArg(index)) ? "user" : "i64";
         auto original = old->getAttributes().getParamAttr(index, "ebpfos.address.value");
         if (original.isStringAttribute() && original.getValueAsString() == value) continue;
         old->addParamAttr(index, Attribute::get(module.getContext(), "ebpfos.address.value", value));

@@ -116,6 +116,15 @@ overwrites grant no contract. Preserve the conversion and all original
 instructions. Stored bits grant no pointee, lifetime or reference authority;
 the stock verifier still checks later consumers and the caller's full extent.
 
+A source `btf_type_tag("user")` address may be copied as a full integer word
+into a mutable slot with the exact same logical user-pointer type. Close every
+input use: copies and numeric observations only, with no dereference, reference
+transfer or unknown escape. Preserve the user tag in the logical export while
+carrying the physical word in caller-owned argument storage. Kernel/RCU domain
+crossings, owned or const slots, unions and partial stores remain excluded.
+The original null comparisons, store alignment and volatility are preserved;
+the stock checker still checks the complete writable record and every call.
+
 ## Linear FIFO tail outputs: pilot design
 
 Link the original `__kfifo_out_linear` and `__kfifo_out_linear_r` exports

@@ -19,6 +19,7 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "../idioms/numeric_pointer_reads.h"
 #include "../idioms/pointer_exchange_values.h"
+#include "../idioms/user_address_values.h"
 #include "../idioms/literal_pointer_storage.h"
 #include "../idioms/writable_byte_arguments.h"
 #include "fixed_writer_addresses.h"
@@ -322,7 +323,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
       if(auto *cast=dyn_cast<BitCastInst>(user)) {pending.push_back({cast,offset});continue;}
       if(auto *integer=dyn_cast<PtrToIntInst>(user)) {
         if(integer->getPointerOperand()!=value || integer->getType()->getIntegerBitWidth()!=64)return std::nullopt;
-        if(ebpfos::numericExchangeUses(*integer))continue;
+        if(ebpfos::numericExchangeUses(*integer) || ebpfos::numericUserAddressUses(*integer))continue;
         for(User *observation:integer->users()) {
           if(isa<DbgVariableIntrinsic>(observation))continue;
           if(auto *difference=dyn_cast<BinaryOperator>(observation);
@@ -346,6 +347,17 @@ static std::optional<WriterView> writerView(Argument &argument) {
           auto *source=GetPointerBaseWithConstantOffset(sourceValue,from,layout);
           auto dest=writer_diagnostic::fixedAddresses(store->getPointerOperand());
           auto *sourceArgument=dyn_cast<Argument>(source);
+          if(dest && dest->root==&argument && sourceArgument &&
+              ebpfos::userAddressArgument(*sourceArgument)) {
+            // User addresses are finite numeric inputs, never relocated kernel
+            // objects. Observe all eight stored bytes identically in both guests.
+            for(int64_t to:dest->offsets) {
+              if(to<0 || uint64_t(to)>=view.bytes || 8>view.bytes-uint64_t(to))return std::nullopt;
+              WriterField field{to,IntegerType::get(argument.getContext(),64)};
+              if(!append(view.fields,field) || !append(view.writes,field,true))return std::nullopt;
+            }
+            continue;
+          }
           if(dest && dest->root==&argument &&
               ebpfos::loadedPointerRepresentation(*sourceValue)) {
             // Opaque loaded address bits are initialized identically in the
@@ -537,6 +549,7 @@ int main(int argc,char **argv) {
   for(Argument &arg:original->args()) {
     if(arg.getType()->isIntegerTy() && arg.getType()->getIntegerBitWidth()<=64)continue;
     if(!arg.getType()->isPointerTy() || arg.getType()->getPointerAddressSpace())return 2;
+    if(ebpfos::userAddressArgument(*viewRoot->getArg(arg.getArgNo())))continue;
     auto view=writerView(*viewRoot->getArg(arg.getArgNo()));if(!view) {errs()<<"unsupported writer view: "<<arg<<'\n';return 2;}
     auto *originalType=pointeeDescription(arg);
     auto *viewType=pointeeDescription(*viewRoot->getArg(arg.getArgNo()));
@@ -606,6 +619,13 @@ int main(int argc,char **argv) {
     errs()<<"WRITER_PRIVATE_POINTER_LEAVES "<<leafCount<<'\n';
   }
   for(Argument &arg:root->args()) {
+    if(ebpfos::userAddressArgument(*viewRoot->getArg(arg.getArgNo()))) {
+      // A userspace-domain word, including NULL: never allocate a private
+      // kernel object for a user pointer and never dereference these inputs.
+      auto *slot=b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,arg.getArgNo()%5);
+      auto *bits=b.CreateAnd(b.CreateAlignedLoad(b.getInt64Ty(),slot,Align(8)),b.getInt64(0x7fffffffffffULL));
+      args.push_back(b.CreateIntToPtr(bits,arg.getType()));continue;
+    }
     auto found=views.find(arg.getArgNo());
     if(found==views.end()) {
       Value *word=b.CreateAlignedLoad(b.getInt64Ty(),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,arg.getArgNo()),Align(8));

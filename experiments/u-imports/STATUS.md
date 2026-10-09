@@ -2,6 +2,7 @@
 
 | Rule / step | Whole-image output | Newly admitted | Differential test |
 | --- | --- | --- | --- |
+| Exact user-domain address copies lower to full integer stores and address-word packets; logical tags retained | All **168** WK writer failures paired: **165 → 165 compiled / 21 → 22 admitted**, no losses; **330 complete stock load records** | Core verifier `bpf_vlog_init`: **0 → 1**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged native body, **4,096 pairs / three written fields and return / zero mismatches**; **119 address words, 64 NULL cases**, both return values; exact object canonical stock-admitted; 1,063-byte output rejected against 1,064 bytes |
 | Full unowned pointer XCHG lowers to integer XCHG; closed address-bit inputs use caller-owned packets, including short signatures; ordering retained | All **168** latest WK writer failures paired: **165 → 165 compiled / 20 → 21 admitted**, no losses; **330 complete stock load records** | Core locking `rt_mutex_init_proxy_locked`: **0 → 1**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged native body, **4,096 pairs / four original views plus tag bits / zero mismatches**, **1,984 NULL / 2,112 private-object inputs**; exact object canonical stock-admitted; 31-byte caller rejected against 32 bytes |
 | Bounded arrays of complete unowned pointer-representation slots retain original indexed reads and stores; every reachable slot is checked | All **168** latest WK writer failures paired: **165 → 165 compiled / 18 → 20 admitted**, no losses; **330 complete stock load records** | Core RCU `rcu_segcblist_advance` and `rcu_segcblist_accelerate`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged native accelerator, **4,096 pairs / 10 original views / three windows / zero mismatches**, including **4,010 write cases**; exact object canonical stock-admitted; 119-byte caller rejected against 120 bytes |
 | Fixed bounded `bcmp`/`memcmp` equality exposes exact bytes; full unowned address slots stay numeric, with closed source readers and bounded writer contracts | All **168** latest WK writer failures paired: **165 → 165 compiled / 15 → 16 admitted**, no losses; **330 complete stock load records** | Core verifier `maybe_widen_reg`: **0 → 1**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged native body and comparators, **4,096 pairs / 34 original views / seven windows / zero mismatches**, including **19 guarded-write cases**; exact object canonical stock-admitted; 111-byte output rejected against 112 bytes |
@@ -654,3 +655,13 @@
   This establishes private initialization, not tree traversal or ownership.
   Latest completed WK **13,758 compiled / 2,347 admitted / 2,194
   closure-complete** predates this rule; the full-run gain remains pending.
+
+- User-address raw: `results/u-writer-next4-20261009.tar.gz`; summary:
+  `results/u-writer-next4-20261009/summary.json`. Two lowered / 12 excluded
+  controls check domain/type mismatch, const/owned slots, partial/unbounded
+  access, dereference, escape and atomics; whole-image preparation retains the
+  same logical contract. Final isolated source reproduces all 168 units and the
+  executed object (`cc46834051be…`); native LLVM body diff is zero. No user-memory
+  I/O or pointee authority is claimed. Latest complete WK is **13,585 compiled /
+  2,600 admitted / 2,415 closure-complete** and predates this rule; active
+  `wk-20261009T091650Z` supplies the next full-run measurement.

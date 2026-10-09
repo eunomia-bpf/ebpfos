@@ -11,6 +11,7 @@
 #include "literal_pointer_storage.h"
 #include "record_representation_transfers.h"
 #include "required_writer_declarations.h"
+#include "user_address_values.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -341,6 +342,12 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       bool numericExchange=exchange && exchange->getOperation()==AtomicRMWInst::Xchg &&
           scalar->isIntegerTy(64) && exchange->getMetadata("ebpfos.pointer.representation.exchange") &&
           writerPointerSlots(range,value,8,layout,pointerSpan) && numericAddressUses(*exchange);
+      auto *userCopy=store ? store->getMetadata("ebpfos.user.address.copy") : nullptr;
+      auto *userType=userCopy && userCopy->getNumOperands()==1 ?
+          dyn_cast_or_null<DIDerivedType>(userCopy->getOperand(0)) : nullptr;
+      bool numericUserCopy=store && !store->isAtomic() && scalar->isIntegerTy(64) &&
+          userAddressType(userType)==userType && userType &&
+          userAddressStorage(value,userType);
       if (scalar->isPointerTy()) {
         auto *load = dyn_cast<LoadInst>(user);
         bool numericRead=load && !load->isAtomic() && numericPointerRead(*load) &&
@@ -349,8 +356,11 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         // A checked pointee-read graph keeps its existing fixed-slot rule.
         bool checkedRead=load && !load->isAtomic() && range.low==range.high &&
             checkedPointerRead(*load) && pointerSpan(offset,bytes.getFixedValue());
-        if(!literalSlot && !copiedSlot && !numericRead && !checkedRead)return false;
-      } else if (!literalSlot && !numericSlotRead && !numericExchange && !scalarInterval(range, bytes.getFixedValue(),value)) {
+        auto *userInput=store ? dyn_cast<Argument>(store->getValueOperand()) : nullptr;
+        bool userCopy=userInput && userAddressArgument(*userInput) &&
+            userAddressStorage(value,userAddressType(scalarArgumentSource(*userInput)));
+        if(!literalSlot && !copiedSlot && !numericRead && !checkedRead && !userCopy)return false;
+      } else if (!literalSlot && !numericSlotRead && !numericExchange && !numericUserCopy && !scalarInterval(range, bytes.getFixedValue(),value)) {
         if(range.low!=range.high)return false;
         // LLVM combines adjacent scalar fields into integer accesses. Prove
         // the original byte span without splitting the operation: each byte
