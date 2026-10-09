@@ -7,6 +7,20 @@ static const word *volatile current;
 static struct node head, tail;
 static const struct node *volatile current_node;
 
+#ifdef GLOBAL_INDEXED_ADDRESS_CONTROL
+struct indexed_entry { word guard; const struct node *volatile root; word suffix; };
+struct indexed_directory { word prefix; struct indexed_entry entries[2]; word suffix; };
+struct indexed_directory indexed;
+__attribute__((noinline)) word v_global_indexed_chain(word selection)
+{
+    const struct node *p=indexed.entries[selection&1].root;
+    __asm__ volatile("" : : : "memory");
+    if (!p) return 0x13579UL;
+    const struct node *next=p->next;
+    return next ? *(const volatile word *)&next->value ^ p->value : p->value;
+}
+#endif
+
 #ifdef GLOBAL_RECORD_ADDRESS_CONTROL
 struct global_entry { word guard; const word *volatile values; word limit; };
 struct global_directory {
@@ -73,7 +87,21 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     head.next = &tail;
     if (input[0] & 2)
         head.next = (void *)0;
-#ifdef GLOBAL_RECORD_ADDRESS_CONTROL
+#ifdef GLOBAL_INDEXED_ADDRESS_CONTROL
+    indexed.prefix=input[3];
+    indexed.entries[0].guard=input[4];
+    indexed.entries[0].root=current_node;
+    indexed.entries[0].suffix=input[5];
+    indexed.entries[1].guard=input[5];
+    indexed.entries[1].root=&tail;
+    indexed.entries[1].suffix=input[4];
+    indexed.suffix=input[1];
+    tail.next=(void *)0;
+    input[2]=v_global_indexed_chain(input[0]);
+    input[3]=v_global_indexed_chain(input[0]^1);
+    input[4]=indexed.prefix^indexed.entries[0].guard^indexed.suffix;
+    input[5]=indexed.entries[0].suffix^indexed.entries[1].guard^indexed.entries[1].suffix;
+#elif defined(GLOBAL_RECORD_ADDRESS_CONTROL)
     directory.prefix=input[3];
     directory.entries[0].guard=input[4];
     directory.entries[0].values=values+1;

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "readonly_source_types.h"
+#include "bounded_writer_offsets.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/Module.h"
 
@@ -58,6 +59,53 @@ inline bool sourceReadAddressCell(llvm::DIType *source, uint64_t offset,
   }
   return false;
 }
+// A finite GEP index domain can select complete cells in one mapped global.
+// Check every possible offset, including gaps between record elements. This
+// proves source storage only; it adds no range fact, clamp or pointee authority.
+inline llvm::GlobalVariable *globalReadCellOffsets(llvm::LoadInst &load,
+    llvm::SmallVectorImpl<int64_t> &offsets) {
+  using namespace llvm;
+  const auto &layout=load.getModule()->getDataLayout();
+  int64_t fixed=0;
+  auto *address=GetPointerBaseWithConstantOffset(load.getPointerOperand(),fixed,layout);
+  if(auto *global=dyn_cast<GlobalVariable>(address)) {
+    offsets.push_back(fixed);return global;
+  }
+  offsets.push_back(fixed);
+  SmallPtrSet<Value *,16> seen;
+  while(seen.insert(address).second) {
+    if(auto *global=dyn_cast<GlobalVariable>(address))return global;
+    auto *gep=dyn_cast<GetElementPtrInst>(address);
+    if(!gep || gep->getPointerAddressSpace() || layout.getIndexSizeInBits(0)!=64)return nullptr;
+    MapVector<Value *,APInt> indices;APInt constant(64,0);
+    if(!gep->collectOffset(layout,64,indices,constant))return nullptr;
+    for(int64_t &offset:offsets)
+      if(__builtin_add_overflow(offset,constant.getSExtValue(),&offset))return nullptr;
+    for(auto &[index,scale]:indices) {
+      if(!index->getType()->isIntegerTy() || index->getType()->getIntegerBitWidth()>64)return nullptr;
+      auto range=writerIndexRange(index,*gep);
+      if(range.isEmptySet() || range.isFullSet())return nullptr;
+      int64_t low=range.getSignedMin().getSExtValue(),high=range.getSignedMax().getSExtValue();
+      // Limit analysis expansion, not source execution or verifier budgets.
+      uint64_t distance=uint64_t(high)-uint64_t(low);
+      if(high<low || distance>=256 || offsets.size()>256/(distance+1))return nullptr;
+      SmallVector<int64_t,16> next;
+      for(int64_t offset:offsets)for(uint64_t step=0;step<=distance;++step) {
+        int64_t value,scaled,total;
+        if(__builtin_add_overflow(low,int64_t(step),&value) ||
+            __builtin_mul_overflow(value,scale.getSExtValue(),&scaled) ||
+            __builtin_add_overflow(offset,scaled,&total))return nullptr;
+        next.push_back(total);
+      }
+      offsets.assign(next.begin(),next.end());
+    }
+    int64_t tail=0;
+    address=GetPointerBaseWithConstantOffset(gep->getPointerOperand(),tail,layout);
+    for(int64_t &offset:offsets)
+      if(__builtin_add_overflow(offset,tail,&offset))return nullptr;
+  }
+  return nullptr;
+}
 inline bool globalReadAddressCell(llvm::LoadInst &load) {
   using namespace llvm;
   const auto &layout = load.getModule()->getDataLayout();
@@ -65,23 +113,26 @@ inline bool globalReadAddressCell(llvm::LoadInst &load) {
       layout.isNonIntegralAddressSpace(0) || load.getPointerAddressSpace()) return false;
   bool pointerCell = load.getType()->isPointerTy() && !load.getType()->getPointerAddressSpace();
   if (!pointerCell && !load.getType()->isIntegerTy(64)) return false;
-  int64_t offset = 0;
-  auto *global = dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(
-      load.getPointerOperand(), offset, layout));
-  if (!global || offset < 0 || !global->hasInitializer() || global->getAddressSpace() ||
+  SmallVector<int64_t,16> offsets;
+  auto *global=globalReadCellOffsets(load,offsets);
+  if (!global || !global->hasInitializer() || global->getAddressSpace() ||
       !global->getValueType()->isSized()) return false;
   TypeSize bytes = layout.getTypeAllocSize(global->getValueType());
-  if (bytes.isScalable() || uint64_t(offset) >= bytes.getFixedValue() ||
-      8 > bytes.getFixedValue() - uint64_t(offset)) return false;
+  if (bytes.isScalable())return false;
+  for(int64_t offset:offsets)
+    if(offset<0 || uint64_t(offset)>=bytes.getFixedValue() ||
+        8>bytes.getFixedValue()-uint64_t(offset))return false;
   SmallVector<DIGlobalVariableExpression *, 2> descriptions;
   global->getDebugInfo(descriptions);
   if (descriptions.empty()) return false;
   for (auto *description : descriptions) {
     auto *source = readCellType(description->getVariable()->getType());
-    SmallPtrSet<DIType *, 16> active;
     if (!source || source->getSizeInBits() / 8 != bytes.getFixedValue() ||
-        source->getSizeInBits() % 8 || description->getExpression()->getNumElements() ||
-        !sourceReadAddressCell(source, uint64_t(offset), pointerCell, active)) return false;
+        source->getSizeInBits() % 8 || description->getExpression()->getNumElements())return false;
+    for(int64_t offset:offsets) {
+      SmallPtrSet<DIType *,16> active;
+      if(!sourceReadAddressCell(source,uint64_t(offset),pointerCell,active))return false;
+    }
   }
   return true;
 }

@@ -34,11 +34,27 @@ word dynamic(word n) { const word *p=pointer_array[n&1]; return p ? *p : 0; }
 word partial(void) { const word *p=*(const word *const *)((const char *)&directory+1); return p ? *p : 0; }
 '''
 
+INDEXED_SOURCE = r'''
+struct tagged tagged_array[2];
+word indexed_record(word n) { const word *p=directory.entries[n&1].value; return p ? *p : 0; }
+word indexed_bits(word n) { word p=directory.entries[n&1].bits; return p ? *(const word *)(p&~7UL) : 0; }
+word guarded(word n) { if(n>=2)return 0; const word *p=pointer_array[n]; return p ? *p : 0; }
+word signed_guarded(long n) { if(n<0 || n>=2)return 0; const word *p=pointer_array[n]; return p ? *p : 0; }
+word unbounded(word n) { const word *p=pointer_array[n]; return p ? *p : 0; }
+word outside(word n) { const word *p=pointer_array[n&3]; return p ? *p : 0; }
+word mixed_cells(word n) { const word *p=*(const word *const *)((const char *)&directory.entries[0]+(n&1)*8); return p ? *p : 0; }
+word misaligned(word n) { const word *p=*(const word *const *)((const char *)&pointer_array+(n&1)*8+1); return p ? *p : 0; }
+word indexed_atomic(word n) { const word *p=__atomic_load_n(&pointer_array[n&1],__ATOMIC_ACQUIRE); return p ? *p : 0; }
+word indexed_tagged(word n) { const word *p=tagged_array[n&1].value; return p ? *p : 0; }
+word indexed_write(word n) { word *p=(word *)pointer_array[n&1]; if(p)*p=n; return n; }
+'''
+
 
 def main():
     parser = argparse.ArgumentParser(__doc__)
     for name in ('plugin', 'baseline-plugin', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--indexed', action='store_true')
     a = parser.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
@@ -55,13 +71,22 @@ def main():
     def body(text, name):
         return re.search(r'^define[^\n]*@' + name + r'\(.*?^}', text, re.M | re.S).group()
 
-    (a.out / 'source.c').write_text(SOURCE)
-    run('source', ['clang-18', '-target', 'bpf', '-mcpu=v3', '-O1', '-g',
-                   '-emit-llvm', '-c', a.out / 'source.c', '-o', a.out / 'source.bc'])
+    (a.out / 'source.c').write_text(SOURCE + (INDEXED_SOURCE if a.indexed else ''))
+    target = [] if a.indexed else ['-target', 'bpf', '-mcpu=v3']
+    run('source', ['clang-18', *target, '-O1', '-g', '-emit-llvm', '-c',
+                   a.out / 'source.c', '-o', a.out / 'native.bc'])
+    run('retarget', ['opt-18', '-mtriple=bpf', '-passes=verify',
+                     a.out / 'native.bc', '-o', a.out / 'source.bc'])
     original = run('source-ir', ['llvm-dis-18', a.out / 'source.bc', '-o', '-'])
     positive = ('nested', 'encoded', 'array', 'constant')
     excluded = ('owned_type', 'owned_member', 'atomic', 'writer', 'opaque',
                 'union_read', 'external', 'dynamic', 'partial')
+    existing = positive
+    if a.indexed:
+        positive += ('dynamic', 'indexed_record', 'indexed_bits', 'guarded', 'signed_guarded')
+        excluded = tuple(n for n in excluded if n != 'dynamic') + (
+            'unbounded', 'outside', 'mixed_cells', 'misaligned', 'indexed_atomic',
+            'indexed_tagged', 'indexed_write')
     for label, plugin in [('baseline', a.baseline_plugin), ('repaired', a.plugin)]:
         output = a.out / (label + '.bc')
         run(label, ['opt-18', '-load-pass-plugin=' + str(plugin.resolve()),
@@ -69,7 +94,8 @@ def main():
         text = run(label + '-ir', ['llvm-dis-18', output, '-o', '-'])
         for name in (*positive, *excluded):
             target = body(text, name)
-            assert ('call i64 @__ebpfos_read_' in target) == (label == 'repaired' and name in positive), (label, name)
+            expected = name in positive if label == 'repaired' else a.indexed and name in existing
+            assert ('call i64 @__ebpfos_read_' in target) == expected, (label, name)
             # The mapped cell load and its original volatility/order survive.
             cell = next(line.strip().split(', !')[0] for line in body(original, name).splitlines()
                         if re.search(r'load (?:volatile |atomic )?(?:ptr|i64),', line))
