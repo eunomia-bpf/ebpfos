@@ -13,6 +13,20 @@ struct record {
   unsigned flag:7;
   int signed_flag:9;
 };
+struct scalar_buffer { word values[3]; };
+static word updates_enabled;
+__attribute__((noinline))
+word v_retained_writer(struct scalar_buffer *data, word seed)
+{
+  if (updates_enabled) data->values[0] = seed;
+  return seed * 17 + (seed >> 7) * 257;
+}
+__attribute__((noinline))
+word v_retained_reader(struct scalar_buffer *data, word seed)
+{
+  if (updates_enabled) data->values[1] = seed;
+  return data->values[2] ^ (seed * 67);
+}
 __attribute__((noinline))
 word v_readonly_record(const struct record *data, word start)
 {
@@ -51,6 +65,16 @@ word v_read_numeric_comparison(const struct record *data,word limit)
 __attribute__((noinline,optnone,section("syscall")))
 int __v_scalar_driver(word *input)
 {
+  if (input[0] & 256) {
+    struct scalar_buffer target = {{input[1], input[2], input[3]}};
+    word seed = input[0] ^ input[4];
+    input[5] = v_retained_writer(&target, seed) ^
+        v_retained_reader(&target, seed + input[1]);
+    input[2] = target.values[0];
+    input[3] = target.values[1];
+    input[4] = target.values[2];
+    return 0;
+  }
   struct record data = {.value=input[1], .nested=0,
       .choice={.whole=input[2]}, .flag=input[3], .signed_flag=input[3] >> 7};
   const struct opaque *view=(const struct opaque *)&data;

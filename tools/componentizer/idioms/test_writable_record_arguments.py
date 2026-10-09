@@ -21,6 +21,9 @@ struct short_flags { union { struct { unsigned low:3, high:13; } flags; unsigned
 struct __attribute__((btf_decl_tag("owner"))) owned_record { unsigned value; };
 struct member_tag { unsigned value __attribute__((btf_decl_tag("owner"))); };
 struct record *saved;
+static unsigned writes_enabled;
+unsigned retained_writer(struct record *p,unsigned n) { if(writes_enabled)p->values[0]=n; return n; }
+unsigned retained_reader(struct record *p,unsigned n) { if(writes_enabled)p->values[0]=n; return p->values[1]; }
 extern void other(struct record *);
 unsigned writer(struct record *p, unsigned n) { p->values[1]+=n; return p->values[1]; }
 __attribute__((noinline)) unsigned conditional_writer(struct record *p, unsigned n) { if(n)p->values[2]=n; return n; }
@@ -147,6 +150,32 @@ def main():
  reversed_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in reversed_types.values() if t['kind']==17}
  assert (reversed_functions['forwarded'],'arg:nonnull',0) in reversed_tags
  if a.units:
+  # Match the observed core regression: prepare the required complete record
+  # before ordinary optimization folds a source configuration to no stores.
+  run('retained-source',['clang-18','-O0','-Xclang','-disable-O0-optnone','-g',
+      '-target','bpf','-emit-llvm','-c',a.out/'source.c','-o',a.out/'retained-source.bc'])
+  run('retained-ssa',['opt-18','-passes=mem2reg,verify',a.out/'retained-source.bc',
+      '-o',a.out/'retained-ssa.bc'])
+  run('retained-prepare',[a.units.resolve(),'--prepare','--input',a.out/'retained-ssa.bc',
+      '--out',a.out/'retained-prepared'])
+  run('retained-lower',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
+      '-passes=default<O2>,ebpfos-btf-types,verify',a.out/'retained-prepared/linked.bc',
+      '-o',a.out/'retained-typed.bc'],source_env)
+  retained_ir=run('retained-ir',['llvm-dis-18',a.out/'retained-typed.bc','-o','-'])
+  run('retained-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
+      a.out/'retained-typed.bc','-o',a.out/'retained.o'])
+  retained_types=btf_types(a.out/'retained.o')
+  for name in ('retained_writer','retained_reader'):
+   body=retained_ir.split('@'+name+'(',1)[1].split('\n}',1)[0]
+   assert '"ebpfos.record.writer.extent"="24"' in body and 'store ' not in body
+   root=next(i for i,t in retained_types.items() if t['kind']==12 and t['name']==name)
+   prototype=retained_types[retained_types[root]['target']]
+   argument=struct.unpack_from('<II',prototype['payload'])[1]
+   while retained_types[argument]['kind'] in (8,9,10,11,18):argument=retained_types[argument]['target']
+   assert retained_types[argument]['kind']==2 and retained_types[argument]['target']==0
+   assert any(t['kind']==17 and t['target']==root and t['name']=='arg:untrusted' for t in retained_types.values())
+   assert not any(t['kind']==17 and t['target']==root and t['name']=='arg:nonnull' for t in retained_types.values())
+  assert 'ebpfos.source.value-abi' in retained_ir
   prepare=a.out/'prepared';inventory=a.out/'inventory'
   run('prepare',[a.units.resolve(),'--prepare','--input',a.out/'source.bc','--out',prepare])
   run('inventory',[a.units.resolve(),'--inventory','--input',prepare/'linked.bc','--out',inventory])

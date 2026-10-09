@@ -1362,8 +1362,11 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         }
         annotations.push_back(MDTuple::get(context,{
           MDString::get(context,"btf_decl_tag"),
-          MDString::get(context,writableRecord || writableScalar ||
-              (!unobserved && !readonlyMemory && !nativeRecord && nonnull) ?
+          // Preparation may retain a writer profile after optimization removed
+          // its stores. An erased, unused/read-only pointee has no writable
+          // extent: use its actual access profile, preserving source.value-abi.
+          MDString::get(context,!unobserved && !readonlyMemory && (writableRecord || writableScalar ||
+              (!nativeRecord && nonnull)) ?
               "arg:nonnull" : "arg:untrusted")}));
         auto *replacement=DILocalVariable::get(context,scope,variable->getName(),
             variable->getFile(),variable->getLine(),source,index,variable->getFlags(),
