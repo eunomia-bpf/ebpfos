@@ -28,6 +28,8 @@ parser.add_argument('--xadd-descriptor',action='store_true',help='XADD family: o
 parser.add_argument('--bit-descriptor',action='store_true',help='LOCK BTS/BTR64 family: omit source alignment facts and check signed bit-string addressing with existing recipes')
 parser.add_argument('--exchange-descriptor',action='store_true',help='XCHG family: omit helper alignment facts and check rejection of actually misaligned words')
 parser.add_argument('--late-memory',action='store_true',help='retry MC memory rules after the normal optimizer')
+parser.add_argument('--offset-fixture-plugin',type=Path,help='narrow-bits: test the same source addresses with GEP inbounds promises removed')
+parser.add_argument('--atomic-witness',action='store_true',help='narrow-bits: original full-word atomic accesses establish the storage proof')
 parser.add_argument('--following-alignment',action='store_true',help='exchange or narrow-bits family: use following source accesses for alignment/span facts')
 parser.add_argument('--family',choices=('memory-logical','fault-prefetch','fault-movzx','constant-calls','shared-fixups','local-bits','locked-addsub','locked-incdec','locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
 args=parser.parse_args()
@@ -126,11 +128,19 @@ try:
         if args.family!='memory-exchange' or not args.kop_bindings_plugin:raise ValueError('--exchange-descriptor requires memory-exchange and matching instruction bindings')
         if args.following_alignment:raise ValueError('exchange descriptor test omits following alignment facts')
         defines+=['-DEXCHANGE_DESCRIPTOR_DRIVER']
+    if args.atomic_witness:
+        if args.family!='narrow-bits':raise ValueError('--atomic-witness requires narrow-bits')
+        defines+=['-DNARROW_ATOMIC_WITNESS_DRIVER']
     if args.late_memory:defines+=['-DLATE_MEMORY_DRIVER']
     if args.following_alignment:
         if args.family not in ('memory-exchange','narrow-bits'):raise ValueError('--following-alignment requires memory-exchange or narrow-bits')
         defines+=['-DNARROW_FOLLOWING_DRIVER' if args.family=='narrow-bits' else '-DFOLLOWING_ALIGNMENT_DRIVER']
     command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',*defines,'-emit-llvm','-c',source,'-o',build/'driver.bc'])
+    if args.offset_fixture_plugin:
+        if args.family!='narrow-bits':raise ValueError('--offset-fixture-plugin requires narrow-bits')
+        shutil.copy2(build/'driver.bc',out/'original-driver.bc')
+        command('plain-offsets',['opt-18','-load-pass-plugin='+str(args.offset_fixture_plugin.resolve()),'-passes=p-narrow-offset-fixture,verify',build/'driver.bc','-o',build/'plain-offsets.bc'])
+        (build/'plain-offsets.bc').replace(build/'driver.bc')
     native_objects=[]
     if args.family in ('fault-prefetch','fault-movzx','constant-calls','shared-fixups','sha256','avx2','indexed-frames','calls','machine-queries','fences','cache'):
         if not args.asm_file_plugin:raise ValueError('--asm-file-plugin is required for '+args.family)
@@ -252,7 +262,7 @@ try:
             assert flags==expected and untouched==0
             assert low.to_bytes(8,'little')+high.to_bytes(8,'little')==original
     (out/'summary.json').write_text(json.dumps(dict(paired_cases=1024,differences=0,
-        family=args.family,late_memory=args.late_memory,following_alignment=args.following_alignment,
+        family=args.family,late_memory=args.late_memory,following_alignment=args.following_alignment,atomic_witness=args.atomic_witness,plain_offsets=bool(args.offset_fixture_plugin),
         instructions={'memory-logical':[op+str(width)+form for op in ('AND','OR') for width in (8,16,32,64) for form in ('mr','mi' if width<64 else 'mi32')]+[op+str(width)+'mi8' for op in ('AND','OR') for width in (16,32,64)],'fault-prefetch':['PREFETCHT0','CMOV64rr','ADC64rr'], 'fault-movzx':['MOVZX16rm8','MOVZX32rm8','MOVZX32rm16','MOVZX64rm8','MOVZX64rm16'], 'constant-calls':['CALL64pcrel32','LEA64r','RET64'],'shared-fixups':['MOV'+str(bits)+'rm' for bits in (8,16,32,64)]+['JCC_4','STC','ADC64rr'], 'local-bits':[op+'64'+form for op in ('BTS','BTR') for form in ('mr','mi8')],'locked-addsub':[op+str(width)+form for op in ('ADD','SUB') for width in (32,64) for form in ('mr','mi8','mi' if width==32 else 'mi32')],'locked-incdec':[op+str(width)+'m' for op in ('INC','DEC') for width in (32,64)],'locked-compare':['CMPXCHG32rm','CMPXCHG64rm'],'xadd':['XADD32rm','XADD64rm'],'following-paths':['XCHG32rm','XCHG64rm'],'pointer-compare':['CMPXCHG64rm'],'conditional-moves':['CMOV'+str(bits)+form for bits in (16,32,64) for form in ('rr','rm')],'merged-exchanges':['XCHG32rm','XCHG64rm'],'memory-exchange':['XCHG32rm','XCHG64rm'],'late-arithmetic':[op+str(width)+form for op,form in (('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr')) for width in (32,64)],'private-bit-updates':[op+str(width)+'mr' for op in ('BTS','BTR','BTC') for width in (32,64)]+[op+str(width)+'mi8' for op in ('BTS','BTR') for width in (32,64)],'indexed-gs':['MOV32rm','MOV32mr','MOV64rm','MOV64mr'],'module-writes':['MOV32mr','MOV32mi','MOV64mr','MOV64mi32','ENDBR64','RET64'],'locked-logical':[op+str(width)+form for op in ('AND','OR','XOR') for width in (32,64) for form in ('mr','mi8', 'mi' if width==32 else 'mi32')],'narrow-bits':['OR8mi','OR8mr','AND8mi','AND8mr','XOR8mi','XOR8mr'],'memory-choices':['MOV64mr','MOV64mi32','MOV64rm'],'sha256':['SHA256MSG1rr','SHA256MSG2rr','SHA256RNDS2rr','VMOVDQUrm','VMOVDQUmr'],'avx2':['VPSHUFBYrr','VPALIGNRYrri','VPERM2I128rr','VPSHUFDYri','VPSLLDYri','VPSRLDYri','VPSLLQYri','VPSRLQYri','VPADDDYrr','VPADDDYrm','VPORYrr','VPXORYrr','RORX32ri','RORX64ri'],'indexed-frames':['MOV32mr','MOV64rm','MOV64mr','MOV64toPQIrr','PSLLDQri','MOVDQAmr','BSWAP32r','BSWAP64r'],'local-exchanges':['XADD32rm','XADD64rm','CMPXCHG32rm','CMPXCHG64rm'],'local-arithmetic':[op+str(width)+form for op,form in [('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr'),('ADD','mi8'),('SUB','mi8')] for width in (32,64)],'atomics':['CMPXCHG64rm','XADD64rm'],'arithmetic':[op+str(width)+'rr' for op in ('ADD','SUB') for width in (8,16,32,64)]+['MOV64rr'],
             'bit-tests':['BT32rr','BT64rr','BTS32rr','BTS64rr','BTR32rr','BTR64rr','BTC32rr','BTC64rr'],
             'locked-bits':['BTS32mr','BTS64mr','BTR32mr','BTR64mr','BTC32mr','BTC64mr','BTS32mi8','BTS64mi8'],
@@ -267,7 +277,7 @@ try:
             'strings':['MOVSB','MOVSW','MOVSL','MOVSQ','STOSB','STOSW','STOSL','STOSQ','TEST8ri','TEST64rr','JCC_1'],
             'calls':['JMP_4','CALL64pcrel32','PUSH64r','POP64r','INC64m','DEC64m','MOV64rm']}[args.family],
         canonical_stock_load=not bool(args.admission_kernel_build),stock_load=True,
-        admission_btf=str(admission_btf),admission_image=str(admission_image)),indent=2)+'\n')
+        admission_btf=str(admission_btf),admission_image=str(admission_image),execution_image=str(args.test_image.resolve())),indent=2)+'\n')
     if args.family=='memory-logical':
         summary=json.loads((out/'summary.json').read_text())
         summary['bounds_rejections']=['null byte destination','eight-byte destination starting at final byte of map']

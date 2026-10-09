@@ -8,7 +8,23 @@ struct answer {int result;unsigned untouched;unsigned long values[4];};
 struct answer closure_answer SEC(".bss.answer");
 static struct {unsigned long before;unsigned words32[2];unsigned long middle,words64[2],after;}
  state SEC(".data.words")={0xa53c7812fedcba09UL,{0,0},0x0123456789abcdefUL,{0,0},0xdeadbeef01234567UL};
-#ifdef NARROW_FOLLOWING_DRIVER
+#ifdef NARROW_ATOMIC_WITNESS_DRIVER
+/* Only the original atomic accesses establish the initialized scalar word:
+ * before a 32-bit update, and after every 64-bit update. No ordinary load
+ * in these helpers supplies the byte lifter with a second proof. */
+#define READ_BEFORE(pointer) do { \
+ if(sizeof(*(pointer))==4) { \
+  __atomic_fetch_xor(pointer,~(__typeof__(*(pointer)))0,__ATOMIC_SEQ_CST); \
+  __atomic_fetch_xor(pointer,~(__typeof__(*(pointer)))0,__ATOMIC_SEQ_CST); \
+ } \
+} while(0)
+#define READ_AFTER(pointer) do { \
+ if(sizeof(*(pointer))==8) { \
+  __typeof__(*(pointer)) expected=0; \
+  __atomic_compare_exchange_n(pointer,&expected,0,0,__ATOMIC_SEQ_CST,__ATOMIC_SEQ_CST); \
+ } \
+} while(0)
+#elif defined(NARROW_FOLLOWING_DRIVER)
 #define READ_AFTER(pointer) ((void)*(volatile __typeof__(*(pointer)) *)(pointer))
 #define READ_BEFORE(pointer) ((void)0)
 #else

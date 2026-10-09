@@ -36,16 +36,20 @@ inline std::optional<IntegerCell> initializedIntegerCell(Type *type,
   return {};
 }
 
-// A dominating full-width scalar access, or a full-width read guaranteed on
-// every continuation before any write, already requires the initialized
+// A dominating full-width scalar access (including RMW/CMPXCHG), or a
+// full-width read guaranteed on every continuation before any write, requires the initialized
 // region and its alignment. Reuse that source fact only at constant offsets
 // of the identical SSA base. The verifier still checks the original access and the
 // atomic word; no pointer contract or object extent is added.
 inline std::optional<IntegerWord> sourceIntegerWord(Value *memory,CallBase *call) {
   const auto &layout=call->getModule()->getDataLayout();
   if (layout.getIndexSizeInBits(0)!=64) return {};
+  // Plain GEPs have the same constant-offset address calculation. Require
+  // the observed full-word access, not LLVM's optional inbounds promise.
+  // Offsets stay at the source pointer index width; difference and extent
+  // checks below still confine the update to that original scalar access.
   APInt byteOffset(64,0);
-  auto *base=memory->stripAndAccumulateConstantOffsets(layout,byteOffset,false);
+  auto *base=memory->stripAndAccumulateConstantOffsets(layout,byteOffset,true);
   // Known global types retain the existing scalar-cell check. An ordinary
   // integer load through a cast must not bypass a pointer-valued template.
   if (isa<GlobalVariable>(getUnderlyingObject(base))) return {};
@@ -58,12 +62,17 @@ inline std::optional<IntegerWord> sourceIntegerWord(Value *memory,CallBase *call
       address=load->getPointerOperand();type=load->getType();alignment=load->getAlign();
     } else if (auto *store=dyn_cast<StoreInst>(&instruction)) {
       address=store->getPointerOperand();type=store->getValueOperand()->getType();alignment=store->getAlign();
+    } else if (auto *atomic=dyn_cast<AtomicRMWInst>(&instruction)) {
+      address=atomic->getPointerOperand();type=atomic->getValOperand()->getType();alignment=atomic->getAlign();
+    } else if (auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction)) {
+      address=atomic->getPointerOperand();type=atomic->getCompareOperand()->getType();alignment=atomic->getAlign();
     }
     if (!address || address->getType()->getPointerAddressSpace() ||
         (!type->isIntegerTy(32) && !type->isIntegerTy(64)) ||
-        (!dominators.dominates(&instruction,call) && !isa<LoadInst>(instruction))) continue;
+        (!dominators.dominates(&instruction,call) && !isa<LoadInst>(instruction) &&
+         !isa<AtomicRMWInst>(instruction) && !isa<AtomicCmpXchgInst>(instruction))) continue;
     APInt accessOffset(64,0);
-    if (address->stripAndAccumulateConstantOffsets(layout,accessOffset,false)!=base) continue;
+    if (address->stripAndAccumulateConstantOffsets(layout,accessOffset,true)!=base) continue;
     APInt difference=byteOffset-accessOffset;
     unsigned bytes=type->getIntegerBitWidth()/8;
     if (difference.isNegative() || difference.uge(bytes)) continue;
