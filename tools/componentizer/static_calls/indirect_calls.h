@@ -760,6 +760,17 @@ struct IndirectAnalysis {
     return !leaves.empty();
   }
   using SpanVisitor=std::function<bool(unsigned,int64_t,uint64_t)>;
+  bool effectContainsRecord(Value *base,unsigned record,int64_t at,Instruction *use) {
+    bool present=false;
+    auto found=a.effectSourceViews.find(base);if(found==a.effectSourceViews.end())return false;
+    for(auto &view:found->second)if(spanViewApplies(view,use)) {
+      present=true;int64_t embedding;
+      if(__builtin_sub_overflow(at,view.offset,&embedding) || embedding<0 ||
+         (!(embedding==0 && a.btf.strip(view.record)==a.btf.strip(record)) &&
+          !a.embeddedRecord(view.record,record,embedding)))return false;
+    }
+    return present;
+  }
   bool effectSpanDomains(Value *base,uint64_t bytes,int64_t offset,
                          Instruction *use,const SpanVisitor &visit,bool &present) {
     present=false;
@@ -775,6 +786,10 @@ struct IndirectAnalysis {
     // every callback field, and retain additional ordinary storage views;
     // none of these effect domains selects a pointer type or a callee.
     if(present)for(auto &view:a.sourceViews[base])if(spanViewApplies(view,use)) {
+      // The full containing records have already visited this exact native
+      // subobject, including its code fields. Its smaller extent is not the
+      // containing allocation's extent for accesses before/after the child.
+      if(effectContainsRecord(base,view.record,view.offset,use))continue;
       int64_t delta;
       if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
          !visit(view.record,delta,bytes))return false;
@@ -828,6 +843,7 @@ struct IndirectAnalysis {
         bool effectPresent;
         if(!effectSpanDomains(merge,bytes,offset,use,visit,effectPresent))return false;
         for(auto &view:a.sourceViews[merge])if(spanViewApplies(view,use)) {
+          if(effectPresent && effectContainsRecord(merge,view.record,view.offset,use))continue;
           int64_t delta;
           if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
              !visit(view.record,delta,bytes))return false;
@@ -882,6 +898,7 @@ struct IndirectAnalysis {
     bool interior=extent>=0 && offset>=0 && uint64_t(offset)<=uint64_t(extent) &&
       bytes<=uint64_t(extent)-uint64_t(offset);
     if(!interior) {
+      if(effectPresent && effectContainsRecord(base,root,0,use))return true;
       // A container_of source declaration can describe callback storage
       // outside the pointer's native child, just as it describes data there.
       // Retain every applicable actual parent and refuse any parent overrun.
@@ -1033,6 +1050,7 @@ struct IndirectAnalysis {
       // an alternative cannot hide a callback overlay or a smaller extent.
       if(effectView)for(auto &view:a.sourceViews[base])
         if(spanViewApplies(view,use ? use : dyn_cast<Instruction>(address))) {
+          if(effectContainsRecord(base,view.record,view.offset,use ? use : dyn_cast<Instruction>(address)))continue;
           int64_t delta;
           *effectView &= !__builtin_sub_overflow(offset,view.offset,&delta) &&
             delta>=0 && dataSpan(view.record,delta,bytes);
@@ -1064,6 +1082,7 @@ struct IndirectAnalysis {
           return at>=0 && dataSpan(type,at,width);
         },effectPresent))return false;
         for(auto &view:a.sourceViews[merge])if(spanViewApplies(view,use)) {
+          if(effectPresent && effectContainsRecord(merge,view.record,view.offset,use))continue;
           int64_t delta;
           if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
              !dataSpan(view.record,delta,bytes))return false;
@@ -1114,6 +1133,7 @@ struct IndirectAnalysis {
       // but only through a dominating native view with the exact embedding.
       // A refusal inside the original object (including code) never falls
       // through to another view.
+      if(effectView && *effectView && effectContainsRecord(base,root,0,use ? use : dyn_cast<Instruction>(address)))return true;
       std::optional<std::pair<unsigned,int64_t>> enclosing;
       auto found=a.sourceViews.find(base);
       if(found!=a.sourceViews.end())for(auto &candidate:found->second) {

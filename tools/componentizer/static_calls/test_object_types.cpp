@@ -1817,6 +1817,73 @@ int main(int argc,char **argv) {
     errs()<<"nested SSA write dropped an alternative native effect domain\n";return 1;
   }
   recovered.effectSourceViews.erase(equalData);
+  // LCSSA can move a container declaration onto an identity PHI. Carry its
+  // effects to the actual child without choosing a nominal parent for calls.
+  auto *identityFunction=Function::Create(FunctionType::get(builder.getVoidTy(),
+    {add->getType(),add->getType(),builder.getInt1Ty()},false),GlobalValue::InternalLinkage,
+    "native_identity_phi_span_controls",*module);
+  auto *identityEntry=BasicBlock::Create(context,"entry",identityFunction);
+  auto *identityAlias=BasicBlock::Create(context,"alias",identityFunction);
+  auto *identityExit=BasicBlock::Create(context,"exit",identityFunction);
+  IRBuilder<> identityBuilder(identityEntry);
+  auto *identityChild=identityFunction->getArg(0);
+  identityBuilder.CreateCondBr(identityFunction->getArg(2),identityAlias,identityAlias);
+  identityBuilder.SetInsertPoint(identityAlias);
+  auto *identityChildPhi=identityBuilder.CreatePHI(add->getType(),2);
+  identityChildPhi->addIncoming(identityChild,identityEntry);
+  identityChildPhi->addIncoming(identityChild,identityEntry);
+  auto *identityParent=identityBuilder.CreateConstGEP1_64(builder.getInt8Ty(),identityChildPhi,-8);
+  identityBuilder.CreateBr(identityExit);identityBuilder.SetInsertPoint(identityExit);
+  auto *identityPhi=identityBuilder.CreatePHI(add->getType(),1);
+  identityPhi->addIncoming(identityParent,identityAlias);
+  auto *identityPrefix=identityBuilder.CreateConstGEP1_64(builder.getInt8Ty(),identityPhi,0);
+  auto *identityCode=identityBuilder.CreateConstGEP1_64(builder.getInt8Ty(),identityPhi,16);
+  auto *identityWrite=identityBuilder.CreateStore(builder.getInt8(1),identityCode);
+  identityBuilder.CreateRetVoid();
+  recovered.objectAssumptions[identityChild]=mergeChild;
+  recovered.sourceViews[identityChild]={{identityChild,0,unsigned(mergeChild),{identityEntry->getTerminator()}}};
+  recovered.sourceViews[identityChildPhi]={{identityChildPhi,0,unsigned(mergeChild),{identityChildPhi}}};
+  recovered.effectSourceViews[identityPhi]={{identityPhi,0,unsigned(ordinaryParent),{identityPhi}}};
+  IndirectAnalysis identityEffects(recovered);
+  if(identityEffects.nonCodeSpan(identityPrefix,8,0,identityWrite))return 1;
+  recovered.indexIdentityEffects();
+  if(!identityEffects.nonCodeSpan(identityPrefix,8,0,identityWrite) ||
+     identityEffects.nonCodeSpan(identityPrefix,25,0,identityWrite) ||
+     recovered.objectType(identityParent) || recovered.objectType(identityPhi) ||
+     recovered.addressField(identityPrefix,0,identityWrite).first)return 1;
+  // Every actual parent remains: the second view exposes a callback overlay.
+  recovered.effectSourceViews[identityPhi].push_back({identityPhi,0,unsigned(mergeParent),{identityPhi}});
+  recovered.indexIdentityEffects();json::Object identityRow;
+  if(identityEffects.nonCodeSpan(identityCode,1,0,identityWrite) ||
+     !identityEffects.scopeUnknownWrite(identityCode,1,identityWrite,identityRow) ||
+     !identityEffects.fields.at({unsigned(unionCallback),1}).unknown.count("unresolved_field_write"))return 1;
+  recovered.effectSourceViews.erase(identityChild);
+  recovered.effectSourceViews.erase(identityChildPhi);
+  // Distinct/NULL/cyclic/frozen inputs cannot establish pointer identity.
+  recovered.objectAssumptions[identityFunction->getArg(1)]=mergeChild;
+  identityChildPhi->setIncomingValue(1,identityFunction->getArg(1));
+  recovered.indexIdentityEffects();
+  if(recovered.effectSourceViews.count(identityChild) ||
+     recovered.effectSourceViews.count(identityFunction->getArg(1)))return 1;
+  identityChildPhi->setIncomingValue(1,identityChild);
+  auto rejectIdentity=[&](Value *input) {
+    identityPhi->setIncomingValue(0,input);recovered.indexIdentityEffects();
+    return !recovered.effectSourceViews.count(identityChild);
+  };
+  if(!rejectIdentity(identityFunction->getArg(1)) ||
+     !rejectIdentity(ConstantPointerNull::get(cast<PointerType>(add->getType()))) ||
+     !rejectIdentity(identityPhi))return 1;
+  identityPhi->setIncomingValue(0,identityParent);
+  IRBuilder<> identityBefore(identityAlias->getTerminator());
+  if(!rejectIdentity(identityBefore.CreateFreeze(identityParent)))return 1;
+  identityPhi->setIncomingValue(0,identityParent);
+  recovered.effectSourceViews[identityPhi]={{identityPhi,0,unsigned(ordinaryParent),{identityWrite}}};
+  recovered.indexIdentityEffects();
+  if(identityEffects.nonCodeSpan(identityPrefix,8,0,identityPhi))return 1;
+  recovered.effectSourceViews.erase(identityChild);
+  recovered.effectSourceViews.erase(identityChildPhi);
+  recovered.effectSourceViews.erase(identityPhi);
+  errs()<<"identity_phi_container_effects_and_refusals=pass\n";
   // Incoming declarations name actual objects on the selected PHI path.
   // Neither branch's declaration dominates the final write on its own.
   auto *edgeFunction=Function::Create(FunctionType::get(builder.getVoidTy(),

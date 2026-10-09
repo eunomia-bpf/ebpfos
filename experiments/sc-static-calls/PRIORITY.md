@@ -35,20 +35,19 @@ public source body and the two leading bindings remain open. Raw:
 `summary.json`, focused check and compiler controls).
 
 The leading inspected allocation/scheduler writers are
-`get_page_from_freelist` (26 unresolved stores) and `__dequeue_entity` (19). Their child-node
-loads need containing object provenance on every incoming path. A parent
-declaration on a merge alone does not establish those objects.
-Focused store/load forwarding supplies no additional origins (0/79 loads);
-the two hubs remain first. Pointer-store indexes alone do not close writers.
-
-Source input bounds and checked unit increments remove four globally unknown
-allocation stores in a focused comparison of 96 stores. The remaining 45
-allocation/scheduler stores still need containing object or interval effects;
-both leading bindings remain open. Next full WK acceptance is pending.
+`get_page_from_freelist` (**20 unresolved stores**) and `__dequeue_entity`
+(**19**). Retaining containing source records across identity pointer PHIs
+attributes six additional allocator writes and preserves three previously
+missed `callback_head.func` overlays. All 96 previous store effects and 263
+native pointer identities remain. Distinct or unknown incoming pointers still
+need containing object provenance; a merge declaration does not establish it.
+Both leading bindings remain open; next full WK acceptance is pending. Raw:
+`results/sc-container-source-anchors-20261009.tar.gz` (`summary.json`,
+`checks.json`, focused checks, frozen compiler sources and compiler controls).
 
 Raw: `results/sc-ambiguous-write-domains-20261009.tar.gz:priority/` contains the
 frozen root ranking; `results/sc-source-pointer-storage-20261009.tar.gz` the
 49 source-flow inspections; `results/sc-paired-source-updates-20261009.tar.gz`
 the installed pairing rule; `results/sc-returned-write-domains-20261009.tar.gz`
 contains `summary.json`, `comparison.json` and `lost-scopes.json`.
-The current focused check is `results/sc-hub-key-uses-20261009.tar.gz`.
+Earlier interval checks: `results/sc-hub-key-uses-20261009.tar.gz`.

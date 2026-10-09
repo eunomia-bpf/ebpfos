@@ -902,6 +902,70 @@ struct Analysis {
     }
     return false;
   }
+  void indexIdentityEffects() {
+    // A PHI whose incoming values are the same SSA pointer is an identity,
+    // including LCSSA PHIs introduced between container_of and its source
+    // declaration. Preserve that declaration on the actual native child for
+    // memory effects only. Distinct inputs, cycles and freeze are not identities.
+    decltype(effectSourceViews) pending;
+    std::map<Value *,std::set<Value *>> aliases;
+    auto retain=[&](const auto &views) {
+      for(auto &[value,descriptions]:views) {
+        if(!isa<PHINode>(value))continue;
+        Value *root=value;int64_t offset=0;std::set<Value *> seen;bool valid=true;
+        for(unsigned depth=0;;++depth) {
+          int64_t adjustment=0;
+          root=GetPointerBaseWithConstantOffset(root,adjustment,m.getDataLayout());
+          if(depth>=24 || !root->getType()->isPointerTy() ||
+             root->getType()->getPointerAddressSpace() ||
+             __builtin_add_overflow(offset,adjustment,&offset) ||
+             !seen.insert(root).second){valid=false;break;}
+          auto *phi=dyn_cast<PHINode>(root);if(!phi)break;
+          Value *input=nullptr;
+          for(auto &incoming:phi->incoming_values()) {
+            if(input && input!=incoming){valid=false;break;}
+            input=incoming;
+          }
+          if(!valid || !input){valid=false;break;}
+          root=input;
+        }
+        if(!valid || isa<Constant>(root))continue;
+        unsigned child=objectType(root);if(!child)continue;
+        if(!offset)aliases[root].insert(value);
+        for(auto &view:descriptions) {
+          int64_t at;
+          if(__builtin_add_overflow(offset,view.offset,&at) || at>=0 || at==INT64_MIN ||
+             !embeddedRecord(view.record,child,-at))continue;
+          auto &result=pending[root];
+          auto found=llvm::find_if(result,[&](auto &entry){return entry.record==view.record && entry.offset==at;});
+          if(found==result.end())result.push_back({root,at,view.record,view.definitions});
+          else for(auto *definition:view.definitions)
+            if(!llvm::is_contained(found->definitions,definition))found->definitions.push_back(definition);
+        }
+      }
+    };
+    retain(sourceViews);retain(effectSourceViews);
+    // An adjacent LCSSA PHI may retain the child's declaration rather than
+    // its parent. Both PHIs still name the same SSA address; carry all parent
+    // alternatives to that alias too, retaining the declaration's dominance.
+    for(auto &entry:aliases) {
+      auto *root=entry.first;auto &values=entry.second;
+      auto carry=[&](const auto &views) {
+        for(auto &view:views)if(view.offset<0 && view.offset!=INT64_MIN &&
+            embeddedRecord(view.record,objectType(root),-view.offset))
+          for(auto *alias:values)pending[alias].push_back({alias,view.offset,view.record,view.definitions});
+      };
+      auto existing=effectSourceViews.find(root);if(existing!=effectSourceViews.end())carry(existing->second);
+      auto added=pending.find(root);if(added!=pending.end())carry(added->second);
+    }
+    for(auto &[root,views]:pending)for(auto &view:views) {
+      auto &result=effectSourceViews[root];
+      auto found=llvm::find_if(result,[&](auto &entry){return entry.record==view.record && entry.offset==view.offset;});
+      if(found==result.end())result.push_back(std::move(view));
+      else for(auto *definition:view.definitions)
+        if(!llvm::is_contained(found->definitions,definition))found->definitions.push_back(definition);
+    }
+  }
   void indexSourceViews(ImageTypes &types) {
     // Validate against native source anchors before installing any views.
     // A preceding debug cast must not suppress a later conflicting cast by
@@ -973,6 +1037,7 @@ struct Analysis {
     }
     sourceViews=std::move(pending);
     effectSourceViews=std::move(effectPending);
+    indexIdentityEffects();
   }
   bool perCpuPointerType(unsigned id) {
     auto *pointer=btf.type(btf.strip(id));
