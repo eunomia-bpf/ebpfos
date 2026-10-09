@@ -19,6 +19,13 @@ Current canonical WK preparation (`wk-20261009T035116Z`): all 120 attempted,
 Current matched reader replay: all 120 attempted, 29 lifted / 47 aliases /
 44 unavailable; next WK admission measurement pending.
 
+Corrected configured-image WK run `p-mc-configured-20261009T055520Z`
+(source `3c1f95782b7e`): all 120 rows attempted and LLVM-verified,
+29 lifted / 47 aliases / 44 unavailable. Whole-image compilation and stock
+admission pending; raw outputs stay in that run until completion, then
+`results/p-mc-configured-20261009T055520Z.tar.gz`. Publisher regression control:
+`results/p-configured-report-20261009.tar.gz`.
+
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | Reuse alignment from dominating LLVM atomics and nonempty copies/fills | WK pending; matched whole-image replay lowers 21 sites, including core `put_ucounts` CMPXCHG. Zero functions leave nonempty assembly; no admission gain claimed. All 120 file rows attempted: 29 lifted / 47 aliases / 44 unavailable | 38 host controls; old compiler fails the atomic alignment control. 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-atomic-access-align-20261009.tar.gz`, `results/p-atomic-access-align-kvm-20261009.tar.gz` |
