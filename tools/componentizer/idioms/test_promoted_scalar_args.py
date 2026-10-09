@@ -193,7 +193,7 @@ define i64 @indirect(ptr %target, i64 %x) {
         HERE / 'fixtures/scalar_arg_packets.c', '-o', a.out / 'collision-control-source.bc'])
     run('collision-control-attributes', ['opt-18', '-passes=forceattrs,verify',
         *['-force-remove-attribute=' + function + ':' + attr
-          for function in ('seven', '__v_scalar_driver')
+          for function in ('seven', 'seven_pointer_result', '__v_scalar_driver')
           for attr in ('target-cpu', 'target-features', 'tune-cpu')],
         a.out / 'collision-control-source.bc', '-o', a.out / 'collision-control-clean.bc'])
     control = run('collision-control-ir', ['llvm-dis-18', a.out / 'collision-control-clean.bc', '-o', '-'])
@@ -218,7 +218,9 @@ declare !dbg !SCOPE i64 @unused_contract(i64, i32, i64, i32, i8, i16, i64)
         'CONTENTS', ', '.join('!' + node for node in types))
     (a.out / 'collision-control.ll').write_text(control)
     run('collision-control-lower', [*lower, a.out / 'collision-control.ll', '-o', a.out / 'collision-control.bc'])
-    assert 'functions=1 calls=1 parameter_projections=0' in (a.out / 'collision-control-lower.log').read_text()
+    # The shared control also exercises pointer returns. Both real targets
+    # pack independently of the unrelated, incompatible declaration.
+    assert 'functions=2 calls=2 parameter_projections=0' in (a.out / 'collision-control-lower.log').read_text()
     run('collision-control-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         a.out / 'collision-control.bc', '-o', a.out / 'collision-control.o'])
 

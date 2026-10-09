@@ -103,10 +103,11 @@ int main(int argc, char **argv) {
   // This changes debug descriptions only, not executable values or contracts.
   if (Prepare) {
     unsigned projections = 0, fragments = 0;
+    component_link::PointerSourceDescriptions pointers(*source);
     for (Function &function : *source)
       if (!function.isIntrinsic()) {
         fragments += component_link::normalizeFragmentParameters(function);
-        projections += component_link::normalizePrivateParameters(function);
+        projections += component_link::normalizePrivateParameters(function, &pointers);
       }
     errs() << "FRAGMENT_PARAMETER_PROJECTIONS functions=" << fragments << '\n';
     errs() << "PRIVATE_PARAMETER_PROJECTIONS functions=" << projections << '\n';

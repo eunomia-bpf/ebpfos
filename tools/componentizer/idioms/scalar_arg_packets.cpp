@@ -179,9 +179,10 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     if (!Triple(module.getTargetTriple()).isBPF()) return PreservedAnalyses::all();
     unsigned parameters = 0;
+    component_link::PointerSourceDescriptions pointers(module);
     for (Function &f : module)
       if (!f.isIntrinsic() && eligible(f.getFunctionType()))
-        parameters += component_link::normalizePrivateParameters(f);
+        parameters += component_link::normalizePrivateParameters(f, &pointers);
     unsigned addressValues = 0;
     while (unsigned count = ebpfos::lowerAddressValueArguments(module)) addressValues += count;
     SmallVector<Function *, 32> functions;

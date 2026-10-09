@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "promoted_pointer_debug.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/DebugProgramInstruction.h"
@@ -33,7 +34,8 @@ inline bool parameterTypeMatches(llvm::DIType *type, llvm::Type *valueType,
 // source prototypes. Retain whole-value source descriptions where available.
 // A promoted integer with no source parameter identity has its exact LLVM bit
 // type; it conveys no native enum identity or pointer authority.
-inline bool normalizePrivateParameters(llvm::Function &function) {
+inline bool normalizePrivateParameters(llvm::Function &function,
+                                       PointerSourceDescriptions *pointers = nullptr) {
   using namespace llvm;
   auto *scope = function.getSubprogram();
   if (!scope || !scope->getType() || function.isDeclaration() ||
@@ -94,20 +96,27 @@ inline bool normalizePrivateParameters(llvm::Function &function) {
       !matches(result, function.getReturnType()) && !aggregateResult) return false;
   SmallVector<Metadata *> types{result};
   SmallVector<unsigned> promoted;
+  SmallVector<unsigned> promotedPointers;
   for (Argument &argument : function.args()) {
     auto *variable = parameters[argument.getArgNo()];
     auto *type = variable ? variable->getType() : nullptr;
     if (variable && !matches(type, argument.getType())) return false;
     if (!variable) {
       auto *integer = dyn_cast<IntegerType>(argument.getType());
-      if (!integer || integer->getBitWidth() > 64) return false;
-      promoted.push_back(argument.getArgNo());
+      if (integer && integer->getBitWidth() <= 64) promoted.push_back(argument.getArgNo());
+      else if (pointers && (type = pointers->incoming(argument)))
+        promotedPointers.push_back(argument.getArgNo());
+      else return false;
     }
     types.push_back(type);
   }
-  // Every pointer still requires an identified, matching source description.
+  // Every pointer still requires an identified, matching source description:
+  // either its whole debug value or exact field loads at every real caller.
   // Only after the complete projection succeeds create physical scalar types.
   DIBuilder debug(*function.getParent(), true);
+  if (!function.getMetadata("ebpfos.source.value-abi"))
+    function.setMetadata("ebpfos.source.value-abi",
+        MDNode::get(function.getContext(), {scope->getType()}));
   for (unsigned index : promoted) {
     unsigned bits = function.getArg(index)->getType()->getIntegerBitWidth();
     types[index + 1] = debug.createBasicType("__ebpfos_bits" + std::to_string(bits),
@@ -130,7 +139,9 @@ inline bool normalizePrivateParameters(llvm::Function &function) {
   SmallVector<Metadata *> retained;
   for (DINode *node : scope->getRetainedNodes())
     retained.push_back(isa<DILocalVariable>(node) ? remap(cast<DILocalVariable>(node)) : node);
-  for (unsigned index : promoted)
+  SmallVector<unsigned> generated(promoted.begin(), promoted.end());
+  generated.append(promotedPointers);
+  for (unsigned index : generated)
     retained.push_back(debug.createParameterVariable(scope, "arg" + std::to_string(index),
         index + 1, scope->getFile(), scope->getLine(), cast<DIType>(types[index + 1]), false));
   for (Instruction &instruction : instructions(function)) {
@@ -144,6 +155,8 @@ inline bool normalizePrivateParameters(llvm::Function &function) {
       scope->getType()->getFlags(), scope->getType()->getCC(),
       MDTuple::get(function.getContext(), types)));
   debug.finalize();
+  if (!promotedPointers.empty())
+    errs() << "promoted_pointer_abi " << function.getName() << " pointers=" << promotedPointers.size() << '\n';
   return true;
 }
 } // namespace component_link
