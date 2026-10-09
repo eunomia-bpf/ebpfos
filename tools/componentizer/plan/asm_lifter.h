@@ -1512,15 +1512,18 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   // A LOCK operation is one atomic effect, never a volatile load/store pair.
   bool nativeIncDec = locked && (increment || decrement) &&
       sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
-  if (nativeIncDec && (call->getNumOperandBundles() || assembly->canThrow() ||
+  bool nativeAddSub = locked && (add || sub) &&
+      sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
+  bool nativeArithmetic = nativeIncDec || nativeAddSub;
+  if (locked && !logical && (call->getNumOperandBundles() || assembly->canThrow() ||
       assembly->getDialect() != InlineAsm::AD_ATT)) return false;
-  unsigned incDecDescriptor = nativeIncDec ?
+  unsigned arithmeticDescriptor = nativeArithmetic ?
       koperation_data::descriptorId(*call->getModule(),
           bits == 32 ? "atomic32" : "atomic64") : 0;
-  if (nativeIncDec && !incDecDescriptor) return false;
+  if (nativeArithmetic && !arithmeticDescriptor) return false;
   if (locked && (memory->getType()->getPointerAddressSpace() != 0 ||
-      (!(increment || decrement) && !memoryClobber) ||
-      (!nativeIncDec &&
+      (logical && !memoryClobber) ||
+      (!nativeArithmetic &&
        sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8)))
     return false;
   if (!locked && (logical || !koperation_data::descriptorId(*call->getModule(),
@@ -1534,7 +1537,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   Value *memoryBase = memory->stripPointerCasts();
   while (auto *ge = dyn_cast<GEPOperator>(memoryBase))
     memoryBase = ge->getPointerOperand()->stripPointerCasts();
-  if (gs && !nativeIncDec && isa<GlobalVariable>(memoryBase) && (
+  if (gs && !nativeArithmetic && isa<GlobalVariable>(memoryBase) && (
       sourceMemoryAlignment(memory, call, bits / 8).value()
           < bits / 8))
     return false;
@@ -1551,7 +1554,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
   if (gs) {
-    memory = gsCurrentCpuPointer(builder, memory, bits, locked && !nativeIncDec ?
+    memory = gsCurrentCpuPointer(builder, memory, bits, locked && !nativeArithmetic ?
         x86_effects::CpuAccess::LockedRmw : x86_effects::CpuAccess::Read);
     if (!memory) return false;
   }
@@ -1569,10 +1572,18 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   }
   Value *updated;
   if (nativeIncDec) {
-    Value *old = koperation_data::emitAtomicIncDec(builder, incDecDescriptor,
+    Value *old = koperation_data::emitAtomicIncDec(builder, arithmeticDescriptor,
                                                   memory, bits, decrement);
     updated = decrement ? builder.CreateSub(old, amount) :
                           builder.CreateAdd(old, amount);
+  } else if (nativeAddSub) {
+    // SF/ZF depend on the wrapped result, not on ADD versus SUB's carry
+    // or overflow behavior. Use the existing atomic fetch-add recipe once;
+    // derive the result from its old word, never from a second memory read.
+    Value *delta = sub ? builder.CreateNeg(amount) : amount;
+    Value *old = koperation_data::emitAtomicFetchAdd(builder,
+        arithmeticDescriptor, memory, delta);
+    updated = builder.CreateAdd(old, delta);
   } else if (locked) {
     updated = x86_effects::emitLockedArithmetic(builder,
         (decrement || sub) ? AtomicRMWInst::Sub : bitOr ? AtomicRMWInst::Or :
