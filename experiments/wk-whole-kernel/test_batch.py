@@ -241,6 +241,23 @@ class Results(unittest.TestCase):
             self.assertEqual(next((folder/'preparation-retries').glob('*/1/source.gz')).read_bytes(),original)
             self.assertTrue((folder/'link/3/source.gz').exists())
 
+    def test_preparation_process_exits_are_batch_failures_without_body_verdicts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp); rows=[]
+            for index,rc,text in [(1,-9,''),(2,124,'BATCH_TIMEOUT'),(3,1,'LLVM ERROR: nonnull memory ABI')]:
+                logs=folder/'link'/str(index); logs.mkdir(parents=True)
+                with gzip.open(logs/'source.gz','wt') as stream:
+                    stream.write(json.dumps(dict(rc=rc))+'\n'+text)
+                rows.append(dict(id=index,compiled=True,admitted=False,verification='link_failure',
+                                 verifier_class='component_link',verifier_message='',own_body_verdict='not_checked'))
+            report.refresh_preparation_failures(folder,rows)
+            self.assertEqual([row['verifier_class'] for row in rows],['batch_process','batch_timeout','component_link'])
+            self.assertEqual(owner(cause(rows[0]),[]),'WK')
+            self.assertEqual(owner(cause(rows[1]),[]),'WK')
+            self.assertIn('signal 9',rows[0]['verifier_message'])
+            self.assertEqual(rows[2]['verifier_message'],'LLVM ERROR: nonnull memory ABI')
+            self.assertTrue(all(not row['admitted'] and row['own_body_verdict']=='not_checked' for row in rows))
+
     def test_watch_survives_preparation_failure_and_reloads_changed_compiler(self):
         class Reload(Exception): pass
         with patch('sys.argv',['run.py','--watch','--jobs','1']), \

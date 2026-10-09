@@ -147,6 +147,7 @@ def cause(row):
 def owner(cause, candidates):
     if cause.startswith('blocked_subprogram: '): return owner(cause.split(': ',1)[1],candidates)
     category = cause.split(':',1)[0]
+    if category in {'batch_process','batch_timeout'}: return 'WK'
     if category == 'no_diagnostic_store': return 'U'
     if 'Named registers not implemented for this target' in cause: return 'P'
     if 'unimplemented opcode' in cause or 'unsupported LLVM opcode' in cause: return 'U'
@@ -218,6 +219,35 @@ def enrich_compiler_failures(run, rows):
             row['compiler_message'] = message(text)
             row.pop('compiler_cause', None)
             row['compiler_cause'], row['compiler_diagnostic'] = compiler_cause(row, text)
+
+
+def refresh_preparation_failures(run, rows):
+    """Read actual preparation exits; a killed linker supplies no body verdict."""
+    from run import message
+    identity = run/'identity.json.gz'
+    recipes = []
+    if identity.exists():
+        with gzip.open(identity, 'rt') as stream: recipes = json.load(stream).get('lowering_stages', [])
+    with RawDirectory(run/'link') as raw:
+        for row in rows:
+            if row.get('verification') != 'link_failure': continue
+            hint = (row.get('verifier_class') or '').removeprefix('linked_')
+            stages = dict.fromkeys(['source','driver', *[stage[0] for stage in recipes], hint,'codegen'])
+            for stage in stages:
+                data = raw.read(f'{row["id"]}/{stage}.gz')
+                if data is None: continue
+                header, text = gzip.decompress(data).decode(errors='replace').split('\n', 1)
+                rc = json.loads(header)['rc']
+                if not rc: continue
+                category = 'component_link' if stage in {'source','driver'} else 'linked_'+stage
+                diagnostic = message(text)
+                if rc == -9:
+                    category, diagnostic = 'batch_process', 'load preparation process killed by signal 9'
+                elif rc == 124:
+                    category, diagnostic = 'batch_timeout', 'load preparation exceeded compiler timeout'
+                row.update(verifier_class=category, verifier_message=diagnostic,
+                           preparation_stage=stage, preparation_rc=rc)
+                break
 
 
 def dependency_rank(rows, graph):
@@ -374,6 +404,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     candidates = idioms(); graph = {r['function']: r for r in inventory}
     if not auxiliary: auxiliary = recover_auxiliary(run, rows, inventory)
     refresh_failure_diagnostics(run, [*rows, *auxiliary])
+    refresh_preparation_failures(run, [*rows, *auxiliary])
     enrich_compiler_failures(run, [*rows, *auxiliary])
     dependencies = dependency_rank([*rows, *auxiliary], graph)
     compiled_bindings = compiled_binding_rank([*rows, *auxiliary])
