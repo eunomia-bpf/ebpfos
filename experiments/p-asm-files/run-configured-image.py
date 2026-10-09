@@ -47,15 +47,28 @@ def recover_stock(wk, build, run, rows):
                 contents = {m.name.removeprefix('./'): archive.extractfile(m).read()
                             for m in archive if m.isfile()}
             indices = {int(n.removesuffix('.json')) for n in contents if n.endswith('.json')}
-            if any(f'{i}.{kind}' not in contents for i in indices
-                   for kind in ['verifier', 'libbpf']): continue
+            # A killed loader can leave only stderr. Keep the other loads in
+            # its guest; retry the incomplete loads rather than invent logs or
+            # count the killed process as a verifier rejection. The original
+            # serial stream remains intact in interrupted-kvm-*.
+            indices = {i for i in indices if all(f'{i}.{kind}' in contents
+                       for kind in ['verifier', 'libbpf'])} - recovered
         except (OSError, EOFError, ValueError, tarfile.TarError): continue
-        for index in indices-recovered:
+        if not indices: continue
+        filtered = io.BytesIO()
+        with tarfile.open(fileobj=filtered, mode='w:gz') as archive:
+            for index in sorted(indices):
+                for kind in ['json', 'verifier', 'libbpf']:
+                    name = f'{index}.{kind}'
+                    member = tarfile.TarInfo(name)
+                    member.size = len(contents[name])
+                    archive.addfile(member, io.BytesIO(contents[name]))
+        for index in indices:
             wk.apply_verdict(rows[index], json.loads(contents[f'{index}.json']),
                 contents[f'{index}.verifier'].decode(errors='replace'),
                 contents[f'{index}.libbpf'].decode(errors='replace'))
         recovered.update(indices)
-        archives[serial] = data
+        archives[serial] = filtered.getvalue()
     if (run/'kvm').exists():
         # Keep prior streams intact when verify_all numbers new batches from 0.
         saved = run/('interrupted-kvm-'+datetime.now(timezone.utc).strftime('%H%M%S%f'))
