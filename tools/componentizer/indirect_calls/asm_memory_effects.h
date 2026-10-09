@@ -40,7 +40,9 @@ struct AssemblyMemoryEffects {
   bool unknownReads=false,unknownWrites=false;
   // Only a complete, single full-width MOV load transports a source pointer.
   std::optional<AssemblyMemoryRead> pointerRead={};
-  // A balanced flag-save pair touches temporary space below the entry RSP.
+  // Balanced flag saves and bounded negative RSP accesses touch temporary
+  // space below the entry RSP. The caller must establish a C frame with no
+  // red zone and no explicit RSP operand before excluding those effects.
   bool requiresNoRedZone=false;
 };
 
@@ -272,6 +274,9 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
     // access. Keep their source instructions and LLVM ordering attributes.
     bool stateOnly=opcode=="CLI" || opcode=="STI" || opcode=="STAC" || opcode=="CLAC" ||
       opcode=="PAUSE" || opcode=="LFENCE" || opcode=="MFENCE" || opcode=="SFENCE";
+    // A decoded undefined-instruction trap has no addressable memory
+    // effect. Preserve the source trap and its control/ordering semantics.
+    bool trapOnly=opcode=="TRAP"; // LLVM X86's MC opcode for UD2.
     bool temporaryStack=false;
     if(flagsOnStack) {
       if(opcode!="POP64r" || instruction.getNumOperands()!=1 ||
@@ -284,12 +289,13 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
       flagsOnStack=true;temporaryStack=true;
     }
     if(temporaryStack)effects.requiresNoRedZone=true;
-    if((description.hasUnmodeledSideEffects() && !stateOnly && !temporaryStack) ||
-       description.isBranch() || description.isCall() || description.isReturn() || description.isTrap())return {};
+    if((description.hasUnmodeledSideEffects() && !stateOnly && !temporaryStack && !trapOnly) ||
+       description.isBranch() || description.isCall() || description.isReturn() ||
+       (description.isTrap() && !trapOnly))return {};
     // LLVM also marks fences/hints as memory effects to retain ordering.
     // Their architectural effect has no data address; do not copy that
     // conservative marker into the callback-storage write set.
-    bool reads=!stateOnly && description.mayLoad(),writes=!stateOnly && description.mayStore();
+    bool reads=!stateOnly && !trapOnly && description.mayLoad(),writes=!stateOnly && !trapOnly && description.mayStore();
     effects.reads|=reads;effects.writes|=writes;
     bool attributed=temporaryStack;
     unsigned width=assemblyMemoryWidth(opcode);
@@ -301,10 +307,19 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
         auto &segment=instruction.getOperand(first+4);
         if(!base.isReg() || !scale.isImm() || !index.isReg() || !displacement.isImm() || !segment.isReg())continue;
         auto reg=asm_lifter::machineRegister(registers->getName(base.getReg()));
-        if(!reg || reg->bits!=64 || reg->index==4 || changed.count(reg->index) ||
+        if(!reg || reg->bits!=64 || changed.count(reg->index) ||
            index.getReg() || scale.getImm()!=1)continue;
         bool perCpu=segment.getReg() && llvm::StringRef(registers->getName(segment.getReg()))=="GS";
         if(segment.getReg() && !perCpu)continue;
+        if(reg->index==4) {
+          // In the next machine word below an unchanged entry RSP, with no red zone, these bytes
+          // cannot be a C local or an escaped callback object. Positive or
+          // crossing spans can touch return addresses and source storage.
+          int64_t end;
+          if(stackChanged || segment.getReg() || displacement.getImm() < -8 || displacement.getImm()>=0 ||
+             __builtin_add_overflow(displacement.getImm(),int64_t(width),&end) || end>0)continue;
+          effects.requiresNoRedZone=true;attributed=true;continue;
+        }
         if(access){ambiguous=true;break;}
         access=AssemblyMemoryAccess{reg->index,width,displacement.getImm(),reads,writes,perCpu};
       }

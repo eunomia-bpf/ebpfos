@@ -673,9 +673,20 @@ int main(int argc,char **argv) {
   };
   auto unsafeFlags=spans.callEffects(saveFlags());
   if(!unsafeFlags.reads || !unsafeFlags.writes)return 1;
+  auto stackFence=[&]() {
+    return builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),
+      "lock; addl $$0, -4(%rsp)","~{memory},~{cc}",true));
+  };
+  auto unsafeFence=spans.callEffects(stackFence());
+  if(!unsafeFence.reads || !unsafeFence.writes)return 1;
   function->addFnAttr(Attribute::NoRedZone);
   auto privateFlags=spans.callEffects(saveFlags());
   if(privateFlags.reads || privateFlags.writes)return 1;
+  auto privateFence=spans.callEffects(stackFence());
+  auto retainedTrap=assemblyEffect("ud2","r,~{memory}",recordArray);
+  if(privateFence.reads || privateFence.writes || retainedTrap.reads || retainedTrap.writes) {
+    errs()<<"private assembly stack or terminal trap poisoned callback fields\n";return 1;
+  }
   // A naked entry has no compiler-managed C frame contract.
   function->addFnAttr(Attribute::Naked);
   auto nakedFlags=spans.callEffects(saveFlags());function->removeFnAttr(Attribute::Naked);

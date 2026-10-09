@@ -44,11 +44,24 @@ int main() {
   assert(write && !write->reads && write->writes);
   auto macro=effects(".macro assignment\nmovq %rax, (%rbx)\n.endm\nassignment");
   assert(macro && macro->writes);
-  for(StringRef text:{"callq target","jmp target","retq","syscall","ud2",
+  for(StringRef text:{"callq target","jmp target","retq","syscall",
       ".byte 0x90",".fill 1, 1, 0x90",".p2align 4",
       ".section .altinstr_replacement,\"ax\"\nmovq %rax, (%rbx)",
       ".reloc ., R_X86_64_PC32, target","lock; nop","not_an_instruction"})
     assert(!effects(text));
+  auto trap=effects("ud2");
+  assert(trap && !trap->reads && !trap->writes && !trap->requiresNoRedZone);
+  auto stackFence=effects("lock; addl $$0, -4(%rsp)");
+  assert(stackFence && stackFence->reads && stackFence->writes && stackFence->requiresNoRedZone &&
+    !stackFence->unknownReads && !stackFence->unknownWrites && stackFence->accesses.empty());
+  for(StringRef text:{"movq %rax, -8(%rsp)","movl %eax, -4(%rsp)","movb %al, -1(%rsp)"}) {
+    auto value=effects(text);assert(value && value->requiresNoRedZone && !value->unknownWrites);
+  }
+  for(StringRef text:{"movq %rax, -16(%rsp)","movq %rax, -4(%rsp)","movq %rax, 0(%rsp)","movq %rax, 8(%rsp)",
+      "movq %rax, %gs:-8(%rsp)","addq $$8, %rsp; movq %rax, -8(%rsp)",
+      "movq %rax, %rsp; movq %rbx, -8(%rsp)","movq %rax, -8(%rsp,%rbx,8)"}) {
+    auto value=effects(text);assert(!value || value->unknownWrites);
+  }
   auto *pointer=ConstantPointerNull::get(PointerType::getUnqual(context));
   auto *operandSignature=FunctionType::get(builder.getVoidTy(),{pointer->getType()},false);
   auto *operandAssembly=InlineAsm::get(operandSignature,"","r,~{memory}",true);

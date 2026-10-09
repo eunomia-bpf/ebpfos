@@ -2,25 +2,27 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Combine enclosing and embedded native field views at exact BTF offsets; check the complete constant or bounded span | 0 credited; next WK full run pending | KVM pending |
+| Exclude decoded terminal traps and proven temporary stack spans from callback memory effects | 0 credited; next WK full run pending | KVM pending |
 
-Whole-image lowering: **27,375 → 25,724** unattributed writes (**1,651 fewer**).
-Post-lowering discovery removes **1,652 effects**, adds none, and changes
-**453 write owners / 39 CORE members**; **85 CORE effects** become classified.
-Known callback targets are unchanged. Enclosing callbacks, overruns and unrelated
-native views remain protected; this analysis grants no pointer or allocation authority.
+Whole-image lowering: **25,724 → 24,792** unattributed writes (**932 fewer**).
+Write summaries change in **617 functions / 68 CORE members**, removing
+**108 CORE effects**. The affected core includes RCU, console and memory paths.
+Stack exclusion requires an unchanged RSP, a complete span in its next lower
+machine word, NoRedZone, a non-naked entry and no explicit RSP operand.
+Source instructions and LLVM memory attributes remain intact.
 
-Both compiler suites, expanded native-type controls, canonical LLVM verification
-and the merged product build pass. The expanded controls fail on the baseline.
+Both compiler suites, native-type/MC controls, canonical LLVM verification and
+merged compiler build pass. Expanded controls fail on the baseline. Initial
+control build failures and the LLVM `TRAP` opcode identification are retained.
 No additional call set closes: **36 indirect calls lowered / 3,514 unresolved**;
-all **374 static bindings** remain open. The [ranked queue](PRIORITY.md) is unchanged:
-clocksource, firmware, PMU and core callback writers remain first.
-Latest completed WK: **2,382 admitted / 2,228 closure-complete**;
+all **374 static bindings** remain open. Known targets and the [ranked queue](PRIORITY.md)
+are unchanged. Latest completed WK: **2,382 admitted / 2,228 closure-complete**;
 SC barriers **2,167 indirect failures / 133 unresolved bindings**. No gain attributed.
 
-Raw: `results/sc-writer-domains-20261009.tar.gz`: `summary.json`, `checks.json`,
-`compare.py`, before/guarded reports, removed/added effects, native address inspection,
-CORE membership/ranking, compiler controls, frozen sources, build/suite/pipeline logs
-and `source.diff`. Canonical inputs remain in place; expanded outputs removed.
-Previous union-store/range evidence: `results/sc-erased-callback-origins-20261009.tar.gz`
-and `results/sc-bounded-union-spans-20261009.tar.gz`.
+Raw: `results/sc-private-assembly-effects-20261009.tar.gz`: `summary.json`,
+`checks.json`, `compare.py`, before/guarded reports, removed/added effects,
+CORE membership, frozen sources, controls, build/suite/pipeline logs,
+`native-opcodes.log` and `source.diff`. Canonical inputs remain in place;
+expanded outputs removed. Rejected probes: `results/sc-union-null-producers-20261009.tar.gz`
+and `results/sc-symbolic-effects-20261009.tar.gz` (`summary.json`, source and run evidence).
+Neither closes a core target set; their product changes were removed.
