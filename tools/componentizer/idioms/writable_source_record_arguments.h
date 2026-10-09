@@ -270,6 +270,10 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
         uint64_t extent=writableScalarExtent(*formal,source);
         return extent && scalarSourceSpan(record,uint64_t(offset),extent) &&
             writableScalarArgument(*formal,source) ? formal : nullptr;
+      },
+      [&](uint64_t offset,uint64_t bytes) {
+        return pointerSourceSpan(record,offset,bytes,
+            argument.getParent()->getParent()->getDataLayout().getPointerSize(0),true);
       });
 }
 // A source container_of view may extend beyond its declared member pointee.

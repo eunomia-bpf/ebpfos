@@ -2,6 +2,7 @@
 
 | Rule / step | Whole-image output | Newly admitted | Differential test |
 | --- | --- | --- | --- |
+| Complete non-atomic NULL writes to non-owning RCU slots contribute to bounded writer contracts | All **170** latest WK writer failures paired with identical bodies and compiler stages: **167 → 167 compiled / 7 → 9 admitted**, no losses; executable bytes unchanged | Core `freq_constraints_init` and `simple_offset_init`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged `freq_constraints_init`, **4,096 pairs across six windows covering 26 original views, zero mismatches**; exact execution object also canonical stock-admitted |
 | Immutable record walks expose their actual integer field values; one-record recurrence with a mandatory nonempty header read | Whole-image scan: **28 record-walk functions**; all 28 paired: **17 → 17 compiled / 2 → 3 admitted**, no admission losses | Core `init_scattered_cpuid_features`: **0 → 1 admitted**; original atomic capability write and CPUID operations retained. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, three observation windows covering 11 scalar slots, zero mismatches**; original native body unchanged |
 | Exact scalar field declarations from IR/BTF | 9,323 stores / 2,725 functions; table not wired into WK | Unmeasured | 25 host controls; no new admission claim |
 | Late `cttz` expansion after O2 bitmap recognition | Core RCU example reaches later assembly failures | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: 1,024 pairs × 4 values, zero mismatches; unchanged `_find_first_bit`; canonical load passes |
@@ -48,6 +49,14 @@
 | Acyclic PHI/select writers retain every same-layout argument and close each argument's full use graph | Whole-image interfaces **605 → 607**, zero losses; all **187** WK store rows analyzed after the lifter: **31 → 33**, both arguments of verifier-core `regs_refine_cond_op` | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **482-instruction** object. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **22 original views** through five windows; exact execution object also canonical stock-admitted |
 | Complete embedded same-layout copies retain unowned representations; closed copy sources declare required bounded memory | Whole-image writer interfaces **607 → 616**, zero losses; all **187** WK store rows: **33 → 34**, verifier-core `set_loop_callback_state` | Representative with valid calling entry **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **107-instruction** body and executable input bytes. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **87 original views** through 18 windows; exact execution object also canonical stock-admitted |
 | Union scalar spans intersect each alternative's actual extent; shorter alternatives contribute padding without extending pointer, const or owned fields | Whole-image writer interfaces **616 → 623**, zero losses; all **187** WK store rows: **34 → 36**, core `fpstate_init_user` and `amd_pmu_lbr_hw_config` | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **10-instruction** body and executable input bytes. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs × four original views, zero mismatches**; native body and feature-test assembly unchanged; exact execution object also canonical stock-admitted |
+
+- RCU NULL-write raw: `results/u-writer-cluster-20261009.tar.gz`; summary:
+  `results/u-writer-cluster-20261009/summary.json`. Six host contracts and
+  sixteen exclusions pass. RCU tags describe dereference domains; NULL erasure
+  grants no dereference authority or reference consumption. Ownership tags,
+  live pointers, atomic/partial writes and reads remain excluded. This tests
+  private initialization, not concurrent publication. Latest full WK remains
+  **13,794 compiled / 2,495 admitted / 2,338 closure-complete**.
 
 - Record-walk raw: `results/u-record-table-20261009.tar.gz`; summary:
   `results/u-record-table-20261009/summary.json`. Stock canonical admission;

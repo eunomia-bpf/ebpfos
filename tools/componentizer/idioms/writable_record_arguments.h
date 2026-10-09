@@ -111,9 +111,9 @@ inline bool pointerRecordSpan(const BTF &image, unsigned id, uint64_t offset,
   return false;
 }
 
-template<class ScalarSpan,class PointerSpan,class ForwardView>
+template<class ScalarSpan,class PointerSpan,class ForwardView,class NullSlotSpan>
 inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarSpan,
-                                    PointerSpan pointerSpan,ForwardView forwardView) {
+                                    PointerSpan pointerSpan,ForwardView forwardView,NullSlotSpan nullSlotSpan) {
   using namespace llvm;
   if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()) return false;
   const auto &layout = argument.getParent()->getParent()->getDataLayout();
@@ -240,7 +240,8 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
             // like the full-slot NULL stores below. Partial slots, padding,
             // nonzero fills and transferred pointers grant no contract.
             // Erasure never discharges the caller's reference obligations.
-            if(!zero || pointerBytes>bytes-byte || !pointerSpan(at,pointerBytes))return false;
+            if(!zero || pointerBytes>bytes-byte ||
+                (!pointerSpan(at,pointerBytes) && !nullSlotSpan(at,pointerBytes)))return false;
             byte+=pointerBytes;
           }
         }
@@ -316,6 +317,10 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       bool literalSlot = store && !store->isAtomic() &&
           literalPointerStorage(*store->getValueOperand()) &&
           writerPointerSlots(range,value,bytes.getFixedValue(),layout,pointerSpan);
+      auto *literal=store ? dyn_cast<Constant>(store->getValueOperand()) : nullptr;
+      bool nullSlot=store && !store->isAtomic() && literal && literal->isNullValue() &&
+          writerPointerSlots(range,value,bytes.getFixedValue(),layout,nullSlotSpan);
+      literalSlot|=nullSlot;
       // Loaded bits and closed argument observations retain their original
       // stores. The writable slot does not consume an incoming reference or
       // establish a type/lifetime for any subsequent pointer interpretation.
@@ -343,6 +348,12 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
     }
   }
   return writes;
+}
+template<class ScalarSpan,class PointerSpan,class ForwardView>
+inline bool boundedRecordWriterView(llvm::Argument &argument,ScalarSpan scalarSpan,
+                                    PointerSpan pointerSpan,ForwardView forwardView) {
+  return boundedRecordWriterView(argument,scalarSpan,pointerSpan,forwardView,
+      [](uint64_t,uint64_t){return false;});
 }
 template<class ScalarSpan,class PointerSpan>
 inline bool boundedRecordWriterView(llvm::Argument &argument,ScalarSpan scalarSpan,
