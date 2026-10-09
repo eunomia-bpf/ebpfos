@@ -169,3 +169,22 @@ Admission deltas compare full runs with the same canonical IR, descriptor BTF
 and guest image. An explicit alternate `--kernel-build` starts a separate
 baseline; its first report has no compiler delta against the canonical guest.
 Historical identities remain available after raw-log retention.
+
+Full runs and verification recovery automatically compare the reported
+own-body verdicts with named stock successes in complete saved KVM records,
+including successes retained when a later callee fails. Killed-loader output
+must have a completed retry. The audit also recomputes closure-complete and
+checks normalized cause and blocking-callee ranks against the per-function
+records before committing the report or deleting intermediate objects.
+If that comparison fails, the summary remains as `unverified-summary.json.gz`
+with the compressed audit failure; it is excluded from completed baselines and
+cleanup, and the compiler-change watcher remains running.
+`whole-run-audit.json.gz` records this comparison; `function-delta.json.gz`
+names gained and lost functions for each gradient. Both stay in compact
+history after older raw logs are removed. This reads existing execution
+evidence and does not execute programs or establish source equivalence.
+To repeat that check on a retained full run:
+
+```sh
+python3 experiments/wk-whole-kernel/audit.py results/wk-<UTC>
+```

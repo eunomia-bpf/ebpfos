@@ -95,7 +95,8 @@ def _prune_locked(results):
         target = history / (directory.name + '.tar.gz')
         with tarfile.open(target, 'w:gz') as archive:
             for name in ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jsonl.gz',
-                         'functions.tsv.gz', 'function-debug-names.tsv.gz', 'identity.json.gz'):
+                         'functions.tsv.gz', 'function-debug-names.tsv.gz', 'identity.json.gz',
+                         'function-delta.json.gz', 'whole-run-audit.json.gz'):
                 path = directory / name
                 if path.exists(): archive.add(path, arcname=name)
         shutil.rmtree(directory); removed.append(str(directory))

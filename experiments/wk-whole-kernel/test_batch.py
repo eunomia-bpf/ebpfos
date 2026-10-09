@@ -22,6 +22,23 @@ from report import compiler_cause, dependency_rank, compiled_binding_rank, previ
 
 
 class Results(unittest.TestCase):
+    def test_failed_evidence_audit_preserves_raw_run_without_completed_baseline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); folder=root/'wk-20261009T000001Z'; folder.mkdir()
+            summary=dict(diagnostic=False,compiled=2,admitted=2,closure_complete=2)
+            with gzip.open(folder/'summary.json.gz','wt') as f:json.dump(summary,f)
+            with gzip.open(folder/'per-function.jsonl.gz','wt') as f:f.write('{}\n')
+            (folder/'load-objects').mkdir()
+            with patch('run.invoke',return_value=(1,'own-body verdicts differ from named stock successes')):
+                with self.assertRaisesRegex(RuntimeError,'saved compiler/KVM result audit'):
+                    run.audit_results(folder)
+            self.assertEqual(previous_reports(root,'wk-20261009T000002Z'),[])
+            prune(root)
+            self.assertTrue((folder/'per-function.jsonl.gz').exists())
+            self.assertTrue((folder/'load-objects').exists())
+            with gzip.open(folder/'unverified-summary.json.gz','rt') as f:
+                self.assertEqual(json.load(f),summary)
+
     def test_report_keeps_completed_retry_when_later_archive_has_only_killed_output(self):
         row=dict(id=1,function='body',compiled=True,admitted=False,rc=-999)
         raw=b'0: (79) r1 = *(u64 *)(r2 +0)\nR2 invalid mem access \'scalar\'\n'
@@ -394,12 +411,18 @@ processed 12 insns (limit 1000000)
                 with gzip.open(folder/'summary.json.gz','wt') as f:json.dump(dict(diagnostic=False,compiled=int(stamp)),f)
                 with gzip.open(folder/'per-function.jsonl.gz','wt') as f:f.write('{}\n')
                 with gzip.open(folder/'function-debug-names.tsv.gz','wt') as f:f.write('source.1\tsource\n')
+                with gzip.open(folder/'function-delta.json.gz','wt') as f:json.dump(dict(gained=['source.1'],lost=['source.0']),f)
+                with gzip.open(folder/'whole-run-audit.json.gz','wt') as f:json.dump(dict(kvm_loads=17),f)
             prune(root)
             self.assertFalse((root/'wk-20261008T000001Z').exists())
             self.assertTrue((root/'wk-history/wk-20261008T000001Z.tar.gz').exists())
             with tarfile.open(root/'wk-history/wk-20261008T000001Z.tar.gz') as archive:
                 with gzip.GzipFile(fileobj=archive.extractfile('function-debug-names.tsv.gz')) as census:
                     self.assertEqual(census.read(), b'source.1\tsource\n')
+                with gzip.open(archive.extractfile('function-delta.json.gz'),'rt') as f:
+                    self.assertEqual(json.load(f),dict(gained=['source.1'],lost=['source.0']))
+                with gzip.open(archive.extractfile('whole-run-audit.json.gz'),'rt') as f:
+                    self.assertEqual(json.load(f),dict(kvm_loads=17))
             for stamp in ['000002','000003']:
                 self.assertTrue((root/('wk-20261008T'+stamp+'Z')/'per-function.jsonl.gz').exists())
                 self.assertFalse((root/('wk-20261008T'+stamp+'Z')/'units').exists())

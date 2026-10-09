@@ -551,6 +551,17 @@ def publish_status(run):
     return True
 
 
+def audit_results(run):
+    # A failed load can retain named global successes, while a killed loader
+    # supplies no verdict. Check the saved evidence before publishing counts.
+    rc, text = invoke([sys.executable, HERE/'audit.py', run], run/'audit.log.gz', timeout=1800)
+    if rc:
+        # Keep the measured rows and failed comparison, but do not let this
+        # report become a completed baseline or trigger completed-run cleanup.
+        (run/'summary.json.gz').replace(run/'unverified-summary.json.gz')
+        raise RuntimeError('saved compiler/KVM result audit: '+text[-2000:])
+
+
 def run_once(args):
     global FROZEN_STAGES
     FROZEN_STAGES = None
@@ -635,6 +646,7 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     from report import publish
     auxiliary = [r for r in rows.values() if r['function'] not in original_names]
     publish(run, final, inventory, args.limit, auxiliary)
+    if not args.limit: audit_results(run)
     if not args.limit and (args.watch or args.publish): publish_status(run)
     if not args.limit:
         from retention import prune
@@ -783,6 +795,7 @@ def resume_verification(args):
     auxiliary = [r for r in rows.values() if r['function'] not in original_names]
     from report import publish
     publish(run,final,inventory,args.limit,auxiliary)
+    if not args.limit: audit_results(run)
     if not args.limit and (args.watch or args.publish): publish_status(run)
     if not args.limit:
         from retention import prune

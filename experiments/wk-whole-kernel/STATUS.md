@@ -33,7 +33,7 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261009T004617Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Raw logs stay compressed; only two full raw directories remain; completed load objects/units are deleted.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
+Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores; saved-result audit included).
 
 Audit: 13,903 complete KVM loads; raw verdicts, compiler failures, closure/blocker ranks match (`whole-run-audit.json.gz`). Function delta (`function-delta.json.gz`): compiled 33 gained/0 lost; own-body 116/3; closure 112/2. Own-body losses: `freq_constraints_init`, `simple_offset_init` (U: stores); `stable_page_flags` (V: nonnull preparation, unchecked). No per-rule attribution; owner differential tests required.
 
