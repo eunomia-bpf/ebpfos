@@ -150,6 +150,18 @@ define i64 @caller(i64 %n, ptr %memory) {
             baseline = a.out / (name + '-before.bc')
             run(name + '-before', ['opt-18', '-passes=verify', p, '-o', baseline])
             assert output.read_bytes() == baseline.read_bytes()
+    # Input packing retains the LLVM pointer result and source prototype.
+    pointer_result = source('pointer-result', 'ret ptr null')
+    pointer_result.write_text(pointer_result.read_text().replace('define i64 @root', 'define ptr @root', 1)
+                              .replace('!6 = !{!2,', '!6 = !{!3,', 1))
+    output = a.out / 'pointer-result.bc'
+    run('pointer-result-lower', [*opt, pointer_result, '-o', output])
+    revised = run('pointer-result-ir', ['llvm-dis-18', output, '-o', '-'])
+    assert 'define ptr @root(ptr %b, ptr %c, ptr %d, ptr %e,' in revised
+    assert 'ebpfos.source.value-abi' in revised and '__ebpfos_unused_argument' in revised
+    assert 'ret ptr null' in revised and 'scalar.args.missing' in revised
+    run('pointer-result-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+                                  output, '-o', a.out / 'pointer-result.o'])
     # The forwarding definition precedes its callee. Preparation must carry
     # ignored slots through extraction, regardless of module order. A retained
     # descriptor never licenses forwarding to a body that now observes it.
@@ -242,6 +254,7 @@ define i64 @caller(i64 %n) {
             '--graph', (a.out / (name + '-graph.tsv')).resolve()], fail=name.endswith('bad'))
     summary = {'positive_cases': sum(case[-1] for case in cases), 'excluded_cases': sum(not case[-1] for case in cases),
                'read_address_argument_type_checks': True, 'idempotent': True,
+               'pointer_result_and_source_prototype_retained': True,
                'prepared_reader_slot_retained_and_body_rechecked': True,
                'ignored_forwarding_propagates_in_either_module_order_and_rechecks_bodies': True,
                'extracted_logical_abi_preserved': True, 'linker_refuses_pointer_record_mismatch': True,

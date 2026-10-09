@@ -148,7 +148,9 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     if ((describeOnly && old->isDeclaration()) || old->isVarArg() || old->arg_size() <= 5 ||
         old->hasFnAttribute(Attribute::Naked) || old->hasFnAttribute(Attribute::AllocSize)) continue;
     auto *result = old->getReturnType();
-    if (!result->isVoidTy() && (!result->isIntegerTy() || result->getIntegerBitWidth() > 64)) continue;
+    if (!result->isVoidTy() &&
+        !(result->isIntegerTy() && result->getIntegerBitWidth() <= 64) &&
+        !(result->isPointerTy() && !result->getPointerAddressSpace())) continue;
     // A musttail site constrains its enclosing callable's prototype too.
     if (llvm::any_of(instructions(*old), [](Instruction &instruction) {
           auto *call = dyn_cast<CallBase>(&instruction);

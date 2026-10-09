@@ -5,6 +5,44 @@
 #include "llvm/TargetParser/Triple.h"
 
 namespace component_link {
+// Stock global subprograms return a scalar register, even when C spells that
+// word as a pointer (NULL, ERR_PTR or an untrusted address representation).
+// Keep every executable value and the logical source prototype. A trusted
+// pointer value in R0 remains a stock rejection; this creates no authority.
+inline bool normalizePointerResultABI(llvm::Function &function) {
+  using namespace llvm;
+  Module &module = *function.getParent();
+  auto *scope = function.getSubprogram();
+  auto *result = dyn_cast<PointerType>(function.getReturnType());
+  const auto &layout = module.getDataLayout();
+  if (!Triple(module.getTargetTriple()).isBPF() || !result || result->getAddressSpace() ||
+      layout.isNonIntegralPointerType(result) || layout.getPointerSizeInBits(0) != 64 ||
+      !scope || !scope->getType()) return false;
+  auto original = scope->getType()->getTypeArray();
+  if (!original.size() || !parameterTypeMatches(original[0], result, layout)) return false;
+  if (!function.getMetadata("ebpfos.source.value-abi"))
+    function.setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {scope->getType()}));
+  DIBuilder debug(module, true);
+  SmallVector<Metadata *, 8> types(original.begin(), original.end());
+  types[0] = debug.createBasicType("__ebpfos_address_result", 64, dwarf::DW_ATE_unsigned);
+  auto *signature = DISubroutineType::get(module.getContext(), scope->getType()->getFlags(),
+      scope->getType()->getCC(), debug.getOrCreateTypeArray(types).get());
+  if (function.isDeclaration()) {
+    function.setSubprogram(DISubprogram::get(module.getContext(), scope->getScope(), scope->getName(),
+        scope->getLinkageName(), scope->getFile(), scope->getLine(), signature,
+        scope->getScopeLine(), scope->getContainingType(), scope->getVirtualIndex(),
+        scope->getThisAdjustment(), scope->getFlags(), scope->getSPFlags(), scope->getUnit(),
+        scope->getTemplateParams(), scope->getDeclaration(), nullptr, scope->getThrownTypes(),
+        scope->getAnnotations(), scope->getTargetFuncName()));
+  } else {
+    auto *revised = MDNode::replaceWithDistinct(scope->clone());
+    ebpfos::rebaseDebugSubprogram(function, revised);
+    revised->replaceType(signature);
+  }
+  debug.finalize();
+  errs() << "pointer_result_abi " << function.getName() << '\n';
+  return true;
+}
 // Clang passes one-field integer wrappers (pgprot_t, kuid_t, etc.) as their
 // integer bits. BTF must describe that actual register ABI, while linking must
 // retain the original record layout. No SSA value or memory operation changes.

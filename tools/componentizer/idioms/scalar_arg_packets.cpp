@@ -43,7 +43,9 @@ bool eligible(FunctionType *type, AttributeList attributes = {}) {
            (t->isPointerTy() && t->getPointerAddressSpace() == 0);
   };
   auto *result = type->getReturnType();
-  if (!result->isVoidTy() && (!result->isIntegerTy() || result->getIntegerBitWidth() > 64)) return false;
+  // Packing changes the inputs only. Keep a native pointer result and its
+  // source description intact; stock verification still checks its value.
+  if (!result->isVoidTy() && !word(result)) return false;
   for (unsigned i = 0; i < type->getNumParams(); ++i) {
     auto *t = type->getParamType(i);
     if (!word(t)) return false;

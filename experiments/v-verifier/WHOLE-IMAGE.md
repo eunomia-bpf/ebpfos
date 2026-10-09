@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Pack inputs of pointer-returning functions; describe the physical return register as integer bits and retain the source pointer prototype for linking | Pending next WK full run. Core `mempool_create_node_noprof` now emits BPF through WK's compiler stages. Whole-image LLVM verification passes; 35 additional packed functions are not admissions | 4,096 paired native/eBPF KVM cases, zero differences across six words: 1,300 NULL and 2,796 encoded errors. Named global independently accepted. Previous compiler fails stack arguments or the stock pointer-return prototype check; source return-record mismatches still fail linking |
 | Put converted address words in caller-owned argument slots, including numeric observations; allow fewer register arguments. Follow closed read chains and ignored forwarding, retaining source linking types | Pending next WK full run. Core `__bpf_trace_devres` emits one pointer, one scalar and a 32-byte record; whole-image lowering passes LLVM verification. WK's active earlier snapshot has +33 compilation gains from argument ABI, admission pending | 4,096 paired native/eBPF KVM cases with real pointer inputs, zero differences across six words; 2,048 NULL/live each. Named global independently accepted. Previous compiler rejects the real-pointer caller with `R2 is not a scalar`; limits unchanged |
 | Give optimized unused/read-only arguments their actual access profile ahead of retained writer requirements; preserve logical source types when erasing pointees | Pending next WK full run; core `mm_free_global_asid` no longer describes `void *` as a non-null writable object. Source instructions unchanged; WK's latest table still reports its old prototype failure | Existing record control: 4,096 paired native/eBPF KVM cases, zero differences across six words. Stores disappear through ordinary optimization; unused and read-only globals independently accepted. Previous compiler fails its non-null call requirement |
 | Carry excess closed read-only addresses in the caller-owned argument record, retaining four pointer registers; check the source scalar loads in ordinary global readers and retain logical linking types | Pending next WK full run; five address slots in four canonical functions described, not admissions. `ZSTD_buildFSETable_body_bmi2` now emits BPF through WK's compiler stages; whole-image LLVM verification passes | Existing argument control extended with five volatile inputs: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 NULL and 2,048 live addresses. Root and reader independently accepted, limits unchanged. Previous compiler reproduces stack-argument failure; typed linker rejects different source records |
@@ -467,6 +468,15 @@ Private-preparation raw: `results/v-packet-bools-20261008.tar.gz`
 Whole-image preparation projects 396 debug signatures and passes LLVM verification;
 this is not admission. Public mismatches and unidentified pointers remain excluded.
 Core execution/admission is unmeasured; initial diagnostics are retained.
+
+Pointer-result raw: `results/v-pointer-return-20261009.tar.gz`
+(`host-results-verified/`, `host-address-final/`, `host-packets-verified/`,
+`differential-complete/`, negative controls and initial KVM diagnostics,
+core pool/trace before-after compiler outputs, whole-image LLVM logs,
+coverage, WK rows, compiler sources/binaries). The trusted-return control still
+fails stock checking with `R0 is not a scalar value (mem_or_null)`. The rule
+retains executable instructions and grants no pointer authority. Core execution
+and the WK admission delta remain unmeasured; `alloc_buffer` still hits GS assembly.
 
 Address-slot raw: `results/v-chain-address-20261009.tar.gz`
 (`host-final-verified/`, `packets-final-verified/`, `differential-complete/`,

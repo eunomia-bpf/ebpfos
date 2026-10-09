@@ -46,6 +46,11 @@ def main():
     assert prototype.count(',') == 4 and 'ptr nocapture readonly %scalar_tail' in prototype
     assert 'arg:nonnull' not in text and 'arg:untrusted' not in text
     assert 'scalar.args.missing' in text and '[3 x i64]' in text
+    pointer_result = next(line for line in text.splitlines()
+                          if line.startswith('define') and '@seven_pointer_result(' in line)
+    assert ' ptr @seven_pointer_result(' in pointer_result and pointer_result.count(',') == 4
+    pointer_body = text.split(pointer_result, 1)[1].split('\n}', 1)[0]
+    assert 'ret ptr null' in pointer_body and 'inttoptr' in pointer_body
     run('bpf-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', fixed,
         '-o', a.out / 'fixed.o'])
 
@@ -56,6 +61,7 @@ def main():
     unsupported = a.out / 'unsupported.ll'
     unsupported.write_text('target triple = "bpf"\n' +
         'define i64 @five_pointers(i64 %a, ptr %b, ptr %c, ptr %d, ptr %e, ptr %p) { ret i64 %a }\n' +
+        'define ptr addrspace(1) @other_space(i64 %a, i64 %b, i64 %c, i64 %d, i64 %e, i64 %f) { ret ptr addrspace(1) null }\n' +
         'declare i64 @varargs(i64, ...)\n' +
         'declare i64 @cast_target(i64, i64, i64, i64, i64, ptr)\n' +
         'define i64 @cast_caller(i64 %a) {\n' +
