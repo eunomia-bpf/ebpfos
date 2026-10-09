@@ -111,4 +111,13 @@ inline Value *emitLockedBit64(IRBuilder<> &builder, unsigned btfId,
       {memory, index}, 64, true);
 }
 
+// Bit64 recipes 4/5 perform one unlocked BTR/BTS. Their scalar result is
+// zero, not CF; only callers without a source flag output may use them.
+inline Value *emitLocalBit64(IRBuilder<> &builder, unsigned btfId,
+                             Value *memory, Value *index, bool reset) {
+  return emitKoperation(builder, btfId,
+      (uint64_t(btfId) << 8) | (reset ? 4 : 5),
+      {memory, index}, 64, true);
+}
+
 } // namespace koperation_data

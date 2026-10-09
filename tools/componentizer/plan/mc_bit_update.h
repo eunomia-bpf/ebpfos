@@ -6,6 +6,7 @@
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/Dominators.h"
 #include "asm_inline_constraints.h"
+#include "koperation_emitter.h"
 #include "llvm/IR/ConstantRange.h"
 #include "llvm/Support/KnownBits.h"
 // Include after asm_lifter.h. Non-LOCK x86 bit-string updates, decoded by MC.
@@ -19,11 +20,13 @@ struct BoundBitUpdate {
 };
 // This single MC instruction consumes its address, returns only scalar flags,
 // and cannot publish that address. Share this decoding with the escape check.
-static std::optional<BoundBitUpdate> decodeBitUpdate(CallBase *call,InlineAsm *assembly) {
+static std::optional<BoundBitUpdate> decodeBitUpdate(CallBase *call,InlineAsm *assembly,
+                                                    bool requireMemoryClobber=true) {
   if (!isa<CallInst>(call) || !assembly->hasSideEffects() || assembly->canThrow() ||
       assembly->getDialect()!=InlineAsm::AD_ATT || call->getNumOperandBundles()) return {};
   InlineBindings binding;
-  if (!binding.bind(*call,*assembly) || !binding.memoryClobber) return {};
+  if (!binding.bind(*call,*assembly) ||
+      (requireMemoryClobber && !binding.memoryClobber)) return {};
   for (unsigned output=0;output<binding.abi.outputs.size();++output) {
     auto flag=binding.abi.conditionOutputs.find(output);
     if (flag==binding.abi.conditionOutputs.end() ||
@@ -73,6 +76,34 @@ static std::optional<BoundBitUpdate> decodeBitUpdate(CallBase *call,InlineAsm *a
   } else if (!encoded.isImm()) return {};
   return BoundBitUpdate{std::move(binding),set,clear,bits,memory,index,
       encoded.isImm()?unsigned(encoded.getImm()&(bits-1)):0};
+}
+// A shared unlocked update is one local instruction. The existing bit64
+// recipes 4/5 retain that effect but return no old bit; flag outputs require
+// the private-storage lowering below or another effect contract.
+static bool liftLocalMemoryBitUpdate(CallBase *call,InlineAsm *assembly) {
+  if (!call->getType()->isVoidTy()) return false;
+  auto decoded=decodeBitUpdate(call,assembly,false);
+  if (!decoded || decoded->bits!=64 || !(decoded->set || decoded->clear)) return false;
+  unsigned descriptor=koperation_data::descriptorId(*call->getModule(),"bit64");
+  if (!descriptor) return false;
+  Value *memory=decoded->memory;
+  bool scalarMemory=false;
+  for (unsigned i=0;i<call->arg_size();++i) {
+    Value *argument=call->getArgOperand(i);
+    if (!argument->getType()->isPointerTy() ||
+        argument->stripPointerCasts()!=memory->stripPointerCasts()) continue;
+    Type *element=call->getParamElementType(i);
+    if (element && !element->isIntegerTy(64)) return false;
+    scalarMemory|=element && element->isIntegerTy(64);
+  }
+  if (!scalarMemory) return false;
+  IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
+  auto *barrier=InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true);
+  if (decoded->binding.memoryClobber) builder.CreateCall(barrier);
+  Value *index=decoded->index?decoded->index:builder.getInt64(decoded->immediateBit);
+  koperation_data::emitLocalBit64(builder,descriptor,memory,index,decoded->clear);
+  if (decoded->binding.memoryClobber) builder.CreateCall(barrier);
+  call->eraseFromParent();return true;
 }
 // Volatile address operands conservatively count as capture in LLVM. The
 // loads/stores emitted for an already-proved private update do not publish

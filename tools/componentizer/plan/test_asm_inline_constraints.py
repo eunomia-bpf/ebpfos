@@ -13,6 +13,43 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_shared_void_bit64_uses_unlocked_recipes_only(self):
+        for opcode,recipe in (('bts',5),('btr',4)):
+            for index in ('$1','$$255'):
+                source=f'''define void @update(ptr %memory,i64 %index) {{
+call void asm sideeffect "{opcode}q {index},$0", "=*m,{'r,' if index=='$1' else ''}*m,~{{memory}},~{{flags}}"(ptr elementtype(i64) %memory,{'i64 %index,' if index=='$1' else ''}ptr elementtype(i64) %memory)
+ret void
+}}
+!ebpfos.koperation.bindings = !{{!0}}
+!0 = !{{!"bit64",i32 101}}
+'''
+                lifted,_=self.lower(source)
+                self.assertNotIn('asm sideeffect "'+opcode+'q',lifted)
+                self.assertIn(f'.byte 0xb7,0x3{recipe},',lifted)
+                self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+                self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+                self.assertNotIn('atomicrmw',lifted)
+                self.assertNotIn('load volatile',lifted)
+                self.assertNotIn('store volatile',lifted)
+                precise,_=self.lower(source.replace('~{memory},',''))
+                self.assertIn(f'.byte 0xb7,0x3{recipe},',precise)
+                self.assertNotIn('asm sideeffect "", "~{memory}"',precise)
+                for control in (source.replace('!"bit64"','!"atomic64"'),
+                                source.replace('i32 101','i32 0'),
+                                source.replace(opcode+'q','btcq'),
+                                source.replace('elementtype(i64)','elementtype(ptr)'),
+                                source.replace('elementtype(i64)','elementtype(i32)'),
+                                source.replace('asm sideeffect','asm sideeffect unwind'),
+                                source.replace('asm sideeffect','asm sideeffect inteldialect'),
+                                source.replace('ptr %memory','ptr addrspace(1) %memory').replace('ptr elementtype','ptr addrspace(1) elementtype')):
+                    retained,_=self.lower(control)
+                    self.assertIn('asm sideeffect',retained)
+                    self.assertNotIn('!ebpfos.koperation.func !',retained)
+                flag=source.replace('define void','define i8').replace('call void','%r=call i8').replace('=*m,','=*m,={@ccc},').replace('$1,','$2,').replace('ret void','ret i8 %r')
+                retained,_=self.lower(flag)
+                self.assertIn('asm sideeffect "'+opcode+'q',retained)
+                self.assertNotIn('!ebpfos.koperation.func !',retained)
+
     def test_unproved_locked_bit64_uses_existing_carry_recipes(self):
         for opcode in ('bts','btr'):
             for output,conditions in (('i8','={@ccc}'),('i8','={@ccnc}'),('{i8,i8}','={@ccc},={@ccnc}'),('void','')):

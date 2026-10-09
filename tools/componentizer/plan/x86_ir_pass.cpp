@@ -86,6 +86,7 @@ struct LowerMemory : PassInfoMixin<LowerMemory> {
       if (asm_lifter::liftNarrowLockedBits(call, assembly) ||
           asm_lifter::liftLockedMemoryBitUpdate(call, assembly) ||
           asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
+          asm_lifter::liftLocalMemoryBitUpdate(call, assembly) ||
           asm_lifter::liftCmpxchg(call, assembly) ||
           asm_lifter::liftXadd(call, assembly) ||
           asm_lifter::liftXchg(call, assembly) ||
@@ -1261,6 +1262,7 @@ struct Lower : PassInfoMixin<Lower> {
           if (asm_lifter::liftNarrowLockedBits(call, assembly) ||
               asm_lifter::liftLockedMemoryBitUpdate(call, assembly) ||
               asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
+              asm_lifter::liftLocalMemoryBitUpdate(call, assembly) ||
               asm_lifter::lift(call, assembly) ||
               asm_lifter::liftInlineComputation(call, assembly, nullptr,
                   machineFeatures?&*machineFeatures:nullptr,
