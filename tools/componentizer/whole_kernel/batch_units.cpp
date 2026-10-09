@@ -11,6 +11,7 @@
 #include "../idioms/byval_arguments.h"
 #include "../idioms/writable_scalar_arguments.h"
 #include "../idioms/writable_source_record_arguments.h"
+#include "../idioms/cursor_result_offsets.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -127,6 +128,7 @@ int main(int argc, char **argv) {
     errs() << "FRAGMENT_PARAMETER_PROJECTIONS functions=" << fragments << '\n';
     errs() << "PRIVATE_PARAMETER_PROJECTIONS functions=" << projections << '\n';
     errs() << "BYVAL_SOURCE_PROTOTYPES arguments=" << ebpfos::explicitByvalArguments(*source, true) << '\n';
+    errs() << "CURSOR_RESULT_CONTRACTS functions=" << ebpfos::lowerCursorResultOffsets(*source) << '\n';
     unsigned addresses = 0;
     while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
     unsigned specializations = ebpfos::specializeNullPointerArguments(*source);

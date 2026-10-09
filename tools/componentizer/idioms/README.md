@@ -145,6 +145,15 @@ and escaping cursors stay excluded. Returned views keep their existing result
 ABI and its stock-verifier obligations. The byte-writer test and existing
 generic output control cover the rule; WK measures admissions.
 
+Whole-image preparation uses `cursor_result_offsets.h` for closed direct-call
+writers whose every returned pointer is a bounded view of one input buffer.
+The physical result is its byte offset, computed from the original indices,
+branches and loop PHIs; callers reconstruct the same pointer from their actual
+buffer. Source prototypes and memory operations remain intact. Linking checks
+the return convention, including its input index. No callee result range is
+assumed at callers; unknown, NULL and foreign results remain unsupported.
+`test_cursor_result_offsets.py` and the existing output control cover the rule.
+
 ## Wide integer arithmetic
 
 `wide_integer.cpp` supplies `ebpfos-wide-integers`, run after optimization.

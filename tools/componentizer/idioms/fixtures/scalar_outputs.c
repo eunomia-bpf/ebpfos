@@ -11,6 +11,22 @@ static word memory[4];
 struct indexed_record { unsigned int values[4]; };
 static struct indexed_record indexed;
 
+#ifdef CURSOR_RESULT_OUTPUT_CONTROL
+__attribute__((noinline)) unsigned char *v_cursor_outputs(unsigned char *p,word n,word value)
+{
+    unsigned char *q=p;
+    __asm__ volatile("" : : : "memory");
+    #pragma clang loop unroll(disable)
+    for(unsigned i=0;i<8;++i) {
+        *(volatile unsigned char *)q++=(unsigned char)(value>>(i*8));
+        if((n>>i)&1)*q++=(unsigned char)(value^i);
+    }
+    *q=0;
+    __asm__ volatile("" : : : "memory");
+    return q;
+}
+#endif
+
 #ifdef BOUNDED_POINTER_OUTPUT_CONTROL
 __attribute__((noinline)) word v_loop_byte_outputs(unsigned char *p,word n,word value)
 {
@@ -174,6 +190,15 @@ __attribute__((noinline)) word v_enclosing_record_update(struct member_node *nod
 
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+#ifdef CURSOR_RESULT_OUTPUT_CONTROL
+    word n=input[0],value=input[4];
+    memory[0]=input[1];memory[1]=input[2];memory[2]=input[3];memory[3]=input[5];
+    word result=(word)(v_cursor_outputs((unsigned char *)memory,n,value)-(unsigned char *)memory);
+    input[0]=result;
+    input[1]=memory[0];input[2]=memory[1];input[3]=memory[2];
+    input[4]=memory[3];input[5]=n&255;
+    return 0;
+#endif
 #ifdef BOUNDED_POINTER_OUTPUT_CONTROL
     word n=input[0],value=input[4];
     memory[0]=input[1];memory[1]=input[2];memory[2]=input[3];memory[3]=input[5];
