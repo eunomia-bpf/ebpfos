@@ -11,7 +11,7 @@ import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-CORE_ARCHIVE = ROOT/'results/m2-core-wk-121314-20261009.tar.gz'
+CORE_ARCHIVE = ROOT/'results/m2-core-wk-151459-20261009.tar.gz'
 
 
 def admitted_functions(rows):
