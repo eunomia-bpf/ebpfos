@@ -6,7 +6,8 @@
 namespace ebpfos {
 using namespace llvm;
 // Follow the complete read-only address graph, including loaded pointers.
-// Returns of addresses, writes, atomics and unknown calls exclude the graph.
+// Writes, atomics and unknown calls exclude the graph. Returned loaded addresses
+// use the existing scalar result ABI and retain their logical source contract.
 // Explicit numeric conversions are leaves only when their entire use graph
 // stays numeric. Full-width add/subtract, joins and casts may carry an address
 // to further checked reads. Integer results do not supply pointer authority.
@@ -40,12 +41,16 @@ inline bool readAddressWordStep(Instruction &instruction,Value &address) {
 inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &reads,
                        bool scalarView=false) {
   SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
-  bool pointerLoad=isa<LoadInst>(root),wordAddress=false;
+  bool pointerLoad=isa<LoadInst>(root),wordAddress=false,returnedPointer=false;
   while (!pending.empty()) {
     auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
     for (Use &use:value->uses()) {
       auto *user=use.getUser();
       if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
+      if (auto *ret=dyn_cast<ReturnInst>(user);ret && value->getType()->isPointerTy() &&
+          ret->getReturnValue()==value && addressRepresentationResult(*ret->getFunction())) {
+        returnedPointer=true;continue;
+      }
       if(auto *store=dyn_cast<StoreInst>(user);store &&
           store->getValueOperand()==value && ebpfos::pointerRepresentationStore(*store) &&
           ebpfos::loadedPointerRepresentation(*value))continue;
@@ -110,7 +115,8 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
       pending.push_back(callee->getArg(index));
     }
   }
-  return (pointerLoad || scalarView || wordAddress) && !reads.empty();
+  return (pointerLoad || scalarView || wordAddress) &&
+      (!reads.empty() || (returnedPointer && isa<LoadInst>(root)));
 }
 
 // A loaded pointer may feed only the closed read graph above. The lowering

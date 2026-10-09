@@ -64,9 +64,9 @@ def main():
         run(after+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(after+'.bc'),'-o',a.out/(after+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('copy_bits','compared_bits','volatile_bits','incoming')
+    accepted=('copy_bits','compared_bits','volatile_bits','incoming','returned_bits')
     excluded=('incoming_owned','incoming_type_owned','type_owned_bits','incoming_followed','incoming_returned','incoming_escaped','incoming_unknown','owned_bits','frozen_bits','const_record','union_bits','partial_bits',
-              'optional_bits','followed_bits','escaped_bits','unknown_bits','returned_bits')
+              'optional_bits','followed_bits','escaped_bits','unknown_bits')
     for name in accepted:assert (functions[name],'arg:nonnull',1) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',1) not in tags,name
     ir=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-'])

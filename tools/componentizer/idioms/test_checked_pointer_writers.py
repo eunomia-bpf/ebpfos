@@ -24,6 +24,11 @@ word pointee_atomic(struct record *p) { p->value=1;return __atomic_fetch_add(&p-
 word escaped(struct record *p) { struct child *q=p->link;saved=q;p->value=1;return q->value; }
 word unknown_call(struct record *p) { struct child *q=p->link;p->value=1;return unknown(q); }
 struct child *returned(struct record *p) { p->value=1;return p->link; }
+struct child *returned_nested(struct record *p) { p->value=2;return p->link->next; }
+struct child *returned_join(struct record *p,word n) { p->value=n;struct child *q=p->link;return n&1 ? q : q->next; }
+struct child *readonly_return(const struct record *p) { return p->link; }
+__attribute__((btf_decl_tag("owner"))) struct child *tagged_result(struct record *p) { p->value=1;return p->link; }
+struct child __attribute__((btf_type_tag("owner"))) *type_owned_result(struct record *p) { p->value=1;return p->link; }
 word optional(struct record *p) { if(!p)return 0;p->value=1;return p->link->value; }
 word owned(struct owned *p) { p->value=1;return p->link->value; }
 word frozen(struct frozen *p) { p->value=1;return p->link->value; }
@@ -41,7 +46,7 @@ def main():
   run(after,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/(before+'.bc'),'-o',a.out/(after+'.bc')],env)
   run(after+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(after+'.bc'),'-o',a.out/(after+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12};tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
- accepted=('read_write','guarded','nested','roundtrip','volatile_slot','overlay');excluded=('pointee_write','pointee_atomic','escaped','unknown_call','returned','optional','owned','frozen')
+ accepted=('read_write','guarded','nested','roundtrip','volatile_slot','overlay','returned','returned_nested','returned_join');excluded=('pointee_write','pointee_atomic','escaped','unknown_call','optional','owned','frozen','tagged_result','type_owned_result')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  ir=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-']);original=run('source-ir',['llvm-dis-18',a.out/'source.bc','-o','-'])
@@ -53,6 +58,8 @@ def main():
   assert 'store' in b,name
   signature=next(l for l in ir.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
   assert 'nonnull' not in signature and 'dereferenceable' not in signature
+ assert 'call i64 @__ebpfos_read_' in body(ir,'readonly_return')
+ assert 'load ptr,' not in body(ir,'readonly_return')
  assert 'load volatile i64' in ir and '__ebpfos_read_64_a8_volatile' in ir
  assert (a.out/'typed.bc').read_bytes()==(a.out/'twice.bc').read_bytes()
  # No source operations are removed from rejected write/escape graphs.

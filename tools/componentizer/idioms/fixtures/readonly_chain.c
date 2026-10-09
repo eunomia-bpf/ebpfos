@@ -4,6 +4,16 @@ typedef unsigned long word;
 struct node { struct node *volatile next; word value; };
 static struct node head, tail;
 
+#ifdef RETURNED_READ_CONTROL
+__attribute__((noinline)) const struct node *v_return_read_chain(const struct node *p,
+    word selector)
+{
+    const struct node *next = p->next;
+    if (selector & 1) return next;
+    return next ? next->next : (void *)0;
+}
+#endif
+
 __attribute__((noinline)) word v_read_volatile_chain(const struct node *p)
 {
     const struct node *next = p->next;
@@ -27,8 +37,22 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     head.value = input[2];
     tail.next = (void *)0;
     tail.value = input[1];
+#ifdef RETURNED_READ_CONTROL
+    if (input[0] & 2) tail.next = (struct node *)-5L;
+    const struct node *next = v_return_read_chain(&head, input[0] >> 2);
+    word bits = (word)next;
+#ifdef RETURNED_READ_WRITE_CONTROL
+    // Returning representation bits supplies no writable pointee capability.
+    if (next && bits <= (word)-4096L) ((struct node *)next)->value = input[4];
+#endif
+    input[2] = next != (void *)0;
+    input[3] = bits & 7;
+    input[4] = bits > (word)-4096L;
+    input[5] = input[2] * 17 + input[3] * 257 + input[4] * 4099;
+#else
     input[2] = v_read_volatile_chain(&head);
     input[3] = v_read_ordered_chain(&head);
     input[4] = head.value;
+#endif
     return 0;
 }

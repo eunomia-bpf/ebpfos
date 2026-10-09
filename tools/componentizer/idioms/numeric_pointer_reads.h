@@ -2,12 +2,45 @@
 #pragma once
 #include "numeric_address_uses.h"
 #include "pointer_representation_stores.h"
+#include "readonly_source_types.h"
+#include "llvm/IR/Module.h"
 
 namespace ebpfos {
+// The compiled global ABI returns integral pointer representations as scalar
+// words and retains the logical source prototype for linking. A returned load
+// therefore observes address bits; it supplies no reference or memory authority.
+// Keep annotated or unidentified result contracts outside this analysis.
+inline bool addressRepresentationResult(const llvm::Function &function) {
+  using namespace llvm;
+  auto *result = dyn_cast<PointerType>(function.getReturnType());
+  const auto &layout = function.getParent()->getDataLayout();
+  auto *scope = function.getSubprogram();
+  if (!result || result->getAddressSpace() || layout.isNonIntegralPointerType(result) ||
+      layout.getPointerSizeInBits(0) != 64 || !scope || !scope->getAnnotations().empty()) return false;
+  auto *signature = scope->getType();
+  if (auto *original = function.getMetadata("ebpfos.source.value-abi"))
+    if (original->getNumOperands() == 1)
+      signature = dyn_cast_or_null<DISubroutineType>(original->getOperand(0));
+  if (!signature || !signature->getTypeArray().size()) return false;
+  auto *type = dyn_cast_or_null<DIType>(signature->getTypeArray()[0]);
+  SmallPtrSet<DIType *, 8> seen;
+  while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
+    if (!seen.insert(type).second || !derived->getAnnotations().empty()) return false;
+    unsigned tag = derived->getTag();
+    if (tag != dwarf::DW_TAG_typedef && tag != dwarf::DW_TAG_const_type &&
+        tag != dwarf::DW_TAG_volatile_type && tag != dwarf::DW_TAG_restrict_type) break;
+    type = derived->getBaseType();
+  }
+  auto *pointer = dyn_cast_or_null<DIDerivedType>(type);
+  return pointer && pointer->getTag() == dwarf::DW_TAG_pointer_type &&
+      pointer->getSizeInBits() == 64 && !pointer->getDWARFAddressSpace() &&
+      pointer->getAnnotations().empty() && readonlySourcePointee(pointer->getBaseType());
+}
 // Reading an address representation does not acquire a reference or a pointer
 // capability. Follow comparisons, offsets and explicit integer observations.
 // Complete mutable output slots can observe loaded
-// address representations; no dereference, pointer return or unknown escape.
+// address representations; no dereference or unknown escape. Loaded bits can
+// return through the existing scalar result ABI, with source contracts retained.
 inline bool numericPointerRead(llvm::Value &root) {
   using namespace llvm;
   if (!root.getType()->isPointerTy() || root.getType()->getPointerAddressSpace()) return false;
@@ -18,6 +51,8 @@ inline bool numericPointerRead(llvm::Value &root) {
     if (!seen.insert(value).second) continue;
     for (User *user : value->users()) {
       if (isa<DbgVariableIntrinsic>(user)) continue;
+      if (auto *ret = dyn_cast<ReturnInst>(user); ret && isa<LoadInst>(root) &&
+          ret->getReturnValue() == value && addressRepresentationResult(*ret->getFunction())) continue;
       if (auto *integer = dyn_cast<PtrToIntInst>(user)) {
         if (integer->getPointerOperand() != value || !numericAddressUses(*integer)) return false;
         continue;
