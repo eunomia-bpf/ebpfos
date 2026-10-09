@@ -18,6 +18,24 @@
 #include "finite_effect_loops.h"
 using namespace llvm;
 namespace {
+struct FiniteEffectCleanup : PassInfoMixin<FiniteEffectCleanup> {
+  PreservedAnalyses run(Function &function, FunctionAnalysisManager &analyses) {
+    auto preserved = ebpfos::FiniteEffectLoops().run(function, analyses);
+    if (preserved.areAllPreserved()) return preserved;
+    analyses.invalidate(function, preserved);
+    // Only simplify effects we actually exposed. Running InstCombine on
+    // unrelated functions after late zero-count lowering recreates ctpop
+    // expressions in bitmap-loop exits and loses verifier-visible progress.
+    FunctionPassManager cleanup;
+    cleanup.addPass(SROAPass(SROAOptions::ModifyCFG));
+    cleanup.addPass(EarlyCSEPass());
+    cleanup.addPass(GVNPass());
+    cleanup.addPass(InstCombinePass());
+    cleanup.addPass(SimplifyCFGPass());
+    cleanup.run(function, analyses);
+    return PreservedAnalyses::none();
+  }
+};
 bool addressCondition(Value *value, SmallPtrSetImpl<Value *> &seen) {
   if (value->getType()->isPointerTy()) return true;
   if (!seen.insert(value).second) return false;
@@ -110,12 +128,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
       if (name=="ebpfos-finite-effect-loops") {
         passes.addPass(LoopSimplifyPass());
         passes.addPass(LCSSAPass());
-        passes.addPass(ebpfos::FiniteEffectLoops());
-        passes.addPass(SROAPass(SROAOptions::ModifyCFG));
-        passes.addPass(EarlyCSEPass());
-        passes.addPass(GVNPass());
-        passes.addPass(InstCombinePass());
-        passes.addPass(SimplifyCFGPass());
+        passes.addPass(FiniteEffectCleanup());
         return true;
       }
       if (name!="ebpfos-constant-loop-counts" && name!="ebpfos-exact-loop-counts") return false;

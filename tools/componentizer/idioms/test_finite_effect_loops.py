@@ -26,6 +26,25 @@ class FiniteEffects(unittest.TestCase):
             self.assertIn('finite_effect_loop atomic trips=5', transformed.stderr)
             for name in ('unknown', 'early', 'large'):
                 self.assertNotIn('finite_effect_loop '+name, transformed.stderr)
+            # Late zero-count lowering has already chosen a verifier-visible
+            # bitmap scan. Do not run another optimizer on an unrelated body.
+            (work/'untouched.ll').write_text('''define i64 @scan(i64 %x) {
+entry:
+  %part = and i64 %x, 15
+  %empty = icmp eq i64 %part, 0
+  %shifted = lshr i64 %x, 4
+  %word = select i1 %empty, i64 %shifted, i64 %x
+  %base = select i1 %empty, i64 4, i64 0
+  %low = and i64 %word, 1
+  %n = add i64 %base, %low
+  %identity = add i64 %n, 0
+  ret i64 %identity
+}
+''')
+            subprocess.run(['opt-18', '-load-pass-plugin='+str(work/'pass.so'),
+                '-passes=function(ebpfos-finite-effect-loops),verify', work/'untouched.ll',
+                '-o', work/'untouched.bc'], check=True)
+            subprocess.run(['llvm-diff-18', work/'untouched.ll', work/'untouched.bc'], check=True)
             libraries = []
             for name in ('original', 'lowered'):
                 subprocess.run(['clang-18', '-shared', '-fPIC', '-O0', work/(name+'.bc'),
