@@ -745,14 +745,36 @@ int main(int argc,char **argv) {
           return copy && copy->getSource()==&arg && copy->getDest()!=&arg &&
               isKnownNonZero(&arg,source->getDataLayout(),0,nullptr,copy,&dominators,false);
         });
-    if(nullableBits || optionalSource) {
+    // A closed incoming read/copy graph may also have fixed address views and
+    // opaque pointer-slot loads. NULL is a diagnostic input only when every
+    // such operation is under the original non-null branch.
+    bool optionalReadCopy=false;
+    if(view.writes.empty() && !arg.hasNonNullAttr() && !arg.getDereferenceableBytes() &&
+        ebpfos::incomingAddressCopyArgument(arg)) {
+      SmallVector<Value *,16> pending{&arg};SmallPtrSet<Value *,32> seen;
+      optionalReadCopy=true;
+      while(!pending.empty() && optionalReadCopy) {
+        auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+        for(User *user:value->users()) {
+          if(isa<DbgVariableIntrinsic>(user))continue;
+          if(auto *compare=dyn_cast<ICmpInst>(user);
+              compare && value==&arg && compare->isEquality() &&
+              isa<ConstantPointerNull>(compare->getOperand(compare->getOperand(0)==value ? 1 : 0)))continue;
+          auto *instruction=dyn_cast<Instruction>(user);
+          if(!instruction || !isKnownNonZero(&arg,source->getDataLayout(),0,nullptr,
+                  instruction,&dominators,false)) {optionalReadCopy=false;break;}
+          if(isa<GetElementPtrInst>(user) || isa<BitCastInst>(user))pending.push_back(instruction);
+        }
+      }
+    }
+    if(nullableBits || optionalSource || optionalReadCopy) {
       auto *slot=b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,arg.getArgNo()%5);
       Value *word=b.CreateAlignedLoad(b.getInt64Ty(),slot,Align(8));
-      // Representation-only atomic inputs need both NULL and a private
-      // object in the finite test set, rather than waiting for random u64 zero.
-      if(nullableBits && ebpfos::exchangeAddressArgument(*viewRoot->getArg(arg.getArgNo())))
+      // Optional read/copy and representation-only atomic inputs need both
+      // NULL and a private object, rather than waiting for random u64 zero.
+      if(optionalReadCopy || (nullableBits && ebpfos::exchangeAddressArgument(*viewRoot->getArg(arg.getArgNo()))))
         word=b.CreateAnd(word,b.getInt64(1));
-      if(nullableBits && ebpfos::exchangeAddressArgument(*viewRoot->getArg(arg.getArgNo()))) {
+      if(optionalReadCopy || (nullableBits && ebpfos::exchangeAddressArgument(*viewRoot->getArg(arg.getArgNo())))) {
         // Keep this test-input choice as control flow: BPF's select combine
         // otherwise masks the address, which the stock checker rejects.
         auto *slot=b.CreateAlloca(arg.getType());slot->setAlignment(Align(8));

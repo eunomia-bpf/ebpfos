@@ -331,8 +331,7 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
           (loadedPointerRepresentation(*store->getValueOperand()) ||
            checkedReadAddressRepresentation(*store->getValueOperand()) ||
            argumentPointerRepresentation(*store->getValueOperand()) ||
-           (isa<Argument>(store->getValueOperand()) && incomingAddressCopyArgument(
-               *cast<Argument>(store->getValueOperand()))));
+           incomingAddressCopyValue(*store->getValueOperand()));
       // Compare a complete unowned address slot as integer bits only when
       // every use stays numeric. Reconstructing/dereferencing an address,
       // unknown calls and escapes establish no writer contract. Caller

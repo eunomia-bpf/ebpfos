@@ -2,6 +2,7 @@
 
 | Rule / step | Whole-image output | Newly admitted | Differential test |
 | --- | --- | --- | --- |
+| Closed incoming read graphs may copy fixed in-object address views and full unowned pointer-slot representations; original instructions retained | **155 retained of 157** WK writer failures paired: **152 → 152 compiled / 13 → 14 admitted**, no losses; **304 complete load records** | Tracing core `fgraph_init_ops`: **0 → 1**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged constructor, **4,096 pairs / ten observations across two windows / zero differences**; flags window covers **992 NULL / 1,056 live parents**; exact object canonical stock-admitted; 199-byte output rejected against 200 bytes |
 | Exact small effect loops fully unroll through upstream LLVM; ordinary alias optimization recovers same-record links; complete empty source members occupy no zero-fill bytes | **155 retained of 157** WK writer failures paired: **152 → 152 compiled / 12 → 13 admitted**, no losses; **304 complete load records**. Unrolling alone: **12 → 12** | Allocator core `lruvec_init`: **0 → 1**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged native initializer, **4,096 pairs / 19 observations across four windows / zero differences**; relocated links and both complete poison words; exact object canonical stock-admitted; 135-byte output rejected against 136 bytes |
 | Closed incoming addresses may be saved in full unowned slots when every sibling use is a scalar read, NULL equality or numeric observation; output requires its complete writable source extent | **155 available rows of 157** latest WK writer failures paired: **152 → 152 compiled / 10 → 12 admitted**, no losses; **304 complete load records** | `btf_field_iter_init`, `acpi_tb_init_table_descriptor`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged `btf_field_iter_init`, **4,096 pairs / 16 observed views across four windows plus return / zero differences**; private saved-address identity; exact object canonical stock-admitted; 47-byte output rejected against 48 bytes |
 | Exact user-domain address copies lower to full integer stores and address-word packets; logical tags retained | All **168** WK writer failures paired: **165 → 165 compiled / 21 → 22 admitted**, no losses; **330 complete stock load records** | Core verifier `bpf_vlog_init`: **0 → 1**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged native body, **4,096 pairs / three written fields and return / zero mismatches**; **119 address words, 64 NULL cases**, both return values; exact object canonical stock-admitted; 1,063-byte output rejected against 1,064 bytes |
@@ -687,3 +688,12 @@
   private initialization, not concurrent list use. Two unavailable writer
   units remain uncounted. Active WK predates this rule; full-run acceptance
   awaits its next compiler snapshot.
+
+- Fixed incoming-view raw: `results/u-writer-next7-20261009.tar.gz`; summary:
+  `results/u-writer-next7-20261009/summary.json`. Five closed copies / 19
+  exclusions; final isolated source reproduces execution IR byte for byte.
+  Native LLVM body diff is zero; exact object `57f11e15dfb8…`. Saved views
+  grant no pointee or ownership authority; hash traversal, callback execution
+  and concurrent tracing behavior are untested. Two unavailable writer units
+  remain uncounted. Active WK predates this rule; full-run acceptance awaits
+  its next compiler snapshot.
