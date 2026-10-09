@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "asm_control_effects.h"
 #include "../plan/mc_instruction_stream.h"
 #include "../plan/asm_inline_constraints.h"
 #include "../plan/asm_object_assembler.h"
@@ -54,15 +55,15 @@ struct AssemblyMemoryEffects {
 inline bool assemblyMemoryEffectsEligible(llvm::CallBase &call) {
   using namespace llvm;
   auto *assembly=dyn_cast<InlineAsm>(call.getCalledOperand());
-  if(!assembly || !isa<CallInst>(call) ||
+  if(!assembly || (!isa<CallInst>(call) && !isa<CallBrInst>(call)) ||
      call.getNumOperandBundles() || assembly->canThrow() || assembly->isAlignStack() ||
      assembly->getDialect()!=InlineAsm::AD_ATT ||
      Triple(call.getModule()->getTargetTriple()).getArch()!=Triple::x86_64)return false;
   // Bind explicit memory addresses too. Do not choose the register alternative
   // of a constraint which also permits memory.
   for(auto &constraint:assembly->ParseConstraints()) {
-    if(constraint.isMultipleAlternative ||
-       constraint.Type==InlineAsm::isLabel)return false;
+    if(constraint.isMultipleAlternative)return false;
+    if(constraint.Type==InlineAsm::isLabel)continue; // InlineBindings checks the actual callbr exits.
     if(constraint.Type==InlineAsm::isClobber)continue;
     for(StringRef code:constraint.Codes) {
       unsigned tied;
@@ -77,7 +78,7 @@ inline bool assemblyMemoryEffectsEligible(llvm::CallBase &call) {
   }
   return true;
 }
-inline std::optional<std::string> assemblyMemoryEffectsSource(llvm::CallBase &call) {
+inline std::optional<std::string> assemblyMemoryEffectsSource(llvm::CallBase &call,unsigned *exitLabels=nullptr) {
   using namespace llvm;
   if(!assemblyMemoryEffectsEligible(call))return {};
   auto *assembly=cast<InlineAsm>(call.getCalledOperand());
@@ -85,6 +86,7 @@ inline std::optional<std::string> assemblyMemoryEffectsSource(llvm::CallBase &ca
   std::string expanded;
   if(!bindings.bind(call,*assembly) ||
      !asm_lifter::expand(assembly->getAsmString(),bindings.operands,expanded,true))return {};
+  if(exitLabels)*exitLabels=bindings.labels;
   return expanded;
 }
 inline unsigned assemblyMemoryWidth(llvm::StringRef opcode) {
@@ -208,7 +210,7 @@ inline std::optional<AssemblyMemoryEffects> assemblySymbolPointerRead(
   effects.pointerRead=AssemblyMemoryRead{result->index,{~0U,8,0,true,false,perCpu},symbol};
   return effects;
 }
-inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm::StringRef expanded) {
+inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm::StringRef expanded,unsigned exitLabels=0) {
   using namespace llvm;
   static const bool initialized=[] {
     LLVMInitializeX86TargetInfo();LLVMInitializeX86TargetMC();LLVMInitializeX86AsmParser();
@@ -230,7 +232,11 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
   std::unique_ptr<MCAsmParser> parser(createMCAsmParser(source,context,streamer,*assemblyInfo));
   std::unique_ptr<MCTargetAsmParser> targetParser(target->createMCAsmParser(*subtarget,*parser,*instructions,options));
   parser->setTargetParser(*targetParser);
-  if(parser->Run(false) || !streamer.literalBytes.empty())return {};
+  if(parser->Run(false))return {};
+  bool controlReads=false;
+  if((streamer.unresolved || !streamer.literalBytes.empty()) && assemblyControlReadOnly(expanded,exitLabels,controlReads))
+    return AssemblyMemoryEffects{controlReads,false,{},controlReads,false};
+  if(!streamer.literalBytes.empty())return {};
   // Decode the complete byte stream: prefixes can change the following
   // instruction, so an assembler pseudo-instruction is not an effect proof.
   SmallVector<uint8_t> bytes;
@@ -283,8 +289,7 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
     }
     // These architectural state/order operations have no addressable data
     // access. Keep their source instructions and LLVM ordering attributes.
-    bool stateOnly=opcode=="CLI" || opcode=="STI" || opcode=="STAC" || opcode=="CLAC" ||
-      opcode=="PAUSE" || opcode=="LFENCE" || opcode=="MFENCE" || opcode=="SFENCE";
+    bool stateOnly=assemblyAddresslessState(opcode);
     // A decoded undefined-instruction trap has no addressable memory
     // effect. Preserve the source trap and its control/ordering semantics.
     bool trapOnly=opcode=="TRAP"; // LLVM X86's MC opcode for UD2.
@@ -380,8 +385,8 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
   return effects;
 }
 inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffects(llvm::CallBase &call) {
-  auto source=assemblyMemoryEffectsSource(call);
-  return source?assemblyMemoryEffectsFromSource(*source):std::nullopt;
+  unsigned exitLabels=0;auto source=assemblyMemoryEffectsSource(call,&exitLabels);
+  return source?assemblyMemoryEffectsFromSource(*source,exitLabels):std::nullopt;
 }
 inline llvm::Value *assemblyPointerReadAddress(llvm::CallBase &call,const AssemblyMemoryEffects &effects) {
   using namespace llvm;

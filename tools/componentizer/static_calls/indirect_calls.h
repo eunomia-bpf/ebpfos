@@ -46,7 +46,7 @@ struct IndirectAnalysis {
   // Immediate operands and input ties belong to the call, not InlineAsm's
   // uniqued template. Never reuse another call's expansion or refusal.
   std::map<CallBase *,std::optional<ebpfos::AssemblyMemoryEffects>> assemblyEffects;
-  std::map<std::string,std::optional<ebpfos::AssemblyMemoryEffects>> assemblySources;
+  std::map<std::pair<std::string,unsigned>,std::optional<ebpfos::AssemblyMemoryEffects>> assemblySources;
   unsigned assemblyNoMemory=0,assemblyReadOnly=0,assemblyWrites=0;
   std::map<Function *,std::array<unsigned,3>> assemblyEffectOwners;
   std::map<Function *,std::array<unsigned,2>> assemblyDataOwners;
@@ -205,10 +205,11 @@ struct IndirectAnalysis {
       auto found=assemblyEffects.find(call);
       if(found==assemblyEffects.end()) {
         std::optional<ebpfos::AssemblyMemoryEffects> summary;
-        if(auto source=ebpfos::assemblyMemoryEffectsSource(*call)) {
-          auto encoded=assemblySources.find(*source);
+        unsigned exitLabels=0;
+        if(auto source=ebpfos::assemblyMemoryEffectsSource(*call,&exitLabels)) {
+          auto key=std::make_pair(*source,exitLabels);auto encoded=assemblySources.find(key);
           if(encoded==assemblySources.end())encoded=assemblySources.emplace(
-            *source,ebpfos::assemblyMemoryEffectsFromSource(*source)).first;
+            key,ebpfos::assemblyMemoryEffectsFromSource(*source,exitLabels)).first;
           summary=encoded->second;
         }
         found=assemblyEffects.emplace(call,summary).first;

@@ -705,6 +705,28 @@ int main(int argc,char **argv) {
   }
   auto stateEffect=assemblyEffect("cli; pause; lfence; sti","r,~{memory},~{cc}",recordArray);
   if(stateEffect.reads || stateEffect.writes)return 1;
+  const std::string controlAlternative=
+    "771: jmp 6f\n.skip 3,0x90\n772:\n"
+    ".pushsection .altinstructions,\"aM\",@progbits,14\n"
+    ".long 771b-.\n.long 774f-.\n.long 0\n.byte 772b-771b\n.byte 775f-774f\n.popsection\n"
+    ".pushsection .altinstr_replacement,\"ax\"\n774: jmp ${1:l}\n775:\n.popsection\n"
+    ".pushsection .altinstr_aux,\"ax\"\n6: testb $$1, ${0:c}\njnz ${1:l}\njmp ${1:l}\n.popsection";
+  auto *controlType=FunctionType::get(builder.getVoidTy(),{recordArray->getType()},false);
+  auto *controlFunction=Function::Create(controlType,GlobalValue::InternalLinkage,
+    "alternative_memory_effect_controls",*module);
+  auto *controlEntry=BasicBlock::Create(context,"entry",controlFunction);
+  auto *controlFallthrough=BasicBlock::Create(context,"fallthrough",controlFunction);
+  auto *controlTaken=BasicBlock::Create(context,"taken",controlFunction);
+  IRBuilder<> control(controlEntry);
+  auto *controlCall=control.CreateCallBr(controlType,
+    InlineAsm::get(controlType,controlAlternative,"i,!i,~{memory}",true),controlFallthrough,{controlTaken},{recordArray});
+  control.SetInsertPoint(controlFallthrough);control.CreateRetVoid();
+  control.SetInsertPoint(controlTaken);control.CreateRetVoid();
+  auto controlEffect=spans.callEffects(controlCall);
+  if(!controlEffect.reads || controlEffect.writes || !controlCall->mayWriteToMemory() ||
+     controlCall->getNumIndirectDests()!=1) {
+    errs()<<"source alternatives lost feature reads or retained nonexistent callback writes\n";return 1;
+  }
   auto *flagsSignature=FunctionType::get(builder.getInt64Ty(),false);
   auto saveFlags=[&]() {
     return builder.CreateCall(InlineAsm::get(flagsSignature,"pushfq; popq $0","=r,~{memory}",true));

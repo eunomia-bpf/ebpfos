@@ -51,6 +51,51 @@ int main() {
     assert(!effects(text));
   auto trap=effects("ud2");
   assert(trap && !trap->reads && !trap->writes && !trap->requiresNoRedZone);
+  auto alternative=[](StringRef original,StringRef replacement,unsigned flags=0) {
+    return (Twine("771: ")+original+"\n772:\n.pushsection .altinstructions,\"aM\",@progbits,14\n"
+      ".long 771b - .\n.long 774f - .\n.long "+Twine(flags)+"\n.byte 772b-771b\n.byte 775f-774f\n.popsection\n"
+      ".pushsection .altinstr_replacement,\"ax\"\n774: "+replacement+"\n775:\n.popsection\n").str();
+  };
+  for(StringRef replacement:{"clac","stac","pause","lfence","ud2"}) {
+    auto value=effects(alternative("nop; nop; nop",replacement));
+    assert(value && !value->reads && !value->writes);
+  }
+  auto padded=effects(alternative(".skip 3,0x90","stac",1U<<16));
+  assert(padded && !padded->reads && !padded->writes);
+  auto alternativeRead=effects(alternative("nop; nop; nop","movq (%rbx), %rax"));
+  assert(alternativeRead && alternativeRead->reads && alternativeRead->unknownReads && !alternativeRead->writes);
+  for(StringRef replacement:{"movq %rax, (%rbx)","callq target","jmpq *%rax",
+      ".byte 0x90",".fill 1,1,0","syscall"})assert(!effects(alternative("nop; nop; nop; nop; nop; nop; nop",replacement)));
+  assert(!effects(alternative("movq %rax, (%rbx)","nop")));
+  assert(!effects(alternative(".byte 0x90","stac")));
+  assert(!effects(alternative("nop","lfence"))); // replacement exceeds original span.
+  assert(!effects(alternative("nop; nop; nop","stac",2U<<16))); // direct-call patch flag.
+  assert(!effects(alternative("nop; nop; nop","stac")+".pushsection .extra,\"a\"\n.long 0\n.popsection"));
+  auto annotated=effects(alternative("nop; nop; nop","912: .pushsection .discard.annotate_data,\"M\",@progbits,8\n"
+      ".long 912b - .\n.long 1\n.popsection\nstac"));
+  assert(annotated && !annotated->reads && !annotated->writes);
+  auto branchEffects=[&](StringRef text) {
+    auto *entry=BasicBlock::Create(context,"branch",function);
+    auto *fallthrough=BasicBlock::Create(context,"fallthrough",function);
+    auto *taken=BasicBlock::Create(context,"taken",function);
+    IRBuilder<> branch(entry);auto *assembly=InlineAsm::get(signature,text,"!i,~{memory}",true);
+    auto *call=branch.CreateCallBr(signature,assembly,fallthrough,{taken});
+    return ebpfos::assemblyMemoryEffects(*call);
+  };
+  auto exit=branchEffects("jmp ${0:l}");assert(exit && !exit->reads && !exit->writes);
+  auto alternateExit=branchEffects(alternative("jmp 6f; .skip 3,0x90","jmp ${0:l}")+"6:\n");
+  assert(alternateExit && !alternateExit->reads && !alternateExit->writes);
+  auto fallthroughExit=branchEffects(alternative("jmp 6f","nop")+"6: jmp ${0:l}\n");
+  assert(fallthroughExit && !fallthroughExit->reads && !fallthroughExit->writes);
+  auto auxiliaryExit=branchEffects(alternative("jmp 6f; .skip 3,0x90","nop")+
+    ".pushsection .altinstr_aux,\"ax\"\n6: testb $$1, external_data\njnz ${0:l}\njmp ${0:l}\n.popsection");
+  assert(auxiliaryExit && auxiliaryExit->reads && auxiliaryExit->unknownReads && !auxiliaryExit->writes);
+  assert(!branchEffects(alternative("jmp 6f; .skip 3,0x90","nop")+
+    ".pushsection .altinstr_aux,\"ax\"\n6: movb $$1, external_data\njmp ${0:l}\n.popsection"));
+  for(StringRef text:{"jmp target","jmp __inline_mc_exit_2","jmp __inline_mc_exit_1+1",
+      "jmp *%rax","movq %rax,(%rbx); jmp ${0:l}","callq target; jmp ${0:l}",".byte 0x90; jmp ${0:l}"})
+    assert(!branchEffects(text));
+  assert(!branchEffects(alternative("jmp 771b+1; .skip 3,0x90","jmp ${0:l}")));
   auto stackFence=effects("lock; addl $$0, -4(%rsp)");
   assert(stackFence && stackFence->reads && stackFence->writes && stackFence->requiresNoRedZone &&
     !stackFence->unknownReads && !stackFence->unknownWrites && stackFence->accesses.empty());
