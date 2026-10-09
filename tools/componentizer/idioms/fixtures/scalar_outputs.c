@@ -12,11 +12,27 @@ struct indexed_record { unsigned int values[4]; };
 static struct indexed_record indexed;
 
 #ifdef NATIVE_ATOMIC_OUTPUT_CONTROL
-struct native_atomic_record { unsigned int count; void *reserved; word guard; };
+struct native_atomic_node { word tag; struct native_atomic_node *next; };
+struct native_atomic_record {
+#ifdef NATIVE_ENCLOSING_ATOMIC_OUTPUT_CONTROL
+    word prefix[2];struct native_atomic_node node;
+#endif
+    unsigned int count; void *reserved; word guard;
+};
 static struct native_atomic_record native_atomic;
-__attribute__((noinline)) word v_native_atomic_outputs(struct native_atomic_record *p,
+#ifdef NATIVE_ENCLOSING_ATOMIC_OUTPUT_CONTROL
+typedef struct native_atomic_node native_atomic_input;
+#else
+typedef struct native_atomic_record native_atomic_input;
+#endif
+__attribute__((noinline)) word v_native_atomic_outputs(native_atomic_input *view,
                                                        word add, word unused)
 {
+#ifdef NATIVE_ENCLOSING_ATOMIC_OUTPUT_CONTROL
+    struct native_atomic_record *p=(void *)((char *)view-__builtin_offsetof(struct native_atomic_record,node));
+#else
+    struct native_atomic_record *p=view;
+#endif
     unsigned int old=(unsigned int)add;
     __asm__ volatile("lock xaddl %0,%1" : "+r"(old), "+m"(p->count) : : "memory", "cc");
     unsigned int increment=1,decrement=~0U;
@@ -211,9 +227,21 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     {
     word old=input[1],add=input[2],guard=input[3];
     native_atomic.count=(unsigned int)old;native_atomic.reserved=0;native_atomic.guard=guard;
+#ifdef NATIVE_ENCLOSING_ATOMIC_OUTPUT_CONTROL
+    native_atomic.prefix[0]=input[4];native_atomic.prefix[1]=input[5];
+    native_atomic.node.tag=input[0];native_atomic.node.next=0;
+    word result=v_native_atomic_outputs(&native_atomic.node,add,input[4]);
+#else
     word result=v_native_atomic_outputs(&native_atomic,add,input[4]);
+#endif
+#ifdef NATIVE_ENCLOSING_ATOMIC_OUTPUT_CONTROL
+    input[0]=result;input[1]=native_atomic.count;input[2]=native_atomic.guard;
+    input[3]=native_atomic.prefix[0];input[4]=native_atomic.prefix[1];
+    input[5]=native_atomic.node.tag ^ (native_atomic.node.next!=0) ^ (native_atomic.reserved!=0);
+#else
     input[0]=result;input[1]=native_atomic.count;input[2]=(unsigned int)old;
     input[3]=native_atomic.guard;input[4]=native_atomic.reserved!=0;input[5]=(unsigned int)add;
+#endif
     return 0;
     }
 #endif
