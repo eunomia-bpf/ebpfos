@@ -11,6 +11,26 @@ static word memory[4];
 struct indexed_record { unsigned int values[4]; };
 static struct indexed_record indexed;
 
+#ifdef LOADED_ADDRESS_JOIN_CONTROL
+struct joined_input { const word *first,*second; };
+struct joined_output { word guard; const word *saved; word value; };
+static struct joined_input joined_input;
+static struct { word before;struct joined_output record;word after; } joined_state;
+__attribute__((noinline)) word v_loaded_address_joins(const struct joined_input *source,
+    struct joined_output *output,word n)
+{
+    const word *first=*(const word *const volatile *)&source->first;
+    const word *second=*(const word *const volatile *)&source->second;
+    const word *chosen;
+    if(n&1) { chosen=first;__asm__ volatile("" : : : "memory"); }
+    else { chosen=second;__asm__ volatile("" : : : "memory"); }
+    if(n&2)chosen=0;
+    output->saved=chosen;
+    output->value=(chosen==first ? 1 : 0) | (chosen==second ? 2 : 0) | (chosen==0 ? 4 : 0);
+    return output->value^n;
+}
+#endif
+
 #ifdef CONST_UNION_OUTPUT_CONTROL
 struct const_union_output {
     word guard;
@@ -302,6 +322,21 @@ __attribute__((noinline)) word v_enclosing_record_update(struct member_node *nod
 
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+#ifdef LOADED_ADDRESS_JOIN_CONTROL
+    wide=input[1];update=input[3];
+    joined_input.first=(input[0]&4) ? &wide : 0;
+    joined_input.second=(input[0]&8) ? &update : 0;
+    joined_state.before=input[3];joined_state.after=input[5];
+    joined_state.record.guard=input[4];
+    word result=v_loaded_address_joins(&joined_input,&joined_state.record,input[0]);
+    word identities=(joined_state.record.saved==joined_input.first ? 1 : 0) |
+        (joined_state.record.saved==joined_input.second ? 2 : 0) |
+        (joined_state.record.saved==0 ? 4 : 0);
+    word untouched=(joined_state.before==input[3]) && (joined_state.after==input[5]) &&
+        (joined_state.record.guard==input[4]);
+    input[2]=result;input[3]=joined_state.record.value;input[4]=identities;input[5]=untouched;
+    return 0;
+#endif
 #ifdef CONST_UNION_OUTPUT_CONTROL
     const_union_state.before=input[3];
     const_union_state.after=input[5];

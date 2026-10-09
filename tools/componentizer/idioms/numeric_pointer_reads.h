@@ -68,6 +68,14 @@ inline bool numericPointerRead(llvm::Value &root) {
         if(gep->getPointerOperand()!=value || gep->getPointerAddressSpace())return false;
         pending.push_back(gep);continue;
       }
+      // A pointer choice keeps representation bits. Close every outgoing
+      // use of the joined value; a dereference or escape in any arm still
+      // refuses this numeric view. Store proofs separately check all origins.
+      if (isa<PHINode>(user) || isa<SelectInst>(user)) {
+        auto *choice=cast<Instruction>(user);
+        if(!choice->getType()->isPointerTy() || choice->getType()->getPointerAddressSpace())return false;
+        pending.push_back(choice);continue;
+      }
       if (auto *cast = dyn_cast<BitCastInst>(user)) {
         if (!cast->getType()->isPointerTy() || cast->getType()->getPointerAddressSpace()) return false;
         pending.push_back(cast);
@@ -94,6 +102,17 @@ inline bool loadedPointerRepresentation(llvm::Value &root) {
       loaded=true;continue;
     }
     if(isa<ConstantPointerNull>(value))continue;
+    // Every arm must be a closed loaded representation or NULL. Loops may
+    // revisit a joined value, but at least one real load remains required;
+    // incoming capabilities and fabricated addresses cannot become a copied
+    // load by meeting another arm here.
+    if(auto *join=dyn_cast<PHINode>(value)) {
+      for(Value *incoming:join->incoming_values())pending.push_back(incoming);
+      continue;
+    }
+    if(auto *choice=dyn_cast<SelectInst>(value)) {
+      pending.push_back(choice->getTrueValue());pending.push_back(choice->getFalseValue());continue;
+    }
     if(auto *gep=dyn_cast<GetElementPtrInst>(value)) {
       pending.push_back(gep->getPointerOperand());continue;
     }

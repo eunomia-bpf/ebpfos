@@ -20,6 +20,27 @@ struct fraction { union { char *begin; double number; } value; };
 struct numeric_only { union { word bits; unsigned halves[2]; } value; };
 union overlap { char *begin; word integer; };
 char *saved;
+void selected_bits(const struct source *s,struct report *d,word n) {
+    char *a=*(char *const volatile *)&s[0].begin,*b=*(char *const volatile *)&s[1].begin;
+    d->value.begin=(n&1) ? a : b;
+}
+void null_selected(const struct source *s,struct report *d,word n) { d->value.begin=n ? s->begin : 0; }
+void joined_bits(const struct source *s,struct report *d,word n) {
+    char *p; if(n&1) { p=s[0].begin;__asm__ volatile("" : : : "memory"); }
+    else { p=s[1].begin;__asm__ volatile("" : : : "memory"); }
+    d->value.begin=p;
+}
+void loop_joined(const struct source *s,struct report *d,word n) {
+    char *p=s->begin;
+    for(word i=0;i<(n&3);++i)if(i&1)p=*(char *const volatile *)&s[1].begin;
+    d->value.begin=p;
+}
+void mixed_incoming(const struct source *s,struct report *d,word n,char *p) { d->value.begin=n ? s->begin : p; }
+void mixed_literal(const struct source *s,struct report *d,word n) { d->value.begin=n ? s->begin : (char *)3; }
+void selected_owned(const struct source *s,struct owned *d,word n) { d->value.begin=n ? s[0].begin : s[1].begin; }
+void selected_write(const struct source *s,struct report *d,word n) { char *p=n ? s[0].begin : s[1].begin;d->value.begin=p;*p=1; }
+void selected_escaped(const struct source *s,struct report *d,word n) { char *p=n ? s[0].begin : s[1].begin;d->value.begin=p;saved=p; }
+
 extern void consume(char *);
 void copy_bits(const struct source *s,struct report *d) { d->value.begin=s->begin; }
 void volatile_bits(const volatile struct source *s,volatile struct report *d) { d->value.begin=s->begin; }
@@ -71,8 +92,8 @@ def main():
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
     # Closed reads and returned representation bits are supported by the
     # existing saved-cursor ABI; they grant no authority through the output.
-    accepted=('copy_bits','volatile_bits','incoming','nested_bits','incoming_followed','followed_bits','returned_bits')
-    excluded=('incoming_owned','incoming_type_owned','type_owned_bits','incoming_returned','incoming_escaped','incoming_unknown','owned_bits','outside_owned_bits','rcu_bits','rcu_null','frozen_bits','float_bits','undeclared_pointer','const_record','union_bits','partial_bits','optional_bits','dereferenced_write','escaped_bits','unknown_bits')
+    accepted=('copy_bits','volatile_bits','incoming','nested_bits','incoming_followed','followed_bits','returned_bits','selected_bits','null_selected','joined_bits','loop_joined')
+    excluded=('incoming_owned','incoming_type_owned','type_owned_bits','incoming_returned','incoming_escaped','incoming_unknown','owned_bits','outside_owned_bits','rcu_bits','rcu_null','frozen_bits','float_bits','undeclared_pointer','const_record','union_bits','partial_bits','optional_bits','dereferenced_write','escaped_bits','unknown_bits','mixed_incoming','mixed_literal','selected_owned','selected_write','selected_escaped')
     for name in accepted:assert (functions[name],'arg:nonnull',1) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',1) not in tags,name
     ir=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-'])
@@ -84,6 +105,7 @@ def main():
     # Atomic pointer copies keep their original operations and do not gain
     # ordinary byte-memory writer requirements. LLVM-only: codegen is separate.
     (a.out/'atomic.c').write_text(SOURCE+r'''
+void selected_atomic(const struct source *s,struct report *d,word n) { d->value.begin=n ? __atomic_load_n(&s[0].begin,__ATOMIC_RELAXED) : s[1].begin; }
 void atomic_source(const struct source *s,struct report *d) { d->value.begin=__atomic_load_n(&s->begin,__ATOMIC_RELAXED); }
 void atomic_dest(const struct source *s,struct owned *d) { __atomic_store_n(&d->value.begin,s->begin,__ATOMIC_RELAXED); }
 ''')
@@ -93,13 +115,13 @@ void atomic_dest(const struct source *s,struct owned *d) { __atomic_store_n(&d->
     atom=run('atomic-ir',['llvm-dis-18',a.out/'atomic-typed.bc','-o','-'])
     original_atom=run('atomic-original-ir',['llvm-dis-18',a.out/'atomic.bc','-o','-'])
     operations=[line.strip().split(', !')[0] for line in original_atom.splitlines() if ' atomic ' in line]
-    assert len(operations)==2
+    assert len(operations)==3
     assert operations==[line.strip().split(', !')[0] for line in atom.splitlines() if ' atomic ' in line]
     # The required ABI is retained as a custom descriptor before read lowering.
-    for name in ('atomic_source','atomic_dest'):
+    for name in ('atomic_source','atomic_dest','selected_atomic'):
         line=next(line for line in atom.splitlines() if line.startswith('define ') and '@'+name+'(' in line)
         assert 'ebpfos.record.writer.extent' not in line,line
-    summary=dict(output_contracts=len(accepted),excluded_output_views=len(excluded),excluded_atomic_copies=2,
+    summary=dict(output_contracts=len(accepted),excluded_output_views=len(excluded),excluded_atomic_copies=3,
                  volatile_operations_retained=True,idempotent=True,llvm_nonnull_added=False,
                  stock_admission_claim=False,kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
