@@ -12,8 +12,8 @@ static struct {unsigned long before;unsigned words32[2];unsigned long middle,wor
  unsigned char *byte=(unsigned char *)(pointer)+offset; \
  _Bool sign_or,zero_and,sign_xor; \
  asm volatile("lock orb %b2,%1" : "=@ccs"(sign_or),"+m"(*byte) : constraint((unsigned long)mask) : "memory"); \
- asm volatile("lock andb %b2,%0" : "+m"(*byte),"=@ccz"(zero_and) : constraint((unsigned long)keep) : "memory"); \
- asm volatile("lock; xorb %b2,%1" : "=@ccs"(sign_xor),"+m"(*byte) : constraint((unsigned long)flip) : "memory"); \
+ asm volatile("lock andb %b2,%0" : "+m"(*byte),"=@ccz"(zero_and) : constraint((unsigned long)keep)); \
+ asm volatile("lock; xorb %b2,%1" : "=@ccs"(sign_xor),"+m"(*byte) : constraint((unsigned long)flip)); \
  flags=sign_or|((unsigned)zero_and<<1)|((unsigned)sign_xor<<2); \
 } while(0)
 #define LOW_BYTES(pointer,constraint) \

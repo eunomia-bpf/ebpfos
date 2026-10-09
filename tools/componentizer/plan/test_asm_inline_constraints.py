@@ -507,7 +507,6 @@ ret void
             retained,_=self.lower(baseline.replace(baseline.splitlines()[0],replacement))
             self.assertIn('lock orb',retained)
         for replacement in (baseline.replace('lock orb','orb'),
-                            baseline.replace('lock orb','lock xorb').replace('~{memory},',''),
                             baseline.replace('lock orb $1,$0','lock orb $1,$0; incb $0')):
             retained,_=self.lower(replacement)
             self.assertIn('asm sideeffect',retained)
@@ -753,7 +752,6 @@ ret i8 %flag
                         self.assertEqual(words[1],limit)
         for control in (body.replace('align 8','align 1'),
                         body.replace('load volatile i64,ptr %p','load volatile i64,ptr null'),
-                        body.replace('~{memory},',''),
                         body.replace('lock; ',''),
                         body.replace('{@cce}','{@ccp}')):
             retained,_=self.lower(control)
@@ -765,6 +763,33 @@ ret i8 %flag
         lifted,_=self.lower(global_body)
         self.assertNotIn('lock;',lifted)
         self.assertIn('atomicrmw volatile xor',lifted)
+
+    def test_locked_bytes_bind_precise_memory_operands_without_a_clobber(self):
+        for operation in ('and','or','xor'):
+            for flag in ('', ',={@ccs}', ',={@ccz}'):
+                result='i8' if flag else 'void'
+                output='%flag=' if flag else ''
+                operand=2 if flag else 1
+                body=f'''define {result} @update(ptr %p,i8 %mask) {{
+%before=load volatile i64,ptr %p,align 8
+%byte=getelementptr inbounds i8,ptr %p,i64 6
+{output}call {result} asm sideeffect "lock; {operation}b ${operand},$0", "=*m{flag},iq,*m,~{{flags}}"(ptr elementtype(i8) %byte,i8 %mask,ptr elementtype(i8) %byte)
+ret {result}{' %flag' if flag else ''}
+}}'''
+                lifted,_=self.lower(body)
+                self.assertNotIn('lock;',lifted)
+                self.assertIn('atomicrmw volatile '+operation,lifted)
+                self.assertIn('seq_cst, align 4',lifted)
+                self.assertNotIn('asm sideeffect "", "~{memory}"',lifted)
+                clobbered,_=self.lower(body.replace('~{flags}','~{memory},~{flags}'))
+                self.assertEqual(clobbered.count('asm sideeffect "", "~{memory}"'),2)
+                for control in (body.replace('%before=load volatile i64,ptr %p,align 8',''),
+                                body.replace('align 8','align 1'),
+                                body.replace('i64 6','i64 8'),
+                                body.replace('lock; ','')):
+                    retained,_=self.lower(control)
+                    self.assertIn('asm sideeffect',retained)
+                    self.assertNotIn('atomicrmw',retained)
 
     def test_indexed_gs_loads_keep_the_original_bounded_address(self):
         for bits,suffix in ((32,'l'),(64,'q')):

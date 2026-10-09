@@ -127,7 +127,7 @@ inline bool liftNarrowLockedBits(CallBase *call,InlineAsm *assembly) {
     } else return false;
     bound.push_back(std::move(operand));
   }
-  if (!output || !memory || !duplicate || !mask || !clobber ||
+  if (!output || !memory || !duplicate || !mask ||
       (signFlag || zeroFlag)!=call->getType()->isIntegerTy(8) || argument!=call->arg_size() ||
       memory->stripPointerCasts()!=duplicate->stripPointerCasts()) return false;
   std::string text;if (!expand(assembly->getAsmString(),bound,text,true)) return false;
@@ -170,9 +170,12 @@ inline bool liftNarrowLockedBits(CallBase *call,InlineAsm *assembly) {
   if (operation==AtomicRMWInst::And) wide=builder.CreateOr(wide,builder.getInt32(~(0xffU<<shift)));
   Value *address=builder.CreateGEP(builder.getInt8Ty(),word->base,builder.getInt64(word->offset));
   auto *barrier=InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true);
-  builder.CreateCall(barrier);
+  // LOCK supplies full machine ordering independently of a compiler memory
+  // clobber. Preserve that clobber when present; the source may instead name
+  // just its read/write byte (as Linux's constant-bit clear/change forms do).
+  if (clobber) builder.CreateCall(barrier);
   Value *updated=x86_effects::emitLockedArithmetic(builder,operation,address,wide,Align(4)).newValue;
-  builder.CreateCall(barrier);
+  if (clobber) builder.CreateCall(barrier);
   if (signFlag || zeroFlag) {
     // SF/ZF belong to the byte instruction, not its containing atomic word.
     Value *result=builder.CreateTrunc(builder.CreateLShr(updated,shift),builder.getInt8Ty());
