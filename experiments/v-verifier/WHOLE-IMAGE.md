@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Bind known NULL pointer inputs at ordinary direct calls that still exceed four memory registers; compile the real specialized body with its remaining source types | Pending next WK full run. Whole-image preparation creates 33 bodies and passes LLVM verification; these are not admissions. Core `proc_dointvec` and `btf_resolve_size` now emit BPF through WK stages; tracepoint callers still fail the return-address opcode | Existing argument control: 4,096 paired native/eBPF KVM cases, zero differences across six words; conditional volatile writes and aliases covered. Specialized global independently accepted. Old per-function caller fails argument count; dynamic bindings, musttail and source-type mismatches remain protected |
 | Close read-only argument graphs through ordinary callees, including non-first inputs and copies of loaded addresses into complete unowned slots; retain the read profile before extraction | Pending next WK full run. Largest active V compile cluster: 161 argument ABI failures. Preparation describes 14 additional address arguments and passes whole-image LLVM verification; `bpf_get_uprobe_info` emits BPF, while `arch_prepare_bpf_trampoline` still fails an inner callee ABI | Existing argument control: 4,096 paired native/eBPF KVM cases, zero differences across six words; all 16 NULL/link/output-alias combinations covered. Root and reader independently accepted. Previous compiler fails stack arguments; changed writer bodies and mismatched source records remain rejected |
 | Keep caller-owned source return views on the caller debug frame after ordinary inlining | Pending next WK full run. WK `035116` reports 126 carrier failures, including 70 previously compiled functions; whole-image LLVM verification now passes and `console_on_rootfs` emits BPF through WK stages | Existing argument control: 4,096 paired native/eBPF KVM cases, zero differences; 2,048 NULL and 2,048 encoded errors. Named global independently accepted; old pass reproduces the debug-scope error; executable IR unchanged |
 | Recover promoted pointer parameters from exact source field loads at every direct caller; retain the original logical prototype before extraction | Pending next WK full run. Preparation projects 25 pointer values in 15 functions and passes whole-image LLVM verification; these are not admissions. Core `check_reg_type` and `__process_kf_arg_ptr_to_graph_root` now emit BPF through WK's compiler stages | Existing argument control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 NULL/live and direct/record-caller cases each. Promoted function, callers and readers independently accepted. Previous compiler fails stack arguments; incompatible pointer-field targets still fail linking |
@@ -552,3 +553,10 @@ Type-ABI raw: `results/v-type-abi-20261009.tar.gz`
 whole-image LLVM logs, WK rows, coverage/observation JSON, compiler snapshots
 and artefacts). Core execution and both WK admission deltas remain unmeasured;
 initial diagnostics are retained. Canonical IR/BTF/images are referenced only.
+
+NULL-argument raw: `results/v-arg-read-graphs-20261009.tar.gz`
+(`host-final-linked/`, `regression-address/`, `differential-final/`, `baseline/`,
+`core-*/`, `final-core-*/`, whole-image preparation/verification logs, WK rows,
+coverage/observation JSON, compiler snapshots/artefacts and initial diagnostics).
+Core execution and the WK admission delta remain unmeasured. Existing address
+slots are retained; no pointer capability is placed in a scalar slot.

@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Known NULL binding preserves real bodies, source types and other call sites."""
+import argparse
+import csv
+import json
+from pathlib import Path
+import re
+import subprocess
+
+
+def main():
+    parser = argparse.ArgumentParser(__doc__)
+    for name in ('units', 'linker', 'out'):
+        parser.add_argument('--' + name, type=Path, required=True)
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def run(label, argv):
+        argv = list(map(str, argv))
+        p = subprocess.run(argv, capture_output=True, text=True)
+        (args.out / (label + '.log')).write_text(p.stdout + p.stderr)
+        commands.append(dict(label=label, argv=argv, rc=p.returncode))
+        (args.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        p.check_returncode()
+        assert 'ignoring invalid debug info' not in p.stderr, label
+        return p.stdout
+
+    fixture = Path(__file__).parent / 'fixtures/scalar_arg_pointer_tail.c'
+    original = fixture.read_text()
+    clone = '__ebpfos_null_args_eight_optional_outputs_4'
+    summaries = {}
+    for variant in ('null', 'dynamic', 'missing-debug'):
+        source = args.out / (variant + '.c')
+        source.write_text(original.replace('(volatile word *)0, seed,', 'last, seed,')
+                          if variant == 'dynamic' else original)
+        native = args.out / (variant + '.bc')
+        run(variant + '-source', ['clang-18', '-O2', '-g' if variant != 'missing-debug' else '-g0',
+                                 '-DNULL_ARGUMENT_CONTROL', '-emit-llvm', '-c', source, '-o', native])
+        prepared = args.out / (variant + '-prepared')
+        run(variant + '-prepare', [args.units.resolve(), '--prepare', '--input', native, '--out', prepared])
+        run(variant + '-verify', ['opt-18', '-passes=verify', prepared / 'linked.bc', '-disable-output'])
+        text = run(variant + '-ir', ['llvm-dis-18', prepared / 'linked.bc', '-o', '-'])
+        assert ('define internal i64 @' + clone in text) == (variant == 'null')
+        summaries[variant] = dict(specialized=variant == 'null')
+        if variant != 'null':
+            continue
+        prototype = next(line for line in text.splitlines() if line.startswith('define') and '@' + clone + '(' in line)
+        assert prototype.count('ptr ') == 4 and 'i1 noundef zeroext' in prototype and 'i16 noundef zeroext' in prototype
+        full = next(line for line in text.splitlines() if line.startswith('define') and '@eight_optional_outputs(' in line)
+        assert full.count('ptr ') == 5
+        call = next(line for line in text.splitlines() if 'call i64 @' + clone + '(' in line)
+        assert call.count('ptr ') == 4 and 'ptr null' not in call
+        nodes = dict(re.findall(r'^!(\d+) = (.*)$', text, re.MULTILINE))
+        scope = re.search(r'!dbg !(\d+)', prototype)[1]
+        assert 'name: "' + clone + '"' in nodes[scope]
+        variables = [value for value in nodes.values() if 'DILocalVariable(' in value and 'scope: !' + scope + ',' in value]
+        optional = next(value for value in variables if 'name: "optional"' in value)
+        assert 'arg:' not in optional
+        for name, index in [('a', 1), ('b', 2), ('c', 3), ('d', 4), ('seed', 5), ('active', 6), ('amount', 7)]:
+            assert any('name: "' + name + '"' in value and 'arg: ' + str(index) + ',' in value for value in variables)
+        again = args.out / 'repeat-prepared'
+        run('repeat-prepare', [args.units.resolve(), '--prepare', '--input', prepared / 'linked.bc', '--out', again])
+        repeated = run('repeat-ir', ['llvm-dis-18', again / 'linked.bc', '-o', '-'])
+        assert text.splitlines()[1:] == repeated.splitlines()[1:]
+        extracted = args.out / 'extracted'
+        run('extract', [args.units.resolve(), '--input', prepared / 'linked.bc', '--out', extracted])
+        rows = list(csv.DictReader((extracted / 'functions-0.tsv').open(), delimiter='\t'))
+        driver = next(row for row in rows if row['function'] == '__v_scalar_driver')
+        imported = run('imported-ir', ['llvm-dis-18', extracted / (driver['id'] + '.bc'), '-o', '-'])
+        assert 'declare' in imported and '@' + clone + '(' in imported
+        assert '!ebpfos.source.value-abi' in imported
+        # The partially bound export must retain the remaining source types
+        # when the caller and body are compiled in different units.
+        body = next(row for row in rows if row['function'] == clone)
+        body_unit = extracted / (body['id'] + '.bc')
+        driver_unit = extracted / (driver['id'] + '.bc')
+        definition = run('definition-ir', ['llvm-dis-18', body_unit, '-o', '-'])
+        attachment = re.search(r'!ebpfos.source.value-abi !(\d+)', definition)[1]
+        md = dict(re.findall(r'^!(\d+) = (.*)$', definition, re.MULTILINE))
+        logical = re.search(r'!\{!(\d+)\}', md[attachment])[1]
+        types = re.search(r'types: !(\d+)', md[logical])[1]
+        entries = re.findall(r'!(\d+)', md[types])
+        entries[1] = '1000003'
+        wrong = args.out / 'wrong-source.ll'
+        wrong.write_text(definition.replace('!ebpfos.source.value-abi !' + attachment,
+                         '!ebpfos.source.value-abi !1000000') + '\n!1000000 = !{!1000001}\n' +
+                         '!1000001 = !DISubroutineType(types: !1000002)\n' +
+                         '!1000002 = !{' + ', '.join('!' + x for x in entries) + '}\n' +
+                         '!1000003 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !1000004, size: 64)\n' +
+                         '!1000004 = !DIBasicType(name: "wrong_storage32", size: 32, encoding: DW_ATE_unsigned)\n')
+        wrong_unit = args.out / 'wrong-source.bc'
+        run('wrong-source-verify', ['opt-18', '-passes=verify', wrong, '-o', wrong_unit])
+        members = args.out / 'members'
+        members.write_text('__v_scalar_driver\n' + clone + '\n')
+        for label, target in [('matching', body_unit), ('wrong', wrong_unit)]:
+            table = args.out / (label + '-units.tsv')
+            table.write_text('function\tunit\n__v_scalar_driver\t' + str(driver_unit.resolve()) +
+                             '\n' + clone + '\t' + str(target.resolve()) + '\n')
+            argv = [str(args.linker.resolve()), '--units', str(table.resolve()),
+                    '--members', str(members.resolve()), '--out', str((args.out / (label + '-linked.bc')).resolve()),
+                    '--graph', str((args.out / (label + '-graph.tsv')).resolve())]
+            result = subprocess.run(argv, capture_output=True, text=True)
+            (args.out / (label + '-link.log')).write_text(result.stdout + result.stderr)
+            commands.append(dict(label=label + '-link', argv=argv, rc=result.returncode))
+            (args.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+            if label == 'wrong':
+                assert result.returncode and 'component unit source type mismatch' in result.stderr
+            else:
+                result.check_returncode()
+        # Keep updateable bindings and musttail interfaces at the full type.
+        base = run('unprepared-ir', ['llvm-dis-18', native, '-o', '-'])
+        base = re.sub(r'^; ModuleID =.*\n', '', base)
+        line = next(x for x in base.splitlines() if 'call i64 @eight_optional_outputs(' in x)
+        bound = args.out / 'binding.ll'
+        bound.write_text(base.replace(line, line + ', !ebpfos.binding !1000000') + '\n!1000000 = !{}\n')
+        tail = args.out / 'musttail.ll'
+        tail.write_text(base + '''
+define i64 @tail_caller(ptr %a, ptr %b, ptr %c, ptr %d, ptr %e, i64 %seed, i1 %active, i16 %amount) {
+ %result = musttail call i64 @eight_optional_outputs(ptr %a, ptr %b, ptr %c, ptr %d, ptr null, i64 %seed, i1 %active, i16 %amount)
+ ret i64 %result
+}
+''')
+        for label, path in [('binding', bound), ('musttail', tail)]:
+            run(label + '-source-verify', ['opt-18', '-passes=verify', path, '-disable-output'])
+            out = args.out / (label + '-prepared')
+            run(label + '-prepare', [args.units.resolve(), '--prepare', '--input', path, '--out', out])
+            run(label + '-verify', ['opt-18', '-passes=verify', out / 'linked.bc', '-disable-output'])
+            result = run(label + '-ir', ['llvm-dis-18', out / 'linked.bc', '-o', '-'])
+            if label == 'binding':
+                assert 'define internal i64 @' + clone not in result
+            else:
+                assert 'musttail call i64 @eight_optional_outputs(' in result
+        # A newly cloned recursive call with the same bound value reuses the
+        # same body. The changed signature must never reach a full-arity call.
+        recursive = args.out / 'recursive.ll'
+        index = base.index('define dso_local i64 @eight_optional_outputs(')
+        insertion = base.index('\n', base.index('{', index)) + 1
+        location = re.search(r'!dbg !(\d+)', base[insertion:])[1]
+        recursive.write_text(base[:insertion] + '  %recursive = call i64 @eight_optional_outputs(ptr %0, ptr %1, ptr %2, ptr %3, ptr null, i64 %5, i1 %6, i16 %7), !dbg !' + location + '\n' + base[insertion:])
+        run('recursive-source-verify', ['opt-18', '-passes=verify', recursive, '-disable-output'])
+        out = args.out / 'recursive-prepared'
+        run('recursive-prepare', [args.units.resolve(), '--prepare', '--input', recursive, '--out', out])
+        run('recursive-verify', ['opt-18', '-passes=verify', out / 'linked.bc', '-disable-output'])
+        result = run('recursive-ir', ['llvm-dis-18', out / 'linked.bc', '-o', '-'])
+        assert result.count('define internal i64 @' + clone + '(') == 1
+        assert 'call i64 @' + clone + '(' in result
+    summary = dict(cases=summaries, idempotent=True, original_interface_preserved=True,
+                   source_parameter_indices_and_types_preserved=True, extracted_contract_retained=True,
+                   linker_refuses_remaining_source_type_mismatch=True,
+                   dynamic_binding_and_musttail_preserved=True, recursive_specialization_reused=True,
+                   stock_admission_claim=False)
+    (args.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    print(json.dumps(summary))
+
+
+if __name__ == '__main__':
+    main()

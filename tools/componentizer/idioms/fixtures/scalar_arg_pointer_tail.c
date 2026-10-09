@@ -81,10 +81,32 @@ __attribute__((noinline)) word nine(word x, int y, word a, unsigned b,
   return seed + x * 3 + (word)y * 5 + a * 7 + (word)b * 11 +
       *p * 13 + (word)c * 17 + (word)d * 19 + *q * 23;
 }
+#ifdef NULL_ARGUMENT_CONTROL
+__attribute__((noinline)) word eight_optional_outputs(volatile word *a,
+    volatile word *b, volatile word *c, volatile word *d, volatile word *optional,
+    word seed, _Bool active, unsigned short amount) {
+  if (optional) *optional += seed * 257;
+  if (active) {
+    *a += seed * 13;
+    *b ^= *a * 17 + amount;
+    *c += *b * 31;
+    *d ^= *c * 47;
+  }
+  return *a * 67 + *b * 127 + *c * 257 + *d * 521 + seed + amount;
+}
+#endif
 struct context { word args[5]; word result; };
 __attribute__((section("syscall"))) int __v_scalar_driver(struct context *ctx) {
   word p = ctx->args[2] ^ ctx->args[4], q = ctx->args[3] + ctx->args[1];
-#ifdef RETURN_VIEW_CONTROL
+#ifdef NULL_ARGUMENT_CONTROL
+  volatile word *words = ctx->args;
+  volatile word *last = &words[4];
+  word seed = words[0];
+  if (seed & 4) last = &words[3];
+  ctx->result = eight_optional_outputs(&words[1], &words[2], &words[3], last,
+      (volatile word *)0, seed, seed & 1, (unsigned short)words[4]);
+  return 0;
+#elif defined(RETURN_VIEW_CONTROL)
   ctx->result = observed_error(ctx->args[0]) * 257 +
       ctx->args[1] * 17 + ctx->args[2] * 31 + ctx->args[3] * 47 + ctx->args[4] * 67;
   return 0;

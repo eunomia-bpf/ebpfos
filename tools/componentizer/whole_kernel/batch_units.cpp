@@ -6,6 +6,7 @@
 #include "../static_calls/binding.h"
 #include "../idioms/percpu_sources.h"
 #include "../idioms/address_value_arguments.h"
+#include "../idioms/constant_pointer_arguments.h"
 #include "../idioms/byval_arguments.h"
 #include "../idioms/writable_scalar_arguments.h"
 #include "../idioms/writable_source_record_arguments.h"
@@ -113,6 +114,9 @@ int main(int argc, char **argv) {
     errs() << "PRIVATE_PARAMETER_PROJECTIONS functions=" << projections << '\n';
     errs() << "BYVAL_SOURCE_PROTOTYPES arguments=" << ebpfos::explicitByvalArguments(*source, true) << '\n';
     unsigned addresses = 0;
+    while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
+    unsigned specializations = ebpfos::specializeNullPointerArguments(*source);
+    errs() << "NULL_ARGUMENT_SPECIALIZATIONS functions=" << specializations << '\n';
     while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
     errs() << "ADDRESS_VALUE_ABI arguments=" << addresses << '\n';
   }
