@@ -207,3 +207,10 @@ over the complete access span. Code uses without an identified native field
 protect the whole ambiguous source address. Bounds, callback overlays and
 declaration dominance remain required; no field, prototype or callee is
 selected from these effect views, and no pointer authority is supplied.
+
+When a write overlaps callbacks, every matching native field retains its
+unknown stored value. The analysis scopes the write only after all storage
+views cover its complete span; full zero clears contribute NULL to all
+covered native callback fields. Private actual inputs, intermediate merges
+and the original per-CPU pointer's views remain constraints. An overrun,
+missing declaration or erased source keeps the write globally unresolved.

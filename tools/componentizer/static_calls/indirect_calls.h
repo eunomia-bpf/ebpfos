@@ -583,6 +583,27 @@ struct IndirectAnalysis {
     return !leaves.empty();
   }
   using SpanVisitor=std::function<bool(unsigned,int64_t,uint64_t)>;
+  bool effectSpanDomains(Value *base,uint64_t bytes,int64_t offset,
+                         Instruction *use,const SpanVisitor &visit,bool &present) {
+    present=false;
+    if(erasedCodeObjects.count(base))return false;
+    auto found=a.effectSourceViews.find(base);
+    if(found==a.effectSourceViews.end())return true;
+    for(auto &view:found->second)if(spanViewApplies(view,use)) {
+      present=true;int64_t delta;
+      if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+         !visit(view.record,delta,bytes))return false;
+    }
+    // Alternative native declarations constrain the write together. Keep
+    // every callback field, and retain additional ordinary storage views;
+    // none of these effect domains selects a pointer type or a callee.
+    if(present)for(auto &view:a.sourceViews[base])if(spanViewApplies(view,use)) {
+      int64_t delta;
+      if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+         !visit(view.record,delta,bytes))return false;
+    }
+    return true;
+  }
   bool argumentSpanDomains(Argument *argument,uint64_t bytes,int64_t offset,
                            Instruction *use,const SpanVisitor &visit) {
     if(spanArguments.size()>=24 || !spanArguments.insert(argument).second)return false;
@@ -592,6 +613,8 @@ struct IndirectAnalysis {
       if(!actual || (!nonCodeSpan(actual,bytes,offset,call) &&
           !visitSpanDomains(actual,bytes,offset,call,visit))){valid=false;break;}
     }
+    bool effectPresent;
+    if(valid)valid=effectSpanDomains(argument,bytes,offset,use,visit,effectPresent);
     // A private parameter's native declaration is another view of its
     // incoming storage, not a replacement for the actual objects' parents.
     unsigned root=a.objectType(argument);auto *native=a.btf.type(a.btf.strip(root));
@@ -625,6 +648,8 @@ struct IndirectAnalysis {
       if(valid)valid=visitSpanInputs(base,leaves,merges,[&](auto *leaf) {
         return visitSpanDomains(leaf,bytes,offset,use,visit);
       },[&](auto *merge) {
+        bool effectPresent;
+        if(!effectSpanDomains(merge,bytes,offset,use,visit,effectPresent))return false;
         for(auto &view:a.sourceViews[merge])if(spanViewApplies(view,use)) {
           int64_t delta;
           if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
@@ -634,20 +659,26 @@ struct IndirectAnalysis {
       });
       spanMerges.erase(base);return valid;
     }
+    bool effectPresent;
+    if(!effectSpanDomains(base,bytes,offset,use,visit,effectPresent))return false;
     if(auto cpu=a.currentCpuSource(base)) {
       if(__builtin_add_overflow(offset,cpu->offset,&offset))return false;
       base=cpu->object;
+      bool cpuEffectPresent;
+      if(!effectSpanDomains(base,bytes,offset,use,visit,cpuEffectPresent))return false;
+      effectPresent |= cpuEffectPresent;
     }
     if(auto *argument=dyn_cast<Argument>(base);argument && a.closedInputs(argument->getParent()))
       return argumentSpanDomains(argument,bytes,offset,use,visit);
     unsigned root=a.objectType(base);auto *native=a.btf.type(a.btf.strip(root));
-    if(erasedCodeObjects.count(base))return false;
     if(!root) {
       // The same complete, dominating native declaration used to classify
       // data spans can retain unknown code writes on an erased address.
       // All applicable views must fit one actual containing source record.
       // This supplies an effect identity, never a pointer type or a target.
-      auto view=enclosingSourceView(base,use);
+      bool ordinaryPresent;
+      auto view=enclosingSourceView(base,use,&ordinaryPresent);
+      if(!ordinaryPresent)return effectPresent;
       int64_t delta;
       return view && !__builtin_sub_overflow(offset,view->second,&delta) &&
         delta>=0 && visit(view->first,delta,bytes);
@@ -834,6 +865,10 @@ struct IndirectAnalysis {
       if(data)data=visitSpanInputs(base,leaves,merges,[&](auto *input) {
         return nonCodeSpan(input,bytes,offset,use);
       },[&](auto *merge) {
+        bool effectPresent;
+        if(!effectSpanDomains(merge,bytes,offset,use,[&](unsigned type,int64_t at,uint64_t width) {
+          return at>=0 && dataSpan(type,at,width);
+        },effectPresent))return false;
         for(auto &view:a.sourceViews[merge])if(spanViewApplies(view,use)) {
           int64_t delta;
           if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||

@@ -1,6 +1,6 @@
 # SC call barriers, ranked against CORE.md
 
-WK 091650 graph and M2's matching CORE membership: **2,081 core image members /
+WK 121314 graph and M2's fixed CORE membership from WK 091650: **2,081 core image members /
 21,462 image roots**. Counts are distinct roots reaching an unresolved owner;
 sets overlap and do not predict admissions. Indirect sites are current C++
 source-field reports; static owners are actual graph edges to open bound entries.
@@ -21,18 +21,19 @@ source-field reports; static owners are actual graph edges to open bound entries
 | `__SCK__apic_call_read` | 1,485 | 14,368 |
 
 Clocksource has five observed targets; writer effects keep the set open.
-APIC read separately blocks **8,681 compiled functions** in WK;
-`ktime_get_with_offset` blocks **8,676**. These two compiler hubs are the
+APIC read separately blocks **8,860 compiled functions** in WK;
+`ktime_get_with_offset` blocks **8,855**. These two compiler hubs are the
 current priority, before further index work. The clock failure is the open
-`clocksource.read` target set, not clock arithmetic. Ambiguous native SSA
-declarations resolve 109 CORE writer sites; known target/prototype/dispatch
-projections are unchanged. Global unknown writes still block these sets.
+`clocksource.read` target set, not clock arithmetic. Scoping writes across
+all matching native fields resolves 12 more CORE sites; nominal targets,
+existing prototypes and dispatches are unchanged. Unknown values remain on
+affected fields. Global unknown writes still block both sets.
 Random-number families are
 left for later: their diagnostic sites have no CORE members.
 
-Raw: `results/sc-register-state-effects-20261009.tar.gz:priority/`:
+Raw: `results/sc-ambiguous-write-domains-20261009.tar.gz:priority/`:
 C++ projections, input evidence, ranked JSON/TSV, frozen graph and report script.
 M2's original SCC tool passes **68,370** independent root membership checks;
 337 static binding owner sets come from actual WK graph edges.
-Inputs: `results/wk-20261009T091650Z/functions.tsv.gz` and
+Inputs: `results/wk-20261009T121314Z/functions.tsv.gz` and
 `results/m2-core-wk-091650-20261009.tar.gz`. No new census or canonical copy.

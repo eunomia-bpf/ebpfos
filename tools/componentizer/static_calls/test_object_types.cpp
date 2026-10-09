@@ -1303,6 +1303,21 @@ int main(int argc,char **argv) {
      !bitEffects.residence(bitCode).first || bitEffects.nonCodeSpan(bitCode,8)) {
     errs()<<"native bitfield current CPU span controls failed\n";return 1;
   }
+  auto *bitWrite=machineReads.CreateStore(builder.getInt16(0),bitCode);
+  json::Object cpuCallbackWrite;
+  if(!bitEffects.scopeUnknownWrite(bitCode,2,bitWrite,cpuCallbackWrite))return 1;
+  auto cpuScopedCount=bitEffects.scopedWrites.size();
+  // Rebasing to the per-CPU template must retain declarations of the
+  // actual CPU pointer as additional storage extents.
+  int shortCpuView=btf__add_struct(bitSource.btf.data,"short_cpu_write_view",8);
+  if(shortCpuView<0 || btf__add_field(bitSource.btf.data,"word",word,0,0)<0)return 2;
+  bitSource.effectSourceViews[bitCpu]={{bitCpu,0,unsigned(shortCpuView),{cast<Instruction>(bitCode)}}};
+  json::Object cpuOverrunWrite;
+  if(bitEffects.scopeUnknownWrite(bitCode,2,bitWrite,cpuOverrunWrite) ||
+     bitEffects.scopedWrites.size()!=cpuScopedCount) {
+    errs()<<"current CPU write dropped the original pointer's storage extent\n";return 1;
+  }
+  bitSource.effectSourceViews.erase(bitCpu);
   // A native parent whose first member is a record shares that member's
   // address. Index the retained source declaration, then check accesses
   // beyond the member, including the parent's callback and final boundary.
@@ -1504,11 +1519,33 @@ int main(int argc,char **argv) {
     errs()<<"ambiguous SSA effect ignored an erased native alternative\n";return 1;
   }
   pointerEffects.erasedCodeFields.clear();
+  std::set<IndirectAnalysis::Field> pointerWritten;
+  if(!pointerEffects.writeSpanFields(pointerCode,2,0,pointerCodeUse,pointerWritten) ||
+     pointerWritten!=std::set<IndirectAnalysis::Field>{{unsigned(firstParent),1},{unsigned(consensusDuplicate),1}}) {
+    errs()<<"ambiguous SSA write did not retain every native callback field\n";return 1;
+  }
+  json::Object pointerWriteRow;
+  if(!pointerEffects.scopeUnknownWrite(pointerCode,2,pointerCodeUse,pointerWriteRow) ||
+     !pointerEffects.info({unsigned(firstParent),1}).unknown.count("unresolved_field_write") ||
+     !pointerEffects.info({unsigned(consensusDuplicate),1}).unknown.count("unresolved_field_write") ||
+     pointerSource.objectType(pointerRoot) || pointerSource.addressField(pointerCode,0,pointerCodeUse).first) {
+    errs()<<"ambiguous SSA write selected a call field or lost an unknown value\n";return 1;
+  }
+  auto scopedPointerWrites=pointerEffects.scopedWrites.size();
+  json::Object earlyWrite,oversizedWrite;
+  if(pointerEffects.scopeUnknownWrite(pointerCode,2,pointerEarly,earlyWrite) ||
+     pointerEffects.scopeUnknownWrite(pointerCode,17,pointerCodeUse,oversizedWrite) ||
+     pointerEffects.scopedWrites.size()!=scopedPointerWrites) {
+    errs()<<"ambiguous SSA write ignored dominance/overrun or published a failed proof\n";return 1;
+  }
   int pointerShort=btf__add_struct(pointerSource.btf.data,"short_ambiguous_pointer_view",16);
   if(pointerShort<0 || btf__add_field(pointerSource.btf.data,"first",word,0,0)<0 ||
      btf__add_field(pointerSource.btf.data,"second",word,64,0)<0)return 2;
   pointerSource.sourceViews[pointerRoot]={{pointerRoot,0,unsigned(pointerShort),{pointerEarly}}};
-  if(pointerEffects.nonCodeSpan(pointerTail,1,0,pointerUse)) {
+  json::Object additionalViewWrite;
+  if(pointerEffects.nonCodeSpan(pointerTail,1,0,pointerUse) ||
+     pointerEffects.scopeUnknownWrite(pointerCode,9,pointerCodeUse,additionalViewWrite) ||
+     pointerEffects.scopedWrites.size()!=scopedPointerWrites) {
     errs()<<"ambiguous SSA effect ignored an additional ordinary view\n";return 1;
   }
   pointerSource.sourceViews.erase(pointerRoot);
@@ -1518,11 +1555,14 @@ int main(int argc,char **argv) {
     {builder.getInt64(0)});
   Analysis erasedPointerSource(*module,consensusPath.c_str(),false);
   IndirectAnalysis erasedPointerEffects(erasedPointerSource);
+  json::Object erasedPointerWrite;
   if(!erasedPointerEffects.erasedCodeObjects.count(pointerRoot) ||
-     erasedPointerEffects.nonCodeSpan(pointerTail,8,0,pointerUse)) {
+     erasedPointerEffects.nonCodeSpan(pointerTail,8,0,pointerUse) ||
+     erasedPointerEffects.scopeUnknownWrite(pointerCode,2,pointerCodeUse,erasedPointerWrite)) {
     errs()<<"ambiguous SSA effect ignored code transport on its source address\n";return 1;
   }
   outs()<<"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass\n";
+  outs()<<"Ambiguous native SSA writes retain unknown values on every callback field without selecting callees: pass\n";
   consensusBuilder.SetInsertPoint(consensusReturn);
   auto *consensusBits=consensusBuilder.CreateLoad(builder.getInt64Ty(),consensusTail);
   auto *consensusCallee=consensusBuilder.CreateIntToPtr(consensusBits,target->getType());
@@ -1599,6 +1639,13 @@ int main(int argc,char **argv) {
   errs()<<"equal_child_nested_view_data="<<nestedData<<" scoped="<<nestedScoped<<"\n";
   if(mergedDeclaredCode || nestedData || !nestedScoped)return 1;
   recovered.sourceViews.erase(equalData);
+  recovered.effectSourceViews[equalData]={{equalData,-8,unsigned(mergeParent),{cast<Instruction>(equalData)}}};
+  json::Object alternativeMergeWrite;
+  if(mergeEffects.nonCodeSpan(nestedSlot,1,0,equalUse) ||
+     !mergeEffects.scopeUnknownWrite(nestedSlot,1,equalUse,alternativeMergeWrite)) {
+    errs()<<"nested SSA write dropped an alternative native effect domain\n";return 1;
+  }
+  recovered.effectSourceViews.erase(equalData);
   // Incoming declarations name actual objects on the selected PHI path.
   // Neither branch's declaration dominates the final write on its own.
   auto *edgeFunction=Function::Create(FunctionType::get(builder.getVoidTy(),
@@ -1736,6 +1783,14 @@ int main(int argc,char **argv) {
   if(privateInputEffects.nonCodeSpan(privateDataSlot,1,0,privateDataWrite) ||
      !privateInputEffects.scopeUnknownWrite(privateDataSlot,1,privateDataWrite,declaredWrite))return 1;
   recovered.sourceViews.erase(privateData->getArg(0));
+  recovered.effectSourceViews[privateData->getArg(0)]={{privateData->getArg(0),-8,
+    unsigned(mergeParent),{cast<Instruction>(privateDataSlot)}}};
+  json::Object alternativeArgumentWrite;
+  if(privateInputEffects.nonCodeSpan(privateDataSlot,1,0,privateDataWrite) ||
+     !privateInputEffects.scopeUnknownWrite(privateDataSlot,1,privateDataWrite,alternativeArgumentWrite)) {
+    errs()<<"private SSA write dropped an alternative native parameter domain\n";return 1;
+  }
+  recovered.effectSourceViews.erase(privateData->getArg(0));
   recovered.indexSourceInputs(inputBuilder.CreateCall(privateOverlay,
     {UndefValue::get(add->getType())}),privateOverlay);
   json::Object unknownInputWrite=recovered.site(privateOverlayWrite);
