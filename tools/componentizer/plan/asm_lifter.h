@@ -12,6 +12,7 @@
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Intrinsics.h"
+#include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Metadata.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/MC/MCAsmInfo.h"
@@ -451,21 +452,37 @@ static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
   Value *base = pointer->stripAndAccumulateConstantOffsets(layout, offset, false);
   DominatorTree dominators(*site->getFunction());
   for (Instruction &instruction : instructions(*site->getFunction())) {
+    if (!dominators.dominates(&instruction, site)) continue;
     Value *access = nullptr;
+    Value *second = nullptr;
     Align alignment(1);
+    Align secondAlignment(1);
     if (auto *load = dyn_cast<LoadInst>(&instruction)) {
       access = load->getPointerOperand(); alignment = load->getAlign();
     } else if (auto *store = dyn_cast<StoreInst>(&instruction)) {
       access = store->getPointerOperand(); alignment = store->getAlign();
+    } else if (auto *atomic = dyn_cast<AtomicRMWInst>(&instruction)) {
+      access = atomic->getPointerOperand(); alignment = atomic->getAlign();
+    } else if (auto *compare = dyn_cast<AtomicCmpXchgInst>(&instruction)) {
+      access = compare->getPointerOperand(); alignment = compare->getAlign();
+    } else if (auto *memory = dyn_cast<MemIntrinsic>(&instruction)) {
+      // An empty copy/fill makes no access and supplies no alignment fact.
+      auto *length = dyn_cast<ConstantInt>(memory->getLength());
+      if (!length || length->isZero()) continue;
+      access = memory->getDest(); alignment = memory->getDestAlign().valueOrOne();
+      if (auto *copy = dyn_cast<MemTransferInst>(memory)) {
+        second = copy->getSource(); secondAlignment = copy->getSourceAlign().valueOrOne();
+      }
     }
-    if (!access || alignment <= known ||
-        access->getType()->getPointerAddressSpace() != addressSpace ||
-        !dominators.dominates(&instruction, site)) continue;
-    APInt accessOffset(width, 0);
-    if (access->stripAndAccumulateConstantOffsets(layout, accessOffset, false) != base)
-      continue;
-    Align proved = commonAlignment(alignment, (offset - accessOffset).getZExtValue());
-    if (proved > known) known = proved;
+    auto observe = [&](Value *address, Align requiredAlignment) {
+      if (!address || requiredAlignment <= known ||
+          address->getType()->getPointerAddressSpace() != addressSpace) return;
+      APInt accessOffset(width, 0);
+      if (address->stripAndAccumulateConstantOffsets(layout, accessOffset, false) != base) return;
+      Align proved = commonAlignment(requiredAlignment, (offset - accessOffset).getZExtValue());
+      if (proved > known) known = proved;
+    };
+    observe(access, alignment); observe(second, secondAlignment);
     if (known.value() >= required) break;
   }
   return known;

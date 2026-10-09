@@ -46,7 +46,9 @@ ret void
         assembly='call void asm sideeffect "lock; incq $0", "=*m,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,ptr elementtype(i64) %p)'
         for prefix in ('%old=load volatile i64,ptr %p,align 8',
                        '%field=getelementptr inbounds i8,ptr %p,i64 16\n%old=load volatile i64,ptr %field,align 8',
-                       'store volatile i64 0,ptr %p,align 8\n%old=add i64 0,0'):
+                       'store volatile i64 0,ptr %p,align 8\n%old=add i64 0,0',
+                       '%old=atomicrmw add ptr %p,i64 0 seq_cst,align 8',
+                       '%pair=cmpxchg ptr %p,i64 0,i64 0 seq_cst seq_cst,align 8\n%old=extractvalue {i64,i1} %pair,0'):
             body=f'define i64 @update(ptr %p) {{\n{prefix}\n{assembly}\nret i64 %old\n}}'
             lifted,_=self.lower(body)
             self.assertNotIn('lock;',lifted)
@@ -56,6 +58,9 @@ ret void
                 f'define i64 @control(ptr %p) {{\n{assembly}\n%old=load volatile i64,ptr %p,align 8\nret i64 %old\n}}',
                 f'define i64 @control(ptr %p,ptr %other) {{\n%old=load volatile i64,ptr %other,align 8\n{assembly}\nret i64 %old\n}}',
                 f'define i64 @control(ptr %p) {{\n%old=load volatile i64,ptr %p,align 1\n{assembly}\nret i64 %old\n}}',
+                f'define i64 @control(ptr %p) {{\n%old=atomicrmw add ptr %p,i64 0 seq_cst,align 1\n{assembly}\nret i64 %old\n}}',
+                f'define i64 @control(ptr %p,ptr %other) {{\n%old=atomicrmw add ptr %other,i64 0 seq_cst,align 8\n{assembly}\nret i64 %old\n}}',
+                f'define i64 @control(ptr %p) {{\n{assembly}\n%old=atomicrmw add ptr %p,i64 0 seq_cst,align 8\nret i64 %old\n}}',
                 f'define i64 @control(ptr %p) {{\n%field=getelementptr inbounds i8,ptr %p,i64 4\n%old=load volatile i64,ptr %field,align 8\n{assembly}\nret i64 %old\n}}',
                 f'define i64 @control(ptr %p,i64 %index) {{\n%field=getelementptr inbounds i8,ptr %p,i64 %index\n%old=load volatile i64,ptr %field,align 8\n{assembly}\nret i64 %old\n}}',
                 f'''define void @control(ptr %p,i1 %condition) {{
@@ -67,7 +72,32 @@ ret void
 }}'''):
             retained,_=self.lower(body)
             self.assertIn('lock;',retained)
-            self.assertNotIn('atomicrmw',retained)
+            self.assertNotIn('atomicrmw volatile',retained)
+
+    def test_locked_alignment_from_nonempty_source_memory_intrinsics(self):
+        assembly='call void asm sideeffect "lock; incq $0", "=*m,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,ptr elementtype(i64) %p)'
+        for operation in ('memcpy','memmove','memset'):
+            declaration=(f'declare void @llvm.{operation}.p0.p0.i64(ptr,ptr,i64,i1 immarg)' if operation!='memset' else
+                         'declare void @llvm.memset.p0.i64(ptr,i8,i64,i1 immarg)')
+            for role in ('destination','source') if operation!='memset' else ('destination',):
+                copy=(f'call void @llvm.{operation}.p0.p0.i64(ptr align 8 '+('%p,ptr %other' if role=='destination' else '%other,ptr align 8 %p')+',i64 64,i1 false)' if operation!='memset' else
+                      'call void @llvm.memset.p0.i64(ptr align 8 %p,i8 0,i64 64,i1 false)')
+                body=f'''{declaration}
+define void @update(ptr %p,ptr %other,i64 %length) {{
+{copy}
+{assembly}
+ret void
+}}'''
+                lifted,_=self.lower(body)
+                self.assertNotIn('lock;',lifted)
+                self.assertIn('atomicrmw volatile add',lifted)
+                for control in (body.replace('i64 64','i64 0'),
+                                body.replace('i64 64','i64 %length'),
+                                body.replace('align 8','align 1'),
+                                body.replace(copy+'\n','').replace(assembly,assembly+'\n'+copy)):
+                    retained,_=self.lower(control)
+                    self.assertIn('lock;',retained)
+                    self.assertNotIn('atomicrmw volatile',retained)
 
     def test_locked_compare_exchange_requires_proved_alignment(self):
         for bits,suffix in ((32,'l'),(64,'q')):

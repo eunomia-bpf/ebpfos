@@ -9,13 +9,17 @@ struct request {unsigned function,seed;};
 struct answer {int result;unsigned untouched;unsigned long values[4];};
 struct answer closure_answer SEC(".bss.answer");
 #if !defined(LOCAL_ARITHMETIC_DRIVER) && !defined(LOCAL_EXCHANGE_DRIVER)
-unsigned long atomic_cells[2] SEC(".bss.atomic_cells");
-/* The selected pointer remains an argument; its earlier source load proves
+struct atomic_record {unsigned long values[8];};
+struct atomic_record atomic_cells[2] SEC(".bss.atomic_cells");
+struct atomic_record atomic_snapshot SEC(".bss.atomic_snapshot");
+/* The selected pointer remains an argument; its earlier source atomic proves
  * alignment locally. No caller alignment annotation is added by the lifter. */
 static __attribute__((noinline)) unsigned long atomic_at_pointer(
-    volatile unsigned long *memory,unsigned long expected,unsigned long value,
+    struct atomic_record *record,unsigned long expected,unsigned long value,
     unsigned mode) {
-  unsigned long before=*memory;
+  atomic_snapshot=*record;
+  volatile unsigned long *memory=&record->values[0];
+  unsigned long before=__atomic_fetch_add(memory,0,__ATOMIC_SEQ_CST);
   if (!mode) {
     unsigned char success;
     asm volatile(LOCK_SITE "cmpxchgq %3,%1"
@@ -93,12 +97,19 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
   if(request->function) {LOCAL_EXCHANGES(unsigned long,"q",local64);}
   else {LOCAL_EXCHANGES(unsigned,"l",local32);}
 #else
-  atomic_cells[0]=initial;atomic_cells[1]=initial;
+  for(unsigned cell=0;cell<2;++cell)for(unsigned word=0;word<8;++word)
+    atomic_cells[cell].values[word]=word?initial^(word*0x9e3779b97f4a7c15UL):initial;
   unsigned selected=seed&1;
   closure_answer.values[3]=atomic_at_pointer(&atomic_cells[selected],
       selected?initial:~initial,value,request->function);
-  closure_answer.values[2]=atomic_cells[selected];
-  closure_answer.untouched=atomic_cells[selected^1]!=initial;
+  closure_answer.values[2]=atomic_cells[selected].values[0];
+  closure_answer.values[3]^=atomic_snapshot.values[seed&7];
+  closure_answer.untouched=atomic_cells[selected^1].values[0]!=initial;
+  for(unsigned word=0;word<8;++word) {
+    unsigned long expected=word?initial^(word*0x9e3779b97f4a7c15UL):initial;
+    closure_answer.untouched|=atomic_snapshot.values[word]!=expected ||
+      (word && atomic_cells[selected].values[word]!=expected) || atomic_cells[selected^1].values[word]!=expected;
+  }
 #endif
   return 0;
 }
