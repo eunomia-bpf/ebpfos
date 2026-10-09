@@ -1547,6 +1547,42 @@ int main(int argc,char **argv) {
   if(edgeEffects.nonCodeSpan(edgePrefix,8,0,edgeWrite))return 1;
   recovered.sourceViews[edgeFunction->getArg(1)]=savedRight;
   errs()<<"phi_edge_span_refusals_and_write_overlays=pass\n";
+  // A PHI input can itself be a select/freeze. Native declarations on
+  // that incoming path still constrain each actual object and intermediate
+  // merge; flattening the DAG loses those callback overlays.
+  IRBuilder<> nestedEdgeBuilder(edgeLeft->getTerminator());
+  auto *edgeFrozen=nestedEdgeBuilder.CreateFreeze(leftInput);
+  auto *edgeSelected=nestedEdgeBuilder.CreateSelect(edgeFunction->getArg(2),edgeFrozen,leftInput);
+  edgePhi->setIncomingValue(0,edgeSelected);
+  bool nestedEdgeData=edgeEffects.nonCodeSpan(edgePrefix,8,0,edgeWrite);
+  recovered.sourceViews[edgeFunction->getArg(1)][0].record=mergeParent;
+  bool nestedEdgeCode=edgeEffects.nonCodeSpan(edgeCode,1,0,edgeWrite);
+  json::Object nestedEdgeRow=recovered.site(edgeWrite);
+  bool nestedEdgeScope=edgeEffects.scopeUnknownWrite(edgeCode,1,edgeWrite,nestedEdgeRow);
+  errs()<<"nested_phi_spans data="<<nestedEdgeData<<" code_data="<<nestedEdgeCode
+    <<" scoped="<<nestedEdgeScope<<"\n";
+  if(!nestedEdgeData || nestedEdgeCode || !nestedEdgeScope)return 1;
+  // An intermediate merge's declaration is an additional storage view,
+  // even if both leaf declarations describe data-only parents.
+  recovered.sourceViews[edgeFunction->getArg(1)][0].record=ordinaryParent;
+  auto *nestedOverlay=cast<Instruction>(nestedEdgeBuilder.CreateConstGEP1_64(builder.getInt8Ty(),edgeFrozen,-8));
+  recovered.sourceViews[edgeFrozen]={{edgeFrozen,-8,unsigned(mergeParent),{nestedOverlay}}};
+  json::Object nestedOverlayRow=recovered.site(edgeWrite);
+  if(edgeEffects.nonCodeSpan(edgeCode,1,0,edgeWrite) ||
+     !edgeEffects.scopeUnknownWrite(edgeCode,1,edgeWrite,nestedOverlayRow))return 1;
+  recovered.sourceViews.erase(edgeFrozen);
+  if(!edgeEffects.nonCodeSpan(edgeCode,1,0,edgeWrite))return 1;
+  recovered.sourceViews[edgeFunction->getArg(1)][0].record=mergeParent;
+  if(edgeEffects.nonCodeSpan(edgePrefix,25,0,edgeWrite))return 1;
+  edgePhi->setIncomingValue(1,ConstantPointerNull::get(cast<PointerType>(add->getType())));
+  json::Object nestedNullRow=recovered.site(edgeWrite);auto nestedScopeCount=edgeEffects.scopedWrites.size();
+  if(edgeEffects.nonCodeSpan(edgePrefix,8,0,edgeWrite) ||
+     edgeEffects.scopeUnknownWrite(edgeCode,1,edgeWrite,nestedNullRow) ||
+     edgeEffects.scopedWrites.size()!=nestedScopeCount)return 1;
+  edgePhi->setIncomingValue(1,rightInput);edgePhi->setIncomingValue(0,leftInput);
+  recovered.sourceViews[edgeFunction->getArg(1)]=savedRight;
+  if(!edgeEffects.spanSourceUses.empty())return 1;
+  errs()<<"nested_phi_intermediate_overlays_refusals=pass\n";
   // A private helper receives the same native child from different parent
   // objects. Its parameter declaration cannot erase a caller's union view.
   auto privateSpan=[&](StringRef name) {

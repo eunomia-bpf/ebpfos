@@ -37,9 +37,8 @@ Graph: `results/wk-20261009T061904Z/functions.tsv.gz`;
 CORE membership: `results/m2-core-wk-061904-20261009.tar.gz`.
 No new census or canonical copy.
 
-Incoming PHI path declarations preserve known call functions, prototypes,
+Nested acyclic merge paths preserve known call functions, prototypes,
 field dispatches and static bindings; this ranking is unchanged.
-The rule resolves 49 CORE writer effects, retaining four newly unassigned
-writes and one callback scope. Global effects still keep the leading bindings
-open. Projection checks:
-`results/sc-guarded-pointer-effects-20261009.tar.gz:priority-projection.json`.
+The rule resolves 13 CORE writer effects without introducing global unknown
+writes. Global effects still keep the leading bindings open. Projection checks:
+`results/sc-merge-flow-effects-20261009.tar.gz:priority-projection.json`.

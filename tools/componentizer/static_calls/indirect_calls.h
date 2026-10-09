@@ -476,22 +476,53 @@ struct IndirectAnalysis {
       return incoming->getFunction()==use->getFunction() && a.viewApplies(view,incoming);
     });
   }
-  template<class Visit> bool visitSpanInputs(Value *base,const std::set<Value *> &leaves,Visit visit) {
-    auto *phi=dyn_cast<PHINode>(base);
-    // The ordinary merge walk owns cycles and nested merge inputs. Add edge
-    // declarations only when every immediate input is an independent leaf.
-    if(phi && llvm::none_of(phi->incoming_values(),[&](auto &input) {
-         return a.mergeValue(input.get()->stripPointerCastsAndAliases());
-       })) {
-      if(spanSourceUses.size()>=24)return false;
-      for(unsigned index=0;index<phi->getNumIncomingValues();++index) {
-        spanSourceUses.push_back(phi->getIncomingBlock(index)->getTerminator());
-        bool valid=visit(phi->getIncomingValue(index));spanSourceUses.pop_back();
-        if(!valid)return false;
-      }
-      return true;
+  bool acyclicSpanInputs(Value *base,std::set<Value *> &active,std::set<Value *> &done,unsigned depth=0) {
+    base=base->stripPointerCastsAndAliases();
+    if(!a.mergeValue(base) || done.count(base))return true;
+    if(depth>24 || done.size()+active.size()>512 || !active.insert(base).second)return false;
+    bool valid=true;
+    if(auto *phi=dyn_cast<PHINode>(base)) {
+      for(auto &input:phi->incoming_values())if(valid)
+        valid=acyclicSpanInputs(input,active,done,depth+1);
+    } else if(auto *select=dyn_cast<SelectInst>(base)) {
+      valid=acyclicSpanInputs(select->getTrueValue(),active,done,depth+1) &&
+        acyclicSpanInputs(select->getFalseValue(),active,done,depth+1);
+    } else if(auto *freeze=dyn_cast<FreezeInst>(base))
+      valid=acyclicSpanInputs(freeze->getOperand(0),active,done,depth+1);
+    active.erase(base);if(valid)done.insert(base);return valid;
+  }
+  template<class Visit,class Merged> bool visitSpanInputs(Value *base,const std::set<Value *> &leaves,
+      const std::set<Value *> &merges,Visit visit,Merged merged) {
+    std::set<Value *> active,done;
+    if(acyclicSpanInputs(base,active,done)) {
+      unsigned visits=0;
+      std::function<bool(Value *,unsigned)> walk=[&](Value *input,unsigned depth) {
+        if(depth>24 || ++visits>512)return false;
+        input=input->stripPointerCastsAndAliases();
+        if(!a.mergeValue(input))return visit(input);
+        bool valid=true;
+        if(auto *phi=dyn_cast<PHINode>(input)) {
+          if(spanSourceUses.size()>=24)return false;
+          for(unsigned index=0;index<phi->getNumIncomingValues();++index) {
+            spanSourceUses.push_back(phi->getIncomingBlock(index)->getTerminator());
+            valid=walk(phi->getIncomingValue(index),depth+1);spanSourceUses.pop_back();
+            if(!valid)break;
+          }
+        } else if(auto *select=dyn_cast<SelectInst>(input)) {
+          valid=walk(select->getTrueValue(),depth+1) && walk(select->getFalseValue(),depth+1);
+        } else if(auto *freeze=dyn_cast<FreezeInst>(input))valid=walk(freeze->getOperand(0),depth+1);
+        // An intermediate merge's declaration is another storage view on
+        // this path. Flattening its inputs would lose callback overlays
+        // declared between that merge and the next PHI edge.
+        return valid && merged(input);
+      };
+      return walk(base,0);
     }
+    // Cycles retain the existing seed/leaf proof. No incoming-edge fact is
+    // inferred for a recursive merge, and changed addresses keep their own
+    // span/extent checks in the caller.
     for(auto *leaf:leaves)if(!visit(leaf))return false;
+    for(auto *merge:merges)if(!merged(merge))return false;
     return true;
   }
   bool spanInputs(Value *base,std::set<Value *> &leaves,std::set<Value *> &merges) {
@@ -554,18 +585,17 @@ struct IndirectAnalysis {
     if(a.mergeValue(base)) {
       if(spanMerges.size()>=24 || !spanMerges.insert(base).second)return false;
       std::set<Value *> leaves,merges;bool valid=spanInputs(base,leaves,merges);
-      if(valid)valid=visitSpanInputs(base,leaves,[&](auto *leaf) {
+      if(valid)valid=visitSpanInputs(base,leaves,merges,[&](auto *leaf) {
         return visitSpanDomains(leaf,bytes,offset,use,visit);
+      },[&](auto *merge) {
+        for(auto &view:a.sourceViews[merge])if(spanViewApplies(view,use)) {
+          int64_t delta;
+          if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+             !visit(view.record,delta,bytes))return false;
+        }
+        return true;
       });
-      spanMerges.erase(base);if(!valid)return false;
-      // A declaration on the merged address is an additional storage view,
-      // not a replacement for either incoming object's callback overlays.
-      for(auto *merge:merges)for(auto &view:a.sourceViews[merge])if(spanViewApplies(view,use)) {
-        int64_t delta;
-        if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
-           !visit(view.record,delta,bytes))return false;
-      }
-      return true;
+      spanMerges.erase(base);return valid;
     }
     if(auto cpu=a.currentCpuSource(base)) {
       if(__builtin_add_overflow(offset,cpu->offset,&offset))return false;
@@ -745,14 +775,16 @@ struct IndirectAnalysis {
       unsigned seed=a.objectType(base);bool seeded=seed && !a.objectAssumptions.count(base);
       if(seeded)a.objectAssumptions[base]=seed;
       std::set<Value *> leaves,merges;bool data=spanInputs(base,leaves,merges);
-      if(data)data=visitSpanInputs(base,leaves,[&](auto *input) {
+      if(data)data=visitSpanInputs(base,leaves,merges,[&](auto *input) {
         return nonCodeSpan(input,bytes,offset,use);
+      },[&](auto *merge) {
+        for(auto &view:a.sourceViews[merge])if(spanViewApplies(view,use)) {
+          int64_t delta;
+          if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+             !dataSpan(view.record,delta,bytes))return false;
+        }
+        return true;
       });
-      for(auto *merge:merges)for(auto &view:a.sourceViews[merge])if(data && spanViewApplies(view,use)) {
-        int64_t delta;
-        data=!__builtin_sub_overflow(offset,view.offset,&delta) && delta>=0 &&
-          dataSpan(view.record,delta,bytes);
-      }
       if(seeded)a.objectAssumptions.erase(base);
       spanMerges.erase(base);return data;
     }

@@ -2,14 +2,14 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Preserve native storage declarations on incoming PHI paths | 0 credited; next WK full run pending | KVM pending |
+| Preserve storage declarations through nested acyclic merge paths | 0 credited; next WK full run pending | KVM pending |
 
-Global unassigned effects: **24,271 → 23,871**. Resolves **404 effects** in
-184 writers, including **49 effects in 18 CORE functions**: scheduling,
-wait queues, locking, allocation and tracepoints. Four previously ignored writes
-regain global unknown effects; one callback write keeps its unknown value
-on its native field. The old compiler missed that overlay in compiler controls.
-Also recovers six complete NULL clears; no target or prototype is guessed.
+Global unassigned effects: **23,871 → 23,744**. Resolves **127 effects** in
+67 writers, including **13 in seven CORE functions**: scheduling, wait queues,
+trees, allocation and ring buffers. No new global unknown effect or withdrawn
+producer. Compiler controls catch callback overlays lost by the old flattening
+walk, including declarations on intermediate merges. Recursive merges retain
+the existing seed/leaf proof; NULL and overrunning spans remain unresolved.
 
 Known functions, prototypes, calls and dispatches survive. No nominal set
 closes: **1,604 fields** open, **36 indirect calls lowered / 3,514 unresolved**,
@@ -18,10 +18,11 @@ closes: **1,604 fields** open, **36 indirect calls lowered / 3,514 unresolved**,
 WK 061904: **2,600 admitted / 2,415 closure-complete**; **2,167 indirect failures**.
 That run and active WK 091650 preparation predate this rule.
 Canonical LLVM verification, both compiler suites and merged build pass.
-No execution claimed. NULL-only narrowing was deferred: one CORE candidate.
+No execution claimed. Integer transport deferred: ten CORE candidates versus
+12 for nested paths in the source-flow diagnostic.
 
-Raw: `results/sc-guarded-pointer-effects-20261009.tar.gz`: `summary.json`,
+Raw: `results/sc-merge-flow-effects-20261009.tar.gz`: `summary.json`,
 `checks.json`, effect/producer deltas, `priority-projection.json`, before/guarded
-reports, frozen sources, compiler controls/logs and `source.diff`.
-Baseline: `sc-bounded-write-effects-20261009.tar.gz`.
+reports, frozen sources, compiler controls/logs, `probe-summary.json` and
+`source.diff`. Baseline: `sc-guarded-pointer-effects-20261009.tar.gz`.
 Canonical inputs stay in place; raw outputs are compressed.

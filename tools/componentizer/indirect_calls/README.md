@@ -25,13 +25,14 @@ write interval. An ambiguous parent or any parent overrun keeps the effect
 global. The actual native callback fields and their copy dependencies retain
 the unknown value; no pointee type, target or generated-code bound is added.
 
-For a PHI with independent immediate inputs, storage spans check each input
-on its own incoming path. A native declaration must dominate that incoming
-edge or the final access; declarations at the final access remain additional
-views. Repeated incoming SSA values still require a proof on each path.
-Every containing extent and callback overlay is preserved. NULL inputs,
-missing views and overruns remain unresolved; other merge cycles keep the
-ordinary conservative walk. These facts identify source effects and add no
+Acyclic PHI/select/freeze input graphs retain each incoming path separately.
+A native declaration must dominate that path's incoming edge or the final
+access. Intermediate merge declarations and final-access declarations remain
+additional storage views; flattening them could lose callback overlays.
+Repeated incoming SSA values still require a proof on each path. Every
+containing extent and callback overlay is preserved. NULL inputs, missing
+views and overruns remain unresolved; recursive merges keep the ordinary
+conservative seed/leaf walk. These facts identify source effects and add no
 pointer type or bound to generated code.
 
 Callback field copies are source-effect dependencies between nominal BTF
