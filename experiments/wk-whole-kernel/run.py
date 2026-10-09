@@ -637,6 +637,10 @@ def run_once(args):
 
 
 def finish_run(args, run, build, prepared, original, inventory, rows, key):
+    # Compilation has joined every worker. Preserve its gzip records in one
+    # bundle now, releasing small-file blocks while load preparation runs.
+    from retention import bundle_raw
+    bundle_raw(run/'compile')
     # A whole-image linker reaches ~1.6 GiB RSS. Compilation and KVM still
     # use every requested core; bound concurrent image parses separately.
     load_jobs = min(args.jobs, args.load_jobs or 8)

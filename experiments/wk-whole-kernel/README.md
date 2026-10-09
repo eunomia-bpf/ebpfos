@@ -161,8 +161,9 @@ objects and intermediate units are deleted. Only the latest two completed full
 raw directories remain; older compressed tables, graph and summary move to
 `results/wk-history/<run>.tar.gz`. Active runs and diagnostic controls are
 excluded from retention.
-Completed `compile`, `rows` and `link` directories become `.zip` bundles of
-their unchanged gzip members to avoid filesystem block overhead. For example,
+The `compile` directory becomes a `.zip` bundle as soon as compilation ends;
+`rows` and `link` are bundled after the full run. Bundles retain unchanged gzip
+members to avoid filesystem block overhead during load preparation. For example,
 `unzip -p results/RUN/compile.zip ID/codegen.gz | gzip -dc` reads a raw diagnostic.
 Reports read either form. Bundles pass CRC validation before directories are
 removed; retention operations are serialized across full runs.
