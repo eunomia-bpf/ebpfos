@@ -48,7 +48,8 @@ static cl::list<std::string> ScalarGlobalInputs("scalar-global-input",cl::ZeroOr
 struct WriterField {int64_t offset;IntegerType *type;std::optional<int64_t> selfTarget=std::nullopt;bool zeroWrite=false;
   std::optional<unsigned> targetArgument=std::nullopt;
   std::optional<ConstantRange> inputRange=std::nullopt;
-  bool pointerBits=false, pointerLeaf=false; uint64_t tagMask=0;};
+  bool pointerBits=false, pointerLeaf=false; uint64_t tagMask=0;
+  bool literalPointerBits=false;};
 // Diagnostic relocation domain for incoming addresses with low tag bits.
 // Private argument objects are aligned to eight bytes. Retain both identity
 // and every tag bit in separate observations; unexpected words stay visible.
@@ -266,17 +267,26 @@ static std::optional<WriterView> writerView(Argument &argument) {
   auto append=[](auto &fields,WriterField field,bool writing=false) {
     for(auto &old:fields)if(old.offset==field.offset && old.type==field.type) {
       old.pointerBits|=field.pointerBits;old.pointerLeaf|=field.pointerLeaf;old.tagMask|=field.tagMask;
+      old.literalPointerBits|=field.literalPointerBits;
       if(field.inputRange) {
         old.inputRange=old.inputRange ? old.inputRange->intersectWith(*field.inputRange) : field.inputRange;
         if(old.inputRange->isEmptySet())return false;
       }
       if(old.selfTarget==field.selfTarget && old.targetArgument==field.targetArgument) {old.zeroWrite&=field.zeroWrite;return true;}
-      // A pointer observation has two possible source values: NULL or the
-      // same fixed within-record target. Reject arbitrary integer stores and
-      // different targets; a boolean identity comparison would hide those.
+      // NULL and the same fixed target use identity observations. Arbitrary
+      // integer stores and different targets need more than a boolean;
+      // complete literal pointer alternatives are handled separately below.
       if(old.selfTarget && !field.selfTarget && (!writing || field.zeroWrite))return true;
       if(field.selfTarget && !old.selfTarget && (!writing || old.zeroWrite)) {
         old.selfTarget=field.selfTarget;old.targetArgument=field.targetArgument;old.zeroWrite=false;old.tagMask=field.tagMask;return true;
+      }
+      // A complete literal pointer store (for example list poison) can share
+      // a slot with its fixed self link. Observe both relocation domain and
+      // all residual bits; never collapse foreign/sentinel bits to a boolean.
+      if(old.selfTarget && !field.selfTarget && field.literalPointerBits)return true;
+      if(field.selfTarget && !old.selfTarget && old.literalPointerBits) {
+        old.selfTarget=field.selfTarget;old.targetArgument=field.targetArgument;
+        old.zeroWrite=false;return true;
       }
       return false;
     }
@@ -503,6 +513,8 @@ static std::optional<WriterView> writerView(Argument &argument) {
       auto *store=dyn_cast<StoreInst>(user);
       auto *constant=store ? dyn_cast<Constant>(store->getValueOperand()) : nullptr;
       field.zeroWrite=write && constant && constant->isNullValue();
+      field.literalPointerBits=store && store->getValueOperand()->getType()->isPointerTy() &&
+          ebpfos::literalPointerStorage(*store->getValueOperand()) && !field.zeroWrite;
       if(!append(view.fields,field) || (write && !append(view.writes,field,true)))return std::nullopt;
     }
   }
@@ -564,7 +576,8 @@ int main(int argc,char **argv) {
   unsigned leafCount=0;
   for(auto &[index,view]:views)for(auto field:view.fields)leafCount+=field.pointerLeaf;
   for(auto &[index,view]:views)
-    for(auto field:view.fields)outputs+=(leafCount && field.pointerBits && !field.selfTarget) || field.tagMask;
+    for(auto field:view.fields)outputs+=(leafCount && field.pointerBits && !field.selfTarget) || field.tagMask ||
+        (field.selfTarget && field.literalPointerBits);
   bool window=ObservationSelector || ObservationStart.getNumOccurrences()!=0;
   if(ObservationSelector && ObservationStart.getNumOccurrences())return 2;
   if(!writes || !outputs || (!window && outputs>5) || ObservationStart>=outputs) {
@@ -605,7 +618,8 @@ int main(int argc,char **argv) {
   auto *request=ArrayType::get(b.getInt64Ty(),6);
   struct Observation {Value *address;IntegerType *type;Value *selfTarget;
     std::optional<unsigned> targetArgument;int64_t targetOffset;
-    bool pointerBits=false,pointerDomain=false;uint64_t tagMask=0;};
+    bool pointerBits=false,pointerDomain=false;uint64_t tagMask=0;
+    bool literalPointerBits=false;};
   SmallVector<Value *,5> args;SmallVector<Observation,5> observations;
   SmallVector<Value *,8> leaves;
   if(leafCount) {
@@ -698,11 +712,14 @@ int main(int argc,char **argv) {
       Observation observation{
         b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)}),field.type,
         field.selfTarget && !field.targetArgument ? b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(*field.selfTarget)}) : nullptr,
-        field.targetArgument,field.selfTarget.value_or(0),field.pointerBits && leafCount && !field.selfTarget,false,field.tagMask};
+        field.targetArgument,field.selfTarget.value_or(0),field.pointerBits && leafCount && !field.selfTarget,false,field.tagMask,
+        field.literalPointerBits && field.selfTarget.has_value()};
       observations.push_back(observation);
       // Separate domain and value observations distinguish a relocated leaf
       // identity from equal numeric bits; no hashing or lossy boolean output.
-      if(observation.pointerBits || observation.tagMask) {observation.pointerDomain=true;observations.push_back(observation);}
+      if(observation.pointerBits || observation.tagMask || observation.literalPointerBits) {
+        observation.pointerDomain=true;observations.push_back(observation);
+      }
     }
     // For a direct, address-only input, exercise NULL and the independently
     // owned source-sized object. Never null a source nonnull/dereferenceable
@@ -756,7 +773,7 @@ int main(int argc,char **argv) {
     if(start+i>=observations.size()) {
       b.CreateAlignedStore(b.getInt64(0),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));continue;
     }
-    auto [address,type,selfTarget,targetArgument,targetOffset,pointerBits,pointerDomain,tagMask]=observations[start+i];
+    auto [address,type,selfTarget,targetArgument,targetOffset,pointerBits,pointerDomain,tagMask,literalPointerBits]=observations[start+i];
     if(targetArgument)selfTarget=b.CreateInBoundsGEP(b.getInt8Ty(),args[*targetArgument],b.getInt64(targetOffset));
     Value *word=selfTarget ? b.CreateICmpEQ(b.CreateAlignedLoad(PointerType::get(context,0),address,Align(1)),selfTarget) :
         b.CreateAlignedLoad(type,address,Align(1));
@@ -786,6 +803,13 @@ int main(int argc,char **argv) {
       auto *known=b.CreateICmpNE(domain,b.getInt64(2));
       // A foreign word is reported in full, never folded to an identity bit.
       word=pointerDomain ? domain : b.CreateSelect(known,b.CreateAnd(bits,b.getInt64(tagMask)),bits);
+    }
+    if(literalPointerBits) {
+      auto *bits=b.CreateAlignedLoad(b.getInt64Ty(),address,Align(8));
+      auto *same=b.CreateICmpEQ(bits,b.CreatePtrToInt(selfTarget,b.getInt64Ty()));
+      auto *domain=b.CreateSelect(b.CreateICmpEQ(bits,b.getInt64(0)),b.getInt64(0),
+          b.CreateSelect(same,b.getInt64(1),b.getInt64(2)));
+      word=pointerDomain ? domain : b.CreateSelect(same,b.getInt64(0),bits);
     }
     b.CreateAlignedStore(b.CreateZExtOrTrunc(word,b.getInt64Ty()),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));
   }

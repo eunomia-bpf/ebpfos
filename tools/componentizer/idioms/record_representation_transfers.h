@@ -90,6 +90,15 @@ inline bool zeroRepresentationSpan(llvm::DIType *source,uint64_t offset,uint64_t
     if(member->isStaticMember())continue;
     uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
     auto *base=mutableStorageType(member->getBaseType());
+    // A complete empty C struct occupies no bytes, including when it is a
+    // trailing member. Do not treat missing layouts, flexible arrays, const
+    // storage or ownership annotations as empty storage.
+    auto *empty=dyn_cast_or_null<DICompositeType>(base);
+    if(!size && start<=bits && !(start%8) && !member->isBitField() &&
+        member->getAnnotations().empty() && empty &&
+        empty->getTag()==dwarf::DW_TAG_structure_type && !empty->isForwardDecl() &&
+        empty->getAnnotations().empty() && !empty->getSizeInBits() &&
+        empty->getElements().empty())continue;
     if(!size || start>bits || size>bits-start)return false;
     if(start>=end || begin>=start+size)continue;
     if(member->isBitField() || !member->getAnnotations().empty() || !base ||

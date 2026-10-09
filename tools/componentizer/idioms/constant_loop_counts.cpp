@@ -8,6 +8,14 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Transforms/Utils/ScalarEvolutionExpander.h"
+#include "llvm/Transforms/Utils/LCSSA.h"
+#include "llvm/Transforms/Utils/LoopSimplify.h"
+#include "llvm/Transforms/Scalar/EarlyCSE.h"
+#include "llvm/Transforms/Scalar/GVN.h"
+#include "llvm/Transforms/Scalar/SROA.h"
+#include "llvm/Transforms/Scalar/SimplifyCFG.h"
+#include "llvm/Transforms/InstCombine/InstCombine.h"
+#include "finite_effect_loops.h"
 using namespace llvm;
 namespace {
 bool addressCondition(Value *value, SmallPtrSetImpl<Value *> &seen) {
@@ -99,6 +107,17 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"constant-loop-counts",LLVM_VERSION_STRING,[](PassBuilder &builder) {
     builder.registerPipelineParsingCallback([](StringRef name,FunctionPassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
+      if (name=="ebpfos-finite-effect-loops") {
+        passes.addPass(LoopSimplifyPass());
+        passes.addPass(LCSSAPass());
+        passes.addPass(ebpfos::FiniteEffectLoops());
+        passes.addPass(SROAPass(SROAOptions::ModifyCFG));
+        passes.addPass(EarlyCSEPass());
+        passes.addPass(GVNPass());
+        passes.addPass(InstCombinePass());
+        passes.addPass(SimplifyCFGPass());
+        return true;
+      }
       if (name!="ebpfos-constant-loop-counts" && name!="ebpfos-exact-loop-counts") return false;
       passes.addPass(ConstantLoopCounts(name=="ebpfos-exact-loop-counts"));return true;
     });
