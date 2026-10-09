@@ -121,6 +121,9 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
       std::string width=std::to_string(bits);
       scalarStore|=opcode=="MOV"+width+"mr" || opcode=="MOV"+width+"mi" ||
           (bits==64 && opcode=="MOV64mi32");
+      for (StringRef operation:{"AND","OR"})
+        for (StringRef form:{"mr","mi","mi8","mi32"})
+          scalarStore|=opcode==operation.str()+width+form.str();
     }
     if (desc.mayLoad() || scalarStore) {
       bool scalar=false;

@@ -56,6 +56,37 @@ class AssemblyFiles(unittest.TestCase):
             self.assertEqual(*map(bytes,arrays))
             self.assertEqual(bytes(arrays[0]),bytes(expected))
 
+    def test_memory_logical_effect_and_flag_contract(self):
+        source=""".text
+.globl memory_logical
+.type memory_logical,@function
+memory_logical:
+ orb $1,(%rdi)
+ andw $-128,(%rdi)
+ orl %esi,(%rdi)
+ andq $0,(%rdi)
+ setz %al
+ movzbl %al,%eax
+ retq
+.size memory_logical,.-memory_logical
+"""
+        (self.work/'logical.S').write_text(source)
+        subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+            self.work/'logical.S','-o',self.work/'fixture.o'],check=True,capture_output=True)
+        recipes=('local_or8','local_and16','local_or32','local_and64')
+        bindings='!ebpfos.koperation.bindings=!{!0,!1,!2,!3}\n'+''.join(
+            f'!{i}=!{{!"{recipe}",i32 {101+i}}}\n' for i,recipe in enumerate(recipes))
+        ir='declare i32 @memory_logical(ptr,i32)\n'+bindings
+        self.assertTrue(self.lift(ir,['memory_logical'])[0]['lifted'])
+        output=subprocess.check_output(['llvm-dis-18',self.work/'lifted.bc','-o','-'],text=True)
+        self.assertNotIn('load volatile',output)
+        self.assertNotIn('freeze',output)
+        # A data-dependent flag cannot be recovered by rereading the memory.
+        (self.work/'logical.S').write_text(source.replace('andq $0','andq $1'))
+        subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+            self.work/'logical.S','-o',self.work/'fixture.o'],check=True,capture_output=True)
+        self.assertIn('flag result requires',self.lift(ir,['memory_logical'],False)[0]['failure'])
+
     def test_shared_exception_recovery_uses_sized_original_code(self):
         source=(HERE/'fixtures/asm_shared_fixup.S').read_text()
         names=['shared_load'+str(bits) for bits in (8,16,32,64)]

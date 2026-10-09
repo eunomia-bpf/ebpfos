@@ -10,6 +10,7 @@ with no gains or losses from the previous overlay. SC owns trampolines.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| MC memory AND/OR8/16/32/64: bind U’s existing unlocked opcode descriptors; preserve the exact byte footprint and only flags determined without rereading shared memory | No new image body compiled in 132 scoped first failures; two compile on matching L1 with both old and new compilers. 126 need narrow LOCK effects; six use U’s GS rules. WK admission delta pending | 1,024 separate native/eBPF KVM pairs, zero differences: all widths, register/immediate masks, overlapping and unaligned storage, constant flags and CF/OF; null and out-of-bounds stock-load controls reject. 18 file-body and three family binding tests pass |
 | MC RDMSR, Linux exception type 11: clear full AX/DX, write `-EIO` to the encoded error register, follow the original recovery CFG; keep success instructions and flags; one opcode descriptor | 0 measured; WK pending. Nine of 13 first failures now compile; four next reach WRMSR. Nine scoped loads stop before own-body verification: eight unresolved `__do_trace_read_msr`, one `acpi_os_read_iomem` | 1,024 separate native/eBPF KVM pairs, zero differences: 768 successful stable-MSR reads, 256 faults; full registers/error and CF/ZF. Host controls cover overlapping registers, handler data, stack/frame registers and absent descriptors |
 
 Matching L1 kernel: `c8e93c942`. WK can select
@@ -26,5 +27,6 @@ needs execution stack/frame or unbound incoming state remains open.
 semantics; `_prb_read_valid` needs U’s GS semantics. No P-owned admission
 regression appears in WK’s last completed run. All-eBPF boot is untested.
 
-Raw overlay, 13 scoped compiler results, nine KVM load records, family
-execution, sources and image identities: `results/p-rdmsr-20261009.tar.gz`.
+Raw overlay, 132 scoped compiler results, two same-image compiler comparisons,
+family KVM runs, host controls and sources: `results/p-memory-logical-20261009.tar.gz`.
+Previous RDMSR evidence: `results/p-rdmsr-20261009.tar.gz`.

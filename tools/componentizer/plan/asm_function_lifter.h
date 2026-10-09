@@ -1285,6 +1285,34 @@ public:
             if (!write(inst.getOperand(0).getReg(),result)) return fail(error);
             done=true;break;
           }
+          for (StringRef operation:{"AND","OR"}) {
+            bool memoryUpdate=opcode==operation.str()+width+"mr" ||
+                opcode==operation.str()+width+"mi" || opcode==operation.str()+width+"mi8" ||
+                opcode==operation.str()+width+"mi32";
+            if (!memoryUpdate) continue;
+            if (inst.getNumOperands()!=6) return fail("unsupported memory logical operands");
+            unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
+                "local_"+operation.lower()+width);
+            if (!descriptor) return fail("memory AND/OR requires its image instruction descriptor");
+            Value *address=memoryAddress(inst,0,bits/8,true);
+            Value *mask=operand(inst.getOperand(5),bits);
+            if (!address || !mask || !mask->getType()->isIntegerTy(bits)) return fail(error);
+            koperation_data::emitKoperation(builder,descriptor,descriptor,
+                {builder.CreateIntToPtr(address,builder.getPtrTy()),
+                 builder.CreateZExtOrTrunc(mask,bits<32?builder.getInt32Ty():builder.getIntNTy(bits))},
+                32,true,bits/8,true);
+            // The existing unlocked descriptor returns no observed word.
+            // Never reread shared memory to reconstruct this instruction's
+            // flags: a remote write may intervene. Keep the missing result
+            // explicit until dead-state pruning. Constant masks can still
+            // determine flags without depending on the missing old word.
+            Value *old=builder.CreateFreeze(PoisonValue::get(builder.getIntNTy(bits)),
+                "unbound.koperation.memoryword");
+            Value *result=operation=="AND"?builder.CreateAnd(old,mask):builder.CreateOr(old,mask);
+            resultFlags(result);flag(0,builder.getFalse());flag(3,builder.getFalse());
+            done=true;break;
+          }
+          if (done) break;
           for (StringRef operation:{"ADD","SUB","AND","OR","XOR","IMUL","SHR","SAR","SHL","CMP","TEST"}) {
             bool shift=operation=="SHR" || operation=="SAR" || operation=="SHL";
             bool compare=operation=="CMP" || operation=="TEST";
@@ -1429,7 +1457,9 @@ public:
     for (auto &word:memoryWords) if (word) loadedWords.insert(word);
     for (auto &block:function) for (auto &inst:block)
       if (isa<FreezeInst>(inst) && !inst.use_empty() && !loadedWords.count(&inst))
-        return fail(inst.getName().starts_with("undefined.flag")?
+        return fail(inst.getName().starts_with("unbound.koperation.memoryword")?
+            "memory AND/OR flag result requires its instruction descriptor contract":
+            inst.getName().starts_with("undefined.flag")?
             "function uses architecturally undefined flags":
             Twine("function reads incoming state not bound by its caller ABI: ")+inst.getName());
     for (auto &direction:returnDirections) {
