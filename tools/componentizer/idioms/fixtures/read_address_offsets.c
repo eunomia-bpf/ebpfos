@@ -2,11 +2,31 @@
 // Generic address-offset/encoded-word control; source-owned storage in both VMs.
 typedef unsigned long word;
 struct view { const void *base; };
-struct encoded { word bits; };
+struct encoded { word bits; word restore; };
 static word data[8];
 static struct view middle, first;
 static struct view tagged;
 static struct encoded masked, tail;
+#ifdef MASKED_ADDRESS_CONTROL
+static struct encoded split, keyed;
+#define ADDRESS_MASK 0x000ffffffffffff8UL
+__attribute__((noinline)) word v_read_address_word(const struct view *p)
+{
+    return (word)p->base;
+}
+__attribute__((noinline)) word v_read_split(const struct encoded *p)
+{
+    word bits=*(const volatile word *)&p->bits;
+    if (!bits) return 9;
+    word address=(bits & ADDRESS_MASK) | p->restore;
+    return *(const volatile word *)address;
+}
+__attribute__((noinline)) word v_read_keyed(const struct encoded *p)
+{
+    word bits=*(const volatile word *)&p->bits;
+    return *(const word *)(bits ^ p->restore);
+}
+#endif
 static volatile word stride;
 
 __attribute__((noinline)) word v_read_add(const struct view *p, word bytes)
@@ -60,6 +80,21 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
 {
     for(word i=0;i<8;++i)data[i]=input[1] + i*input[2] + (i^5)*input[3];
     middle.base=&data[4];first.base=&data[0];stride=sizeof(word);
+#ifdef MASKED_ADDRESS_CONTROL
+    middle.base=&data[input[0]&7];
+    word address=v_read_address_word(&middle);
+    // Separate VMs have different addresses. Restore their own original high
+    // bits after decoding identical tag/payload inputs; observe loaded values.
+    split.bits=(address & ADDRESS_MASK) | (input[0]&7) | ((input[2]&0xfff)<<52);
+    split.restore=address & ~ADDRESS_MASK;
+    if(input[0]&8) split.bits=0;
+    keyed.bits=address ^ input[1];keyed.restore=input[1];
+    input[2]=v_read_split(&split);
+    input[3]=v_read_keyed(&keyed);
+    input[4]=data[(input[0]&7)^3];
+    input[5]=input[2]*17 + input[3]*257 + input[4]*4099;
+    return 0;
+#endif
     // Aligned source storage makes these bounded offsets the same tag bytes.
     word bits=(input[0]&16 ? 0 : (word)&data[2]) + (input[0]&7);
     tagged.base=(const void *)bits;masked.bits=bits;

@@ -18,6 +18,14 @@ word read_write(struct record *p,word n) { p->value+=n;return p->link->value^p->
 word guarded(struct record *p,word n) { word v=p->link ? p->link->value : 0;if(n&1)p->value=v;return p->value; }
 word nested(struct record *p) { p->value=3;return p->link->next->value; }
 word roundtrip(struct record *p) { p->value=7;return *(word *)((word)p->link+8); }
+word split_bits(struct record *p,word high) { p->value=7;return *(word *)(((word)p->link&0x000ffffffffffff8UL)|high); }
+word keyed_bits(struct record *p,word key) { p->value=7;return *(const volatile word *)((word)p->link^key); }
+word dynamic_mask(struct record *p,word mask) { p->value=7;return *(word *)((word)p->link&mask); }
+word split_write(struct record *p,word high) { p->value=7;return ++*(word *)(((word)p->link&0x000ffffffffffff8UL)|high); }
+word keyed_atomic(struct record *p,word key) { p->value=7;return __atomic_fetch_add((word *)((word)p->link^key),1,__ATOMIC_RELAXED); }
+word keyed_unknown(struct record *p,word key) { p->value=7;return unknown((struct child *)((word)p->link^key)); }
+word narrow_address(struct record *p,word high,unsigned delta) { p->value=7;unsigned bits=(unsigned)(word)p->link+delta;return *(word *)((word)bits|high); }
+
 word volatile_slot(volatile struct record *p) { p->value=9;return p->link->value; }
 word pointee_write(struct record *p) { p->value=1;return ++p->link->value; }
 word pointee_atomic(struct record *p) { p->value=1;return __atomic_fetch_add(&p->link->value,1,__ATOMIC_RELAXED); }
@@ -46,7 +54,7 @@ def main():
   run(after,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/(before+'.bc'),'-o',a.out/(after+'.bc')],env)
   run(after+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(after+'.bc'),'-o',a.out/(after+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12};tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
- accepted=('read_write','guarded','nested','roundtrip','volatile_slot','overlay','returned','returned_nested','returned_join');excluded=('pointee_write','pointee_atomic','escaped','unknown_call','optional','owned','frozen','tagged_result','type_owned_result')
+ accepted=('read_write','guarded','nested','roundtrip','volatile_slot','overlay','returned','returned_nested','returned_join','split_bits','keyed_bits','dynamic_mask');excluded=('pointee_write','pointee_atomic','escaped','unknown_call','optional','owned','frozen','tagged_result','type_owned_result','split_write','keyed_atomic','keyed_unknown','narrow_address')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  ir=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-']);original=run('source-ir',['llvm-dis-18',a.out/'source.bc','-o','-'])
@@ -67,6 +75,21 @@ def main():
   left=[re.sub(r' #\d+', '', l.strip().split(', !')[0]) for l in body(original,name).splitlines() if not 'llvm.dbg.' in l and l.strip()]
   right=[re.sub(r' #\d+', '', l.strip().split(', !')[0]) for l in body(ir,name).splitlines() if not 'llvm.dbg.' in l and l.strip()]
   assert left==right,name
- summary=dict(writer_contracts=len(accepted),excluded_views=len(excluded),all_selected_pointer_reads_outlined=True,volatile_preserved=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False,kvm_execution_claim=False)
+ # LLVM 18 BPF cannot select atomic loads. Check the atomic-read exclusion
+ # and retained ordering in LLVM; code generation above covers the other cases.
+ (a.out/'atomic.c').write_text(SOURCE+r'word keyed_atomic_read(struct record *p,word key) { p->value=7;return __atomic_load_n((word *)((word)p->link^key),__ATOMIC_RELAXED); }')
+ run('atomic-source',[*common,'-emit-llvm','-c',a.out/'atomic.c','-o',a.out/'atomic.bc'])
+ run('atomic-types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'atomic.bc','-o',a.out/'atomic-typed.bc'],env)
+ atom=run('atomic-ir',['llvm-dis-18',a.out/'atomic-typed.bc','-o','-'])
+ original_atom=run('atomic-original-ir',['llvm-dis-18',a.out/'atomic.bc','-o','-'])
+ assert '__ebpfos_read_' not in body(atom,'keyed_atomic_read')
+ assert 'load atomic' in body(atom,'keyed_atomic_read') and 'monotonic' in body(atom,'keyed_atomic_read')
+ for text in (original_atom,atom):
+  signature=next(l for l in text.splitlines() if l.startswith('define ') and '@keyed_atomic_read(' in l)
+  assert 'ebpfos.record.writer.extent' not in signature
+ left=[l.strip().split(', !')[0] for l in body(original_atom,'keyed_atomic_read').splitlines() if not 'llvm.dbg.' in l and l.strip()]
+ right=[l.strip().split(', !')[0] for l in body(atom,'keyed_atomic_read').splitlines() if not 'llvm.dbg.' in l and l.strip()]
+ assert left==right
+ summary=dict(writer_contracts=len(accepted),excluded_views=len(excluded),excluded_atomic_reads=1,all_selected_pointer_reads_outlined=True,volatile_preserved=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False,kvm_execution_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

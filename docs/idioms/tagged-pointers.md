@@ -31,14 +31,19 @@ and branch; its Boolean result follows the same complete use check as an
 ordinary integer comparison. It adds no pointer, write or non-null authority.
 
 Closed read graphs also follow full-width integer storage, source offsets,
-low-bit clearing masks and address selections. Keep the encoded bytes, masks,
+AND/OR/XOR address encodings and address selections. Keep the encoded bytes,
+masks,
 NULL/sentinel discriminators and casts; outline each reached load through the
 ordinary untrusted-memory reader. A `select` condition controls an address
 choice without carrying its bits into the address; its value operands still
 receive the complete use check. Reads retain width, alignment and volatility.
-This creates no pointer capability, reference or write permission. Truncating
-or high-bit masks, encoded-word escapes, writes, atomics and unknown calls
-remain outside this rule. General protected-pointer decoding still needs its
+Every 64-bit bitwise operation retains its original operands and result,
+including dynamic masks, high-bit restoration and XOR keys. Outlining the
+original word load returns scalar bits; the independently verified reader
+checks each decoded-address load. The bit operations establish no allocation,
+alignment, pointer capability, reference or write permission. Non-word address
+intermediates, encoded-word escapes, writes, atomics and unknown calls remain
+outside this rule. General protected-pointer decoding still needs its
 source lifetime and publication contract.
 
 `ptrtoint` does not permit arbitrary bitwise operations on a verifier
@@ -61,7 +66,8 @@ ownership/reference contract.
 
 ## Soundness and limits
 
-Alignment and masks remove only tag bits, yielding the same live allocation.
+Allocation identity follows the source encoding contract when that contract
+proves a mask removes only tag bits; integer masking alone establishes none.
 Other alternatives retain their source interpretation. Reads and updates
 preserve whole storage words, ordering and synchronization. Splitting tags
 must not replace one atomic update with two observable stores.

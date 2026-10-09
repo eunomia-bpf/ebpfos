@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Follow full-width AND/OR/XOR address decoding in closed read graphs; retain masks and keys, check each dereference in ordinary readers | Pending next WK full run. Whole-image LLVM verification adds 17 checked reads, including ten in core `lookup_address_in_pgd_attr`; its masks, branches, stores and output contracts are unchanged | Existing encoded-address control: 4,096 paired native/eBPF KVM cases, zero differences across six words; all eight tags, high-bit restoration, XOR keys and 2,048 zero sentinels. Both decoders and readers independently accepted; previous compiler rejects scalar memory |
 | Include returned loaded address bits in closed read graphs and writer-slot observations; keep the existing scalar result ABI and source result types | Pending next WK full run. Whole-image LLVM verification passes; core `xas_start` gains its 56-byte writer contract and six checked reads, retaining all three stores | Existing volatile-link control: 4,096 paired native/eBPF KVM cases, zero differences across six words; NULL, live-address and encoded-error results. Root and reader independently accepted. Previous compiler rejects nullable memory; a separate returned-pointee write remains rejected as scalar memory |
 | Expand selected read-only `memcpy` sources into byte loads before extraction; carry their addresses in argument slots and check the loads in ordinary readers | Pending next WK full run. Whole-image LLVM verification passes; `vfs_path_parent_lookup` now emits BPF. Devres tracepoints pass the argument ABI, then fail assembly/opcode 22 | Existing ABI control: 4,096 paired native/eBPF KVM cases, zero differences across six words, including lengths 0–7, NULL inputs and aliased output scalars. Root, forwarding function and readers independently accepted; previous compiler fails stack arguments and `memcpy` codegen |
 | Accept the retained read-graph attribute during address argument conversion; recheck available definitions | Pending next WK full run. Prepared address count remains 70; no isolated core compilation gain. `__ftrace_set_clr_event_nolock` compiles in both versions; its locking wrapper still fails x86 assembly lowering | Existing forwarded-copy control: 4,096 paired native/eBPF KVM cases, zero differences across six words; copying, NULL inputs and output aliases covered. Root and forwarding global independently accepted. Previous compiler fails stack arguments; changed writers, atomic reads, unknown calls and graph values remain excluded |
@@ -69,6 +70,15 @@
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
 
 
+
+Bitwise-read raw: `results/v-read-uses-20261009.tar.gz` (whole-image LLVM
+checks, selected WK failure, frozen compiler stages, core before/after code,
+host exclusions and separate native/eBPF KVM boots/verifier logs). The first
+driver attempt failed raw map-pointer arithmetic; the executed comparison gets
+address bits through a compiled field-reader export. The atomic-read exclusion
+is LLVM-only because LLVM 18 BPF cannot select its unchanged atomic load.
+Preparation retains the same 692 writer descriptions; checked-read totals are
+5,671 versus 5,654, not admission counts.
 
 Returned-read raw: `results/v-return-read-20261009.tar.gz` (host exclusions,
 whole-image LLVM checks, frozen WK compiler stages, selected WK failures,

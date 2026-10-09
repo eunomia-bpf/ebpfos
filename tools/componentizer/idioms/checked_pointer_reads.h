@@ -32,11 +32,12 @@ inline bool readAddressWordStep(Instruction &instruction,Value &address) {
   if(!binary)return false;
   if(binary->getOpcode()==Instruction::Add ||
       (binary->getOpcode()==Instruction::Sub && binary->getOperand(0)==&address))return true;
-  if(binary->getOpcode()!=Instruction::And)return false;
-  auto *mask=dyn_cast<ConstantInt>(binary->getOperand(binary->getOperand(0)==&address ? 1 : 0));
-  // Keep the source mask itself. Clearing low tag bits supplies no allocation,
-  // alignment, lifetime or pointer authority; each read is checked separately.
-  return mask && mask->getValue().isNegatedPowerOf2();
+  // Encoded address fields also clear high bits and restore disjoint fields,
+  // or XOR their representation with a source key. Keep every operand and
+  // operation: these integer bits supply no allocation, alignment, lifetime
+  // or pointer authority. Each reconstructed-address read is checked separately.
+  return binary->getOpcode()==Instruction::And ||
+      binary->getOpcode()==Instruction::Or || binary->getOpcode()==Instruction::Xor;
 }
 inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &reads,
                        bool scalarView=false) {
