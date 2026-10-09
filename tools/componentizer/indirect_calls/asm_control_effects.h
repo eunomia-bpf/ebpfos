@@ -8,14 +8,15 @@ namespace ebpfos {
 inline bool assemblyAddresslessState(llvm::StringRef opcode) {
   return opcode=="CLI" || opcode=="STI" || opcode=="STAC" || opcode=="CLAC" ||
     opcode=="PAUSE" || opcode=="LFENCE" || opcode=="MFENCE" || opcode=="SFENCE" ||
-    opcode=="CPUID" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="RDPMC";
+    opcode=="CPUID" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="RDPMC" || opcode=="RDPKRUr" || opcode=="WRPKRUr";
 }
 
-// Instructions and layout directives have different meanings. Literal code
-// bytes remain opaque; only MC instructions and declared NOP padding are
-// candidates for a control-only effect summary.
+// Instructions and layout directives have different meanings. An executable
+// byte directive qualifies only when the complete emitted object decodes to
+// one architectural register instruction; other literal code remains opaque.
+// Instruction streams and declared NOP padding use the ordinary section proof.
 struct AssemblyControlStreamer final : llvm::MCStreamer {
-  bool valid=true;
+  bool valid=true,literalExecutable=false;
   explicit AssemblyControlStreamer(llvm::MCContext &context):MCStreamer(context) {}
   bool executable() const {
     auto *section=llvm::dyn_cast_or_null<llvm::MCSectionELF>(getCurrentSectionOnly());
@@ -29,7 +30,7 @@ struct AssemblyControlStreamer final : llvm::MCStreamer {
     valid &= !subsection && (name==".text" || name==".altinstr_replacement" || name==".altinstr_aux" ||
       name==".altinstructions" || name==".discard.annotate_data");
   }
-  void emitBytes(llvm::StringRef) override {valid &= !executable();}
+  void emitBytes(llvm::StringRef) override {literalExecutable |= executable();}
   void emitValueImpl(const llvm::MCExpr *,unsigned,llvm::SMLoc) override {valid &= !executable();}
   void emitFill(const llvm::MCExpr &,uint64_t value,llvm::SMLoc) override {
     valid &= !executable() || value==0x90;
@@ -77,7 +78,7 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
   auto &object=*assembled->getBinary();
   auto records=asm_lifter::readLinuxSections(object);
   if(!records){consumeError(records.takeError());return false;}
-  if(records->empty() && !exitLabels)return false;
+  if(records->empty() && !exitLabels && !streamer.literalExecutable)return false;
   struct Instruction {object::SectionRef section;uint64_t offset,size;MCInst code;};
   std::vector<Instruction> instructions;
   std::map<object::SectionRef,std::set<uint64_t>> boundaries;
@@ -108,6 +109,11 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
     } else if(section.getSize() && (flags & (ELF::SHF_ALLOC|ELF::SHF_EXECINSTR)))return false;
   }
   if(!textSection)return false;
+  // An executable byte directive can encode one architectural register
+  // instruction. Decode the complete emitted object, never the source text
+  // or separated instruction/byte buffers. Other literal code stays opaque.
+  if(streamer.literalExecutable && (instructions.size()!=1 ||
+     !assemblyAddresslessState(decoder.opcodes->getName(instructions.front().code.getOpcode()))))return false;
   auto boundary=[&](asm_lifter::SectionLocation location) {
     auto found=boundaries.find(location.section);
     return found!=boundaries.end() && found->second.count(location.offset);

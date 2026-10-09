@@ -21,7 +21,7 @@ int main() {
   }
   // Architectural register queries do not access source callback storage.
   // Their implicit output registers still invalidate later address uses.
-  for(StringRef text:{"cpuid","rdtsc","rdtscp","rdpmc"}) {
+  for(StringRef text:{"cpuid","rdtsc","rdtscp","rdpmc","rdpkru","wrpkru"}) {
     auto value=effects(text);
     assert(value && !value->reads && !value->writes && !value->pointerRead &&
       !value->unknownReads && !value->unknownWrites && !value->requiresNoRedZone);
@@ -31,6 +31,31 @@ int main() {
     auto value=effects(text);
     assert(value && value->writes && value->unknownWrites && value->accesses.empty());
   }
+  auto pkruWrite=effects("rdpkru; movq %rbx, (%rax)");
+  assert(pkruWrite && pkruWrite->writes && pkruWrite->unknownWrites && pkruWrite->accesses.empty());
+  auto pkruRead=effects("rdpkru; movq (%rdx), %rbx");
+  assert(pkruRead && pkruRead->reads && pkruRead->unknownReads && pkruRead->accesses.empty());
+  auto unchangedAddress=effects("wrpkru; movq %rax, (%rbx)");
+  assert(unchangedAddress && unchangedAddress->writes && !unchangedAddress->unknownWrites &&
+    unchangedAddress->accesses.size()==1 && unchangedAddress->accesses[0].bank==3);
+  // Older assemblers used emitted opcode bytes for these register operations.
+  // Decode the complete object; instruction and byte buffers lose ordering.
+  for(StringRef text:{".byte 0x0f,0x01,0xee", ".byte 0x0f; .byte 0x01,0xef",
+      ".byte 0x0f; rdpkru"}) {
+    auto value=effects(text);
+    if(text==".byte 0x0f; rdpkru") {assert(!value);continue;}
+    assert(value && !value->reads && !value->writes && !value->unknownReads && !value->unknownWrites);
+  }
+  for(StringRef text:{".byte 0x0f,0x01", ".byte 0x90", ".byte 0xf4",
+      ".byte 0x0f,0x01,0xee; movq %rax,(%rbx)",
+      ".byte 0x0f,0x01,0xee; callq target", ".byte 0x0f,0x01,0xee; nop",
+      ".byte 0x0f,0x01,0xee; retq", ".byte 0x0f,0x01,0xee; jmp *%rax",
+      ".byte 0x48,0x0f,0xc7,0xf0", ".byte 0x0f,0x01,0xee; .long 0"})assert(!effects(text));
+  auto *pkruCall=builder.CreateCall(InlineAsm::get(signature,".byte 0x0f,0x01,0xee","~{memory}",true));
+  auto originalMemory=pkruCall->getMemoryEffects();auto originalAttributes=pkruCall->getAttributes();
+  assert(ebpfos::assemblyMemoryEffects(*pkruCall));
+  assert(pkruCall->getMemoryEffects()==originalMemory && pkruCall->getAttributes()==originalAttributes &&
+    cast<InlineAsm>(pkruCall->getCalledOperand())->hasSideEffects());
   auto queryRead=effects("rdtsc; movq (%rax), %rbx");
   assert(queryRead && queryRead->reads && queryRead->unknownReads && queryRead->accesses.empty());
   auto independentWrite=effects("cpuid; movq %rax, (%r8)");

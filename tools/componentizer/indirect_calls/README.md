@@ -18,6 +18,16 @@ Unknown parameters, encoded addresses and incomplete registration effects
 also remain open. No set becomes closed merely because its observed members
 are finite. These obligations apply to tracepoint probe storage as well.
 
+PKRU read/write instructions have register effects, not callback-memory writes
+([Intel 2B](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2b-manual.pdf),
+[Intel 2D](https://cdrdv2-public.intel.com/789589/334569-sdm-vol-2d.pdf)).
+Older assembler forms emit their opcode bytes. The effect reader decodes the
+complete emitted object and accepts a literal executable body only when it is
+one architectural register instruction. Mixed bodies, padding, incomplete
+instructions, calls and memory accesses remain unresolved. Source instructions,
+ordering attributes and subsequent uses of changed registers are preserved;
+this summary does not lower an instruction or grant pointer authority.
+
 A retained containing source record can identify unknown callback writes
 outside a pointer's native child. Each parent must dominate the write,
 contain that exact native child at the declared offset and cover the entire

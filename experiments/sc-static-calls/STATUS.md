@@ -2,27 +2,22 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Preserve storage declarations through nested acyclic merge paths | 0 credited; next WK full run pending | KVM pending |
+| Decode PKRU register effects from complete instruction bodies | 0 credited; next full WK pending | KVM pending |
 
-Global unassigned effects: **23,871 → 23,744**. Resolves **127 effects** in
-67 writers, including **13 in seven CORE functions**: scheduling, wait queues,
-trees, allocation and ring buffers. No new global unknown effect or withdrawn
-producer. Compiler controls catch callback overlays lost by the old flattening
-walk, including declarations on intermediate merges. Recursive merges retain
-the existing seed/leaf proof; NULL and overrunning spans remain unresolved.
+Unassigned effects: **23,744 → 23,718**: 26 resolved in 17 writers,
+including six CORE sites in page-fault/GUP paths and register reporting.
+Known targets, prototypes, producers and dispatches survive; no new unknown
+write. All **1,604 field sets / 374 static bindings** stay open; **3,514 IR
+call sites** remain unlowered. Both compiler suites, canonical LLVM verification
+and the merged build pass. No execution claimed.
 
-Known functions, prototypes, calls and dispatches survive. No nominal set
-closes: **1,604 fields** open, **36 indirect calls lowered / 3,514 unresolved**,
-**374 static bindings** open. Leading barrier: clocksource.read,
-**1,491 CORE / 14,389 image roots** ([priority](PRIORITY.md)).
-WK 061904: **2,600 admitted / 2,415 closure-complete**; **2,167 indirect failures**.
-That run and active WK 091650 preparation predate this rule.
-Canonical LLVM verification, both compiler suites and merged build pass.
-No execution claimed. Integer transport deferred: ten CORE candidates versus
-12 for nested paths in the source-flow diagnostic.
+WK 091650: **2,676 admitted / 2,492 closure-complete**, **2,167 indirect
+failures**. It and active WK 121314 preparation predate this rule.
+[Priority](PRIORITY.md) uses WK 091650 and current CORE membership.
 
-Raw: `results/sc-merge-flow-effects-20261009.tar.gz`: `summary.json`,
-`checks.json`, effect/producer deltas, `priority-projection.json`, before/guarded
-reports, frozen sources, compiler controls/logs, `probe-summary.json` and
-`source.diff`. Baseline: `sc-guarded-pointer-effects-20261009.tar.gz`.
-Canonical inputs stay in place; raw outputs are compressed.
+Raw: `results/sc-register-state-effects-20261009.tar.gz`: `summary.json`,
+`checks.json`, effect deltas, before/guarded reports, frozen compiler/control
+and probe evidence, `priority/`, `source.diff`. Integer-carried declarations
+were discarded after a zero-effect comparison with the previous merge rule:
+`results/sc-integer-source-effects-20261009.tar.gz:decision.json`.
+Canonical IR/BTF/images stay in place; raw outputs are compressed.
