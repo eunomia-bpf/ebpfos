@@ -28,6 +28,7 @@
 #include "asm_lifter.h"
 #include "asm_inline_lifter.h"
 #include "asm_inline_inventory.h"
+#include "asm_inline_requirements.h"
 #include "asm_direction_flag.h"
 #include "mc_bit_update.h"
 #include "mc_locked_bit_update.h"
@@ -1496,6 +1497,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                   MPM.addPass(EmitKoperationData()); return true;
                 }
                 if (name == "p-x86-inventory") { MPM.addPass(Inventory()); return true; }
+                if (name == "p-x86-require-lowered") { MPM.addPass(asm_lifter::RequireLoweredInlineAssembly()); return true; }
                 if (name == "p-x86-inline-mc-inventory") { MPM.addPass(asm_lifter::InlineMCInventory()); return true; }
                 if (name == "p-x86-bug-flags") { MPM.addPass(BugFlags()); return true; }
                 if (name == "p-x86-closure") { MPM.addPass(Closure()); return true; }

@@ -152,6 +152,7 @@ def owner(cause, candidates):
     if 'unimplemented opcode' in cause or 'unsupported LLVM opcode' in cause: return 'U'
     if category in {'pointer_provenance','memory_bounds','offset_bounds','btf_prototype','btf_metadata','global_linkage','btf_failure','elf_section'}: return 'V'
     if category in {'unresolved_symbol','unresolved_indirect_call','uncompiled_callee','unavailable_body','call_structure','dependency binding unresolved'}: return 'SC'
+    if 'typed CPU/context storage' in cause: return 'U'
     if re.search(r'CTTZ|CTLZ|CTPOP', cause, re.I): return 'U'
     if 'abi' in cause.lower(): return 'V'
     if any(s in cause for s in ['assembly', 'inline asm', 'inline assembly', 'Cannot select', 'instruction']): return 'P'
@@ -166,6 +167,16 @@ def owner(cause, candidates):
 
 def compiler_cause(row, text):
     stage = row['compiler_stage']
+    exception = re.search(r'unlowered x86 assembly: exception opcode=(\w+) type=(\d+)',text)
+    if exception:
+        reason = 'assembly: Linux exception recovery ('+exception[1]+', type '+exception[2]+')'
+        return reason, reason
+    if 'unlowered x86 assembly: segmented opcode=' in text:
+        reason = 'assembly: typed CPU/context storage binding required'
+        return reason, reason
+    if 'unlowered x86 assembly:' in text:
+        detail = text.split('unlowered x86 assembly:',1)[1].split(' in ',1)[0].strip()
+        return 'assembly: '+detail, detail
     if 'unimplemented opcode' in text:
         return stage+': unimplemented opcode', 'unimplemented opcode'
     details = [('invalid register/token name', 'invalid register/token name'),

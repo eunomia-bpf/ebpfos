@@ -10,6 +10,7 @@ SHA256 `3c1f95782b7e`; raw compiler sources and identities are
 in the archive. This is a separate image baseline; no canonical admission
 delta or per-rule attribution is claimed.
 [Canonical WK results](../wk-whole-kernel/STATUS.md).
+[Current core hub requirements](HUBS.md).
 
 All **120 real assembly rows** were attempted together:
 **29 lifted / 47 weak C-body

@@ -169,6 +169,7 @@ def stages(build, source, work):
             'ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,'
             'function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify'),
         ('types', ['types', 'abi', 'arg-packets', 'subprograms', 'fences', 'wide-integers'], 'ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify'),
+        ('assembly-requirements', ['assembly'], 'p-x86-require-lowered,verify'),
     ]
 
 

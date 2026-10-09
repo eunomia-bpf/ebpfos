@@ -13,6 +13,50 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_required_lowering_reports_linux_faults_before_bpf_codegen(self):
+        prefix='1: mov $1,$0\\0A2: .pushsection __ex_table, "aM", @progbits, 12\\0A.balign 4\\0A.long 1b-.\\0A.long 2b-.\\0A.long 20\\0A.popsection'
+        source='define i64 @word(ptr %p) {\n%v=call i64 asm sideeffect "'+prefix.replace('"','\\22')+'", "=r,*m,~{flags}"(ptr elementtype(i64) %p)\nret i64 %v\n}\n'
+        probes=[(source,'exception opcode=MOV64rm type=20')]
+        for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
+            assembly=f'1: mov{suffix} $1,$0\\0A.pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A.balign 4\\0A.long 1b-.\\0A.long ${{2:l}}-.\\0A.long 3\\0A.popsection'
+            body=f'''define i{bits} @read(ptr %p) {{
+%v=callbr i{bits} asm sideeffect "{assembly}", "={'q' if bits==8 else 'r'},*m,!i,~{{flags}}"(ptr elementtype(i{bits}) %p) to label %ok [label %fault]
+ok:
+ret i{bits} %v
+fault:
+ret i{bits} 0
+}}'''
+            probes.append((body,f'exception opcode=MOV{bits}rm type=3'))
+        probes.append(('define i32 @cpu(ptr %p) {\n%v=call i32 asm sideeffect "movl %gs:$1,$0", "=r,*m,~{flags}"(ptr elementtype(i32) %p)\nret i32 %v\n}',
+                       'segmented opcode=MOV32rm'))
+        with tempfile.TemporaryDirectory() as temporary:
+            folder=Path(temporary);input=folder/'input.ll';output=folder/'output.bc'
+            for body,reason in probes:
+                input.write_text(body)
+                completed=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
+                    '-passes=p-x86-require-lowered,verify',input,'-o',output],capture_output=True,text=True)
+                self.assertEqual(completed.returncode,1,completed.stderr)
+                self.assertIn(reason,completed.stderr)
+                self.assertNotIn('PLEASE submit a bug report',completed.stderr)
+            input.write_text(probes[-1][0]+'\n'+probes[0][0])
+            completed=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
+                '-passes=p-x86-require-lowered,verify',input,'-o',output],capture_output=True,text=True)
+            self.assertEqual(completed.returncode,1,completed.stderr)
+            self.assertIn('segmented opcode=MOV32rm',completed.stderr)
+            self.assertIn('exception opcode=MOV64rm type=20',completed.stderr)
+            # Empty compiler barriers and typed KOperation proof bytes are
+            # valid final BPF assembly; the diagnostic must leave them alone.
+            input.write_text('''define i64 @ready(i64 %x) {
+call void asm sideeffect "", "~{memory}"()
+%v=call i64 asm sideeffect "MOV64rr", "=r,r"(i64 %x), !ebpfos.koperation.func !0
+ret i64 %v
+}
+!0=!{i32 101}
+''')
+            completed=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
+                '-passes=p-x86-require-lowered,verify',input,'-o',output],capture_output=True,text=True)
+            self.assertEqual(completed.returncode,0,completed.stderr)
+
     def test_shared_void_bit64_uses_unlocked_recipes_only(self):
         for opcode,recipe in (('bts',5),('btr',4)):
             for index in ('$1','$$255'):

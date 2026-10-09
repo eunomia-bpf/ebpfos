@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "asm_inline_constraints.h"
+#include "asm_object_assembler.h"
+#include "asm_sections.h"
+#include "koperation_result.h"
+#include "llvm/IR/InstIterator.h"
+
+namespace asm_lifter {
+// Diagnose the actual MC instruction and Linux record before x86 constraints
+// reach the BPF backend. This analysis leaves the source instruction intact.
+inline std::string inlineAssemblyRequirement(CallBase &call, InlineAsm &assembly) {
+  InlineBindings binding;
+  if (!binding.bind(call, assembly)) return "constraints: " + binding.failure;
+  std::string expanded;
+  if (!expand(assembly.getAsmString(), binding.operands, expanded, true))
+    return "template expansion required";
+  std::string text = ".text\n.type __inline_mc_body,@function\n__inline_mc_body:\n" + expanded;
+  text += "\n.text\nretq\n";
+  for (unsigned i=1;i<=binding.labels;++i)
+    text += "__inline_mc_exit_" + std::to_string(i) + ":\nretq\n";
+  text += ".size __inline_mc_body,.-__inline_mc_body\n";
+  auto assembled = assembleTemplate(text);
+  if (!assembled) return "MC assembly: " + toString(assembled.takeError());
+  auto &object = *assembled->getBinary();
+  auto records = readLinuxSections(object);
+  if (!records) return "Linux sections: " + toString(records.takeError());
+  ObjectDecoder decoder;
+  for (const auto &record : *records) {
+    if (record.kind != "__ex_table") continue;
+    auto contents = record.original.section.getContents();
+    if (!contents) return toString(contents.takeError());
+    if (record.original.offset >= contents->size()) return "exception instruction outside section";
+    MCInst instruction; uint64_t length=0;
+    ArrayRef<uint8_t> bytes(reinterpret_cast<const uint8_t *>(contents->data()), contents->size());
+    if (!decoder.decode(bytes.drop_front(record.original.offset), record.original.offset,
+                        instruction, length)) return "exception instruction cannot be decoded";
+    return "exception opcode=" + decoder.opcodes->getName(instruction.getOpcode()).str() +
+        " type=" + std::to_string(record.data & 255) + " data=" + std::to_string(record.data) +
+        " fixup=" + cantFail(record.replacement.section.getName()).str() + ":" +
+        std::to_string(record.replacement.offset) +
+        (isa<CallBrInst>(call) ? "; recovery successor and register result require binding" :
+                               "; recovery register state requires binding");
+  }
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  if (!parse(expanded,instructions,registers,opcodes)) return "MC instruction parse failed";
+  for (const auto &instruction:instructions)
+    for (const auto &operand:instruction)
+      if (operand.isReg() && operand.getReg()) {
+        StringRef reg=registers->getName(operand.getReg());
+        if (reg=="GS" || reg=="FS")
+          return "segmented opcode=" + opcodes->getName(instruction.getOpcode()).str() +
+              "; typed CPU/context storage binding required";
+      }
+  return "opcode=" + opcodes->getName(instructions.front().getOpcode()).str() +
+      "; instruction or operand lowering required";
+}
+
+struct RequireLoweredInlineAssembly : PassInfoMixin<RequireLoweredInlineAssembly> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    std::string requirements;
+    CallBase *first=nullptr;
+    for (Function &function:module) for (Instruction &instruction:instructions(function)) {
+      auto *call=dyn_cast<CallBase>(&instruction); if (!call) continue;
+      auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
+      if (!assembly || assembly->getAsmString().empty() || ebpfos::koperationFunction(*call)) continue;
+      // This is a compiler diagnostic, not a replacement for the instruction
+      // or its fault path. Existing KOperation proof bytes remain untouched.
+      if (!first) first=call;
+      if (!requirements.empty()) requirements+='\n';
+      requirements+="unlowered x86 assembly: " + inlineAssemblyRequirement(*call,*assembly) +
+          " in " + function.getName().str();
+    }
+    if (first) module.getContext().emitError(first,requirements);
+    return PreservedAnalyses::all();
+  }
+};
+} // namespace asm_lifter

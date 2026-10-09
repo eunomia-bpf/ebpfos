@@ -65,6 +65,7 @@ SHA256 `{identity["source_key"][:12]}`; raw compiler sources and identities are
 in the archive. This is a separate image baseline; no canonical admission
 delta or per-rule attribution is claimed.
 [Canonical WK results](../wk-whole-kernel/STATUS.md).
+[Current core hub requirements](HUBS.md).
 
 All **{assembly['selected']} real assembly rows** were attempted together:
 **{assembly['lifted']} lifted / {assembly['assembly_aliases']} weak C-body

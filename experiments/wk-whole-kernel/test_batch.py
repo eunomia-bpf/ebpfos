@@ -294,6 +294,21 @@ processed 12 insns (limit 1000000)
         self.assertEqual(unchecked['own_body_verdict'],'not_checked')
         self.assertEqual(unchecked['verification'],'not_checked')
 
+    def test_mc_assembly_requirements_keep_fault_and_cpu_causes_distinct(self):
+        row=dict(compiled=False,compiler_stage='assembly-requirements')
+        for opcode,kind in [('MOV8rm',3),('MOV16rm',3),('MOV32rm',3),('MOV64rm',3),('MOV64rm',20)]:
+            text=f'error: unlowered x86 assembly: exception opcode={opcode} type={kind} data={kind} fixup=.text:9 in caller'
+            normalized,_=compiler_cause(row,text)
+            self.assertEqual(normalized,f'assembly: Linux exception recovery ({opcode}, type {kind})')
+            self.assertEqual(owner(normalized,[]),'P')
+        text='error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in caller'
+        normalized,_=compiler_cause(row,text)
+        self.assertEqual(owner(normalized,[]),'U')
+        combined=text+'\nunlowered x86 assembly: exception opcode=MOV64rm type=3 data=3 in caller'
+        normalized,_=compiler_cause(row,combined)
+        self.assertEqual(normalized,'assembly: Linux exception recovery (MOV64rm, type 3)')
+        self.assertEqual(owner(normalized,[]),'P')
+
     def test_assembly_pool_and_opcode_owner(self):
         row = dict(compiled=False,compiler_stage='codegen')
         for text in ["error: invalid register/token name", "error: constraint '{@cce}'",
