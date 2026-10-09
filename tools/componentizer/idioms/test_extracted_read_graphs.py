@@ -18,6 +18,13 @@ const struct node *incoming_result(const struct node *p) { if(p->value)return p;
 const struct node *loaded_result(const struct node *p) { return p->next; }
 word tagged(const struct node __attribute__((btf_type_tag("owner"))) *p) { return p->next->value; }
 word declared(const struct node *p __attribute__((btf_decl_tag("arg:ctx")))) { return p->next->value; }
+typedef void callback_function(word);
+typedef callback_function *callback;
+struct callback_node { struct callback_node *volatile next; callback value; };
+callback callback_result(const struct callback_node *p) { return p->next->value; }
+callback callback_choice(const struct callback_node *p,word n) { return n ? p->next->value : 0; }
+void callback_invoked(const struct callback_node *p) { p->next->value(3); }
+callback callback_declared(const struct callback_node *p __attribute__((btf_decl_tag("arg:ctx")))) { return p->next->value; }
 '''
 
 def main():
@@ -29,16 +36,24 @@ def main():
  run('prepare',[a.units,'--prepare','--input',a.out/'source.bc','--out',a.out/'prepared']);prepared=run('prepared-ir',['llvm-dis-18',a.out/'prepared/linked.bc','-o','-']);original=run('source-ir',['llvm-dis-18',a.out/'source.bc','-o','-'])
  def signature(text,name):return next(l for l in text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
  def body(text,name):return re.search(r'^define [^\n]*@'+name+r'\([^\n]*\{\n(.*?)^}',text,re.M|re.S).group(1)
- for name in ('leaf','forwarded','scalar_forwarded','loaded_result'):assert '"ebpfos.read.graph"="read"' in signature(prepared,name),name
- for name in ('writer','write_forward','unknown_forward','atomic_forward','incoming_result','tagged','declared'):assert '"ebpfos.read.graph"' not in signature(prepared,name),name
- for name in ('leaf','forwarded','scalar_forwarded','loaded_result','writer','write_forward','unknown_forward','atomic_forward','incoming_result','tagged','declared'):
-  left=[l.strip().split(', !')[0] for l in body(original,name).splitlines() if not 'llvm.dbg.' in l and l.strip()]
-  right=[l.strip().split(', !')[0] for l in body(prepared,name).splitlines() if not 'llvm.dbg.' in l and l.strip()]
+ positive=('leaf','forwarded','scalar_forwarded','loaded_result','callback_result','callback_choice')
+ excluded=('writer','write_forward','unknown_forward','atomic_forward','incoming_result','tagged','declared','callback_invoked','callback_declared')
+ for name in positive:assert '"ebpfos.read.graph"="read"' in signature(prepared,name),name
+ for name in excluded:assert '"ebpfos.read.graph"' not in signature(prepared,name),name
+ for name in (*positive,*excluded):
+  left=[l.split(';')[0].strip().split(', !')[0] for l in body(original,name).splitlines() if not 'llvm.dbg.' in l and l.split(';')[0].strip()]
+  right=[l.split(';')[0].strip().split(', !')[0] for l in body(prepared,name).splitlines() if not 'llvm.dbg.' in l and l.split(';')[0].strip()]
   assert left==right,name
  run('inventory',[a.units,'--inventory','--input',a.out/'prepared/linked.bc','--out',a.out/'inventory']);rows=list(csv.DictReader((a.out/'inventory/functions-0.tsv').open(),delimiter='\t'));row=next(r for r in rows if r['function']=='forwarded')
  run('extract',[a.units,'--input',a.out/'prepared/linked.bc','--start',row['id'],'--count','1','--out',a.out/'unit']);unit=a.out/'unit'/(row['id']+'.bc');unit_ir=run('unit-ir',['llvm-dis-18',unit,'-o','-']);assert re.search(r'^declare .*@leaf\(.*"ebpfos.read.graph"="read"',unit_ir,re.M) and re.search(r'^declare !dbg .*@leaf\(',unit_ir,re.M)
  run('types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',unit,'-o',a.out/'typed.bc'],env);typed=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-']);assert body(typed,'forwarded').count('call i64 @__ebpfos_read_')==2;assert 'load ptr' not in body(typed,'forwarded');run('object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'typed.bc','-o',a.out/'typed.o'])
-
+ for name in ('callback_result','callback_choice'):
+  row=next(r for r in rows if r['function']==name)
+  run(name+'-extract',[a.units,'--input',a.out/'prepared/linked.bc','--start',row['id'],'--count','1','--out',a.out/name])
+  run(name+'-types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/name/(row['id']+'.bc'),'-o',a.out/(name+'.bc')],env)
+  typed_callback=run(name+'-ir',['llvm-dis-18',a.out/(name+'.bc'),'-o','-'])
+  assert body(typed_callback,name).count('call i64 @__ebpfos_read_')==2 and 'load ptr' not in body(typed_callback,name),name
+  run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
  # Unused physical reader registers must carry scalar zeros, not caller stack pointers.
  for line in typed.splitlines():
   if re.search(r'call i64 @__ebpfos_read_',line):
@@ -53,5 +68,5 @@ def main():
  for name in ('leaf','forwarded','scalar_forwarded'):assert '"ebpfos.read.graph"' not in signature(changed_prepared,name),name
  # Missing profiles still exclude unknown callees after extraction.
  unknown_row=next(r for r in rows if r['function']=='unknown_forward');run('unknown-extract',[a.units,'--input',a.out/'prepared/linked.bc','--start',unknown_row['id'],'--count','1','--out',a.out/'unknown-unit']);run('unknown-types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'unknown-unit'/(unknown_row['id']+'.bc'),'-o',a.out/'unknown.bc'],env);unknown_ir=run('unknown-ir',['llvm-dis-18',a.out/'unknown.bc','-o','-']);assert '__ebpfos_read_' not in body(unknown_ir,'unknown_forward')
- summary=dict(retained_profiles=4,scalar_forward_input_recovered=True,excluded_profiles=7,extracted_reads=2,changed_body_rechecked=True,stale_profiles_removed=True,unknown_declaration_excluded=True,source_instructions_preserved=True,atomic_exclusion='LLVM only',stock_admission_claim=False,kvm_execution_claim=False);(a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
+ summary=dict(retained_profiles=len(positive),scalar_forward_input_recovered=True,excluded_profiles=len(excluded),extracted_reads=2,callback_result_reads=4,callback_invocation_excluded=True,changed_body_rechecked=True,stale_profiles_removed=True,unknown_declaration_excluded=True,source_instructions_preserved=True,atomic_exclusion='LLVM only',stock_admission_claim=False,kvm_execution_claim=False);(a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

@@ -32,9 +32,23 @@ inline bool addressRepresentationResult(const llvm::Function &function) {
     type = derived->getBaseType();
   }
   auto *pointer = dyn_cast_or_null<DIDerivedType>(type);
-  return pointer && pointer->getTag() == dwarf::DW_TAG_pointer_type &&
-      pointer->getSizeInBits() == 64 && !pointer->getDWARFAddressSpace() &&
-      pointer->getAnnotations().empty() && readonlySourcePointee(pointer->getBaseType());
+  if (!pointer || pointer->getTag() != dwarf::DW_TAG_pointer_type ||
+      pointer->getSizeInBits() != 64 || pointer->getDWARFAddressSpace() ||
+      !pointer->getAnnotations().empty()) return false;
+  // A loaded callback result is also an address representation in the scalar
+  // result ABI. Its logical signature remains available for linking; this
+  // supplies neither a callable target nor a memory capability. The closed
+  // read graph still rejects invocation and unknown escapes of loaded values.
+  type = pointer->getBaseType(); seen.clear();
+  while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
+    if (!seen.insert(type).second || !derived->getAnnotations().empty()) return false;
+    unsigned tag = derived->getTag();
+    if (tag != dwarf::DW_TAG_typedef && tag != dwarf::DW_TAG_const_type &&
+        tag != dwarf::DW_TAG_volatile_type && tag != dwarf::DW_TAG_restrict_type) break;
+    type = derived->getBaseType();
+  }
+  return isa_and_nonnull<DISubroutineType>(type) ||
+      readonlySourcePointee(pointer->getBaseType());
 }
 // Reading an address representation does not acquire a reference or a pointer
 // capability. Follow comparisons, offsets and explicit integer observations.

@@ -249,6 +249,24 @@ __attribute__((noinline)) const struct node *v_return_read_chain(const struct no
 }
 #endif
 
+#ifdef CALLBACK_RESULT_CONTROL
+typedef void callback_function(word);
+typedef callback_function *callback;
+struct callback_node { struct callback_node *volatile next; callback value; };
+static struct callback_node callback_head, callback_tail;
+__attribute__((noinline)) callback v_return_callback(const struct callback_node *p,
+    word selector)
+{
+    if (!p) return (callback)0;
+    const struct callback_node *next=p->next;
+    return next && (selector & 1) ? next->value : p->value;
+}
+__attribute__((noinline)) callback v_return_callback_leaf(const struct callback_node *p)
+{
+    return p->value;
+}
+#endif
+
 __attribute__((noinline)) word v_read_volatile_chain(const struct node *p)
 {
     const struct node *next = p->next;
@@ -367,6 +385,17 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     input[3] = v_read_forwarded_leaf(input[4],&tail);
     input[4] = head.value;
     input[5] = v_read_scalar_forwarded(&head,input[5]);
+#elif defined(CALLBACK_RESULT_CONTROL)
+    // Observe callback representations only. The values are input bits;
+    // neither guest invokes them or treats the returned word as memory.
+    callback_head.next=input[0] & 2 ? &callback_tail : (void *)0;
+    callback_head.value=(callback)input[1];
+    callback_tail.value=(callback)input[3];
+    const struct callback_node *p=input[0] & 4 ? (void *)0 : &callback_head;
+    input[2]=(word)v_return_callback(p,input[0]);
+    input[3]=(word)v_return_callback_leaf(&callback_tail);
+    input[4]=input[2]==0;
+    input[5]=input[2]&7;
 #elif defined(RETURNED_READ_CONTROL)
     if (input[0] & 2) tail.next = (struct node *)-5L;
     const struct node *next = v_return_read_chain(&head, input[0] >> 2);
