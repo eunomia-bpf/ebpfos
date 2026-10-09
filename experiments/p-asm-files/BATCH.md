@@ -1,11 +1,19 @@
 # Assembly batch
 
-Canonical WK `wk-20261009T091650Z`: **13,572 compiled / 2,676 own-body
-admitted / 2,492 closure-complete out of 20,965**. Stock Linux `2d3e88d9f`,
-LLVM 18.1.3, limits unchanged. [WK results](../wk-whole-kernel/STATUS.md).
-This run predates the descriptor rules below; no per-rule admission attribution.
-Successor `wk-20261009T121314Z` is running; its built assembly plugin passes
-the four preceding descriptor-family controls. ADD/SUB and locked/unlocked BTS/BTR await the next build. All-eBPF boot/BusyBox is untested.
+Configured-image whole batch: **14,220/20,965
+compiled / 2,609 own-body admitted /
+2,428 closure-complete**. Auxiliary bodies:
+257/360 compile,
+11 admit. LLVM 18.1.3; matching U L1 image
+SHA256 `eeb5abc77c15`, stock KVM verifier, limits unchanged. Frozen compiler source
+SHA256 `3c1f95782b7e`; raw compiler sources and identities are
+in the archive. This is a separate image baseline; no canonical admission
+delta or per-rule attribution is claimed.
+[Canonical WK results](../wk-whole-kernel/STATUS.md).
+
+All **120 real assembly rows** were attempted together:
+**29 lifted / 47 weak C-body
+alias obligations / 44 unavailable**. SC owns trampolines.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
@@ -17,16 +25,16 @@ the four preceding descriptor-family controls. ADD/SUB and locked/unlocked BTS/B
 | Bind unproved-alignment scalar LOCK CMPXCHG32/64 to existing opcode recipes; derive ZF from the observed old word and keep pointer exchanges typed | WK admission pending. Matched replay removes 615 CMPXCHG sites (72 word, 543 qword): 21 functions leave assembly, six core (including `_raw_spin_lock`, `__file_ref_put`, `nbcon_emit_next_record`); none re-enter | 55 host controls; previous compiler fails family codegen; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission; deliberately misaligned 32/64-bit words rejected. Raw: `results/p-cmp-kop-20261009.tar.gz`, `results/p-cmp-kop-kvm-20261009.tar.gz` |
 | Bind unproved-alignment LOCK XADD32 to the existing atomic32 fetch-add recipe; preserve source operands, old word and requested clobbers | WK admission pending. Matched replay removes 352 XADD32 sites: 172 functions leave assembly, 11 core (including `_raw_read_lock`, `rwsem_mark_wake`, `wake_up_q`); none re-enter | 54 host controls; previous compiler fails family codegen; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission; deliberately misaligned 32/64-bit words rejected. Raw: `results/p-xadd32-kop-20261009.tar.gz`, `results/p-xadd32-kop-kvm-20261009.tar.gz` |
 | Bind XADD32/64 register-width modifiers; use the existing LOCK XADD64 descriptor when IR alignment is unproved | WK admission pending. Matched replay removes all 139 XADD64 sites: 46 functions leave assembly, eight core (including `fput`, `up_read`, `up_write`); none re-enter. 55 sites use ordinary BPF atomics, 84 use the opcode descriptor | 53 host controls; previous compiler fails family codegen; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission; deliberately misaligned word rejected. Raw: `results/p-xadd-kop-20261009.tar.gz`, `results/p-xadd-kop-kvm-20261009.tar.gz` |
-| Decode all 120 selected assembly rows together; bind caller registers and configured sections | Canonical WK: 29 lifted, 47 weak C-body alias obligations, 44 unavailable; 27/29 compile and eight admit. Totals, not a newly-admitted delta | Memory/register, checksum and SHA families: `results/p-module-writes-kvm-20261009.tar.gz`, `results/p-sha-alias-kvm-20261008.tar.gz`. Full batch: `results/wk-20261009T091650Z/assembly-report.json.gz`, `per-function.jsonl.gz`, `auxiliary-functions.jsonl.gz` |
+| Decode all selected assembly rows together; bind caller registers and configured sections | 27/29 lifted file bodies compile; 8 admit on this configured image. Totals, not a newly-admitted delta | Memory/register and SHA families: `results/p-module-writes-kvm-20261009.tar.gz`, `results/p-sha-alias-kvm-20261008.tar.gz`; full rows in `results/p-mc-configured-20261009T055520Z.tar.gz` |
 
-Core requirements: exception recovery for nofault/machine-check copies,
-GS CPU-storage identity, and P7/P8 task-stack context. Pointer-valued exchanges
-retain their types and source-alignment requirement. Unlocked carry outputs
-need private storage or a matching effect contract. SC owns trampolines and
-indirect calls. SHA-RORX/BLAKE AVX-512 exceed the unchanged BPF stack limit.
+Core requirements: exception recovery, GS CPU-storage identity and P7/P8
+task-stack context. Pointer-valued exchanges retain their types and source
+alignment. SC owns trampolines and indirect calls. SHA-RORX/BLAKE AVX-512
+exceed the unchanged BPF stack limit. All-eBPF boot/BusyBox remains untested.
 
-Separate configured-image batch `p-mc-configured-20261009T055520Z` is running
-stock loads: all 120 attempted; 14,220 original and 257 auxiliary bodies compile.
-Admission pending; separate image baseline. On completion:
-`results/p-mc-configured-20261009T055520Z.tar.gz`.
-Canonical IR/BTF/images are referenced; completed raw outputs are compressed.
+Raw compiler failures, named stock verdicts, sources and image identities:
+`results/p-mc-configured-20261009T055520Z.tar.gz`. MC-only audit: `results/p-fallback-audit-20261009.tar.gz`.
+Family tests: `results/p-local-arithmetic-kvm-20261008.tar.gz`,
+`results/p-local-exchanges-kvm-20261008.tar.gz`,
+`results/p-shuffle-final-kvm-20261008.tar.gz`,
+`results/p-sha-alias-kvm-20261008.tar.gz`. Canonical IR/BTF/images are referenced.
