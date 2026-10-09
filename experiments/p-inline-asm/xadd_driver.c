@@ -11,19 +11,35 @@ struct record64 {unsigned long before,value,after;};
 struct record32 words32[2] SEC(".bss.words32");
 struct record64 words64[2] SEC(".bss.words64");
 
-/* The original scalar read supplies alignment. No pointer alignment
- * annotation is added by the lifter. Observe both returned old words. */
-#define EXCHANGES(type,suffix) \
+/* The scalar read supplies alignment for ordinary BPF atomics. The
+ * descriptor variant omits all such accesses in the qword helper. */
+#ifdef XADD_DESCRIPTOR_DRIVER
+#define QWORD_ALIGNMENT(memory) ((void)0)
+#else
+#define QWORD_ALIGNMENT(memory) ((void)*(volatile unsigned long *)(memory))
+#endif
+#define EXCHANGES(type,suffix,alignment,modifier) \
 static __attribute__((noinline)) void exchange##suffix(type *memory,type delta,type next) { \
- (void)*(volatile type *)memory; \
- asm volatile("lock; xadd" #suffix " %0,%1" : "+r"(delta),"+m"(*memory) : : "memory"); \
- asm volatile("lock xadd" #suffix " %0,%1" : "+r"(next),"+m"(*memory)); \
+ alignment; \
+ asm volatile("lock; xadd" #suffix " %" #modifier "0,%1" : "+r"(delta),"+m"(*memory) : : "memory"); \
+ asm volatile("lock xadd" #suffix " %" #modifier "0,%1" : "+r"(next),"+m"(*memory)); \
  closure_answer.values[0]=delta;closure_answer.values[1]=next; \
- closure_answer.values[2]=*memory; \
 }
-EXCHANGES(unsigned,l)
-EXCHANGES(unsigned long,q)
+EXCHANGES(unsigned,l,(void)*(volatile unsigned *)memory,k)
+EXCHANGES(unsigned long,q,QWORD_ALIGNMENT(memory),q)
 
+#ifdef XADD_MISALIGNED_DRIVER
+struct __attribute__((packed,aligned(8))) unaligned_record {
+ unsigned char before;unsigned long value;unsigned char after[7];
+};
+struct unaligned_record misaligned SEC(".bss.misaligned");
+SEC("syscall") int write_closure_driver(const struct request *request) {
+ unsigned long value=request->seed;
+ asm volatile("lock; xaddq %q0,%1" : "+r"(value),"+m"(misaligned.value) : : "memory");
+ closure_answer.values[0]=value;
+ return 0;
+}
+#else
 SEC("syscall") int write_closure_driver(const struct request *request) {
  unsigned seed=request->seed&511,selected=seed&1;
  unsigned long initial=seed<64?1UL<<seed:seed<128?~(1UL<<(seed-64)):
@@ -43,6 +59,7 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  }
  if(request->function) exchangeq(&words64[selected].value,delta,next);
  else exchangel(&words32[selected].value,delta,next);
+ closure_answer.values[2]=request->function?words64[selected].value:words32[selected].value;
  unsigned long second=initial+delta,final=second+next;
  if(!request->function) {second=(unsigned)second;final=(unsigned)final;}
  closure_answer.result=0;
@@ -57,6 +74,7 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  closure_answer.values[3]=request->function?words64[selected^1].value:words32[selected^1].value;
  return 0;
 }
+#endif
 #ifndef NATIVE_ORACLE
 char closure_license[] SEC("license")="GPL";
 #else

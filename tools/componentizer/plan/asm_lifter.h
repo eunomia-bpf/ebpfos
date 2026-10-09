@@ -1080,6 +1080,7 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     BoundOperand bound;
     if (constraint.Type == InlineAsm::isOutput) {
       if (outputs == 0 && !constraint.isIndirect && code == "r") {
+        bound.reg = "R12";
         bound.text = scratchText.str();
       } else if (outputs == 1 && constraint.isIndirect && code == "m" &&
                  argument < call->arg_size()) {
@@ -1094,6 +1095,7 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
       Value *value = call->getArgOperand(argument++);
       if (!constraint.isIndirect && code == "0" && !delta) {
         delta = value;
+        bound.reg = "R12";
         bound.text = scratchText.str();
       } else if (constraint.isIndirect && code == "m" && !duplicate) {
         duplicate = value;
@@ -1151,11 +1153,16 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
   if (gs && StringRef(registerInfo->getName(
           instruction.getOperand(6).getReg())) != "GS")
     return false;
-  // Native XADD permits unaligned words. The ordinary BPF atomic form
-  // needs an actual source alignment fact; MC's operand width is not one.
-  if (!local && (memory->getType()->getPointerAddressSpace() ||
-      sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8))
-    return false;
+  if (memory->getType()->getPointerAddressSpace()) return false;
+  // Native XADD permits unaligned words. Ordinary BPF atomics require a
+  // source alignment fact. Otherwise the exact opcode descriptor can carry
+  // the operation without inventing an LLVM alignment contract; its proof
+  // instructions still check the actual pointer with the stock verifier.
+  bool nativeLocked = !local &&
+      sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
+  unsigned lockedDescriptor = nativeLocked && bits == 64 ?
+      koperation_data::descriptorId(*call->getModule(), "xadd64") : 0;
+  if (nativeLocked && !lockedDescriptor) return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
   if (local && (!koperation_data::descriptorId(*call->getModule(),
@@ -1165,7 +1172,8 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
   IRBuilder<> builder(call);
   if (gs) {
     memory = gsCurrentCpuPointer(builder, memory, bits,
-        local ? x86_effects::CpuAccess::Read : x86_effects::CpuAccess::LockedRmw);
+        local || nativeLocked ? x86_effects::CpuAccess::Read :
+                                x86_effects::CpuAccess::LockedRmw);
     if (!memory) return false;
   }
   auto barrier = [&] {
@@ -1178,6 +1186,9 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
   if (local) {
     old = x86_effects::emitLocalAdd(builder, memory, delta);
     if (!old) return false;
+  } else if (nativeLocked) {
+    old = koperation_data::emitKoperation(builder, lockedDescriptor,
+        lockedDescriptor, {memory, delta}, bits, true);
   } else {
     old = builder.CreateAtomicRMW(
         AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),

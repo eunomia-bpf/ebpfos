@@ -13,6 +13,60 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_xadd_width_modifiers_preserve_the_constraint_register(self):
+        for bits,suffix,modifier in ((32,'l','k'),(64,'q','q')):
+            source=f'''define i{bits} @exchange(ptr align {bits//8} %p,i{bits} %delta) {{
+%old=call i{bits} asm sideeffect "lock; xadd{suffix} ${{0:{modifier}}},$1", "=r,=*m,0,*m,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %p,i{bits} %delta,ptr elementtype(i{bits}) %p)
+ret i{bits} %old
+}}'''
+            lifted,_=self.lower(source)
+            self.assertNotIn('xadd'+suffix,lifted)
+            self.assertIn('atomicrmw volatile add',lifted)
+            wrong=source.replace('0:'+modifier,'0:'+('q' if modifier=='k' else 'k'))
+            retained,_=self.lower(wrong)
+            self.assertIn('xadd'+suffix,retained)
+            self.assertNotIn('atomicrmw',retained)
+            tied=source.replace('${0:'+modifier+'}', '${2:'+modifier+'}')
+            lifted,_=self.lower(tied)
+            self.assertNotIn('xadd'+suffix,lifted)
+            self.assertIn('atomicrmw volatile add',lifted)
+        # The kernel combines the width modifier with its real lock section.
+        source=source.replace('lock;', '.pushsection .smp_locks,\\22a\\22\\0A.balign 4\\0A.long 671f-.\\0A.popsection\\0A671:\\0Alock')
+        lifted,_=self.lower(source)
+        self.assertNotIn('xaddq',lifted)
+        self.assertIn('atomicrmw volatile add',lifted)
+
+    def test_unproved_lock_xadd64_uses_only_its_exact_descriptor(self):
+        source='''define i64 @exchange(ptr %p,i64 %delta) {
+%old=call i64 asm sideeffect "lock; xaddq $0,$1", "=r,=*m,0,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,i64 %delta,ptr elementtype(i64) %p)
+ret i64 %old
+}
+!ebpfos.koperation.bindings = !{!0}
+!0 = !{!"xadd64",i32 101}
+'''
+        lifted,_=self.lower(source)
+        self.assertNotIn('xaddq',lifted)
+        self.assertNotIn('atomicrmw',lifted)
+        self.assertNotIn('ptr align 8 %p',lifted)
+        self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+        self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+        precise,_=self.lower(source.replace('~{memory},',''))
+        self.assertEqual(precise.count('!ebpfos.koperation.func !'),1)
+        self.assertNotIn('asm sideeffect "", "~{memory}"',precise)
+        aligned,_=self.lower(source.replace('ptr %p','ptr align 8 %p'))
+        self.assertIn('atomicrmw volatile add',aligned)
+        self.assertNotIn('!ebpfos.koperation.func !',aligned)
+        for control in (source.replace('!"xadd64"','!"local_add64"'),
+                        source.replace('!"xadd64"','!"atomic64"'),
+                        source.replace('!0 = !{!"xadd64",i32 101}','!0 = !{!"xadd64",i32 0}'),
+                        source.replace('ptr %p','ptr addrspace(1) %p').replace('ptr elementtype','ptr addrspace(1) elementtype'),
+                        source.replace('asm sideeffect','asm sideeffect unwind'),
+                        source.replace('i64','i32').replace('xaddq','xaddl').replace('xadd64','xadd32')):
+            retained,_=self.lower(control)
+            self.assertIn('xadd',retained)
+            self.assertNotIn('!ebpfos.koperation.func !',retained)
+            self.assertNotIn('atomicrmw',retained)
+
     def test_gs_load_preserves_requested_memory_clobbers(self):
         for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
             source=f'''@word = global i{bits} 0, section ".data..percpu", align 8, !ebpfos.percpu.gs-only !0

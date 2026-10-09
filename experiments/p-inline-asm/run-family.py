@@ -24,6 +24,7 @@ parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/
 parser.add_argument('--test-image',type=Path,required=True)
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
 parser.add_argument('--admission-kernel-build',type=Path,help='alternate L1 build: use its vmlinux BTF and bzImage together for stock admission')
+parser.add_argument('--xadd-descriptor',action='store_true',help='XADD family: omit qword source alignment facts and check rejection of an actually misaligned word')
 parser.add_argument('--late-memory',action='store_true',help='retry MC memory rules after the normal optimizer')
 parser.add_argument('--following-alignment',action='store_true',help='exchange family: require the following source access to prove argument alignment')
 parser.add_argument('--family',choices=('xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
@@ -39,12 +40,12 @@ def command(label,argv,**kwargs):
     with (out/(label+'.log')).open('wb') as log:
         subprocess.run(argv,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,check=True,**kwargs)
 
-def guest(mode,image):
+def guest(mode,image,object_path=None,expect_rejected=False):
     native=mode=='native';fs=build/('rootfs-'+mode)
     for directory in ('bin','dev','proc','sys'): (fs/directory).mkdir(parents=True,exist_ok=True)
     shutil.copy2('/bin/busybox',fs/'bin/busybox')
     shutil.copy2(build/('oracle' if native else 'runner'),fs/'run')
-    if not native:shutil.copy2(build/('execution.o' if mode=='bpf' and args.test_btf else 'closure.o'),fs/'closure.o')
+    if not native:shutil.copy2(object_path or build/('execution.o' if mode=='bpf' and args.test_btf else 'closure.o'),fs/'closure.o')
     (fs/'init').write_text('''#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 /bin/busybox mount -t proc proc /proc
@@ -62,7 +63,7 @@ if [ -f /verifier.log ]; then
 fi
 echo ASM_RC=$status
 while true; do /bin/busybox sleep 60; done
-'''.replace('ARG','--load-only' if mode=='admission' else ''))
+'''.replace('ARG','--load-only' if mode.startswith('admission') else ''))
     (fs/'init').chmod(0o755)
     listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
     archive=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],input=listing,cwd=fs,capture_output=True,check=True).stdout
@@ -87,12 +88,19 @@ while true; do /bin/busybox sleep 60; done
         if kind+'_END' in text:
             data=gzip.decompress(base64.b64decode(text.split(kind+'_BEGIN',1)[1].split(kind+'_END',1)[0]))
             (out/(mode+'-'+kind.lower()+'.log')).write_bytes(data)
-    if 'ASM_RC=0' not in text:raise RuntimeError(f'{mode} failed: {path}')
+    if expect_rejected:
+        verdict=(out/(mode+'-verifier.log')).read_text()
+        if 'ASM_RC=1' not in text or 'misaligned' not in verdict:
+            raise RuntimeError(f'{mode}: expected a stock alignment rejection: {path}')
+    elif 'ASM_RC=0' not in text:raise RuntimeError(f'{mode} failed: {path}')
     return [line for line in (out/(mode+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
 
 try:
     source=HERE/('xadd_driver.c' if args.family=='xadd' else 'following_paths_driver.c' if args.family=='following-paths' else 'pointer_cmp_driver.c' if args.family=='pointer-compare' else 'cmov_driver.c' if args.family=='conditional-moves' else 'merged_exchange_driver.c' if args.family=='merged-exchanges' else 'exchange_driver.c' if args.family=='memory-exchange' else 'late_arithmetic_driver.c' if args.family=='late-arithmetic' else 'private_bits_driver.c' if args.family=='private-bit-updates' else 'indexed_gs_driver.c' if args.family=='indexed-gs' else 'module_writes_driver.c' if args.family=='module-writes' else 'logical_driver.c' if args.family=='locked-logical' else 'narrow_bits_driver.c' if args.family=='narrow-bits' else 'move_choices_driver.c' if args.family=='memory-choices' else 'sha256_driver.c' if args.family=='sha256' else 'memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else ['-DLOCAL_ARITHMETIC_DRIVER'] if args.family=='local-arithmetic' else ['-DLOCAL_EXCHANGE_DRIVER'] if args.family=='local-exchanges' else []
+    if args.xadd_descriptor:
+        if args.family!='xadd' or not args.kop_bindings_plugin:raise ValueError('--xadd-descriptor requires xadd and matching instruction bindings')
+        defines+=['-DXADD_DESCRIPTOR_DRIVER']
     if args.late_memory:defines+=['-DLATE_MEMORY_DRIVER']
     if args.following_alignment:
         if args.family!='memory-exchange':raise ValueError('--following-alignment requires memory-exchange')
@@ -175,6 +183,12 @@ try:
     native=guest('native',args.canonical/'image.bzImage')
     bpf=guest('bpf',args.test_image)
     guest('admission',admission_image)
+    if args.xadd_descriptor:
+        command('misaligned-driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g','-DXADD_MISALIGNED_DRIVER','-emit-llvm','-c',source,'-o',build/'misaligned.bc'])
+        command('misaligned-lift',['opt-18',*binding_plugins,'-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify',build/'misaligned.bc','-o',build/'misaligned-lifted.bc'],env=dict(__import__('os').environ,P_X86_TABLE=str(args.canonical/'p-source-table.tsv'),EBPFOS_TYPE_BTF=str(admission_btf)))
+        command('misaligned-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'misaligned-lifted.bc','-o',build/'misaligned.o'])
+        for name in ('misaligned.bc','misaligned-lifted.bc','misaligned.o'):shutil.copy2(build/name,out/name)
+        guest('admission-misaligned',admission_image,build/'misaligned.o',expect_rejected=True)
     if len(native)!=1024 or native!=bpf:raise RuntimeError('instruction-family mismatch; raw cases retained')
     if args.family in ('memory-exchange','merged-exchanges','conditional-moves','pointer-compare','following-paths'):
         if any(line.split()[4]!='0' for line in native+bpf):
@@ -226,7 +240,9 @@ try:
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='xadd':
         summary=json.loads((out/'summary.json').read_text())
-        summary['observables']='32/64-bit old words, wrapping sums and unchanged neighboring fields; source-aligned LOCK accesses with and without compiler memory clobbers; sequential differential, not an interruption or concurrency proof'
+        summary['xadd_descriptor']=args.xadd_descriptor
+        summary['misaligned_word_rejected']=args.xadd_descriptor
+        summary['observables']='32/64-bit old words, wrapping sums and unchanged neighboring fields; LOCK accesses with and without compiler memory clobbers; qword descriptor mode omits IR alignment facts; sequential differential, not an interruption or concurrency proof'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='narrow-bits':
         summary=json.loads((out/'summary.json').read_text())
