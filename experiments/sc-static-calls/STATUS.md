@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Fixed stack code-slot candidate: deferred; no canonical effect change | 0; compiler unchanged | Not executed |
 | Exact code transport retains every native slot alternative | 0 credited; next full WK pending | KVM pending |
 | Unknown writes retain every matching native callback field | 0 credited; next full WK pending | KVM pending |
 | All matching native SSA declarations constrain memory effects | 0 credited; next full WK pending | KVM pending |
@@ -22,7 +23,16 @@ dispatches are unchanged; 274 object summaries retain additional uncertainty.
 APIC read and `clocksource.read` remain the first hubs in [the ranking](PRIORITY.md).
 WK 121314 predates this rule: **2,717 admitted / 2,520 closure-complete**;
 no execution or admission increase attributed to SC.
-The 18 reported WK regressions are owned by U/V; none is assigned to SC.
+WK's completed comparison reports 31 admission losses, owned by U/V;
+none is assigned to SC.
+
+The fixed stack code-slot candidate passes compiler controls and canonical
+LLVM verification, but changes no target set, call, write or binding effect.
+It stays out of the product. APIC read and clocksource read still lead the
+ranking; their unresolved updates/writer effects remain the blocking work.
+Candidate evidence: `results/sc-stack-code-transport-20261009.tar.gz`:
+`decision.json`, `summary.json`, `checks.json`, `candidate.diff`, compiler
+snapshots and raw logs. No WK admission or KVM execution credited.
 
 Raw: `results/sc-code-transport-fields-20261009.tar.gz`: `summary.json`,
 `checks.json`, effect deltas, before/guarded reports, compiler snapshots,
