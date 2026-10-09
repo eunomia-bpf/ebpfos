@@ -44,7 +44,8 @@ inline uint64_t writableScalarExtent(llvm::Argument &argument, llvm::DIType *sou
   if(bits!=8 && bits!=16 && bits!=32 && bits!=64)return false;
   return bits/8;
 }
-inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument) {
+inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument,
+                                        bool untrustedRead = false) {
   using namespace llvm;
   auto *scope=argument.getParent()->getSubprogram();
   if(!scope || !scope->getType())return nullptr;
@@ -54,7 +55,15 @@ inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument) {
   bool described=false,conflict=false;
   auto inspect=[&](DILocalVariable *variable) {
     if(variable->getScope()!=scope || variable->getArg()!=argument.getArgNo()+1)return;
-    described=true;conflict|=variable->getType()!=source || !variable->getAnnotations().empty();
+    described=true;conflict|=variable->getType()!=source;
+    auto *annotations=variable->getAnnotations().get();
+    if (annotations) for (const llvm::MDOperand &entry : annotations->operands()) {
+      auto *tag=llvm::dyn_cast_or_null<llvm::MDNode>(entry.get());
+      auto *kind=tag && tag->getNumOperands()==2 ? llvm::dyn_cast<llvm::MDString>(tag->getOperand(0)) : nullptr;
+      auto *value=kind ? llvm::dyn_cast<llvm::MDString>(tag->getOperand(1)) : nullptr;
+      conflict|=!untrustedRead || !kind || !value || kind->getString()!="btf_decl_tag" ||
+          value->getString()!="arg:untrusted";
+    }
   };
   for(DINode *node:scope->getRetainedNodes())
     if(auto *variable=dyn_cast<DILocalVariable>(node))inspect(variable);

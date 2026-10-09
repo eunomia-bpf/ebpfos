@@ -59,7 +59,35 @@ EXTRA
         return p
 
     plain = '%x = ptrtoint ptr %a to i64\n %r = add i64 %x, %n\n ret i64 %r'
+    slots = '!15 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !3, size: 64)'
+    slot_signature = '!15, !15, !3, !3, !3, !2'
+    forwarding = slots + '''
+declare void @llvm.dbg.value(metadata, metadata, metadata)
+define internal i64 @forward(ptr %output, ptr %input) !dbg !20 {
+ call void @llvm.dbg.value(metadata ptr %output, metadata !23, metadata !DIExpression()), !dbg !25
+ call void @llvm.dbg.value(metadata ptr %input, metadata !24, metadata !DIExpression()), !dbg !25
+ %value = load volatile ptr, ptr %input, align 8, !dbg !25
+ store ptr %value, ptr %output, align 8, !dbg !25
+ ret i64 19, !dbg !25
+}
+!20 = distinct !DISubprogram(name: "forward", scope: !1, file: !1, line: 1, type: !21, spFlags: DISPFlagDefinition | DISPFlagLocalToUnit, unit: !0)
+!21 = !DISubroutineType(types: !22)
+!22 = !{!2, !15, !15}
+!23 = !DILocalVariable(name: "output", arg: 1, scope: !20, file: !1, line: 1, type: !15)
+!24 = !DILocalVariable(name: "input", arg: 2, scope: !20, file: !1, line: 1, type: !15)
+!25 = !DILocation(line: 1, column: 1, scope: !20)
+'''
     cases = [
+        ('forwarded-pointer', '%r = call i64 @forward(ptr %b, ptr %a)\n ret i64 %r', forwarding, '', slot_signature, '', True),
+        ('forwarded-write', '%r = call i64 @forward(ptr %b, ptr %a)\n ret i64 %r', forwarding.replace('ret i64 19, !dbg !25', 'store ptr null, ptr %input, !dbg !25\n ret i64 19, !dbg !25'), '', slot_signature, '', False),
+        ('forwarded-atomic', '%r = call i64 @forward(ptr %b, ptr %a)\n ret i64 %r', forwarding.replace('load volatile ptr, ptr %input, align 8', 'load atomic ptr, ptr %input acquire, align 8'), '', slot_signature, '', False),
+        ('forwarded-unknown', '%r = call i64 @forward(ptr %b, ptr %a)\n ret i64 %r', forwarding.replace('ret i64 19, !dbg !25', 'call void @unknown(ptr %input), !dbg !25\n ret i64 19, !dbg !25') + '\ndeclare void @unknown(ptr)', '', slot_signature, '', False),
+        ('stored-pointer', '%x = load ptr, ptr %a\n store ptr %x, ptr %b\n ret i64 %n', slots, '', slot_signature, '', True),
+        ('stored-incoming', 'store ptr %a, ptr %b\n ret i64 %n', slots, '', slot_signature, '', False),
+        ('stored-atomic', '%x = load ptr, ptr %a\n store atomic ptr %x, ptr %b release, align 8\n ret i64 %n', slots, '', slot_signature, '', False),
+        ('stored-external', '%x = load ptr, ptr %a\n store ptr %x, ptr @external_slot\n ret i64 %n', slots + '\n@external_slot = global ptr null', '', slot_signature, '', False),
+        ('stored-partial', '%x = load ptr, ptr %a\n %bits = ptrtoint ptr %x to i64\n %small = trunc i64 %bits to i32\n store i32 %small, ptr %b\n ret i64 %n', slots, '', slot_signature, '', False),
+        ('stored-owned', '%x = load ptr, ptr %a\n store ptr %x, ptr %b\n ret i64 %n', slots, '', slot_signature, ', annotations: !7', False),
         ('word', plain, '', '', None, '', True),
         ('narrow', '%x = ptrtoint ptr %a to i8\n %z = zext i8 %x to i64\n ret i64 %z', '', '', None, '', True),
         ('observe-call', '%x = ptrtoint ptr %a to i64\n %r = call i64 @observer(i64 %x)\n ret i64 %r', 'declare i64 @observer(i64)', '', None, '', True),
@@ -109,6 +137,12 @@ define i64 @caller(i64 %n, ptr %memory) {
     opt = ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
            '-passes=ebpfos-scalar-arg-packets,verify']
     for name, body, extra, attributes, signature, tag, expected in cases:
+        if name.startswith('stored-'):
+            body = 'call void @llvm.dbg.value(metadata ptr %b, metadata !16, metadata !DIExpression())\n' + body
+            extra += '''
+declare void @llvm.dbg.value(metadata, metadata, metadata)
+!16 = !DILocalVariable(name: "output", arg: 2, scope: !4, file: !1, line: 1, type: !15)
+'''
         p = source(name, body, extra, attributes, signature, tag)
         output = a.out / (name + '.bc')
         run(name, [*opt, p, '-o', output])
@@ -129,6 +163,26 @@ define i64 @caller(i64 %n, ptr %memory) {
         else:
             run(name + '-before', ['opt-18', '-passes=verify', p, '-o', a.out / (name + '-before.bc')])
             assert output.read_bytes() == (a.out / (name + '-before.bc')).read_bytes(), name
+    # Retain the non-first read formal through extraction. Changed definitions
+    # must override their earlier read contract rather than trusting the tag.
+    forwarded = source('forward-contract', '%r = call i64 @forward(ptr %b, ptr %a)\n ret i64 %r',
+                       forwarding, signature=slot_signature)
+    prepared = a.out / 'forward-prepared'
+    run('forward-prepare', [a.units.resolve(), '--prepare', '--input', forwarded, '--out', prepared])
+    described = run('forward-described', ['llvm-dis-18', prepared / 'linked.bc', '-o', '-'])
+    assert '"ebpfos.read.graph"="read"' in described
+    units = a.out / 'forward-units'
+    run('forward-extract', [a.units.resolve(), '--input', prepared / 'linked.bc', '--out', units])
+    rows = list(csv.DictReader((units / 'functions-0.tsv').open(), delimiter='\t'))
+    index = next(row['id'] for row in rows if row['function'] == 'root')
+    run('forward-declaration', [*opt, units / (index + '.bc'), '-o', a.out / 'forward-caller.bc'])
+    assert 'ADDRESS_VALUE_ARGUMENTS root arguments=1' in (a.out / 'forward-declaration.log').read_text()
+    changed = a.out / 'forward-changed.ll'
+    changed.write_text(described.replace('%value = load volatile ptr, ptr %input',
+                       'store ptr null, ptr %input, align 8\n  %value = load volatile ptr, ptr %input'))
+    run('forward-recheck', [*opt, changed, '-o', a.out / 'forward-rechecked.bc'])
+    assert 'ADDRESS_VALUE_ARGUMENTS root' not in (a.out / 'forward-recheck.log').read_text()
+
     # Later optimization must retain the prepared slot choice, even when a
     # different reader becomes eligible or the chosen load disappears. A
     # marker never authorizes a changed body that now writes through the slot.
@@ -257,6 +311,7 @@ define i64 @caller(i64 %n) {
                'pointer_result_and_source_prototype_retained': True,
                'prepared_reader_slot_retained_and_body_rechecked': True,
                'ignored_forwarding_propagates_in_either_module_order_and_rechecks_bodies': True,
+               'read_forwarding_declarations_retained_and_changed_bodies_rechecked': True,
                'extracted_logical_abi_preserved': True, 'linker_refuses_pointer_record_mismatch': True,
                'callback_table_source_prototype_preserved': True,
                'unused_argument_linker_refuses_pointer_record_mismatch': True,

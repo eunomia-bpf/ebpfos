@@ -4,6 +4,7 @@
 #include "../debug_linkage.h"
 #include "readonly_source_types.h"
 #include "numeric_address_uses.h"
+#include "numeric_pointer_reads.h"
 #include "read_loads.h"
 #include "llvm/IR/IRBuilder.h"
 
@@ -92,7 +93,8 @@ inline bool checkedReadBody(llvm::Function &function) {
 }
 
 inline bool readAddressArgument(llvm::Argument &argument,
-                                llvm::SmallPtrSetImpl<llvm::LoadInst *> &reads) {
+                                llvm::SmallPtrSetImpl<llvm::LoadInst *> &reads,
+                                llvm::SmallPtrSetImpl<llvm::Argument *> *forwarded = nullptr) {
   using namespace llvm;
   SmallVector<Value *, 16> pending{&argument}; SmallPtrSet<Value *, 32> seen;
   bool observed = false;
@@ -101,6 +103,12 @@ inline bool readAddressArgument(llvm::Argument &argument,
     for (Use &use : value->uses()) {
       auto *user = use.getUser();
       if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user)) continue;
+      // An unowned output slot can observe loaded address representations.
+      // This consumes only bits: neither the incoming address nor its loaded
+      // value obtains writable memory authority through the argument record.
+      if (auto *store = dyn_cast<StoreInst>(user); store &&
+          store->getValueOperand() == value && pointerRepresentationStore(*store) &&
+          loadedPointerRepresentation(*value)) continue;
       if (auto *integer = dyn_cast<PtrToIntInst>(user)) {
         if (integer->getPointerOperand() != value || !integer->getType()->isIntegerTy() ||
             integer->getType()->getIntegerBitWidth() > 64 || !numericAddressUses(*integer)) return false;
@@ -127,11 +135,33 @@ inline bool readAddressArgument(llvm::Argument &argument,
       }
       auto *call = dyn_cast<CallInst>(user);
       auto *callee = call ? call->getCalledFunction() : nullptr;
-      if (!call || !call->isArgOperand(&use) || call->getArgOperandNo(&use) != 0 ||
-          call->hasOperandBundles() || call->isMustTailCall() || !callee ||
-          callee->isDeclaration() || callee->arg_size() != 1 ||
-          !checkedReadBody(*callee)) return false;
-      observed = true;
+      if (!call || !call->isArgOperand(&use) || call->hasOperandBundles() ||
+          call->isMustTailCall() || !callee ||
+          callee->isInterposable() || call->getFunctionType() != callee->getFunctionType()) return false;
+      unsigned index = call->getArgOperandNo(&use);
+      if (index >= callee->arg_size()) return false;
+      auto &formal = *callee->getArg(index);
+      if (callee->isDeclaration()) {
+        auto contract=callee->getAttributes().getParamAttr(index,"ebpfos.read.graph");
+        if (!contract.isStringAttribute() || contract.getValueAsString()!="read") return false;
+        observed=true;
+        continue;
+      }
+      if (index == 0 && callee->arg_size() == 1 && checkedReadBody(*callee)) {
+        observed = true;
+        continue;
+      }
+      // Close ordinary forwarding through the real callee body, including
+      // other scalar or output arguments. Only a retained whole-image contract
+      // describes a declaration; available formals must satisfy the same
+      // read/representation graph and exclude special memory ABIs.
+      auto *source = dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(formal, true)));
+      if (formal.hasByValAttr() || formal.hasInAllocaAttr() || formal.hasPreallocatedAttr() ||
+          formal.hasStructRetAttr() || !source || source->getTag() != dwarf::DW_TAG_pointer_type ||
+          source->getSizeInBits() != 64 || source->getDWARFAddressSpace() ||
+          !source->getAnnotations().empty() || !readonlySourcePointee(source->getBaseType())) return false;
+      if (forwarded) forwarded->insert(&formal);
+      pending.push_back(&formal);
     }
   }
   return observed;
@@ -285,6 +315,15 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     }
     if (selected.empty() || pointers - selected.size() > 4) continue;
     if (describeOnly) {
+      // Each extracted caller retains these read-only forwarding contracts;
+      // definitions recheck the complete graph rather than trusting the tag.
+      for (unsigned index : readers) {
+        SmallPtrSet<Argument *,32> forwarded;
+        SmallPtrSet<LoadInst *,32> reads;
+        if (!readAddressArgument(*old->getArg(index),reads,&forwarded)) continue;
+        for (Argument *formal : forwarded)
+          formal->addAttr(Attribute::get(module.getContext(),"ebpfos.read.graph","read"));
+      }
       // A callback table still has its C prototype during binding analysis.
       // Carry the proven value requirement through extraction; each real
       // body is checked again, and declarations use that same physical ABI.
