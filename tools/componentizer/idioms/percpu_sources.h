@@ -5,6 +5,7 @@
 #include "percpu_current_offset.h"
 #include "llvm/ADT/StringMap.h"
 #include "llvm/MC/MCParser/AsmLexer.h"
+#include <set>
 
 namespace x86_effects {
 // Establish storage identity on the complete image, before cutting units.
@@ -155,41 +156,71 @@ inline Value *explicitCpuIndex(Value *value, Module &module) {
 }
 
 inline bool closedInstanceView(IntToPtrInst &pointer, uint64_t size, StringMap<bool> &cache) {
-  SmallPtrSet<User *, 16> seen;
-  SmallVector<User *, 16> pending(pointer.users());
+  // Follow ordinary compiled calls as part of the same storage view. Passing
+  // the pointer does not grant trust to a loaded pointer member: those loads
+  // retain their source IR and must still pass the stock pointer analysis.
+  // Address observations, escapes, unknown calls and cross-object accesses
+  // cannot be rebound to independently allocated CPU instances.
+  struct View { Value *base; int64_t offset; };
+  SmallVector<View, 16> roots{{&pointer, 0}};
+  std::set<std::pair<Value *, int64_t>> visited;
   const auto &layout = pointer.getModule()->getDataLayout();
-  auto bounded = [&](Value *address, Type *type) {
-    if (!type || !type->isSized() || layout.getTypeStoreSize(type).isScalable()) return false;
-    int64_t offset = 0;
-    if (GetPointerBaseWithConstantOffset(address, offset, layout) != &pointer ||
-        offset < 0 || uint64_t(offset) > size) return false;
-    return layout.getTypeStoreSize(type) <= size - uint64_t(offset);
+  auto position = [&](Value *address, View view) -> std::optional<int64_t> {
+    int64_t delta = 0, offset = 0;
+    if (GetPointerBaseWithConstantOffset(address, delta, layout) != view.base ||
+        __builtin_add_overflow(view.offset, delta, &offset) ||
+        offset < 0 || uint64_t(offset) > size) return std::nullopt;
+    return offset;
   };
-  while (!pending.empty()) {
-    auto *user = pending.pop_back_val();
-    if (!seen.insert(user).second) continue;
-    if (isa<GEPOperator>(user) || isa<BitCastOperator>(user)) {
-      append_range(pending, user->users()); continue;
-    }
-    if (auto *load = dyn_cast<LoadInst>(user)) {
-      if (!load->getType()->isIntegerTy() || !bounded(load->getPointerOperand(), load->getType())) return false;
-    } else if (auto *store = dyn_cast<StoreInst>(user)) {
-      if (!store->getValueOperand()->getType()->isIntegerTy() ||
-          !bounded(store->getPointerOperand(), store->getValueOperand()->getType())) return false;
-    } else if (auto *atomic = dyn_cast<AtomicRMWInst>(user)) {
-      if (!atomic->getValOperand()->getType()->isIntegerTy() ||
-          !bounded(atomic->getPointerOperand(), atomic->getValOperand()->getType())) return false;
-    } else if (auto *atomic = dyn_cast<AtomicCmpXchgInst>(user)) {
-      if (!atomic->getNewValOperand()->getType()->isIntegerTy() ||
-          !bounded(atomic->getPointerOperand(), atomic->getNewValOperand()->getType())) return false;
-    } else if (auto *call = dyn_cast<CallBase>(user)) {
-      for (unsigned i = 0; i < call->arg_size(); ++i) {
-        auto *address = call->getArgOperand(i);
-        if (address->getType()->isPointerTy() && getUnderlyingObject(address) == &pointer &&
-            !bounded(address, call->getParamElementType(i))) return false;
+  auto bounded = [&](Value *address, Type *type, View view) {
+    if (!type || !type->isSized() || layout.getTypeStoreSize(type).isScalable()) return false;
+    auto offset = position(address, view);
+    return offset && layout.getTypeStoreSize(type) <= size - uint64_t(*offset);
+  };
+  while (!roots.empty()) {
+    View view = roots.pop_back_val();
+    if (!visited.insert({view.base, view.offset}).second) continue;
+    SmallPtrSet<User *, 16> seen;
+    SmallVector<User *, 16> pending(view.base->users());
+    while (!pending.empty()) {
+      auto *user = pending.pop_back_val();
+      if (!seen.insert(user).second) continue;
+      if (isa<GEPOperator>(user) || isa<BitCastOperator>(user)) {
+        append_range(pending, user->users()); continue;
       }
-      if (!onlyGsMemory(*call, pointer, cache, false)) return false;
-    } else return false;
+      if (auto *load = dyn_cast<LoadInst>(user)) {
+        if (!bounded(load->getPointerOperand(), load->getType(), view)) return false;
+      } else if (auto *store = dyn_cast<StoreInst>(user)) {
+        if (!bounded(store->getPointerOperand(), store->getValueOperand()->getType(), view) ||
+            (store->getValueOperand()->getType()->isPointerTy() &&
+             getUnderlyingObject(store->getValueOperand()) == view.base)) return false;
+      } else if (auto *atomic = dyn_cast<AtomicRMWInst>(user)) {
+        if (!atomic->getValOperand()->getType()->isIntegerTy() ||
+            !bounded(atomic->getPointerOperand(), atomic->getValOperand()->getType(), view)) return false;
+      } else if (auto *atomic = dyn_cast<AtomicCmpXchgInst>(user)) {
+        if (!atomic->getNewValOperand()->getType()->isIntegerTy() ||
+            !bounded(atomic->getPointerOperand(), atomic->getNewValOperand()->getType(), view)) return false;
+      } else if (auto *call = dyn_cast<CallBase>(user)) {
+        auto *callee = call->getCalledFunction();
+        bool assembly = isa<InlineAsm>(call->getCalledOperand());
+        if (!assembly && (!callee || callee->isDeclaration() || callee->isVarArg() ||
+                          call->getNumOperandBundles())) return false;
+        for (unsigned i = 0; i < call->arg_size(); ++i) {
+          auto *address = call->getArgOperand(i);
+          if (!address->getType()->isPointerTy() || getUnderlyingObject(address) != view.base) continue;
+          if (assembly) {
+            if (!bounded(address, call->getParamElementType(i), view)) return false;
+          } else {
+            auto offset = position(address, view);
+            if (!offset || i >= callee->arg_size() ||
+                !callee->getArg(i)->getType()->isPointerTy() ||
+                callee->getArg(i)->getType()->getPointerAddressSpace()) return false;
+            roots.push_back({callee->getArg(i), *offset});
+          }
+        }
+        if (assembly && !onlyGsMemory(*call, *view.base, cache, false)) return false;
+      } else return false;
+    }
   }
   return true;
 }
@@ -337,11 +368,8 @@ inline void analyzeCpuStorage(Module &module) {
         module.getDataLayout().getTypeAllocSize(global.getValueType()) > 0;
     SmallVector<CpuSelection, 4> selections;
     if (valid) valid = discoverCpuSelections(global, selections, cache);
-    // Explicit instance access currently covers scalar objects only. No
-    // loaded pointer slot can become an invented pointee capability.
-    if (valid && !selections.empty())
-      valid = !pointerBytes(global.getValueType(), 0,
-          module.getDataLayout().getTypeAllocSize(global.getValueType()), module.getDataLayout());
+    // A closed view retains its actual record, initialization and pointer
+    // members. Rebinding storage adds no annotation to a loaded pointer slot.
     if (valid) {
       global.setMetadata("ebpfos.percpu.gs-only", MDNode::get(module.getContext(), {}));
       for (auto selection : selections) {
