@@ -11,6 +11,7 @@
 #include "read_loads.h"
 #include "checked_read_body.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/ValueHandle.h"
 #include "llvm/Transforms/Utils/LowerMemIntrinsics.h"
@@ -40,6 +41,42 @@ inline bool unusedAddressArgument(llvm::Argument &argument) {
     }
   }
   return true;
+}
+// Hashing and comparing an incoming address consumes its representation, even
+// when the hash indexes a different object. Close every pointer use: no load,
+// store, reconstructed pointer, escaped call or acquired memory authority.
+inline bool numericAddressArgument(llvm::Argument &argument) {
+  using namespace llvm;
+  SmallVector<Value *, 8> pending{&argument}; SmallPtrSet<Value *, 16> seen;
+  bool observed = false;
+  while (!pending.empty()) {
+    auto *value = pending.pop_back_val(); if (!seen.insert(value).second) continue;
+    for (User *user : value->users()) {
+      if (isa<DbgVariableIntrinsic>(user)) continue;
+      if (auto *integer = dyn_cast<PtrToIntInst>(user)) {
+        if (integer->getType()->getIntegerBitWidth() > 64 ||
+            !numericAddressUses(*integer, [](User &user, Value &, Use &use) {
+              auto *gep = dyn_cast<GetElementPtrInst>(&user);
+              if (!gep || &use == &gep->getOperandUse(0)) return false;
+              auto *base = getUnderlyingObject(gep->getPointerOperand());
+              return isa<Argument>(base) || isa<GlobalVariable>(base) ||
+                  isa<AllocaInst>(base) || isa<LoadInst>(base) || isa<CallInst>(base);
+            })) return false;
+        observed = true; continue;
+      }
+      if (isa<ICmpInst>(user)) { observed = true; continue; }
+      if (auto *gep = dyn_cast<GetElementPtrInst>(user)) {
+        if (gep->getPointerOperand() != value || gep->getPointerAddressSpace()) return false;
+        pending.push_back(gep); continue;
+      }
+      if (auto *cast = dyn_cast<BitCastInst>(user)) {
+        if (!cast->getType()->isPointerTy() || cast->getType()->getPointerAddressSpace()) return false;
+        pending.push_back(cast); continue;
+      }
+      return false;
+    }
+  }
+  return observed;
 }
 // An explicit integral-pointer observation needs the pointer's bits, not a
 // pointer register. Recover that physical value ABI before argument packing.
@@ -260,8 +297,11 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           argument.getType()->isPointerTy() &&
           readAddressArgument(argument,reads,nullptr,nullptr,&returned) && returned;
       return argument.getType()->isPointerTy() &&
-          (returnedRead || indexedReaders.contains(&argument) || exchangeAddressArgument(argument) || userAddressArgument(argument) || (old->isDeclaration() &&
+          (numericAddressArgument(argument) || (descriptor.isStringAttribute() &&
+           descriptor.getValueAsString()=="i64" && unusedAddressArgument(argument)) ||
+           returnedRead || indexedReaders.contains(&argument) || exchangeAddressArgument(argument) || userAddressArgument(argument) || (old->isDeclaration() &&
            descriptor.isStringAttribute() && (descriptor.getValueAsString()=="exchange" || descriptor.getValueAsString()=="user" ||
+               descriptor.getValueAsString()=="i64" ||
                descriptor.getValueAsString()=="read" ||
                descriptor.getValueAsString()=="read-result")));
     });
@@ -280,6 +320,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     if (unsupported && !describeOnly) continue;
     SmallVector<unsigned, 8> selected;
     SmallVector<unsigned, 8> discarded;
+    SmallVector<unsigned, 8> numericViews;
     SmallVector<unsigned, 8> readers;
     SmallVector<unsigned, 8> returnedReaders;
     SmallVector<unsigned, 8> readCandidates;
@@ -295,6 +336,11 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       bool eligible = true, observed = false;
       bool unused = unusedAddressArgument(argument);
       auto descriptor = old->getAttributes().getParamAttr(argument.getArgNo(), "ebpfos.address.value");
+      bool numericDescriptor = descriptor.isStringAttribute() && descriptor.getValueAsString() == "i64";
+      bool numeric = !old->isDeclaration() ? numericAddressArgument(argument) : numericDescriptor;
+      // Optimization can erase a prepared observation. Retain its word slot,
+      // while a changed body with actual uses must satisfy the graph again.
+      if (numericDescriptor && unused) { unused = false; numeric = true; }
       SmallPtrSet<LoadInst *, 32> argumentReads;
       bool returned=false;
       bool read = !old->isDeclaration() && readAddressArgument(argument, argumentReads);
@@ -314,7 +360,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           descriptor.isStringAttribute() && descriptor.getValueAsString()=="exchange";
       bool userAddress = !old->isDeclaration() ? userAddressArgument(argument) :
           descriptor.isStringAttribute() && descriptor.getValueAsString()=="user";
-      if (!wide && !exchange && !userAddress && !returnedRead && !indexedRead && !readDescriptor) continue;
+      if (!wide && !numeric && !exchange && !userAddress && !returnedRead && !indexedRead && !readDescriptor) continue;
       if (old->isDeclaration()) { unused = discard; read = readDescriptor;returnedRead=returnedDescriptor; }
       // Extraction and later optimization must use the prepared slot choice.
       // If its reads disappear, retain the same physical address-word ABI.
@@ -338,12 +384,12 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           // retaining them on an integer would be invalid. In particular,
           // literal string callers may carry dereferenceable while the
           // extracted root has no callers. Both must choose the same ABI.
-          if ((returnedRead || indexedRead || (old->isDeclaration() && readDescriptor)) && attribute.isIntAttribute()) {
+          if ((numeric || returnedRead || indexedRead || (old->isDeclaration() && readDescriptor)) && attribute.isIntAttribute()) {
             auto kind=attribute.getKindAsEnum();
             return kind==Attribute::Alignment || kind==Attribute::Dereferenceable ||
                 kind==Attribute::DereferenceableOrNull;
           }
-          if ((returnedRead || indexedRead || (old->isDeclaration() && readDescriptor)) && attribute.isEnumAttribute() &&
+          if ((numeric || returnedRead || indexedRead || (old->isDeclaration() && readDescriptor)) && attribute.isEnumAttribute() &&
               attribute.getKindAsEnum()==Attribute::NoAlias) return true;
           return !attribute.isStringAttribute() && attribute.isEnumAttribute() &&
               (attribute.getKindAsEnum() == Attribute::NoUndef ||
@@ -370,6 +416,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       auto *pointer = dyn_cast_or_null<DIDerivedType>(source);
       eligible &= pointer && pointer->getTag() == dwarf::DW_TAG_pointer_type &&
           pointer->getSizeInBits() == 64 &&
+          (!numeric || !pointer->getDWARFAddressSpace()) &&
           (pointer->getAnnotations().empty() || (userAddress && userAddressType(pointer)));
       auto inspect = [&](DILocalVariable *variable) {
         if (variable->getScope() != scope || variable->getArg() != argument.getArgNo() + 1) return;
@@ -383,7 +430,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           auto *value = kind ? dyn_cast<MDString>(annotation->getOperand(1)) : nullptr;
           // Type recovery gives unused formals zero-extent untrusted memory.
           // Dropping this unused capability cannot authorize a memory access.
-          eligible &= (unused || read) && kind && value && kind->getString() == "btf_decl_tag" &&
+          eligible &= (unused || read || numeric) && kind && value && kind->getString() == "btf_decl_tag" &&
               value->getString() == "arg:untrusted";
         }
       };
@@ -392,7 +439,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         if (auto *variable = dyn_cast<DILocalVariable>(node)) inspect(variable);
       for (User *user : argument.users()) {
         if (auto *value = dyn_cast<DbgVariableIntrinsic>(user)) { inspect(value->getVariable()); continue; }
-        if (read || unused || (userAddress && describeOnly)) continue;
+        if (read || unused || numeric || (userAddress && describeOnly)) continue;
         auto *conversion = dyn_cast<PtrToIntInst>(user);
         eligible &= conversion && conversion->getType()->isIntegerTy() &&
             conversion->getType()->getIntegerBitWidth() <= 64;
@@ -402,7 +449,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         if (auto *value = dyn_cast<DbgVariableIntrinsic>(&instruction)) inspect(value->getVariable());
         for (DPValue &value : instruction.getDbgValueRange()) inspect(value.getVariable());
       }
-      if (eligible && (unused || read || observed || (userAddress && describeOnly) || (old->isDeclaration() && described))) {
+      if (eligible && (unused || read || numeric || observed || (userAddress && describeOnly) || (old->isDeclaration() && described))) {
         if (read) {
           if (returnedRead || indexedRead || (!wide && readDescriptor)) {
             selected.push_back(argument.getArgNo());readers.push_back(argument.getArgNo());
@@ -412,6 +459,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           continue;
         }
         selected.push_back(argument.getArgNo());
+        if (numeric) numericViews.push_back(argument.getArgNo());
         if (unused) discarded.push_back(argument.getArgNo());
       }
     }
@@ -536,9 +584,10 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         conversion->eraseFromParent();
       }
       if (next->isDeclaration()) continue;
-      if (is_contained(readers, argument.getArgNo())) {
+      if (is_contained(readers, argument.getArgNo()) || is_contained(numericViews, argument.getArgNo())) {
         IRBuilder<> builder(&*next->getEntryBlock().getFirstInsertionPt());
-        argument.replaceAllUsesWith(builder.CreateIntToPtr(replacement, argument.getType(), "read.address"));
+        argument.replaceAllUsesWith(builder.CreateIntToPtr(replacement, argument.getType(),
+            is_contained(readers, argument.getArgNo()) ? "read.address" : "address.value"));
         continue;
       }
       if (is_contained(discarded, argument.getArgNo())) {

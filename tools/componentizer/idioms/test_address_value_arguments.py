@@ -126,7 +126,7 @@ declare void @llvm.dbg.value(metadata, metadata, metadata)
         ('observed-local-tag', 'call void @llvm.dbg.value(metadata ptr %a, metadata !10, metadata !DIExpression())\n' + plain, '''
 declare void @llvm.dbg.value(metadata, metadata, metadata)
 !10 = !DILocalVariable(name: "a", arg: 1, scope: !4, file: !1, line: 1, type: !3, annotations: !7)
-''', '', None, '', False),
+''', '', None, '', True),
         ('unused-escaped', 'ret i64 %n', '@held = global ptr @root', '', None, '', False),
         ('unused-musttail', '%r = musttail call i64 @tail_target(ptr null, ptr %b, ptr %c, ptr %d, ptr %e, i64 %n)\n ret i64 %r',
          'declare i64 @tail_target(ptr, ptr, ptr, ptr, ptr, i64)', '', None, '', False),
@@ -156,8 +156,8 @@ define i64 @caller(i64 %n, ptr %memory) {
         ('read-escape', '%x = load i64, ptr %a\n %z = call i64 @observer(ptr %a)\n ret i64 %x', 'declare i64 @observer(ptr)', '', None, '', False),
         ('store', 'store i64 %n, ptr %a\n ret i64 %n', '', '', None, '', False),
         ('forward', '%x = call i64 @observer(ptr %a)\n ret i64 %x', 'declare i64 @observer(ptr)', '', None, '', False),
-        ('pointer-test', '%x = ptrtoint ptr %a to i64\n %p = icmp eq ptr %a, null\n %r = select i1 %p, i64 0, i64 %x\n ret i64 %r', '', '', None, '', False),
-        ('gep', '%p = getelementptr i8, ptr %a, i64 1\n %x = ptrtoint ptr %p to i64\n ret i64 %x', '', '', None, '', False),
+        ('pointer-test', '%x = ptrtoint ptr %a to i64\n %p = icmp eq ptr %a, null\n %r = select i1 %p, i64 0, i64 %x\n ret i64 %r', '', '', None, '', True),
+        ('gep', '%p = getelementptr i8, ptr %a, i64 1\n %x = ptrtoint ptr %p to i64\n ret i64 %x', '', '', None, '', True),
         ('escaped', plain, '@held = global ptr @root', '', None, '', False),
         ('aliased', plain, '@held = alias i64 (ptr, ptr, ptr, ptr, ptr, i64), ptr @root', '', None, '', False),
         ('nonnull', plain, '', 'nonnull', None, '', True),

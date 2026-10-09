@@ -4,6 +4,25 @@ typedef unsigned long word;
 struct node { struct node *volatile next; word value; };
 static struct node head, tail;
 
+#ifdef NUMERIC_ADDRESS_CONTROL
+struct address_record { word prefix, member; };
+static struct address_record address_records[8];
+static word address_buckets[8];
+__attribute__((noinline)) word v_numeric_address_hash(const struct address_record *p,
+    const struct address_record *base,word salt)
+{
+    word bucket=((((word)p-(word)base)>>3)^salt)&7;
+    return address_buckets[bucket] + (p==base);
+}
+__attribute__((noinline)) word v_numeric_address_member(const word *p,
+    const struct address_record *base,const struct address_record *key)
+{
+    const unsigned char *owner=(const unsigned char *)p-
+        __builtin_offsetof(struct address_record,member);
+    return ((word)owner-(word)base) ^ (owner==(const unsigned char *)key);
+}
+#endif
+
 
 #ifdef LENGTH_OBSERVATION_CONTROL
 static unsigned char span_bytes[32], comparison_bytes[32];
@@ -253,7 +272,16 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     head.value = input[2];
     tail.next = (void *)0;
     tail.value = input[1];
-#if defined(LENGTH_OBSERVATION_CONTROL)
+#if defined(NUMERIC_ADDRESS_CONTROL)
+    for (word i=0;i<8;++i)address_buckets[i]=input[1]^(input[2]+i*17);
+    word index=input[0]&7;
+    const struct address_record *base=&address_records[0];
+    const struct address_record *key=input[0]&8 ? &address_records[index] : base;
+    input[2]=v_numeric_address_hash(&address_records[index],base,input[3]);
+    input[3]=v_numeric_address_member(&address_records[index].member,base,key);
+    input[4]=index;
+    input[5]=key==base;
+#elif defined(LENGTH_OBSERVATION_CONTROL)
     for (word i=0;i<32;++i) {
         span_bytes[i]=(input[1]+input[2]+i*17)&255;
         comparison_bytes[i]=span_bytes[i];
