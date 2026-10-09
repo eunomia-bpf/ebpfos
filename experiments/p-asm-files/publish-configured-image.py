@@ -57,14 +57,16 @@ def main():
     image = identity['input']['image.bzImage'][:12]
     report = f'''# Assembly batch
 
-Configured-image full WK batch: **{summary['compiled']:,}/20,965 compiled /
+Frozen-compiler diagnostic WK baseline: **{summary['compiled']:,}/20,965 compiled /
 {summary['admitted']:,}/20,965 own-body admitted /
 {summary['closure_complete']:,}/20,965 closure-complete**. Auxiliary functions:
 {summary['auxiliary']['compiled']}/{summary['auxiliary']['measured']} compiled,
 {summary['auxiliary']['admitted']} admitted. LLVM 18.1.3; stock verifier on
 U's L1 KVM image SHA256 `{image}`, limits unchanged. All-eBPF boot/BusyBox
 is untested. This is a separate image baseline; no canonical admission delta
-or new instruction-rule acceptance is claimed. [Canonical WK status](../wk-whole-kernel/STATUS.md).
+or new instruction-rule acceptance is claimed. This frozen compiler still
+used the removed assembly-template fallback after MC rejection; these counts
+do not establish MC-only compilation. [Canonical WK status](../wk-whole-kernel/STATUS.md).
 
 All **{assembly['selected']} real assembly catalog rows** (66 attributed,
 54 decoded extents) were attempted together: **{assembly['lifted']} lifted /
@@ -73,7 +75,8 @@ All **{assembly['selected']} real assembly catalog rows** (66 attributed,
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Existing inline/file MC lifters with matching U L1 descriptor BTF/image | First full baseline: {summary['admitted']:,} original own bodies admitted; {compiled}/29 lifted file bodies compile, {admitted}/29 admit. No comparable prior delta | Existing local arithmetic and exchange families: 1,024 separate native/eBPF KVM pairs each, zero differences; no instruction rule changes in this batch |
+| Remove assembly-template fallback after MC rejection | Corrected-compiler WK admission pending; 1,929 sites in 1,029 functions retained explicitly in the full-image compiler replay | No new opcode semantics; 31 host constraint controls pass; old compiler fails the alignment/shared-bit regression. Raw: `results/p-fallback-audit-20261009.tar.gz` |
+| Frozen inline/file compiler with matching U L1 descriptor BTF/image, including the removed template fallback | First full baseline: {summary['admitted']:,} original own bodies admitted; {compiled}/29 lifted file bodies compile, {admitted}/29 admit. No comparable prior delta | Existing local arithmetic and exchange families: 1,024 separate native/eBPF KVM pairs each, zero differences; no instruction rule changes in this batch |
 | Shared YMM shuffle scratch and SHA register-alias coverage (already committed) | Earlier matched replay: +0 source admissions; 27/29 compile, eight admit | One representative family each: 1,024 native/eBPF KVM pairs, zero differences, canonical stock admission |
 | Discard caller-range assumptions and spill trials | +0 source bodies; no trial code shipped | Compiler diagnostics for caller ranges; paired stock loads for earlier spill trials |
 

@@ -1,60 +1,39 @@
 # Assembly batch
 
-All **120 real assembly catalog rows** (66 attributed, 54 decoded extents)
-are attempted together: **29 lifted / 47 weak C-body alias obligations /
-44 unavailable**. Static-call trampolines belong to SC.
-
-Configured-image full WK run **`p-mc-configured-20261008T233556Z` is active**:
-39 matching KOperation descriptors. All **21,292 prepared functions** were
-compiled: **14,464/20,965 original functions** and **245/327 auxiliaries**
-emitted objects. All 29 lifted file bodies were attempted; **27 compile**.
-Stock admission and closure-complete are pending during load preparation. This is a separate image
-baseline; no admission delta against canonical Linux is claimed.
-
-Partial stock pass: **2,788 prepared objects measured, 625 named own-body
-admissions** (including auxiliaries). This is not the full-image headline.
-Recovery retained all 625 verdicts when WK reparsed the 22 real KVM archives;
-remaining load preparations continue without recompilation.
-
-Current canonical totals: [WK status](../wk-whole-kernel/STATUS.md).
-Last matched file-body replay:
-**27/29 compiled, eight named own bodies admitted**, unchanged. All-eBPF
-boot/BusyBox remains untested.
+All **120 real assembly rows** were attempted together: **29 lifted / 47
+weak C-body alias obligations / 44 unavailable**; **27/29** lifted bodies
+compile. Static-call trampolines remain SC's lane.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Resume the frozen compiler recipe and retain complete KVM archives for WK's named-function report | 625 admission verdicts retained in 2,788 partial load measurements; full-image counts pending | Replay of actual KVM records through WK's report reader, 625 → 625; no instruction rule change |
-| Run the existing file and inline MC lifters through WK with matching U L1 BTF/image; freeze compiler sources and isolate P outputs | **14,464/20,965 compiled**; admission pending. All 120 file rows attempted, 29 lifted, 27 compiled | Existing local arithmetic/exchange families: 1,024 separate native/eBPF KVM pairs each, zero differences. No instruction rule changes in this run |
-| Discard caller-range assumptions and earlier spill trials | **+0** lifted/compiled source bodies; no trial code shipped | Compiler diagnostics only for caller ranges; earlier paired stock loads retain the same eight source admissions |
-| Shared YMM byte-shuffle scratch and SHA register-alias coverage (already committed) | **+0** matched source admissions; 27/29 compile, eight admit | One representative family each: **1,024 native/eBPF KVM pairs, zero differences**, canonical stock admission |
+| Remove assembly-template recipes after MC rejection; retain unsupported instructions and require module assembly preparation | Pending WK's next full run. The full prepared-image replay retains 1,929 sites in 1,029 functions previously replaced by the fallback | No new opcode semantics. 31 host constraint tests pass; regression fails on the old compiler for guessed atomic alignment and shared unlocked bit updates |
+| Frozen configured-image compiler, including the removed fallback | 14,464/20,965 original functions compile; full stock admission and closure-complete pending. Partial KVM records: 2,788 prepared objects, 625 named admissions including auxiliaries | Existing local arithmetic/exchange families: 1,024 separate native/eBPF KVM pairs each, zero differences; no rule acceptance claimed |
+| Shared YMM shuffle scratch and SHA register aliases (previously committed) | +0 matched source admissions; 27/29 compile, eight admit | One representative per family: 1,024 native/eBPF KVM pairs each, zero differences |
 
-Extraction stopped at a declaration carrying `DIFlagAllCallsDescribed`.
-V's committed repair `f4d44355` clears that definition-only debug flag.
-The frozen extractor was repaired and all missing units compiled; the
-10,218 completed units and original failure log were retained. This changes
-no executable values or callable types.
+LLVM 18.1.3. The removed fallback was actually executed, not merely present:
+793 INC/DEC sites, 300 locked bit updates, 372 unlocked bit updates, 166
+CMPXCHG, 135 XADD, 155 packed atomic recipes and eight other replacements.
+It guessed alignment, split shared unlocked instructions into loads/stores,
+and replaced five complete page-clear calls. The strict pass leaves these
+instructions explicit rather than inventing their alignment or effects.
+Whole-image MC replacements: 19,359 → 17,430; unresolved sites:
+10,214 → 12,143. These are compiler diagnostics, not admission counts.
 
-The full-image MC profile leaves **MOV 5,210 sites / 3,612 functions** and
-**INC 812 / 428**; 5,144 sites are already bound KOperations. The same
-frozen compiler and WK early passes produced `inline-mc.json` and its log.
+Evidence: `results/p-fallback-audit-20261009.tar.gz` (executed-template audit,
+MC-only full-image replay, build commands, before/after regression and host
+controls). The frozen baseline remains active in
+`results/p-mc-configured-20261008T233556Z/` and will compress its own outputs;
+it uses matching U L1 descriptor BTF/image and still includes the removed
+fallback. Its counts cannot establish MC-only compilation.
+[Current canonical WK results](../wk-whole-kernel/STATUS.md).
 
-Open core bodies require exception/machine-check recovery (nofault copies,
-`copy_mc_enhanced_fast_string`), CPU storage identity (`_prb_read_valid`:
-`cpu_number`; `native_sched_clock`: `cyc2ns`) or P7/P8 task-stack context
-(`__switch_to_asm`). `cpu_number`'s source address is also serialized into
-BPF instruction data by `bpf_do_misc_fixups`; a scalar GS read alone does
-not close its storage uses. These requirements remain open. SHA-RORX and
-BLAKE AVX-512 still exceed the unchanged BPF stack limit.
+Open core requirements: exception recovery for nofault copies and
+`copy_mc_enhanced_fast_string`; CPU storage identity in `_prb_read_valid`
+and `native_sched_clock`; P7/P8 task-stack context for `__switch_to_asm`.
+SHA-RORX and BLAKE AVX-512 still exceed the unchanged BPF stack limit.
+All-eBPF boot/BusyBox remains untested. Canonical IR/BTF/images are referenced.
 
-Evidence: active `results/p-mc-configured-20261008T233556Z/` (compiler/source
-snapshots, matching input hashes and compressed per-function outputs);
-`results/p-core-gs-20261008.tar.gz` (discarded caller-range trial and CPU
-storage uses); `results/p-shuffle-xmm-20261008.tar.gz` (discarded spill trials
-and paired stock replay); `results/p-shuffle-final-kvm-20261008.tar.gz` and
-`results/p-sha-alias-kvm-20261008.tar.gz` (instruction-family differentials).
-Local-operation differentials: `results/p-local-arithmetic-kvm-20261008.tar.gz`,
-`results/p-local-exchanges-kvm-20261008.tar.gz`. Canonical IR/BTF/images are
-referenced, never copied into outputs.
-
-Rerun the configured baseline: `python3 experiments/p-asm-files/run-configured-image.py
---kernel-build .build/u-endstate-kernel --jobs 8 --load-jobs 3`.
+Family evidence: `results/p-local-arithmetic-kvm-20261008.tar.gz`,
+`results/p-local-exchanges-kvm-20261008.tar.gz`,
+`results/p-shuffle-final-kvm-20261008.tar.gz`,
+`results/p-sha-alias-kvm-20261008.tar.gz`.

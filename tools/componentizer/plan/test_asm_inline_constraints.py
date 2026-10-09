@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Host diagnostics for MC constraint binding; execution evidence is in KVM."""
 import os
+import base64
 import json
 from pathlib import Path
 import subprocess
@@ -11,6 +12,32 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_legacy_table_cannot_bypass_mc_memory_checks(self):
+        # These are real rejected families: unknown/insufficient alignment
+        # for LOCK and shared storage for an unlocked bit update. The old
+        # template path guessed alignment or split the single instruction.
+        for instruction,constraints,signature,rule,arguments in (
+                ('lock; incl $0','=*m,*m,~{memory},~{flags}',
+                 'void (ptr, ptr)','atomic_incdec',
+                 'ptr elementtype(i32) %p,ptr elementtype(i32) %p'),
+                ('btsq $1,$0','*m,r,~{memory},~{flags}',
+                 'void (ptr, i64)','kop_bit64_set_nolock',
+                 'ptr elementtype(i64) %p,i64 %index')):
+            fields=['1','asm','legacy',*[base64.b64encode(value.encode()).decode()
+                    for value in (instruction,constraints,signature)],
+                    '1','call','1','1','1',rule]
+            table='\t'.join(fields)+'\n'
+            body=f'''define void @control(ptr align 1 %p,i64 %index) {{
+call void asm sideeffect "{instruction}", "{constraints}"({arguments})
+ret void
+}}'''
+            with self.subTest(instruction=instruction):
+                lifted,_=self.lower(body,legacy_table=table)
+                self.assertIn('asm sideeffect "'+instruction,lifted)
+                self.assertNotIn('atomicrmw',lifted)
+                self.assertNotIn('load volatile',lifted)
+                self.assertNotIn('store volatile',lifted)
+
     def test_locked_byte_masks_require_an_initialized_aligned_integer_cell(self):
         for operation in ('or','and','xor'):
             for bits in (32,64):
@@ -609,11 +636,11 @@ ret i64 %answer
             self.assertIn('call i64 @llvm.read_register',retained)
             self.assertIn('call void @llvm.write_register',retained)
 
-    def lower(self,body,features=None):
+    def lower(self,body,features=None,legacy_table=""):
         with tempfile.TemporaryDirectory() as temporary:
             out=Path(temporary);source=out/'input.ll';result=out/'output.ll'
             source.write_text('target triple = "x86_64-pc-linux-gnu"\n'+body)
-            table=out/'table.tsv';table.write_text('')
+            table=out/'table.tsv';table.write_text(legacy_table)
             env=dict(os.environ,P_X86_TABLE=str(table))
             if features is not None:
                 feature_file=out/'features.tsv'
