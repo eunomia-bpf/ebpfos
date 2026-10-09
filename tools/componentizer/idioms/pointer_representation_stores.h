@@ -5,8 +5,54 @@
 #include "joined_writer_offsets.h"
 #include "writer_pointer_slots.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/IR/DebugInfo.h"
 
 namespace ebpfos {
+// Local iterator records also save loaded address bits. Require an exact,
+// fixed stack allocation and agreeing complete source declarations of its
+// mutable, unowned pointer slot. This establishes storage only: a saved value
+// supplies no pointee authority, and subsequent accesses keep their ordinary
+// read-graph and stock-verifier obligations.
+inline bool localPointerRepresentationStorage(llvm::Value &address) {
+  using namespace llvm;
+  auto *instruction=dyn_cast<Instruction>(&address);
+  if(!instruction)return false;
+  const auto &layout=instruction->getModule()->getDataLayout();
+  int64_t offset=0;
+  auto *allocation=dyn_cast<AllocaInst>(GetPointerBaseWithConstantOffset(&address,offset,layout));
+  auto *count=allocation ? dyn_cast<ConstantInt>(allocation->getArraySize()) : nullptr;
+  if(!allocation || allocation->getAddressSpace() || !count || !count->isOne() || offset<0)return false;
+  auto size=layout.getTypeAllocSize(allocation->getAllocatedType());
+  if(size.isScalable() || uint64_t(offset)>size.getFixedValue() ||
+      8>size.getFixedValue()-uint64_t(offset))return false;
+  bool described=false,valid=true;
+  auto inspect=[&](DILocalVariable *variable,DIExpression *expression) {
+    described=true;
+    auto *type=variable ? mutableStorageType(variable->getType()) : nullptr;
+    valid &= variable && !variable->getArg() && variable->getAnnotations().empty() &&
+        expression && expression->getElements().empty() && type &&
+        type->getSizeInBits()==size.getFixedValue()*8 &&
+        pointerSourceSpan(type,uint64_t(offset),8,8);
+  };
+  for(auto *declaration:findDbgDeclares(allocation))
+    inspect(declaration->getVariable(),declaration->getExpression());
+  for(auto *declaration:findDPVDeclares(allocation))
+    inspect(declaration->getVariable(),declaration->getExpression());
+  // Assignment tracking replaces a stack declaration with the marker on
+  // its allocation. Only the whole-object marker at that exact address is
+  // a layout description; individual field assignments are not declarations.
+  for(auto *assignment:at::getAssignmentMarkers(allocation))
+    if(assignment->getAddress()==allocation) {
+      valid &= assignment->getAddressExpression()->getElements().empty();
+      inspect(assignment->getVariable(),assignment->getExpression());
+    }
+  for(auto *assignment:at::getDPVAssignmentMarkers(allocation))
+    if(assignment->isDbgAssign() && assignment->getAddress()==allocation) {
+      valid &= assignment->getAddressExpression()->getElements().empty();
+      inspect(assignment->getVariable(),assignment->getExpression());
+    }
+  return described && valid;
+}
 // An ordinary full-slot copy observes address bits, without establishing an
 // owned reference or pointee access. Only declared mutable, unannotated output
 // pointer slots qualify; the stock verifier still checks actual writable bytes.
@@ -19,6 +65,7 @@ inline bool pointerRepresentationStorage(llvm::Value *address) {
   if(!module)return false;
   const auto &layout=module->getDataLayout();
   if(layout.getPointerSize(0)!=8)return false;
+  if(localPointerRepresentationStorage(*address))return true;
   auto destination=joinedWriterOffsets(address);
   auto *argument=destination ? destination->root : nullptr;
   if(!argument || argument->hasByValAttr() || argument->hasInAllocaAttr() ||

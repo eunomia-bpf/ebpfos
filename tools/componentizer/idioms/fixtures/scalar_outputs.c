@@ -11,6 +11,24 @@ static word memory[4];
 struct indexed_record { unsigned int values[4]; };
 static struct indexed_record indexed;
 
+#ifdef LOCAL_READ_SLOT_CONTROL
+struct local_read_input { const word *value; word tag; };
+struct local_read_iterator { word guard; const word *value; word tag; };
+static struct local_read_input local_read_input;
+__attribute__((noinline)) word v_local_iterator_read(const struct local_read_iterator *iterator,word mask)
+{
+    __asm__ volatile("" : : : "memory");
+    const word *p=iterator->value;
+    return (p ? *(const volatile word *)p : 0)^iterator->tag^mask;
+}
+__attribute__((noinline)) word v_local_read_slots(const struct local_read_input *input,word mask)
+{
+    struct local_read_iterator iterator={mask^0xabcdefUL,input->value,input->tag};
+    word result=v_local_iterator_read(&iterator,mask);
+    return result^(iterator.value==input->value ? 0x765432UL : 0)^iterator.guard;
+}
+#endif
+
 #ifdef SAVED_READ_CALL_CONTROL
 struct saved_options { word value; const word *gate; };
 struct saved_call_state { const struct saved_options *saved; word flags,guard; };
@@ -262,6 +280,16 @@ __attribute__((noinline)) word v_enclosing_record_update(struct member_node *nod
 
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+#ifdef LOCAL_READ_SLOT_CONTROL
+    wide=input[1];
+    local_read_input.value=(input[0]&1) ? &wide : (void *)0;
+    local_read_input.tag=input[2];
+    input[2]=v_local_read_slots(&local_read_input,input[4]);
+    input[3]=local_read_input.value==((input[0]&1) ? &wide : (void *)0);
+    input[4]=local_read_input.tag;
+    input[5]=wide;
+    return 0;
+#endif
 #ifdef SAVED_READ_CALL_CONTROL
     saved_options.value=input[1];
     saved_options.gate=(input[0]&2) ? &wide : (void *)0;
