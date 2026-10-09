@@ -11,6 +11,28 @@ static word memory[4];
 struct indexed_record { unsigned int values[4]; };
 static struct indexed_record indexed;
 
+#ifdef CONST_UNION_OUTPUT_CONTROL
+struct const_union_output {
+    word guard;
+    union { const unsigned int reader; unsigned int writer; } count;
+    unsigned int padding;
+    word state;
+    union { struct { void *next,*prev; } list; unsigned int number; } links;
+    void __attribute__((btf_type_tag("rcu"))) *rcu;
+};
+static struct { word before;struct const_union_output record;word after; } const_union_state;
+__attribute__((noinline)) word v_const_union_outputs(struct const_union_output *p,word n,word value)
+{
+    __builtin_memset(p,0,sizeof(*p));
+    *(void *volatile *)&p->links.list.next=&p->links;
+    *(void *volatile *)&p->links.list.prev=&p->links;
+    p->count.writer=(n&2) ? ~0U : (unsigned int)value;
+    if(n&1)__atomic_fetch_add(&p->count.writer,(unsigned int)n,__ATOMIC_SEQ_CST);
+    *(volatile word *)&p->state=value^n;
+    return p->count.reader^p->state;
+}
+#endif
+
 #ifdef LOCAL_READ_SLOT_CONTROL
 struct local_read_input { const word *value; word tag; };
 struct local_read_iterator { word guard; const word *value; word tag; };
@@ -280,6 +302,20 @@ __attribute__((noinline)) word v_enclosing_record_update(struct member_node *nod
 
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+#ifdef CONST_UNION_OUTPUT_CONTROL
+    const_union_state.before=input[3];
+    const_union_state.after=input[5];
+    word result=v_const_union_outputs(&const_union_state.record,input[0],input[1]);
+    word untouched=(const_union_state.before==input[3]) && (const_union_state.after==input[5]);
+    input[2]=result;
+    input[3]=const_union_state.record.count.reader;
+    input[4]=const_union_state.record.state;
+    input[5]=untouched && const_union_state.record.guard==0 && const_union_state.record.padding==0 &&
+        const_union_state.record.links.list.next==&const_union_state.record.links &&
+        const_union_state.record.links.list.prev==&const_union_state.record.links &&
+        const_union_state.record.rcu==0;
+    return 0;
+#endif
 #ifdef LOCAL_READ_SLOT_CONTROL
     wide=input[1];
     local_read_input.value=(input[0]&1) ? &wide : (void *)0;

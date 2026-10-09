@@ -10,6 +10,18 @@ SOURCE=r'''
 typedef unsigned long word;
 struct record { unsigned words[8]; };
 struct pointer_record { void *p; word words[3]; };
+struct overlapping { union { struct { void *next,*prev; } links; unsigned number; } data; };
+struct overlap_owned { union { void *pointer __attribute__((btf_decl_tag("owner"))); unsigned number; } data; };
+struct overlap_const { union { void *const pointer; unsigned number; } data; };
+struct overlap_rcu { union { void __attribute__((btf_type_tag("rcu"))) *pointer; unsigned number; } data; };
+void overlap_zero(struct overlapping *p) { __builtin_memset(p,0,sizeof(*p)); }
+void overlap_zero_tail(struct overlapping *p) { __builtin_memset((char *)p+8,0,8); }
+void overlap_nonzero(struct overlapping *p) { __builtin_memset(p,1,sizeof(*p)); }
+void overlap_partial(struct overlapping *p) { __builtin_memset((char *)p+4,0,4); }
+void overlap_owned_zero(struct overlap_owned *p) { __builtin_memset(p,0,sizeof(*p)); }
+void overlap_const_zero(struct overlap_const *p) { __builtin_memset(p,0,sizeof(*p)); }
+void overlap_rcu_zero(struct overlap_rcu *p) { __builtin_memset(p,0,sizeof(*p)); };
+
 struct padded { unsigned char first; word rest[3]; };
 struct owned { word first __attribute__((btf_decl_tag("owner"))); word rest[3]; };
 struct nested { void *p; struct padded numeric; };
@@ -89,12 +101,19 @@ def main():
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
     accepted=('clear','conditional','portion','nonzero','padding','nested_padding','array_padding','union_padding','mixed_padding','mixed_prefix','mixed_zero',
-              'bitfield_padding','tail_flags','partial_unit','untouched_flag')
-    excluded=('dynamic','pointer_bits','owned_fields','const_fields','outside','nullable','empty',
+              'bitfield_padding','tail_flags','partial_unit','untouched_flag','outside','outside_flag_fill','overlap_zero','overlap_zero_tail')
+    excluded=('dynamic','pointer_bits','owned_fields','const_fields','nullable','empty',
               'qualified_padding','floating_padding','partial_pointer','mixed_pointer_bits',
-              'const_flag_fill','owner_flag_fill','shared_owner_fill','pointer_flag_fill','outside_flag_fill')
+              'const_flag_fill','owner_flag_fill','shared_owner_fill','pointer_flag_fill','overlap_nonzero','overlap_partial','overlap_owned_zero','overlap_const_zero','overlap_rcu_zero')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
+    # Existing byte-writer views require the actual accessed suffix, even
+    # beyond a declared pointee; its declared size alone cannot satisfy calls.
+    for name,required in [('outside',48),('outside_flag_fill',20)]:
+        prototype=types[types[functions[name]]['target']]
+        pointer=types[struct.unpack_from('<II',prototype['payload'])[1]]
+        array_type=types[pointer['target']]
+        assert array_type['kind']==3 and struct.unpack('<III',array_type['payload'])[2]==required,name
     before=sections((a.out/'source.o').read_bytes())[1]
     for name in ('typed','twice'):
         after=sections((a.out/(name+'.o')).read_bytes())[1]

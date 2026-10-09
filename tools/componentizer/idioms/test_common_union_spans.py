@@ -30,6 +30,14 @@ struct short_alt { union { struct left left; unsigned right; } data; };
 struct long_numeric { word words[2]; };
 struct short_pointer { union { struct long_numeric wide; void *short_view; } data; };
 struct short_const { union { struct long_numeric wide; const unsigned short_view; } data; };
+struct alias { union { const unsigned reader; unsigned writer; } data; word guard; };
+union alias_value { const unsigned reader; unsigned writer; };
+struct constant_alias { const union alias_value data; word guard; };
+struct read_alias_only { union { const unsigned first; const word second; } data; };
+struct const_pointer_alias { union { const void *const pointer; word writer; } data; };
+struct owned_read_alias { union { const unsigned reader __attribute__((btf_decl_tag("owner"))); unsigned writer; } data; };
+enum flags { zero,one };
+struct enum_alias { union { const enum flags reader; enum flags writer; } data; };
 struct short_owned { union { struct long_numeric wide; unsigned short_view __attribute__((btf_decl_tag("owner"))); } data; };
 word common_word(struct record *p,word n) { p->data.left.flags+=n;return p->data.left.flags; }
 word common_half(struct record *p,unsigned n) { p->data.right.high^=n;return p->data.right.high; }
@@ -62,6 +70,17 @@ word short_pointer_tail(struct short_pointer *p,word n) { p->data.wide.words[1]+
 void short_const_tail(struct short_const *p,word n) { p->data.wide.words[1]=n; }
 void short_owned_tail(struct short_owned *p,word n) { p->data.wide.words[1]=n; }
 void short_const_touched(struct short_const *p,word n) { p->data.wide.words[0]=n; }
+unsigned alias_write(struct alias *p,unsigned n) { p->data.writer=n;return p->data.reader; }
+unsigned alias_atomic(struct alias *p,unsigned n) { return __atomic_fetch_add(&p->data.writer,n,__ATOMIC_SEQ_CST); }
+unsigned alias_volatile(volatile struct alias *p,unsigned n) { p->data.writer=n;return p->data.reader; }
+void alias_clear(struct alias *p) { __builtin_memset(p,0,sizeof(*p)); }
+void alias_enum(struct enum_alias *p) { p->data.writer=one; }
+void alias_only(struct read_alias_only *p) { *(unsigned *)&p->data=1; }
+void alias_const_union(struct constant_alias *p) { *(unsigned *)&p->data.writer=1; }
+void alias_const_root(const struct alias *p) { ((struct alias *)p)->data.writer=1; }
+void alias_pointer(struct const_pointer_alias *p) { p->data.writer=1; }
+void alias_owned(struct owned_read_alias *p) { p->data.writer=1; }
+void alias_outside(struct alias *p) { *((word *)(p+1))=1; }
 void short_owned_touched(struct short_owned *p,word n) { p->data.wide.words[0]=n; }
 void short_pointer_crossing(struct short_pointer *p) { *(word *)((char *)&p->data+4)=1; }
 void short_one_past(struct short_pointer *p) { p->data.wide.words[2]=1; }
@@ -83,11 +102,13 @@ def main():
  accepted=('common_word','common_half','common_atomic','common_volatile','nested_word','bitfield_alt',
            'pointer_bytes','short_view','short_pointer_tail','short_const_tail','short_owned_tail',
            'different_alt','atomic_address','volatile_address','partial_address',
-           'partial_atomic','partial_volatile','short_pointer_crossing')
+           'partial_atomic','partial_volatile','short_pointer_crossing',
+           'short_const_touched','alias_write','alias_atomic','alias_volatile','alias_clear','alias_enum')
  excluded=('crossing','frozen_alt','owned_alt','float_alt',
-           'optional','const_root','short_const_touched','short_owned_touched',
+           'optional','const_root','short_owned_touched',
            'short_one_past','beyond_numeric','partial_owned','partial_tagged','partial_rcu','partial_dereferenced',
-           'owned_pointer_alias','tagged_pointer_alias','rcu_pointer_alias','dereferenced_address')
+           'owned_pointer_alias','tagged_pointer_alias','rcu_pointer_alias','dereferenced_address',
+           'alias_only','alias_const_union','alias_const_root','alias_pointer','alias_owned','alias_outside')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  before=sections((a.out/'source.o').read_bytes())[1]

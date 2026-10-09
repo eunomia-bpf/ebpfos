@@ -239,14 +239,19 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
           for(uint64_t byte=0;byte<bytes;) {
             if(byte>UINT64_MAX-uint64_t(offset))return false;
             uint64_t at=uint64_t(offset)+byte;
-            if(scalarSpan(at,1)) {++byte;continue;}
             // A zero fill may erase an entire pointer representation, just
             // like the full-slot NULL stores below. Partial slots, padding,
             // nonzero fills and transferred pointers grant no contract.
             // Erasure never discharges the caller's reference obligations.
-            if(!zero || pointerBytes>bytes-byte ||
-                (!pointerSpan(at,pointerBytes) && !nullSlotSpan(at,pointerBytes)))return false;
-            byte+=pointerBytes;
+            // Prefer a complete slot over a shorter overlapping numeric
+            // union view: consuming its first bytes numerically would leave
+            // an artificial partial-pointer suffix in this proof walk.
+            if(zero && pointerBytes<=bytes-byte &&
+                (pointerSpan(at,pointerBytes) || nullSlotSpan(at,pointerBytes))) {
+              byte+=pointerBytes;continue;
+            }
+            if(scalarSpan(at,1)) {++byte;continue;}
+            return false;
           }
         }
         // Only the destination contributes a write. Each use of this record
