@@ -16,13 +16,14 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--family',choices=('rep','store','stream'),default='rep')
+    parser.add_argument('--family',choices=('rep','store','stream','rdmsr'),default='rep')
     for name in ('kernel-build','admission-build','native-image','plugin','bindings','lifter','build','out'):
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--compile-only',action='store_true',help='prepare only this family test object')
     args=argparse.Namespace(**{k:v.resolve() if isinstance(v,Path) else v
                               for k,v in vars(parser.parse_args()).items()})
     args.build.mkdir(parents=True,exist_ok=True);args.out.mkdir(parents=True,exist_ok=True)
+    rdmsr=args.family=='rdmsr'
     store=args.family in ('store','stream')
     streaming=args.family=='stream'
     commands=[]
@@ -64,7 +65,7 @@ def main():
         argv=list(map(str,['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','2','-m','2048',
             '-kernel',image,'-initrd',initrd,'-append',
             'console=ttyS0 loglevel=7 panic=-1 kunit.enable=0 init=/init'+
-            (' fault_store_native' if native and store else ''),'-nographic','-no-reboot']))
+            (' rdmsr_native' if native and rdmsr else ' fault_store_native' if native and store else ''),'-nographic','-no-reboot']))
         commands.append(dict(name=name+'-kvm',argv=argv))
         (args.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
         path=args.out/(name+'-kvm.log')
@@ -82,7 +83,7 @@ def main():
         text=path.read_text()
         if 'GUEST_DONE' not in text:raise RuntimeError(name+' did not finish')
         if native:
-            prefix='STORE_CASE ' if store else 'REP_CASE '
+            prefix='RDMSR_CASE ' if rdmsr else 'STORE_CASE ' if store else 'REP_CASE '
             cases=['CASE '+line.split(prefix,1)[1].strip() for line in text.splitlines() if prefix in line]
             (args.out/'native-cases.log').write_text('\n'.join(cases)+'\n');return cases
         for kind in ('execution','verifier'):
@@ -99,13 +100,13 @@ def main():
 
     saved=(args.kernel_build/('kernel/ebpfos/.fault_stores.o.cmd' if store else 'kernel/ebpfos/.fault_rep.o.cmd')).read_text().splitlines()[0]
     flags=shlex.split(saved.split(':=',1)[1]);flags[flags.index('-o')+1]=str(args.build/'driver.bc')
-    flags[-1]=str(ROOT/'experiments/p-inline-asm'/('fault_store_driver.c' if store else 'fault_rep_driver.c'))
+    flags[-1]=str(ROOT/'experiments/p-inline-asm'/('rdmsr_driver.c' if rdmsr else 'fault_store_driver.c' if store else 'fault_rep_driver.c'))
     if streaming:flags.insert(1,'-DSTREAMING_STORES')
     command('driver',flags)
     command('bind',['opt-18','-load-pass-plugin='+str(args.bindings),
         '-passes=ebpfos-koperation-bindings,verify',args.build/'driver.bc','-o',args.build/'bound.bc'])
     (args.build/'symbols.txt').write_text('copy_mc_enhanced_fast_string\n')
-    if not store:
+    if not store and not rdmsr:
         command('file-lift',[args.lifter,args.build/'bound.bc',args.kernel_build/'arch/x86/lib/copy_mc_64.o',
             args.build/'symbols.txt',args.build/'file.bc',args.out/'file-report.json',
             '--features','/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv'])
@@ -126,7 +127,7 @@ def main():
         return
     native=guest('native',args.native_image)
     bpf=guest('bpf',args.admission_build/'arch/x86/boot/bzImage')
-    for short in (() if store else ('source','destination')):
+    for short in (() if store or rdmsr else ('source','destination')):
         source=fr'''#include <asm/asm.h>
 #define SEC(name) __attribute__((section(name),used))
 unsigned char source[{7 if short=='source' else 8}] SEC(".data.source")={{1}};
@@ -196,8 +197,8 @@ char closure_license[] SEC("license")="GPL";
             guest(name,args.admission_build/'arch/x86/boot/bzImage',args.build/(name+'.o'))
     differences=[(a,b) for a,b in zip(native,bpf) if a!=b]
     summary=dict(native_cases=len(native),bpf_cases=len(bpf),differences=len(differences),
-        scope='MOVNTI32/64 + SFENCE, typed destinations; faults and concurrent ordering untested' if streaming else 'valid typed MOV sources/destinations; recovery untested' if store else 'valid typed sources/destinations; partial fault and MCE recovery untested',
-        controls='stock undersized/null destination rejection' if streaming else 'stock undersized/null source and destination rejection' if store else 'stock source and destination bounds rejection',image_admission_delta='unmeasured')
+        scope='safe RDMSR success/fault, full result/error registers and preserved source flags; stable MSRs only' if rdmsr else 'MOVNTI32/64 + SFENCE, typed destinations; faults and concurrent ordering untested' if streaming else 'valid typed MOV sources/destinations; recovery untested' if store else 'valid typed sources/destinations; partial fault and MCE recovery untested',
+        controls='MC controls for handler data, register overlap and missing image descriptor' if rdmsr else 'stock undersized/null destination rejection' if streaming else 'stock undersized/null source and destination rejection' if store else 'stock source and destination bounds rejection',image_admission_delta='unmeasured')
     (args.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     (args.out/'differences.json').write_text(json.dumps(differences,indent=2)+'\n')
     for name in ('driver.bc','file.bc','lifted.bc','closure.o'):shutil.copyfile(args.build/name,args.out/name)

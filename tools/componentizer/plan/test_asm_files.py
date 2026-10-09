@@ -110,6 +110,35 @@ class AssemblyFiles(unittest.TestCase):
             self.work/'zx.S','-o',self.work/'fixture.o'],check=True,capture_output=True)
         self.assertIn('type/data 20',self.lift(ir,names,False)[0]['failure'])
 
+    def test_safe_rdmsr_whole_function_recovery(self):
+        source='''.text
+.globl safe_msr
+.type safe_msr,@function
+safe_msr:
+ movl %edi,%ecx
+ stc
+1: rdmsr
+ xorq %r10,%r10
+2: movq %r10,%rax
+ retq
+.size safe_msr,.-safe_msr
+.pushsection __ex_table,"a"
+.balign 4
+.long 1b-.
+.long 2b-.
+.long 2571
+.popsection
+'''
+        ir='declare i64 @safe_msr(i32)\n!ebpfos.koperation.bindings=!{!0}\n!0=!{!"rdmsr",i32 101}\n'
+        for text,bindings,accepted in ((source,ir,True),
+                (source,ir.replace('i32 101','i32 0'),False),
+                (source.replace('.long 2571','.long 9'),ir,False),
+                (source.replace('.long 2571','.long 6667'),ir,False)):
+            (self.work/'msr.S').write_text(text)
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+                self.work/'msr.S','-o',self.work/'fixture.o'],check=True,capture_output=True)
+            self.assertEqual(self.lift(bindings,['safe_msr'],accepted)[0]['lifted'],accepted)
+
     def test_protected_prefetch_requires_same_fallthrough_and_exact_handler(self):
         source=(HERE/'fixtures/asm_fault_prefetch.S').read_text()
         ir='declare i64 @protected_hint(ptr,i64,i64)\n!ebpfos.koperation.bindings=!{!0}\n!0=!{!"prefetcht0",i32 101}\n'

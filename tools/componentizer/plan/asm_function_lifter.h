@@ -229,6 +229,12 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     bool protectedPrefetch=opcode=="PREFETCHT0" && !instruction->inst.getFlags() &&
         record.data==1 && record.replacement.section==record.original.section &&
         record.replacement.offset==record.original.offset+instruction->size;
+    // EX_TYPE_RDMSR_SAFE packs the error register in bits 8..11. Linux
+    // zeros full AX/DX and writes -EIO to that register before the fixup.
+    // Flags/immediates and execution-stack outputs need separate semantics.
+    bool safeMsr=opcode=="RDMSR" && !instruction->inst.getFlags() &&
+        (record.data&255)==11 && !(record.data&0xfffff000U) &&
+        ((record.data>>8)&15)!=4 && ((record.data>>8)&15)!=5;
     bool scalarStore=false,scalarLoad=false;
     for (unsigned width:{8U,16U,32U,64U}) {
       if (opcode=="MOV"+std::to_string(width)+"mr" &&
@@ -246,10 +252,11 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     if (load.memoryBits && record.data==3 &&
         (!instruction->inst.getFlags() || (load.registerBits==16 &&
          instruction->inst.getFlags()==decoder.operandSizePrefix))) scalarLoad=true;
-    // These handlers preserve registers and flags. All other faulting
+    // MOV/prefetch handlers preserve registers and flags; safe RDMSR has
+    // the explicit register transfer above. All other faulting
     // opcodes and handler data retain their explicit requirements.
     if (instruction==instructions.end() || instruction->recovery ||
-        (!repeatedMove && !scalarStore && !scalarLoad && !protectedPrefetch))
+        (!repeatedMove && !scalarStore && !scalarLoad && !protectedPrefetch && !safeMsr))
       return createStringError(inconvertibleErrorCode(),
           "exception recovery required at offset %llu: type/data %u, fixup section %s offset %llu",
           (unsigned long long)offset,record.data,
@@ -736,6 +743,39 @@ public:
           if (!address) return fail(error);
           koperation_data::emitKoperation(builder,descriptor,(uint64_t(descriptor)<<8)|1,
               {builder.CreateIntToPtr(address,builder.getPtrTy())},64,true);
+          builder.CreateBr(blocks[*item.recovery]);break;
+        }
+        if (item.recovery && opcode=="RDMSR") {
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),"rdmsr");
+          if (!descriptor) return fail("safe RDMSR requires its image descriptor");
+          if (inst.getNumOperands() || (item.exceptionData&255)!=11 ||
+              (item.exceptionData&0xfffff000U) || ((item.exceptionData>>8)&15)==4 || ((item.exceptionData>>8)&15)==5)
+            return fail("unsupported RDMSR exception register state");
+          Value *index=read(registerNumber("ECX"));if (!index) return fail(error);
+          IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
+          auto *status=entry.CreateAlloca(builder.getInt32Ty(),nullptr,"asm.msr.error");
+          builder.CreateStore(builder.getInt32(0),status);
+          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,
+              descriptor,{index,status},64,true));
+          ebpfos::describeKoperationMemory(*cast<CallInst>(result->getAggregateOperand()),1,4,true);
+          Value *fault=builder.CreateLoad(builder.getInt32Ty(),status);
+          auto *success=BasicBlock::Create(function.getContext(),"asm.msr.success",&function);
+          auto *recovery=BasicBlock::Create(function.getContext(),"asm.msr.recovery",&function);
+          builder.CreateCondBr(builder.CreateICmpNE(fault,builder.getInt32(0)),recovery,success);
+          builder.SetInsertPoint(success);
+          if (!write(registerNumber("EAX"),builder.CreateTrunc(result,builder.getInt32Ty())) ||
+              !write(registerNumber("EDX"),builder.CreateTrunc(builder.CreateLShr(result,32),builder.getInt32Ty())))
+            return fail(error);
+          builder.CreateBr(blocks[instructions[i+1].offset]);
+          builder.SetInsertPoint(recovery);
+          static const char *fullRegisters[]={"RAX","RCX","RDX","RBX","RSP","RBP","RSI","RDI",
+              "R8","R9","R10","R11","R12","R13","R14","R15"};
+          if (!write(registerNumber("RAX"),builder.getInt64(0)) ||
+              !write(registerNumber("RDX"),builder.getInt64(0)) ||
+              !write(registerNumber(fullRegisters[(item.exceptionData>>8)&15]),
+                  builder.CreateSExt(fault,builder.getInt64Ty()))) return fail(error);
+          // The exception handler preserves source arithmetic flags. The
+          // success path still executes the original XOR/error-clear code.
           builder.CreateBr(blocks[*item.recovery]);break;
         }
         if (item.recovery && !stringMove) {
