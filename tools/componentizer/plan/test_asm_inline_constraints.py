@@ -75,6 +75,102 @@ ret void
             self.assertIn('lock;',retained)
             self.assertNotIn('atomicrmw volatile',retained)
 
+    def test_locked_alignment_from_divisible_source_indices(self):
+        assembly='%old=call i64 asm sideeffect "xchgq $0,$1", "=r,=*m,0,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,i64 %value,ptr elementtype(i64) %p)'
+        for expression,element in (('%index=and i64 %input,-8','i8'),
+                                   ('%index=shl i64 %input,3','i8'),
+                                   ('%index=select i1 %condition,i64 0,i64 16','i8'),
+                                   ('%index=add i64 %input,0','i64')):
+            body=f'''define i64 @exchange(ptr %p,ptr %other,i64 %input,i64 %value,i1 %condition) {{
+{expression}
+%field=getelementptr inbounds {element},ptr %p,i64 %index
+%before=load volatile i64,ptr %field,align 8
+{assembly}
+ret i64 %old
+}}'''
+            lifted,_=self.lower(body)
+            self.assertNotIn('xchgq',lifted)
+            self.assertIn('atomicrmw volatile xchg',lifted)
+            for control in (body.replace('ptr %p,i64 %index','ptr %other,i64 %index'),
+                            body.replace('align 8','align 4'),
+                            body.replace(expression,'%index=add i64 %input,0').replace(element+',ptr','i8,ptr')):
+                retained,_=self.lower(control)
+                self.assertIn('xchgq',retained)
+                self.assertNotIn('atomicrmw',retained)
+        selected='''define i64 @exchange(ptr %p,ptr %other,i64 %value,i1 %condition) {
+%field=getelementptr inbounds i8,ptr %p,i64 16
+%choice=select i1 %condition,ptr %p,ptr %field
+%before=load volatile i64,ptr %choice,align 8
+'''+assembly+'''
+ret i64 %old
+}'''
+        lifted,_=self.lower(selected)
+        self.assertNotIn('xchgq',lifted)
+        for control in (selected.replace('i64 16','i64 4'),
+                        selected.replace('ptr %field\n','ptr %other\n')):
+            retained,_=self.lower(control)
+            self.assertIn('xchgq',retained)
+        # Identical selected SSA pointers retain their access fact even when
+        # their alternatives name different objects.
+        same=selected.replace('ptr %field\n','ptr %other\n').replace(
+            assembly,assembly.replace('elementtype(i64) %p','elementtype(i64) %choice'))
+        lifted,_=self.lower(same)
+        self.assertNotIn('xchgq',lifted)
+        displaced='''define i64 @exchange(ptr %p,i64 %input,i64 %value) {
+%aligned=and i64 %input,-8
+%index=or i64 %aligned,4
+%field=getelementptr inbounds i8,ptr %p,i64 %index
+%before=load volatile i64,ptr %field,align 8
+'''+assembly+'''
+ret i64 %old
+}'''
+        retained,_=self.lower(displaced)
+        self.assertIn('xchgq',retained)
+
+    def test_locked_alignment_requires_every_incoming_path(self):
+        for bits,suffix in ((32,'l'),(64,'q')):
+            assembly=f'%old=call i{bits} asm sideeffect "xchg{suffix} $0,$1", "=r,=*m,0,*m,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %p,i{bits} %value,ptr elementtype(i{bits}) %p)'
+            body=f'''define i{bits} @merge(ptr %p,ptr %other,i{bits} %value,i1 %condition) {{
+entry: br i1 %condition,label %left,label %right
+left: %a=load volatile i{bits},ptr %p,align {bits//8}
+br label %join
+right: %field=getelementptr inbounds i8,ptr %p,i64 16
+%b=load volatile i{bits},ptr %field,align {bits//8}
+br label %join
+join: {assembly}
+ret i{bits} %old
+}}'''
+            for source in (body,body.replace('br label %join\nright:',
+                         'br i1 %condition,label %join,label %join\nright:')):
+                lifted,_=self.lower(source)
+                self.assertNotIn('xchg'+suffix,lifted)
+                self.assertIn('atomicrmw volatile xchg',lifted)
+            for control in (body.replace(f'%b=load volatile i{bits},ptr %field,align {bits//8}',''),
+                            body.replace(f'ptr %field,align {bits//8}','ptr %field,align 1'),
+                            body.replace('getelementptr inbounds i8,ptr %p','getelementptr inbounds i8,ptr %other'),
+                            body.replace('i64 16','i64 1')):
+                retained,_=self.lower(control)
+                self.assertIn('xchg'+suffix,retained)
+                self.assertNotIn('atomicrmw',retained)
+            # A backedge access cannot prove the first unchecked iteration.
+            loop=f'''define i{bits} @loop(ptr %p,i{bits} %value,i1 %repeat) {{
+entry: br label %header
+header: {assembly}
+br label %access
+access: %a=load volatile i{bits},ptr %p,align {bits//8}
+br i1 %repeat,label %header,label %exit
+exit: ret i{bits} %old
+}}'''
+            retained,_=self.lower(loop)
+            self.assertIn('xchg'+suffix,retained)
+            # The merge fact can flow through a loop once all entry paths
+            # establish it, without requiring one individual dominating load.
+            loop=body.replace('join: '+assembly+'\nret i'+str(bits)+' %old',
+                'join: br label %header\nheader: '+assembly+'\nbr i1 %condition,label %header,label %exit\nexit: ret i'+str(bits)+' %old')
+            lifted,_=self.lower(loop)
+            self.assertNotIn('xchg'+suffix,lifted)
+            self.assertIn('atomicrmw volatile xchg',lifted)
+
     def test_locked_alignment_from_guaranteed_following_access(self):
         assembly='call void asm sideeffect "lock; incq $0", "=*m,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,ptr elementtype(i64) %p)'
         for access in ('%old=load volatile i64,ptr %p,align 8',

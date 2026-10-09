@@ -6,6 +6,9 @@
 #include "../idioms/percpu_effects.h"
 #include "asm_immediate_constraints.h"
 
+#include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/ADT/MapVector.h"
+#include "llvm/IR/CFG.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/InstIterator.h"
@@ -438,7 +441,7 @@ static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *address,
 }
 
 // An executed LLVM memory access already requires its declared alignment.
-// Transfer that fact only between constant offsets of the identical SSA base;
+// Transfer it only between proved offsets of the identical SSA base;
 // this adds no contract to the function's callers or to another control path.
 static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
                                    unsigned required) {
@@ -465,9 +468,8 @@ static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
       following.insert(next);
       if (!isGuaranteedToTransferExecutionToSuccessor(next)) break;
     }
+  SmallPtrSet<BasicBlock *, 32> established;
   for (Instruction &instruction : instructions(*site->getFunction())) {
-    if (!dominators.dominates(&instruction, site) &&
-        !following.contains(&instruction)) continue;
     Value *access = nullptr;
     Value *second = nullptr;
     Align alignment(1);
@@ -489,17 +491,74 @@ static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
         second = copy->getSource(); secondAlignment = copy->getSourceAlign().valueOrOne();
       }
     }
+    Align fact(1);
     auto observe = [&](Value *address, Align requiredAlignment) {
-      if (!address || requiredAlignment <= known ||
-          address->getType()->getPointerAddressSpace() != addressSpace) return;
-      APInt accessOffset(width, 0);
-      if (address->stripAndAccumulateConstantOffsets(layout, accessOffset, false) != base) return;
-      Align proved = commonAlignment(requiredAlignment, (offset - accessOffset).getZExtValue());
-      if (proved > known) known = proved;
+      if (!address || requiredAlignment <= fact) return;
+      DenseMap<Value *, Align> cache;
+      std::function<Align(Value *)> prove = [&](Value *address) -> Align {
+        address = address->stripPointerCasts();
+        if (auto saved = cache.find(address); saved != cache.end()) return saved->second;
+        auto calculate = [&]() -> Align {
+          if (address->getType()->getPointerAddressSpace() != addressSpace) return Align(1);
+          APInt accessOffset(width, 0);
+          if (address->stripAndAccumulateConstantOffsets(layout, accessOffset, false) == base)
+            return commonAlignment(requiredAlignment, (offset - accessOffset).getZExtValue());
+          if (auto *choice = dyn_cast<SelectInst>(address))
+            return std::min(prove(choice->getTrueValue()), prove(choice->getFalseValue()));
+          // A variable offset divisible by the required alignment preserves
+          // the same residue. Cap the inferred fact at 'required'; a multiple
+          // of eight cannot establish sixteen-byte alignment.
+          if (requiredAlignment.value() < required) return Align(1);
+          Value *current = address;
+          APInt constantOffset(width, 0);
+          while (auto *gep = dyn_cast<GEPOperator>(current)) {
+            MapVector<Value *, APInt> variables;
+            APInt part(width, 0);
+            if (!gep->collectOffset(layout, width, variables, part)) return Align(1);
+            for (const auto &variable : variables) {
+              unsigned zeros = variable.second.countTrailingZeros();
+              if (zeros < Log2_64(required))
+                zeros += computeKnownBits(variable.first, layout, 0, nullptr,
+                                          &instruction, &dominators).countMinTrailingZeros();
+              if (zeros < Log2_64(required)) return Align(1);
+            }
+            constantOffset += part;
+            current = gep->getPointerOperand()->stripPointerCasts();
+            if (current == base)
+              return (offset - constantOffset).urem(required) == 0 ? Align(required) : Align(1);
+          }
+          return Align(1);
+        };
+        Align result = calculate();
+        cache.insert({address, result});
+        return result;
+      };
+      Align proved = prove(address);
+      if (proved > fact) fact = proved;
     };
     observe(access, alignment); observe(second, secondAlignment);
-    if (known.value() >= required) break;
+    if (fact.value() >= required) established.insert(instruction.getParent());
+    if ((dominators.dominates(&instruction, site) ||
+         following.contains(&instruction)) && fact > known) known = fact;
+    if (known.value() >= required) return known;
   }
+  // Follow entry paths that have not established alignment. An access stops
+  // such a path; a join is proved only if no unchecked path can reach it.
+  // This also handles loops: a backedge access cannot justify an unchecked
+  // first iteration, but an established entry fact survives later iterations.
+  BasicBlock *entry = &site->getFunction()->getEntryBlock();
+  SmallPtrSet<BasicBlock *, 32> unchecked;
+  SmallVector<BasicBlock *, 32> work{entry};
+  unchecked.insert(entry);
+  while (!work.empty()) {
+    BasicBlock *block = work.pop_back_val();
+    if (established.contains(block)) continue;
+    for (BasicBlock *successor : successors(block))
+      if (unchecked.insert(successor).second) work.push_back(successor);
+  }
+  BasicBlock *block = site->getParent();
+  if (dominators.isReachableFromEntry(block) && !unchecked.contains(block))
+    return Align(required);
   return known;
 }
 
