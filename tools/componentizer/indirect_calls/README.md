@@ -191,3 +191,11 @@ including the whole target set. The dispatch itself is an executable body,
 so its verification cannot be omitted as if it were a source binding node.
 [Measurement](../../../experiments/sc-static-calls/INDIRECT-MEASUREMENT.md).
 [KVM closure test](../../../experiments/sc-static-calls/OPS-CLOSURE-TEST.md).
+
+Native x86-64 Linux SysV varargs intrinsics use their complete source descriptor
+extent (two 32-bit offsets and two pointers); `va_end` has no addressable effect.
+`va_start` and `va_copy` check that extent against every native storage view,
+retaining callback overlays, copy reads, unknown addresses and overruns. Other
+ABIs remain unresolved. This summarizes source effects and preserves the
+intrinsics and attributes; it does not lower varargs or grant pointer bounds.
+The footprint follows [LLVM 18's X86 lowering](https://github.com/llvm/llvm-project/blob/release/18.x/llvm/lib/Target/X86/X86ISelLowering.cpp).

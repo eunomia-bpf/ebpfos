@@ -42,6 +42,7 @@ struct IndirectAnalysis {
   std::map<Value *,bool> privateData;
   unsigned privateDataWrites=0,privateDataReads=0;
   unsigned nonCodeWrites=0,nonCodeReads=0,dataIntrinsicWrites=0;
+  unsigned varargsDataWrites=0,varargsNoMemory=0;
   std::map<Function *,std::array<unsigned,3>> dataEffectOwners;
   // Immediate operands and input ties belong to the call, not InlineAsm's
   // uniqued template. Never reuse another call's expansion or refusal.
@@ -303,12 +304,44 @@ struct IndirectAnalysis {
     }
     return result;
   }
+  std::optional<uint64_t> varargsExtent(CallBase *call) {
+    auto *intrinsic=dyn_cast<IntrinsicInst>(call);
+    if(!intrinsic || call->hasOperandBundles())return {};
+    auto id=intrinsic->getIntrinsicID();
+    if(id!=Intrinsic::vastart && id!=Intrinsic::vacopy && id!=Intrinsic::vaend)return {};
+    // The source x86-64 SysV LP64 ABI has two 32-bit offsets and two
+    // data pointers. LLVM's generic getVaListSizeInBits returns only one
+    // pointer on this target; X86's custom VASTART/VACOPY lowering uses
+    // this complete record instead. Other source ABIs remain unresolved.
+    Triple target(a.m.getTargetTriple());
+    auto convention=call->getFunction()->getCallingConv();
+    const auto &layout=a.m.getDataLayout();
+    if(target.getArch()!=Triple::x86_64 || !target.isOSLinux() ||
+       (convention!=CallingConv::C && convention!=CallingConv::X86_64_SysV) ||
+       layout.getPointerSizeInBits(0)!=64 || layout.getIndexSizeInBits(0)!=64 ||
+       call->arg_size()!=(id==Intrinsic::vacopy ? 2U : 1U))return {};
+    for(auto &argument:call->args())
+      if(!argument->getType()->isPointerTy() || argument->getType()->getPointerAddressSpace()!=0)return {};
+    // VAEND expands to no operation in this source ABI. Retain the
+    // intrinsic and its ordering attributes; no address is dereferenced.
+    if(id==Intrinsic::vaend)return 0;
+    auto &context=a.m.getContext();
+    auto *record=StructType::get(Type::getInt32Ty(context),Type::getInt32Ty(context),
+      PointerType::getUnqual(context),PointerType::getUnqual(context));
+    return layout.getStructLayout(record)->getSizeInBytes();
+  }
   ebpfos::AssemblyMemoryEffects callEffects(CallBase *call) {
     // These intrinsics operate on named registers, not addressable callback
     // storage. LLVM's conservative memory attributes also keep their order
     // relative to other state changes. Retain those attributes and the call;
     // this effect summary grants no register/stack/continuation authority.
     if(registerEffect(call)>=0)return {false,false,{}};
+    if(auto bytes=varargsExtent(call)) {
+      if(!*bytes)return {false,false,{}};
+      bool copy=cast<IntrinsicInst>(call)->getIntrinsicID()==Intrinsic::vacopy;
+      return {copy && !nonCodeSpan(call->getArgOperand(1),*bytes,0,call),
+              !nonCodeSpan(call->getArgOperand(0),*bytes,0,call),{}};
+    }
     if(auto *copy=dyn_cast<MemIntrinsic>(call)) {
       if(auto length=memoryLengthBound(copy)) {
         uint64_t bytes=*length;
@@ -1371,6 +1404,10 @@ struct IndirectAnalysis {
         bool opaque=opaqueCall(c) && !transfers.count(dyn_cast<MemTransferInst>(c)) &&
           !clears.count(dyn_cast<MemSetInst>(c));
         auto memory=callEffects(c);
+        if(auto bytes=varargsExtent(c)) {
+          if(!*bytes)++varargsNoMemory;
+          else if(!memory.writes)++varargsDataWrites;
+        }
         if(c->isInlineAsm() && ebpfos::assemblyMemoryEffectsEligible(*c))
           if(auto &summary=assemblyEffects.at(c);summary) {
             if(summary->reads && !memory.reads)++assemblyDataOwners[&f][0];
@@ -1383,7 +1420,9 @@ struct IndirectAnalysis {
         if(opaque && memory.writes && !isa<MemIntrinsic>(c)) {
           auto r=a.site(c);r["reason"]="opaque_call_memory_effect";
           r["callee"]=a.operand(c->getCalledOperand());
-          if(!scopeAssemblyWrite(c,r)) {
+          auto bytes=varargsExtent(c);
+          bool scoped=bytes && *bytes && scopeUnknownWrite(c->getArgOperand(0),*bytes,c,r);
+          if(!scoped && !scopeAssemblyWrite(c,r)) {
             unattributedWrites.push_back(std::move(r));opaqueWrites=true;
           }
         }

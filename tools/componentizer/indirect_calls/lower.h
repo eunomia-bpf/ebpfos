@@ -631,6 +631,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       json::Object writeEffects{{"private_data_writes",analysis.privateDataWrites},
         {"private_data_reads",analysis.privateDataReads},
         {"non_code_writes",analysis.nonCodeWrites},{"non_code_reads",analysis.nonCodeReads},
+        {"varargs_data_writes",analysis.varargsDataWrites},{"varargs_no_memory",analysis.varargsNoMemory},
         {"data_intrinsic_writes",analysis.dataIntrinsicWrites},
         {"callback_memory_transfers",analysis.transfers.size()},
         {"callback_memory_clears",analysis.clears.size()},

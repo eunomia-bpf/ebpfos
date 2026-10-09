@@ -24,9 +24,10 @@ Clocksource has five observed targets; writer effects keep the set open.
 APIC read separately blocks **8,681 compiled functions** in WK;
 `ktime_get_with_offset` blocks **8,676**. These two compiler hubs are the
 current priority, before further index work. The clock failure is the open
-`clocksource.read` target set, not clock arithmetic. PKRU resolves
-six CORE writer effects, with target/prototype/dispatch projections unchanged;
-global unknown writes still block these sets. Random-number families are
+`clocksource.read` target set, not clock arithmetic. Native SysV varargs
+descriptor effects resolve 25 CORE writer sites; known target/prototype/dispatch
+projections are unchanged. Global unknown writes still block these sets.
+Random-number families are
 left for later: their diagnostic sites have no CORE members.
 
 Raw: `results/sc-register-state-effects-20261009.tar.gz:priority/`:

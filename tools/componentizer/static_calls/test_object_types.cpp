@@ -68,6 +68,64 @@ int main(int argc,char **argv) {
   keys->addIncoming(firstKey,entry);
   keys->addIncoming(builder.CreateSelect(condition,keys,secondKey),loop);
   builder.CreateCondBr(condition,loop,exit);builder.SetInsertPoint(exit);builder.CreateRetVoid();
+  // Native varargs descriptors have a source ABI extent, not a blanket
+  // unknown callback effect. Overruns and actual code overlays stay open.
+  Module vaModule("native_varargs_effects",context);
+  vaModule.setDataLayout(module->getDataLayout());
+  vaModule.setTargetTriple("x86_64-unknown-linux-gnu");
+  auto *vaFunction=Function::Create(FunctionType::get(builder.getVoidTy(),true),
+    GlobalValue::InternalLinkage,"varargs_effects",vaModule);
+  IRBuilder<> vaBuilder(BasicBlock::Create(context,"entry",vaFunction));
+  auto *vaType=ArrayType::get(builder.getInt8Ty(),24);
+  auto *vaData=new GlobalVariable(vaModule,vaType,false,GlobalValue::InternalLinkage,
+    ConstantAggregateZero::get(vaType),"varargs_data");
+  auto *vaCodeType=StructType::get(builder.getInt64Ty(),builder.getInt64Ty(),firstCallback->getType());
+  auto *vaCode=new GlobalVariable(vaModule,vaCodeType,false,GlobalValue::InternalLinkage,
+    ConstantAggregateZero::get(vaCodeType),"varargs_code_overlay");
+  auto vaCall=[&](Intrinsic::ID id,ArrayRef<Value *> values) {
+    return vaBuilder.CreateCall(Intrinsic::getDeclaration(&vaModule,id),values);
+  };
+  auto *vaStart=vaCall(Intrinsic::vastart,{vaData});
+  auto *vaCopy=vaCall(Intrinsic::vacopy,{vaData,vaData});
+  auto *vaEnd=vaCall(Intrinsic::vaend,{vaData});
+  auto *vaOverrun=vaCall(Intrinsic::vastart,{
+    vaBuilder.CreateConstGEP1_64(builder.getInt8Ty(),vaData,1)});
+  auto *vaCodeWrite=vaCall(Intrinsic::vastart,{vaCode});
+  auto *vaCodeRead=vaCall(Intrinsic::vacopy,{vaData,vaCode});
+  auto *vaUnknown=vaCall(Intrinsic::vastart,{UndefValue::get(vaData->getType())});
+  vaBuilder.CreateRetVoid();
+  Analysis vaSource(vaModule,argv[2],false);
+  int vaByte=btf__add_int(vaSource.btf.data,"va_byte",1,0);
+  int vaBytes=btf__add_array(vaSource.btf.data,vaByte,vaByte,24);
+  int vaCodePointer=btf__add_ptr(vaSource.btf.data,vaSource.prototype(firstCallback));
+  int vaCodeRecord=btf__add_struct(vaSource.btf.data,"va_code_overlay",24);
+  if(vaByte<0 || vaBytes<0 || vaCodeRecord<0 || vaCodePointer<0 ||
+     btf__add_field(vaSource.btf.data,"run",vaCodePointer,128,0)<0)return 2;
+  vaSource.sourceStorage[vaData]={unsigned(vaBytes),0};
+  vaSource.sourceStorage[vaCode]={unsigned(vaCodeRecord),0};
+  IndirectAnalysis vaEffects(vaSource);
+  auto startAttributes=vaStart->getAttributes();
+  for(auto *dataCall:{vaStart,vaCopy,vaEnd}) {
+    auto memory=vaEffects.callEffects(dataCall);
+    if(memory.reads || memory.writes)return 1;
+  }
+  if(vaStart->getAttributes()!=startAttributes ||
+     !vaEffects.callEffects(vaOverrun).writes || !vaEffects.callEffects(vaCodeWrite).writes ||
+     !vaEffects.callEffects(vaCodeRead).reads || vaEffects.callEffects(vaCodeRead).writes ||
+     !vaEffects.callEffects(vaUnknown).writes)return 1;
+  json::Object vaScoped=vaSource.site(vaCodeWrite);
+  if(!vaEffects.scopeUnknownWrite(vaCode,24,vaCodeWrite,vaScoped) ||
+     !vaEffects.fields.at({unsigned(vaCodeRecord),0}).unknown.count("unresolved_field_write"))return 1;
+  vaFunction->setCallingConv(CallingConv::Win64);
+  if(!vaEffects.callEffects(vaStart).writes)return 1;
+  vaFunction->setCallingConv(CallingConv::C);
+  for(auto triple:{"bpfel-unknown-linux","x86_64-pc-windows-msvc","i386-unknown-linux-gnu"}) {
+    vaModule.setTargetTriple(triple);
+    if(!vaEffects.callEffects(vaStart).writes)return 1;
+  }
+  vaModule.setTargetTriple("x86_64-unknown-linux-gnu");
+  if(verifyModule(vaModule,&errs()))return 1;
+  outs()<<"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass\n";
   if(verifyModule(*module,&errs()))return 1;
   auto values=source.effectFlow(callbacks,nullptr);
   if(!values.unknown.empty() || values.targets!=std::set<Function *>{firstCallback,secondCallback} || values.null ||
