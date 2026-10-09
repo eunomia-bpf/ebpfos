@@ -263,6 +263,21 @@ processed 12 insns (limit 1000000)
         self.assertEqual(normalized,'codegen: BPF stack limit exceeded')
         self.assertEqual(owner(normalized,[]),'U')
 
+    def test_by_value_abi_failures_do_not_split_on_callee_or_source_context(self):
+        row=dict(compiled=False,compiler_stage='codegen')
+        for name,callee,path,location,address in [
+                ('zstd_create_ddict_byreference','ZSTD_createDDict_advanced',
+                 'kernel-src/lib/zstd/zstd_decompress_module.c','62:9','0x61391e611030'),
+                ('ZSTD_createDCtx','ZSTD_createDCtx_advanced',
+                 'kernel-src/lib/zstd/decompress/zstd_decompress.c','227:4','0x9876543210')]:
+            raw=(f'error: {path}:{location}: in function {name} ptr (ptr, i64, ptr): '
+                 f'{address}: i64 = GlobalAddress<ptr @{callee}> 0, '
+                 f'{path}:{location} pass by value not supported\n')
+            normalized,diagnostic=compiler_cause(row,raw)
+            self.assertEqual(normalized,'codegen: unsupported argument ABI')
+            self.assertEqual(diagnostic,'pass by value not supported')
+            self.assertEqual(owner(normalized,[]),'V')
+
     def test_first_body_failure_keeps_its_instruction_and_evidence(self):
         first = dict(function='source',raw_function='source',subprogram=2,
                      verdict='rejected',message="R1 invalid mem access 'mem_or_null'",instruction=14)

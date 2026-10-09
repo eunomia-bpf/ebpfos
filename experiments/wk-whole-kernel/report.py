@@ -180,6 +180,8 @@ def compiler_cause(row, text):
                        if re.search(r'LLVM ERROR:|error:|BATCH_TIMEOUT', line)), text.strip())
     if 'stack limit is exceeded' in diagnostic:
         return stage+': BPF stack limit exceeded', 'BPF stack limit exceeded'
+    if 'pass by value not supported' in diagnostic:
+        return stage+': unsupported argument ABI', 'pass by value not supported'
     if re.search(r'too many arg(?:ument)?s|stack arguments are not supported', diagnostic):
         return stage+': unsupported argument ABI', 'too many arguments or unsupported stack arguments'
     # Source path, function and LLVM signature are diagnostic context, not a
