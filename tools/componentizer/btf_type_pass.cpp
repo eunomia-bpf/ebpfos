@@ -1448,6 +1448,11 @@ static unsigned readonlyChains(Module &module) {
     auto signature=scope->getType()->getTypeArray();
     if (signature.size()!=function.arg_size()+1)continue;
     for (Argument &argument:function.args()) {
+      if(argument.getType()->isIntegerTy()) {
+        SmallVector<LoadInst *,8> reads;
+        if(ebpfos::integerInputReads(argument,reads))selected.insert(reads.begin(),reads.end());
+        continue;
+      }
       if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()!=0)continue;
       auto *source=dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1]);
       auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(source));

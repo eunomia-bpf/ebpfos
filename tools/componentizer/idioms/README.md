@@ -127,6 +127,15 @@ address graph. It supplies no pointee extent or writable capability. Narrow or
 annotated cells, writes, escapes, unknown calls and atomic accesses stay excluded.
 `test_btf_readonly_chains.py` covers both pointer and integer global cells.
 
+Ordinary source integer inputs can also calculate read addresses. They retain
+their scalar interface and numeric operations, including signed widening and
+32-bit arithmetic. Every contributing input must have an unannotated integer
+source type and a closed use graph; pointer conversions, loaded words, writes,
+atomics, escapes and unknown calls keep their existing obligations. The pass
+checks each reconstructed-address read through the same ordinary readers,
+preserving width, alignment, volatility and barriers. The read-chain regression
+and existing generic read control cover this rule; WK measures admissions.
+
 ## Wide integer arithmetic
 
 `wide_integer.cpp` supplies `ebpfos-wide-integers`, run after optimization.

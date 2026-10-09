@@ -240,6 +240,70 @@ inline bool checkedReadAddressRepresentation(Value &root) {
   return chainReads(root,*value->getFunction(),reads,true);
 }
 
+// An actual source integer is already a scalar in the global ABI. Follow its
+// numeric address calculation without changing that ABI. All address origins
+// must be unannotated integer inputs or constants: a pointer conversion or a
+// loaded word must retain its own read-graph obligations, including exclusions
+// for narrowed pointer round trips. Every reconstructed address use is closed.
+inline bool integerReadSource(Argument &argument) {
+  if(!argument.getType()->isIntegerTy() ||
+      argument.getParent()->getAttributes().hasParamAttr(argument.getArgNo(),"ebpfos.address.word"))return false;
+  auto *source=scalarArgumentSource(argument);
+  if(auto *original=argument.getParent()->getMetadata("ebpfos.source.value-abi")) {
+    auto *signature=original->getNumOperands()==1 ?
+        dyn_cast_or_null<DISubroutineType>(original->getOperand(0)) : nullptr;
+    if(!signature || signature->getTypeArray().size()!=argument.getParent()->arg_size()+1 ||
+        signature->getTypeArray()[argument.getArgNo()+1]!=source)return false;
+  }
+  while(auto *derived=dyn_cast_or_null<DIDerivedType>(source)) {
+    if(!derived->getAnnotations().empty())return false;
+    unsigned tag=derived->getTag();
+    if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+       tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)return false;
+    source=derived->getBaseType();
+  }
+  auto *basic=dyn_cast_or_null<DIBasicType>(source);
+  unsigned bits=argument.getType()->getIntegerBitWidth();
+  return basic && basic->getSizeInBits()==bits &&
+      (bits==8 || bits==16 || bits==32 || bits==64) &&
+      (basic->getEncoding()==dwarf::DW_ATE_signed || basic->getEncoding()==dwarf::DW_ATE_unsigned ||
+       basic->getEncoding()==dwarf::DW_ATE_signed_char || basic->getEncoding()==dwarf::DW_ATE_unsigned_char);
+}
+inline bool sourceIntegerAddress(Value &root,SmallVectorImpl<Argument *> &origins) {
+  SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
+  while(!pending.empty()) {
+    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    if(!value->getType()->isIntegerTy() || value->getType()->getIntegerBitWidth()>64)return false;
+    if(isa<ConstantInt>(value))continue;
+    if(auto *argument=dyn_cast<Argument>(value)) {
+      if(!integerReadSource(*argument))return false;
+      origins.push_back(argument);
+      continue;
+    }
+    auto *instruction=dyn_cast<Instruction>(value);
+    if(!instruction || !numericAddressOperation(*instruction))return false;
+    // Intrinsic operands include the callee; only its numeric arguments
+    // contribute to the representation.
+    if(auto *call=dyn_cast<IntrinsicInst>(instruction)) {
+      for(Value *operand:call->args())pending.push_back(operand);
+    } else for(Value *operand:instruction->operands())pending.push_back(operand);
+  }
+  return true;
+}
+inline bool integerInputReads(Argument &argument,SmallVectorImpl<LoadInst *> &reads) {
+  if(!integerReadSource(argument) || !integerAddressUse(argument))return false;
+  SmallVector<Argument *,8> origins{&argument};SmallPtrSet<Argument *,16> seen;
+  while(!origins.empty()) {
+    auto *origin=origins.pop_back_val();if(!seen.insert(origin).second)continue;
+    if(!numericAddressUses(*origin,[&](User &user,Value &value,Use &use) {
+      auto *pointer=dyn_cast<IntToPtrInst>(&user);
+      return pointer && &use==&pointer->getOperandUse(0) && !pointer->getAddressSpace() &&
+          sourceIntegerAddress(value,origins) && chainReads(*pointer,*argument.getParent(),reads,true);
+    }))return false;
+  }
+  return true;
+}
+
 // A source formal can describe only the compiler's ordinary read ABI.
 // Keep qualifiers and explicit ownership/address-space annotations intact.
 inline bool readGraphSourceArgument(Argument &argument) {

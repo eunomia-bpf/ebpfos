@@ -384,7 +384,78 @@ word index_escape(const struct item *p) { saved_index=&p[((word)p>>4)&3];return 
     assert 'lshr i32' in index_bodies['narrow_index'] and 'trunc i64' in index_bodies['narrow_index']
     run('indices-repeat',[*lower,a.out/'indices-checked.bc','-o',a.out/'indices-repeat.bc'])
     assert (a.out/'indices-checked.bc').read_bytes()==(a.out/'indices-repeat.bc').read_bytes()
+    # Actual integer source arguments retain their scalar ABI, including
+    # signed/unsigned widening and real narrow integer arithmetic. This must
+    # never rescue a narrowed pointer, an annotated word or an unknown escape.
+    (a.out/'integer-inputs.c').write_text(r'''
+typedef unsigned long word;
+typedef word owned_word __attribute__((btf_decl_tag("owner")));
+word integer_input(word address) { return *(const word *)address; }
+word integer_offset_input(word address,unsigned offset) { return *(const unsigned short *)(address+offset); }
+word integer_register(unsigned reg) {
+    __asm__ volatile("" : : : "memory");
+    word result=*(const volatile unsigned *)(0xffffffffff5fd000UL+(word)reg);
+    __asm__ volatile("" : : : "memory");return result;
+}
+word signed_integer_input(long address,int offset) { return *(const unsigned char *)(address+(long)offset); }
+word narrow_integer_input(unsigned address,unsigned offset) { return *(const unsigned *)(word)(address+offset); }
+void integer_input_write(word address,word value) { *(word *)address=value; }
+word integer_input_atomic(word address) { return __atomic_load_n((const word *)address,__ATOMIC_RELAXED); }
+extern word unknown_integer(word);
+word integer_input_unknown(word address) { word v=*(const word *)address;return v^unknown_integer(address); }
+word saved_integer_input;
+word integer_input_escape(word address) { saved_integer_input=address;return *(const word *)address; }
+word annotated_integer_input(owned_word address) { return *(const word *)address; }
+word declared_integer_input(word address __attribute__((btf_decl_tag("owner")))) { return *(const word *)address; }
+word pointer_narrow_input(const void *p,unsigned offset) {
+    unsigned address=(unsigned)(word)p+offset;return *(const word *)(word)address;
+}
+word loaded_narrow_input(const word *p,unsigned offset) {
+    unsigned address=(unsigned)*p+offset;return *(const word *)(word)address;
+}
+word annotated_mixed_input(owned_word address,word offset) { return *(const word *)(address+offset); }
+word escaping_mixed_input(word address,unsigned offset) {
+    word v=*(const word *)(address+offset);return v^unknown_integer(address);
+}
+''')
+    run('integer-inputs-source',[*compile_source,'-target','bpf',a.out/'integer-inputs.c','-o',a.out/'integer-inputs.bc'])
+    run('integer-inputs-lower',[*lower,a.out/'integer-inputs.bc','-o',a.out/'integer-inputs-checked.bc'])
+    integer_ir=run('integer-inputs-ir',['llvm-dis-18',a.out/'integer-inputs-checked.bc','-o','-'])
+    integer_bodies=dict(re.findall(r'^define[^\n]*@([^ (]+)[^\n]*\{\n(.*?)^}',integer_ir,re.M|re.S))
+    integer_names=('integer_input','integer_offset_input','integer_register','signed_integer_input','narrow_integer_input')
+    for name in integer_names:
+        assert '@__ebpfos_read_' in integer_bodies[name] and not re.search(r'\bload\b',integer_bodies[name]),name
+    for name in ('integer_input_write','integer_input_atomic','integer_input_unknown','integer_input_escape',
+                 'annotated_integer_input','declared_integer_input','pointer_narrow_input','loaded_narrow_input',
+                 'annotated_mixed_input','escaping_mixed_input'):
+        assert '@__ebpfos_read_' not in integer_bodies[name],name
+    assert 'add i32' in integer_bodies['narrow_integer_input']
+    assert 'sext i32' in integer_bodies['signed_integer_input']
+    assert integer_bodies['integer_register'].count('asm sideeffect')==2
+    run('integer-inputs-repeat',[*lower,a.out/'integer-inputs-checked.bc','-o',a.out/'integer-inputs-repeat.bc'])
+    assert (a.out/'integer-inputs-checked.bc').read_bytes()==(a.out/'integer-inputs-repeat.bc').read_bytes()
+    original_integer_ir=run('integer-inputs-original-ir',['llvm-dis-18',a.out/'integer-inputs.bc','-o','-'])
+    # The argument-word lowering has synthetic integer debug types. Its
+    # physical words retain their own logical pointer/read obligations.
+    marked=re.sub(r'(@integer_input\(i64)([^,\n)]*)',r'\1 "ebpfos.address.word"\2',original_integer_ir)
+    assert marked!=original_integer_ir
+    (a.out/'integer-inputs-word-abi.ll').write_text(marked)
+    run('integer-inputs-word-abi-lower',[*lower,a.out/'integer-inputs-word-abi.ll','-o',a.out/'integer-inputs-word-abi.bc'])
+    marked_ir=run('integer-inputs-word-abi-ir',['llvm-dis-18',a.out/'integer-inputs-word-abi.bc','-o','-'])
+    marked_body=re.search(r'^define[^\n]*@integer_input\([^\n]*\{\n(.*?)^}',marked_ir,re.M|re.S)[1]
+    assert '@__ebpfos_read_' not in marked_body
+    run('integer-inputs-emit',['opt-18','-passes=internalize,globaldce',
+        '-internalize-public-api-list='+','.join(integer_names),a.out/'integer-inputs-checked.bc','-o',a.out/'integer-inputs-emitted.bc'])
+    run('integer-inputs-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'integer-inputs-emitted.bc','-o',a.out/'integer-inputs.o'])
+    integer_types=btf_types(a.out/'integer-inputs.o')
+    for t in integer_types.values():
+        if t['kind']==12 and t['name'] in integer_names:
+            proto=integer_types[t['target']];_,param=struct.unpack('<II',proto['payload'][:8])
+            while integer_types[param]['kind'] in (8,9,10,11):param=integer_types[param]['target']
+            assert integer_types[param]['kind']==1,t
     summary = dict(loads_outlined=first['read_chain_loads'], widths=[8, 16, 32, 64],
+        source_integer_address_inputs=True, scalar_integer_input_abi_unchanged=True,
+        integer_origins_exclude_pointer_conversions_loaded_words_and_annotations=True,
         volatile_and_alignment_preserved=True, barriers_preserved=True,
         no_readonly_attribute_required=True, global_untrusted_void_contracts=True,
         source_global_cell_loads_retained=True, global_descendant_reads_outlined=True,

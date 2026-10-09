@@ -4,6 +4,29 @@ typedef unsigned long word;
 struct node { struct node *volatile next; word value; };
 static struct node head, tail;
 
+#ifdef INTEGER_INPUT_READ_CONTROL
+static word integer_words[8];
+volatile word integer_input_bits;
+__attribute__((noinline)) word v_read_integer_word(word address,unsigned int offset)
+{
+    if (!address) return 0x13579UL;
+    address=(address&~7UL)+(word)(offset&7)*sizeof(word);
+    word value=*(const word *)address;
+    unsigned short part=*(const unsigned short *)(address+((offset>>4)&3)*2);
+    return value^(word)part;
+}
+__attribute__((noinline)) word v_read_integer_ordered(long address,unsigned int offset)
+{
+    __asm__ volatile("" : : : "memory");
+    if (!address) return 0x2468UL;
+    word bits=((word)address&~7UL)+(word)(offset&7)*sizeof(word);
+    word value=*(const volatile unsigned int *)bits;
+    value^=*(const volatile unsigned char *)(bits+((offset>>4)&7));
+    __asm__ volatile("" : : : "memory");
+    return value;
+}
+#endif
+
 #ifdef GLOBAL_ADDRESS_WORD_CONTROL
 static word global_words[8];
 volatile word global_address_bits;
@@ -194,7 +217,16 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     head.value = input[2];
     tail.next = (void *)0;
     tail.value = input[1];
-#if defined(GLOBAL_ADDRESS_WORD_CONTROL)
+#if defined(INTEGER_INPUT_READ_CONTROL)
+    for (word i=0;i<8;++i)integer_words[i]=input[1]^(input[2]+i*0x1020304050607UL);
+    integer_input_bits=(word)&integer_words[0];
+    word base=integer_input_bits;
+    word bits=input[0]&8 ? 0 : base | (input[0]&7);
+    input[2]=v_read_integer_word(bits,(unsigned int)input[0]);
+    input[3]=v_read_integer_ordered((long)bits,(unsigned int)input[0]);
+    input[4]=bits ? integer_words[input[0]&7] : 0;
+    input[5]=bits ? input[0]&7 : 0;
+#elif defined(GLOBAL_ADDRESS_WORD_CONTROL)
     for (word i=0;i<8;++i)global_words[i]=input[1]^(input[2]+i*0x1020304050607UL);
     global_address_bits=(word)&global_words[0];
     word base=global_address_bits;
