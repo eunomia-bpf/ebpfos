@@ -45,6 +45,14 @@ views and overruns remain unresolved; recursive merges keep the ordinary
 conservative seed/leaf walk. These facts identify source effects and add no
 pointer type or bound to generated code.
 
+Complete duplicate native record graphs retain every initializer, store and
+uncertain writer as possible source producers. Matching checks the entire
+native storage graph, including names, offsets, bounds, pointees, qualifiers,
+tags and callback signatures; a matching layout or prototype alone is
+insufficient. Field identities and call prototypes remain separate. The
+runtime binding's writer/source-field dependencies include these alternatives;
+no pointer, write authority or prototype equivalence is inferred.
+
 Callback field copies are source-effect dependencies between nominal BTF
 record/member pairs. Initializers and stores seed their function/NULL sets;
 a worklist propagates those sets and unresolved inputs to a fixed point,

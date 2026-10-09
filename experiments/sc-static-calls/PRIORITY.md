@@ -21,13 +21,15 @@ source-field reports; static owners are actual graph edges to open bound entries
 | `__SCK__apic_call_read` | 1,485 | 14,368 |
 
 Clocksource has five observed targets; writer effects keep the set open.
-APIC read separately blocks **8,860 compiled functions** in WK;
-`ktime_get_with_offset` blocks **8,855**. These two compiler hubs are the
+APIC read separately blocks **8,920 compiled functions** in WK;
+`ktime_get_with_offset` blocks **8,915**. These two compiler hubs are the
 current priority, before further index work. The clock failure is the open
 `clocksource.read` target set, not clock arithmetic. Exact optimized local address declarations resolve 2,832 unassigned effects,
 including 261 CORE sites in 136 writers; 116 existing uncertain records are
 refined, including three CORE sites. No new write sites. Known targets, source field/caller identities,
-prototypes and dispatches are unchanged, so this ranking still applies.
+prototypes and dispatches were unchanged at that step. The new producer rule
+widened dependencies; this table remains the frozen ranking until WK publishes
+the next graph.
 Unknown values and additional writers remain on affected fields. Global
 unknown writes still block both sets.
 The retained-pointer storage candidate closes neither set and fails two
@@ -43,3 +45,9 @@ M2's original SCC tool passes **68,370** independent root membership checks;
 337 static binding owner sets come from actual WK graph edges.
 Inputs: `results/wk-20261009T121314Z/functions.tsv.gz` and
 `results/m2-core-wk-091650-20261009.tar.gz`. No new census or canonical copy.
+
+WK 151459 updates the compiled-function hub counts above; admission losses are
+V, none SC. The complete-record producer rule recovers 116 tracepoint keys and
+1,018 field target entries, retaining their writer dependencies. Neither
+leading binding closes; full WK acceptance and differential execution remain
+pending. Evidence: `results/sc-hub-binding-effects-20261009.tar.gz`.

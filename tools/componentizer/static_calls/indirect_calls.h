@@ -1435,7 +1435,31 @@ struct IndirectAnalysis {
     }
     return out;
   }
+  void retainRecordProducers() {
+    // Read the original sources once: copying an already expanded row would
+    // duplicate effects and make the result depend on native ID order.
+    auto original=fields;
+    for(auto &[field,out]:fields) {
+      for(unsigned record:a.producerRecords(field.first)) {
+        if(record==field.first)continue;
+        auto found=original.find({record,field.second});if(found==original.end())continue;
+        auto &input=found->second;
+        for(auto &source:input.sources) {
+          bool present=llvm::any_of(out.sources,[&](const Source &existing) {
+            return existing.value==source.value && existing.instruction==source.instruction &&
+              existing.global==source.global && existing.offset==source.offset &&
+              existing.copied==source.copied && existing.copyAddress==source.copyAddress &&
+              existing.destinationAddress==source.destinationAddress;
+          });
+          if(!present)out.sources.push_back(source);
+        }
+        out.writers.insert(input.writers.begin(),input.writers.end());
+        out.unknown.insert(input.unknown.begin(),input.unknown.end());
+      }
+    }
+  }
   void solveFields() {
+    retainRecordProducers();
     // Discover object-scoped nodes before propagation. Unknown destinations
     // contribute to every possibly affected object, never just one object.
     std::set<Residence> pending,done;

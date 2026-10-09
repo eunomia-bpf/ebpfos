@@ -2,32 +2,31 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Exact optimized local storage declarations (product) | 0 credited; next full WK pending | Not executed |
-| Retained pointer storage candidate | 0; deferred: leading hubs unchanged, two coverage checks fail | Not executed |
+| Retain producers from complete duplicate native record graphs | 0 credited; full WK acceptance pending | Not executed |
 
-Product unassigned writes remain **19,406**. The optimized-local rule resolved
-**2,832 sites**, including **261 CORE sites in 136 writers**; 116 existing
-records were refined. All **1,608 field sets / 374 static bindings remain open**;
-**3,514 call sites remain unresolved**. APIC read (**8,860 compiled closures
-blocked**) and clock read (**8,855**) remain first in [the ranking](PRIORITY.md).
+The C++ rule recovers **116 missing tracepoint keys** (194 → 310),
+**1,018 target entries across 234 field sets**, and their writers. Static
+update summaries gain 59,508 candidate entries; unresolved key/value
+correlations still produce broad dependencies. It preserves
+nominal field IDs, native field prototypes and every previous target/writer;
+all **1,608 field sets / 374 static bindings remain open**. Lowering still
+reports **3,514 unresolved calls**. The matched whole-image comparison retains
+65 additional uncertain call effects and resolves five; no explicit uncertain
+store, intrinsic or assembly site disappears. Both compiler suites, the new
+control and canonical LLVM verification pass; the previous analysis fails
+the new control. The merged product build and indirect-call suite pass.
 
-The candidate resolves **69 sites / five CORE sites**, retains ten additional
-uncertain sites outside CORE and changes no calls or targets. Both compiler
-suites and canonical LLVM verification pass; the new control fails against the
-previous analysis. It loses three scoped effects and writers on three field
-entries, so it stays out of the product. The 49 checked allocation/scheduler
-sites match the existing report: child-node extents and missing containing
-objects on incoming paths prevent the span proof. No unsafe fallback was added.
+WK 151459: **2,734 own-body admitted / 2,537 closure-complete**; +17 each,
+without per-rule attribution. Its two admission losses are V, none SC. APIC
+read (**8,920 compiled closures blocked**) and clock read (**8,915**) remain
+first in [the ranking](PRIORITY.md). Their target sets are still open; unknown
+writes and key updates remain unresolved. The earlier storage candidates stay
+deferred. Native/eBPF differential execution has not run for this rule.
 
-WK 121314: **2,717 own-body admitted / 2,520 closure-complete**; admission losses
-are U/V, none SC. WK 151459 stock admission remains pending; no gains credited.
-
-Raw: `results/sc-source-pointer-storage-20261009.tar.gz`: `summary.json`,
-`decision.json`, `checks-failed-coverage.json`, `coverage-failures.json`,
-before/guarded reports, compiler snapshots/controls, `candidate.diff`,
-`inspected-writes.jsonl`, `inspection-identity-check.json` and regression review.
-Product rule evidence: `results/sc-optimized-local-storage-20261009.tar.gz` and
-`results/sc-optimized-local-storage-site-counts-20261009.tar.gz`. The same
-pre-existing P ELF is used on both sides and differs from canonical native
-`vmlinux` (`input-provenance.json`); no execution is attributed. Canonical
-IR/BTF/images stay in place; raw outputs are compressed.
+Raw: `results/sc-hub-binding-effects-20261009.tar.gz`: `summary.json`,
+`field-producer-delta.json`, `comparison-diagnostics.json`, before/after
+reports, frozen compiler sources/controls and matched plugin builds. Initial
+mixed-plugin failures and a corrected diagnostic offset/index error are
+retained. The existing archived canonical ELF is streamed in memory; canonical
+IR/BTF/images stay in place. WK 181325 predates this change; the watcher must
+run the new compiler before acceptance.

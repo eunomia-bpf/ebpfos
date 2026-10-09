@@ -150,6 +150,63 @@ int main(int argc,char **argv) {
      source.objectType(badStride) || source.objectType(byteStride))return 1;
   if(!source.objectType(links) || source.objectType(loaded)!=source.objectType(links) ||
      source.objectType(mismatched))return 1;
+  // A source field retains producers indexed by every complete duplicate
+  // native record graph, without changing object/prototype identities.
+  {
+    int codePointer=btf__add_ptr(source.btf.data,source.prototype(firstCallback));
+    int aliasWord=btf__add_int(source.btf.data,"producer_word",8,BTF_INT_SIGNED);
+    int wrongPrototype=btf__add_func_proto(source.btf.data,aliasWord);
+    if(codePointer<0 || aliasWord<0 || wrongPrototype<0 ||
+       btf__add_func_param(source.btf.data,"a",aliasWord)<0 ||
+       btf__add_func_param(source.btf.data,"b",aliasWord)<0)return 2;
+    int wrongPointer=btf__add_ptr(source.btf.data,wrongPrototype);
+    int qualifiedPointer=btf__add_const(source.btf.data,codePointer);
+    auto record=[&](StringRef name,unsigned pointer,unsigned bytes=8,unsigned bit=0) {
+      int id=btf__add_struct(source.btf.data,name.str().c_str(),bytes);
+      if(id<0 || btf__add_field(source.btf.data,"run",pointer,bit,0)<0)return 0U;
+      return unsigned(id);
+    };
+    unsigned first=record("producer_record",codePointer),second=record("producer_record",codePointer);
+    unsigned wrong=record("producer_record",wrongPointer),qualified=record("producer_record",qualifiedPointer);
+    unsigned shifted=record("producer_record",codePointer,16,64),otherName=record("other_producer_record",codePointer);
+    if(!first || !second || !wrong || !qualified || !shifted || !otherName)return 2;
+    std::string aliasPath=std::string(argv[2])+".producer-controls.btf";unsigned size=0;
+    auto *raw=btf__raw_data(source.btf.data,&size);if(!raw)return 2;
+    std::error_code error;raw_fd_ostream output(aliasPath,error);if(error)return 2;
+    output.write(static_cast<const char *>(raw),size);output.close();
+    auto *recordType=StructType::get(firstCallback->getType());
+    SmallVector<std::pair<GlobalVariable *,unsigned>,6> globals;
+    for(unsigned id:{first,second,wrong,qualified,shifted,otherName}) {
+      auto *type=id==shifted ? StructType::get(builder.getInt64Ty(),firstCallback->getType()) : recordType;
+      SmallVector<Constant *,2> values;if(id==shifted)values.push_back(builder.getInt64(0));
+      values.push_back(id==first ? firstCallback : secondCallback);
+      auto *global=new GlobalVariable(*module,type,false,GlobalValue::InternalLinkage,
+        ConstantStruct::get(type,values),"producer_object_"+std::to_string(id));globals.push_back({global,id});
+    }
+    auto *owner=Function::Create(FunctionType::get(builder.getVoidTy(),false),GlobalValue::InternalLinkage,
+      "producer_writer_controls",*module);IRBuilder<> store(BasicBlock::Create(context,"entry",owner));
+    auto *firstStore=store.CreateStore(firstCallback,globals[0].first);
+    auto *secondStore=store.CreateStore(secondCallback,globals[1].first);
+    store.CreateStore(store.getInt32(0),globals[1].first);store.CreateRetVoid();
+    Analysis producers(*module,aliasPath.c_str(),false);
+    for(auto [global,id]:globals){producers.sourceStorage[global]={id,0};producers.indexObject(global,id,0);}
+    producers.fieldStores[{first,0}].push_back({firstStore,globals[0].first});
+    producers.fieldStores[{second,0}].push_back({secondStore,globals[1].first});
+    auto inputs=producers.initializerObjects(globals[0].first,{first,0});
+    errs()<<"duplicate_record_producers initializers="<<inputs.size()<<" stores="<<producers.producerStores({first,0}).size()<<"\n";
+    if(inputs!=std::set<std::pair<GlobalVariable *,int64_t>>{{globals[0].first,0},{globals[1].first,0}} ||
+       producers.producerStores({first,0}).size()!=2 ||
+       producers.objectType(globals[0].first)!=first || producers.objectType(globals[1].first)!=second ||
+       producers.addressField(globals[1].first).first!=second)return 1;
+    IndirectAnalysis effects(producers);effects.discover();
+    for(unsigned id:{first,second}) {
+      auto &field=effects.fields.at({id,0});
+      if(field.targets!=std::set<Function *>{firstCallback,secondCallback} ||
+         !field.unknown.count("partial_callback_store") || !field.writers.count(owner))return 1;
+    }
+    if(verifyModule(*module,&errs()))return 1;
+    outs()<<"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass\n";
+  }
   // Exact machine loads retain the source slot's pointee, not an output
   // register guess. Narrow loads, changed values and wrong segments do not.
   auto *pointerSlot=module->getNamedGlobal("linked_pointer");

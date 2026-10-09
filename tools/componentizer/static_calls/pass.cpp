@@ -122,6 +122,7 @@ struct Analysis {
   struct FieldObject { GlobalVariable *object; int64_t offset; };
   std::map<unsigned,std::vector<FieldObject>> fieldObjects;
   std::map<Field,std::vector<FieldStore>> fieldStores;
+  std::map<unsigned,SmallVector<unsigned,2>> producerRecordCache;
   std::vector<CallBase *> updateSites;
   struct CallbackTable {
     unsigned variable,prototype;
@@ -1010,11 +1011,34 @@ struct Analysis {
       if(size>0)for(unsigned i=0;i<array->nelems;++i)indexObject(g,array->type,offset+i*size,depth+1);
     }
   }
+  const SmallVector<unsigned,2> &producerRecords(unsigned id) {
+    auto found=producerRecordCache.find(id);
+    if(found!=producerRecordCache.end())return found->second;
+    SmallVector<unsigned,2> records{id};auto *record=btf.type(id);
+    if(record && (btf_is_struct(record) || btf_is_union(record))) {
+      if(!sourceTypes)sourceTypes=std::make_unique<ImageTypes>(btfPath.c_str(),m.getDataLayout());
+      // Duplicate BTF IDs can describe the same complete source storage
+      // graph. Retain producers from every such description. This widens
+      // effects; it does not choose a field identity or equate prototypes.
+      for(unsigned candidate:btf.find(btf_kind(record),btf.name(id)))if(candidate!=id) {
+        std::set<std::pair<unsigned,unsigned>> seen;
+        if(sourceTypes->sameStorage(id,candidate,seen))records.push_back(candidate);
+      }
+    }
+    return producerRecordCache.emplace(id,std::move(records)).first->second;
+  }
   std::set<std::pair<GlobalVariable *,int64_t>> initializerObjects(Value *address,Field field) {
     std::set<std::pair<GlobalVariable *,int64_t>> out;
-    for(auto object:fieldObjects[field.first])out.insert({object.object,object.offset+field.second});
-    // Equal physical layouts can belong to different native records. Only
-    // objects indexed under this source field supply its initializers.
+    for(unsigned record:producerRecords(field.first))
+      for(auto object:fieldObjects[record])out.insert({object.object,object.offset+field.second});
+    return out;
+  }
+  std::vector<FieldStore> producerStores(Field field) {
+    std::vector<FieldStore> out;
+    for(unsigned record:producerRecords(field.first)) {
+      auto found=fieldStores.find({record,field.second});
+      if(found!=fieldStores.end())out.insert(out.end(),found->second.begin(),found->second.end());
+    }
     return out;
   }
   Value *initialAt(GlobalVariable *g,int64_t offset) {
@@ -1223,7 +1247,7 @@ struct Analysis {
             {"record_type",field.first},{"byte_offset",offset},{"value",operand(value)}});
           flow(value,r,active,depth+1,context,loads);
         }
-        for(auto stored:fieldStores[field]) {
+        for(auto stored:producerStores(field)) {
           // An unknown source pointer may name this object. A different
           // explicit global cannot name it, even if the storage types agree.
           if(object && stored.object && object!=stored.object)continue;
@@ -1343,7 +1367,7 @@ struct Analysis {
           if(field.first) {
             if(!object)for(auto [global,at]:initializerObjects(load->getPointerOperand(),field))
               if(auto *initial=initialAt(global,at);initial && initial->getType()==load->getType())follow(initial,context);
-            for(auto stored:fieldStores[field]) {
+            for(auto stored:producerStores(field)) {
               if(object && stored.object && object!=stored.object)continue;
               std::set<Function *> path;unsigned count=0;
               contexts(stored.instruction->getFunction(),path,count,[&](const CallContext *frame) {
