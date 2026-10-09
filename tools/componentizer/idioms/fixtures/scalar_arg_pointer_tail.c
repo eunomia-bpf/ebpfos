@@ -25,6 +25,24 @@ __attribute__((noinline)) word six_with_reads(const volatile word *p,
   return *p*13 + *q*23 + *r*31 + *s*47 + *t*67 + seed*29;
 }
 struct node { const struct node *volatile next; volatile word value; };
+#ifdef ADDRESS_SMALL_COPY_CONTROL
+// Copy sources use the same read ABI when the original signature is small.
+// The local destination keeps its own storage and the original byte layout.
+__attribute__((noinline)) word small_copy_observer(const struct node *p) {
+  return p->value ^ ((p->next != (const struct node *)0) * 257UL);
+}
+__attribute__((noinline)) word small_fixed_copy(const struct node *input) {
+  struct node local;
+  __builtin_memcpy(&local, input, sizeof(local));
+  return small_copy_observer(&local);
+}
+__attribute__((noinline)) word small_byte_copy(const unsigned char *input, word amount) {
+  word value=0x8192a3b4c5d6e7f8UL;
+  amount &= 7;
+  if (amount) __builtin_memcpy(&value, input, amount);
+  return value;
+}
+#endif
 #if defined(ADDRESS_COPY_CONTROL) || defined(RETURN_VIEW_CONTROL)
 __attribute__((noinline)) static struct node *error_node(word seed) {
   return seed & 1 ? (struct node *)0 : (struct node *)(0UL - ((seed >> 1) % 4095 + 1));
@@ -122,9 +140,22 @@ __attribute__((noinline)) word eight_optional_outputs(volatile word *a,
 }
 #endif
 struct context { word args[5]; word result; };
+#ifdef ADDRESS_SMALL_COPY_CONTROL
+__attribute__((optnone))
+#endif
 __attribute__((section("syscall"))) int __v_scalar_driver(struct context *ctx) {
   word p = ctx->args[2] ^ ctx->args[4], q = ctx->args[3] + ctx->args[1];
-#ifdef NULL_ARGUMENT_CONTROL
+#ifdef ADDRESS_SMALL_COPY_CONTROL
+  volatile word *words=ctx->args;
+  word seed=words[0];
+  struct node leaf={(const struct node *)0,p};
+  struct node root={seed & 2 ? &leaf : (const struct node *)0,q};
+  ctx->result=small_fixed_copy(&root);
+  words[1]=small_byte_copy(seed & 4 ? (const unsigned char *)0 :
+      (const unsigned char *)&root.value,seed & 4 ? 0 : seed >> 3);
+  words[0]=root.next != (const struct node *)0;
+  return 0;
+#elif defined(NULL_ARGUMENT_CONTROL)
   volatile word *words = ctx->args;
   volatile word *last = &words[4];
   word seed = words[0];
