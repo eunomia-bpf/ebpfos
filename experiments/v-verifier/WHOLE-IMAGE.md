@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Preserve required memory null exclusion through constant byte offsets and all branches of pointer joins; keep actual object bounds in the stock verifier | Pending WK full run containing the repair. The exact WK `151459` load recipe for previously admitted `proc_pid_arch_status` now emits BPF; its formatter calls previously failed the compiler’s non-null check. No independent body-admission claim | Existing output control: 4,096 paired native/eBPF KVM cases, zero differences across six words. Both globals independently accepted, 64 processed instructions under the unchanged 1,000,000 limit; the old checker rejects the reconstructed `buffer + 8`. Stock KVM rejects an out-of-object variant at offset 32, size eight, in a 32-byte object. Literal NULL, nullable joins, unknown origins, negative and dynamic offsets remain excluded |
 | Preserve decoded scalar atomic memory footprints through KOperation calls so writable argument analysis sees the original accesses | Pending WK full run containing the repair. Compiler checks restore the four-byte contract for `refcount_inc.3570`, the 504-byte contracts for `ihold`/`iput_not_last`, and the 504-byte enclosing-object contract for `internal_container_klist_get`; executable sections unchanged. WK `121314` rejected the first three for nullable memory and the fourth for accessing beyond `klist_node` | Existing direct and enclosing output controls: 8,192 paired native/eBPF KVM cases total, zero differences across six words with 32/64-bit atomics and untouched enclosing fields. Both writers independently accepted, 76/100 processed instructions under the unchanged 1,000,000 limit; old type pass rejects both |
 | Initialize literal undefined integer call operands after optimization, preserving defined arguments and prototypes | Pending WK full run containing the repair. All three `free_area_init_core` calls to `init_currently_empty_zone` now emit `r3 = 0`; WK `121314` rejected the first for a pointer in the scalar register | Same output control and separate KVM boots: old ABI pass rejects `R3 is not a scalar`, repaired pass accepts and produces zero differences. Focused tests preserve pointers, defined integers, intrinsics, wide integers and host-target operands |
 | Return bounded same-object writer cursors as byte offsets; reconstruct the original view at direct callers and retain source linking types | Pending WK full run containing this rule. Whole-image preparation lowers three core formatters: `ip6_string`, `put_dec_trunc8`, `put_dec_full8`; all still emit BPF. These are compiler changes, not admissions; independently verified callers still receive an unbounded scalar result | Existing output control: 4,096 paired native/eBPF KVM cases, zero differences across six words and all 256 branch patterns. Cursor writer independently accepted, 1,876 processed instructions under the unchanged 1,000,000 limit. Before-rule control rejects pointer/scalar arithmetic in its driver |
@@ -702,3 +703,11 @@ Enclosing-atomic regression raw: `results/v-enclosing-atomic-regression-20261009
 rejection). Uses the compiler repair already pushed in `a03e02b1`; no new rule.
 Compiler binaries are retained in `results/v-wk-type-regressions-20261009.tar.gz`.
 Admission recovery for all five type regressions remains pending WK.
+
+Cursor-member regression raw: `results/v-cursor-member-regression-20261009.tar.gz`
+(exact WK compiler recipe and failure, repaired object, focused call/byte-contract
+tests, separate native/eBPF KVM boots, baseline compiler rejection, compiler
+sources/binaries, stock out-of-object rejection and initial diagnostics).
+The KVM execution image is #108; the kernel body has only compiler evidence.
+No whole-image load loop ran;
+canonical IR/BTF/images were referenced in place. WK admission recovery is pending.

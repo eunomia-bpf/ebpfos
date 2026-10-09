@@ -60,6 +60,24 @@ __attribute__((noinline)) unsigned char *v_cursor_outputs(unsigned char *p,word 
 }
 #endif
 
+#ifdef CURSOR_MEMBER_OUTPUT_CONTROL
+struct cursor_buffer { word words[4]; };
+__attribute__((noinline)) unsigned char *v_cursor_chunk(unsigned char *p,word value)
+{
+    *(volatile word *)p=value;
+    return p+8;
+}
+__attribute__((noinline)) word v_cursor_member_outputs(
+    struct cursor_buffer *view __attribute__((btf_decl_tag("arg:nonnull"))),word n,word value)
+{
+    unsigned char *p=(void *)view;
+    p[23]=(unsigned char)n;
+    unsigned char *q=v_cursor_chunk(p,value);
+    v_cursor_chunk(q,value^n);
+    return (word)(q-p)^n^*(volatile word *)p;
+}
+#endif
+
 #ifdef BOUNDED_POINTER_OUTPUT_CONTROL
 __attribute__((noinline)) word v_loop_byte_outputs(unsigned char *p,word n,word value)
 {
@@ -253,6 +271,16 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     input[1]=memory[0];input[2]=memory[1];input[3]=memory[2];
     input[4]=memory[3];input[5]=n&255;
     return 0;
+#endif
+#ifdef CURSOR_MEMBER_OUTPUT_CONTROL
+    {
+    word n=input[0],value=input[4];
+    memory[0]=input[1];memory[1]=input[2];memory[2]=input[3];memory[3]=input[5];
+    word result=v_cursor_member_outputs((void *)memory,n,value);
+    input[0]=result;input[1]=memory[0];input[2]=memory[1];input[3]=memory[2];
+    input[4]=memory[3];input[5]=n&255;
+    return 0;
+    }
 #endif
 #ifdef BOUNDED_POINTER_OUTPUT_CONTROL
     word n=input[0],value=input[4];

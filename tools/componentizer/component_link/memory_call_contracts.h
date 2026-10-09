@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/Dominators.h"
@@ -30,50 +30,42 @@ inline bool nonnullMemoryArgument(const llvm::Argument &argument) {
   }
   return false;
 }
-// Preserve the emitted object's required contract at an in-bounds constant
-// member address. This is not an optimizer nonnull inference: the stock
-// verifier must establish the complete incoming object and the callee range.
+// Preserve null exclusion through constant memory offsets and joins. A BTF
+// argument extent is a minimum requirement, not the maximum allocation size:
+// a static helper may receive a larger caller-owned buffer. The stock verifier
+// checks these pointer calculations and the complete callee range, including
+// whether an offset leaves the actual object. Do not derive LLVM attributes
+// or bounds for scalar call results from this null-exclusion proof.
 inline bool nonnullMemoryMember(llvm::Value *value,const llvm::Function &caller) {
   using namespace llvm;
   const auto &layout=caller.getParent()->getDataLayout();
-  APInt offset(layout.getIndexSizeInBits(0),0);
-  while(true) {
+  SmallPtrSet<Value *,16> active;
+  auto known=[&](auto &&self,Value *value,APInt offset)->bool {
+    if(!active.insert(value).second)return false;
+    struct Pop {SmallPtrSetImpl<Value *> &active;Value *value;
+      ~Pop(){active.erase(value);} } pop{active,value};
     if(auto *gep=dyn_cast<GEPOperator>(value)) {
-      if(!gep->isInBounds() || gep->getPointerAddressSpace() ||
+      if(gep->getPointerAddressSpace() ||
           !gep->accumulateConstantOffset(layout,offset))return false;
-      value=gep->getPointerOperand();continue;
+      return self(self,gep->getPointerOperand(),offset);
     }
     if(auto *cast=dyn_cast<BitCastOperator>(value)) {
       if(!cast->getType()->isPointerTy() || cast->getType()->getPointerAddressSpace() ||
           !cast->getOperand(0)->getType()->isPointerTy() ||
           cast->getOperand(0)->getType()->getPointerAddressSpace())return false;
-      value=cast->getOperand(0);continue;
+      return self(self,cast->getOperand(0),offset);
     }
-    break;
-  }
-  auto *argument=dyn_cast<Argument>(value);
-  if(!argument || argument->getParent()!=&caller || !nonnullMemoryArgument(*argument) ||
-      !offset.isSignedIntN(64) || offset.isNegative())return false;
-  if(offset.isZero())return true;
-  auto *scope=caller.getSubprogram();
-  if(!scope->getType())return false;
-  auto signature=scope->getType()->getTypeArray();
-  if(signature.size()!=caller.arg_size()+1)return false;
-  auto strip=[](DIType *type) {
-    while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
-      unsigned tag=derived->getTag();
-      if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
-          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
-      type=derived->getBaseType();
-    }
-    return type;
+    if(auto *phi=dyn_cast<PHINode>(value))
+      return phi->getNumIncomingValues() && llvm::all_of(phi->incoming_values(),
+          [&](Value *incoming){return self(self,incoming,offset);});
+    if(auto *select=dyn_cast<SelectInst>(value))
+      return self(self,select->getTrueValue(),offset) &&
+          self(self,select->getFalseValue(),offset);
+    auto *argument=dyn_cast<Argument>(value);
+    return argument && argument->getParent()==&caller && nonnullMemoryArgument(*argument) &&
+        offset.isSignedIntN(64) && !offset.isNegative();
   };
-  auto *pointer=dyn_cast_or_null<DIDerivedType>(strip(dyn_cast_or_null<DIType>(
-      signature[argument->getArgNo()+1])));
-  auto *pointee=pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
-      pointer->getSizeInBits()==layout.getPointerSizeInBits(0) ? strip(pointer->getBaseType()) : nullptr;
-  uint64_t bits=pointee ? pointee->getSizeInBits() : 0;
-  return bits && !(bits%8) && offset.getZExtValue()<bits/8;
+  return known(known,value,APInt(layout.getIndexSizeInBits(0),0));
 }
 // The pinned upstream check_mem_reg accepts literal NULL before checking a
 // nonnull global-memory argument. Do not rely on that hole. Enforce the emitted
