@@ -1541,23 +1541,37 @@ static unsigned readonlyChains(Module &module) {
       SmallVector<LoadInst *,8> reads;
       if(ebpfos::chainReads(*call,function,reads,true))selected.insert(reads.begin(),reads.end());
     }
-    // A pointer cell in mapped source globals supplies address bits, not
+    // A pointer or integral address cell in mapped source globals supplies bits, not
     // authority for the object it points at. Keep that cell load unchanged;
     // outline only the closed read graph reached through its loaded value.
     for (Instruction &instruction:instructions(function)) {
       auto *load=dyn_cast<LoadInst>(&instruction);
-      if (!load || load->isAtomic() || !load->getType()->isPointerTy() ||
-          load->getType()->getPointerAddressSpace()!=0)continue;
+      if (!load || load->isAtomic())continue;
+      bool pointerCell=load->getType()->isPointerTy() &&
+          !load->getType()->getPointerAddressSpace();
+      bool integerCell=load->getType()->isIntegerTy(64) && ebpfos::integerAddressUse(*load);
+      if(!pointerCell && !integerCell)continue;
       auto *global=dyn_cast<GlobalVariable>(load->getPointerOperand()->stripPointerCasts());
-      if (!global || !global->hasInitializer() || !global->getValueType()->isPointerTy() ||
+      if (!global || !global->hasInitializer() || global->getValueType()!=load->getType() ||
           global->getAddressSpace()!=0)continue;
       SmallVector<DIGlobalVariableExpression *,2> descriptions;
       global->getDebugInfo(descriptions);
       if (descriptions.empty())continue;
       bool described=true;
       for (auto *description:descriptions) {
+        auto *source=unqualified(description->getVariable()->getType());
+        if(integerCell) {
+          // Only complete unannotated integer words describe this address
+          // representation. Keep the cell load, casts and source arithmetic;
+          // the closed use graph checks every reconstructed-address read.
+          auto *word=dyn_cast_or_null<DIBasicType>(source);
+          described &= word && word->getSizeInBits()==64 &&
+              (word->getEncoding()==dwarf::DW_ATE_signed ||
+               word->getEncoding()==dwarf::DW_ATE_unsigned);
+          continue;
+        }
         auto *pointer=dyn_cast_or_null<DIDerivedType>(
-            unqualified(description->getVariable()->getType()));
+            source);
         described &= pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
             pointer->getSizeInBits()==64 && pointer->getAnnotations().empty() &&
             ImageTypes::pointerTags(pointer).empty();

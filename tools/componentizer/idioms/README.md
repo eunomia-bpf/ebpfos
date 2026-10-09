@@ -120,6 +120,13 @@ memory interface on repeated lowering. Indexed writes, atomics, escapes, unknown
 calls and unrelated tagged bases stay excluded. The address and read-chain tests
 cover these cases; WK measures whole-image admissions.
 
+Global addresses may also be stored in complete, unannotated signed or unsigned
+64-bit integer cells. The read pass retains the cell load, decoding arithmetic
+and volatile observations, and checks every read reached through its closed
+address graph. It supplies no pointee extent or writable capability. Narrow or
+annotated cells, writes, escapes, unknown calls and atomic accesses stay excluded.
+`test_btf_readonly_chains.py` covers both pointer and integer global cells.
+
 ## Wide integer arithmetic
 
 `wide_integer.cpp` supplies `ebpfos-wide-integers`, run after optimization.

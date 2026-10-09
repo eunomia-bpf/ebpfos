@@ -155,6 +155,33 @@ const struct node __attribute__((btf_type_tag("user"))) *tagged_root;
 word global_tagged(void) { return tagged_root->next->value; }
 const struct annotated *annotated_root;
 word global_annotated(void) { return *annotated_root->next; }
+word integer_root;
+volatile word ordered_integer_root;
+long signed_integer_root;
+word global_integer_chain(void) { return ((const struct node *)integer_root)->next->value; }
+word global_integer_mask(void) { return *(const word *)(integer_root&~7UL); }
+word global_integer_offset(word n) { return *(const unsigned char *)(integer_root+(n&7)); }
+word global_signed_integer(void) { return *(const unsigned short *)(word)signed_integer_root; }
+word global_ordered_integer(void) {
+    word address=ordered_integer_root;
+    __asm__ volatile("" : : : "memory");
+    return *(const volatile unsigned int *)address;
+}
+void global_integer_write(word n) { *(word *)integer_root=n; }
+word global_integer_escape(void) { saved_bits=integer_root;return *(const word *)integer_root; }
+word global_integer_unknown(void) {
+    word address=integer_root;word value=*(const word *)address;
+    return unknown_bits(address)^value;
+}
+word global_integer_atomic(void) { return __atomic_load_n((const word *)integer_root,__ATOMIC_RELAXED); }
+unsigned narrow_integer_root;
+word global_narrow_integer(void) { return *(const word *)(word)narrow_integer_root; }
+word global_narrow_intermediate(unsigned n) {
+    unsigned address=(unsigned)integer_root+n;return *(const word *)(word)address;
+}
+typedef word annotated_word __attribute__((btf_decl_tag("owner")));
+annotated_word annotated_integer_root;
+word global_annotated_integer(void) { return *(const word *)annotated_integer_root; }
 '''
 
 
@@ -184,7 +211,7 @@ def main():
              '-passes=ebpfos-btf-read-chains,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'chains.bc']))
     repeat = json.loads(run('repeat', [*lower, a.out / 'chains.bc', '-o', a.out / 'repeat.bc']))
-    assert first['read_chain_loads'] == 69, first
+    assert first['read_chain_loads'] == 75, first
     assert repeat['read_chain_loads'] == 0, repeat
     assert (a.out / 'chains.bc').read_bytes() == (a.out / 'repeat.bc').read_bytes()
     ir = run('chains-ir', ['llvm-dis-18', a.out / 'chains.bc', '-o', '-'])
@@ -213,18 +240,24 @@ def main():
                  'tagged', 'declared', 'record_tag', 'unknown_call',
                  'global_write', 'global_escape', 'global_unknown', 'global_atomic',
                  'global_tagged', 'global_annotated', 'indirect_tagged',
-                 'indirect_write'):
+                 'indirect_write', 'global_integer_write', 'global_integer_escape',
+                 'global_integer_unknown', 'global_integer_atomic', 'global_narrow_integer',
+                 'global_narrow_intermediate', 'global_annotated_integer'):
         assert '@__ebpfos_read_' not in bodies[name], name
     # The pointer field supplies only a numeric Boolean observation. Its
     # separately reconstructed Boolean address keeps the original raw read.
     assert bodies['boolean_address'].count('call i64 @__ebpfos_read_') == 1
     assert len(re.findall(r'\bload\b', bodies['boolean_address'])) == 1
-    globals_lowered = ('global_chain', 'global_volatile_chain', 'global_word')
+    globals_lowered = ('global_chain', 'global_volatile_chain', 'global_word',
+                      'global_integer_chain', 'global_integer_mask', 'global_integer_offset',
+                      'global_signed_integer', 'global_ordered_integer')
     for name in globals_lowered:
         assert '@__ebpfos_read_' in bodies[name], name
         assert len(re.findall(r'\bload\b', bodies[name])) == 1, name  # The global cell stays.
     assert 'load volatile ptr, ptr @ordered_root' in bodies['global_volatile_chain']
     assert bodies['global_volatile_chain'].count('asm sideeffect') == 1
+    assert 'load volatile i64, ptr @ordered_integer_root' in bodies['global_ordered_integer']
+    assert bodies['global_ordered_integer'].count('asm sideeffect') == 1
     assert 'load volatile i64, ptr' in bodies['__ebpfos_read_64_a8_volatile']
     assert re.search(r'load i64, ptr .*align 1', bodies['__ebpfos_read_64_a1'])
     for bits in (8, 16, 32):
@@ -355,6 +388,8 @@ word index_escape(const struct item *p) { saved_index=&p[((word)p>>4)&3];return 
         volatile_and_alignment_preserved=True, barriers_preserved=True,
         no_readonly_attribute_required=True, global_untrusted_void_contracts=True,
         source_global_cell_loads_retained=True, global_descendant_reads_outlined=True,
+        global_integer_address_words=True, signed_words_and_volatile_observations_preserved=True,
+        global_integer_writes_escapes_unknowns_atomics_narrow_and_annotated_words_excluded=True,
         void_indirect_and_array_source_inputs=True, inner_type_tags_retained=True,
         numeric_pointer_field_conversions=True, integer_casts_masks_and_intrinsics=True,
         full_width_read_only_address_offsets_and_joins=True,

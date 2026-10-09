@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Check reads through addresses stored in global integer words; retain cell loads, decoding and volatility | Pending next WK full run. Whole-image LLVM checks pass: 59 additional checked reads across 25 functions, including WK scalar-access rejection `early_ioremap_pmd` and six in core allocation function `krealloc_node_align_noprof`, which still hits an opcode failure; these are lowering counts, not admissions | Existing read control, compiled as separate units with shared source cells: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 NULL and 2,048 live states, all eight tags/elements. Five globals independently accepted; previous compiler rejects scalar memory access |
 | Read pointer-derived integer indices through checked readers; carry incoming addresses in the existing argument record and retain source linking types | Pending next WK full run. Whole-image preparation adds four reader interfaces: `set_ps_flags`, `is_free_buddy_page`, `find_entry`, `find_subdir`; LLVM type/argument verification passes. The two core page functions gain checked reads; no isolated compilation gain | Existing read control compiled as separate units: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 NULL and 2,048 live inputs, backward offsets 0–3 and all eight elements. Four globals independently accepted; previous compiler rejects the negative offset |
 | Carry incoming or mixed returned read views through caller-owned address words; check reads separately and retain source linking types | Pending next WK full run. Whole-image preparation describes 94 functions; LLVM type/argument verification passes. Core `strchr`, `strnchr` and `__next_zones_zonelist` gain checked reads and scalar result-compatible inputs; no isolated compilation gain | Existing read control, compiled as separate units: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,496 NULL and 1,600 live results, all eight byte offsets. Eight globals independently accepted; previous compiler cannot pass the returned scalar into the next reader's pointer interface |
 | Retain a writer's complete source extent when it also calls a closed reader through an exact record or const subobject view | Pending next WK full run. Whole-image LLVM verification adds 12 writer contracts, none lost; core `mark_ptr_or_null_reg` gains its 112-byte contract and passes the linked non-null call check that failed previously | Existing link control compiled as separate units: 4,096 paired native/eBPF KVM cases, zero differences across six words; all eight tags, NULL/live cursors and limits 0–3. Six globals independently accepted; previous compiler rejects nullable writable memory |
@@ -652,3 +653,10 @@ separate native/eBPF KVM boots, baseline negative-offset failure, exact compiler
 sources/binaries and commands). Compiler base `815b5264` plus the two type rules;
 other stages frozen from WK `091650`. Core execution and WK admission increase
 remain unmeasured. Canonical files are referenced only.
+
+Global-address-word raw: `results/v-global-address-words-20261009.tar.gz`
+(whole-image LLVM checks and changed-reader comparison, core compiler outputs,
+source-type/exclusion regressions, separate KVM boots, exact source/binary
+snapshots and commands). Initial driver pointer-tag rejection and duplicated-cell
+mismatch are retained. Core execution and WK admission increase remain unmeasured;
+canonical IR/BTF/images are referenced only.
