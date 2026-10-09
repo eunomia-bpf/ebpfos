@@ -453,10 +453,11 @@ struct IndirectAnalysis {
         }
         if(end>uint64_t(size))return false;
         if(offset>=end || offset+bytes<=start)continue;
-        // Erased code storage has no native callable field identity. Do
-        // not narrow that effect by inventing a prototype for its bytes.
-        if(erasedCodeFields.count({type,index}))return false;
-        if(codePrototype(member.type))out.insert({type,index});
+        // A stored code value may have an ordinary pointer/integer source
+        // type. Keep the unknown value on that storage field without granting
+        // it a callable prototype; native callback overlays are visited too.
+        if(erasedCodeFields.count({type,index}))out.insert({type,index});
+        else if(codePrototype(member.type))out.insert({type,index});
         else if(!width && !codeSpanFields(member.type,std::max(offset,start)-start,
             std::min(offset+bytes,end)-std::max(offset,start),out,depth+1))return false;
       }
@@ -550,9 +551,14 @@ struct IndirectAnalysis {
     if(affected.empty())return false;
     json::Array written;
     for(auto field:affected) {
-      auto &effect=info(field);effect.unknown.insert("unresolved_field_write");
-      effect.writers.insert(use->getFunction());
-      written.push_back(json::Object{{"record",field.first},{"member",field.second},{"name",name(field)}});
+      bool erased=erasedCodeFields.count(field);
+      if(!erased) {
+        auto &effect=info(field);effect.unknown.insert("unresolved_field_write");
+        effect.writers.insert(use->getFunction());
+      }
+      auto native=json::Object{{"record",field.first},{"member",field.second},{"name",name(field)}};
+      if(erased)native["erased_storage"]=true;
+      written.push_back(std::move(native));
     }
     row["fields"]=std::move(written);
     scopedWrites.push_back(std::move(row));return true;

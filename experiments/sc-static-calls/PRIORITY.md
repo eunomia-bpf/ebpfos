@@ -37,8 +37,8 @@ Graph: `results/wk-20261009T035116Z/functions.tsv.gz`;
 CORE membership: `results/m2-core-wk-035116-20261009.tar.gz`.
 No new census or canonical copy.
 
-Direct assembly call body effects preserve the call-owner/field/target projection
-and static report; this ranking is unchanged. The rule removes 133 duplicate
-unknown writer effects (34 CORE sites) while preserving real callee effects;
-remaining writers keep the core sets open. Comparison:
-`results/sc-asm-call-effects-20261009.tar.gz:priority-projection.json`.
+Bounded writes to erased code storage preserve the call-owner/field/target
+projection and static report; this ranking is unchanged. The rule scopes
+72 unknown writer effects (three CORE sites) without granting a callable
+prototype. Remaining writers keep the leading bindings open. Comparison:
+`results/sc-address-transport-20261009.tar.gz:priority-projection.json`.

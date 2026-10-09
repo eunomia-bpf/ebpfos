@@ -1621,7 +1621,57 @@ int main(int argc,char **argv) {
      !bodyField.unknown.count("unattributed_memory_writes") ||
      bodyEffects.assemblyBodyCalls.at(delegated)!=calledBody ||
      bodyEffects.assemblyBodyCalls.at(missingBody) || verifyModule(bodyModule,&errs()))return 1;
+  // A native field can hold code bits without declaring a function-pointer
+  // prototype. A bounded unknown write has a storage identity nonetheless.
+  // Retain that producer separately, and poison every real callback overlay.
+  Module erasedModule("erased_code_effect_controls",context);
+  erasedModule.setDataLayout(module->getDataLayout());
+  erasedModule.setTargetTriple(module->getTargetTriple());
+  auto *erasedFunction=Function::Create(noArguments,GlobalValue::InternalLinkage,"erased_effect_writer",erasedModule);
+  IRBuilder<> erasedBuilder(BasicBlock::Create(context,"entry",erasedFunction));
+  auto *erasedBytes=new GlobalVariable(erasedModule,ArrayType::get(builder.getInt8Ty(),8),false,
+    GlobalValue::InternalLinkage,ConstantAggregateZero::get(ArrayType::get(builder.getInt8Ty(),8)),"erased_effect_bytes");
+  auto *erasedHalf=erasedBuilder.CreateStore(erasedBuilder.getInt32(0),erasedBytes);
+  auto *erasedOverlay=erasedBuilder.CreateStore(erasedBuilder.getInt32(0),erasedBytes);
+  auto *erasedCrossing=erasedBuilder.CreateStore(erasedBuilder.getInt16(0),
+    erasedBuilder.CreateConstGEP1_64(builder.getInt8Ty(),erasedBytes,7));
+  auto *erasedUnknown=erasedBuilder.CreateStore(erasedBuilder.getInt32(0),UndefValue::get(erasedBytes->getType()));
+  erasedBuilder.CreateRetVoid();
+  Analysis erasedSource(erasedModule,argv[2],false);
+  int erasedWord=btf__add_int(erasedSource.btf.data,"erased_effect_word",8,0);
+  int erasedStorage=btf__add_struct(erasedSource.btf.data,"erased_effect_storage",8);
+  if(erasedWord<0 || erasedStorage<0 || btf__add_field(erasedSource.btf.data,"bits",erasedWord,0,0)<0)return 2;
+  int erasedPrototype=btf__add_func_proto(erasedSource.btf.data,0);
+  int erasedCallback=btf__add_ptr(erasedSource.btf.data,erasedPrototype);
+  int erasedNative=btf__add_struct(erasedSource.btf.data,"erased_native_callback",8);
+  if(erasedPrototype<0 || erasedCallback<0 || erasedNative<0 ||
+     btf__add_field(erasedSource.btf.data,"run",erasedCallback,0,0)<0)return 2;
+  int erasedParent=btf__add_union(erasedSource.btf.data,"erased_callback_overlay",8);
+  if(erasedParent<0 || btf__add_field(erasedSource.btf.data,"bytes",erasedStorage,0,0)<0 ||
+     btf__add_field(erasedSource.btf.data,"callback",erasedNative,0,0)<0)return 2;
+  erasedSource.sourceStorage[erasedBytes]={unsigned(erasedStorage),0};
+  IndirectAnalysis erasedStorageEffects(erasedSource);
+  erasedStorageEffects.erasedCodeFields.insert({unsigned(erasedStorage),0});
+  auto storageOnly=erasedSource.site(erasedHalf);
+  bool scopedErased=erasedStorageEffects.scopeUnknownWrite(erasedBytes,4,erasedHalf,storageOnly);
+  errs()<<"erased_storage_scope="<<scopedErased<<"\n";
+  if(!scopedErased || erasedStorageEffects.nonCodeSpan(erasedBytes,4,0,erasedHalf) ||
+     !erasedStorageEffects.fields.empty() || erasedStorageEffects.opaqueWrites ||
+     !erasedStorageEffects.scopedWrites.front().getAsObject()->getArray("fields")->front().getAsObject()->getBoolean("erased_storage").value_or(false))return 1;
+  erasedSource.sourceViews[erasedBytes]={{erasedBytes,0,unsigned(erasedParent),{erasedHalf}}};
+  auto overlayWrite=erasedSource.site(erasedOverlay);
+  if(!erasedStorageEffects.scopeUnknownWrite(erasedBytes,4,erasedOverlay,overlayWrite) ||
+     erasedStorageEffects.scopedWrites.back().getAsObject()->getArray("fields")->size()!=2 ||
+     !erasedStorageEffects.fields.at({unsigned(erasedNative),0}).unknown.count("unresolved_field_write") ||
+     !erasedStorageEffects.fields.at({unsigned(erasedNative),0}).writers.count(erasedFunction) ||
+     erasedStorageEffects.fields.count({unsigned(erasedStorage),0}) || erasedStorageEffects.opaqueWrites)return 1;
+  auto crossingWrite=erasedSource.site(erasedCrossing),unknownWrite=erasedSource.site(erasedUnknown);
+  auto scopesBefore=erasedStorageEffects.scopedWrites.size();
+  if(erasedStorageEffects.scopeUnknownWrite(erasedCrossing->getPointerOperand(),2,erasedCrossing,crossingWrite) ||
+     erasedStorageEffects.scopeUnknownWrite(erasedUnknown->getPointerOperand(),4,erasedUnknown,unknownWrite) ||
+     erasedStorageEffects.scopedWrites.size()!=scopesBefore || verifyModule(erasedModule,&errs()))return 1;
   if(verifyModule(*module,&errs()))return 1;
+  outs()<<"Unknown code bits retain their bounded native storage field without a guessed prototype or binding; callback overlays preserved, overruns and unknown addresses refused: pass\n";
   outs()<<"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass\n";
   outs()<<"Closed private pointer inputs preserve every actual native parent's callback overlays and formal declarations; unknown/cyclic/external inputs remain open: pass\n";
   outs()<<"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass\n";
