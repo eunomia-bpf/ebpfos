@@ -11,6 +11,23 @@ static word memory[4];
 struct indexed_record { unsigned int values[4]; };
 static struct indexed_record indexed;
 
+#ifdef SCALAR_ADDRESS_OUTPUT_CONTROL
+struct address_input { word size,count,payload[2]; };
+static struct address_input address_input;
+static struct { word before,address;unsigned int offset,padding;word after; } address_output;
+__attribute__((noinline)) word v_scalar_address_outputs(const struct address_input *source,
+    word *address,unsigned int *offset,word delta)
+{
+    word base=(word)&source->payload;
+    word candidate=base+delta;
+    if(source->count!=1)return 1;
+    if(candidate<base || candidate>=base+source->size)return 2;
+    *(volatile word *)address=base;
+    *(volatile unsigned int *)offset=(unsigned int)(candidate-base);
+    return 0;
+}
+#endif
+
 #ifdef LOADED_ADDRESS_JOIN_CONTROL
 struct joined_input { const word *first,*second; };
 struct joined_output { word guard; const word *saved; word value; };
@@ -322,6 +339,24 @@ __attribute__((noinline)) word v_enclosing_record_update(struct member_node *nod
 
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+#ifdef SCALAR_ADDRESS_OUTPUT_CONTROL
+    address_input.size=(input[0]&31)+1;
+    address_input.count=(input[0]&64) ? 2 : 1;
+    address_input.payload[0]=input[1];address_input.payload[1]=input[2];
+    address_output.before=input[3];address_output.after=input[5];
+    address_output.address=input[1];address_output.offset=(unsigned int)input[2];
+    address_output.padding=(unsigned int)input[4];
+    word delta=input[4]&63;
+    word result=v_scalar_address_outputs(&address_input,&address_output.address,
+        &address_output.offset,delta);
+    word address_ok=address_output.address==(result ? input[1] : (word)&address_input.payload);
+    word offset_ok=address_output.offset==(result ? (unsigned int)input[2] : (unsigned int)delta);
+    word untouched=address_output.before==input[3] && address_output.after==input[5] &&
+        address_output.padding==(unsigned int)input[4] && address_input.payload[0]==input[1] &&
+        address_input.payload[1]==input[2];
+    input[2]=result;input[3]=address_ok;input[4]=offset_ok;input[5]=untouched;
+    return 0;
+#endif
 #ifdef LOADED_ADDRESS_JOIN_CONTROL
     wide=input[1];update=input[3];
     joined_input.first=(input[0]&4) ? &wide : 0;

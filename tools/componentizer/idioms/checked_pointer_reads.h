@@ -117,7 +117,13 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
   if(isa<Argument>(root))incomingViews.insert(&root);
   bool pointerLoad=isa<LoadInst>(root),wordAddress=false,returnedPointer=false,observed=false,indexed=false;
   auto numericReadIndices=[&](Value &bits,bool incoming=false) {
-    return numericAddressUses(bits,[&](User &user,Value &,Use &use) {
+    return numericAddressUses(bits,[&](User &user,Value &value,Use &use) {
+      // A scalar output observes the incoming address bits. Transport that
+      // address in the existing argument record, then check its reads; a
+      // ptrtoint in a register would still have the verifier's pointer type.
+      if(scalarAddressObservationStore(user,value,use)) {
+        wordAddress=true;indexed|=incoming;return true;
+      }
       auto *gep=dyn_cast<GetElementPtrInst>(&user);
       // An index contributes an integer offset, not an address capability.
       // Its base must already belong to this closed pointer graph. Follow

@@ -46,7 +46,8 @@ inline uint64_t writableScalarExtent(llvm::Argument &argument, llvm::DIType *sou
   return bits/8;
 }
 inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument,
-                                        bool untrustedRead = false) {
+                                        bool untrustedRead = false,
+                                        bool nonnullOutput = false) {
   using namespace llvm;
   auto *scope=argument.getParent()->getSubprogram();
   if(!scope || !scope->getType())return nullptr;
@@ -62,8 +63,12 @@ inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument,
       auto *tag=llvm::dyn_cast_or_null<llvm::MDNode>(entry.get());
       auto *kind=tag && tag->getNumOperands()==2 ? llvm::dyn_cast<llvm::MDString>(tag->getOperand(0)) : nullptr;
       auto *value=kind ? llvm::dyn_cast<llvm::MDString>(tag->getOperand(1)) : nullptr;
-      conflict|=!untrustedRead || !kind || !value || kind->getString()!="btf_decl_tag" ||
-          value->getString()!="arg:untrusted";
+      // These ABI qualifiers carry no ownership or pointer-slot authority.
+      // Numeric output proofs may encounter arg:nonnull after BTF recovery;
+      // their scalar layout and store bounds must still be checked separately.
+      conflict|=!kind || !value || kind->getString()!="btf_decl_tag" ||
+          !((untrustedRead && value->getString()=="arg:untrusted") ||
+            (nonnullOutput && value->getString()=="arg:nonnull"));
     }
   };
   for(DINode *node:scope->getRetainedNodes())

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "writable_scalar_arguments.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -29,6 +31,27 @@ inline bool numericAddressOperation(llvm::Instruction &instruction) {
   default:return false;
   }
 }
+// An integer address observation may be written into a declared mutable
+// scalar output slot. Prove its actual source width and constant byte offset;
+// the destination gains bits, never a pointer capability or owned reference.
+// Keep the original store, volatility and caller's writable-object obligation.
+inline bool scalarAddressObservationStore(llvm::User &user,llvm::Value &value,
+                                          llvm::Use &use) {
+  using namespace llvm;
+  auto *store=dyn_cast<StoreInst>(&user);
+  if(!store || store->isAtomic() || &use!=&store->getOperandUse(0) ||
+      store->getValueOperand()!=&value || !value.getType()->isIntegerTy() ||
+      value.getType()->getIntegerBitWidth()>64 ||
+      store->getPointerOperand()->getType()->getPointerAddressSpace())return false;
+  const auto &layout=store->getModule()->getDataLayout();int64_t offset=0;
+  auto *argument=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
+      store->getPointerOperand(),offset,layout));
+  if(!argument || offset<0)return false;
+  uint64_t extent=writableScalarExtent(*argument,scalarArgumentSource(*argument,false,true));
+  auto bytes=layout.getTypeStoreSize(value.getType());
+  return extent && !bytes.isScalable() && uint64_t(offset)<extent &&
+      bytes.getFixedValue()<=extent-uint64_t(offset);
+}
 // A loaded pointer may be a boxed integer, as in irq_domain.host_data.
 // Follow every use of the explicit integer conversion. The representation
 // can be read as integer bits when those bits never acquire pointer authority
@@ -43,9 +66,9 @@ inline bool numericAddressUses(llvm::Value &root,Terminal terminal) {
     for (Use &use:value->uses()) {
       User *user=use.getUser();
       if (isa<DbgVariableIntrinsic>(user))continue;
-      // A caller may prove an additional numeric observation (for example a
-      // store into its own declared scalar bytes). No default escape is added.
-      if(terminal(*user,*value,use))continue;
+      // Each accepted output consumes only bits. A caller may prove further
+      // numeric observations, while the default requires a typed scalar slot.
+      if(terminal(*user,*value,use) || scalarAddressObservationStore(*user,*value,use))continue;
       // A discriminator controls an address choice without carrying its bits
       // into that address. Inspect value operands separately, even when the
       // same SSA value is both the condition and a selected Boolean value.
