@@ -51,6 +51,8 @@ def main():
     parser.add_argument('--observation-start', type=int)
     parser.add_argument('--observation-selector', action='store_true', help='request word zero selects a five-field writer observation window')
     parser.add_argument('--writer-input-word', type=int, help='diagnostic first memory field input word (modulo five)')
+    parser.add_argument('--writer-shared-inputs', action='store_true',
+                        help='same diagnostic input columns in separate memory argument objects')
     parser.add_argument('--writer-view', type=Path, help='derived IR observation schema; original native body is unchanged')
     parser.add_argument('--scalar-input-limit', type=int,
                         help='writer diagnostic: select scalar inputs in 1..N on both sides')
@@ -134,6 +136,8 @@ def main():
             memory_options += ['--observation-selector']
         if a.writer_input_word is not None:
             memory_options += ['--writer-input-word', str(a.writer_input_word)]
+        if a.writer_shared_inputs:
+            memory_options += ['--writer-shared-inputs']
         if a.observation_start is not None:
             memory_options += ['--observation-start',str(a.observation_start)]
         if a.scalar_input_limit is not None:

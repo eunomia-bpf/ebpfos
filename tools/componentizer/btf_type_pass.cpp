@@ -11,6 +11,7 @@
 #include "idioms/writable_source_record_arguments.h"
 #include "idioms/writable_scalar_arguments.h"
 #include "idioms/writable_byte_arguments.h"
+#include "idioms/fixed_memory_equality.h"
 #include "plan/koperation_result.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
@@ -829,7 +830,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     // Otherwise a second pass sees parameters absent on the first pass.
     debug.finalize();
     unsigned pointerDifferences=ebpfos::lowerSameObjectPointerDifferences(module);
-    changed |= pointerDifferences!=0;
+    unsigned memoryEqualities=ebpfos::lowerFixedMemoryEquality(module);
+    changed |= pointerDifferences!=0 || memoryEqualities!=0;
     // Infer the required incoming record extents while the original loads
     // still describe representation copies. Keep those ABI requirements
     // across ordinary scalar-returning read lowering, without LLVM nonnull.
@@ -845,7 +847,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"field_accesses",fields},{"container_relations",containers},
         {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
         {"forward_enums",enums},{"read_chain_loads",chainLoads},
-        {"same_object_pointer_differences",pointerDifferences}})<<'\n';
+        {"same_object_pointer_differences",pointerDifferences},
+        {"fixed_memory_equalities",memoryEqualities}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
@@ -1400,11 +1403,12 @@ struct CallTypes : PassInfoMixin<CallTypes> {
     if (!path)report_fatal_error("ebpfos-btf-call-types requires EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
     unsigned differences=ebpfos::lowerSameObjectPointerDifferences(module);
+    unsigned equalities=ebpfos::lowerFixedMemoryEquality(module);
     unsigned unused=0,tagged=callParameters(module,types,unused);
     if (verifyModule(module,&errs()))report_fatal_error("invalid BTF call argument descriptions");
     outs()<<json::Value(json::Object{{"call_parameters",tagged},{"unused_pointer_operands",unused},
-        {"same_object_pointer_differences",differences}})<<'\n';
-    return tagged || unused || differences ? PreservedAnalyses::none() : PreservedAnalyses::all();
+        {"same_object_pointer_differences",differences},{"fixed_memory_equalities",equalities}})<<'\n';
+    return tagged || unused || differences || equalities ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 
@@ -1454,10 +1458,21 @@ static unsigned readonlyChains(Module &module) {
       auto *record=dyn_cast_or_null<DICompositeType>(unqualified(pointer->getBaseType()));
       bool adjusted=record && record->getSizeInBits() && !(record->getSizeInBits()%8) &&
           ebpfos::readonlyViewOutsidePointee(argument,record->getSizeInBits()/8);
+      // Fixed equality compares representations, including unowned address
+      // slots, as numeric bytes. Keep a const source on the existing closed
+      // untrusted-reader ABI: native BTF pointer fields must not turn those
+      // numeric observations into capabilities. Writer inputs keep their
+      // independently checked complete writable-memory contract.
+      bool equalityView=false;
+      for(Instruction &instruction:instructions(function)) {
+        auto *load=dyn_cast<LoadInst>(&instruction);int64_t offset=0;
+        equalityView |= load && load->getMetadata("ebpfos.memory.equality") &&
+            GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,module.getDataLayout())==&argument;
+      }
       // A NULL-preserving member view can produce scalar address bits even
       // without a pointer-valued load. Keep that calculation and check each
       // scalar read through the same independently verified memory ABI.
-      if (ebpfos::chainReads(argument,function,reads,adjusted))selected.insert(reads.begin(),reads.end());
+      if (ebpfos::chainReads(argument,function,reads,adjusted || equalityView))selected.insert(reads.begin(),reads.end());
     }
     // A bounded writer can also read a pointer field whose complete use
     // graph is read-only. Keep the required input extent established before

@@ -328,11 +328,19 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
           scalar->isPointerTy() && pointerSpan(offset,bytes.getFixedValue()) &&
           (loadedPointerRepresentation(*store->getValueOperand()) ||
            argumentPointerRepresentation(*store->getValueOperand()));
+      // Compare a complete unowned address slot as integer bits only when
+      // every use stays numeric. Reconstructing/dereferencing an address,
+      // unknown calls and escapes establish no writer contract. Caller
+      // reference obligations and typed pointer spills remain stock checks.
+      auto *read=dyn_cast<LoadInst>(user);
+      bool numericSlotRead=read && !read->isAtomic() && scalar->isIntegerTy() &&
+          range.low==range.high && pointerSpan(offset,bytes.getFixedValue()) &&
+          numericAddressUses(*read);
       if (scalar->isPointerTy()) {
         auto *load = dyn_cast<LoadInst>(user);
         if ((!literalSlot && range.low!=range.high) || (!literalSlot && !copiedSlot && (!load || load->isAtomic() || (!numericPointerRead(*load) && !checkedPointerRead(*load)) ||
             !pointerSpan(offset, bytes.getFixedValue())))) return false;
-      } else if (!literalSlot && !scalarInterval(range, bytes.getFixedValue(),value)) {
+      } else if (!literalSlot && !numericSlotRead && !scalarInterval(range, bytes.getFixedValue(),value)) {
         if(range.low!=range.high)return false;
         // LLVM combines adjacent scalar fields into integer accesses. Prove
         // the original byte span without splitting the operation: each byte

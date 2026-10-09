@@ -33,6 +33,8 @@ static cl::opt<bool> ObservationSelector("observation-selector",cl::init(false))
 static cl::opt<unsigned> ObservationStart("observation-start",cl::init(0));
 static cl::opt<unsigned> WriterInputWord("writer-input-word",cl::init(1),
     cl::desc("diagnostic request word used for the first memory field (modulo five)"));
+static cl::opt<bool> WriterSharedInputs("writer-shared-inputs",cl::init(false),
+    cl::desc("diagnostic equal input columns for separate argument objects"));
 static cl::opt<uint64_t> ScalarInputLimit("scalar-input-limit",cl::init(0));
 static cl::opt<bool> InstructionEffects("instruction-effects",cl::init(false));
 // Diagnostic inputs only: an independently owned, pointer-free global image
@@ -541,8 +543,19 @@ int main(int argc,char **argv) {
     if(Control!="valid") {args.push_back(data);continue;}
     unsigned i=0;
     for(auto field:view.fields) {
-      auto *slot=b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,(arg.getArgNo()+WriterInputWord%5+i++)%5);
-      auto *word=b.CreateAlignedLoad(b.getInt64Ty(),slot,Align(8));
+      // Comparing records needs shared discriminator values as well as
+      // distinct values. This changes only diagnostic input columns; each
+      // argument still has a separate, independently owned backing object.
+      unsigned argumentColumn=WriterSharedInputs ? 0 : arg.getArgNo();
+      auto *slot=b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,(argumentColumn+WriterInputWord%5+i++)%5);
+      Value *word=b.CreateAlignedLoad(b.getInt64Ty(),slot,Align(8));
+      // Boolean views otherwise reused the low bit of an adjacent record's
+      // integer discriminator. That made real guarded writes unreachable in
+      // the equality-comparison differential. Select another request bit per
+      // independently owned argument; both guests receive the same inputs.
+      if(field.inputRange && field.inputRange->getLower()==APInt(field.type->getBitWidth(),0) &&
+          field.inputRange->getUpper()==APInt(field.type->getBitWidth(),2))
+        word=b.CreateLShr(word,b.getInt64(arg.getArgNo()+1));
       auto *address=b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)});
       // A path with no store must also stay in the NULL-or-fixed-link domain.
       // Ordinary scalar observations still receive varying input words.
