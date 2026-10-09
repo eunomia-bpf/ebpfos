@@ -11,6 +11,11 @@ emitted objects. All 29 lifted file bodies were attempted; **27 compile**.
 Stock admission and closure-complete are pending during load preparation. This is a separate image
 baseline; no admission delta against canonical Linux is claimed.
 
+Partial stock pass: **2,788 prepared objects measured, 625 named own-body
+admissions** (including auxiliaries). This is not the full-image headline.
+Recovery retained all 625 verdicts when WK reparsed the 22 real KVM archives;
+remaining load preparations continue without recompilation.
+
 Last completed canonical WK `191144`: **13,758 compiled / 2,347 own-body
 admitted / 2,194 closure-complete of 20,965**. Current file-body replay:
 **27/29 compiled, eight named own bodies admitted**, unchanged. All-eBPF
@@ -18,6 +23,7 @@ boot/BusyBox remains untested.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Resume the frozen compiler recipe and retain complete KVM archives for WK's named-function report | 625 admission verdicts retained in 2,788 partial load measurements; full-image counts pending | Replay of actual KVM records through WK's report reader, 625 → 625; no instruction rule change |
 | Run the existing file and inline MC lifters through WK with matching U L1 BTF/image; freeze compiler sources and isolate P outputs | **14,464/20,965 compiled**; admission pending. All 120 file rows attempted, 29 lifted, 27 compiled | Existing local arithmetic/exchange families: 1,024 separate native/eBPF KVM pairs each, zero differences. No instruction rule changes in this run |
 | Discard caller-range assumptions and earlier spill trials | **+0** lifted/compiled source bodies; no trial code shipped | Compiler diagnostics only for caller ranges; earlier paired stock loads retain the same eight source admissions |
 | Shared YMM byte-shuffle scratch and SHA register-alias coverage (already committed) | **+0** matched source admissions; 27/29 compile, eight admit | One representative family each: **1,024 native/eBPF KVM pairs, zero differences**, canonical stock admission |

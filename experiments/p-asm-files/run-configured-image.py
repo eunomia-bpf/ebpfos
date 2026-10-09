@@ -22,17 +22,16 @@ ROOT = Path(__file__).resolve().parents[2]
 CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
 
 
-def finish(args, wk, build, run, original, inventory, rows):
-    prepared = build/'prepared/linked.bc'
-    wk.assemble_all(build, run, prepared, inventory, rows, min(args.jobs, args.load_jobs))
-    with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
-    wk.configure_image(args, identity)
+def recover_stock(wk, build, run, rows):
     # An interrupted guest may have finished sending its results. Recover only
     # complete, checksum-valid streams with their real verifier/libbpf records.
     recovered = set()
     serials = sorted((run/'kvm').glob('*.serial.gz'))
     serials.extend(sorted(p for saved in run.glob('interrupted-kvm-*')
                           for p in saved.glob('*.serial.gz')))
+    # Keep complete archives under kvm/: WK's report reparses these logs to
+    # identify named global functions. In-memory verdicts alone are discarded.
+    archives = {}
     for folder in build.glob('guest-*'):
         if (folder/'serial.log').exists():
             saved = run/'kvm'/(folder.name+'-interrupted.serial.gz')
@@ -56,10 +55,24 @@ def finish(args, wk, build, run, original, inventory, rows):
                 contents[f'{index}.verifier'].decode(errors='replace'),
                 contents[f'{index}.libbpf'].decode(errors='replace'))
         recovered.update(indices)
+        archives[serial] = data
     if (run/'kvm').exists():
         # Keep prior streams intact when verify_all numbers new batches from 0.
         saved = run/('interrupted-kvm-'+datetime.now(timezone.utc).strftime('%H%M%S%f'))
         (run/'kvm').rename(saved)
+    (run/'kvm').mkdir(exist_ok=True)
+    for number, data in enumerate(archives.values()):
+        (run/'kvm'/f'recovered-{number}.tar.gz').write_bytes(data)
+    return recovered
+
+
+def finish(args, wk, build, run, original, inventory, rows):
+    prepared = build/'prepared/linked.bc'
+    with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
+    wk.configure_image(args, identity)
+    recovered = recover_stock(wk, build, run, rows)
+    print(f'recovered {len(recovered)} complete stock KVM records', flush=True)
+    wk.assemble_all(build, run, prepared, inventory, rows, min(args.jobs, args.load_jobs))
     indices = [i for i, row in rows.items() if row['verification'] == 'ready' and i not in recovered]
     print(f'compiled {sum(r["compiled"] for r in rows.values())}; '
           f'recovered {len(recovered)} stock records; remaining loads {len(indices)}', flush=True)
