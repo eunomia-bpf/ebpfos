@@ -1,5 +1,10 @@
 # Whole-image type rules
 
+Regression recovery below comes from WK's completed stock-KVM batches, read with
+its per-function verdict parser. All four original V losses are independently
+accepted again; seven repaired bodies are confirmed including later losses.
+WK's full aggregate delta remains pending. No separate image round ran.
+
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
 | Recognize bounded indexed global address cells; check every possible source offset, retain the mapped cell load and check downstream reads | Pending WK. Whole-image LLVM verification adds 195 checked reads in 94 functions, including generated helpers, none lost. Core `bpf_ksym_find` compiles through frozen WK stages with three checked reads and its original root load, sequence reads and retry barrier | Existing global-read control: 4,096 paired cases in separate native/eBPF KVM boots, zero differences across six words; both selected roots, NULL/live links and guards covered. Function and readers independently accepted, 433 processed instructions under unchanged limits; baseline rejects scalar memory access |
@@ -10,9 +15,9 @@
 | Retain a writable record contract when it saves an incoming read address and observes it through a compiled read-only callee; recheck bodies and preserve extracted read contracts | Pending WK. Whole-image LLVM verification adds one contract, none lost: `set_default_d_op`, 1,280 bytes. Its executable sections remain identical; WK `151459` rejects its nullable record access | Existing output control: 4,096 paired native/eBPF KVM cases, zero differences across six words; NULL/live inputs and saved-address identity covered. Writer, callee and reader independently accepted, 124 processed instructions under unchanged limits; baseline rejects nullable memory. Mutating/unknown callees, source annotations and partial/owned slots excluded; extraction and changed bodies checked |
 | Recognize complete global pointer/address-word cells at fixed record and array offsets; retain cell loads, guards and ordering, and check downstream reads through ordinary readers | Pending WK. Whole-image LLVM verification adds 343 checked reads in 120 functions, with no lost read graphs. Core allocation routine `__absent_pages_in_range` emits BPF with four checked reads through `memblock.memory.regions` | Existing global-read control: 4,096 paired cases in separate native/eBPF KVM boots, zero differences across six words. Three exports and two readers independently accepted, 477 processed instructions under the unchanged 1,000,000 limit; baseline rejects scalar memory access. Writes, escapes, annotated/atomic/partial cells, unions and dynamic cell offsets excluded |
 | Carry numeric-only pointer inputs in address-word slots even for small signatures; retain hashes, comparisons and container offsets without granting a pointee | Pending WK. Whole-image preparation and LLVM verification pass; 303 additional argument profiles are compiler descriptions, not admissions. Core `__lookup_mnt` emits an address-word record through WK stages | 4,096 paired native/eBPF KVM cases, zero differences across six words. Hash and container observers independently accepted (307 instructions); previous compiler rejects nullable `container_of` arithmetic. Extracted interfaces and changed bodies checked; reads, writes, escapes and reconstructed index bases excluded |
-| Preserve required memory null exclusion through constant byte offsets and all branches of pointer joins; keep actual object bounds in the stock verifier | Pending WK full run containing the repair. The exact WK `151459` load recipes for previously admitted `proc_pid_arch_status` and `seq_put_decimal_ull` now emit BPF; its formatter calls previously failed the compiler’s non-null check. No independent body-admission claim | Existing output control: 4,096 paired native/eBPF KVM cases, zero differences across six words. Both globals independently accepted, 64 processed instructions under the unchanged 1,000,000 limit; the old checker rejects the reconstructed `buffer + 8`. Stock KVM rejects an out-of-object variant at offset 32, size eight, in a 32-byte object. Literal NULL, nullable joins, unknown origins, negative and dynamic offsets remain excluded |
-| Preserve decoded scalar atomic memory footprints through KOperation calls so writable argument analysis sees the original accesses | Pending WK full run containing the repair. Compiler checks restore the four-byte contract for `refcount_inc.3570`, the 504-byte contracts for `ihold`/`iput_not_last`, and the 504-byte enclosing-object contract for `internal_container_klist_get`; executable sections unchanged. WK `121314` rejected the first three for nullable memory and the fourth for accessing beyond `klist_node` | Existing direct and enclosing output controls: 8,192 paired native/eBPF KVM cases total, zero differences across six words with 32/64-bit atomics and untouched enclosing fields. Both writers independently accepted, 76/100 processed instructions under the unchanged 1,000,000 limit; old type pass rejects both |
-| Initialize literal undefined integer call operands after optimization, preserving defined arguments and prototypes | Pending WK full run containing the repair. All three `free_area_init_core` calls to `init_currently_empty_zone` now emit `r3 = 0`; WK `121314` rejected the first for a pointer in the scalar register | Same output control and separate KVM boots: old ABI pass rejects `R3 is not a scalar`, repaired pass accepts and produces zero differences. Focused tests preserve pointers, defined integers, intrinsics, wide integers and host-target operands |
+| Preserve required memory null exclusion through constant byte offsets and pointer joins; retain actual object bounds | Two bodies restored in completed WK `181325` batches: `proc_pid_arch_status` and `seq_put_decimal_ull`. The latter's load still rejects separate callee `seq_put_decimal_ull_width` for nullable memory; aggregate delta pending | Existing output control: 4,096 paired native/eBPF KVM cases, zero differences. Both globals independently accepted, 64 instructions under unchanged limits; old checker rejects `buffer + 8`. Stock KVM still rejects an out-of-object variant |
+| Preserve decoded scalar atomic memory footprints through KOperation calls so writable argument analysis sees the original accesses | Four bodies restored in completed WK `181325` batches: `refcount_inc.3570` (four-byte contract), `ihold`, `iput_not_last` and `internal_container_klist_get` (504-byte contracts). Each load succeeds and independently accepts its named global; aggregate delta pending | Original `refcount_inc.3570`: 4,096 paired cases, native canonical Linux and compiler-generated eBPF in separate KVM boots, zero differences across six words. All 128 edge selections cover zero, signed boundaries and saturation (512 saturated outputs). Independently accepted, 48 instructions under unchanged limits. Positive counters 1–256 also pass 4,096 pairs |
+| Initialize literal undefined integer call operands after optimization, preserving defined arguments and prototypes | `free_area_init_core` body restored in completed WK `181325` batch; all three zone calls emit `r3 = 0`. Its load still rejects separate callee `init_currently_empty_zone` at a memory store without a terminating diagnostic; aggregate delta pending | Existing output control in separate KVM boots: old ABI pass rejects `R3 is not a scalar`, repaired pass accepts with zero differences. Focused tests preserve pointers, defined integers, intrinsics, wide integers and host-target operands |
 | Retain numeric length/count uses across real callees and extraction; check integer call results before treating pointer observations as numeric | Pending next WK full run. Whole-image preparation/LLVM verification passes; core `strstr` gains an untrusted needle input and one checked byte read (two total, no raw byte loads). Both versions emit BPF | Existing read control: 4,096 paired native/eBPF KVM cases, zero differences across six words, lengths 0–31 and equal/different buffers. Four globals independently accepted, 1,349 processed instructions under the unchanged 1,000,000 limit; baseline rejects the pointer result. Reconstruction, stores, unknown calls and integer memory indices stay excluded |
 | Carry read-only input views through scalar-return callers as address words; follow pointer and decoded integer call results and check downstream reads | Pending next WK full run. Whole-image preparation adds 149 function profiles; core `kstrtoull`/`_kstrtoull` gain checked reads and retain source linking types. No isolated compilation gain | Existing read control: 4,096 paired native/eBPF KVM cases, zero differences across six words. Eleven globals independently accepted, 201 processed instructions under the unchanged 1,000,000 limit; baseline rejects a read through a scalar call result. Writes, escapes, atomics and unknown calls remain excluded |
 | Retain bounded writer extents and return same-object cursors as scalar byte offsets; reconstruct the source view at calls | One confirmed newly admitted: `ip6_string` in WK `151459`, after rejection in `121314`. Both rules are present in the new compiler and absent in the old; isolated effect unavailable in the mixed +17 run. `put_dec_trunc8` and `put_dec_full8` still reject unbounded accesses | Existing bounded-writer and cursor-result controls: 8,192 paired native/eBPF KVM cases total, zero differences across six words. Writers independently accepted, 2,021/1,876 processed instructions under unchanged limits; old compilers reproduce nullable memory or pointer/scalar arithmetic failures |
@@ -733,8 +738,7 @@ canonical IR/BTF/images are referenced only.
 Regression-repair raw: `results/v-wk-type-regressions-20261009.tar.gz`
 (WK failures, four compiler comparisons, focused tests, separate native/eBPF
 KVM boots and both baseline rejections, frozen compiler sources/binaries).
-Compiler base `46c9f111` plus these repairs; execution image #108. Core-body
-admission awaits WK. Existing writer tests fail identically before/after on
+Compiler base `46c9f111` plus these repairs; execution image #108. Recovery is confirmed in the table above. Existing writer tests fail identically before/after on
 `hidden_pointer` and `partial_union`; those diagnostics are retained.
 
 Enclosing-atomic regression raw: `results/v-enclosing-atomic-regression-20261009.tar.gz`
@@ -742,21 +746,21 @@ Enclosing-atomic regression raw: `results/v-enclosing-atomic-regression-20261009
 7 positive/10 excluded views, separate native/eBPF KVM boots and old-type
 rejection). Uses the compiler repair already pushed in `a03e02b1`; no new rule.
 Compiler binaries are retained in `results/v-wk-type-regressions-20261009.tar.gz`.
-Admission recovery for all five type regressions remains pending WK.
+Recovery for all five type regressions is confirmed in the table above.
 
 Cursor-member regression raw: `results/v-cursor-member-regression-20261009.tar.gz`
 (exact WK compiler recipe and failure, repaired object, focused call/byte-contract
 tests, separate native/eBPF KVM boots, baseline compiler rejection, compiler
 sources/binaries, stock out-of-object rejection and initial diagnostics).
-The KVM execution image is #108; the kernel body has only compiler evidence.
+The KVM execution image is #108; WK now confirms the caller body above.
 No whole-image load loop ran;
-canonical IR/BTF/images were referenced in place. WK admission recovery is pending.
+canonical IR/BTF/images were referenced in place. WK now confirms caller recovery above.
 
 Scalar-view-caller raw: `results/v-read-view-contracts-20261009.tar.gz`
 (whole-image compiler check, core comparisons, extraction/exclusion tests,
 separate native/eBPF KVM boots, baseline rejection, compiler sources/binaries).
 Compiler base `480d7d97` plus this rule; other stages frozen from WK `151459`.
-Execution image #108; core admission and earlier regression recovery await WK.
+Execution image #108; core admission and new-rule admission awaits WK.
 
 Second cursor regression raw: `results/v-seq-cursor-regression-20261009.tar.gz`
 (exact WK recipe, baseline failure and repaired object; existing `480d7d97` rule).
@@ -773,21 +777,21 @@ Numeric-only input raw: `results/v-numeric-address-inputs-20261009.tar.gz`
 separate KVM boots, baseline rejection, compiler sources/binaries and commands).
 Compiler base `6db9c4d8` plus this rule; other stages frozen from WK `151459`,
 with the existing `480d7d97` call-contract repair. Execution image #108.
-Core admission and earlier regression recovery await WK; no separate image load loop.
+Core admission and new-rule admission awaits WK; no separate image load loop.
 
 Union-alias/fill raw: `results/v-const-union-alias-20261009.tar.gz`
 (whole-image description comparison, unchanged core executable sections/BTF,
 focused tests, separate KVM boots, baseline rejection and initial diagnostics,
 source/binary snapshots). Type source base `b47c9d38` plus these rules; other
 stages frozen from WK `181325`. Execution image #108; kernel admission and
-earlier regression recovery await WK. Canonical IR/BTF/images referenced only.
+new-rule admission awaits WK. Canonical IR/BTF/images referenced only.
 
 Loaded-address-join raw: `results/v-loaded-address-joins-20261009.tar.gz`
 (whole-image comparison, core BTF/stores/executable sections, WK raw store
 failures, focused tests, separate KVM boots, baseline rejection and initial
 diagnostic, exact sources/binaries). Type base `0345cc29` plus this rule;
 other stages frozen from WK `181325`, execution image #108. Kernel admission
-and earlier regression recovery await WK; canonical files referenced only.
+and new-rule admission awaits WK; canonical files referenced only.
 
 Scalar-address-output raw: `results/v-scalar-address-output-20261009.tar.gz`
 (whole-image compiler comparisons, map compiler outputs, WK rows, focused
@@ -801,4 +805,13 @@ Indexed-global-cell raw: `results/v-indexed-global-cells-20261009.tar.gz`
 exclusions, separate KVM boots, baseline rejection and initial diagnostics,
 exact sources/binaries). Type source base `5c1c7a93` plus this rule; other
 stages frozen from WK `181325`, execution image #108. Kernel admission and
-earlier regression recovery await WK; canonical IR/BTF/images referenced only.
+new-rule admission awaits WK; canonical IR/BTF/images referenced only.
+
+Regression confirmation raw: `results/v-wk-regression-check-20261009.tar.gz`
+(seven WK objects, exact BTF/LLVM/disassembly, completed WK batch members and
+per-function verdicts, real refcount native/eBPF KVM logs, commands and binaries).
+WK compiler `0c4d4d1c`; no new compiler rule. Native uses canonical image #10;
+eBPF execution uses existing image #108 with KOperations compiled against its
+matching BTF. Canonical eBPF loading independently accepts the refcount body,
+but test execution returns `-524`; that diagnostic is retained. Canonical assets
+are referenced only; the completed build directory is removed.
