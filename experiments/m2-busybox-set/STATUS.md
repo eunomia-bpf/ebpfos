@@ -52,7 +52,9 @@ WK/M2 closure count agreement: True. Historical fixtures add no coverage.
 | Whole-batch change | 80 gained, 4 lost; net +76. No per-rule attribution. | Owner's representative native/BPF KVM test required |
 
 Raw WK rows/graph/KVM logs:`results/wk-20261009T091650Z`; M2 join:`results/m2-wk-full-091650-20261009.tar.gz`.
-Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261009T091650Z --out results/m2-wk-full-091650-20261009 --publish`.
+Prior WK raw batch `wk-20261009T061904Z` was deleted; its gain/loss comparison above remains in the audited M2 archive.
+Current-count recheck: `results/m2-wk-retention-recheck-20261009.tar.gz`.
+Recompute current counts:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261009T091650Z --out results/m2-wk-current-recheck --skip-comparison --publish`.
 [Historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the

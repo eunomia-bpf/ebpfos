@@ -163,6 +163,9 @@ def status(result, run):
             detail += f"; elf_section: {classes['elf_section']:,}"
         stage_rows.append(f'| {stage} | {sum(classes.values()):,} | {detail} |')
     stages = '\n'.join(stage_rows)
+    comparison_option = ' --skip-comparison' if result.get('comparison_skipped') else ''
+    comparison_note = ('Prior-batch comparison was skipped; the net change is WK-reported.\n'
+                       if result.get('comparison_skipped') else '')
     comparison = result.get('batch_comparison')
     delta = (f"{comparison['admissions_added']} gained, {comparison['admissions_removed']} lost; "
              f"net {comparison['admission_net']:+d}. No per-rule attribution."
@@ -251,7 +254,7 @@ WK/M2 closure count agreement: {agreement}. Historical fixtures add no coverage.
 {change_row}
 
 {recovery}Raw WK rows/graph/KVM logs:`{raw}`; M2 join:`{result.get('join_archive', 'results/m2-wk-join-20261007.tar.gz')}`.
-Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run {raw} --out {output}{recovery_option} --publish`.
+{comparison_note}Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run {raw} --out {output}{recovery_option}{comparison_option} --publish`.
 [Historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
@@ -263,6 +266,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--run', type=Path, required=True); p.add_argument('--out', type=Path, required=True)
     p.add_argument('--publish', action='store_true')
+    p.add_argument('--skip-comparison', action='store_true',
+                   help='recompute current counts when the prior WK raw batch is unavailable')
     p.add_argument('--recover-saved', action='store_true', help='recover completed guest frames after WK collection errors')
     args = p.parse_args(); run = args.run.resolve()
     if args.recover_saved:
@@ -286,8 +291,9 @@ def main():
     result['wk_run'] = str(run)
     result['core_archive'] = str(archive.relative_to(ROOT))
     result['join_archive'] = str(args.out.with_suffix('.tar.gz'))
+    if args.skip_comparison: result['comparison_skipped'] = True
     args.out.mkdir(parents=True, exist_ok=True)
-    if result['full_batch'] and summary.get('previous'):
+    if result['full_batch'] and summary.get('previous') and not args.skip_comparison:
         previous_run = Path(summary['previous'])
         if not previous_run.is_absolute(): previous_run = ROOT/previous_run
         previous_rows, _, previous_summary, _ = read_run(previous_run, comparison_only=True)
