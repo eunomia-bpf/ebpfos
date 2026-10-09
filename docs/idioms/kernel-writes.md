@@ -14,6 +14,15 @@ remain rejected rather than receiving a runtime guard or invented storage.
 This ABI also requires the object on paths that perform no write: a source-valid
 NULL call on such a path is outside this compiled interface and is rejected.
 
+An optional record writer instead retains stock writable `MEM_OR_NULL` BTF
+when the original argument explicitly observes NULL and its complete access
+graph meets the same source-field checks. It may select a defined mutable
+static default of the identical source type and extent at offset zero. Keep
+the NULL choice and all instructions; add no LLVM nonnull fact or ownership.
+Stock verification checks actual writable extent at calls and proves each
+original store safe. Const or annotated storage, escapes, interior NULL tests
+and pointee writes grant no optional contract. This rule requires no L1 change.
+
 The same contract follows a scalar member passed to a defined, non-interposable
 writer. The compiler checks the callee's complete scalar access graph and
 requires its exact extent to fit mutable scalar storage in the enclosing

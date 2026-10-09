@@ -23,6 +23,7 @@
 #include "../idioms/incoming_address_copies.h"
 #include "../idioms/literal_pointer_storage.h"
 #include "../idioms/writable_byte_arguments.h"
+#include "../idioms/optional_record_writers.h"
 #include "../idioms/writable_source_record_arguments.h"
 #include "fixed_writer_addresses.h"
 #include <optional>
@@ -133,6 +134,15 @@ public:
       if(!scalarInitializer(cast<Constant>(operand)))return false;
     return true;
   }
+  static bool literalRecordInitializer(Constant *value) {
+    if(isa<ConstantInt>(value) || isa<ConstantAggregateZero>(value) ||
+        isa<ConstantPointerNull>(value) || isa<ConstantDataSequential>(value))return true;
+    if(!isa<ConstantArray>(value) && !isa<ConstantStruct>(value))return false;
+    return llvm::all_of(value->operands(),[](Value *operand) {
+      auto *constant=dyn_cast<Constant>(operand);
+      return constant && literalRecordInitializer(constant);
+    });
+  }
   Value *materialize(Value *value) override {
     if(auto *function=dyn_cast<Function>(value)) {
       if(auto *copy=functions.lookup(function))return copy;
@@ -216,6 +226,22 @@ public:
         errs()<<"WRITER_PRIVATE_SCALAR_INPUT "<<input<<" bytes="<<(*data)->getBufferSize()<<'\n';
         return copy;
       }
+      bool optionalDefault=false;
+      for(Function *body:bodies)for(Argument &argument:body->args()) {
+        auto *source=ebpfos::scalarArgumentSource(argument);
+        auto *record=ebpfos::writableSourceRecordType(argument,source);
+        if(!record || !ebpfos::optionalRecordDefaultObject(global,*record) ||
+            !ebpfos::optionalRecordWriter(argument,source))continue;
+        for(User *user:argument.users())if(auto *choice=dyn_cast<SelectInst>(user))
+          optionalDefault |= choice->getTrueValue()==global || choice->getFalseValue()==global;
+      }
+      if(optionalDefault && global->hasInitializer() && literalRecordInitializer(global->getInitializer())) {
+        auto *copy=new GlobalVariable(module,global->getValueType(),false,
+            GlobalValue::InternalLinkage,global->getInitializer(),global->getName());
+        globals[global]=copy;copy->setAlignment(global->getAlign().valueOrOne());
+        errs()<<"WRITER_PRIVATE_STATIC_DEFAULT "<<global->getName()<<'\n';
+        return copy;
+      }
       bool read=false,closed=true;
       auto refersToGlobal=[&](Value *value) {
         SmallVector<Value *,8> pending{value};SmallPtrSet<Value *,8> seen;
@@ -274,6 +300,7 @@ struct WriterView {
   uint64_t bytes;
   uint64_t alignment;
   SmallVector<WriterField,8> fields, writes;
+  GlobalVariable *defaultObject=nullptr;
 };
 static DIType *pointeeDescription(Argument &argument) {
   auto *scope=argument.getParent()->getSubprogram();
@@ -367,6 +394,18 @@ static std::optional<WriterView> writerView(Argument &argument) {
         continue;
       }
       if(isa<PHINode>(user) || isa<SelectInst>(user)) {
+        if(value==&argument && !offset && ebpfos::optionalRecordWriter(argument,
+            ebpfos::scalarArgumentSource(argument))) {
+          auto *choice=dyn_cast<SelectInst>(user);
+          auto *other=choice ? dyn_cast<GlobalVariable>(choice->getTrueValue()==value ?
+              choice->getFalseValue() : choice->getTrueValue()) : nullptr;
+          auto *record=ebpfos::writableSourceRecordType(argument,ebpfos::scalarArgumentSource(argument));
+          if(other && record && ebpfos::optionalRecordDefaultObject(other,*record)) {
+            if(view.defaultObject && view.defaultObject!=other)return std::nullopt;
+            view.defaultObject=other;pending.push_back({choice,0});continue;
+          }
+        }
+
         auto join=writer_diagnostic::fixedAddresses(cast<Value>(user));
         if(!join)join=writer_diagnostic::fixedAddresses(cast<Value>(user),&argument);
         if(!join)return std::nullopt;
@@ -383,6 +422,14 @@ static std::optional<WriterView> writerView(Argument &argument) {
         if(gep->getPointerOperand()!=value)return std::nullopt;
         auto addresses=writer_diagnostic::fixedAddresses(gep);
         if(!addresses)addresses=writer_diagnostic::fixedAddresses(gep,&argument);
+        if(!addresses && seen.contains(gep->getPointerOperand())) {
+          APInt delta(layout.getIndexTypeSizeInBits(gep->getType()),0);
+          if(gep->accumulateConstantOffset(layout,delta) && delta.isSignedIntN(64)) {
+            int64_t next;
+            if(__builtin_add_overflow(offset,delta.getSExtValue(),&next))return std::nullopt;
+            pending.push_back({gep,next});continue;
+          }
+        }
         auto root=addresses ? seen.find(addresses->root) : seen.end();
         if(!addresses || root==seen.end() || root->second.size()!=1)return std::nullopt;
         for(int64_t alternative:addresses->offsets) {
@@ -657,7 +704,7 @@ int main(int argc,char **argv) {
     auto *viewType=pointeeDescription(*viewRoot->getArg(arg.getArgNo()));
     if(!originalType || !viewType || originalType->getSizeInBits()!=viewType->getSizeInBits() ||
         originalType->getSizeInBits()/8>view->bytes)return 2;
-    outputs+=view->fields.size();
+    outputs+=view->fields.size()*(view->defaultObject ? 2 : 1);
     writes+=view->writes.size();views.try_emplace(arg.getArgNo(),std::move(*view));
   }
   unsigned leafCount=0;
@@ -760,6 +807,19 @@ int main(int argc,char **argv) {
     // beyond the shortened C object and fail to test the required boundary.
     if(shortened && ShortArgument.getNumOccurrences())data->setSection(".bss.u_writer_short");
     if(Control!="valid") {args.push_back(data);continue;}
+    Value *defaultObject=nullptr;
+    bool optionalWriter=ebpfos::optionalRecordWriter(*viewRoot->getArg(arg.getArgNo()),
+        ebpfos::scalarArgumentSource(*viewRoot->getArg(arg.getArgNo())));
+    if(view.defaultObject) {
+      if(!llvm::all_of(view.fields,[](const WriterField &field) {
+          return !field.pointerBits && !field.pointerLeaf && !field.selfTarget &&
+              !field.targetArgument && !field.tagMask;
+        }))return 2;
+      auto *actualDefault=original->getParent()->getNamedGlobal(view.defaultObject->getName());
+      if(!actualDefault)return 2;
+      defaultObject=references.materialize(actualDefault);
+      if(!defaultObject || references.hasStorage)return 2;
+    }
     unsigned i=0;
     for(auto field:view.fields) {
       // Comparing records needs shared discriminator values as well as
@@ -804,6 +864,8 @@ int main(int argc,char **argv) {
       // shifts: the stock checker rightly rejects arithmetic on capabilities.
       if(field.pointerLeaf && field.offset%8)return 2;
       b.CreateAlignedStore(initial,address,field.pointerLeaf ? Align(8) : Align(1));
+      if(defaultObject)b.CreateAlignedStore(initial,b.CreateGEP(b.getInt8Ty(),
+          defaultObject,b.getInt64(field.offset)),Align(1));
     }
     for(auto field:view.fields) {
       Observation observation{
@@ -818,6 +880,12 @@ int main(int argc,char **argv) {
         observation.pointerDomain=true;observations.push_back(observation);
       }
     }
+    // Observe both objects, including the one the source did not choose.
+    // A wrong selection or extra write must differ, not merely the selected
+    // object's final value. Defaults here have scalar observations only.
+    if(defaultObject)for(auto field:view.fields)
+      observations.push_back({b.CreateGEP(b.getInt8Ty(),defaultObject,
+          b.getInt64(field.offset)),field.type,nullptr,std::nullopt,0});
     // For a direct, address-only input, exercise NULL and the independently
     // owned source-sized object. Never null a source nonnull/dereferenceable
     // promise or a derived address (inbounds arithmetic has a separate domain).
@@ -864,14 +932,14 @@ int main(int argc,char **argv) {
         }
       }
     }
-    if(nullableBits || optionalSource || optionalReadCopy) {
+    if(nullableBits || optionalSource || optionalReadCopy || optionalWriter) {
       auto *slot=b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,arg.getArgNo()%5);
       Value *word=b.CreateAlignedLoad(b.getInt64Ty(),slot,Align(8));
       // Optional read/copy and representation-only atomic inputs need both
       // NULL and a private object, rather than waiting for random u64 zero.
-      if(optionalReadCopy || (nullableBits && ebpfos::exchangeAddressArgument(*viewRoot->getArg(arg.getArgNo()))))
+      if(optionalWriter || optionalReadCopy || (nullableBits && ebpfos::exchangeAddressArgument(*viewRoot->getArg(arg.getArgNo()))))
         word=b.CreateAnd(word,b.getInt64(1));
-      if(optionalReadCopy || (nullableBits && ebpfos::exchangeAddressArgument(*viewRoot->getArg(arg.getArgNo())))) {
+      if(optionalWriter || optionalReadCopy || (nullableBits && ebpfos::exchangeAddressArgument(*viewRoot->getArg(arg.getArgNo())))) {
         // Keep this test-input choice as control flow: BPF's select combine
         // otherwise masks the address, which the stock checker rejects.
         auto *slot=b.CreateAlloca(arg.getType());slot->setAlignment(Align(8));

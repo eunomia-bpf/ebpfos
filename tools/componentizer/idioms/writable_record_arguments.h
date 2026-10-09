@@ -18,6 +18,7 @@
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include <functional>
 
 namespace ebpfos {
 // Storage writes cannot erase const or declared ownership/type annotations.
@@ -117,7 +118,9 @@ inline bool pointerRecordSpan(const BTF &image, unsigned id, uint64_t offset,
 
 template<class ScalarSpan,class PointerSpan,class ForwardView,class NullSlotSpan>
 inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarSpan,
-                                    PointerSpan pointerSpan,ForwardView forwardView,NullSlotSpan nullSlotSpan) {
+                                    PointerSpan pointerSpan,ForwardView forwardView,NullSlotSpan nullSlotSpan,
+                                    bool optional=false,
+                                    std::function<bool(llvm::Value *)> defaultObject={}) {
   using namespace llvm;
   if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()) return false;
   const auto &layout = argument.getParent()->getParent()->getDataLayout();
@@ -174,9 +177,26 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         // arithmetic and store stay intact; no pointee or reference is gained.
         continue;
       }
-      // Keep NULL-sensitive interfaces and address comparisons unchanged.
-      if (isa<ICmpInst>(user)) return false;
+      // Optional memory retains the source NULL observation. The stock
+      // verifier still proves every original access; no non-null promise is
+      // emitted. Interior/address comparisons remain outside this contract.
+      if (auto *compare=dyn_cast<ICmpInst>(user)) {
+        if(optional && value==&argument && range==WriterOffsets{} &&
+            compare->isEquality() &&
+            (isa<ConstantPointerNull>(compare->getOperand(0)) ||
+             isa<ConstantPointerNull>(compare->getOperand(1))))continue;
+        return false;
+      }
       if(isa<PHINode>(user) || isa<SelectInst>(user)) {
+        if(optional && value==&argument && range==WriterOffsets{} && defaultObject) {
+          if(auto *choice=dyn_cast<SelectInst>(user)) {
+            Value *other=choice->getTrueValue()==value ? choice->getFalseValue() :
+                choice->getFalseValue()==value ? choice->getTrueValue() : nullptr;
+            if(other && defaultObject(other)) {
+              pending.push_back({choice,{}});continue;
+            }
+          }
+        }
         auto join=joinedWriterOffsets(cast<Value>(user));
         if(!join) {
           auto alternatives=joinedWriterArguments(cast<Value>(user));

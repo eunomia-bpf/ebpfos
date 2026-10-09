@@ -11,6 +11,7 @@
 #include "idioms/global_read_address_cells.h"
 #include "idioms/writable_record_arguments.h"
 #include "idioms/writable_source_record_arguments.h"
+#include "idioms/optional_record_writers.h"
 #include "idioms/writable_scalar_arguments.h"
 #include "idioms/writable_byte_arguments.h"
 #include "idioms/fixed_memory_equality.h"
@@ -1200,13 +1201,14 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
     // Analyze the original source descriptions before annotating any callee.
     // Otherwise module order could turn a newly emitted callee contract into
     // an apparent source annotation and suppress its caller's closed graph.
-    SmallPtrSet<Argument *,32> scalarWriters,sourceRecordWriters,representationReaders,requiredReaders;
+    SmallPtrSet<Argument *,32> scalarWriters,sourceRecordWriters,optionalRecordWriters,representationReaders,requiredReaders;
     for(Function &function:module) {
       if(function.isDeclaration() || function.hasLocalLinkage())continue;
       for(Argument &argument:function.args()) {
         auto *source=ebpfos::scalarArgumentSource(argument);
         if(ebpfos::writableScalarArgument(argument,source))scalarWriters.insert(&argument);
         if(ebpfos::writableSourceRecordArgument(argument,source))sourceRecordWriters.insert(&argument);
+        else if(ebpfos::optionalRecordWriter(argument,source))optionalRecordWriters.insert(&argument);
         bool required=false;
         if(ebpfos::recordRepresentationReader(argument,&required)) {
           representationReaders.insert(&argument);
@@ -1277,6 +1279,13 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
           retained.push_back(node);continue;
         }
         auto *source=dyn_cast_or_null<DIType>(signature[index]);
+        // A closed optional writer keeps the stock writable MEM_OR_NULL
+        // prototype and the source NULL branch. No trust, ownership or LLVM
+        // non-null fact is added; stock checks the actual call and stores.
+        if(variable->getType()==source && variable->getAnnotations().empty() &&
+            optionalRecordWriters.contains(function.getArg(index-1))) {
+          retained.push_back(node);continue;
+        }
         bool unobserved=variable->getType()==source &&
             unobservedPrimitivePointer(function,index-1,source);
         // Stock primitive/void untrusted arguments are fault-safe read-only
