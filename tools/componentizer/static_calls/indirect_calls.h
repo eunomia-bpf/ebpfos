@@ -140,6 +140,12 @@ struct IndirectAnalysis {
     if(markErasedCode(a.addressField(address,0,use)))return;
     int64_t offset=0;
     auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+    if(auto cpu=a.currentCpuSource(base)) {
+      if(__builtin_add_overflow(offset,cpu->offset,&offset))return;
+      auto root=a.objectType(cpu->object);
+      if(root && offset>=0 && !dataSpan(root,offset,1))return;
+      erasedCodeObjects.insert(cpu->object);return;
+    }
     unsigned root=a.objectType(base);
     if(root && offset>=0 && !dataSpan(root,offset,1))return;
     if(isa<GlobalVariable>(base) || isa<AllocaInst>(base))erasedCodeObjects.insert(base);
@@ -354,6 +360,10 @@ struct IndirectAnalysis {
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
     if(erasedCodeObjects.count(base))return false;
+    if(auto cpu=a.currentCpuSource(base)) {
+      if(erasedCodeObjects.count(cpu->object) || __builtin_add_overflow(offset,cpu->offset,&offset))return false;
+      return offset>=0 && dataSpan(a.objectType(cpu->object),offset,bytes);
+    }
     unsigned root=a.objectType(base);
     auto record=[&](unsigned type) {
       for(unsigned depth=0;depth<=24;++depth) {

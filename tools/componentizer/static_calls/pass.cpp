@@ -4,6 +4,7 @@
 #include "../btf_image_types.h"
 #include "binding.h"
 #include "../indirect_calls/asm_memory_effects.h"
+#include "../idioms/percpu_current_offset.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "../component_link/parameter_debug.h"
 #include "../debug_linkage.h"
@@ -98,6 +99,7 @@ struct Analysis {
   std::set<Value *> objectTypePath;
   std::map<std::string,std::optional<ebpfos::AssemblyMemoryEffects>> assemblyReadSources;
   std::map<CallBase *,Value *> assemblyReadAddresses;
+  StringMap<bool> cpuOffsetInstructions;
   struct SourceView {
     Value *root; int64_t offset; unsigned record;
     SmallVector<Instruction *,2> definitions;
@@ -405,9 +407,41 @@ struct Analysis {
     auto *pointer=found->second ? btf.type(btf.strip(addressType(found->second,depth+1,call))) : nullptr;
     return pointer && btf_is_ptr(pointer) ? btf.strip(pointer->type) : 0;
   }
+  struct CpuSource { GlobalVariable *object; int64_t offset; };
+  std::optional<CpuSource> currentCpuSource(Value *value,unsigned depth=0) {
+    if(depth>24 || m.getDataLayout().getPointerSizeInBits(0)!=64)return std::nullopt;
+    auto *cast=dyn_cast<IntToPtrInst>(value);
+    if(!cast || cast->getType()->getPointerAddressSpace() ||
+       !cast->getOperand(0)->getType()->isIntegerTy(64))return std::nullopt;
+    auto *add=dyn_cast<Operator>(cast->getOperand(0));
+    if(!add || add->getOpcode()!=Instruction::Add)return std::nullopt;
+    for(unsigned i=0;i<2;++i) {
+      if(!x86_effects::currentCpuOffset(add->getOperand(i),m,cpuOffsetInstructions))continue;
+      auto *bits=dyn_cast<Operator>(add->getOperand(1-i));
+      if(!bits || bits->getOpcode()!=Instruction::PtrToInt || !bits->getType()->isIntegerTy(64))continue;
+      auto *address=bits->getOperand(0);
+      if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace())continue;
+      int64_t offset=0;
+      auto *object=dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout()));
+      if(!object || object->getAddressSpace() || !object->hasDefinitiveInitializer() ||
+         object->isExternallyInitialized() || !object->getSection().starts_with(".data..percpu"))continue;
+      unsigned native=objectType(object,depth+1);
+      if(!sourceTypes)sourceTypes=std::make_unique<ImageTypes>(btfPath.c_str(),m.getDataLayout());
+      auto bytes=btf__resolve_size(btf.data,native);
+      if(!native || bytes<0 || offset<0 || offset>bytes ||
+         !matchesStorage(*sourceTypes,object->getValueType(),native))continue;
+      // This is the source object's current CPU instance. The integer load
+      // selects that instance; it supplies neither arbitrary pointer trust
+      // nor a new prototype. Preserve an interior byte offset separately.
+      return CpuSource{object,offset};
+    }
+    return std::nullopt;
+  }
   unsigned objectTypeImpl(Value *v,unsigned depth) {
     if(depth>24)return 0;
     v=v->stripPointerCasts();
+    if(auto cpu=currentCpuSource(v,depth);cpu && !cpu->offset)
+      return objectType(cpu->object,depth+1);
     if(auto *cast=dyn_cast<IntToPtrInst>(v))
       if(!cast->getType()->getPointerAddressSpace() && cast->getOperand(0)->getType()->isIntegerTy(
            m.getDataLayout().getPointerSizeInBits(0)))
@@ -525,6 +559,11 @@ struct Analysis {
     if(depth>24)return {0,0};
     if(conflictingLocal(address))return {0,0};
     int64_t offset=0;Value *base=GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout());
+    if(auto cpu=currentCpuSource(base,depth)) {
+      if(__builtin_add_overflow(offset,cpu->offset,&offset))return {0,0};
+      unsigned native=objectType(cpu->object,depth+1);
+      return native && atOffset(native,offset) ? leafField(native,offset) : Field{0,0};
+    }
     unsigned id=objectType(base,depth+1);
     if(id && atOffset(id,offset))return leafField(id,offset);
     // A retained native source view describes this SSA address. Consult it

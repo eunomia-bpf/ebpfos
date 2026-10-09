@@ -132,6 +132,61 @@ int main(int argc,char **argv) {
      source.objectType(machineReads.CreateIntToPtr(symbolicRead("movq %fs:${1:a}, $0",cpuSlot),add->getType())) ||
      source.objectType(machineReads.CreateIntToPtr(symbolicRead("movq %gs:${1:a}+8, $0",cpuSlot),add->getType())) ||
      source.objectType(machineReads.CreateIntToPtr(symbolicRead("movq %gs:${1:a}, $0; addq $$8, $0",cpuSlot),add->getType())))return 1;
+  // arch_raw_cpu_ptr selects an instance of the actual per-CPU template.
+  // Its exact GS offset load is not an arbitrary integer pointer producer.
+  auto *cpuOffset=new GlobalVariable(*module,builder.getInt64Ty(),false,
+    GlobalValue::InternalLinkage,builder.getInt64(0),"this_cpu_off");
+  cpuOffset->setSection(".data..percpu");
+  auto *cpuTemplate=new GlobalVariable(*module,linkedObject->getValueType(),false,
+    GlobalValue::InternalLinkage,linkedObject->getInitializer(),"current_cpu_native_template");
+  cpuTemplate->setSection(".data..percpu..shared_aligned");
+  source.sourceStorage[cpuTemplate]={source.objectType(linkedObject),0};
+  auto cpuOffsetRead=[&](StringRef text,Value *address,StringRef constraints="=r,*m,~{dirflag},~{fpsr},~{flags}") {
+    auto *call=machineReads.CreateCall(InlineAsm::get(numericSignature,text,constraints,true),{address});
+    call->addParamAttr(0,Attribute::get(context,Attribute::ElementType,builder.getInt64Ty()));
+    return call;
+  };
+  auto rebase=[&](Value *address,Value *offset,bool reversed=false) {
+    auto *bits=machineReads.CreatePtrToInt(address,builder.getInt64Ty());
+    return machineReads.CreateIntToPtr(reversed ? machineReads.CreateAdd(offset,bits) :
+      machineReads.CreateAdd(bits,offset),address->getType());
+  };
+  auto *currentOffset=cpuOffsetRead("movq %gs:$1, $0",cpuOffset);
+  auto *currentCpu=rebase(cpuTemplate,currentOffset);
+  auto *currentCpuReverse=rebase(cpuTemplate,currentOffset,true);
+  auto *currentCode=rebase(machineReads.CreateConstGEP1_64(builder.getInt8Ty(),cpuTemplate,8),currentOffset);
+  auto *laterCode=machineReads.CreateConstGEP1_64(builder.getInt8Ty(),currentCpu,8);
+  auto *outsideCpu=rebase(machineReads.CreateConstGEP1_64(builder.getInt8Ty(),cpuTemplate,17),currentOffset);
+  auto *unknownCpu=rebase(cpuTemplate,machineReads.CreateZExt(condition,builder.getInt64Ty()));
+  auto *wrongSegment=rebase(cpuTemplate,cpuOffsetRead("movq %fs:$1, $0",cpuOffset));
+  auto *changedOffset=rebase(cpuTemplate,cpuOffsetRead("movq %gs:$1, $0; addq $$8, $0",cpuOffset));
+  auto *displacedOffset=rebase(cpuTemplate,cpuOffsetRead("movq %gs:8$1, $0",cpuOffset));
+  auto *wrongOperand=rebase(cpuTemplate,cpuOffsetRead("movq %gs:$1, $0",cpuSlot));
+  auto *ordinaryObject=rebase(linkedObject,currentOffset);
+  auto *barrierOffset=rebase(cpuTemplate,cpuOffsetRead("movq %gs:$1, $0",cpuOffset,"=r,*m,~{memory}"));
+  auto *cpuErased=new GlobalVariable(*module,builder.getInt64Ty(),false,
+    GlobalValue::InternalLinkage,builder.getInt64(0),"current_cpu_erased_integer_template");
+  cpuErased->setSection(".data..percpu");
+  source.sourceStorage[cpuErased]={source.btf.type(source.prototype(firstCallback))->type,0};
+  auto *cpuErasedAddress=rebase(cpuErased,currentOffset);
+  auto *cpuErasedBits=machineReads.CreateLoad(builder.getInt64Ty(),cpuErasedAddress);
+  auto *cpuErasedTarget=machineReads.CreateIntToPtr(cpuErasedBits,firstCallback->getType());
+  machineReads.CreateCall(firstCallback->getFunctionType(),cpuErasedTarget,{builder.getInt64(0)});
+  IndirectAnalysis cpuEffects(source);
+  auto field=source.addressField(currentCode);
+  if(source.objectType(currentCpu)!=source.objectType(linkedObject) ||
+     source.objectType(currentCpuReverse)!=source.objectType(linkedObject) ||
+     !field.first || source.addressField(laterCode)!=field ||
+     !cpuEffects.residence(currentCode).first || cpuEffects.nonCodeSpan(currentCode,8) ||
+     !cpuEffects.erasedCodeObjects.count(cpuErased) || cpuEffects.nonCodeSpan(cpuErasedAddress,8) ||
+     !cpuEffects.nonCodeSpan(currentCpu,8) || cpuEffects.nonCodeSpan(currentCpu,9) ||
+     cpuEffects.nonCodeSpan(currentCpu,1,-1) || cpuEffects.nonCodeSpan(currentCpu,17) ||
+     source.addressField(outsideCpu).first || source.addressField(unknownCpu).first ||
+     source.addressField(wrongSegment).first || source.addressField(changedOffset).first ||
+     source.addressField(displacedOffset).first || source.addressField(wrongOperand).first ||
+     source.addressField(ordinaryObject).first || source.addressField(barrierOffset).first) {
+    errs()<<"current CPU native source controls failed\n";return 1;
+  }
   auto *reader=module->getFunction("linked_reader");auto *otherView=module->getNamedGlobal("other_linked_pointer");
   if(!reader || !otherView)return 2;
   LoadInst *method=nullptr;
@@ -882,4 +937,5 @@ int main(int argc,char **argv) {
   outs()<<"Seeded native record strides preserve nominal types; changed and byte strides refused; erased callee/store slots retain code effects without guessed prototypes: pass\n";
   outs()<<"Local callback/key merge backedges retain all finite inputs; undefined seeds and mutable memory remain unresolved: pass\n";
   outs()<<"Indexed aggregate fields retain native BTF identity; layout-only producer guesses and changed physical storage refused: pass\n";
+  outs()<<"Exact current CPU rebasing retains native fields and spans; unknown selectors, changed GS loads, non-CPU templates and code/crossing spans refused: pass\n";
 }
