@@ -11,6 +11,27 @@ static word memory[4];
 struct indexed_record { unsigned int values[4]; };
 static struct indexed_record indexed;
 
+#ifdef SAVED_READ_CALL_CONTROL
+struct saved_options { word value; const word *gate; };
+struct saved_call_state { const struct saved_options *saved; word flags,guard; };
+static struct saved_options saved_options;
+static struct saved_call_state saved_call_state;
+__attribute__((noinline)) word v_saved_option_flags(word mask,const struct saved_options *p)
+{
+    if (!p) return 0;
+    __asm__ volatile("" : : : "memory");
+    return (p->value&7) | (p->gate ? 8 : 0) | (mask&16);
+}
+__attribute__((noinline)) word v_saved_read_calls(struct saved_call_state *state,
+    const struct saved_options *options,word mask)
+{
+    word flags=v_saved_option_flags(mask,options);
+    state->saved=options;
+    state->flags=(state->flags&~31UL)|flags;
+    return state->flags;
+}
+#endif
+
 #ifdef NATIVE_ATOMIC_OUTPUT_CONTROL
 struct native_atomic_node { word tag; struct native_atomic_node *next; };
 struct native_atomic_record {
@@ -241,6 +262,19 @@ __attribute__((noinline)) word v_enclosing_record_update(struct member_node *nod
 
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+#ifdef SAVED_READ_CALL_CONTROL
+    saved_options.value=input[1];
+    saved_options.gate=(input[0]&2) ? &wide : (void *)0;
+    saved_call_state.saved=(void *)0;
+    saved_call_state.flags=input[2];
+    saved_call_state.guard=input[3];
+    const struct saved_options *options=(input[0]&1) ? &saved_options : (void *)0;
+    input[2]=v_saved_read_calls(&saved_call_state,options,input[4]);
+    input[3]=saved_call_state.saved==options;
+    input[4]=saved_call_state.guard;
+    input[5]=saved_call_state.flags;
+    return 0;
+#endif
 #ifdef NATIVE_ATOMIC_OUTPUT_CONTROL
     {
     word old=input[1],add=input[2],guard=input[3];

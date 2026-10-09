@@ -13,6 +13,10 @@ struct rcu { const struct input RCU *saved; unsigned n; };
 const struct input *escaped;
 extern void unknown(const struct input *);
 void copy(struct out *o,const struct input *p) {o->saved=p;o->n=p->n;}
+__attribute__((noinline)) unsigned read_flags(unsigned seed,const struct input *p) {return p?p->n+seed:seed;}
+void copy_call(struct out *o,const struct input *p) {o->saved=p;o->n=read_flags(7,p);}
+__attribute__((noinline)) unsigned write_flags(unsigned seed,struct input *p) {p->n+=seed;return p->n;}
+void write_call(struct out *o,struct input *p) {o->saved=p;o->n=write_flags(7,p);}
 void volatile_read(struct out *o,const volatile struct input *p) {o->saved=(const struct input *)p;o->n=p->n;}
 void nullable(struct out *o,const struct input *p) {o->saved=p;o->n=p?p->n:0;}
 void write_input(struct out *o,struct input *p) {o->saved=p;p->n=1;}
@@ -53,12 +57,12 @@ def main():
  flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','analysis','transformutils'],text=True).split()
  run('build',['clang++-18',*flags,'-std=c++17','-Ikernel/tools/lib','-Ikernel/tools/include',Path(__file__).with_suffix('.cpp'),'-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',a.out/'check'])
  result=run('check',[a.out/'check',a.out/'source.bc']);rows={n:(int(i),int(w)) for n,i,w in (s.split() for s in result.splitlines())}
- positive=['copy','volatile_read','nullable','bounded_view','const_view','nullable_view'];negative=['write_input','atomic_read','atomic_store','unknown_call','escape','owned_slot','const_slot','rcu_slot','rcu_input','owned_input','partial','unbounded','one_past','before_object','variable_view','opaque_dereference','owned_pointer_read','atomic_pointer_read','derived_escape','const_source_write','const_owned_pointer_read']
+ positive=['copy','copy_call','extracted_copy','volatile_read','nullable','bounded_view','const_view','nullable_view'];negative=['write_input','write_call','changed_call','atomic_read','atomic_store','unknown_call','escape','owned_slot','const_slot','rcu_slot','rcu_input','owned_input','partial','unbounded','one_past','before_object','variable_view','opaque_dereference','owned_pointer_read','atomic_pointer_read','derived_escape','const_source_write','const_owned_pointer_read']
  for n in positive:assert rows[n]==(1,1),(n,rows[n])
  for n in negative:
   # A mutable input may now participate in the separately closed multi-record
   # writer proof. It remains excluded from the read-only address-copy proof.
   expected=(0,1) if n=='write_input' else (0,0)
   assert rows[n]==expected,(n,rows[n])
- summary=dict(closed_copies=len(positive),excluded=len(negative),stock_admission_claim=False,kvm_execution_claim=False);(a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(summary)
+ summary=dict(closed_copies=len(positive),excluded=len(negative),extracted_read_contract_checked=True,changed_definition_rechecked=True,stock_admission_claim=False,kvm_execution_claim=False);(a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(summary)
 if __name__=='__main__':main()

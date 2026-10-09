@@ -5,6 +5,7 @@
 #include "readonly_source_types.h"
 #include "checked_read_body.h"
 #include "numeric_pointer_reads.h"
+#include "checked_pointer_reads.h"
 #include "llvm/IR/InstIterator.h"
 
 namespace ebpfos {
@@ -100,9 +101,15 @@ inline bool incomingAddressCopyArgument(llvm::Argument &argument) {
         pending.push_back(cast);continue;
       }
       auto *call=dyn_cast<CallInst>(user);auto *callee=call ? call->getCalledFunction() : nullptr;
-      if(!call || !call->isArgOperand(&use) || call->getArgOperandNo(&use)!=0 ||
+      if(!call || !call->isArgOperand(&use) ||
           call->hasOperandBundles() || call->isMustTailCall() || !callee ||
-          call->getFunctionType()!=callee->getFunctionType() || !checkedReadBody(*callee))return false;
+          call->getFunctionType()!=callee->getFunctionType())return false;
+      // The saved address remains bits when another compiled function reads
+      // this view. Recheck its whole graph while its body is available; only
+      // preparation's read contract can stand in for an extracted declaration.
+      // Other arguments and effects keep their own ordinary call checks.
+      if(!closedReadArgumentCall(*call,use) &&
+          (call->getArgOperandNo(&use)!=0 || !checkedReadBody(*callee)))return false;
     }
   }
   return copied;

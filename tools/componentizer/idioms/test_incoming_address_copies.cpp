@@ -13,4 +13,18 @@ int main(int argc,char **argv) {
         ebpfos::scalarArgumentSource(*function.getArg(0)));
     outs()<<function.getName()<<" "<<input<<" "<<writer<<"\n";
   }
+  // Preparation keeps the read graph when extraction removes its body.
+  ebpfos::markReadGraphContracts(*module);
+  module->getFunction("read_flags")->deleteBody();
+  auto *copy=module->getFunction("copy_call");
+  outs()<<"extracted_copy "<<ebpfos::incomingAddressCopyArgument(*copy->getArg(1))
+        <<" "<<ebpfos::writableSourceRecordArgument(*copy->getArg(0),
+             ebpfos::scalarArgumentSource(*copy->getArg(0)))<<"\n";
+  // A stale declaration profile cannot override a present mutating body.
+  module->getFunction("write_flags")->addParamAttr(1,
+      Attribute::get(context,"ebpfos.read.graph","read"));
+  copy=module->getFunction("write_call");
+  outs()<<"changed_call "<<ebpfos::incomingAddressCopyArgument(*copy->getArg(1))
+        <<" "<<ebpfos::writableSourceRecordArgument(*copy->getArg(0),
+             ebpfos::scalarArgumentSource(*copy->getArg(0)))<<"\n";
 }
