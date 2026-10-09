@@ -29,6 +29,9 @@ word copy_small(const unsigned char *p,word n) { word out=17;if(n&7)__builtin_me
 word copy_writer(unsigned char *p,word n) { word out=17;if(n&7)__builtin_memcpy(&out,p,n&7);p[0]=3;return out; }
 word copy_unknown(const unsigned char *p,word n) { word out=17;if(n&7)__builtin_memcpy(&out,p,n&7);return out+unknown((const struct node *)p); }
 word copy_declared(const unsigned char *p __attribute__((btf_decl_tag("arg:ctx"))),word n) { word out=17;if(n&7)__builtin_memcpy(&out,p,n&7);return out; }
+word offset_leaf(const struct node *p) { return *(const volatile word *)&p->value; }
+word guarded_offset(const struct node *p) { return p ? *(const volatile word *)&p->value : 17; }
+__attribute__((nonnull(1))) word nonnull_offset(const struct node *p) { return *(const volatile word *)&p->value; }
 '''
 
 def main():
@@ -54,6 +57,9 @@ def main():
  assert 'load i8' in body(prepared,'copy_small')
  for name in ('copy_writer','copy_unknown','copy_declared'):
   assert '@llvm.memcpy' in body(prepared,name),name
+ assert '"ebpfos.address.value"="read"' in signature(prepared,'offset_leaf')
+ for name in ('guarded_offset','nonnull_offset'):
+  assert '"ebpfos.address.value"' not in signature(prepared,name),name
  run('inventory',[a.units,'--inventory','--input',a.out/'prepared/linked.bc','--out',a.out/'inventory']);rows=list(csv.DictReader((a.out/'inventory/functions-0.tsv').open(),delimiter='\t'));row=next(r for r in rows if r['function']=='forwarded')
  run('extract',[a.units,'--input',a.out/'prepared/linked.bc','--start',row['id'],'--count','1','--out',a.out/'unit']);unit=a.out/'unit'/(row['id']+'.bc');unit_ir=run('unit-ir',['llvm-dis-18',unit,'-o','-']);assert re.search(r'^declare .*@leaf\(.*"ebpfos.read.graph"="read"',unit_ir,re.M) and re.search(r'^declare !dbg .*@leaf\(',unit_ir,re.M)
  run('types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',unit,'-o',a.out/'typed.bc'],env);typed=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-']);assert body(typed,'forwarded').count('call i64 @__ebpfos_read_')==2;assert 'load ptr' not in body(typed,'forwarded');run('object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'typed.bc','-o',a.out/'typed.o'])
@@ -79,6 +85,17 @@ def main():
   assert '@llvm.memcpy' not in body(optimized_copy,'copy_small') and 'call i64 @__ebpfos_read_8_a1' in body(optimized_copy,'copy_small')
   assert '!ebpfos.source.value-abi' in signature(optimized_copy,'copy_small')
   run('copy-optimized-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'copy-optimized.bc','-o',a.out/'copy-optimized.o'])
+  for name in ('offset_leaf','guarded_offset','nonnull_offset'):
+   offset_row=next(r for r in rows if r['function']==name)
+   run(name+'-extract',[a.units,'--input',a.out/'prepared/linked.bc','--start',offset_row['id'],'--count','1','--out',a.out/name])
+   run(name+'-abi',['opt-18',*plugins,'-passes=default<O2>,ebpfos-btf-types,ebpfos-scalar-arg-packets,verify',a.out/name/(offset_row['id']+'.bc'),'-o',a.out/(name+'.bc')],env)
+   offset_ir=run(name+'-ir',['llvm-dis-18',a.out/(name+'.bc'),'-o','-'])
+   assert ('%scalar_tail' in signature(offset_ir,name))==(name=='offset_leaf'),name
+   assert body(offset_ir,name).count('call i64 @__ebpfos_read_64_a8_volatile')==1,name
+   # Existing reader bodies must not be outlined again into nested readers.
+   reader_body=body(offset_ir,'__ebpfos_read_64_a8_volatile')
+   assert 'call ' not in reader_body and 'load volatile i64' in reader_body,name
+   run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
  # Unused physical reader registers must carry scalar zeros, not caller stack pointers.
  for line in typed.splitlines():
   if re.search(r'call i64 @__ebpfos_read_',line):

@@ -13,6 +13,7 @@
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/IR/ValueHandle.h"
 #include "llvm/Transforms/Utils/LowerMemIntrinsics.h"
 
@@ -215,7 +216,7 @@ inline bool readAddressArgument(llvm::Argument &argument,
         observed=true;
         continue;
       }
-      if (index == 0 && callee->arg_size() == 1 && checkedReadBody(*callee)) {
+      if (index == 0 && checkedReadBody(*callee)) {
         observed = true;
         continue;
       }
@@ -244,6 +245,28 @@ inline bool readAddressArgument(llvm::Argument &argument,
   return observed || (returnedAddress && *returnedAddress);
 }
 
+// Source record offsets can precede a checked read while the incoming memory
+// register is still nullable. Move only these closed read addresses to words;
+// a source non-null fact already usable at the offset needs no new interface.
+inline bool nullableReadOffsets(llvm::Argument &argument, llvm::DominatorTree &dominance) {
+  using namespace llvm;
+  SmallVector<Value *,8> pending{&argument};SmallPtrSet<Value *,16> seen;
+  const auto &layout=argument.getParent()->getParent()->getDataLayout();
+  while(!pending.empty()) {
+    Value *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    for(User *user:value->users()) {
+      if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
+        if(gep->getPointerOperand()!=value)continue;
+        if(!gep->hasAllZeroIndices() &&
+            !isKnownNonZero(value,layout,0,nullptr,gep,&dominance))return true;
+        pending.push_back(gep);
+      } else if(isa<BitCastInst>(user) || isa<PHINode>(user) || isa<SelectInst>(user))
+        pending.push_back(cast<Value>(user));
+    }
+  }
+  return false;
+}
+
 inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOnly = false) {
   using namespace llvm;
   const auto &layout = module.getDataLayout();
@@ -257,6 +280,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
   SmallPtrSet<Argument *,32> copiedReaders;
   for(Function *function:functions) {
     if(function->isDeclaration() || function->hasFnAttribute("ebpfos.scalar-tail"))continue;
+    DominatorTree dominance(*function);
     for(Argument &argument:function->args()) {
       auto profile=function->getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.address.value");
       bool prepared=profile.isStringAttribute() && profile.getValueAsString()=="read";
@@ -269,8 +293,9 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           readAddressArgument(argument,copyReads,nullptr,&copies) && !copies.empty())
         copiedReaders.insert(&argument);
       SmallVector<LoadInst *,8> reads;bool indexed=false;
-      if(readGraphSourceArgument(argument) &&
-          chainReads(argument,*function,reads,true,true,&indexed) && (indexed || prepared)) {
+      if((readGraphSourceArgument(argument) || prepared) &&
+          chainReads(argument,*function,reads,true,true,&indexed) &&
+          (indexed || prepared || nullableReadOffsets(argument,dominance))) {
         auto &saved=indexedReaders[&argument];
         for(LoadInst *read:reads)saved.emplace_back(read);
       }
