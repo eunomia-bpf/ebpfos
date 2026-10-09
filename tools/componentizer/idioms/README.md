@@ -136,6 +136,15 @@ checks each reconstructed-address read through the same ordinary readers,
 preserving width, alignment, volatility and barriers. The read-chain regression
 and existing generic read control cover this rule; WK measures admissions.
 
+Writable byte ranges also include pointer recurrences with a proven maximum
+loop count. The analysis bounds every backedge from the exact header pointer,
+then includes all accesses and returned views in the required input extent.
+It preserves branches, pointer increments, volatile stores and barriers, and
+adds no LLVM non-null fact. Unknown counts, negative accesses, foreign bases
+and escaping cursors stay excluded. Returned views keep their existing result
+ABI and its stock-verifier obligations. The byte-writer test and existing
+generic output control cover the rule; WK measures admissions.
+
 ## Wide integer arithmetic
 
 `wide_integer.cpp` supplies `ebpfos-wide-integers`, run after optimization.

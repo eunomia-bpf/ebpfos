@@ -63,18 +63,18 @@ inline bool advanceWriterOffsets(llvm::GetElementPtrInst &gep,
   return offset.high>=offset.low;
 }
 // A join carries the union of every incoming offset from this exact argument.
-// Analyze all arms independently; foreign roots and cyclic recurrences cannot
-// acquire the argument's writable extent through one apparently safe arm.
-inline std::optional<WriterOffsets> joinedWriterOffsets(llvm::Value *value,
-    llvm::Argument &root,const llvm::DataLayout &layout) {
+// Analyze all arms independently. A header recurrence is bounded only by the
+// original loop's proven maximum trip count and every backedge's offset from
+// that exact PHI. Foreign roots and unknown/cross-coupled cycles fail.
+inline std::optional<WriterOffsets> writerBackedgeOffsets(llvm::Value *value,
+    llvm::PHINode &root,const llvm::DataLayout &layout) {
   using namespace llvm;
   SmallPtrSet<Value *,32> active;
   auto visit=[&](auto &&self,Value *value)->std::optional<WriterOffsets> {
     if(value==&root)return WriterOffsets{};
     if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
         !active.insert(value).second)return {};
-    struct Pop {SmallPtrSet<Value *,32> &active;Value *value;
-      ~Pop(){active.erase(value);} } pop{active,value};
+    struct Pop {SmallPtrSet<Value *,32> &active;Value *value;~Pop(){active.erase(value);} } pop{active,value};
     if(auto *gep=dyn_cast<GetElementPtrInst>(value)) {
       auto offset=self(self,gep->getPointerOperand());
       if(!offset || !advanceWriterOffsets(*gep,layout,*offset))return {};
@@ -93,5 +93,70 @@ inline std::optional<WriterOffsets> joinedWriterOffsets(llvm::Value *value,
     return result;
   };
   return visit(visit,value);
+}
+inline std::optional<WriterOffsets> joinedWriterOffsets(llvm::Value *value,
+    llvm::Argument &root,const llvm::DataLayout &layout) {
+  using namespace llvm;
+  SmallPtrSet<Value *,32> active;
+  auto visit=[&](auto &&self,Value *value,Value *anchor)->std::optional<WriterOffsets> {
+    if(value==anchor)return WriterOffsets{};
+    if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
+        !active.insert(value).second)return {};
+    struct Pop {SmallPtrSet<Value *,32> &active;Value *value;
+      ~Pop(){active.erase(value);} } pop{active,value};
+    if(auto *gep=dyn_cast<GetElementPtrInst>(value)) {
+      auto offset=self(self,gep->getPointerOperand(),anchor);
+      if(!offset || !advanceWriterOffsets(*gep,layout,*offset))return {};
+      return offset;
+    }
+    if(auto *cast=dyn_cast<BitCastInst>(value))return self(self,cast->getOperand(0),anchor);
+    SmallVector<Value *,4> alternatives;
+    if(auto *phi=dyn_cast<PHINode>(value))append_range(alternatives,phi->incoming_values());
+    else if(auto *select=dyn_cast<SelectInst>(value))alternatives={select->getTrueValue(),select->getFalseValue()};
+    std::optional<WriterOffsets> result;
+    for(Value *alternative:alternatives) {
+      auto offset=self(self,alternative,anchor);
+      if(!offset) {result.reset();break;}
+      if(!result)result=offset;
+      else {result->low=std::min(result->low,offset->low);result->high=std::max(result->high,offset->high);}
+    }
+    if(result)return result; // Preserve ordinary acyclic joins, including loop invariants.
+    if(auto *phi=dyn_cast<PHINode>(value)) {
+      DominatorTree dominators(*root.getParent());LoopInfo loops(dominators);
+      auto *loop=loops.getLoopFor(phi->getParent());
+      if(loop && loop->getHeader()==phi->getParent()) {
+        AssumptionCache assumptions(*root.getParent());
+        TargetLibraryInfoImpl library(Triple(root.getParent()->getParent()->getTargetTriple()));
+        TargetLibraryInfo target(library);
+        ScalarEvolution evolution(*root.getParent(),target,assumptions,dominators,loops);
+        unsigned trips=evolution.getSmallConstantMaxTripCount(loop);
+        // Keep large symbolic iteration domains on their existing dynamic
+        // memory ABI. This conservative analysis bound is not a verifier limit
+        // or a source clamp, and must not impose a huge fixed buffer on callers.
+        if(!trips || trips>256)return {};
+        std::optional<WriterOffsets> initial,steps;
+        auto merge=[](std::optional<WriterOffsets> &range,WriterOffsets next) {
+          if(!range)range=next;
+          else {range->low=std::min(range->low,next.low);range->high=std::max(range->high,next.high);}
+        };
+        for(unsigned i=0;i<phi->getNumIncomingValues();++i) {
+          bool backedge=loop->contains(phi->getIncomingBlock(i));
+          auto next=backedge ? writerBackedgeOffsets(phi->getIncomingValue(i),*phi,layout) :
+              self(self,phi->getIncomingValue(i),anchor);
+          if(!next)return {};
+          merge(backedge ? steps : initial,*next);
+        }
+        if(!initial || !steps)return {};
+        int64_t low,high;
+        if(__builtin_mul_overflow(std::min(int64_t(0),steps->low),int64_t(trips-1),&low) ||
+            __builtin_mul_overflow(std::max(int64_t(0),steps->high),int64_t(trips-1),&high) ||
+            __builtin_add_overflow(initial->low,low,&initial->low) ||
+            __builtin_add_overflow(initial->high,high,&initial->high))return {};
+        return initial;
+      }
+    }
+    return {};
+  };
+  return visit(visit,value,&root);
 }
 } // namespace ebpfos

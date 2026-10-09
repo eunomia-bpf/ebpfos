@@ -93,6 +93,14 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
         if(!next)return 0;
         pending.push_back({cast<Value>(user),*next});continue;
       }
+      // A returned view does not add memory authority. Keep the pointer value
+      // and existing result ABI; require its offset within the complete input
+      // range (including one-past). The stock verifier still checks the result.
+      if(auto *ret=dyn_cast<ReturnInst>(user)) {
+        if(ret->getReturnValue()!=value || !ret->getFunction()->getReturnType()->isPointerTy() ||
+            offset.low<0 || uint64_t(offset.high)>UINT32_MAX)return 0;
+        extent=std::max(extent,uint64_t(offset.high));continue;
+      }
       if(auto *integer=dyn_cast<PtrToIntInst>(user)) {
         for(User *observer:integer->users()) {
           if(isa<DbgVariableIntrinsic>(observer))continue;

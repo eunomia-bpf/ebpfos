@@ -40,6 +40,47 @@ void bounded_fill(unsigned char *p,word n) { __builtin_memset(p+8+(n&3),n,32); }
 void negative_index(u32 *p,word n) { p[(n&3)-1]=n; }
 u32 guarded_index(u32 *p,word n) { if(n>=4)return 0; p[n]+=n; return p[n]; }
 void unguarded_join(u32 *p,word n) { if(n<4)p[0]=0; p[n]=1; }
+word loop_outputs(unsigned char *p,word n) {
+ unsigned char *q=p;
+ #pragma clang loop unroll(disable)
+ for(unsigned i=0;i<8;++i) { *q++=(unsigned char)(n>>i);if((n>>i)&1)*q++=(unsigned char)i; }
+ *q=0;return p[0]^p[7];
+}
+unsigned char *loop_result(unsigned char *p,word n) {
+ unsigned char *q=p;
+ #pragma clang loop unroll(disable)
+ for(unsigned i=0;i<8;++i) { *q++=(unsigned char)(n>>i);if((n>>i)&1)*q++=(unsigned char)i; }
+ *q=0;return q;
+}
+void unknown_loop(unsigned char *p,word n) {
+ #pragma clang loop unroll(disable)
+ for(word i=0;i<n;++i)*p++=(unsigned char)i;
+}
+void negative_loop(unsigned char *p,word n) {
+ #pragma clang loop unroll(disable)
+ for(unsigned i=0;i<8;++i)*--p=(unsigned char)n;
+}
+void foreign_loop(unsigned char *p,unsigned char *other,word n) {
+ #pragma clang loop unroll(disable)
+ for(unsigned i=0;i<8;++i) { p=(n>>i)&1 ? other:p+1;*p=(unsigned char)i; }
+}
+void loop_escape(unsigned char *p,word n) {
+ #pragma clang loop unroll(disable)
+ for(unsigned i=0;i<8;++i)*p++=(unsigned char)n;
+ saved=(u32 *)p;
+}
+void invariant_loop(unsigned char *p,word n) {
+ #pragma clang loop unroll(disable)
+ for(word i=0;i<n;++i) {unsigned char *q=i&1 ? p:p+2;*q=(unsigned char)i;}
+}
+void oversized_loop(unsigned char *p,word n) {
+ #pragma clang loop unroll(disable)
+ for(unsigned i=0;i<512;++i) {
+  *(volatile unsigned char *)p++=(unsigned char)n;
+  if((n>>(i&7))&1)*p++=(unsigned char)i;
+ }
+ *p=0;
+}
 '''
 def main():
  p=argparse.ArgumentParser(__doc__);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--component-plugin',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
@@ -62,7 +103,8 @@ def main():
  tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
  extents=[('array_outputs',20),('byte_outputs',16),('void_outputs',7),
           ('fill',40),('move',40),('copy',96),('void_fill',43),
-          ('bounded_index',16),('bounded_fill',43),('joined',12),('guarded_index',16)]
+          ('bounded_index',16),('bounded_fill',43),('joined',12),('guarded_index',16),
+          ('loop_outputs',17),('loop_result',17),('invariant_loop',3)]
  for name,extent in extents:
   assert (functions[name],'arg:nonnull',0) in tags,name
   proto=types[types[functions[name]]['target']]
@@ -72,7 +114,8 @@ def main():
   element,index,count=struct.unpack('<III',array['payload']);assert count==extent,(name,count,extent)
   assert types[element]['kind']==1 and types[element]['target']==1
  for name in ('optional','negative','dynamic','escape','call','pointer_store','const_output','tagged','identity',
-              'optional_move','negative_move','const_fill','pointer_slots','source_only','zero_only','negative_index','unguarded_join'):
+              'optional_move','negative_move','const_fill','pointer_slots','source_only','zero_only','negative_index','unguarded_join',
+              'unknown_loop','negative_loop','foreign_loop','loop_escape','oversized_loop'):
   assert (functions[name],'arg:nonnull',0) not in tags,name
  # Complete source records retain their existing record contract.
  proto=types[types[functions['record_output']]['target']]
@@ -124,7 +167,7 @@ int main(int argc,char **argv) {
  LLVMContext context;SMDiagnostic error;
  auto source=parseIRFile(argv[1],error,context),typed=parseIRFile(argv[2],error,context),wrong=parseIRFile(argv[3],error,context);
  if(!source || !typed || !wrong)return 1;
- for(auto name:{"array_outputs","byte_outputs","void_outputs","fill","move","copy","void_fill","bounded_index","bounded_fill","joined","guarded_index"})
+ for(auto name:{"array_outputs","byte_outputs","void_outputs","fill","move","copy","void_fill","bounded_index","bounded_fill","joined","guarded_index","loop_outputs","loop_result","invariant_loop"})
   if(!component_link::sameUnitSourceTypes(*source->getFunction(name),*typed->getFunction(name)))return 2;
  return component_link::sameUnitSourceTypes(*wrong->getFunction("array_outputs"),*typed->getFunction("array_outputs")) ? 3 : 0;
 }
@@ -134,6 +177,8 @@ int main(int argc,char **argv) {
  run('dynamic-check',[a.out.resolve()/'dynamic-check',a.out/'dynamic-typed.bc'])
  run('build-check',['clang++-18',*flags,'-std=c++17','-I'+str(Path(__file__).resolve().parents[1]),a.out/'check.cpp','-o',a.out/'check'])
  run('source-types',[a.out.resolve()/'check',a.out/'source.bc',a.out/'typed.bc',a.out/'wrong.bc'])
- summary=dict(fixed_byte_extents=[n for _,n in extents],exclusions=18,source_types_and_instructions_retained=True,executable_bytes_unchanged=True,incompatible_source_type_rejected=True,literal_null_rejected=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False)
+ summary=dict(fixed_byte_extents=[n for _,n in extents],exclusions=23,bounded_pointer_recurrences=True,
+     bounded_returned_views_keep_existing_result_abi=True,unknown_negative_foreign_and_escaping_loops_excluded=True,
+     source_types_and_instructions_retained=True,executable_bytes_unchanged=True,incompatible_source_type_rejected=True,literal_null_rejected=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()
