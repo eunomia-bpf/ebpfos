@@ -51,10 +51,12 @@ WK/M2 closure count agreement: True. Historical fixtures add no coverage.
 | M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
 | Whole-batch change | 80 gained, 4 lost; net +76. No per-rule attribution. | Owner's representative native/BPF KVM test required |
 
-Raw WK rows/graph/KVM logs:`results/wk-20261009T091650Z`; M2 join:`results/m2-wk-full-091650-20261009.tar.gz`.
-Prior WK raw batch `wk-20261009T061904Z` was deleted; its gain/loss comparison above remains in the audited M2 archive.
-Current-count recheck: `results/m2-wk-retention-recheck-20261009.tar.gz`.
-Recompute current counts:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261009T091650Z --out results/m2-wk-current-recheck --skip-comparison --publish`.
+WK raw rows/graph/KVM logs for `wk-20261009T091650Z` and its prior batch have been deleted.
+Audited M2 counts, closure membership and gain/loss lists remain in
+`results/m2-wk-full-091650-20261009.tar.gz`; the earlier current-count recheck is
+`results/m2-wk-retention-recheck-20261009.tar.gz`. Fresh recomputation from WK rows
+is unavailable until a completed batch is retained.
+Read the audited snapshot:`tar -xOf results/m2-wk-full-091650-20261009.tar.gz m2-wk-full-091650-20261009/STATUS.md`.
 [Historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
