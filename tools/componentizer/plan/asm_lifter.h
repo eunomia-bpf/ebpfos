@@ -437,7 +437,7 @@ static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *address,
   return x86_effects::cpuStorageAddress(builder, address, bits, access);
 }
 
-// A dominating LLVM memory access already requires its declared alignment.
+// An executed LLVM memory access already requires its declared alignment.
 // Transfer that fact only between constant offsets of the identical SSA base;
 // this adds no contract to the function's callers or to another control path.
 static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
@@ -451,8 +451,23 @@ static Align sourceMemoryAlignment(Value *pointer, CallBase *site,
   APInt offset(width, 0);
   Value *base = pointer->stripAndAccumulateConstantOffsets(layout, offset, false);
   DominatorTree dominators(*site->getFunction());
+  // A later access in this block also constrains every defined execution of
+  // the source instruction, provided nothing can leave or stop the block
+  // first. Do not infer this from postdominance across branches or loops.
+  SmallPtrSet<Instruction *, 16> following;
+  auto *assembly = dyn_cast<InlineAsm>(site->getCalledOperand());
+  if (!site->doesNotReturn() && (!assembly || !assembly->canThrow()))
+    for (Instruction *next = site->getNextNode(); next;
+         next = next->getNextNode()) {
+      // Reaching the access is enough. In particular a volatile store may
+      // stop execution, so its alignment constrains this site but nothing
+      // after that store does.
+      following.insert(next);
+      if (!isGuaranteedToTransferExecutionToSuccessor(next)) break;
+    }
   for (Instruction &instruction : instructions(*site->getFunction())) {
-    if (!dominators.dominates(&instruction, site)) continue;
+    if (!dominators.dominates(&instruction, site) &&
+        !following.contains(&instruction)) continue;
     Value *access = nullptr;
     Value *second = nullptr;
     Align alignment(1);

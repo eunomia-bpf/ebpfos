@@ -56,12 +56,12 @@ ret void
             self.assertIn('atomicrmw volatile add',lifted)
             self.assertNotIn('ptr align 8 %p',lifted)
         for body in (
-                f'define i64 @control(ptr %p) {{\n{assembly}\n%old=load volatile i64,ptr %p,align 8\nret i64 %old\n}}',
+                f'define i64 @control(ptr %p) {{\n{assembly}\n%old=load volatile i64,ptr %p,align 1\nret i64 %old\n}}',
                 f'define i64 @control(ptr %p,ptr %other) {{\n%old=load volatile i64,ptr %other,align 8\n{assembly}\nret i64 %old\n}}',
                 f'define i64 @control(ptr %p) {{\n%old=load volatile i64,ptr %p,align 1\n{assembly}\nret i64 %old\n}}',
                 f'define i64 @control(ptr %p) {{\n%old=atomicrmw add ptr %p,i64 0 seq_cst,align 1\n{assembly}\nret i64 %old\n}}',
                 f'define i64 @control(ptr %p,ptr %other) {{\n%old=atomicrmw add ptr %other,i64 0 seq_cst,align 8\n{assembly}\nret i64 %old\n}}',
-                f'define i64 @control(ptr %p) {{\n{assembly}\n%old=atomicrmw add ptr %p,i64 0 seq_cst,align 8\nret i64 %old\n}}',
+                f'define i64 @control(ptr %p) {{\n{assembly}\n%old=atomicrmw add ptr %p,i64 0 seq_cst,align 1\nret i64 %old\n}}',
                 f'define i64 @control(ptr %p) {{\n%field=getelementptr inbounds i8,ptr %p,i64 4\n%old=load volatile i64,ptr %field,align 8\n{assembly}\nret i64 %old\n}}',
                 f'define i64 @control(ptr %p,i64 %index) {{\n%field=getelementptr inbounds i8,ptr %p,i64 %index\n%old=load volatile i64,ptr %field,align 8\n{assembly}\nret i64 %old\n}}',
                 f'''define void @control(ptr %p,i1 %condition) {{
@@ -74,6 +74,62 @@ ret void
             retained,_=self.lower(body)
             self.assertIn('lock;',retained)
             self.assertNotIn('atomicrmw volatile',retained)
+
+    def test_locked_alignment_from_guaranteed_following_access(self):
+        assembly='call void asm sideeffect "lock; incq $0", "=*m,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,ptr elementtype(i64) %p)'
+        for access in ('%old=load volatile i64,ptr %p,align 8',
+                       'store volatile i64 0,ptr %p,align 8',
+                       '%old=atomicrmw add ptr %p,i64 0 seq_cst,align 8',
+                       '%old=cmpxchg ptr %p,i64 0,i64 0 seq_cst seq_cst,align 8',
+                       'call void @llvm.memset.p0.i64(ptr align 8 %p,i8 0,i64 8,i1 false)',
+                       '%field=getelementptr inbounds i8,ptr %p,i64 16\n%old=load volatile i64,ptr %field,align 8'):
+            body=f'''declare void @llvm.memset.p0.i64(ptr,i8,i64,i1 immarg)
+define void @update(ptr %p) {{
+{assembly}
+{access}
+ret void
+}}'''
+            lifted,_=self.lower(body)
+            self.assertNotIn('lock;',lifted)
+            self.assertIn('atomicrmw volatile add',lifted)
+            # Returning and unwinding are separate obligations. A call must
+            # meet both before a subsequent access can constrain this site.
+            for attributes in ('', 'nounwind', 'willreturn'):
+                stopped=body.replace('define void @update',
+                    f'declare void @may_leave() {attributes}\ndefine void @update')
+                stopped=stopped.replace(assembly,assembly+'\ncall void @may_leave()')
+                retained,_=self.lower(stopped)
+                self.assertIn('lock;',retained)
+            continuing=body.replace('define void @update',
+                'declare void @returns() nounwind willreturn\ndefine void @update')
+            continuing=continuing.replace(assembly,assembly+'\ncall void @returns()')
+            lifted,_=self.lower(continuing)
+            self.assertNotIn('lock;',lifted)
+            for control in (body.replace('align 8','align 1'),
+                            body.replace('i64 16','i64 4'),
+                            body.replace('i64 8,i1 false','i64 0,i1 false')):
+                if control==body:continue
+                retained,_=self.lower(control)
+                self.assertIn('lock;',retained)
+        conditional=f'''define void @control(ptr %p,i1 %condition) {{
+entry: {assembly}
+br i1 %condition,label %access,label %exit
+access: %old=load volatile i64,ptr %p,align 8
+br label %exit
+exit: ret void
+}}'''
+        retained,_=self.lower(conditional)
+        self.assertIn('lock;',retained)
+        # A volatile store supplies its own alignment, but LLVM does not
+        # guarantee that execution reaches an access after that store.
+        stopped=f'''define void @control(ptr %p) {{
+{assembly}
+store volatile i8 0,ptr %p,align 1
+%old=load volatile i64,ptr %p,align 8
+ret void
+}}'''
+        retained,_=self.lower(stopped)
+        self.assertIn('lock;',retained)
 
     def test_locked_alignment_from_nonempty_source_memory_intrinsics(self):
         assembly='call void asm sideeffect "lock; incq $0", "=*m,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,ptr elementtype(i64) %p)'
@@ -92,10 +148,13 @@ ret void
                 lifted,_=self.lower(body)
                 self.assertNotIn('lock;',lifted)
                 self.assertIn('atomicrmw volatile add',lifted)
+                following=body.replace(copy+'\n','').replace(assembly,assembly+'\n'+copy)
+                lifted,_=self.lower(following)
+                self.assertNotIn('lock;',lifted)
+                self.assertIn('atomicrmw volatile add',lifted)
                 for control in (body.replace('i64 64','i64 0'),
                                 body.replace('i64 64','i64 %length'),
-                                body.replace('align 8','align 1'),
-                                body.replace(copy+'\n','').replace(assembly,assembly+'\n'+copy)):
+                                body.replace('align 8','align 1')):
                     retained,_=self.lower(control)
                     self.assertIn('lock;',retained)
                     self.assertNotIn('atomicrmw volatile',retained)

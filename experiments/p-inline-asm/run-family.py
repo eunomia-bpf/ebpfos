@@ -25,6 +25,7 @@ parser.add_argument('--test-image',type=Path,required=True)
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
 parser.add_argument('--admission-kernel-build',type=Path,help='alternate L1 build: use its vmlinux BTF and bzImage together for stock admission')
 parser.add_argument('--late-memory',action='store_true',help='retry MC memory rules after the normal optimizer')
+parser.add_argument('--following-alignment',action='store_true',help='exchange family: require the following source access to prove argument alignment')
 parser.add_argument('--family',choices=('memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
 args=parser.parse_args()
 admission_btf=args.admission_kernel_build.resolve()/'vmlinux' if args.admission_kernel_build else args.canonical/'vmlinux.btf'
@@ -93,6 +94,9 @@ try:
     source=HERE/('exchange_driver.c' if args.family=='memory-exchange' else 'late_arithmetic_driver.c' if args.family=='late-arithmetic' else 'private_bits_driver.c' if args.family=='private-bit-updates' else 'indexed_gs_driver.c' if args.family=='indexed-gs' else 'module_writes_driver.c' if args.family=='module-writes' else 'logical_driver.c' if args.family=='locked-logical' else 'narrow_bits_driver.c' if args.family=='narrow-bits' else 'move_choices_driver.c' if args.family=='memory-choices' else 'sha256_driver.c' if args.family=='sha256' else 'memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else ['-DLOCAL_ARITHMETIC_DRIVER'] if args.family=='local-arithmetic' else ['-DLOCAL_EXCHANGE_DRIVER'] if args.family=='local-exchanges' else []
     if args.late_memory:defines+=['-DLATE_MEMORY_DRIVER']
+    if args.following_alignment:
+        if args.family!='memory-exchange':raise ValueError('--following-alignment requires memory-exchange')
+        defines+=['-DFOLLOWING_ALIGNMENT_DRIVER']
     command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',*defines,'-emit-llvm','-c',source,'-o',build/'driver.bc'])
     native_objects=[]
     if args.family in ('sha256','avx2','indexed-frames','calls','machine-queries','fences','cache'):
@@ -192,7 +196,7 @@ try:
             assert flags==expected and untouched==0
             assert low.to_bytes(8,'little')+high.to_bytes(8,'little')==original
     (out/'summary.json').write_text(json.dumps(dict(paired_cases=1024,differences=0,
-        family=args.family,late_memory=args.late_memory,
+        family=args.family,late_memory=args.late_memory,following_alignment=args.following_alignment,
         instructions={'memory-exchange':['XCHG32rm','XCHG64rm'],'late-arithmetic':[op+str(width)+form for op,form in (('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr')) for width in (32,64)],'private-bit-updates':[op+str(width)+'mr' for op in ('BTS','BTR','BTC') for width in (32,64)]+[op+str(width)+'mi8' for op in ('BTS','BTR') for width in (32,64)],'indexed-gs':['MOV32rm','MOV32mr','MOV64rm','MOV64mr'],'module-writes':['MOV32mr','MOV32mi','MOV64mr','MOV64mi32','ENDBR64','RET64'],'locked-logical':[op+str(width)+form for op in ('AND','OR','XOR') for width in (32,64) for form in ('mr','mi8', 'mi' if width==32 else 'mi32')],'narrow-bits':['OR8mi','OR8mr','AND8mi','AND8mr','XOR8mi','XOR8mr'],'memory-choices':['MOV64mr','MOV64mi32','MOV64rm'],'sha256':['SHA256MSG1rr','SHA256MSG2rr','SHA256RNDS2rr','VMOVDQUrm','VMOVDQUmr'],'avx2':['VPSHUFBYrr','VPALIGNRYrri','VPERM2I128rr','VPSHUFDYri','VPSLLDYri','VPSRLDYri','VPSLLQYri','VPSRLQYri','VPADDDYrr','VPADDDYrm','VPORYrr','VPXORYrr','RORX32ri','RORX64ri'],'indexed-frames':['MOV32mr','MOV64rm','MOV64mr','MOV64toPQIrr','PSLLDQri','MOVDQAmr','BSWAP32r','BSWAP64r'],'local-exchanges':['XADD32rm','XADD64rm','CMPXCHG32rm','CMPXCHG64rm'],'local-arithmetic':[op+str(width)+form for op,form in [('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr'),('ADD','mi8'),('SUB','mi8')] for width in (32,64)],'atomics':['CMPXCHG64rm','XADD64rm'],'arithmetic':[op+str(width)+'rr' for op in ('ADD','SUB') for width in (8,16,32,64)]+['MOV64rr'],
             'bit-tests':['BT32rr','BT64rr','BTS32rr','BTS64rr','BTR32rr','BTR64rr','BTC32rr','BTC64rr'],
             'locked-bits':['BTS32mr','BTS64mr','BTR32mr','BTR64mr','BTC32mr','BTC64mr','BTS32mi8','BTS64mi8'],

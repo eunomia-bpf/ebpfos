@@ -10,7 +10,29 @@ struct counters32 {unsigned words[4];};
 struct counters64 {unsigned long words[4];};
 struct counters32 counter32 SEC(".bss.counter32");
 struct counters64 counter64 SEC(".bss.counter64");
+#ifdef FOLLOWING_ALIGNMENT_DRIVER
+/* The pointer remains an argument. Only the volatile access after XCHG
+ * proves its alignment in the source body; no caller annotation is added. */
+#define DEFINE_HELPERS(name,type,suffix) \
+static __attribute__((noinline)) type name##_exchange(volatile type *address,type value) { \
+ asm volatile("xchg" suffix " %0,%1" : "+r"(value),"+m"(*address) : : "memory"); \
+ closure_answer.values[3]=*address;return value; \
+} \
+static __attribute__((noinline)) type name##_locked_exchange(volatile type *address,type value) { \
+ asm volatile("lock; xchg" suffix " %0,%1" : "+r"(value),"+m"(*address) : : "memory"); \
+ closure_answer.values[3]=*address;return value; \
+}
+#define EXCHANGE(name,suffix,address,value) value=name##_exchange(address,value)
+#define LOCKED_EXCHANGE(name,suffix,address,value) value=name##_locked_exchange(address,value)
+#else
+#define DEFINE_HELPERS(name,type,suffix)
+#define EXCHANGE(name,suffix,address,value) \
+ asm volatile("xchg" suffix " %0,%1" : "+r"(value),"+m"(*address) : : "memory")
+#define LOCKED_EXCHANGE(name,suffix,address,value) \
+ asm volatile("lock; xchg" suffix " %0,%1" : "+r"(value),"+m"(*address) : : "memory")
+#endif
 #define DEFINE(name,type,suffix,scale,record,width) \
+DEFINE_HELPERS(name,type,suffix) \
 static __attribute__((noinline)) void name(unsigned seed) { \
  type initial=(type)(seed*0x9e3779b97f4a7c15UL); \
  if(seed==0)initial=0;else if(seed==1)initial=~(type)0; \
@@ -22,9 +44,9 @@ static __attribute__((noinline)) void name(unsigned seed) { \
  asm("leaq (%1,%2," scale "),%0" : "=r"(address) : "r"(&record.words[1]),"r"(index)); \
  type first=(type)(seed*0x71a5b309837feeadUL+1),wanted=first; \
  type second=~initial; \
- asm volatile("xchg" suffix " %0,%1" : "+r"(first),"+m"(*address) : : "memory"); \
+ EXCHANGE(name,suffix,address,first); \
  type intermediate=record.words[selected]; \
- asm volatile("lock; xchg" suffix " %0,%1" : "+r"(second),"+m"(*address) : : "memory"); \
+ LOCKED_EXCHANGE(name,suffix,address,second); \
  closure_answer.result=0;closure_answer.untouched=first!=initial || second!=wanted || \
   intermediate!=wanted || record.words[selected]!=(type)~initial || \
   record.words[selected^3]!=initial || record.words[0]!=(type)0xa57 || record.words[3]!=(type)0xb9; \
