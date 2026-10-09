@@ -5,6 +5,7 @@
 #include "checked_pointer_reads.h"
 #include "bounded_writer_offsets.h"
 #include "joined_writer_offsets.h"
+#include "joined_writer_arguments.h"
 #include "strided_writer_offsets.h"
 #include "writer_pointer_slots.h"
 #include "literal_pointer_storage.h"
@@ -173,7 +174,25 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       if (isa<ICmpInst>(user)) return false;
       if(isa<PHINode>(user) || isa<SelectInst>(user)) {
         auto join=joinedWriterOffsets(cast<Value>(user));
-        if(!join)return false;
+        if(!join) {
+          auto alternatives=joinedWriterArguments(cast<Value>(user));
+          auto *record=representationSourceRecord(&argument,false);
+          if(!alternatives || alternatives->empty() || !record)return false;
+          WriterOffsets next{INT64_MAX,INT64_MIN};
+          for(auto [root,range]:*alternatives) {
+            if(root->getParent()!=argument.getParent() ||
+                representationSourceRecord(root,false)!=record)return false;
+            auto known=seen.find(root);
+            if(known!=seen.end() && !(known->second==WriterOffsets{}))return false;
+            // Include every use of every alternative. An escape, NULL test,
+            // touched owned field or unsupported access in any arm refuses
+            // the entire interface, even if this invocation selects another.
+            pending.push_back({root,{}});
+            next.low=std::min(next.low,range.low);
+            next.high=std::max(next.high,range.high);
+          }
+          pending.push_back({cast<Value>(user),next});continue;
+        }
         auto root=seen.find(join->root);
         if(root==seen.end() || root->second.low!=root->second.high)return false;
         auto next=join->offsets;

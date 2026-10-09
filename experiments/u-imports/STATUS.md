@@ -44,6 +44,18 @@
 | Numeric byte spans may cross mutable bitfield storage units and adjacent padding | **One additional whole-image interface**, `fileattr_fill_flags`; zero losses; original fills, masks and widths retained | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all six original views, zero mismatches**; unchanged executable bytes |
 | Bounded source and destination self-link ranges stay inside one complete mutable source record | All **187** WK silent-store functions analyzed after the same lifter/optimization stages: **one new interface**, scheduler `init_rt_rq`; zero losses | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **45-instruction** bytecode. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **208 observed views** through 42 windows; native retains its original assembly |
 | Bounded strided scalar writes and zero fills check actual array-element spans, retaining intervening pointer/owned fields | Whole-image interfaces **603 → 605**, zero losses; all **187** WK store rows analyzed after the lifter: **30 → 31**, verifier-core `init_func_state` | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **171-instruction** object. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **228 original views** through 46 windows; exact execution object also canonical stock-admitted |
+| Acyclic PHI/select writers retain every same-layout argument and close each argument's full use graph | Whole-image interfaces **605 → 607**, zero losses; all **187** WK store rows analyzed after the lifter: **31 → 33**, both arguments of verifier-core `regs_refine_cond_op` | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **482-instruction** object. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **22 original views** through five windows; exact execution object also canonical stock-admitted |
+
+- Argument-join raw: `results/u-write-spans-20261009.tar.gz`; summary:
+  `results/u-write-spans-20261009/summary.json`. **14 contracts / 15 exclusions**
+  pass, including unsafe uses of the other argument, const, different layouts,
+  nullable arms, bounds, volatility and atomics. Source instructions and
+  executable bytes remain unchanged; stock calls still require both complete
+  writable objects. Canonical loads process 892 instructions for the paired
+  unit and 2,126 for the execution object, limit 1,000,000. Native body unchanged;
+  execution uses the existing NET=y unchanged-checker image. Two zero-gain
+  probes were reverted. Full WK remains **13,761 / 2,382 / 2,228**; this rule's
+  full-run admission delta is pending.
 
 - Strided-writer raw: `results/u-record-effects-20261009.tar.gz`; summary:
   `results/u-record-effects-20261009/summary.json`. **12 contracts / 16 exclusions**

@@ -9,6 +9,7 @@ from test_elf_types import sections
 SOURCE=r'''
 typedef unsigned long word;
 struct record { word words[4]; };
+struct other_layout { word words[4]; };
 struct nested { struct record children[2]; };
 struct mixed { word first; void *pointer; word last; };
 struct tagged { word words[4] __attribute__((btf_decl_tag("owner"))); };
@@ -25,6 +26,16 @@ void atomic_write(struct record *p,word n) { word *q=n&1 ? p->words:p->words+2;_
 void bounded_write(struct record *p,word n) { word *q=n&1 ? p->words+(n&3):p->words+2;*q=n; }
 void null_arm(struct record *p,word n) { word *q=n&1 ? p->words:0;*q=n; }
 void mixed_objects(struct record *p,struct record *other,word n) { word *q=n&1 ? p->words:other->words;*q=n; }
+void mixed_offsets(struct record *p,struct record *other,word n) { word *q=n&1 ? p->words+1:other->words+3;*q=n; }
+void mixed_volatile(struct record *p,struct record *other,word n) { volatile word *q=n&1 ? p->words:other->words;*q=n; }
+void mixed_atomic(struct record *p,struct record *other,word n) { word *q=n&1 ? p->words:other->words;__atomic_fetch_add(q,n,__ATOMIC_RELAXED); }
+void narrow_choices(struct record *p,struct record *other,unsigned char n,_Bool choose) { word *q=choose ? p->words:other->words;*q=n; }
+void other_escape(struct record *p,struct record *other,word n) { saved=other->words;word *q=n&1 ? p->words:other->words;*q=n; }
+void other_const(struct record *p,const struct record *other,word n) { word *q=n&1 ? p->words:(word *)other->words;*q=n; }
+void other_layout(struct record *p,struct other_layout *other,word n) { word *q=n&1 ? p->words:other->words;*q=n; }
+void other_nullable(struct record *p,struct record *other,word n) { if(other){word *q=n&1 ? p->words:other->words;*q=n;} }
+void other_owned(struct record *p,struct tagged *other,word n) { word *q=n&1 ? p->words:other->words;*q=n; }
+void other_outside(struct record *p,struct record *other,word n) { other->words[4]=n;word *q=n&1 ? p->words:other->words;*q=n; }
 void outside(struct record *p,word n) { word *q=n&1 ? p->words:p->words+4;*q=n; }
 void negative(struct record *p,word n) { word *q=n&1 ? p->words:p->words-1;*q=n; }
 void unknown_index(struct record *p,word n) { word *q=n&1 ? p->words:p->words+n;*q=n; }
@@ -71,10 +82,13 @@ def main():
             a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('select_write','select_read_write','nested_write','phi_write','volatile_write','atomic_write','bounded_write','pointer_slots')
-    excluded=('null_arm','mixed_objects','outside','negative','unknown_index','escape','const_view',
-        'owned_view','crossed_pointer','nullable_root','cyclic')
+    accepted=('select_write','select_read_write','nested_write','phi_write','volatile_write','atomic_write','bounded_write','pointer_slots',
+        'mixed_objects','mixed_offsets','mixed_volatile','mixed_atomic','narrow_choices','crossed_pointer')
+    excluded=('null_arm','outside','negative','unknown_index','escape','const_view',
+        'owned_view','nullable_root','cyclic','other_escape','other_const','other_layout','other_nullable','other_owned','other_outside')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
+    for name in ('mixed_objects','mixed_offsets','mixed_volatile','mixed_atomic','narrow_choices'):
+        assert (functions[name],'arg:nonnull',1) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
     before=sections((a.out/'source.o').read_bytes())[1]
     for name in ('typed','twice'):
@@ -82,7 +96,7 @@ def main():
         assert all(data==after[section][1] for section,(header,data) in before.items() if header[2]&4)
     assert sections((a.out/'typed.o').read_bytes())[1]['.BTF'][1]==sections((a.out/'twice.o').read_bytes())[1]['.BTF'][1]
     observed={}
-    for name,fields in [('select_write',2),('select_read_write',2),('nested_write',2),('volatile_write',2),('pointer_slots',2)]:
+    for name,fields in [('select_write',2),('select_read_write',2),('nested_write',2),('volatile_write',2),('pointer_slots',2),('mixed_objects',2),('narrow_choices',2),('nullable_root',2)]:
         log=run(name,[a.driver.resolve(),'--input',a.out/'source.bc','--entry',name,
             '--memory-input','--observation-start','0','--out',a.out/(name+'.bc')])
         assert 'WRITER_OBSERVATIONS fields='+str(fields)+' ' in (a.out/(name+'.log')).read_text(),name
@@ -90,7 +104,9 @@ def main():
         run(name+'-unit',['llvm-extract-18','--func='+name,a.out/(name+'.bc'),'-o',a.out/(name+'-cloned.bc')])
         run(name+'-original',['llvm-extract-18','--func='+name,a.out/'source.bc','-o',a.out/(name+'-original.bc')])
         run(name+'-unchanged',['llvm-diff-18',a.out/(name+'-original.bc'),a.out/(name+'-cloned.bc')])
-    for name in ('null_arm','mixed_objects','outside','negative','unknown_index','escape','nullable_root','cyclic'):
+    # A private non-NULL diagnostic domain does not confer a product contract
+    # on nullable_root; its original guard and the exclusion above remain.
+    for name in ('null_arm','outside','negative','unknown_index','escape','cyclic'):
         run(name,[a.driver.resolve(),'--input',a.out/'source.bc','--entry',name,
             '--memory-input','--out',a.out/(name+'.bc')],success=False)
     summary=dict(contracts=len(accepted),exclusions=len(excluded),exact_observations=observed,

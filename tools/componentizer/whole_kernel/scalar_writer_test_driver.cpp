@@ -199,6 +199,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
       }
       if(isa<PHINode>(user) || isa<SelectInst>(user)) {
         auto join=writer_diagnostic::fixedAddresses(cast<Value>(user));
+        if(!join)join=writer_diagnostic::fixedAddresses(cast<Value>(user),&argument);
         if(!join)return std::nullopt;
         auto root=seen.find(join->root);
         if(root==seen.end() || root->second.size()!=1)return std::nullopt;
@@ -212,6 +213,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
       if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
         if(gep->getPointerOperand()!=value)return std::nullopt;
         auto addresses=writer_diagnostic::fixedAddresses(gep);
+        if(!addresses)addresses=writer_diagnostic::fixedAddresses(gep,&argument);
         auto root=addresses ? seen.find(addresses->root) : seen.end();
         if(!addresses || root==seen.end() || root->second.size()!=1)return std::nullopt;
         for(int64_t alternative:addresses->offsets) {
@@ -388,7 +390,7 @@ int main(int argc,char **argv) {
   DenseMap<unsigned,WriterView> views;
   unsigned outputs=0,writes=0;
   for(Argument &arg:original->args()) {
-    if(arg.getType()->isIntegerTy(32) || arg.getType()->isIntegerTy(64))continue;
+    if(arg.getType()->isIntegerTy() && arg.getType()->getIntegerBitWidth()<=64)continue;
     if(!arg.getType()->isPointerTy() || arg.getType()->getPointerAddressSpace())return 2;
     auto view=writerView(*viewRoot->getArg(arg.getArgNo()));if(!view) {errs()<<"unsupported writer view: "<<arg<<'\n';return 2;}
     auto *originalType=pointeeDescription(arg);

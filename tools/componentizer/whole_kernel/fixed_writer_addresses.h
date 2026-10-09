@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/Instructions.h"
 #include "../idioms/bounded_writer_offsets.h"
 #include <optional>
@@ -8,7 +9,8 @@
 namespace writer_diagnostic {
 // Enumerate fixed alternatives and bounded induction offsets for observations. This
 // describes the diagnostic's private input domain, not a production contract.
-// Cyclic, NULL, integer, loaded and mixed-object addresses remain unsupported.
+// Cyclic, NULL, integer and loaded addresses remain unsupported. Keep roots
+// separate when a diagnostic observes several independently owned objects.
 struct Addresses {llvm::Argument *root;llvm::SmallVector<int64_t,4> offsets;};
 // Compare linear source GEP expressions for diagnostic link identities.
 // The same index coefficients cancel; this is never a producer contract.
@@ -46,16 +48,18 @@ inline std::optional<int64_t> addressDelta(llvm::Value *source,llvm::Value *targ
   }
   return (from->offset-to->offset).getSExtValue();
 }
-inline std::optional<Addresses> fixedAddresses(llvm::Value *value) {
+inline std::optional<Addresses> fixedAddresses(llvm::Value *value,
+                                             llvm::Argument *wanted=nullptr) {
   using namespace llvm;
+  using Objects=DenseMap<Argument *,SmallVector<int64_t,4>>;
   SmallPtrSet<Value *,32> active;unsigned remaining=256;
-  auto visit=[&](auto &&self,Value *value)->std::optional<Addresses> {
+  auto visit=[&](auto &&self,Value *value)->std::optional<Objects> {
     if(!remaining || !value->getType()->isPointerTy() ||
         value->getType()->getPointerAddressSpace() || !active.insert(value).second)return {};
     --remaining;
     struct Pop {SmallPtrSet<Value *,32> &active;Value *value;
       ~Pop(){active.erase(value);} } pop{active,value};
-    if(auto *argument=dyn_cast<Argument>(value))return Addresses{argument,{0}};
+    if(auto *argument=dyn_cast<Argument>(value))return Objects{{argument,{0}}};
     if(auto *cast=dyn_cast<BitCastInst>(value))return self(self,cast->getOperand(0));
     if(auto *gep=dyn_cast<GetElementPtrInst>(value)) {
       auto base=self(self,gep->getPointerOperand());
@@ -64,7 +68,7 @@ inline std::optional<Addresses> fixedAddresses(llvm::Value *value) {
       if(!base || layout.getIndexSizeInBits(0)!=64)return {};
       MapVector<Value *,APInt> indices;
       if(!gep->collectOffset(layout,64,indices,displacement))return {};
-      for(auto &offset:base->offsets)
+      for(auto &[root,offsets]:*base)for(auto &offset:offsets)
         if(__builtin_add_overflow(offset,displacement.getSExtValue(),&offset))return {};
       for(auto &[index,scale]:indices) {
         if(!index->getType()->isIntegerTy() || index->getType()->getIntegerBitWidth()>64)return {};
@@ -72,19 +76,21 @@ inline std::optional<Addresses> fixedAddresses(llvm::Value *value) {
         if(range.isEmptySet() || range.isFullSet())return {};
         int64_t low=range.getSignedMin().getSExtValue(),high=range.getSignedMax().getSExtValue();
         if(low>high || __int128(high)-low>=256)return {};
-        SmallVector<int64_t,4> offsets;
-        for(int64_t step=low;;++step) {
-          int64_t delta;
-          if(__builtin_mul_overflow(step,scale.getSExtValue(),&delta))return {};
-          for(int64_t prior:base->offsets) {
-            int64_t next;
-            if(__builtin_add_overflow(prior,delta,&next))return {};
-            if(!is_contained(offsets,next))offsets.push_back(next);
-            if(offsets.size()>256)return {};
+        for(auto &[root,priorOffsets]:*base) {
+          SmallVector<int64_t,4> offsets;
+          for(int64_t step=low;;++step) {
+            int64_t delta;
+            if(__builtin_mul_overflow(step,scale.getSExtValue(),&delta))return {};
+            for(int64_t prior:priorOffsets) {
+              int64_t next;
+              if(__builtin_add_overflow(prior,delta,&next))return {};
+              if(!is_contained(offsets,next))offsets.push_back(next);
+              if(offsets.size()>256)return {};
+            }
+            if(step==high)break;
           }
-          if(step==high)break;
+          priorOffsets=std::move(offsets);
         }
-        base->offsets=std::move(offsets);
       }
       return base;
     }
@@ -93,18 +99,22 @@ inline std::optional<Addresses> fixedAddresses(llvm::Value *value) {
       alternatives={select->getTrueValue(),select->getFalseValue()};
     else if(auto *phi=dyn_cast<PHINode>(value))append_range(alternatives,phi->incoming_values());
     else return {};
-    std::optional<Addresses> result;
+    Objects result;
     for(auto *alternative:alternatives) {
       auto next=self(self,alternative);
-      if(!next || (result && result->root!=next->root))return {};
-      if(!result)result=next;
-      else for(auto offset:next->offsets) {
-        if(!is_contained(result->offsets,offset))result->offsets.push_back(offset);
-        if(result->offsets.size()>256)return {};
+      if(!next)return {};
+      for(auto &[root,offsets]:*next)for(auto offset:offsets) {
+        auto &joined=result[root];
+        if(!is_contained(joined,offset))joined.push_back(offset);
+        if(joined.size()>256)return {};
       }
     }
     return result;
   };
-  return visit(visit,value);
+  auto objects=visit(visit,value);
+  if(!objects || objects->empty() || (!wanted && objects->size()!=1))return {};
+  auto found=wanted ? objects->find(wanted) : objects->begin();
+  if(found==objects->end())return {};
+  return Addresses{found->first,std::move(found->second)};
 }
 } // namespace writer_diagnostic
