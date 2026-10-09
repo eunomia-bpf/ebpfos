@@ -73,5 +73,15 @@ inline void emitFaultLoadData(StringRef directory) {
     header+="#define "+name+"_SHA256 { "+cBytes(digest(semantics))+" }\n";
   }
   write(directory,"koperation_fault_load.generated.h",header);
+  auto hint=encode("prefetcht0 (%rdi)");
+  if (hint.size()!=1 || hint[0].opcode!="PREFETCHT0")
+    report_fatal_error("protected prefetch recipe must contain one PREFETCHT0");
+  std::string semantics="fault-prefetcht0-v1:single-PREFETCHT0;cache-hint;";
+  semantics+="no-architectural-memory-read-or-write;address-may-be-unmapped;";
+  semantics+="Linux-EX_TYPE_DEFAULT=1-resumes-at-next-instruction;source-registers-and-flags-preserved;u64=0";
+  write(directory,"koperation_fault_prefetch.generated.h",banner()+
+      "#define EBPFOS_FAULT_PREFETCHT0_NATIVE { "+cBytes(nativeBytes("prefetcht0 (%rdi)\nmovl $0,%eax"))+" }\n"+
+      "#define EBPFOS_FAULT_PREFETCHT0_FIXUP "+std::to_string(hint[0].bytes.size())+"\n"+
+      "#define EBPFOS_FAULT_PREFETCHT0_SHA256 { "+cBytes(digest(semantics))+" }\n");
 }
 } // namespace koperation_data

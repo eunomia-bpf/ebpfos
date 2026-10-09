@@ -13,13 +13,13 @@ delta or per-rule attribution is claimed.
 [Current core hub requirements](HUBS.md).
 
 All **120 real assembly rows** were attempted together:
-**30 lifted / 47 weak C-body
-alias obligations / 43 unavailable** in the latest lift-only run.
-Eleven user-access bodies have caller register ABIs and now reach STAC/context
-semantics. MOVZX lowering removes four decode failures; the fourth body lacks
-an observed caller ABI. No lifted body is gained or lost. Latest overlay,
-all rows and comparison: `results/p-movzx-20261009.tar.gz`
-(`assembly.bc`, `assembly-report.json`, `delta.json`).
+**31 lifted / 47 weak C-body alias obligations / 42 unavailable**.
+`csum_partial_copy_generic` is newly lifted; no lifted body is lost.
+It compiles through WK’s normal stages to 695 BPF instructions; its scoped
+stock load stops at incomplete pointer BTF before checking the body (V).
+Latest overlay, rows, delta and scoped verdict:
+`results/p-prefetch-20261009.tar.gz` (`assembly.bc`, `assembly-report.json`,
+`delta.json`, `checksum.json`).
 SC owns trampolines; WK owns whole-image compilation and admission.
 
 P’s duplicate `p-mc-configured-20261009T170515Z` was stopped before IR
@@ -30,6 +30,7 @@ Raw: `results/p-core-20261009.tar.gz`. No admission gain is claimed.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| MC PREFETCHT0 with Linux type 1 recovery at the decoded fallthrough: retain the hint, original exception entry and registers/flags; no architectural memory footprint | 0 measured; WK pending. `csum_partial_copy_generic` newly lifts and compiles; stock load rejects incomplete pointer BTF (V). All 120 rows: 31 lifted / 47 aliases / 42 unavailable; no losses | 16 file, 67 inline and 10 batch host tests; 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock admission; following null read and plain null hint reject. Actual exception occurrence/cache timing unmeasured. Raw: `results/p-prefetch-20261009.tar.gz`, `results/p-prefetch-kvm-20261009.tar.gz` |
 | MC MOVZX: separate byte/word source footprints from 16/32/64-bit destination writes; Linux type 3 recovery retains the incoming register | 0 measured; WK pending. Four user-access decode failures removed: three now need STAC/P7 context, one needs caller ABI evidence. All 120 rows unchanged: 30 lifted / 47 aliases / 43 unavailable; no losses | 15 file, 66 inline and 10 batch host tests; 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock admission; null and two undersized sources reject. Actual faults untested. Raw: `results/p-movzx-20261009.tar.gz`, `results/p-movzx-kvm-20261009.tar.gz` |
 | Expand LLVM operands before MC CALL discovery; constant encoding inputs bind no registers; retain proved stack identity across file-call branches | 0 measured; WK pending. Eleven user-access ABIs recovered: eight now need STAC/P7 context, three need MOVZX fault-load lowering. All 120 rows remain 30 lifted / 47 aliases / 43 unavailable; no losses | 10 batch and 65 inline host tests; previous compiler leaves the representative unavailable. 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Execution uses existing L1 image `d0c7ef3e857d`; canonical test-run returns ENOTSUPP (retained). Raw: `results/p-constant-calls-20261009.tar.gz`, `results/p-constant-calls-kvm-20261009.tar.gz` |
 | Decode shared Linux exception recovery from its sized executable ELF symbol; retain physical branch targets and separate CFG ranges | 0 measured; WK pending. Twelve get/put-user bodies now decode; register ABI binding remains open. All 120 rows: 30 lifted / 47 C aliases / 43 unavailable, no gains or losses | 14 file, 29 frame and 65 inline host tests; previous compiler rejects the representative. 1,024 separate native/eBPF KVM pairs, zero differences, stock admission on matching L1 image; MOV8/16/32/64, CF and ordinary branches into original recovery. Actual faults untested. Raw: `results/p-shared-fixups-kvm-20261009.tar.gz`, `results/p-shared-recovery-20261009.tar.gz` |
@@ -55,10 +56,14 @@ task-stack context. Pointer-valued exchanges retain their types and source
 alignment. SC owns trampolines and indirect calls. SHA-RORX/BLAKE AVX-512
 exceed the unchanged BPF stack limit. All-eBPF boot/BusyBox remains untested.
 
-MOVZX descriptors require kernel `b1bb393f4`; WK can select
-`--kernel-build .build/p-movzx-image-20261009` (BTF `vmlinux`, image
-`arch/x86/boot/bzImage`, SHA256 `0923e7400022`). This extends the existing L1
-load/store image; the verifier and its limits are unchanged.
+Protected PREFETCHT0 and prior MOVZX descriptors require kernel `c944c124a`;
+WK can select `--kernel-build .build/p-prefetch-image-20261009`
+(BTF `vmlinux`, image `arch/x86/boot/bzImage`, SHA256 `fa6c6b3db005`).
+One PREFETCHT0 descriptor selects the original typed proof for plain hints
+and the protected hint proof only for the decoded type 1 payload.
+The stock verifier and its limits are unchanged. WK’s latest completed
+`wk-20261009T181325Z` has no P-owned admission regression; its whole-image
+counts remain the [WK measurement](../wk-whole-kernel/STATUS.md).
 
 Raw compiler failures, named stock verdicts, sources and image identities:
 `results/p-mc-configured-20261009T055520Z.tar.gz`. MC-only audit: `results/p-fallback-audit-20261009.tar.gz`.

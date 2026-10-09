@@ -110,6 +110,25 @@ class AssemblyFiles(unittest.TestCase):
             self.work/'zx.S','-o',self.work/'fixture.o'],check=True,capture_output=True)
         self.assertIn('type/data 20',self.lift(ir,names,False)[0]['failure'])
 
+    def test_protected_prefetch_requires_same_fallthrough_and_exact_handler(self):
+        source=(HERE/'fixtures/asm_fault_prefetch.S').read_text()
+        ir='declare i64 @protected_hint(ptr,i64,i64)\n!ebpfos.koperation.bindings=!{!0}\n!0=!{!"prefetcht0",i32 101}\n'
+        for text,bindings,accepted in ((source,ir,True),
+                (source,ir.replace('i32 101','i32 0'),False),
+                (source.replace('.long 1\n','.long 3\n'),ir,False),
+                (source.replace('.long 2b-.','.long 1b-.'),ir,False),
+                (source.replace('prefetcht0','prefetchnta'),ir,False)):
+            (self.work/'hint.S').write_text(text)
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+                self.work/'hint.S','-o',self.work/'fixture.o'],check=True,capture_output=True)
+            rows=self.lift(bindings,['protected_hint'],accepted)
+            self.assertEqual(rows[0]['lifted'],accepted)
+            if accepted:
+                output=subprocess.check_output(['llvm-dis-18',self.work/'lifted.bc','-o','-'],text=True)
+                self.assertIn('!ebpfos.koperation.func',output)
+                self.assertNotIn('!ebpfos.koperation.memory',output)
+                self.assertNotIn('load ',output)
+
     def test_cfg_flags_loop_and_memory_against_native_instructions(self):
         records=self.lift('declare i64 @arith_branch(i64,i64)\ndeclare i64 @sum_loop(i64)\n'
                           'declare i64 @read_write(ptr,i64)\n',

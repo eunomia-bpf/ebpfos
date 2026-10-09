@@ -226,6 +226,9 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
         decoder.opcodes->getName(instruction->inst.getOpcode());
     bool repeatedMove=opcode=="MOVSB" && instruction->inst.getFlags()==decoder.repeatPrefix &&
         (record.data==3 || record.data==14);
+    bool protectedPrefetch=opcode=="PREFETCHT0" && !instruction->inst.getFlags() &&
+        record.data==1 && record.replacement.section==record.original.section &&
+        record.replacement.offset==record.original.offset+instruction->size;
     bool scalarStore=false,scalarLoad=false;
     for (unsigned width:{8U,16U,32U,64U}) {
       if (opcode=="MOV"+std::to_string(width)+"mr" &&
@@ -246,7 +249,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     // These handlers preserve registers and flags. All other faulting
     // opcodes and handler data retain their explicit requirements.
     if (instruction==instructions.end() || instruction->recovery ||
-        (!repeatedMove && !scalarStore && !scalarLoad))
+        (!repeatedMove && !scalarStore && !scalarLoad && !protectedPrefetch))
       return createStringError(inconvertibleErrorCode(),
           "exception recovery required at offset %llu: type/data %u, fixup section %s offset %llu",
           (unsigned long long)offset,record.data,
@@ -720,6 +723,21 @@ public:
           prefixes&=~decoder.operandSizePrefix;
         if (prefixes && (!(stringMove || stringStore) || prefixes!=decoder.repeatPrefix))
           return fail(Twine("instruction prefixes require semantics: ")+opcode);
+        if (item.recovery && opcode=="PREFETCHT0") {
+          if (item.exceptionData!=1 || i+1>=instructions.size() ||
+              *item.recovery!=instructions[i+1].offset)
+            return fail("PREFETCHT0 recovery must be its decoded fallthrough");
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),"prefetcht0");
+          if (!descriptor) return fail("protected PREFETCHT0 requires its image descriptor");
+          // Linux intentionally prefetches beyond mapped memory. This hint
+          // has no architectural load/store footprint; the original type-1
+          // exception entry resumes at the next instruction, preserving state.
+          Value *address=memoryAddress(inst,0,0,true);
+          if (!address) return fail(error);
+          koperation_data::emitKoperation(builder,descriptor,(uint64_t(descriptor)<<8)|1,
+              {builder.CreateIntToPtr(address,builder.getPtrTy())},64,true);
+          builder.CreateBr(blocks[*item.recovery]);break;
+        }
         if (item.recovery && !stringMove) {
           unsigned width=0;
           auto loadOpcode=faultLoadOpcode(opcode);

@@ -29,7 +29,7 @@ parser.add_argument('--bit-descriptor',action='store_true',help='LOCK BTS/BTR64 
 parser.add_argument('--exchange-descriptor',action='store_true',help='XCHG family: omit helper alignment facts and check rejection of actually misaligned words')
 parser.add_argument('--late-memory',action='store_true',help='retry MC memory rules after the normal optimizer')
 parser.add_argument('--following-alignment',action='store_true',help='exchange or narrow-bits family: use following source accesses for alignment/span facts')
-parser.add_argument('--family',choices=('fault-movzx','constant-calls','shared-fixups','local-bits','locked-addsub','locked-incdec','locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
+parser.add_argument('--family',choices=('fault-prefetch','fault-movzx','constant-calls','shared-fixups','local-bits','locked-addsub','locked-incdec','locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
 args=parser.parse_args()
 admission_btf=args.admission_kernel_build.resolve()/'vmlinux' if args.admission_kernel_build else args.canonical/'vmlinux.btf'
 admission_image=args.admission_kernel_build.resolve()/'arch/x86/boot/bzImage' if args.admission_kernel_build else args.canonical/'image.bzImage'
@@ -97,8 +97,24 @@ while true; do /bin/busybox sleep 60; done
     elif 'ASM_RC=0' not in text:raise RuntimeError(f'{mode} failed: {path}')
     return [line for line in (out/(mode+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
 
+def file_control(name,define,rejection_fragment):
+    command(name+'-driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',
+        '-D'+define,'-emit-llvm','-c',source,'-o',build/(name+'.bc')])
+    command(name+'-file-lift',['opt-18',*file_bindings,'-load-pass-plugin='+str(args.asm_file_plugin.resolve()),
+        '-passes='+file_pass+'ebpfos-asm-file-batch,verify',build/(name+'.bc'),'-o',build/(name+'-functions.bc')],
+        env=dict(__import__('os').environ,EBPFOS_ASM_FILES_CATALOG=str(build/'catalog.json'),
+            EBPFOS_TYPE_BTF=str(admission_btf),EBPFOS_ASM_FILES_FEATURES=str(args.canonical/'feature-bits.tsv'),
+            EBPFOS_ASM_FILES_IMAGE='none',EBPFOS_ASM_FILES_REPORT=str(out/(name+'-assembly-report.json'))))
+    command(name+'-lift',['opt-18',*fixture_options,*binding_plugins,'-load-pass-plugin='+str(args.plugin.resolve()),
+        '-passes='+binding_pass+'p-x86-lower,internalize,default<O2>,verify',
+        build/(name+'-functions.bc'),'-o',build/(name+'-lifted.bc')],
+        env=dict(__import__('os').environ,EBPFOS_TYPE_BTF=str(admission_btf)))
+    command(name+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/(name+'-lifted.bc'),'-o',build/(name+'.o')])
+    for suffix in ('.bc','-lifted.bc','.o'):shutil.copy2(build/(name+suffix),out/(name+suffix))
+    guest('admission-'+name,admission_image,build/(name+'.o'),expect_rejected=True,rejection_fragment=rejection_fragment)
+
 try:
-    source=HERE/('fault_movzx_driver.c' if args.family=='fault-movzx' else 'constant_call_driver.c' if args.family=='constant-calls' else 'shared_fixup_driver.c' if args.family=='shared-fixups' else 'local_bit_driver.c' if args.family=='local-bits' else 'addsub_driver.c' if args.family=='locked-addsub' else 'incdec_driver.c' if args.family=='locked-incdec' else 'locked_compare_driver.c' if args.family=='locked-compare' else 'xadd_driver.c' if args.family=='xadd' else 'following_paths_driver.c' if args.family=='following-paths' else 'pointer_cmp_driver.c' if args.family=='pointer-compare' else 'cmov_driver.c' if args.family=='conditional-moves' else 'merged_exchange_driver.c' if args.family=='merged-exchanges' else 'exchange_driver.c' if args.family=='memory-exchange' else 'late_arithmetic_driver.c' if args.family=='late-arithmetic' else 'private_bits_driver.c' if args.family=='private-bit-updates' else 'indexed_gs_driver.c' if args.family=='indexed-gs' else 'module_writes_driver.c' if args.family=='module-writes' else 'logical_driver.c' if args.family=='locked-logical' else 'narrow_bits_driver.c' if args.family=='narrow-bits' else 'move_choices_driver.c' if args.family=='memory-choices' else 'sha256_driver.c' if args.family=='sha256' else 'memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
+    source=HERE/('fault_prefetch_driver.c' if args.family=='fault-prefetch' else 'fault_movzx_driver.c' if args.family=='fault-movzx' else 'constant_call_driver.c' if args.family=='constant-calls' else 'shared_fixup_driver.c' if args.family=='shared-fixups' else 'local_bit_driver.c' if args.family=='local-bits' else 'addsub_driver.c' if args.family=='locked-addsub' else 'incdec_driver.c' if args.family=='locked-incdec' else 'locked_compare_driver.c' if args.family=='locked-compare' else 'xadd_driver.c' if args.family=='xadd' else 'following_paths_driver.c' if args.family=='following-paths' else 'pointer_cmp_driver.c' if args.family=='pointer-compare' else 'cmov_driver.c' if args.family=='conditional-moves' else 'merged_exchange_driver.c' if args.family=='merged-exchanges' else 'exchange_driver.c' if args.family=='memory-exchange' else 'late_arithmetic_driver.c' if args.family=='late-arithmetic' else 'private_bits_driver.c' if args.family=='private-bit-updates' else 'indexed_gs_driver.c' if args.family=='indexed-gs' else 'module_writes_driver.c' if args.family=='module-writes' else 'logical_driver.c' if args.family=='locked-logical' else 'narrow_bits_driver.c' if args.family=='narrow-bits' else 'move_choices_driver.c' if args.family=='memory-choices' else 'sha256_driver.c' if args.family=='sha256' else 'memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else ['-DLOCAL_ARITHMETIC_DRIVER'] if args.family=='local-arithmetic' else ['-DLOCAL_EXCHANGE_DRIVER'] if args.family=='local-exchanges' else []
     if args.bit_descriptor:
         if args.family!='locked-bits' or not args.kop_bindings_plugin:raise ValueError('--bit-descriptor requires locked-bits and matching instruction bindings')
@@ -116,12 +132,12 @@ try:
         defines+=['-DNARROW_FOLLOWING_DRIVER' if args.family=='narrow-bits' else '-DFOLLOWING_ALIGNMENT_DRIVER']
     command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',*defines,'-emit-llvm','-c',source,'-o',build/'driver.bc'])
     native_objects=[]
-    if args.family in ('fault-movzx','constant-calls','shared-fixups','sha256','avx2','indexed-frames','calls','machine-queries','fences','cache'):
+    if args.family in ('fault-prefetch','fault-movzx','constant-calls','shared-fixups','sha256','avx2','indexed-frames','calls','machine-queries','fences','cache'):
         if not args.asm_file_plugin:raise ValueError('--asm-file-plugin is required for '+args.family)
         if not args.kop_bindings_plugin:
             raise ValueError('--kop-bindings-plugin is required for '+args.family)
-        fixture='asm_fault_movzx.S' if args.family=='fault-movzx' else 'asm_constant_calls.S' if args.family=='constant-calls' else 'asm_shared_fixup.S' if args.family=='shared-fixups' else 'asm_sha256_state.S' if args.family=='sha256' else 'asm_avx2_state.S' if args.family=='avx2' else 'asm_indexed_frames.S' if args.family=='indexed-frames' else 'asm_cache.S' if args.family=='cache' else 'asm_calls.S' if args.family=='calls' else 'asm_fences.S' if args.family=='fences' else 'asm_queries.S'
-        names=('zx16_8','zx32_8','zx32_16','zx64_8','zx64_16') if args.family=='fault-movzx' else ('selected_leaf_1','selected_leaf_2') if args.family=='constant-calls' else tuple('shared_load'+str(bits) for bits in (8,16,32,64)) if args.family=='shared-fixups' else ('sha256_state',) if args.family=='sha256' else ('avx2_state','avx2_shuffle') if args.family=='avx2' else ('indexed_frame_state',) if args.family=='indexed-frames' else ('cache_state',) if args.family=='cache' else ('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer','scalar_tail64','scalar_tail32') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
+        fixture='asm_fault_prefetch.S' if args.family=='fault-prefetch' else 'asm_fault_movzx.S' if args.family=='fault-movzx' else 'asm_constant_calls.S' if args.family=='constant-calls' else 'asm_shared_fixup.S' if args.family=='shared-fixups' else 'asm_sha256_state.S' if args.family=='sha256' else 'asm_avx2_state.S' if args.family=='avx2' else 'asm_indexed_frames.S' if args.family=='indexed-frames' else 'asm_cache.S' if args.family=='cache' else 'asm_calls.S' if args.family=='calls' else 'asm_fences.S' if args.family=='fences' else 'asm_queries.S'
+        names=('protected_hint','plain_hint') if args.family=='fault-prefetch' else ('zx16_8','zx32_8','zx32_16','zx64_8','zx64_16') if args.family=='fault-movzx' else ('selected_leaf_1','selected_leaf_2') if args.family=='constant-calls' else tuple('shared_load'+str(bits) for bits in (8,16,32,64)) if args.family=='shared-fixups' else ('sha256_state',) if args.family=='sha256' else ('avx2_state','avx2_shuffle') if args.family=='avx2' else ('indexed_frame_state',) if args.family=='indexed-frames' else ('cache_state',) if args.family=='cache' else ('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer','scalar_tail64','scalar_tail32') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
         command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
             ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
         (build/'catalog.json').write_text(json.dumps(dict(functions=[dict(function=name,size=1,
@@ -156,7 +172,7 @@ try:
     binding_pass=('ebpfos-percpu-storage,' if args.family in ('memory-choices','indexed-gs') else '')+('ebpfos-koperation-bindings,' if args.kop_bindings_plugin else '')
     # These families are closed test programs. Their computational helpers
     # are checked in the driver's context, retaining all real call bodies.
-    fixture_pass='internalize,' if args.family in ('fault-movzx','constant-calls','shared-fixups','sha256','avx2','cache') else ''
+    fixture_pass='internalize,' if args.family in ('fault-prefetch','fault-movzx','constant-calls','shared-fixups','sha256','avx2','cache') else ''
     fixture_options=['-internalize-public-api-list=write_closure_driver,closure_answer,closure_license'] if fixture_pass else []
     if args.family=='sha256' and not args.subprogram_plugin:
         raise ValueError('--subprogram-plugin is required for outlined SHA arithmetic')
@@ -192,24 +208,13 @@ try:
     native=guest('native',args.canonical/'image.bzImage')
     bpf=guest('bpf',args.test_image)
     guest('admission',admission_image)
+    if args.family=='fault-prefetch':
+        file_control('read-control','PREFETCH_READ_CONTROL',"invalid mem access 'scalar'")
+        file_control('plain-null-control','PREFETCH_PLAIN_NULL_CONTROL','Possibly NULL pointer')
     if args.family=='fault-movzx':
         for memory in (0,1,2):
-            name='bounds'+str(memory)
-            command(name+'-driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',
-                '-DMOVZX_BOUNDS_BYTES='+str(memory),'-emit-llvm','-c',source,'-o',build/(name+'.bc')])
-            command(name+'-file-lift',['opt-18',*file_bindings,'-load-pass-plugin='+str(args.asm_file_plugin.resolve()),
-                '-passes='+file_pass+'ebpfos-asm-file-batch,verify',build/(name+'.bc'),'-o',build/(name+'-functions.bc')],
-                env=dict(__import__('os').environ,EBPFOS_ASM_FILES_CATALOG=str(build/'catalog.json'),
-                    EBPFOS_TYPE_BTF=str(admission_btf),EBPFOS_ASM_FILES_FEATURES=str(args.canonical/'feature-bits.tsv'),
-                    EBPFOS_ASM_FILES_IMAGE='none',EBPFOS_ASM_FILES_REPORT=str(out/(name+'-assembly-report.json'))))
-            command(name+'-lift',['opt-18',*fixture_options,*binding_plugins,'-load-pass-plugin='+str(args.plugin.resolve()),
-                '-passes='+binding_pass+'p-x86-lower,internalize,default<O2>,verify',
-                build/(name+'-functions.bc'),'-o',build/(name+'-lifted.bc')],
-                env=dict(__import__('os').environ,EBPFOS_TYPE_BTF=str(admission_btf)))
-            command(name+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/(name+'-lifted.bc'),'-o',build/(name+'.o')])
-            for suffix in ('.bc','-lifted.bc','.o'):shutil.copy2(build/(name+suffix),out/(name+suffix))
-            guest('admission-'+name,admission_image,build/(name+'.o'),expect_rejected=True,
-                rejection_fragment='outside of the allowed memory range' if memory else 'Possibly NULL pointer')
+            file_control('bounds'+str(memory),'MOVZX_BOUNDS_BYTES='+str(memory),
+                'outside of the allowed memory range' if memory else 'Possibly NULL pointer')
     if args.family=='local-bits' or args.bit_descriptor or args.xadd_descriptor or args.exchange_descriptor or args.family in ('locked-addsub','locked-incdec','locked-compare'):
         negative_family='LOCAL_BITS' if args.family=='local-bits' else 'LOCKED_BITS' if args.bit_descriptor else 'ADDSUB' if args.family=='locked-addsub' else 'INCDEC' if args.family=='locked-incdec' else 'XCHG' if args.exchange_descriptor else 'CMP' if args.family=='locked-compare' else 'XADD'
         for bits in ((64,) if args.bit_descriptor or args.family=='local-bits' else (32,64)):
@@ -242,7 +247,7 @@ try:
             assert low.to_bytes(8,'little')+high.to_bytes(8,'little')==original
     (out/'summary.json').write_text(json.dumps(dict(paired_cases=1024,differences=0,
         family=args.family,late_memory=args.late_memory,following_alignment=args.following_alignment,
-        instructions={'fault-movzx':['MOVZX16rm8','MOVZX32rm8','MOVZX32rm16','MOVZX64rm8','MOVZX64rm16'], 'constant-calls':['CALL64pcrel32','LEA64r','RET64'],'shared-fixups':['MOV'+str(bits)+'rm' for bits in (8,16,32,64)]+['JCC_4','STC','ADC64rr'], 'local-bits':[op+'64'+form for op in ('BTS','BTR') for form in ('mr','mi8')],'locked-addsub':[op+str(width)+form for op in ('ADD','SUB') for width in (32,64) for form in ('mr','mi8','mi' if width==32 else 'mi32')],'locked-incdec':[op+str(width)+'m' for op in ('INC','DEC') for width in (32,64)],'locked-compare':['CMPXCHG32rm','CMPXCHG64rm'],'xadd':['XADD32rm','XADD64rm'],'following-paths':['XCHG32rm','XCHG64rm'],'pointer-compare':['CMPXCHG64rm'],'conditional-moves':['CMOV'+str(bits)+form for bits in (16,32,64) for form in ('rr','rm')],'merged-exchanges':['XCHG32rm','XCHG64rm'],'memory-exchange':['XCHG32rm','XCHG64rm'],'late-arithmetic':[op+str(width)+form for op,form in (('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr')) for width in (32,64)],'private-bit-updates':[op+str(width)+'mr' for op in ('BTS','BTR','BTC') for width in (32,64)]+[op+str(width)+'mi8' for op in ('BTS','BTR') for width in (32,64)],'indexed-gs':['MOV32rm','MOV32mr','MOV64rm','MOV64mr'],'module-writes':['MOV32mr','MOV32mi','MOV64mr','MOV64mi32','ENDBR64','RET64'],'locked-logical':[op+str(width)+form for op in ('AND','OR','XOR') for width in (32,64) for form in ('mr','mi8', 'mi' if width==32 else 'mi32')],'narrow-bits':['OR8mi','OR8mr','AND8mi','AND8mr','XOR8mi','XOR8mr'],'memory-choices':['MOV64mr','MOV64mi32','MOV64rm'],'sha256':['SHA256MSG1rr','SHA256MSG2rr','SHA256RNDS2rr','VMOVDQUrm','VMOVDQUmr'],'avx2':['VPSHUFBYrr','VPALIGNRYrri','VPERM2I128rr','VPSHUFDYri','VPSLLDYri','VPSRLDYri','VPSLLQYri','VPSRLQYri','VPADDDYrr','VPADDDYrm','VPORYrr','VPXORYrr','RORX32ri','RORX64ri'],'indexed-frames':['MOV32mr','MOV64rm','MOV64mr','MOV64toPQIrr','PSLLDQri','MOVDQAmr','BSWAP32r','BSWAP64r'],'local-exchanges':['XADD32rm','XADD64rm','CMPXCHG32rm','CMPXCHG64rm'],'local-arithmetic':[op+str(width)+form for op,form in [('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr'),('ADD','mi8'),('SUB','mi8')] for width in (32,64)],'atomics':['CMPXCHG64rm','XADD64rm'],'arithmetic':[op+str(width)+'rr' for op in ('ADD','SUB') for width in (8,16,32,64)]+['MOV64rr'],
+        instructions={'fault-prefetch':['PREFETCHT0','CMOV64rr','ADC64rr'], 'fault-movzx':['MOVZX16rm8','MOVZX32rm8','MOVZX32rm16','MOVZX64rm8','MOVZX64rm16'], 'constant-calls':['CALL64pcrel32','LEA64r','RET64'],'shared-fixups':['MOV'+str(bits)+'rm' for bits in (8,16,32,64)]+['JCC_4','STC','ADC64rr'], 'local-bits':[op+'64'+form for op in ('BTS','BTR') for form in ('mr','mi8')],'locked-addsub':[op+str(width)+form for op in ('ADD','SUB') for width in (32,64) for form in ('mr','mi8','mi' if width==32 else 'mi32')],'locked-incdec':[op+str(width)+'m' for op in ('INC','DEC') for width in (32,64)],'locked-compare':['CMPXCHG32rm','CMPXCHG64rm'],'xadd':['XADD32rm','XADD64rm'],'following-paths':['XCHG32rm','XCHG64rm'],'pointer-compare':['CMPXCHG64rm'],'conditional-moves':['CMOV'+str(bits)+form for bits in (16,32,64) for form in ('rr','rm')],'merged-exchanges':['XCHG32rm','XCHG64rm'],'memory-exchange':['XCHG32rm','XCHG64rm'],'late-arithmetic':[op+str(width)+form for op,form in (('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr')) for width in (32,64)],'private-bit-updates':[op+str(width)+'mr' for op in ('BTS','BTR','BTC') for width in (32,64)]+[op+str(width)+'mi8' for op in ('BTS','BTR') for width in (32,64)],'indexed-gs':['MOV32rm','MOV32mr','MOV64rm','MOV64mr'],'module-writes':['MOV32mr','MOV32mi','MOV64mr','MOV64mi32','ENDBR64','RET64'],'locked-logical':[op+str(width)+form for op in ('AND','OR','XOR') for width in (32,64) for form in ('mr','mi8', 'mi' if width==32 else 'mi32')],'narrow-bits':['OR8mi','OR8mr','AND8mi','AND8mr','XOR8mi','XOR8mr'],'memory-choices':['MOV64mr','MOV64mi32','MOV64rm'],'sha256':['SHA256MSG1rr','SHA256MSG2rr','SHA256RNDS2rr','VMOVDQUrm','VMOVDQUmr'],'avx2':['VPSHUFBYrr','VPALIGNRYrri','VPERM2I128rr','VPSHUFDYri','VPSLLDYri','VPSRLDYri','VPSLLQYri','VPSRLQYri','VPADDDYrr','VPADDDYrm','VPORYrr','VPXORYrr','RORX32ri','RORX64ri'],'indexed-frames':['MOV32mr','MOV64rm','MOV64mr','MOV64toPQIrr','PSLLDQri','MOVDQAmr','BSWAP32r','BSWAP64r'],'local-exchanges':['XADD32rm','XADD64rm','CMPXCHG32rm','CMPXCHG64rm'],'local-arithmetic':[op+str(width)+form for op,form in [('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr'),('ADD','mi8'),('SUB','mi8')] for width in (32,64)],'atomics':['CMPXCHG64rm','XADD64rm'],'arithmetic':[op+str(width)+'rr' for op in ('ADD','SUB') for width in (8,16,32,64)]+['MOV64rr'],
             'bit-tests':['BT32rr','BT64rr','BTS32rr','BTS64rr','BTR32rr','BTR64rr','BTC32rr','BTC64rr'],
             'locked-bits':['BTS32mr','BTS64mr','BTR32mr','BTR64mr','BTC32mr','BTC64mr','BTS32mi8','BTS64mi8'],
             'carry':[operation+str(width)+form for operation in ('ADD','SUB','ADC','SBB') for width in (8,16,32,64) for form in ('rm',)] + ['CLC','STC','CMC','ADC8ri','SBB8ri'] + [operation+str(width)+'ri8' for operation in ('ADC','SBB') for width in (16,32,64)],
@@ -257,6 +262,12 @@ try:
             'calls':['JMP_4','CALL64pcrel32','PUSH64r','POP64r','INC64m','DEC64m','MOV64rm']}[args.family],
         canonical_stock_load=not bool(args.admission_kernel_build),stock_load=True,
         admission_btf=str(admission_btf),admission_image=str(admission_image)),indent=2)+'\n')
+    if args.family=='fault-prefetch':
+        if any(line.split()[3:5]!=['0','0'] for line in native+bpf):
+            raise RuntimeError('protected hint changed register/flags or memory')
+        summary=json.loads((out/'summary.json').read_text())
+        summary['observables']='protected PREFETCHT0, valid and intentionally out-of-object/null/low unmapped addresses, CF/ZF/OF through CMOV/ADC, unchanged buffer; actual exception occurrence and cache timing unmeasured'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='fault-movzx':
         if any(line.split()[3:5]!=['0','0'] for line in native+bpf):
             raise RuntimeError('MOVZX register or read-only memory invariant failed')

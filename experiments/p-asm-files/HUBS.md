@@ -7,6 +7,7 @@ Blocking counts overlap (WK's completed ranking); they are not gains.
 
 | Rule or remaining requirement | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| MC PREFETCHT0, Linux type 1 fallthrough recovery (`csum_partial_copy_generic`) | 0 measured; newly lifts and compiles (695 BPF instructions). Scoped stock load rejects incomplete pointer BTF before body verification (V); WK pending | 1,024 separate native/eBPF KVM pairs, zero differences; following null read and plain null hint reject. Exception occurrence/cache timing unmeasured. Raw: `results/p-prefetch-20261009.tar.gz`, `results/p-prefetch-kvm-20261009.tar.gz` |
 | MC MOVNTI32/64 + SFENCE (`copy_to_nontemporal`) | 0 measured; newly lifted and compiled. Stock load stops before body checking at incomplete pointer BTF (V); WK pending | 1,024 separate native/eBPF KVM pairs, zero differences; undersized/null destination rejection. Actual faults/concurrent ordering untested. Raw: `results/p-stream-20261009.tar.gz` |
 | MC MOV8/16/32/64mr, Linux exception types 1/3: exact destination footprints and recovery CFG (`copy_to_kernel_nofault`) | 0 in the scoped check; all four stores lift, remaining GS load needs U; WK pending | 1,024 separate native/eBPF KVM pairs, zero differences; three undersized destinations and null rejected. Fault recovery untested. Raw: `results/p-stores-20261009.tar.gz` |
 | MC MOV64rm, Linux exception type 20: typed eight-byte source, original zero-padding handler (`sized_strscpy`, 8,938 blocked) | 0 in the quick check; compiles, then rejects `R2 pointer arithmetic on mem_or_null prohibited` (V) | 65 host controls; 1,024 separate native/eBPF KVM pairs, zero differences; stock seven-byte-map and null-source rejection |
@@ -21,8 +22,8 @@ Unknown kernel addresses, actual recovery, readonly sources and P7 context
 remain open. The native null-address SMAP failure is retained; the typed
 proof rejects that address. No probe-read substitution is used.
 
-All 120 file rows now have 30 lifted, 47 C-body alias obligations and 43
-unavailable; only `copy_to_nontemporal` is newly lifted, with no losses.
+All 120 file rows now have 31 lifted, 47 C-body alias obligations and 42
+unavailable; `csum_partial_copy_generic` is newly lifted, with no losses.
 Full-image admission is pending; no closure gain is claimed.
 Raw compiler replay, KVM logs and prior failures:
 `results/p-fault-loads-20261009.tar.gz`.
@@ -43,3 +44,6 @@ This image includes the separate native family oracle, enabled only by the
 `fault_store_native` test-boot parameter; normal admission boots leave it idle.
 The canonical image lacks these descriptors. GS semantics remain U’s; observed fault outputs with
 no incoming binding remain open rather than choosing a register value.
+
+The protected PREFETCHT0 proof additionally requires `c944c124a`; WK’s
+matching image selection is in [BATCH.md](BATCH.md).

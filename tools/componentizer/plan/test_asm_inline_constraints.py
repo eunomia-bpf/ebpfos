@@ -13,6 +13,24 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_protected_prefetch_keeps_cmp_carry_and_checks_section_recovery(self):
+        body=r'''define i64 @hint(ptr %address,i64 %a,i64 %b) {
+%v=call i64 asm sideeffect "cmpq $2,$0;1:prefetcht0 ($1);2:adcq $2,$0\0A.pushsection __ex_table, \22a\22\0A.balign 4\0A.long 1b-.\0A.long 2b-.\0A.long 1\0A.popsection", "=r,r,r,0,~{flags},~{memory}"(ptr %address,i64 %b,i64 %a)
+ret i64 %v
+}
+!ebpfos.koperation.bindings=!{!0}
+!0=!{!"prefetcht0",i32 101}
+'''
+        lifted,_=self.lower(body)
+        self.assertNotIn('__ex_table',lifted)
+        self.assertIn('!ebpfos.koperation.func',lifted)
+        self.assertNotIn('!ebpfos.koperation.memory',lifted)
+        for control in (body.replace('i32 101','i32 0'),
+                body.replace('.long 1\\0A','.long 3\\0A'),
+                body.replace('.long 2b-.','.long 1b-.')):
+            kept,_=self.lower(control)
+            self.assertIn('__ex_table',kept)
+
     def test_fault_movzx_binds_exact_opcode_and_recovery_register(self):
         for dest,memory in ((16,8),(32,8),(32,16),(64,8),(64,16)):
             opcode='movz'+('b' if memory==8 else 'w')+{16:'w',32:'l',64:'q'}[dest]
