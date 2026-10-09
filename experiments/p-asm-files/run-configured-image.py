@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 import gzip
 import hashlib
 import importlib
+import io
 import json
 from pathlib import Path
 import shutil
@@ -21,13 +22,106 @@ ROOT = Path(__file__).resolve().parents[2]
 CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
 
 
+def finish(args, wk, build, run, original, inventory, rows):
+    prepared = build/'prepared/linked.bc'
+    wk.assemble_all(build, run, prepared, inventory, rows, min(args.jobs, args.load_jobs))
+    with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
+    wk.configure_image(args, identity)
+    # An interrupted guest may have finished sending its results. Recover only
+    # complete, checksum-valid streams with their real verifier/libbpf records.
+    recovered = set()
+    serials = sorted((run/'kvm').glob('*.serial.gz'))
+    serials.extend(sorted(p for saved in run.glob('interrupted-kvm-*')
+                          for p in saved.glob('*.serial.gz')))
+    for folder in build.glob('guest-*'):
+        if (folder/'serial.log').exists():
+            saved = run/'kvm'/(folder.name+'-interrupted.serial.gz')
+            wk.packed(saved, (folder/'serial.log').read_bytes())
+            serials.append(saved)
+        shutil.rmtree(folder)
+    for serial in serials:
+        try:
+            with gzip.open(serial, 'rt') as stream: text = stream.read()
+            if 'WK_COMPLETE' not in text or 'WK_RESULTS_END' not in text: continue
+            data = wk.decode_results(text)
+            with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
+                contents = {m.name.removeprefix('./'): archive.extractfile(m).read()
+                            for m in archive if m.isfile()}
+            indices = {int(n.removesuffix('.json')) for n in contents if n.endswith('.json')}
+            if any(f'{i}.{kind}' not in contents for i in indices
+                   for kind in ['verifier', 'libbpf']): continue
+        except (OSError, EOFError, ValueError, tarfile.TarError): continue
+        for index in indices-recovered:
+            wk.apply_verdict(rows[index], json.loads(contents[f'{index}.json']),
+                contents[f'{index}.verifier'].decode(errors='replace'),
+                contents[f'{index}.libbpf'].decode(errors='replace'))
+        recovered.update(indices)
+    if (run/'kvm').exists():
+        # Keep prior streams intact when verify_all numbers new batches from 0.
+        saved = run/('interrupted-kvm-'+datetime.now(timezone.utc).strftime('%H%M%S%f'))
+        (run/'kvm').rename(saved)
+    indices = [i for i, row in rows.items() if row['verification'] == 'ready' and i not in recovered]
+    print(f'compiled {sum(r["compiled"] for r in rows.values())}; '
+          f'recovered {len(recovered)} stock records; remaining loads {len(indices)}', flush=True)
+    wk.verify_all(build, run, indices, rows, args.jobs, args.batch_size)
+    originals = {r['function'] for r in original}
+    final = [r for r in rows.values() if r['function'] in originals]
+    auxiliary = [r for r in rows.values() if r['function'] not in originals]
+    report = importlib.import_module('report')
+    retention = importlib.import_module('retention')
+    report.ROOT = ROOT; report.HERE = run
+    # This baseline owns its report and retention, never WK's shared outputs.
+    retention.prune = lambda _: []
+    summary = report.publish(run, final, inventory, 0, auxiliary)
+    for name in ['objects', 'units', 'load-objects']: shutil.rmtree(run/name, ignore_errors=True)
+    for name in ['compile', 'rows', 'link']: retention.bundle_raw(run/name)
+    shutil.rmtree(build)
+    with tarfile.open(run.with_suffix('.tar.gz'), 'w:gz') as archive:
+        archive.add(run, arcname=run.name)
+    shutil.rmtree(run)
+    print(json.dumps({k: summary[k] for k in ['compiled', 'admitted', 'closure_complete', 'auxiliary']}), flush=True)
+    print(f'complete {run.with_suffix(".tar.gz")}', flush=True)
+    subprocess.run(['python3', ROOT/'experiments/p-asm-files/publish-configured-image.py',
+                    '--archive', run.with_suffix('.tar.gz')], check=True)
+
+
+def resume(args):
+    run = args.resume.resolve()
+    build = ROOT/'.build/p-mc-configured'/run.name.removeprefix('p-mc-configured-')
+    sys.path.insert(0, str(build/'source/experiments/wk-whole-kernel'))
+    wk = importlib.import_module('run')
+    wk.ROOT = ROOT; wk.TOOLS = build/'source/tools/componentizer'
+    with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
+    wk.configure_image(args, identity)
+    from pipeline import recorded_stages
+    wk.FROZEN_STAGES = recorded_stages(run, identity)
+    original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
+    with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
+        inventory = list(csv.DictReader(stream, delimiter='\t'))
+    rows = {}
+    for record in inventory:
+        with gzip.open(run/'rows'/(record['id']+'.json.gz'), 'rt') as stream:
+            row = json.load(stream)
+        row.update(admitted=False, verification='pending')
+        rows[int(record['id'])] = row
+    reused = sum(wk.recover_preparation(run, row) for row in rows.values() if row['compiled'])
+    print(f'resume {run}; {len(rows)} completed compiler rows; '
+          f'{reused} completed load preparations', flush=True)
+    finish(args, wk, build, run, original, inventory, rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--kernel-build', type=Path, required=True)
+    parser.add_argument('--kernel-build', type=Path)
+    parser.add_argument('--resume', type=Path, help='resume completed compilation using its frozen compiler and saved load preparations')
     parser.add_argument('--jobs', type=int, default=8)
     parser.add_argument('--load-jobs', type=int, default=4)
     parser.add_argument('--batch-size', type=int, default=128)
     args = parser.parse_args()
+    if min(args.jobs, args.load_jobs, args.batch_size) < 1:
+        parser.error('jobs, load jobs and batch size must be positive')
+    if args.resume: return resume(args)
+    if args.kernel_build is None: parser.error('--kernel-build is required for a fresh run')
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     run = ROOT/'results'/('p-mc-configured-'+stamp)
     build = ROOT/'.build/p-mc-configured'/stamp
@@ -117,32 +211,7 @@ def main():
             env=dict(wk.environment(), P_X86_INLINE_MC_REPORT=str(run/'inline-mc.json')),
             timeout=1800, image_parse=True)
     rows = wk.compile_all(build, run, prepared, inventory, args.jobs, 0)
-    wk.assemble_all(build, run, prepared, inventory, rows, min(args.jobs, args.load_jobs))
-    indices = [i for i, row in rows.items() if row['verification'] == 'ready']
-    print(f'compiled {sum(r["compiled"] for r in rows.values())}; stock-load candidates {len(indices)}', flush=True)
-    with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
-    wk.configure_image(args, identity)
-    wk.verify_all(build, run, indices, rows, args.jobs, args.batch_size)
-    originals = {r['function'] for r in original}
-    final = [r for r in rows.values() if r['function'] in originals]
-    auxiliary = [r for r in rows.values() if r['function'] not in originals]
-    report = importlib.import_module('report')
-    retention = importlib.import_module('retention')
-    report.ROOT = ROOT; report.HERE = run
-    # This process publishes a separate baseline, never WK's shared STATUS or
-    # retention policy. Only this runner's completed artifacts are discarded.
-    retention.prune = lambda _: []
-    summary = report.publish(run, final, inventory, 0, auxiliary)
-    for name in ['objects', 'units', 'load-objects']: shutil.rmtree(run/name, ignore_errors=True)
-    for name in ['compile', 'rows', 'link']: retention.bundle_raw(run/name)
-    shutil.rmtree(build)
-    with tarfile.open(run.with_suffix('.tar.gz'), 'w:gz') as archive:
-        archive.add(run, arcname=run.name)
-    shutil.rmtree(run)
-    print(json.dumps({k: summary[k] for k in ['compiled', 'admitted', 'closure_complete', 'auxiliary']}), flush=True)
-    print(f'complete {run.with_suffix(".tar.gz")}', flush=True)
-    subprocess.run(['python3', ROOT/'experiments/p-asm-files/publish-configured-image.py',
-                    '--archive', run.with_suffix('.tar.gz')], check=True)
+    finish(args, wk, build, run, original, inventory, rows)
 
 
 if __name__ == '__main__': main()
