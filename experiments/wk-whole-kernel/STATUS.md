@@ -37,4 +37,4 @@ Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
 
 Audit: 13,711 complete KVM loads; four missing records retried. Raw named verdicts, first failures, closure and rankings match (`whole-run-audit.json.gz`). Gains/losses: compiled 18/31, own-body 80/4, closure 77/0. Lost admissions remain unchecked: two unavailable dependencies, two entry complexity failures. No new rejection of a previously admitted body. No per-rule attribution; owner differential tests required.
 
-Active `wk-20261009T121314Z`: compiler-only **13799/20,965**, **227 gained/0 lost** (223 assembly, three argument ABI, one stack limit). Load preparation running; stock admission/closure pending. Evidence: `compiler-function-delta.json.gz`, `compilation-coverage-audit.json.gz`.
+Active `wk-20261009T121314Z`: compiler-only **13799/20,965**, **227 gained/0 lost** (223 assembly, three argument ABI, one stack limit). Stock KVM: **1510** named original bodies admitted across 45 batches (partial); full admission/closure delta pending. Evidence: `partial-admission-evidence.json.gz`.
