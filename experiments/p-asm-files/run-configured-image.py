@@ -76,6 +76,7 @@ def finish(args, wk, build, run, original, inventory, rows):
     indices = [i for i, row in rows.items() if row['verification'] == 'ready' and i not in recovered]
     print(f'compiled {sum(r["compiled"] for r in rows.values())}; '
           f'recovered {len(recovered)} stock records; remaining loads {len(indices)}', flush=True)
+    wk.configure_image(args, identity)
     wk.verify_all(build, run, indices, rows, args.jobs, args.batch_size)
     originals = {r['function'] for r in original}
     final = [r for r in rows.values() if r['function'] in originals]
