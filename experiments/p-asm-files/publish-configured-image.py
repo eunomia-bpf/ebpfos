@@ -72,6 +72,7 @@ alias obligations / {assembly['unavailable']} unavailable**. SC owns trampolines
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Require proved source alignment for LOCK XADD32/64; preserve volatility and requested memory clobbers; keep unlocked XADD as one local effect | Safety repair, no admission gain claimed. Matched replay retains 352 more XADD32 sites: 172 functions re-enter assembly (11 core; six previously admitted); seven leave. WK admission delta pending | 50 host controls; old compiler invents alignment and drops clobbers; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-xadd-proof-20261009.tar.gz`, `results/p-xadd-proof-kvm-20261009.tar.gz` |
 | Bind LOCK byte AND/OR/XOR without requiring a compiler memory clobber; retain clobbers when present and the existing containing-word proof | WK pending; matched image replay retains 76 fewer AND8 sites. 13 functions leave assembly, two core (`__pte_alloc`, `__unmap_pmd_range`); none re-enter | 49 host controls; previous compiler fails codegen; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-byte-clobber-20261009.tar.gz`, `results/p-byte-clobber-kvm-20261009.tar.gz` |
 | Prove alignment from a matching later access on every finite continuation; stop at exits, possible non-return, unwinding and unchecked cycles | WK pending; matched image replay lowers five sites. Two functions leave assembly (`do_call_rcu_ttrace`, `insert_page_into_pte_locked`), neither in the recorded core set; none re-enter | 48 host controls; previous compiler fails codegen; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-following-paths-20261009.tar.gz`, `results/p-following-paths-kvm-20261009.tar.gz` |
 | Additional RMW condition-code outputs (trial removed) | Zero additional image sites or functions; no admission gain claimed | 48 host controls; 1,024 native/eBPF KVM pairs, zero differences, canonical stock admission. Raw: `results/p-rmw-conditions-20261009.tar.gz`, `results/p-rmw-conditions-kvm-20261009.tar.gz` |
@@ -80,7 +81,9 @@ alias obligations / {assembly['unavailable']} unavailable**. SC owns trampolines
 | Decode CMOV16/32/64 register and memory operands; select from the existing flags, preserve aliases and read memory unconditionally | WK pending; matched whole-image replay removes 211 CMOV64 sites in 171 functions, including core `strncpy_from_user`; zero functions leave or re-enter assembly | 46 host controls; 1,024 separate native/eBPF KVM pairs, zero differences; all 16 conditions and register widths, canonical stock admission. Raw: `results/p-cmov-20261009.tar.gz`, `results/p-cmov-kvm-20261009.tar.gz` |
 
 Core requirements: exception recovery, GS CPU-storage identity and P7/P8
-task-stack context. SC owns static-call trampolines and indirect calls.
+task-stack context. Unproved LOCK XADD32 needs an alignment proof or its
+single-opcode KOperation (352 retained sites); six previously admitted names
+are recorded in the replay archive. SC owns static-call trampolines and indirect calls.
 SHA-RORX/BLAKE AVX-512 exceed the unchanged BPF stack limit.
 All-eBPF boot/BusyBox remains untested.
 

@@ -1050,7 +1050,9 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
 
 static bool liftXadd(CallBase *call, InlineAsm *assembly,
                      std::string *liftedOpcode = nullptr) {
-  if (!isa<CallInst>(call) || !call->getType()->isIntegerTy()) return false;
+  if (!isa<CallInst>(call) || !call->getType()->isIntegerTy() ||
+      call->getNumOperandBundles() || assembly->canThrow() ||
+      assembly->getDialect() != InlineAsm::AD_ATT) return false;
   unsigned bits = call->getType()->getIntegerBitWidth();
   if (bits != 32 && bits != 64) return false;
   StringRef scratch = bits == 16 ? "R12W" : bits == 32 ? "R12D" : "R12";
@@ -1059,6 +1061,7 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
   std::vector<BoundOperand> operands;
   Value *memory = nullptr, *duplicate = nullptr, *delta = nullptr;
   unsigned argument = 0, outputs = 0;
+  bool memoryClobber = false;
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
@@ -1068,6 +1071,7 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
            constraint.Codes.front() != "{fpsr}" &&
            constraint.Codes.front() != "{flags}"))
         return false;
+      memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
     }
     if (constraint.isMultipleAlternative || constraint.Codes.size() != 1)
@@ -1144,10 +1148,13 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     return false;
   bool gs = instruction.getOperand(6).getReg() != 0;
   bool local = !instruction.getFlags();
-  if (gs && (StringRef(registerInfo->getName(
-          instruction.getOperand(6).getReg())) != "GS" ||
-      (!local && sourceMemoryAlignment(memory, call, bits / 8).value()
-          < bits / 8)))
+  if (gs && StringRef(registerInfo->getName(
+          instruction.getOperand(6).getReg())) != "GS")
+    return false;
+  // Native XADD permits unaligned words. The ordinary BPF atomic form
+  // needs an actual source alignment fact; MC's operand width is not one.
+  if (!local && (memory->getType()->getPointerAddressSpace() ||
+      sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8))
     return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
@@ -1161,6 +1168,12 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
         local ? x86_effects::CpuAccess::Read : x86_effects::CpuAccess::LockedRmw);
     if (!memory) return false;
   }
+  auto barrier = [&] {
+    if (memoryClobber)
+      builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(), false),
+                                       "", "~{memory}", true));
+  };
+  barrier();
   Value *old;
   if (local) {
     old = x86_effects::emitLocalAdd(builder, memory, delta);
@@ -1169,8 +1182,9 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     old = builder.CreateAtomicRMW(
         AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),
         AtomicOrdering::SequentiallyConsistent);
-    if (gs) cast<AtomicRMWInst>(old)->setVolatile(true);
+    cast<AtomicRMWInst>(old)->setVolatile(gs || assembly->hasSideEffects());
   }
+  barrier();
   call->replaceAllUsesWith(old);
   call->eraseFromParent();
   return true;

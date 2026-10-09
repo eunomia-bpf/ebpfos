@@ -13,6 +13,41 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_xadd_preserves_source_alignment_volatility_and_clobbers(self):
+        for bits,suffix in ((32,'l'),(64,'q')):
+            assembly=f'%old=call i{bits} asm sideeffect "lock; xadd{suffix} $0,$1", "=r,=*m,0,*m,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %p,i{bits} %delta,ptr elementtype(i{bits}) %p)'
+            body=f'define i{bits} @exchange(ptr align {bits//8} %p,i{bits} %delta) {{\n{assembly}\nret i{bits} %old\n}}'
+            lifted,_=self.lower(body)
+            self.assertNotIn('xadd'+suffix,lifted)
+            self.assertIn('atomicrmw volatile add',lifted)
+            self.assertIn(f'seq_cst, align {bits//8}',lifted)
+            self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+            precise,_=self.lower(body.replace('~{memory},',''))
+            self.assertIn('atomicrmw volatile add',precise)
+            self.assertNotIn('asm sideeffect "", "~{memory}"',precise)
+            ordinary,_=self.lower(body.replace('asm sideeffect','asm'))
+            self.assertIn('atomicrmw add',ordinary)
+            self.assertNotIn('atomicrmw volatile',ordinary)
+            proved=body.replace(f'ptr align {bits//8} %p','ptr %p').replace('%old=call',f'%before=load volatile i{bits},ptr %p,align {bits//8}\n%old=call')
+            lifted,_=self.lower(proved)
+            self.assertNotIn('xadd'+suffix,lifted)
+            self.assertNotIn(f'ptr align {bits//8} %p',lifted)
+            for control in (body.replace(f'align {bits//8}','align 1'),
+                            proved.replace(f'align {bits//8}','align 1'),
+                            proved.replace(f'%before=load volatile i{bits},ptr %p,align {bits//8}\n',''),
+                            body.replace('ptr align','ptr addrspace(1) align').replace('ptr elementtype','ptr addrspace(1) elementtype'),
+                            body.replace('asm sideeffect','asm sideeffect unwind')):
+                retained,_=self.lower(control)
+                self.assertIn('xadd'+suffix,retained)
+                self.assertNotIn('atomicrmw',retained)
+            bindings=f'!ebpfos.koperation.bindings = !{{!0}}\n!0 = !{{!"local_add{bits}",i32 101}}\n'
+            local=body.replace('lock; ','').replace(f'align {bits//8}','align 1')+bindings
+            lifted,_=self.lower(local)
+            self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+            self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+            self.assertNotIn('atomicrmw',lifted)
+            self.assertNotIn(f'ptr align {bits//8} %p',lifted)
+
     def test_alignment_requires_a_finite_following_access_on_every_path(self):
         assembly='%old=call i64 asm sideeffect "xchgq $0,$1", "=r,=*m,0,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,i64 %value,ptr elementtype(i64) %p)'
         body='define i64 @exchange(ptr %p,ptr %other,i64 %value,i1 %condition) {\nentry: '+assembly+"""
