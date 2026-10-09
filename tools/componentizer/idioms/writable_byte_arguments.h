@@ -3,6 +3,7 @@
 #include "writable_scalar_arguments.h"
 #include "source_pointer_storage.h"
 #include "bounded_writer_offsets.h"
+#include "same_object_pointer_differences.h"
 #include "llvm/IR/Operator.h"
 
 namespace ebpfos {
@@ -86,6 +87,19 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
       if(auto *cast=dyn_cast<BitCastInst>(user)) {
         if(!cast->getType()->isPointerTy() || cast->getType()->getPointerAddressSpace())return 0;
         pending.push_back({cast,offset});continue;
+      }
+      if(isa<PHINode>(user) || isa<SelectInst>(user)) {
+        auto next=joinedWriterOffsets(cast<Value>(user),argument,layout);
+        if(!next)return 0;
+        pending.push_back({cast<Value>(user),*next});continue;
+      }
+      if(auto *integer=dyn_cast<PtrToIntInst>(user)) {
+        for(User *observer:integer->users()) {
+          if(isa<DbgVariableIntrinsic>(observer))continue;
+          auto *difference=dyn_cast<BinaryOperator>(observer);
+          if(!difference || !sameObjectPointerDifference(*difference))return 0;
+        }
+        continue;
       }
       if(auto *memory=dyn_cast<MemIntrinsic>(user)) {
         auto *length=dyn_cast<ConstantInt>(memory->getLength());

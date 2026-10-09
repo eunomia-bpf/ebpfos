@@ -828,6 +828,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     // Finish retained parameter nodes before annotating ordinary BPF calls.
     // Otherwise a second pass sees parameters absent on the first pass.
     debug.finalize();
+    unsigned pointerDifferences=ebpfos::lowerSameObjectPointerDifferences(module);
+    changed |= pointerDifferences!=0;
     // Infer the required incoming record extents while the original loads
     // still describe representation copies. Keep those ABI requirements
     // across ordinary scalar-returning read lowering, without LLVM nonnull.
@@ -842,7 +844,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"integer_pointer_values",integerPointers},{"loop_pointer_values",loopPointers},
         {"field_accesses",fields},{"container_relations",containers},
         {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
-        {"forward_enums",enums},{"read_chain_loads",chainLoads}})<<'\n';
+        {"forward_enums",enums},{"read_chain_loads",chainLoads},
+        {"same_object_pointer_differences",pointerDifferences}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
@@ -1396,10 +1399,12 @@ struct CallTypes : PassInfoMixin<CallTypes> {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if (!path)report_fatal_error("ebpfos-btf-call-types requires EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
+    unsigned differences=ebpfos::lowerSameObjectPointerDifferences(module);
     unsigned unused=0,tagged=callParameters(module,types,unused);
     if (verifyModule(module,&errs()))report_fatal_error("invalid BTF call argument descriptions");
-    outs()<<json::Value(json::Object{{"call_parameters",tagged},{"unused_pointer_operands",unused}})<<'\n';
-    return tagged || unused ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    outs()<<json::Value(json::Object{{"call_parameters",tagged},{"unused_pointer_operands",unused},
+        {"same_object_pointer_differences",differences}})<<'\n';
+    return tagged || unused || differences ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 

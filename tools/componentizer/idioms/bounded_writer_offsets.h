@@ -11,6 +11,7 @@
 #include "llvm/IR/ConstantRange.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/Support/KnownBits.h"
+#include <optional>
 
 namespace ebpfos {
 struct WriterOffsets {
@@ -60,5 +61,37 @@ inline bool advanceWriterOffsets(llvm::GetElementPtrInst &gep,
         __builtin_add_overflow(offset.high,high,&offset.high))return false;
   }
   return offset.high>=offset.low;
+}
+// A join carries the union of every incoming offset from this exact argument.
+// Analyze all arms independently; foreign roots and cyclic recurrences cannot
+// acquire the argument's writable extent through one apparently safe arm.
+inline std::optional<WriterOffsets> joinedWriterOffsets(llvm::Value *value,
+    llvm::Argument &root,const llvm::DataLayout &layout) {
+  using namespace llvm;
+  SmallPtrSet<Value *,32> active;
+  auto visit=[&](auto &&self,Value *value)->std::optional<WriterOffsets> {
+    if(value==&root)return WriterOffsets{};
+    if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
+        !active.insert(value).second)return {};
+    struct Pop {SmallPtrSet<Value *,32> &active;Value *value;
+      ~Pop(){active.erase(value);} } pop{active,value};
+    if(auto *gep=dyn_cast<GetElementPtrInst>(value)) {
+      auto offset=self(self,gep->getPointerOperand());
+      if(!offset || !advanceWriterOffsets(*gep,layout,*offset))return {};
+      return offset;
+    }
+    if(auto *cast=dyn_cast<BitCastInst>(value))return self(self,cast->getOperand(0));
+    SmallVector<Value *,4> alternatives;
+    if(auto *phi=dyn_cast<PHINode>(value))append_range(alternatives,phi->incoming_values());
+    else if(auto *select=dyn_cast<SelectInst>(value))alternatives={select->getTrueValue(),select->getFalseValue()};
+    std::optional<WriterOffsets> result;
+    for(Value *alternative:alternatives) {
+      auto offset=self(self,alternative);if(!offset)return {};
+      if(!result)result=offset;
+      else {result->low=std::min(result->low,offset->low);result->high=std::max(result->high,offset->high);}
+    }
+    return result;
+  };
+  return visit(visit,value);
 }
 } // namespace ebpfos

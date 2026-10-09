@@ -270,6 +270,8 @@ static std::optional<WriterView> writerView(Argument &argument) {
         if(integer->getPointerOperand()!=value || integer->getType()->getIntegerBitWidth()!=64)return std::nullopt;
         for(User *observation:integer->users()) {
           if(isa<DbgVariableIntrinsic>(observation))continue;
+          if(auto *difference=dyn_cast<BinaryOperator>(observation);
+              difference && ebpfos::sameObjectPointerDifference(*difference))continue;
           auto *store=dyn_cast<StoreInst>(observation);
           auto destination=store ? writer_diagnostic::fixedAddresses(store->getPointerOperand()) : std::nullopt;
           if(!store || store->isAtomic() || store->getValueOperand()!=integer ||
@@ -400,6 +402,13 @@ static std::optional<WriterView> writerView(Argument &argument) {
       if(auto *exchange=dyn_cast<AtomicCmpXchgInst>(user)) {
         address=exchange->getPointerOperand();integer=dyn_cast<IntegerType>(exchange->getCompareOperand()->getType());write=true;
       }
+      // A readonly parameter may name the first member of a larger source
+      // object (for example bpf_map inside bpf_array). Both private guests
+      // allocate its actual observed scalar-read footprint. This is diagnostic
+      // input construction, not an incoming-object or verifier contract.
+      if(address==value && integer && integer->getBitWidth()<=64 && offset>=0 &&
+          isa<LoadInst>(user) && argument.onlyReadsMemory())
+        view.bytes=std::max(view.bytes,uint64_t(offset)+layout.getTypeStoreSize(integer).getFixedValue());
       if(address!=value || !integer || integer->getBitWidth()>64 || offset<0 ||
           uint64_t(offset)>=view.bytes ||
           layout.getTypeStoreSize(integer).getFixedValue()>view.bytes-uint64_t(offset))return std::nullopt;
