@@ -548,9 +548,9 @@ int main(int argc,char **argv) {
     GlobalValue::ExternalLinkage,ConstantAggregateZero::get(ArrayType::get(builder.getInt8Ty(),168)),
     "span_record_array");
   recovered.sourceStorage[recordArray]={unsigned(records),0};
-  std::map<uint64_t,IndirectAnalysis::Field> copiedSlots;
+  IndirectAnalysis::Slots copiedSlots;
   if(!spans.copiedSlots(records,0,0,168,copiedSlots) || copiedSlots.size()!=3 ||
-     copiedSlots.at(40)!=IndirectAnalysis::Field{unsigned(container),1} ||
+     copiedSlots.at(40)!=std::set<IndirectAnalysis::Field>{{unsigned(container),1}} ||
      copiedSlots.at(96)!=copiedSlots.at(40) || copiedSlots.at(152)!=copiedSlots.at(40))return 1;
   copiedSlots.clear();
   if(spans.copiedSlots(container,0,0,41,copiedSlots))return 1;
@@ -1110,6 +1110,49 @@ int main(int argc,char **argv) {
      unionEffects.boundedDataSpan(unionIndexedAddress,8,0,unionIndexedStore)) {
     errs()<<"bounded native union span ignored enclosing callback storage\n";return 1;
   }
+  // Aggregate producers must cover the actual containing views on both
+  // sides. An ordinary native child alone misses the other union callback.
+  IRBuilder<> aggregateBuilder(unionControl->getEntryBlock().getTerminator());
+  auto *aggregateBytes=ArrayType::get(builder.getInt8Ty(),16);
+  auto *aggregateObject=new GlobalVariable(*module,aggregateBytes,false,GlobalValue::InternalLinkage,
+    ConstantAggregateZero::get(aggregateBytes),"aggregate_callback_storage");
+  recovered.sourceStorage[aggregateObject]={unsigned(unionCallback),0};
+  auto *extraDestination=cast<MemTransferInst>(aggregateBuilder.CreateMemCpy(
+    unionBase,Align(1),aggregateObject,Align(1),16));
+  auto *extraSource=cast<MemTransferInst>(aggregateBuilder.CreateMemCpy(
+    aggregateObject,Align(1),unionBase,Align(1),16));
+  auto *ordinaryAggregate=cast<MemTransferInst>(aggregateBuilder.CreateMemCpy(
+    aggregateObject,Align(1),aggregateObject,Align(1),16));
+  auto *fullUnionClear=cast<MemSetInst>(aggregateBuilder.CreateMemSet(unionBase,builder.getInt8(0),16,Align(1)));
+  auto *partialUnionClear=cast<MemSetInst>(aggregateBuilder.CreateMemSet(unionAddress,builder.getInt8(0),7,Align(1)));
+  auto *nonzeroUnionClear=cast<MemSetInst>(aggregateBuilder.CreateMemSet(unionBase,builder.getInt8(1),16,Align(1)));
+  auto *overrunUnionClear=cast<MemSetInst>(aggregateBuilder.CreateMemSet(unionBase,builder.getInt8(0),17,Align(1)));
+  recovered.objectAssumptions[unionBase]=unionCallback;
+  recovered.sourceViews[unionBase][0].record=ambiguousUnionParent;
+  IndirectAnalysis aggregateEffects(recovered);
+  bool destinationRefused=!aggregateEffects.transferEffects(extraDestination);
+  bool sourceRefused=!aggregateEffects.transferEffects(extraSource);
+  bool ordinaryCopied=aggregateEffects.transferEffects(ordinaryAggregate);
+  bool zeroPublished=aggregateEffects.clearEffects(fullUnionClear);
+  auto aggregateSources=aggregateEffects.fields.size();auto aggregateClears=aggregateEffects.clears.size();
+  bool badClearsRefused=!aggregateEffects.clearEffects(partialUnionClear) &&
+    !aggregateEffects.clearEffects(nonzeroUnionClear) && !aggregateEffects.clearEffects(overrunUnionClear) &&
+    aggregateEffects.clears.size()==aggregateClears && aggregateEffects.fields.size()==aggregateSources;
+  errs()<<"aggregate_callback_domains destination="<<destinationRefused<<" source="<<sourceRefused
+    <<" ordinary="<<ordinaryCopied<<" zero="<<zeroPublished<<" refused_clears="<<badClearsRefused<<"\n";
+  if(!destinationRefused || !sourceRefused || !ordinaryCopied || !zeroPublished || !badClearsRefused ||
+     aggregateEffects.transfers.size()!=1 ||
+     aggregateEffects.clears.at(fullUnionClear)!=std::set<IndirectAnalysis::Field>{
+       {unsigned(unionCallback),1},{unsigned(unionAlternative),1}})return 1;
+  for(auto field:aggregateEffects.clears.at(fullUnionClear)) {
+    auto &effect=aggregateEffects.fields.at(field);
+    if(!effect.writers.count(unionControl) || !effect.targets.empty() ||
+       llvm::none_of(effect.sources,[&](auto &source) {
+         return source.instruction==fullUnionClear && isa<ConstantPointerNull>(source.value);
+       }))return 1;
+  }
+  recovered.objectAssumptions[unionBase]=unionData;
+  recovered.sourceViews[unionBase][0].record=unionParent;
   // One allocation can retain both its enclosing source declaration and
   // an embedded prefix declaration. Exact native containment combines
   // those views; the complete parent still protects its union callbacks.
@@ -1747,8 +1790,18 @@ int main(int argc,char **argv) {
   auto missingNativeWrite=erasedSource.site(erasedOverlay);
   if(erasedStorageEffects.scopeUnknownWrite(erasedBytes,4,erasedOverlay,missingNativeWrite) ||
      erasedStorageEffects.scopedWrites.size()!=nativeViewScopes+1)return 1;
+  IRBuilder<> erasedClearBuilder(erasedFunction->getEntryBlock().getTerminator());
+  auto *fullErasedClear=cast<MemSetInst>(erasedClearBuilder.CreateMemSet(erasedBytes,builder.getInt8(0),8,Align(1)));
+  auto *partialErasedClear=cast<MemSetInst>(erasedClearBuilder.CreateMemSet(erasedBytes,builder.getInt8(0),4,Align(1)));
+  erasedSource.sourceViews[erasedBytes]={{erasedBytes,0,unsigned(erasedParent),{erasedHalf}}};
+  if(!erasedStorageEffects.clearEffects(fullErasedClear) ||
+     erasedStorageEffects.clearEffects(partialErasedClear) ||
+     erasedStorageEffects.fields.count({unsigned(erasedStorage),0}) ||
+     erasedStorageEffects.clears.at(fullErasedClear)!=std::set<IndirectAnalysis::Field>{{unsigned(erasedNative),0}})
+    return 1;
   if(verifyModule(*module,&errs()))return 1;
   outs()<<"Native containing records retain unknown callback writes before/after a child; ambiguous, smaller, non-dominating parents and overruns refused without partial effects: pass\n";
+  outs()<<"Aggregate callback copies preserve both containing domains; full zero clears publish NULL for every prototype overlay, partial/nonzero/overrunning clears publish nothing: pass\n";
   outs()<<"Erased addresses retain unknown effects on complete dominating native views; containing callback overlays preserved, conflicting/missing/non-dominating views and overruns refused: pass\n";
   outs()<<"Unknown code bits retain their bounded native storage field without a guessed prototype or binding; callback overlays preserved, overruns and unknown addresses refused: pass\n";
   outs()<<"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass\n";

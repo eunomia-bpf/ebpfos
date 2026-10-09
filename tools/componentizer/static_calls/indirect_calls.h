@@ -486,30 +486,39 @@ struct IndirectAnalysis {
     }
     return !leaves.empty();
   }
-  bool argumentSpanFields(Argument *argument,uint64_t bytes,int64_t offset,
-                          Instruction *use,std::set<Field> &affected) {
+  using SpanVisitor=std::function<bool(unsigned,int64_t,uint64_t)>;
+  bool argumentSpanDomains(Argument *argument,uint64_t bytes,int64_t offset,
+                           Instruction *use,const SpanVisitor &visit) {
     if(spanArguments.size()>=24 || !spanArguments.insert(argument).second)return false;
-    bool valid=true;std::set<Field> incoming;
+    bool valid=true;
     for(auto *call:a.effectCallers[argument->getParent()]) {
       auto *actual=a.actualArgument(call,argument);
       if(!actual || (!nonCodeSpan(actual,bytes,offset,call) &&
-          !writeSpanFields(actual,bytes,offset,call,incoming))){valid=false;break;}
+          !visitSpanDomains(actual,bytes,offset,call,visit))){valid=false;break;}
     }
     // A private parameter's native declaration is another view of its
     // incoming storage, not a replacement for the actual objects' parents.
     unsigned root=a.objectType(argument);auto *native=a.btf.type(a.btf.strip(root));
     if(valid && native && (btf_is_struct(native) || btf_is_union(native) || btf_is_array(native)))
-      valid=offset>=0 && codeSpanFields(root,offset,bytes,incoming);
+      valid=offset>=0 && visit(root,offset,bytes);
     for(auto &view:a.sourceViews[argument])if(valid && a.viewApplies(view,use)) {
       int64_t delta;
       valid=!__builtin_sub_overflow(offset,view.offset,&delta) && delta>=0 &&
-        codeSpanFields(view.record,delta,bytes,incoming);
+        visit(view.record,delta,bytes);
     }
     spanArguments.erase(argument);
+    return valid;
+  }
+  bool argumentSpanFields(Argument *argument,uint64_t bytes,int64_t offset,
+                          Instruction *use,std::set<Field> &affected) {
+    std::set<Field> incoming;
+    bool valid=argumentSpanDomains(argument,bytes,offset,use,[&](unsigned type,int64_t at,uint64_t width) {
+      return at>=0 && codeSpanFields(type,at,width,incoming);
+    });
     if(valid)affected.insert(incoming.begin(),incoming.end());
     return valid;
   }
-  bool writeSpanFields(Value *address,uint64_t bytes,int64_t displacement,Instruction *use,std::set<Field> &affected) {
+  bool visitSpanDomains(Value *address,uint64_t bytes,int64_t displacement,Instruction *use,const SpanVisitor &visit) {
     if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace() ||
        a.conflictingLocal(address))return false;
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
@@ -517,14 +526,14 @@ struct IndirectAnalysis {
     if(a.mergeValue(base)) {
       if(spanMerges.size()>=24 || !spanMerges.insert(base).second)return false;
       std::set<Value *> leaves,merges;bool valid=spanInputs(base,leaves,merges);
-      for(auto *leaf:leaves)if(valid)valid=writeSpanFields(leaf,bytes,offset,use,affected);
+      for(auto *leaf:leaves)if(valid)valid=visitSpanDomains(leaf,bytes,offset,use,visit);
       spanMerges.erase(base);if(!valid)return false;
       // A declaration on the merged address is an additional storage view,
       // not a replacement for either incoming object's callback overlays.
       for(auto *merge:merges)for(auto &view:a.sourceViews[merge])if(a.viewApplies(view,use)) {
         int64_t delta;
         if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
-           !codeSpanFields(view.record,delta,bytes,affected))return false;
+           !visit(view.record,delta,bytes))return false;
       }
       return true;
     }
@@ -533,7 +542,7 @@ struct IndirectAnalysis {
       base=cpu->object;
     }
     if(auto *argument=dyn_cast<Argument>(base);argument && a.closedInputs(argument->getParent()))
-      return argumentSpanFields(argument,bytes,offset,use,affected);
+      return argumentSpanDomains(argument,bytes,offset,use,visit);
     unsigned root=a.objectType(base);auto *native=a.btf.type(a.btf.strip(root));
     if(erasedCodeObjects.count(base))return false;
     if(!root) {
@@ -544,7 +553,7 @@ struct IndirectAnalysis {
       auto view=enclosingSourceView(base,use);
       int64_t delta;
       return view && !__builtin_sub_overflow(offset,view->second,&delta) &&
-        delta>=0 && codeSpanFields(view->first,delta,bytes,affected);
+        delta>=0 && visit(view->first,delta,bytes);
     }
     if(!native || (!btf_is_struct(native) && !btf_is_union(native) && !btf_is_array(native)))return false;
     auto extent=btf__resolve_size(a.btf.data,root);
@@ -567,17 +576,22 @@ struct IndirectAnalysis {
         if(enclosing && *enclosing!=span)return false;
         enclosing=span;
       }
-      return enclosing && codeSpanFields(enclosing->first,enclosing->second,bytes,affected);
+      return enclosing && visit(enclosing->first,enclosing->second,bytes);
     }
-    if(!codeSpanFields(root,offset,bytes,affected))return false;
+    if(!visit(root,offset,bytes))return false;
     for(auto &view:a.sourceViews[base]) {
       int64_t embedding,delta;
       if(!a.viewApplies(view,use) || __builtin_sub_overflow(int64_t(0),view.offset,&embedding) ||
          !a.embeddedRecord(view.record,root,embedding))continue;
       if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
-         !codeSpanFields(view.record,delta,bytes,affected))return false;
+         !visit(view.record,delta,bytes))return false;
     }
     return true;
+  }
+  bool writeSpanFields(Value *address,uint64_t bytes,int64_t displacement,Instruction *use,std::set<Field> &affected) {
+    return visitSpanDomains(address,bytes,displacement,use,[&](unsigned type,int64_t at,uint64_t width) {
+      return at>=0 && codeSpanFields(type,at,width,affected);
+    });
   }
   bool publishUnknownWrite(const std::set<Field> &affected,Instruction *use,json::Object &row) {
     if(affected.empty())return false;
@@ -949,8 +963,9 @@ struct IndirectAnalysis {
     if(!r.prototype)r.prototype=codePrototype(btf_members(a.btf.type(field.first))[field.second].type);
     return r;
   }
+  using Slots=std::map<uint64_t,std::set<Field>>;
   bool copiedSlots(unsigned type,uint64_t base,uint64_t begin,uint64_t end,
-                   std::map<uint64_t,Field> &slots,unsigned depth=0) {
+                   Slots &slots,bool zero=false,unsigned depth=0) {
     if(depth>24)return false;
     type=a.btf.strip(type);auto *t=a.btf.type(type);
     auto size=t ? btf__resolve_size(a.btf.data,type) : -1;
@@ -964,48 +979,65 @@ struct IndirectAnalysis {
       // Keep the same finite analysis discipline as value-flow discovery.
       if(last-first>4096)return false;
       for(uint64_t i=first;i<last;++i)
-        if(!copiedSlots(array->type,base+i*bytes,begin,end,slots,depth+1))return false;
+        if(!copiedSlots(array->type,base+i*bytes,begin,end,slots,zero,depth+1))return false;
       return true;
     }
-    if(btf_is_struct(t)) {
+    if(btf_is_struct(t) || btf_is_union(t)) {
+      // NULL has the same representation under each native prototype. A
+      // nonzero copy still needs one unambiguous source slot per position.
+      if(btf_is_union(t) && !zero && containsCodeStorage(type))return false;
       for(unsigned i=0;i<btf_vlen(t);++i) {
         auto &member=btf_members(t)[i];uint64_t bit=btf_member_bit_offset(t,i);
         if(btf_member_bitfield_size(t,i))continue;
-        if(bit%8)return false;
+        if(bit%8 || bit/8>uint64_t(size))return false;
         uint64_t at=base+bit/8;
+        auto extent=btf__resolve_size(a.btf.data,member.type);
+        if(extent<0 || uint64_t(extent)>uint64_t(size)-bit/8)return false;
+        if(at>=end || at+uint64_t(extent)<=begin)continue;
+        // A full zero clear also clears exact-width erased code bits, but
+        // supplies no callable prototype for that transport field. Copies
+        // and partial clears retain its unknown producer instead.
+        if(erasedCodeFields.count({type,i}) &&
+           (!zero || extent!=8 || at<begin || at+8>end))return false;
         if(codePrototype(member.type)) {
-          if(at>=end || at+8<=begin)continue;
-          if(at<begin || at+8>end || at+8>base+uint64_t(size))return false;
-          slots.emplace(at,Field{type,i});
-        } else if(!copiedSlots(member.type,at,begin,end,slots,depth+1))return false;
+          if(extent!=8 || at<begin || at+8>end)return false;
+          slots[at].insert({type,i});
+        } else if(!copiedSlots(member.type,at,begin,end,slots,zero,depth+1))return false;
       }
       return true;
     }
     // Overlapping union views and erased code slots need a separate model.
     return !containsCodeStorage(type);
   }
+  bool spanSlots(Value *address,uint64_t bytes,Instruction *use,Slots &slots,bool zero=false) {
+    // Normalize positions to this access, not the native child address.
+    // A containing view can expose the same nominal field at another byte
+    // position; a field-name comparison would miss that additional write.
+    return visitSpanDomains(address,bytes,0,use,[&](unsigned root,int64_t offset,uint64_t width) {
+      auto size=btf__resolve_size(a.btf.data,root);Slots native;
+      if(offset<0 || size<=0 || uint64_t(offset)>uint64_t(size) ||
+         width>uint64_t(size)-uint64_t(offset) ||
+         !copiedSlots(root,0,offset,uint64_t(offset)+width,native,zero))return false;
+      for(auto &[at,fields]:native)slots[at-uint64_t(offset)].insert(fields.begin(),fields.end());
+      return true;
+    });
+  }
   bool transferEffects(MemTransferInst *copy) {
     auto *length=dyn_cast<ConstantInt>(copy->getLength());
     if(!length || length->getValue().getActiveBits()>64)return false;
     uint64_t bytes=length->getZExtValue();if(!bytes)return false;
-    auto span=[&](Value *address,std::map<uint64_t,Field> &slots,int64_t &offset) {
-      auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
-      unsigned root=a.objectType(base);auto size=btf__resolve_size(a.btf.data,root);
-      return offset>=0 && size>0 && uint64_t(offset)<=uint64_t(size) &&
-        bytes<=uint64_t(size)-uint64_t(offset) &&
-        copiedSlots(root,0,offset,uint64_t(offset)+bytes,slots);
-    };
-    int64_t destination=0,source=0;std::map<uint64_t,Field> writes,reads;
-    if(!span(copy->getRawDest(),writes,destination) ||
-       !span(copy->getRawSource(),reads,source) || writes.empty() || writes.size()!=reads.size())return false;
+    Slots writes,reads;
+    if(!spanSlots(copy->getRawDest(),bytes,copy,writes) ||
+       !spanSlots(copy->getRawSource(),bytes,copy,reads) || writes.empty() || writes.size()!=reads.size())return false;
     std::vector<std::pair<Field,Field>> pairs;
-    for(auto [at,field]:writes) {
-      auto found=reads.find(uint64_t(source)+at-uint64_t(destination));
-      if(found==reads.end())return false;
+    for(auto &[at,fields]:writes) {
+      auto found=reads.find(at);
+      if(fields.size()!=1 || found==reads.end() || found->second.size()!=1)return false;
+      auto field=*fields.begin(),input=*found->second.begin();
       std::set<std::pair<unsigned,unsigned>> seen;
       if(!sameType(a.btf,codePrototype(btf_members(a.btf.type(field.first))[field.second].type),
-          codePrototype(btf_members(a.btf.type(found->second.first))[found->second.second].type),seen))return false;
-      pairs.push_back({field,found->second});
+          codePrototype(btf_members(a.btf.type(input.first))[input.second].type),seen))return false;
+      pairs.push_back({field,input});
     }
     for(auto [field,input]:pairs) {
       auto &output=info(field);info(input);
@@ -1023,16 +1055,11 @@ struct IndirectAnalysis {
     auto *length=dyn_cast<ConstantInt>(clear->getLength());
     if(!value || !value->isZero() || !length || length->getValue().getActiveBits()>64)return false;
     uint64_t bytes=length->getZExtValue();if(!bytes)return false;
-    int64_t offset=0;
-    auto *base=GetPointerBaseWithConstantOffset(clear->getRawDest(),offset,a.m.getDataLayout());
-    unsigned root=a.objectType(base);auto size=root ? btf__resolve_size(a.btf.data,root) : -1;
-    std::map<uint64_t,Field> slots;
-    if(offset<0 || size<=0 || uint64_t(offset)>uint64_t(size) ||
-       bytes>uint64_t(size)-uint64_t(offset) ||
-       !copiedSlots(root,0,offset,uint64_t(offset)+bytes,slots) || slots.empty())return false;
+    Slots slots;
+    if(!spanSlots(clear->getRawDest(),bytes,clear,slots,true) || slots.empty())return false;
     std::set<Field> written;
     auto *null=ConstantPointerNull::get(PointerType::getUnqual(a.m.getContext()));
-    for(auto [at,field]:slots) {
+    for(auto &[at,fields]:slots)for(auto field:fields) {
       if(!written.insert(field).second)continue;
       auto &output=info(field);
       output.sources.push_back({null,clear,nullptr,0,{0,0},nullptr,clear->getRawDest()});

@@ -37,8 +37,9 @@ Graph: `results/wk-20261009T061904Z/functions.tsv.gz`;
 CORE membership: `results/m2-core-wk-061904-20261009.tar.gz`.
 No new census or canonical copy.
 
-Containing source records preserve known call targets, prototypes and
-dispatches; this ranking is unchanged. The rule scopes 13 writer effects,
-including five writes in the core allocator, without deleting unknown values.
-Remaining global effects keep the leading bindings open. Comparison:
-`results/sc-containing-field-effects-20261009.tar.gz:priority-projection.json`.
+Aggregate source and destination domains preserve known call functions,
+prototypes, field dispatches and static bindings; this ranking is unchanged.
+The rule proves 19 NULL clears (two CORE sites) and seven field copies.
+Global effects still keep the leading bindings open. Projection checks:
+`results/sc-bounded-write-effects-20261009.tar.gz:priority-projection.json`.
+Added field readers are actual copy dependencies, without new call sites.

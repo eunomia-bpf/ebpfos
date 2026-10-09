@@ -32,6 +32,17 @@ including cycles. Partial callback loads or stores remain unresolved.
 This removes recursive-load uncertainty for supported copies while retaining
 all unresolved alias, write and registration effects.
 
+Aggregate producers visit the complete source and destination storage domains,
+including containing declarations, merged addresses and private actual inputs.
+Slot positions are relative to the access: another occurrence of the same
+nominal field at a different byte position must also be covered. Copies require
+one compatible native source slot at every destination slot and refuse union
+code overlays. A complete zero clear contributes NULL to every overlapping
+native callback prototype, including union alternatives. It can also clear
+complete eight-byte erased code transport without assigning it a prototype.
+Partial, nonzero, unknown and overrunning spans retain their ordinary unknown
+effects; producers are published only after the whole domain succeeds.
+
 For a copy from a known global object, the source summary includes only that
 object's initializer and stores that can reach it. Private caller arguments
 retain the source/destination pairing; an unresolved destination contributes
