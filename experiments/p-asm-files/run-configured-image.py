@@ -100,6 +100,7 @@ def finish(args, wk, build, run, original, inventory, rows):
     # This baseline owns its report and retention, never WK's shared outputs.
     retention.prune = lambda _: []
     summary = report.publish(run, final, inventory, 0, auxiliary)
+    wk.audit_results(run)
     for name in ['objects', 'units', 'load-objects']: shutil.rmtree(run/name, ignore_errors=True)
     for name in ['compile', 'rows', 'link']: retention.bundle_raw(run/name)
     shutil.rmtree(build)

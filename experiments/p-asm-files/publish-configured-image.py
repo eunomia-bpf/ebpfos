@@ -55,15 +55,15 @@ def main():
     image = identity['input']['image.bzImage'][:12]
     report = f'''# Assembly batch
 
-Frozen-compiler diagnostic baseline: **{summary['compiled']:,}/20,965
+Configured-image whole batch: **{summary['compiled']:,}/20,965
 compiled / {summary['admitted']:,} own-body admitted /
 {summary['closure_complete']:,} closure-complete**. Auxiliary bodies:
 {summary['auxiliary']['compiled']}/{summary['auxiliary']['measured']} compile,
 {summary['auxiliary']['admitted']} admit. LLVM 18.1.3; matching U L1 image
-SHA256 `{image}`, stock KVM verifier, limits unchanged. This frozen compiler
-includes the removed template fallback and unproved CMPXCHG alignment; its
-totals cannot establish corrected MC compilation. No canonical admission
-delta or rule acceptance is claimed.
+SHA256 `{image}`, stock KVM verifier, limits unchanged. Frozen compiler source
+SHA256 `{identity["source_key"][:12]}`; raw compiler sources and identities are
+in the archive. This is a separate image baseline; no canonical admission
+delta or per-rule attribution is claimed.
 [Canonical WK results](../wk-whole-kernel/STATUS.md).
 
 All **{assembly['selected']} real assembly rows** were attempted together:
@@ -81,7 +81,7 @@ alias obligations / {assembly['unavailable']} unavailable**. SC owns trampolines
 | Derive locked-memory alignment from dominating LLVM accesses; require it for CMPXCHG | WK admission pending. Matched full-image MC replay: 372 additional sites lower, 614 unproved CMPXCHG sites retained; 107 functions leave nonempty inline assembly, 18 re-enter | 34 host controls; old compiler fails CMPXCHG regression. 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-source-local-align-20261009.tar.gz`, `results/p-source-local-align-atomic-kvm-20261009.tar.gz` |
 | Normalize a standalone MC LOCK prefix for arithmetic, XADD and CMPXCHG | +0 full-image MC replacements; corrected WK admission pending, no acceptance claimed | 32 host controls; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-lock-prefix-kvm-20261009.tar.gz` |
 | Remove template fallback after MC rejection | Corrected-compiler WK admission pending; 1,929 sites in 1,029 functions retained explicitly in full-image replay | No new opcode semantics; 31 host controls pass; old compiler fails alignment/shared-bit regression |
-| Frozen inline/file compiler with matching U L1 BTF/image, including removed fallback | First diagnostic baseline: {summary['admitted']:,} original bodies admit; {compiled}/29 lifted file bodies compile, {admitted}/29 admit | Existing local arithmetic/exchange families: 1,024 separate native/eBPF KVM pairs each, zero differences |
+| Whole configured image through WK with the recorded frozen compiler | {summary['admitted']:,} original bodies admit; {compiled}/{assembly['lifted']} lifted file bodies compile, {admitted}/{assembly['lifted']} admit. Separate image baseline; no per-rule gain claimed | Existing instruction-family KVM results above; full image is admission-only |
 | Previously committed YMM shuffle scratch and SHA register aliases | Earlier matched replay: +0 source admissions, 27/29 compile, eight admit | One representative per family: 1,024 native/eBPF KVM pairs each, zero differences |
 
 Open core requirements: exception recovery (nofault copies, machine-check
@@ -89,6 +89,11 @@ copies); CPU storage identity (`_prb_read_valid`, `native_sched_clock`);
 alignment proof or an unaligned LOCK KOperation (`_raw_spin_lock`, `_raw_write_lock`);
 P7/P8 task-stack context (`__switch_to_asm`). SHA-RORX and BLAKE AVX-512
 exceed the unchanged BPF stack limit. All-eBPF boot/BusyBox is untested.
+
+Earlier frozen baseline (`results/p-mc-configured-20261008T233556Z.tar.gz`):
+14,464 compiled / 2,491 own-body admitted / 2,335 closure-complete. It contains
+the removed template fallback and unproved CMPXCHG alignment and cannot
+establish corrected MC compilation.
 
 Raw compiler failures, named stock verdicts, sources and image identities:
 `{raw}`. MC-only audit: `results/p-fallback-audit-20261009.tar.gz`.
