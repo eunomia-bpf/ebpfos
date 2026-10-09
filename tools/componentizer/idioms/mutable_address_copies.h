@@ -29,10 +29,48 @@ inline bool mutableAddressCopy(llvm::Value &origin) {
     auto *record=root && root->getParent()==function ? representationSourceRecord(root,false) : nullptr;
     return record && offset>=0 && uint64_t(offset)<record->getSizeInBits()/8 ? root : nullptr;
   };
-  int64_t offset=0;auto *initial=rootOf(&origin,offset);
-  if(!initial)return false;
-  SmallVector<Value *,16> pending{initial};SmallPtrSet<Value *,32> seen;
-  SmallPtrSet<Argument *,8> roots{initial};bool copied=false;
+  SmallVector<Value *,16> pending;SmallPtrSet<Value *,32> seen;
+  SmallPtrSet<Argument *,8> roots;bool copied=false;
+  auto addRoot=[&](Argument *root) {
+    if(roots.insert(root).second)pending.push_back(root);
+  };
+  // A saved choice can combine an in-object address, a loaded representation
+  // and NULL. Close each incoming record's entire graph together; the joined
+  // value must remain an observation and must never become an access address.
+  auto savedOrigins=[&](Value *saved,Argument *destination) {
+    SmallPtrSet<Value *,16> active,proved;unsigned remaining=256;
+    auto visit=[&](auto &&self,Value *value)->bool {
+      if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace())return false;
+      int64_t at=0;
+      if(auto *root=rootOf(value,at)) {
+        addRoot(root);copied|=destination && root!=destination;return true;
+      }
+      if(literalPointerStorage(*value))return true;
+      if(proved.contains(value))return true;
+      if(!remaining || !active.insert(value).second)return false;
+      --remaining;
+      struct Pop {SmallPtrSet<Value *,16> &active;Value *value;
+        ~Pop(){active.erase(value);} } pop{active,value};
+      bool valid=false;
+      if(auto *load=dyn_cast<LoadInst>(value)) {
+        auto *root=rootOf(load->getPointerOperand(),at);
+        auto *record=root ? representationSourceRecord(root,false) : nullptr;
+        valid=record && !load->isAtomic() && pointerSourceSpan(record,at,8,8) &&
+            numericPointerRead(*load);
+        if(valid){addRoot(root);copied|=destination && root!=destination;}
+      } else if(auto *join=dyn_cast<PHINode>(value)) {
+        valid=join->getNumIncomingValues()!=0 && numericPointerRead(*join);
+        for(Value *incoming:join->incoming_values())valid&=self(self,incoming);
+      } else if(auto *choice=dyn_cast<SelectInst>(value)) {
+        valid=numericPointerRead(*choice) && self(self,choice->getTrueValue()) &&
+            self(self,choice->getFalseValue());
+      }
+      if(valid)proved.insert(value);
+      return valid;
+    };
+    return visit(visit,saved);
+  };
+  if(!savedOrigins(&origin,nullptr) || roots.empty())return false;
   auto scalarSpan=[&](DIType *record,uint64_t at,uint64_t bytes) {
     if(scalarSourceSpan(record,at,bytes) || scalarBitfieldStorageSpan(record,at,bytes) ||
         numericUnionStorageSpan(record,at,bytes))return true;
@@ -49,6 +87,18 @@ inline bool mutableAddressCopy(llvm::Value &origin) {
     auto *record=representationSourceRecord(root,false);
     for(Use &use:value->uses()) {
       auto *user=use.getUser();if(isa<DbgVariableIntrinsic>(user))continue;
+      if(auto *compare=dyn_cast<ICmpInst>(user)) {
+        // A NULL-sensitive sibling keeps its own optional writer ABI. Do not
+        // infer non-nullness here, or allow interior/relational observations.
+        if(value!=root || at || !compare->isEquality() ||
+            (!isa<ConstantPointerNull>(compare->getOperand(0)) &&
+             !isa<ConstantPointerNull>(compare->getOperand(1))))return false;
+        continue;
+      }
+      if(isa<PHINode>(user) || isa<SelectInst>(user)) {
+        if(!savedOrigins(cast<Value>(user),root))return false;
+        continue;
+      }
       if(isa<GetElementPtrInst>(user) || isa<BitCastInst>(user)) {
         int64_t next=0;
         if(rootOf(cast<Value>(user),next)!=root)return false;
@@ -91,12 +141,11 @@ inline bool mutableAddressCopy(llvm::Value &origin) {
           !pointerSourceSpan(record,at,8,8))return false;
       if(load && !load->isAtomic() && numericPointerRead(*load))continue;
       if(!store || store->isAtomic())return false;
-      Value *saved=store->getValueOperand();int64_t sourceOffset=0;
-      if(auto *source=rootOf(saved,sourceOffset)) {
-        if(roots.insert(source).second)pending.push_back(source);
-        copied|=source!=root;continue;
-      }
-      if(!literalPointerStorage(*saved) && !loadedPointerRepresentation(*saved))return false;
+      // Preserve the existing independent numeric-load profile. Only a mixed
+      // choice containing actual incoming addresses needs the joint proof.
+      if(literalPointerStorage(*store->getValueOperand()) ||
+          loadedPointerRepresentation(*store->getValueOperand()))continue;
+      if(!savedOrigins(store->getValueOperand(),root))return false;
     }
   }
   return copied;

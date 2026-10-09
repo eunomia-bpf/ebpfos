@@ -136,6 +136,14 @@ saving an address neither transfers ownership nor grants access through it.
 `tlb_gather_mmu_fullmm` is the targeted canonical stock admission and separate
 native/eBPF differential example; whole-image attribution awaits WK.
 
+Copy-only SSA choices may combine incoming in-object addresses, loaded unowned
+address representations and literals. Close every connected record's graph;
+do not follow a joined value or let it escape. A NULL-sensitive sibling keeps
+its source optional memory contract. This admits `rcu_cblist_flush_enqueue`
+without changing its 21 BPF instruction slots. Its separate native/eBPF KVM
+differential covers empty and nonempty lists and both callback choices;
+whole-image attribution awaits WK.
+
 Explicit pointer-to-integer observations may store their numeric result in
 proved mutable scalar bytes of the same record. Follow every numeric use;
 reconstructed addresses, unknown escapes, atomic stores and pointer-slot

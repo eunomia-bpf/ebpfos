@@ -55,6 +55,8 @@ def main():
     parser.add_argument('--writer-input-word', type=int, help='diagnostic first memory field input word (modulo five)')
     parser.add_argument('--writer-shared-inputs', action='store_true',
                         help='same diagnostic input columns in separate memory argument objects')
+    parser.add_argument('--writer-address-input-mask', type=int,
+                        help='diagnostic domain mask for opaque address-slot inputs')
     parser.add_argument('--writer-view', type=Path, help='derived IR observation schema; original native body is unchanged')
     parser.add_argument('--scalar-input-limit', type=int,
                         help='writer diagnostic: select scalar inputs in 1..N on both sides')
@@ -150,6 +152,8 @@ def main():
             memory_options += ['--writer-input-word', str(a.writer_input_word)]
         if a.writer_shared_inputs:
             memory_options += ['--writer-shared-inputs']
+        if a.writer_address_input_mask is not None:
+            memory_options += ['--writer-address-input-mask', str(a.writer_address_input_mask)]
         if a.observation_start is not None:
             memory_options += ['--observation-start',str(a.observation_start)]
         if a.scalar_input_limit is not None:
@@ -316,6 +320,7 @@ while true; do /bin/busybox sleep 60; done
     native, bpf = guest('native'), guest('bpf')
     differences = sum(left != right for left, right in zip(native, bpf))
     result = {'entry': a.entry, 'paired_cases': a.cases, 'differences': differences,
+        'writer_address_input_mask': a.writer_address_input_mask,
         'scalar_input_limit': a.scalar_input_limit,
         'percpu_scalar_storage': a.percpu_scalar_storage,
         'observation_start': a.observation_start, 'observation_selector': a.observation_selector,

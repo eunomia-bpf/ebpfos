@@ -188,6 +188,10 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         return false;
       }
       if(isa<PHINode>(user) || isa<SelectInst>(user)) {
+        // A closed constructor may save a mixed choice of incoming in-object
+        // addresses and loaded bits. That value is an observation, never an
+        // access address; prove every connected record before accepting it.
+        if(mutableAddressCopy(*cast<Value>(user)))continue;
         if(optional && value==&argument && range==WriterOffsets{} && defaultObject) {
           if(auto *choice=dyn_cast<SelectInst>(user)) {
             Value *other=choice->getTrueValue()==value ? choice->getFalseValue() :

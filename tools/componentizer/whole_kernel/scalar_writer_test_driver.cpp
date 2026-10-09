@@ -27,6 +27,7 @@
 #include "../idioms/writable_source_record_arguments.h"
 #include "fixed_writer_addresses.h"
 #include <optional>
+#include <set>
 using namespace llvm;
 static cl::opt<std::string> Input("input",cl::Required),Out("out",cl::Required),Entry("entry",cl::Required);
 static cl::opt<std::string> ViewInput("view-input",cl::init(""));
@@ -40,6 +41,8 @@ static cl::opt<unsigned> WriterInputWord("writer-input-word",cl::init(1),
     cl::desc("diagnostic request word used for the first memory field (modulo five)"));
 static cl::opt<bool> WriterSharedInputs("writer-shared-inputs",cl::init(false),
     cl::desc("diagnostic equal input columns for separate argument objects"));
+static cl::opt<uint64_t> WriterAddressInputMask("writer-address-input-mask",
+    cl::desc("diagnostic domain mask for opaque address-slot inputs"));
 static cl::opt<uint64_t> ScalarInputLimit("scalar-input-limit",cl::init(0));
 static cl::opt<bool> InstructionEffects("instruction-effects",cl::init(false));
 static cl::opt<bool> PerCpuScalarStorage("percpu-scalar-storage",cl::init(false),
@@ -53,7 +56,7 @@ struct WriterField {int64_t offset;IntegerType *type;std::optional<int64_t> self
   std::optional<unsigned> targetArgument=std::nullopt;
   std::optional<ConstantRange> inputRange=std::nullopt;
   bool pointerBits=false, pointerLeaf=false; uint64_t tagMask=0;
-  bool literalPointerBits=false;
+  bool literalPointerBits=false, relocatedPointerBits=false;
   StoreInst *addressStore=nullptr;};
 // Diagnostic relocation domain for incoming addresses with low tag bits.
 // Private argument objects are aligned to eight bytes. Retain both identity
@@ -335,6 +338,13 @@ static std::optional<WriterView> writerView(Argument &argument) {
     for(auto &old:fields)if(old.offset==field.offset && old.type==field.type) {
       old.pointerBits|=field.pointerBits;old.pointerLeaf|=field.pointerLeaf;old.tagMask|=field.tagMask;
       old.literalPointerBits|=field.literalPointerBits;
+      old.relocatedPointerBits|=field.relocatedPointerBits;
+      if(old.relocatedPointerBits) {
+        // A mixed saved choice needs both its relocation identity and residual
+        // bits, rather than the single-target equality observation below.
+        old.selfTarget.reset();old.targetArgument.reset();old.addressStore=nullptr;
+        return true;
+      }
       if(field.inputRange) {
         old.inputRange=old.inputRange ? old.inputRange->intersectWith(*field.inputRange) : field.inputRange;
         if(old.inputRange->isEmptySet())return false;
@@ -394,6 +404,8 @@ static std::optional<WriterView> writerView(Argument &argument) {
         continue;
       }
       if(isa<PHINode>(user) || isa<SelectInst>(user)) {
+        if(ebpfos::mutableAddressCopy(*cast<Value>(user)) &&
+            ebpfos::numericPointerRead(*cast<Value>(user)))continue;
         if(value==&argument && !offset && ebpfos::optionalRecordWriter(argument,
             ebpfos::scalarArgumentSource(argument))) {
           auto *choice=dyn_cast<SelectInst>(user);
@@ -466,6 +478,16 @@ static std::optional<WriterView> writerView(Argument &argument) {
           auto *source=GetPointerBaseWithConstantOffset(sourceValue,from,layout);
           auto dest=writer_diagnostic::fixedAddresses(store->getPointerOperand());
           auto *sourceArgument=dyn_cast<Argument>(source);
+          if(!sourceArgument && dest && dest->root==&argument &&
+              ebpfos::mutableAddressCopy(*sourceValue) && ebpfos::numericPointerRead(*sourceValue)) {
+            for(int64_t to:dest->offsets) {
+              if(to<0 || uint64_t(to)>=view.bytes || 8>view.bytes-uint64_t(to))return std::nullopt;
+              WriterField field{to,IntegerType::get(argument.getContext(),64)};
+              field.relocatedPointerBits=true;
+              if(!append(view.fields,field) || !append(view.writes,field,true))return std::nullopt;
+            }
+            continue;
+          }
           if(dest && dest->root==&argument && sourceArgument &&
               ebpfos::userAddressArgument(*sourceArgument)) {
             // User addresses are finite numeric inputs, never relocated kernel
@@ -711,7 +733,32 @@ int main(int argc,char **argv) {
   for(auto &[index,view]:views)for(auto field:view.fields)leafCount+=field.pointerLeaf;
   for(auto &[index,view]:views)
     for(auto field:view.fields)outputs+=(leafCount && field.pointerBits && !field.selfTarget) || field.tagMask ||
-        (field.selfTarget && field.literalPointerBits);
+        (field.selfTarget && field.literalPointerBits) || field.relocatedPointerBits;
+  // Collect fixed in-object alternatives for relocation-aware observations.
+  // Loaded bits remain raw unless they exactly equal one of these independent
+  // private objects' source addresses. No original body is rewritten.
+  std::set<std::pair<unsigned,int64_t>> relocationTargets;
+  for(Instruction &instruction:instructions(viewRoot)) {
+    if((!isa<PHINode>(instruction) && !isa<SelectInst>(instruction)) ||
+        !instruction.getType()->isPointerTy() || !ebpfos::mutableAddressCopy(instruction) ||
+        !ebpfos::numericPointerRead(instruction))continue;
+    SmallVector<Value *,8> pending{&instruction};SmallPtrSet<Value *,16> seen;
+    while(!pending.empty()) {
+      Value *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+      int64_t offset=0;
+      if(auto *argument=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
+          value,offset,viewRoot->getParent()->getDataLayout()))) {
+        auto found=views.find(argument->getArgNo());
+        if(found==views.end() || offset<0 || uint64_t(offset)>=found->second.bytes)return 2;
+        relocationTargets.insert({argument->getArgNo(),offset});continue;
+      }
+      if(auto *join=dyn_cast<PHINode>(value))
+        for(Value *incoming:join->incoming_values())pending.push_back(incoming);
+      if(auto *choice=dyn_cast<SelectInst>(value)) {
+        pending.push_back(choice->getTrueValue());pending.push_back(choice->getFalseValue());
+      }
+    }
+  }
   bool window=ObservationSelector || ObservationStart.getNumOccurrences()!=0;
   if(ObservationSelector && ObservationStart.getNumOccurrences())return 2;
   if(!PerCpuScalarStorage &&
@@ -763,8 +810,9 @@ int main(int argc,char **argv) {
   struct Observation {Value *address;IntegerType *type;Value *selfTarget;
     std::optional<unsigned> targetArgument;int64_t targetOffset;
     bool pointerBits=false,pointerDomain=false;uint64_t tagMask=0;
-    bool literalPointerBits=false;};
+    bool literalPointerBits=false, relocatedPointerBits=false;};
   SmallVector<Value *,5> args;SmallVector<Observation,5> observations;
+  DenseMap<unsigned,Value *> inputObjects;
   SmallVector<Value *,8> leaves;
   if(leafCount) {
     auto *storage=ArrayType::get(b.getInt64Ty(),leafCount);
@@ -801,6 +849,7 @@ int main(int argc,char **argv) {
         (!ShortArgument.getNumOccurrences() || ShortArgument==arg.getArgNo());
     auto *bytes=ArrayType::get(b.getInt8Ty(),view.bytes-shortened);
     auto *data=new GlobalVariable(*unit,bytes,Control=="readonly",GlobalValue::InternalLinkage,ConstantAggregateZero::get(bytes),"__u_writer_input");
+    inputObjects[arg.getArgNo()]=data;
     data->setAlignment(Align(view.alignment));
     // Place an isolated undersized control in its own standard libbpf data
     // map. Packing it beside another global would leave backing map bytes
@@ -840,6 +889,10 @@ int main(int argc,char **argv) {
       // Ordinary scalar observations still receive varying input words.
       Value *initial=field.selfTarget ? ConstantInt::get(field.type,0) :
           b.CreateZExtOrTrunc(word,field.type);
+      if(WriterAddressInputMask.getNumOccurrences() &&
+          (field.pointerBits || field.relocatedPointerBits))
+        initial=b.CreateAnd(b.CreateZExtOrTrunc(word,field.type),
+            ConstantInt::get(field.type,WriterAddressInputMask));
       if(field.pointerLeaf) {
         // Vary aliasing among independently owned leaf slots, always supplying
         // a valid address for the source's unconditional dereference. Each
@@ -872,11 +925,11 @@ int main(int argc,char **argv) {
         b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)}),field.type,
         field.selfTarget && !field.targetArgument ? b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(*field.selfTarget)}) : nullptr,
         field.targetArgument,field.selfTarget.value_or(0),field.pointerBits && leafCount && !field.selfTarget,false,field.tagMask,
-        field.literalPointerBits && field.selfTarget.has_value()};
+        field.literalPointerBits && field.selfTarget.has_value(),field.relocatedPointerBits};
       observations.push_back(observation);
       // Separate domain and value observations distinguish a relocated leaf
       // identity from equal numeric bits; no hashing or lossy boolean output.
-      if(observation.pointerBits || observation.tagMask || observation.literalPointerBits) {
+      if(observation.pointerBits || observation.tagMask || observation.literalPointerBits || observation.relocatedPointerBits) {
         observation.pointerDomain=true;observations.push_back(observation);
       }
     }
@@ -978,13 +1031,15 @@ int main(int argc,char **argv) {
     }
     if((!window && outputs>5) || ObservationStart>=outputs)return 2;
   }
+  if(llvm::any_of(observations,[](const Observation &o){return o.relocatedPointerBits;}))
+    for(auto [argument,offset]:relocationTargets)if(!inputObjects.count(argument))return 2;
   auto *call=b.CreateCall(root,args);call->setCallingConv(root->getCallingConv());
   auto emitObservations=[&](unsigned start) {
   for(unsigned i=0;i<5;++i) {
     if(start+i>=observations.size()) {
       b.CreateAlignedStore(b.getInt64(0),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));continue;
     }
-    auto [address,type,selfTarget,targetArgument,targetOffset,pointerBits,pointerDomain,tagMask,literalPointerBits]=observations[start+i];
+    auto [address,type,selfTarget,targetArgument,targetOffset,pointerBits,pointerDomain,tagMask,literalPointerBits,relocatedPointerBits]=observations[start+i];
     if(targetArgument)selfTarget=b.CreateInBoundsGEP(b.getInt8Ty(),args[*targetArgument],b.getInt64(targetOffset));
     Value *word=selfTarget ? b.CreateICmpEQ(b.CreateAlignedLoad(PointerType::get(context,0),address,Align(1)),selfTarget) :
         b.CreateAlignedLoad(type,address,Align(1));
@@ -1021,6 +1076,18 @@ int main(int argc,char **argv) {
       auto *domain=b.CreateSelect(b.CreateICmpEQ(bits,b.getInt64(0)),b.getInt64(0),
           b.CreateSelect(same,b.getInt64(1),b.getInt64(2)));
       word=pointerDomain ? domain : b.CreateSelect(same,b.getInt64(0),bits);
+    }
+    if(relocatedPointerBits) {
+      Value *bits=b.CreateAlignedLoad(b.getInt64Ty(),address,Align(8));
+      Value *domain=b.getInt64(0),*residual=bits;
+      for(auto [argument,offset]:relocationTargets) {
+        auto *base=inputObjects.lookup(argument);
+        auto *target=b.CreateInBoundsGEP(b.getInt8Ty(),base,b.getInt64(offset));
+        auto *same=b.CreateICmpEQ(bits,b.CreatePtrToInt(target,b.getInt64Ty()));
+        domain=b.CreateSelect(same,b.getInt64(argument+1),domain);
+        residual=b.CreateSelect(same,b.getInt64(offset),residual);
+      }
+      word=pointerDomain ? domain : residual;
     }
     b.CreateAlignedStore(b.CreateZExtOrTrunc(word,b.getInt64Ty()),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));
   }
