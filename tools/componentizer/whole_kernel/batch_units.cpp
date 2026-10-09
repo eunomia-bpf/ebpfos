@@ -32,6 +32,8 @@ static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Require
 static cl::opt<unsigned> Shard("shard", cl::init(0)), Shards("shards", cl::init(1));
 static cl::opt<unsigned> Limit("limit", cl::init(0));
 static cl::opt<unsigned> Start("start", cl::init(0)), Count("count", cl::init(0));
+static cl::list<unsigned> Select("select", cl::CommaSeparated,
+    cl::desc("Extract only these stable inventory IDs"));
 static cl::opt<bool> Inventory("inventory", cl::init(false));
 static cl::opt<bool> Prepare("prepare", cl::init(false));
 
@@ -174,6 +176,7 @@ int main(int argc, char **argv) {
     if (root.isDeclaration() || root.isIntrinsic()) continue;
     unsigned index = id++;
     if ((Limit && index >= Limit) || index < Start || (Count && index - Start >= Count) || index % Shards != Shard) continue;
+    if (!Select.empty() && !llvm::is_contained(Select,index)) continue;
     std::set<std::string> calls; unsigned indirect = 0, assembly = 0;
     for (Instruction &i : instructions(root)) if (auto *c = dyn_cast<CallBase>(&i)) {
       if (c->isInlineAsm()) { ++assembly; continue; }
