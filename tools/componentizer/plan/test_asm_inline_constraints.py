@@ -768,6 +768,14 @@ ret i8 %v
                     self.assertIn(f'ashr i{bits}',lifted)
                     self.assertIn('seq_cst',lifted)
                     self.assertNotIn('load volatile',lifted)
+                    source_access=body.replace('%v = call',f'%before=load volatile i{bits},ptr %memory,align {bits//8}\n%v = call').replace(f'ptr align {bits//8} %memory','ptr %memory')
+                    proved,_=self.lower(source_access)
+                    self.assertNotIn(' asm sideeffect "lock',proved)
+                    self.assertIn(f'atomicrmw volatile {operation}',proved)
+                    for control in (source_access.replace(f'align {bits//8}','align 1'),
+                                    source_access.replace(f'%before=load volatile i{bits},ptr %memory,align {bits//8}\n','')):
+                        retained,_=self.lower(control)
+                        self.assertIn(' asm sideeffect "lock',retained)
                     for control in (body.replace('lock; ',''),body.replace('~{memory},',''),
                                     body.replace(f'align {bits//8}','align 1'),
                                     body.replace(f'{{@cc{condition}}}','{@ccz}'),

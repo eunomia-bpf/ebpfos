@@ -54,7 +54,7 @@ inline bool liftLockedMemoryBitUpdate(CallBase *call,InlineAsm *assembly) {
   Value *memory=boundRegister(instruction.getOperand(0).getReg());
   if (!memory || !memory->getType()->isPointerTy() ||
       memory->getType()->getPointerAddressSpace() ||
-      getKnownAlignment(memory,call->getModule()->getDataLayout(),call).value()<bits/8)
+      sourceMemoryAlignment(memory,call,bits/8).value()<bits/8)
     return false;
   Value *index=nullptr;
   const auto &encoded=instruction.getOperand(5);

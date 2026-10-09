@@ -14,25 +14,34 @@ struct answer closure_answer SEC(".bss.answer");
  asm volatile("lock; btc" suffix " %2,%0" : "+m"(word),"=@ccnc"(inverse) : "r"(index) : "memory"); \
  flags|=inverse<<3; \
 } while(0)
-#define TEST_WORDS(type,suffix,width) do { \
- type words[9]; \
+#define DEFINE_UPDATE(name,type,suffix) \
+static __attribute__((noinline)) unsigned name(volatile type *memory,type index) { \
+ /* Keep the memory argument: a source load proves its alignment locally. */ \
+ (void)*memory; \
+ unsigned flags;unsigned char carry,inverse; \
+ BIT_OPERATIONS(suffix,*memory,index); \
+ asm volatile("lock; bts" suffix " $255,%0" : "+m"(*memory),"=@ccc"(carry) : : "memory"); \
+ return flags|((unsigned)carry<<4); \
+}
+DEFINE_UPDATE(update32,int,"l")
+DEFINE_UPDATE(update64,long,"q")
+#define TEST_WORDS(type,suffix,width,update) do { \
+ static type words[9]; \
  _Pragma("unroll") \
  for(unsigned i=0;i<9;++i) words[i]=(type)((seed+i)*0x9e3779b97f4a7c15UL); \
  type index; \
+ type *base=&words[4+(seed&1)]; \
  /* Cover each signed word extent with variable bit positions. */ \
  switch((seed/width)&7) { \
- case 0: index=(type)(seed&(width-1))-(type)(width)*4; BIT_OPERATIONS(suffix,words[4],index); break; \
- case 1: index=(type)(seed&(width-1))-(type)(width)*3; BIT_OPERATIONS(suffix,words[4],index); break; \
- case 2: index=(type)(seed&(width-1))-(type)(width)*2; BIT_OPERATIONS(suffix,words[4],index); break; \
- case 3: index=(type)(seed&(width-1))-(type)(width); BIT_OPERATIONS(suffix,words[4],index); break; \
- case 4: index=(type)(seed&(width-1)); BIT_OPERATIONS(suffix,words[4],index); break; \
- case 5: index=(type)(seed&(width-1))+(type)(width); BIT_OPERATIONS(suffix,words[4],index); break; \
- case 6: index=(type)(seed&(width-1))+(type)(width)*2; BIT_OPERATIONS(suffix,words[4],index); break; \
- default: index=(type)(seed&(width-1))+(type)(width)*3; BIT_OPERATIONS(suffix,words[4],index); break; \
+ case 0: index=(type)(seed&(width-1))-(type)(width)*4; flags=update(base,index); break; \
+ case 1: index=(type)(seed&(width-1))-(type)(width)*3; flags=update(base,index); break; \
+ case 2: index=(type)(seed&(width-1))-(type)(width)*2; flags=update(base,index); break; \
+ case 3: index=(type)(seed&(width-1))-(type)(width); flags=update(base,index); break; \
+ case 4: index=(type)(seed&(width-1)); flags=update(base,index); break; \
+ case 5: index=(type)(seed&(width-1))+(type)(width); flags=update(base,index); break; \
+ case 6: index=(type)(seed&(width-1))+(type)(width)*2; flags=update(base,index); break; \
+ default: index=(type)(seed&(width-1))+(type)(width)*3; flags=update(base,index); break; \
  } \
- /* Immediate indices wrap within one word; they do not span the array. */ \
- asm volatile("lock; bts" suffix " $255,%0" : "+m"(words[4]),"=@ccc"(carry) : : "memory"); \
- flags|=carry<<4; \
  unsigned long digest=0; \
  _Pragma("unroll") \
  for(unsigned i=0;i<9;++i) digest^=(unsigned long)words[i]*(i*17+1); \
@@ -43,9 +52,8 @@ struct answer closure_answer SEC(".bss.answer");
 } while(0)
 SEC("syscall") int write_closure_driver(const struct request *request) {
  unsigned seed=request->seed&511,flags;
- unsigned char carry,inverse;
- if(request->function) {TEST_WORDS(long,"q",64);}
- else {TEST_WORDS(int,"l",32);}
+ if(request->function) {TEST_WORDS(long,"q",64,update64);}
+ else {TEST_WORDS(int,"l",32,update32);}
  closure_answer.result=0;closure_answer.untouched=0;return 0;
 }
 #ifndef NATIVE_ORACLE
