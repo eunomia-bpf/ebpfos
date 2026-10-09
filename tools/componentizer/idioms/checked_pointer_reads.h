@@ -28,7 +28,8 @@ inline bool integerAddressUse(Value &root) {
 }
 inline bool readAddressWordStep(Instruction &instruction,Value &address) {
   if(!instruction.getType()->isIntegerTy(64))return false;
-  if(isa<PHINode>(instruction) || isa<SelectInst>(instruction))return true;
+  if(isa<PHINode>(instruction) || isa<SelectInst>(instruction) ||
+      isa<FreezeInst>(instruction))return true;
   auto *binary=dyn_cast<BinaryOperator>(&instruction);
   if(!binary)return false;
   if(binary->getOpcode()==Instruction::Add ||
@@ -89,6 +90,9 @@ inline bool loadedReadAddress(Value &root) {
     }
     if(auto *gep=dyn_cast<GetElementPtrInst>(value)) {
       pending.push_back(gep->getPointerOperand());continue;
+    }
+    if(auto *freeze=dyn_cast<FreezeInst>(value)) {
+      pending.push_back(freeze->getOperand(0));continue;
     }
     if(auto *cast=dyn_cast<CastInst>(value)) {
       if(!isa<BitCastInst>(cast) && !isa<PtrToIntInst>(cast) && !isa<IntToPtrInst>(cast))return false;
@@ -203,6 +207,15 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
         if (!cast->getType()->isPointerTy())return false;
         if(incomingViews.contains(value))incomingViews.insert(cast);
         pending.push_back(cast);continue;
+      }
+      // Freeze chooses stable bits for an undefined/poison value; it never
+      // establishes a pointee, bounds or write authority. Keep the operation
+      // and close every use of its result, including downstream loaded links.
+      if (auto *freeze=dyn_cast<FreezeInst>(user)) {
+        if (!freeze->getType()->isPointerTy() ||
+            freeze->getType()->getPointerAddressSpace())return false;
+        if(incomingViews.contains(value))incomingViews.insert(freeze);
+        pending.push_back(freeze);continue;
       }
       if (isa<PHINode>(user) || isa<SelectInst>(user)) {
         if(incomingViews.contains(value))incomingViews.insert(cast<Instruction>(user));

@@ -168,7 +168,7 @@ inline bool readAddressArgument(llvm::Argument &argument,
       }
       if (auto *instruction = dyn_cast<Instruction>(user);
           instruction && (isa<PHINode>(instruction) || isa<SelectInst>(instruction) ||
-                          isa<BitCastInst>(instruction))) {
+                          isa<BitCastInst>(instruction) || isa<FreezeInst>(instruction))) {
         if (!instruction->getType()->isPointerTy() || instruction->getType()->getPointerAddressSpace()) return false;
         pending.push_back(instruction); continue;
       }
@@ -260,7 +260,8 @@ inline bool nullableReadOffsets(llvm::Argument &argument, llvm::DominatorTree &d
         if(!gep->hasAllZeroIndices() &&
             !isKnownNonZero(value,layout,0,nullptr,gep,&dominance))return true;
         pending.push_back(gep);
-      } else if(isa<BitCastInst>(user) || isa<PHINode>(user) || isa<SelectInst>(user))
+      } else if(isa<BitCastInst>(user) || isa<PHINode>(user) || isa<SelectInst>(user) ||
+                isa<FreezeInst>(user))
         pending.push_back(cast<Value>(user));
     }
   }
