@@ -5,6 +5,7 @@
 #include "checked_pointer_reads.h"
 #include "bounded_writer_offsets.h"
 #include "joined_writer_offsets.h"
+#include "strided_writer_offsets.h"
 #include "writer_pointer_slots.h"
 #include "literal_pointer_storage.h"
 #include "record_representation_transfers.h"
@@ -118,20 +119,25 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
   SmallVector<std::pair<Value *, WriterOffsets>, 16> pending{{&argument, {}}};
   DenseMap<Value *, WriterOffsets> seen;
   bool writes = false;
-  auto scalarInterval=[&](WriterOffsets range,uint64_t bytes) {
+  auto scalarInterval=[&](WriterOffsets range,uint64_t bytes,Value *address) {
     if(range.low<0 || range.high<range.low || !bytes ||
         uint64_t(range.high)>UINT64_MAX-bytes)return false;
     uint64_t span=uint64_t(range.high-range.low)+bytes;
     if(scalarSpan(range.low,span))return true;
     if(range.low==range.high)return false; // Keep the fixed-span rules below.
-    // Every intervening byte must be mutable scalar storage. This deliberately
-    // excludes strides across padding, pointer slots or annotated fields.
+    // First try one continuous numeric region. Otherwise prove each reachable
+    // strided access separately; intervening pointer/owned slots gain nothing.
     // A bounded compiler scan is conservative; it changes no verifier limit.
-    if(span>65536 || !scalarSpan(range.low,1) ||
-        !scalarSpan(uint64_t(range.high)+bytes-1,1))return false;
-    for(uint64_t byte=0;byte<span;++byte)
-      if(!scalarSpan(uint64_t(range.low)+byte,1))return false;
-    return true;
+    bool covered=span<=65536 && scalarSpan(range.low,1) &&
+        scalarSpan(uint64_t(range.high)+bytes-1,1);
+    for(uint64_t byte=0;covered && byte<span;++byte)
+      covered=scalarSpan(uint64_t(range.low)+byte,1);
+    if(covered)return true;
+    auto congruence=writerCongruence(address);
+    auto root=congruence ? seen.find(congruence->root) : seen.end();
+    return congruence && root!=seen.end() && root->second.low==root->second.high &&
+        stridedWriterOffsets(range,*congruence,root->second.low,
+            [&](uint64_t offset){return scalarSpan(offset,bytes);});
   };
   while (!pending.empty()) {
     auto [value, range] = pending.pop_back_val();
@@ -156,7 +162,8 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
               auto target=destination->offsets;
               return !__builtin_add_overflow(target.low,root->second.low,&target.low) &&
                   !__builtin_add_overflow(target.high,root->second.low,&target.high) &&
-                  scalarInterval(target,layout.getTypeStoreSize(bits.getType()).getFixedValue());
+                  scalarInterval(target,layout.getTypeStoreSize(bits.getType()).getFixedValue(),
+                      store->getPointerOperand());
             }))return false;
         // Address bits remain numeric observations. The original conversion,
         // arithmetic and store stay intact; no pointee or reference is gained.
@@ -191,18 +198,16 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
             length->getValue().getActiveBits()>64)return false;
         uint64_t bytes=length->getZExtValue();
         if(!bytes)return false;
-        if(!scalarInterval(range,bytes)) {
+        if(!scalarInterval(range,bytes,value)) {
+          auto *fill=dyn_cast<MemSetInst>(memory);
+          if(fill && boundedRecordRepresentationClear(*fill)) {
+            writes|=write;continue;
+          }
           if(range.low!=range.high)return false;
           // Exact same-layout, complete unowned records can preserve opaque
           // pointer/union representations. This grants no copied reference or
           // pointee access; source bounds remain an independent stock check.
           if(transfer && completeRecordRepresentationTransfer(*transfer)) {
-            writes|=write;continue;
-          }
-          auto *fill=dyn_cast<MemSetInst>(memory);
-          // Zero spans may cover complete unowned subobjects on this integral
-          // 64-bit pointer target. They consume no reference.
-          if(fill && boundedRecordRepresentationClear(*fill)) {
             writes|=write;continue;
           }
           auto *constant=fill ? dyn_cast<ConstantInt>(fill->getValue()) : nullptr;
@@ -233,7 +238,7 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
           // The entire callee extent must fit declared mutable scalar bytes.
           // A declaration supplies no field identity or pointer authority;
           // pointer slots, qualifiers and uncovered bytes remain excluded.
-          if(!scalarInterval(range,extent))return false;
+          if(!scalarInterval(range,extent,value))return false;
           writes=true;continue;
         }
         auto *formal=forwardView(*call,use,offset);
@@ -303,7 +308,7 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         auto *load = dyn_cast<LoadInst>(user);
         if ((!literalSlot && range.low!=range.high) || (!literalSlot && !copiedSlot && (!load || load->isAtomic() || (!numericPointerRead(*load) && !checkedPointerRead(*load)) ||
             !pointerSpan(offset, bytes.getFixedValue())))) return false;
-      } else if (!literalSlot && !scalarInterval(range, bytes.getFixedValue())) {
+      } else if (!literalSlot && !scalarInterval(range, bytes.getFixedValue(),value)) {
         if(range.low!=range.high)return false;
         // LLVM combines adjacent scalar fields into integer accesses. Prove
         // the original byte span without splitting the operation: each byte

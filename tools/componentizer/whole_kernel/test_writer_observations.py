@@ -7,6 +7,8 @@ typedef unsigned long word;
 struct links { void *p[4][2];word values[3]; };
 void moving_many(struct links *p) { for(word i=0;i<4;i++){p->p[i][0]=&p->p[i][0];p->p[i][1]=&p->p[i][0];}for(word i=0;i<3;i++)p->values[i]=i+7; }
 struct record { void *volatile head; word tail; };
+struct bool_record { _Bool input; word output; };
+void bool_copy(struct bool_record *p) { p->output=p->input ? 11 : 17; }
 void clear_then_link(struct record *p) { p->head=0;p->head=&p->tail; }
 void link_then_clear(struct record *p) { p->head=&p->tail;p->head=0; }
 void conditional_link(struct record *p,unsigned n) { p->head=0;if(n)p->head=&p->tail; }
@@ -67,7 +69,19 @@ def main():
     rejected=run('view-extent',[a.driver.resolve(),'--input',a.out/'source.bc','--entry','moving_many',
         '--memory-input','--observation-selector','--view-input',a.out/'larger.bc','--out',a.out/'rejected.bc'])
     assert rejected.returncode==2 and not (a.out/'rejected.bc').exists()
+    run('bool-native',[a.driver.resolve(),'--input',a.out/'source.bc','--entry','bool_copy',
+        '--memory-input','--native','--out',a.out/'bool.bc']).check_returncode()
+    run('bool-object',['clang-18','-shared','-fPIC',a.out/'bool.bc','-o',a.out/'bool.so']).check_returncode()
+    boolean=ctypes.CDLL(str((a.out/'bool.so').resolve())).__v_scalar_driver
+    boolean.argtypes=[ctypes.POINTER(ctypes.c_uint64)];boolean.restype=ctypes.c_uint32
+    for value in (0,1,2,17,0xffffffff,0xffffffffffffffff):
+        data=request(0,value,29,41,53,0)
+        assert boolean(data)==0 and tuple(data[:2])==(value%2,11 if value%2 else 17),value
+    for source,name in [('source','bool-original'),('bool','bool-cloned')]:
+        run(name,['llvm-extract-18','--func=bool_copy',a.out/(source+'.bc'),'-o',a.out/(name+'.bc')]).check_returncode()
+    run('bool-unchanged',['llvm-diff-18',a.out/'bool-original.bc',a.out/'bool-cloned.bc']).check_returncode()
     summary=dict(accepted=len(accepted),excluded=len(excluded),original_bodies_unchanged=True,
-        null_input_domain_host_checks=4,selected_windows=3,selected_fields=11,view_extent_rejections=1,kvm_execution_claim=False)
+        null_input_domain_host_checks=4,boolean_input_domain_host_checks=6,
+        selected_windows=3,selected_fields=11,view_extent_rejections=1,kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

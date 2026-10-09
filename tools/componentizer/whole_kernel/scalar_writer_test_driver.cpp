@@ -30,7 +30,8 @@ static cl::opt<unsigned> ObservationStart("observation-start",cl::init(0));
 static cl::opt<uint64_t> ScalarInputLimit("scalar-input-limit",cl::init(0));
 static cl::opt<bool> InstructionEffects("instruction-effects",cl::init(false));
 struct WriterField {int64_t offset;IntegerType *type;std::optional<int64_t> selfTarget=std::nullopt;bool zeroWrite=false;
-  std::optional<unsigned> targetArgument=std::nullopt;};
+  std::optional<unsigned> targetArgument=std::nullopt;
+  std::optional<ConstantRange> inputRange=std::nullopt;};
 class WriterReferences : public ValueMaterializer {
   Module &module;
   Function &original;
@@ -167,6 +168,10 @@ static std::optional<WriterView> writerView(Argument &argument) {
   DenseMap<Value *,SmallVector<int64_t,4>> seen;
   auto append=[](auto &fields,WriterField field,bool writing=false) {
     for(auto &old:fields)if(old.offset==field.offset && old.type==field.type) {
+      if(field.inputRange) {
+        old.inputRange=old.inputRange ? old.inputRange->intersectWith(*field.inputRange) : field.inputRange;
+        if(old.inputRange->isEmptySet())return false;
+      }
       if(old.selfTarget==field.selfTarget && old.targetArgument==field.targetArgument) {old.zeroWrite&=field.zeroWrite;return true;}
       // A pointer observation has two possible source values: NULL or the
       // same fixed within-record target. Reject arbitrary integer stores and
@@ -332,6 +337,11 @@ static std::optional<WriterView> writerView(Argument &argument) {
           uint64_t(offset)>=view.bytes ||
           layout.getTypeStoreSize(integer).getFixedValue()>view.bytes-uint64_t(offset))return std::nullopt;
       WriterField field{offset,integer};
+      if(auto *load=dyn_cast<LoadInst>(user))
+        if(auto *range=load->getMetadata(LLVMContext::MD_range)) {
+          field.inputRange=getConstantRangeFromMetadata(*range);
+          if(field.inputRange->isEmptySet())return std::nullopt;
+        }
       auto *store=dyn_cast<StoreInst>(user);
       auto *constant=store ? dyn_cast<Constant>(store->getValueOperand()) : nullptr;
       field.zeroWrite=write && constant && constant->isNullValue();
@@ -450,6 +460,15 @@ int main(int argc,char **argv) {
       // Ordinary scalar observations still receive varying input words.
       Value *initial=field.selfTarget ? ConstantInt::get(field.type,0) :
           b.CreateZExtOrTrunc(word,field.type);
+      // Source range metadata constrains defined input values (notably C
+      // Boolean storage). Select that test domain equally in both guests;
+      // retain the original body and give it no new assumptions or guards.
+      if(field.inputRange && !field.inputRange->isFullSet()) {
+        if(field.selfTarget && !field.inputRange->contains(APInt(field.type->getBitWidth(),0)))return 2;
+        auto size=field.inputRange->getUpper()-field.inputRange->getLower();
+        initial=b.CreateAdd(b.CreateURem(initial,ConstantInt::get(field.type,size)),
+            ConstantInt::get(field.type,field.inputRange->getLower()));
+      }
       b.CreateAlignedStore(initial,address,Align(1));
     }
     for(auto field:view.fields)observations.push_back({

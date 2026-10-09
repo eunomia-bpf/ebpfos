@@ -43,6 +43,19 @@
 | Fixed zero spans include complete unowned pointer/union subobjects, numeric bytes and padding | **Five additional whole-image interfaces**, all verifier-core register-state writers; zero losses | `bpf_mark_reg_unknown_imprecise`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs covering all 18 original output views, zero mismatches**; executable bytes unchanged |
 | Numeric byte spans may cross mutable bitfield storage units and adjacent padding | **One additional whole-image interface**, `fileattr_fill_flags`; zero losses; original fills, masks and widths retained | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all six original views, zero mismatches**; unchanged executable bytes |
 | Bounded source and destination self-link ranges stay inside one complete mutable source record | All **187** WK silent-store functions analyzed after the same lifter/optimization stages: **one new interface**, scheduler `init_rt_rq`; zero losses | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **45-instruction** bytecode. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **208 observed views** through 42 windows; native retains its original assembly |
+| Bounded strided scalar writes and zero fills check actual array-element spans, retaining intervening pointer/owned fields | Whole-image interfaces **603 → 605**, zero losses; all **187** WK store rows analyzed after the lifter: **30 → 31**, verifier-core `init_func_state` | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **171-instruction** object. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **228 original views** through 46 windows; exact execution object also canonical stock-admitted |
+
+- Strided-writer raw: `results/u-record-effects-20261009.tar.gz`; summary:
+  `results/u-record-effects-20261009/summary.json`. **12 contracts / 16 exclusions**
+  plus zero-fill, transfer, induction and observation controls pass. Final
+  objects match the loaded/executed objects byte for byte; native body unchanged.
+  Canonical load processes 472 instructions, limit 1,000,000. Execution uses
+  the existing NET=y image with the unchanged checker; native Linux runs
+  separately on the canonical image. Source Boolean load ranges constrain only
+  private test inputs. The atomic-pointer probe gained no admission and was
+  reverted; the initial extracted unit's missing `tnum_unknown` definition is
+  retained in raw failures. Full WK remains **13,761 / 2,382 / 2,228**; this
+  rule's full-run admission delta is pending.
 
 - Moving-self-link raw: `results/u-moving-selflinks-20261009.tar.gz`; summary:
   `results/u-moving-selflinks-20261009/summary.json`. **8 contracts / 20 exclusions**

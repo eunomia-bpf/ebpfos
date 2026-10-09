@@ -2,6 +2,7 @@
 #pragma once
 #include "source_pointer_storage.h"
 #include "writable_scalar_arguments.h"
+#include "strided_writer_offsets.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -158,11 +159,13 @@ inline bool boundedRecordRepresentationClear(llvm::MemSetInst &fill) {
       length->getValue().getActiveBits()>64 || fill.getDestAddressSpace() ||
       fill.getModule()->getDataLayout().getPointerSize(0)!=8 ||
       fill.getModule()->getDataLayout().isNonIntegralPointerType(fill.getDest()->getType()))return false;
-  int64_t offset=0;
-  auto *address=GetPointerBaseWithConstantOffset(fill.getDest(),offset,
-      fill.getModule()->getDataLayout());
-  auto *type=representationSourceRecord(address,false);
-  return type && offset>=0 && zeroRepresentationSpan(type,uint64_t(offset),length->getZExtValue());
+  auto address=joinedWriterOffsets(fill.getDest());
+  auto congruence=writerCongruence(fill.getDest());
+  auto *type=address ? representationSourceRecord(address->root,false) : nullptr;
+  return type && congruence && congruence->root==address->root &&
+      stridedWriterOffsets(address->offsets,*congruence,0,[&](uint64_t offset) {
+        return zeroRepresentationSpan(type,offset,length->getZExtValue());
+      });
 }
 // A copy-only source needs its byte extent, not native record identity or
 // typed-pointer field loads. Leave NULL guards intact; stock verification must
