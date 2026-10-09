@@ -2,6 +2,7 @@
 
 | Rule / step | Whole-image output | Newly admitted | Differential test |
 | --- | --- | --- | --- |
+| Closed integer-record output sequences declare the actual bounded byte extent, retaining source element types and operations | All **170** latest WK writer failures paired: **167 → 167 compiled / 18 → 20 admitted**, no losses | Core `init_scattered_cpuid_features` and `pe_prog_convert_ctx_access`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged BPF instruction emitter, **4,096 pairs, 11 original views across three windows, zero mismatches**; both special-offset branches covered; exact object stock-admitted; 15-byte caller buffer rejected against the 16-byte contract |
 | Full pointer-representation copies through declared union views require every alternative to be unowned; preserve source stores and grant no pointee authority | All **170** latest WK writer failures paired: **167 → 167 compiled / 15 → 18 admitted**, no losses | Core `set_timer_callback_state`, `set_task_work_schedule_callback_state`, and `freader_init_from_mem`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged timer constructor body, **4,096 pairs, 83 field observations across 17 windows, zero mismatches**; exact execution object also canonical stock-admitted |
 | Narrow declared numeric union views may update an overlapping unowned representation; retain untouched bytes and grant no pointer authority | All **170** latest WK writer failures paired: **167 → 167 compiled / 13 → 15 admitted**, no losses; executable bytes unchanged | `pe_prog_is_valid_access` and core BPF `set_user_ringbuf_callback_state`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged callback-state body, **4,096 pairs, 121 fields across 25 windows, zero mismatches**; exact execution object also canonical stock-admitted |
 | Declared numeric union views may overlap complete unowned representations; no pointer interpretation or ownership transfer | All **170** latest WK writer failures paired: **167 → 167 compiled / 9 → 13 admitted**, no losses; executable bytes unchanged | Core `intel_pebs_aliases_core2`, `intel_pebs_aliases_snb`, `intel_pebs_aliases_ivb`, `intel_pebs_aliases_skl`: **0 → 1 each**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged Core 2 body, **4,096 pairs, zero mismatches**; **64 rewritten / 4,032 unchanged** outcomes; exact execution object also canonical stock-admitted |
@@ -52,6 +53,19 @@
 | Acyclic PHI/select writers retain every same-layout argument and close each argument's full use graph | Whole-image interfaces **605 → 607**, zero losses; all **187** WK store rows analyzed after the lifter: **31 → 33**, both arguments of verifier-core `regs_refine_cond_op` | Representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **482-instruction** object. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **22 original views** through five windows; exact execution object also canonical stock-admitted |
 | Complete embedded same-layout copies retain unowned representations; closed copy sources declare required bounded memory | Whole-image writer interfaces **607 → 616**, zero losses; all **187** WK store rows: **33 → 34**, verifier-core `set_loop_callback_state` | Representative with valid calling entry **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **107-instruction** body and executable input bytes. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs, zero mismatches**, all **87 original views** through 18 windows; exact execution object also canonical stock-admitted |
 | Union scalar spans intersect each alternative's actual extent; shorter alternatives contribute padding without extending pointer, const or owned fields | Whole-image writer interfaces **616 → 623**, zero losses; all **187** WK store rows: **34 → 36**, core `fpstate_init_user` and `amd_pmu_lbr_hw_config` | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**, unchanged **10-instruction** body and executable input bytes. **Next full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs × four original views, zero mismatches**; native body and feature-test assembly unchanged; exact execution object also canonical stock-admitted |
+
+- Record-sequence raw: `results/u-record-sequences-20261009.tar.gz`; summary:
+  `results/u-record-sequences-20261009/summary.json`. Nine host contracts /
+  twelve exclusions and existing eleven byte contracts / eighteen exclusions
+  pass. All 167 real function bodies retain identical executable bytes; two
+  diagnostic entries allocate the larger declared extent. The native body is
+  unchanged. Callers must supply the required writable memory: the stock
+  verifier rejects the isolated 15-byte output against 16 bytes. No LLVM
+  nonnull fact, ownership transfer or pointer authority is introduced. Each
+  special offset (168 and 176) occurs sixteen times in the differential;
+  private-object testing does not establish kernel boot. Latest completed
+  full WK remains **13,794 compiled / 2,495 admitted / 2,338 closure-complete**;
+  the full-run gain is pending.
 
 - Union-pointer raw: `results/u-union-pointer-slots-20261009.tar.gz`; summary:
   `results/u-union-pointer-slots-20261009/summary.json`. Four union-copy

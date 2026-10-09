@@ -1,11 +1,44 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "writable_scalar_arguments.h"
+#include "source_pointer_storage.h"
 #include "bounded_writer_offsets.h"
 #include "llvm/IR/Operator.h"
 
 namespace ebpfos {
-// A C pointer to one scalar can name an array. Bounded integer accesses
+// Integer-only records can also form output arrays. Inspect all declared
+// alternatives: const, opaque, annotated and pointer storage grant no such
+// byte extent. Bitfield masks and padding stay in the original instructions.
+inline bool numericSequenceStorage(llvm::DIType *source,
+                                   llvm::SmallPtrSetImpl<llvm::DIType *> &active) {
+  using namespace llvm;
+  auto *type=mutableStorageType(source);
+  if(!type || !type->getSizeInBits() || !active.insert(type).second)return false;
+  struct Pop {SmallPtrSetImpl<DIType *> &active;DIType *type;
+    ~Pop(){active.erase(type);} } pop{active,type};
+  if(auto *basic=dyn_cast<DIBasicType>(type)) {
+    auto encoding=basic->getEncoding();
+    return encoding==dwarf::DW_ATE_signed || encoding==dwarf::DW_ATE_unsigned ||
+        encoding==dwarf::DW_ATE_signed_char || encoding==dwarf::DW_ATE_unsigned_char ||
+        encoding==dwarf::DW_ATE_boolean;
+  }
+  auto *record=dyn_cast<DICompositeType>(type);
+  if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return false;
+  if(record->getTag()==dwarf::DW_TAG_enumeration_type)return true;
+  if(record->getTag()==dwarf::DW_TAG_array_type)
+    return numericSequenceStorage(record->getBaseType(),active);
+  if(record->getTag()!=dwarf::DW_TAG_structure_type &&
+      record->getTag()!=dwarf::DW_TAG_union_type)return false;
+  for(DINode *node:record->getElements()) {
+    auto *member=dyn_cast<DIDerivedType>(node);
+    if(!member || member->getTag()!=dwarf::DW_TAG_member)return false;
+    if(member->isStaticMember())continue;
+    if(!member->getAnnotations().empty() ||
+        !numericSequenceStorage(member->getBaseType(),active))return false;
+  }
+  return true;
+}
+// A C pointer to one scalar or integer record can name an array. Bounded integer accesses
 // establish the minimum complete writable byte range required by that ABI;
 // they do not establish an LLVM nonnull fact or extend an incoming object.
 inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source) {
@@ -27,7 +60,15 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type || !pointer->getAnnotations().empty() ||
       pointer->getSizeInBits()!=layout.getPointerSizeInBits(0))return 0;
   uint64_t element=writableScalarExtent(argument,source);
-  if(pointer->getBaseType() && !element)return 0; // No const, pointer or record authority.
+  if(pointer->getBaseType() && !element) {
+    SmallPtrSet<DIType *,16> active;
+    auto *record=dyn_cast_or_null<DICompositeType>(strip(pointer->getBaseType()));
+    if(!record || record->getTag()!=dwarf::DW_TAG_structure_type ||
+        !record->getSizeInBits() || record->getSizeInBits()%8 ||
+        !numericSequenceStorage(record,active))return 0;
+    element=record->getSizeInBits()/8;
+  }
+  if(element>UINT32_MAX)return 0;
   uint64_t extent=element;bool written=false;
   SmallVector<std::pair<Value *,WriterOffsets>,16> pending{{&argument,{}}};
   DenseMap<Value *,WriterOffsets> seen;

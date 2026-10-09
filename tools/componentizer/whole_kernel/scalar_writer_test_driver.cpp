@@ -19,6 +19,7 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "../idioms/numeric_pointer_reads.h"
 #include "../idioms/literal_pointer_storage.h"
+#include "../idioms/writable_byte_arguments.h"
 #include "fixed_writer_addresses.h"
 #include <optional>
 using namespace llvm;
@@ -26,6 +27,8 @@ static cl::opt<std::string> Input("input",cl::Required),Out("out",cl::Required),
 static cl::opt<std::string> ViewInput("view-input",cl::init(""));
 static cl::opt<bool> Native("native",cl::init(false)),MemoryInput("memory-input",cl::init(false));
 static cl::opt<std::string> Control("writer-control",cl::init("valid"));
+static cl::opt<unsigned> ShortArgument("writer-short-argument",cl::init(~0u),
+    cl::desc("undersized control: shorten only this memory argument by one byte"));
 static cl::opt<bool> ObservationSelector("observation-selector",cl::init(false));
 static cl::opt<unsigned> ObservationStart("observation-start",cl::init(0));
 static cl::opt<unsigned> WriterInputWord("writer-input-word",cl::init(1),
@@ -179,7 +182,11 @@ struct WriterView {
 static DIType *pointeeDescription(Argument &argument) {
   auto *scope=argument.getParent()->getSubprogram();
   if(!scope || !scope->getType())return nullptr;
-  auto types=scope->getType()->getTypeArray();
+  auto *signature=scope->getType();
+  if(auto *original=argument.getParent()->getMetadata("ebpfos.source.value-abi"))
+    if(original->getNumOperands()==1)
+      if(auto *source=dyn_cast_or_null<DISubroutineType>(original->getOperand(0)))signature=source;
+  auto types=signature->getTypeArray();
   if(types.size()!=argument.getParent()->arg_size()+1)return nullptr;
   DIType *type=dyn_cast_or_null<DIType>(types[argument.getArgNo()+1]);
   while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
@@ -193,6 +200,11 @@ static DIType *pointeeDescription(Argument &argument) {
 static std::optional<WriterView> writerView(Argument &argument) {
   auto *type=pointeeDescription(argument);if(!type)return std::nullopt;
   WriterView view{type->getSizeInBits()/8,std::max(uint64_t(8),uint64_t(type->getAlignInBits()/8)),{}, {}};
+  // A record pointer can designate an output array. Allocate the actual
+  // statically bounded byte requirement in both private guests; preserve the
+  // original source element description and every body instruction.
+  view.bytes=std::max(view.bytes,ebpfos::writableByteExtent(argument,
+      ebpfos::scalarArgumentSource(argument)));
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
   SmallVector<std::pair<Value *,int64_t>,16> pending{{&argument,0}};
   DenseMap<Value *,SmallVector<int64_t,4>> seen;
@@ -428,6 +440,9 @@ int main(int argc,char **argv) {
   if(!source) {error.print(argv[0],errs());return 1;}
   auto *original=source->getFunction(Entry);
   if(!original || original->isDeclaration() || original->isVarArg() || original->arg_size()>5)return 2;
+  if(ShortArgument.getNumOccurrences() &&
+      (Control!="undersized" || ShortArgument>=original->arg_size() ||
+       !original->getArg(ShortArgument)->getType()->isPointerTy()))return 2;
   auto *resultType=original->getReturnType();
   if(!resultType->isVoidTy() &&
       (!resultType->isIntegerTy() || resultType->getIntegerBitWidth()>64))return 2;
@@ -448,7 +463,9 @@ int main(int argc,char **argv) {
     if(!arg.getType()->isPointerTy() || arg.getType()->getPointerAddressSpace())return 2;
     auto view=writerView(*viewRoot->getArg(arg.getArgNo()));if(!view) {errs()<<"unsupported writer view: "<<arg<<'\n';return 2;}
     auto *originalType=pointeeDescription(arg);
-    if(!originalType || originalType->getSizeInBits()/8!=view->bytes)return 2;
+    auto *viewType=pointeeDescription(*viewRoot->getArg(arg.getArgNo()));
+    if(!originalType || !viewType || originalType->getSizeInBits()!=viewType->getSizeInBits() ||
+        originalType->getSizeInBits()/8>view->bytes)return 2;
     outputs+=view->fields.size();writes+=view->writes.size();views.try_emplace(arg.getArgNo(),std::move(*view));
   }
   bool window=ObservationSelector || ObservationStart.getNumOccurrences()!=0;
@@ -503,9 +520,15 @@ int main(int argc,char **argv) {
     }
     auto &view=found->second;
     if(Control=="null") {args.push_back(ConstantPointerNull::get(cast<PointerType>(arg.getType())));continue;}
-    auto *bytes=ArrayType::get(b.getInt8Ty(),view.bytes-(Control=="undersized"));
+    bool shortened=Control=="undersized" &&
+        (!ShortArgument.getNumOccurrences() || ShortArgument==arg.getArgNo());
+    auto *bytes=ArrayType::get(b.getInt8Ty(),view.bytes-shortened);
     auto *data=new GlobalVariable(*unit,bytes,Control=="readonly",GlobalValue::InternalLinkage,ConstantAggregateZero::get(bytes),"__u_writer_input");
     data->setAlignment(Align(view.alignment));
+    // Place an isolated undersized control in its own standard libbpf data
+    // map. Packing it beside another global would leave backing map bytes
+    // beyond the shortened C object and fail to test the required boundary.
+    if(shortened && ShortArgument.getNumOccurrences())data->setSection(".bss.u_writer_short");
     if(Control!="valid") {args.push_back(data);continue;}
     unsigned i=0;
     for(auto field:view.fields) {
