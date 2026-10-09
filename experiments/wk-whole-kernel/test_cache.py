@@ -1,8 +1,10 @@
 """Cache invalidation and reuse must preserve real compiler/stock evidence."""
 import gzip
+import io
 import json
 from pathlib import Path
 import tempfile
+import tarfile
 import unittest
 from unittest.mock import patch
 
@@ -90,6 +92,46 @@ class Caching(unittest.TestCase):
         recipe={'kind':'build','headers':'old'}
         self.cache.command(recipe,[],self.root/'log.gz',{},invoke,validate=lambda:False)
         self.assertIsNone(self.cache.read(key(recipe)))
+
+    def test_collection_uses_completion_time_not_diagnostic_name_order(self):
+        self.cache.close(True)
+        for name in ['zzz-old-diagnostic','aaa-baseline','bbb-replay']:
+            cache=Cache(self.root/'cache',self.root/name)
+            cache.put(key(name),{'kind':'observed-output'})
+            cache.close(True)
+        cache.prune()
+        self.assertFalse(self.cache.path('records',key('zzz-old-diagnostic'),'.zip').exists())
+        self.assertTrue(self.cache.path('records',key('aaa-baseline'),'.zip').exists())
+        self.assertTrue(self.cache.path('records',key('bbb-replay'),'.zip').exists())
+
+    def test_snapshot_restores_only_requested_plugin_change(self):
+        from single_pass_benchmark import restore
+        snapshot=self.root/'snapshot';(snapshot/'compiler').mkdir(parents=True)
+        expected={'reader':b'reader','loop-counts.so':b'old loops','types.so':b'types'}
+        for name,data in expected.items():
+            (snapshot/'compiler'/(name+'.gz')).write_bytes(gzip.compress(data))
+        recipe=[['optimize',['loop-counts'],'existing-recipe']]
+        (snapshot/'identity.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+            compiler={name:content(data) for name,data in expected.items()},lowering_stages=recipe)).encode()))
+        replacement=self.root/'replacement.so';replacement.write_bytes(b'new loops')
+        build=self.root/'build';build.mkdir()
+        self.assertEqual(restore(build,snapshot,{'loop-counts.so':replacement}),recipe)
+        self.assertEqual((build/'reader').read_bytes(),expected['reader'])
+        self.assertEqual((build/'types.so').read_bytes(),expected['types.so'])
+        self.assertEqual((build/'loop-counts.so').read_bytes(),b'new loops')
+
+    def test_single_pass_replay_is_not_a_production_delta_baseline(self):
+        from report import previous_reports
+        results=self.root/'results';history=results/'wk-history';history.mkdir(parents=True)
+        for number,benchmark in [(1,False),(2,True)]:
+            name=f'wk-20261009T00000{number}Z'
+            summary=gzip.compress(json.dumps(dict(diagnostic=False,benchmark=benchmark,raw=name)).encode())
+            folder=results/name;folder.mkdir();(folder/'summary.json.gz').write_bytes(summary)
+            with tarfile.open(history/(name+'.tar.gz'),'w:gz') as archive:
+                member=tarfile.TarInfo('summary.json.gz');member.size=len(summary)
+                archive.addfile(member,io.BytesIO(summary))
+        self.assertEqual([r['raw'] for r in previous_reports(results,'wk-20261009T000003Z')],
+                         ['wk-20261009T000001Z'])
 
 
 if __name__=='__main__':unittest.main()

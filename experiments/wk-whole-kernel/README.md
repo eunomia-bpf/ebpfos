@@ -164,6 +164,14 @@ never collects during an active compiler/measurement.
 KVM admission and a caller admitted before a real global callee rejection,
 then reuses unchanged compile/load outputs. Its timing is a bounded control,
 not a whole-image single-rule timing; the latter belongs in STATUS.
+A queued `.build/wk-whole-kernel/single-pass-benchmark.json` names a plugin and
+replacement binary. After cache bootstrap, the same watcher sequentially
+replays the complete image with the preceding compiler snapshot and only that
+plugin replaced. It audits every row, records total elapsed time in
+`single-pass-timing.json.gz`, and publishes the timing beside the current
+report. Benchmark tables retain their actual frozen compiler identities and
+are excluded from subsequent production delta baselines. This does not start
+a competing full batch or copy canonical assets.
 
 Batch regression checks:
 

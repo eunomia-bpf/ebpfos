@@ -130,6 +130,7 @@ class Cache:
     def snapshot(self, complete=False):
         with self.lock:
             data = dict(elapsed_seconds=time.monotonic()-self.started,
+                        observed_unix=time.time(),
                         operations=dict(self.counts), complete=complete,
                         records=sorted(self.used), blobs=sorted(self.blobs), run=str(self.run))
         self.run.mkdir(parents=True, exist_ok=True)
@@ -139,6 +140,7 @@ class Cache:
         return data
 
     def close(self, complete=False):
+        if self.lease.closed: return
         self.snapshot(complete)
         self.lease.close()
 
@@ -150,6 +152,7 @@ class Cache:
             except BlockingIOError: return
             manifests = sorted((self.root/'manifests').glob('*.json.gz'))
             entries = [(p,json.loads(gzip.decompress(p.read_bytes()))) for p in manifests]
+            entries.sort(key=lambda item:item[1].get('observed_unix',item[0].stat().st_mtime))
             completed = [p for p,data in entries if data['complete']][-2:]
             keep = [data for p,data in entries if p in completed or not data['complete']]
             for category, field, suffix in [('records','records','.zip'),('blobs','blobs','.gz')]:

@@ -92,7 +92,9 @@ def source_key():
         if p.suffix in {'.cpp', '.h'}:
             h.update(str(p.relative_to(ROOT)).encode()); h.update(p.read_bytes())
     for p in sorted(HERE.glob('*.py')): h.update(p.read_bytes())
-    for p in [image_btf(), image_binary()]: h.update(digest(p).encode())
+    for p in [image_btf(), image_binary(), *[CANONICAL/name for name in
+            ['linked-ir.bc','vmlinux.btf','p-source-table.tsv','feature-bits.tsv','libbpf-current-cc0b.a']]]:
+        h.update(digest(p).encode())
     return h.hexdigest()
 
 
@@ -729,8 +731,16 @@ def run_once(args):
         source_table=digest(CANONICAL/'p-source-table.tsv'),features=digest(CANONICAL/'feature-bits.tsv'),
         libbpf=digest(CANONICAL/'libbpf-current-cc0b.a'),
         llvm=digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
-    print(f'run {run}; compiler source {key[:12]}', flush=True)
-    build_all(build, run, args.jobs)
+    snapshot = getattr(args,'compiler_snapshot',None)
+    print(f'run {run}; compiler '+('snapshot '+str(snapshot) if snapshot else 'source '+key[:12]),flush=True)
+    if snapshot:
+        from single_pass_benchmark import restore
+        FROZEN_STAGES = restore(build,snapshot,args.plugin_replacements)
+        from cache import key as cache_key
+        key = cache_key(dict(compiler={p.name:digest(p) for p in build.iterdir() if p.is_file()},
+                             context=CACHE.context,stages=FROZEN_STAGES))
+        print(f'frozen compiler artifacts {key[:12]}',flush=True)
+    else: build_all(build, run, args.jobs)
     rc, names = invoke([build/'driver', '--input', CANONICAL/'linked-ir.bc', '--out', '/dev/null', '--source-names'], run/'source-names.gz')
     if rc: raise RuntimeError('source debug names: '+names[-2000:])
     packed(run/'function-debug-names.tsv.gz', names.encode())
@@ -744,6 +754,7 @@ def run_once(args):
         kernel_build=str(KERNEL_BUILD) if KERNEL_BUILD else None,
         llvm=subprocess.check_output(['llc-18', '--version'], text=True), git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
         measurement_protocol=dict(verifier_log_level=2,section_layout='ordinary BPF sections'),
+        compiler_snapshot=str(snapshot) if snapshot else None,
         lowering_stages=stages(build,None,None))).encode())
     # Inventory before compiler-generated binding/dispatch helpers: denominator.
     rc, text = invoke([build/'units', '--input', CANONICAL/'linked-ir.bc', '--out', build/'original', '--inventory'], run/'inventory.gz')
@@ -1002,6 +1013,9 @@ def main():
         key = source_key()
         try:
             key = resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
+            if args.watch:
+                from single_pass_benchmark import pending
+                pending(args)
         except Exception as error:
             if CACHE is not None: CACHE.close(False); CACHE = None
             if not args.watch: raise

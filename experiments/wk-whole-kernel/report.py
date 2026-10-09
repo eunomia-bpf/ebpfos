@@ -350,7 +350,7 @@ def previous_reports(results, before, inputs=None):
                     data['comparison_inputs'] = comparison_inputs(json.load(stream))
                 break
         if data is None: raise ValueError(f'{name}: retained summary missing')
-        if not data['diagnostic']: reports[name] = data
+        if not data['diagnostic'] and not data.get('benchmark'): reports[name] = data
     # Prefer the current saved summary if it also has an older archive.
     for path in sorted(results.glob('wk-*/summary.json.gz')):
         if path.parent.name >= before: continue
@@ -360,7 +360,7 @@ def previous_reports(results, before, inputs=None):
             if identity.exists():
                 with gzip.open(identity, 'rt') as stream:
                     data['comparison_inputs'] = comparison_inputs(json.load(stream))
-        if not data['diagnostic']: reports[path.parent.name] = data
+        if not data['diagnostic'] and not data.get('benchmark'): reports[path.parent.name] = data
     return [reports[name] for name in sorted(reports)
             if inputs is None or reports[name].get('comparison_inputs') == inputs]
 
@@ -444,6 +444,10 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         statuses=dict(Counter(r['verification'] for r in rows)), clusters=clusters, blocking_callees=dependencies,
         raw=str(run.relative_to(ROOT)), diagnostic=bool(limit))
     summary['own_body_admitted'] = summary['admitted']
+    cache_identity={}
+    if (run/'identity.json.gz').exists():
+        with gzip.open(run/'identity.json.gz','rt') as stream: cache_identity=json.load(stream)
+    summary['benchmark'] = bool(cache_identity.get('compiler_snapshot'))
     metrics = run/'cache-metrics.json.gz'
     if metrics.exists():
         with gzip.open(metrics,'rt') as stream: cached=json.load(stream)
@@ -521,7 +525,14 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         header += (f'Content-addressed rerun: {metrics["pre_report_seconds"]:.1f}s before reporting/audit; '
             f'{operations.get("stock_load_reused",0)} reused stock loads, '
             f'{operations.get("stock_load_executed",0)} new KVM loads. '
-            'Cached raw logs undergo the same named-body/closure audit.\n\n')
+            'Cached raw logs undergo the same named-body/closure audit.')
+        timing=ROOT/'results/wk-cache/single-pass-timing.json.gz'
+        if timing.exists():
+            with gzip.open(timing,'rt') as stream: measured=json.load(stream)
+            if comparison_inputs({'input':measured['input']}) == summary['comparison_inputs']:
+                from single_pass_benchmark import timing_line
+                header += ' '+timing_line(measured)
+        header += '\n\n'
     if summary['measurement_protocol']['verifier_log_level'] == 1:
         header += 'Stock log level 1 discards earlier successful checks; missing named verdicts remain unmeasured.\n\n'
     if summary['statuses'].get('not_checked') and any(c['cause'].startswith('btf_name_ambiguous') for c in clusters):
@@ -554,6 +565,6 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     with gzip.open(run/'STATUS.md.gz', 'wt') as stream: stream.write(header)
     # Alternate L1 rounds can finish beside the canonical watcher. Keep their
     # reports with their own image results unless publication was requested.
-    if not limit and not identity.get('kernel_build'):
+    if not limit and not identity.get('kernel_build') and not identity.get('compiler_snapshot'):
         (HERE/'STATUS.md').write_text(header)
     return summary

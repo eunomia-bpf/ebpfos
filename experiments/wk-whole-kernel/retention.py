@@ -11,7 +11,7 @@ from zipfile import ZIP_STORED, ZipFile
 
 METADATA = ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jsonl.gz',
             'functions.tsv.gz', 'function-debug-names.tsv.gz', 'identity.json.gz',
-            'function-delta.json.gz', 'whole-run-audit.json.gz')
+            'function-delta.json.gz', 'whole-run-audit.json.gz', 'single-pass-timing.json.gz')
 RUN_NAME = r'wk-\d{8}T\d{6}Z'
 
 
