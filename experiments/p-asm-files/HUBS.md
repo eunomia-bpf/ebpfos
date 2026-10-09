@@ -12,6 +12,8 @@ Blocking counts overlap (WK's completed ranking); they are not gains.
 | GS MOV32rm with typed CPU storage (`_prb_read_valid`, 8,857 blocked) | Pending; U owns GS semantics | U's differential tests |
 
 Stock typed memory checks require a readable/writable source footprint.
+Eight load-only KVM controls admit the exact 1/2/4/8-byte MOV footprints and
+reject undersized/null sources: `results/p-fault-bounds-20261009.tar.gz`.
 Unknown kernel addresses, actual recovery, readonly sources and P7 context
 remain open. The native null-address SMAP failure is retained; the typed
 proof rejects that address. No probe-read substitution is used.
