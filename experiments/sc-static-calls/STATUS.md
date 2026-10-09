@@ -3,6 +3,7 @@
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | Fixed stack code-slot candidate: deferred; no canonical effect change | 0; compiler unchanged | Not executed |
+| Non-overlapping bitfield candidate: deferred; no hub closed | 0; compiler unchanged | Not executed |
 | Exact code transport retains every native slot alternative | 0 credited; next full WK pending | KVM pending |
 | Unknown writes retain every matching native callback field | 0 credited; next full WK pending | KVM pending |
 | All matching native SSA declarations constrain memory effects | 0 credited; next full WK pending | KVM pending |
@@ -33,6 +34,11 @@ ranking; their unresolved updates/writer effects remain the blocking work.
 Candidate evidence: `results/sc-stack-code-transport-20261009.tar.gz`:
 `decision.json`, `summary.json`, `checks.json`, `candidate.diff`, compiler
 snapshots and raw logs. No WK admission or KVM execution credited.
+The bitfield candidate also stays out: 22 unassigned writes become 18 data
+writes and four scoped callback writes in device construction, with no CORE
+member sites or closed sets. Both suites and canonical verification pass.
+Evidence: `results/sc-bitfield-code-transport-20261009.tar.gz`, same files
+plus binding-writer and object-effect comparisons.
 
 Raw: `results/sc-code-transport-fields-20261009.tar.gz`: `summary.json`,
 `checks.json`, effect deltas, before/guarded reports, compiler snapshots,
