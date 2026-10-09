@@ -1,10 +1,10 @@
-# Common core — 2026-10-08
+# Common core — 2026-10-09
 
 **WK's current preparation graph has a minimal lock-dependent set of 2,264
 nodes: 2,142 image functions and 122 other nodes. Every member is reached by
 14,345/21,462 image roots (66.84%).** This is a dependency priority, not admission.
 
-Input: `results/wk-20261008T191144Z/functions.tsv.gz` (21,292 prepared bodies).
+Input: `results/wk-20261008T215402Z/functions.tsv.gz` (21,292 prepared bodies).
 Canonical LLVM 18.1.3 IR stays at `/workspaces/canonical/20261006-2d3e88d9f/`.
 Saved image membership supplies 21,462 roots, including bodies absent from WK.
 Each root counts once, including itself, through cycles and repeated paths.
@@ -35,11 +35,11 @@ in WK's graph, including binding entries and `copy_mc_enhanced_fast_string` /
 presence is not a lowering failure. Missing targets can enlarge the closure.
 These counts are neither BusyBox call frequency nor predicted admission gains.
 
-Raw: `results/m2-core-wk-191144-20261008.tar.gz`: full `ranked-functions.tsv` (22,098
+Raw: `results/m2-core-wk-215402-20261009.tar.gz`: full `ranked-functions.tsv` (22,098
 names), `majority-core.tsv`, `common-core.tsv`, summary and report script.
 SCC bitsets agree with independent traversal of 31 actual image roots.
-The previous WK ranking remains in `results/m2-core-wk-151701-20261008.tar.gz`;
-graph changes do not establish compiler progress.
+The graph is unchanged from `results/m2-core-wk-191144-20261008.tar.gz`;
+graph ranking does not establish compiler progress.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | ---: | --- |
