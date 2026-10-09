@@ -504,33 +504,32 @@ def classify(text):
 def verifier_failure(text):
     """Find the terminating diagnostic, before verifier statistics."""
     lines = text.splitlines()
-    instruction_lines = [(n, int(match[1])) for n, line in enumerate(lines)
-                         if (match := re.match(r'^\s*(\d+): \([0-9a-f]+\)', line))]
     # BTF setup can print a failed optional argument description and still
     # continue verification. Static-call argument tags do this too. A later
     # instruction proves that such a diagnostic did not terminate the load.
-    last_instruction_line = instruction_lines[-1][0] if instruction_lines else -1
+    last_instruction_line = -1
+    last_instruction = None
+    # Limits can leave millions of instruction/state lines. Only the final
+    # instruction and the diagnostic tail determine this result.
+    for n in range(len(lines) - 1, -1, -1):
+        if match := re.match(r'^\s*(\d+): \([0-9a-f]+\)', lines[n]):
+            last_instruction_line = n
+            last_instruction = int(match[1])
+            break
     pattern = re.compile(r"invalid mem access|invalid access to|access beyond|type=.*expected=|invalid bpf_context|"
         r"not allowed|prohibited|unsupported|unreleased reference|infinite loop|back-edge|"
         r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
         r"return value not void or scalar|invalid|cannot", re.I)
-    candidates = []
-    for n, line in enumerate(lines):
+    for line in lines[last_instruction_line + 1:]:
         if line.lstrip().startswith((';', 'libbpf: elf: skipping')): continue
         if pattern.search(line) and not re.match(r'^\s*\d+:', line):
-            candidates.append((n, line.strip()))
-    terminating = [(n, line) for n, line in candidates if n > last_instruction_line]
-    if terminating:
-        n, failure = terminating[0]
-        preceding = [pc for line, pc in instruction_lines if line < n]
-        return failure, preceding[-1] if preceding else None
-    if instruction_lines:
-        n, pc = instruction_lines[-1]
-        opcode = re.match(r'^\s*\d+: \(([0-9a-f]+)\)',lines[n])
+            return line.strip(), last_instruction
+    if last_instruction_line >= 0:
+        opcode = re.match(r'^\s*\d+: \(([0-9a-f]+)\)',lines[last_instruction_line])
         kind = 'memory store' if opcode and int(opcode[1],16) & 7 in {2,3} else 'instruction'
-        return 'no terminating verifier diagnostic (last instruction: '+kind+')', pc
+        return 'no terminating verifier diagnostic (last instruction: '+kind+')', last_instruction
     return message(text), None
 
 
