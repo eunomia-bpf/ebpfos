@@ -3,6 +3,7 @@
 #include "writable_record_arguments.h"
 #include "writable_scalar_arguments.h"
 #include "source_pointer_storage.h"
+#include "numeric_union_storage.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/DebugProgramInstruction.h"
@@ -244,7 +245,8 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
   if(contract.isStringAttribute() && contract.getValueAsString()==std::to_string(bytes))return true;
   return boundedRecordWriterView(argument,
       [&](uint64_t offset,uint64_t bytes) {
-        return scalarSourceSpan(record,offset,bytes) || scalarBitfieldStorageSpan(record,offset,bytes);
+        return scalarSourceSpan(record,offset,bytes) || scalarBitfieldStorageSpan(record,offset,bytes) ||
+            numericUnionStorageSpan(record,offset,bytes);
       },
       [&](uint64_t offset,uint64_t bytes) {
         return pointerSourceSpan(record,offset,bytes,

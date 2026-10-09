@@ -28,6 +28,8 @@ static cl::opt<bool> Native("native",cl::init(false)),MemoryInput("memory-input"
 static cl::opt<std::string> Control("writer-control",cl::init("valid"));
 static cl::opt<bool> ObservationSelector("observation-selector",cl::init(false));
 static cl::opt<unsigned> ObservationStart("observation-start",cl::init(0));
+static cl::opt<unsigned> WriterInputWord("writer-input-word",cl::init(1),
+    cl::desc("diagnostic request word used for the first memory field (modulo five)"));
 static cl::opt<uint64_t> ScalarInputLimit("scalar-input-limit",cl::init(0));
 static cl::opt<bool> InstructionEffects("instruction-effects",cl::init(false));
 // Diagnostic inputs only: an independently owned, pointer-free global image
@@ -494,7 +496,7 @@ int main(int argc,char **argv) {
     if(Control!="valid") {args.push_back(data);continue;}
     unsigned i=0;
     for(auto field:view.fields) {
-      auto *slot=b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,(arg.getArgNo()+1+i++)%5);
+      auto *slot=b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,(arg.getArgNo()+WriterInputWord%5+i++)%5);
       auto *word=b.CreateAlignedLoad(b.getInt64Ty(),slot,Align(8));
       auto *address=b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)});
       // A path with no store must also stay in the NULL-or-fixed-link domain.

@@ -102,6 +102,22 @@ def main():
     for source,name in [('source','bool-original'),('bool','bool-cloned')]:
         run(name,['llvm-extract-18','--func=bool_copy',a.out/(source+'.bc'),'-o',a.out/(name+'.bc')]).check_returncode()
     run('bool-unchanged',['llvm-diff-18',a.out/'bool-original.bc',a.out/'bool-cloned.bc']).check_returncode()
+    # A scalar memory field can use the independently varied first request
+    # word. The default secondary corpus may miss a real equality branch.
+    # Rotate diagnostic inputs only; retain the original source body.
+    for word in (0,5):
+        name='rotated-'+str(word)
+        run(name,[a.driver.resolve(),'--input',a.out/'source.bc','--entry','bool_copy',
+            '--memory-input','--native','--writer-input-word',str(word),
+            '--out',a.out/(name+'.bc')]).check_returncode()
+        run(name+'-object',['clang-18','-shared','-fPIC',a.out/(name+'.bc'),'-o',a.out/(name+'.so')]).check_returncode()
+        rotated=ctypes.CDLL(str((a.out/(name+'.so')).resolve())).__v_scalar_driver
+        rotated.argtypes=[ctypes.POINTER(ctypes.c_uint64)];rotated.restype=ctypes.c_uint32
+        for value in (0,1,2,17,0xffffffff,0xffffffffffffffff):
+            data=request(value,1,29,41,53,0)
+            assert rotated(data)==0 and tuple(data[:2])==(value%2,11 if value%2 else 17),value
+        run(name+'-extract',['llvm-extract-18','--func=bool_copy',a.out/(name+'.bc'),'-o',a.out/(name+'-body.bc')]).check_returncode()
+        run(name+'-unchanged',['llvm-diff-18',a.out/'bool-original.bc',a.out/(name+'-body.bc')]).check_returncode()
     # An explicit native configuration input preserves the source asm while
     # owning its storage privately. It cannot introduce pointer storage or
     # become a compiled-kernel storage provider.
@@ -130,6 +146,7 @@ def main():
         assert rejected.returncode==2 and not (a.out/(label+'.bc')).exists(),label
     summary=dict(accepted=len(accepted),excluded=len(excluded),original_bodies_unchanged=True,
         null_input_domain_host_checks=4,boolean_input_domain_host_checks=6,
+        rotated_memory_input_checks=12,
         selected_windows=3,selected_fields=11,view_extent_rejections=1,
         private_scalar_configuration_checks=1,private_configuration_exclusions=3,
         atomic_slot_host_checks=128,kvm_execution_claim=False)

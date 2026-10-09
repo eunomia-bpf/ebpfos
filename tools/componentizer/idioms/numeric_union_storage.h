@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "record_representation_transfers.h"
+
+namespace ebpfos {
+inline bool scalarSourceSpan(llvm::DIType *,uint64_t,uint64_t);
+// A declared numeric union view may overlap complete unowned representations.
+// These are storage bits, not references: no active-member fact, pointee type,
+// dereference authority or reference consumption follows. The writer retains
+// its pointer-use checks; scalar bits cannot satisfy stock pointer checks.
+// Calls require the original complete object. Partial pointer slots and qualified or
+// ownership-tagged overlaps cannot use this view.
+inline bool numericUnionStorageSpan(llvm::DIType *source,uint64_t offset,uint64_t bytes) {
+  using namespace llvm;
+  auto *type=mutableStorageType(source);
+  uint64_t bits=type ? type->getSizeInBits() : 0;
+  if(!bytes || !bits || bits%8 || offset>=bits/8 || bytes>bits/8-offset)return false;
+  auto *record=dyn_cast<DICompositeType>(type);
+  if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return false;
+  if(record->getTag()==dwarf::DW_TAG_array_type) {
+    auto *element=mutableStorageType(record->getBaseType());
+    uint64_t width=element ? element->getSizeInBits() : 0;
+    return width && !(width%8) && bytes<=width/8-offset%(width/8) &&
+        numericUnionStorageSpan(element,offset%(width/8),bytes);
+  }
+  bool unionView=record->getTag()==dwarf::DW_TAG_union_type;
+  if(!unionView && record->getTag()!=dwarf::DW_TAG_structure_type)return false;
+  bool numeric=false;
+  uint64_t begin=offset*8,end=(offset+bytes)*8;
+  for(DINode *node:record->getElements()) {
+    auto *member=dyn_cast<DIDerivedType>(node);
+    if(!member || member->getTag()!=dwarf::DW_TAG_member)return false;
+    if(member->isStaticMember())continue;
+    uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
+    if(!size || start>bits || size>bits-start)return false;
+    if(start>=end || begin>=start+size)continue;
+    auto *base=mutableStorageType(member->getBaseType());
+    if(member->isBitField() || !member->getAnnotations().empty() || !base ||
+        start%8 || size%8 || base->getSizeInBits()!=size)return false;
+    if(!unionView) {
+      if(begin>=start && end<=start+size &&
+          numericUnionStorageSpan(base,(begin-start)/8,bytes))return true;
+      continue;
+    }
+    // One real scalar interpretation must cover the entire access. Other
+    // alternatives may contribute padding but cannot invent a numeric view.
+    if(begin>=start && end<=start+size && scalarSourceSpan(base,(begin-start)/8,bytes))numeric=true;
+    uint64_t first=std::max(begin,start),last=std::min(end,start+size);
+    // zeroRepresentationSpan checks storage shape only; its complete unowned
+    // pointer-slot test is equally necessary for opaque numeric union bits.
+    if(!scalarSourceSpan(base,(first-start)/8,(last-first)/8) &&
+        !zeroRepresentationSpan(base,(first-start)/8,(last-first)/8))return false;
+  }
+  return unionView && numeric;
+}
+} // namespace ebpfos

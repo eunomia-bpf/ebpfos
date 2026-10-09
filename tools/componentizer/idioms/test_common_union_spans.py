@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Common numeric union intervals retain source layout and exclude pointer bytes."""
+"""Numeric union views retain layout and grant no pointer interpretation."""
 import argparse,json,os,struct,subprocess,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -22,6 +22,9 @@ struct tagged { union { struct left left; struct tagged_alt right; } data; };
 struct bits { union { struct left left; struct bits_alt right; } data; };
 struct address { union { struct left left; struct pointer_alt right; } data; };
 struct fraction { union { struct left left; struct float_alt right; } data; };
+struct owned_pointer { union { word number; void *pointer __attribute__((btf_decl_tag("owner"))); } data; };
+struct tagged_pointer { union { word number; void __attribute__((btf_type_tag("kptr"))) *pointer; } data; };
+struct rcu_pointer { union { word number; void __attribute__((btf_type_tag("rcu"))) *pointer; } data; };
 struct short_alt { union { struct left left; unsigned right; } data; };
 struct long_numeric { word words[2]; };
 struct short_pointer { union { struct long_numeric wide; void *short_view; } data; };
@@ -35,6 +38,13 @@ word nested_word(struct nested *p,word n) { p->data[1].data.left.flags+=n;return
 void pointer_bytes(struct record *p) { *(word *)&p->data.left.link=1; }
 void crossing(struct record *p) { *(word *)((char *)&p->data+4)=1; }
 void different_alt(struct address *p) { p->data.left.flags=1; }
+word atomic_address(struct address *p,word n) { return __atomic_fetch_xor(&p->data.left.flags,n,__ATOMIC_SEQ_CST); }
+word volatile_address(volatile struct address *p,word n) { p->data.left.flags^=n;return p->data.left.flags; }
+void partial_address(struct address *p,unsigned n) { *(unsigned *)&p->data.left.flags=n; }
+void owned_pointer_alias(struct owned_pointer *p,word n) { p->data.number=n; }
+void tagged_pointer_alias(struct tagged_pointer *p,word n) { p->data.number=n; }
+void rcu_pointer_alias(struct rcu_pointer *p,word n) { p->data.number=n; }
+void dereferenced_address(struct address *p,word n) { p->data.left.flags=n;*(unsigned *)*(void *volatile *)&p->data.right.flags=1; }
 void frozen_alt(struct frozen *p) { p->data.left.flags=1; }
 void owned_alt(struct tagged *p) { p->data.left.flags=1; }
 void bitfield_alt(struct bits *p) { p->data.left.flags=1; }
@@ -63,10 +73,12 @@ def main():
   run(after+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(after+'.bc'),'-o',a.out/(after+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12};tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
  accepted=('common_word','common_half','common_atomic','common_volatile','nested_word','bitfield_alt',
-           'short_view','short_pointer_tail','short_const_tail','short_owned_tail')
- excluded=('pointer_bytes','crossing','different_alt','frozen_alt','owned_alt','float_alt',
+           'short_view','short_pointer_tail','short_const_tail','short_owned_tail',
+           'different_alt','atomic_address','volatile_address')
+ excluded=('pointer_bytes','crossing','frozen_alt','owned_alt','float_alt',
            'optional','const_root','short_const_touched','short_owned_touched',
-           'short_pointer_crossing','short_one_past')
+           'short_pointer_crossing','short_one_past','partial_address',
+           'owned_pointer_alias','tagged_pointer_alias','rcu_pointer_alias','dereferenced_address')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  before=sections((a.out/'source.o').read_bytes())[1]
