@@ -16,8 +16,11 @@ All **120 real assembly rows** were attempted together:
 **29 lifted / 47 weak C-body
 alias obligations / 44 unavailable**. SC owns trampolines.
 
-Full rerun active: `p-mc-configured-20261009T170515Z`; all 120 assembly rows
-and all 20,965 IR bodies, matching generated L1 image. Admission pending.
+P’s duplicate `p-mc-configured-20261009T170515Z` was stopped before IR
+compilation/admission; its build was deleted. WK owns the only full-image run.
+Three-hub quick check: `sized_strscpy` compiles, then stock verification
+rejects nullable-pointer arithmetic (V); the other two remain unavailable.
+Raw: `results/p-core-20261009.tar.gz`. No admission gain is claimed.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |

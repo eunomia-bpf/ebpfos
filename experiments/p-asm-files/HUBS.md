@@ -1,12 +1,13 @@
 # Core assembly hubs
 
 The generic exception-load rule now compiles `sized_strscpy` in the normal WK
-pipeline. Admission and closure gains await the full configured-image run.
+pipeline. Its independent stock check rejects nullable-pointer arithmetic (V).
+Admission and closure gains await WK’s next full run.
 Blocking counts overlap (WK's completed ranking); they are not gains.
 
 | Rule or remaining requirement | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| MC MOV64rm, Linux exception type 20: typed eight-byte source, original zero-padding handler (`sized_strscpy`, 8,878 blocked) | Pending; compiler replay changes uncompiled to compiled | 65 host controls; 1,024 separate native/eBPF KVM pairs, zero differences; stock seven-byte-map and null-source rejection |
+| MC MOV64rm, Linux exception type 20: typed eight-byte source, original zero-padding handler (`sized_strscpy`, 8,878 blocked) | 0 in the quick check; compiles, then rejects `R2 pointer arithmetic on mem_or_null prohibited` (V) | 65 host controls; 1,024 separate native/eBPF KVM pairs, zero differences; stock seven-byte-map and null-source rejection |
 | MC MOV8/16/32/64rm, type 3: register result and recovery successor (`copy_from_kernel_nofault`, 8,860 blocked) | Pending; byte site lifts. Wider fault outputs are observed without a tied incoming register, so remain unsupported; GS needs U | Same representative family test; fault recovery untested |
 | GS MOV32rm with typed CPU storage (`_prb_read_valid`, 8,857 blocked) | Pending; U owns GS semantics | U's differential tests |
 
@@ -24,3 +25,11 @@ The stock privileged loader also permits uninitialized stack reads
 (`CAP_PERFMON`); an extra initialization guard was discarded. The restored
 proof repeated 1,024 KVM pairs with zero differences and both rejection
 controls. Diagnostic raw: `results/p-fault-init-20261009.tar.gz`.
+
+The three-hub quick check uses WK’s normal compiler and load-only driver:
+`results/p-core-20261009.tar.gz`. WK is the only full-image runner.
+The MOV rules require kernel commit `da496fc4b`; matching generated BTF/image
+are `.build/p-fault-load-image/vmlinux` and
+`.build/p-fault-load-image/arch/x86/boot/bzImage`. The canonical image lacks
+these four descriptors. GS semantics remain U’s; observed fault outputs with
+no incoming binding remain open rather than choosing a register value.
