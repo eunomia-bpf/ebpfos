@@ -105,7 +105,23 @@ int main() {
   auto changed=inputEffects("xorq $0, $0; movq ($0), %rax","r,~{rax},~{memory},~{cc}");
   assert(changed && changed->reads && changed->unknownReads && changed->accesses.empty());
   auto bitString=inputEffects("btq %rax, ($0)","r,~{memory},~{cc}");
-  assert(bitString && bitString->reads && bitString->unknownReads && bitString->accesses.empty());
+  assert(bitString && bitString->reads && !bitString->unknownReads && bitString->accesses.size()==1 &&
+    bitString->accesses[0].bitIndexBank==0 && bitString->accesses[0].bytes==8);
+  for(StringRef text:{"btsq $$200, $0","btrq $$63, $0","btcq $$255, $0"}) {
+    auto value=inputEffects(text,"=*m,~{memory},~{cc}");
+    assert(value && value->reads && value->writes && !value->unknownWrites &&
+      value->accesses.size()==1 && value->accesses[0].bytes==8 && !value->accesses[0].bitIndexBank);
+  }
+  auto bits32=inputEffects("btrl %eax, 16$0","=*m,~{memory},~{cc}");
+  auto bits16=inputEffects("btw %ax, $0","*m,~{memory},~{cc}");
+  assert(bits32 && bits32->accesses.size()==1 && bits32->accesses[0].bytes==4 &&
+    bits32->accesses[0].offset==16 && bits32->accesses[0].bitIndexBank==0);
+  assert(bits16 && bits16->accesses.size()==1 && bits16->accesses[0].bytes==2 &&
+    bits16->accesses[0].bitIndexBank==0 && !bits16->writes);
+  auto bitsChanged=inputEffects("xorl %eax, %eax; btsq %rax, $0","=*m,~{memory},~{cc}");
+  assert(bitsChanged && bitsChanged->unknownWrites && bitsChanged->accesses.empty());
+  auto bitsIndexed=inputEffects("btsq %rax, (%rbx,$0,8)","r,~{memory},~{cc}");
+  assert(bitsIndexed && bitsIndexed->unknownWrites && bitsIndexed->accesses.empty());
   auto displaced=inputEffects("movw %ax, 37($0)","r,~{memory}");
   assert(displaced && displaced->writes && displaced->accesses.size()==1 &&
          displaced->accesses[0].offset==37 && displaced->accesses[0].bytes==2);
@@ -115,6 +131,10 @@ int main() {
          locked->accesses.size()==1 && locked->accesses[0].bytes==8);
   auto twice=inputEffects(lockRecord+"incq $0\n"+lockRecord+"decq $0","=*m,~{memory},~{cc}");
   assert(twice && twice->accesses.size()==2 && !twice->unknownWrites);
+  auto lockedBits=inputEffects(lockRecord+"btsq %rax, $0","=*m,~{memory},~{cc}");
+  assert(lockedBits && lockedBits->accesses.size()==1 && !lockedBits->unknownWrites &&
+    lockedBits->accesses[0].bitIndexBank==0);
+  assert(!inputEffects(lockRecord+"btq %rax, $0","*m,~{memory},~{cc}"));
   auto lockedChanged=inputEffects("xorq $0, $0\n"+lockRecord+"incq ($0)","r,~{memory},~{cc}");
   assert(lockedChanged && lockedChanged->unknownWrites && lockedChanged->accesses.empty());
   for(StringRef invalid:{
@@ -143,5 +163,5 @@ int main() {
   assert(!ebpfos::assemblyMemoryEffects(*builder.CreateCall(aligned)));
   auto *barrier=builder.CreateCall(InlineAsm::get(signature,"","~{memory}",true));
   module.setTargetTriple("bpf");assert(!ebpfos::assemblyMemoryEffects(*barrier));
-  outs()<<"MC callback memory effects: bound memory widths/displacements, per-CPU operands, changed registers, indexed/bit-string refusals and existing controls pass\n";
+  outs()<<"MC callback memory effects: scalar and bit-string footprints, per-CPU operands, changed/indexed refusals and existing controls pass\n";
 }

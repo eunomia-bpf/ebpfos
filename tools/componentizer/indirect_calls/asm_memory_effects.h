@@ -28,6 +28,9 @@ struct AssemblyMemoryAccess {
   unsigned bank,bytes;
   int64_t offset;
   bool reads,writes,perCpu;
+  // A register bit offset selects a signed word displacement. Resolve its
+  // range from this call's input, never from a cached assembly template.
+  std::optional<unsigned> bitIndexBank={};
 };
 struct AssemblyMemoryRead {
   unsigned resultBank;
@@ -101,6 +104,13 @@ inline unsigned assemblyMemoryWidth(llvm::StringRef opcode) {
     for(llvm::StringRef operation:{"MOVZX","MOVSX"})
       if(source<destination && opcode==(operation+std::to_string(destination)+"rm"+std::to_string(source)).str())
         return source/8;
+  return 0;
+}
+inline unsigned assemblyBitStringWidth(llvm::StringRef opcode) {
+  for(unsigned bits:{16U,32U,64U})
+    for(llvm::StringRef operation:{"BT","BTS","BTR","BTC"})
+      for(llvm::StringRef form:{"mr","mi8"})
+        if(opcode==(operation+std::to_string(bits)+form).str())return bits/8;
   return 0;
 }
 // Linux's lock table names a single prefix byte with a signed relative
@@ -267,7 +277,8 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
       locked=true;offset+=size;continue;
     }
     if(locked) {
-      if(!assemblyMemoryWidth(opcode) || !description.mayLoad() || !description.mayStore())return {};
+      if((!assemblyMemoryWidth(opcode) && !assemblyBitStringWidth(opcode)) ||
+         !description.mayLoad() || !description.mayStore())return {};
       locked=false;
     }
     // These architectural state/order operations have no addressable data
@@ -299,6 +310,21 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
     effects.reads|=reads;effects.writes|=writes;
     bool attributed=temporaryStack;
     unsigned width=assemblyMemoryWidth(opcode);
+    unsigned bitWidth=assemblyBitStringWidth(opcode);
+    std::optional<unsigned> bitIndexBank;
+    if(bitWidth && instruction.getNumOperands()==6) {
+      const auto &index=instruction.getOperand(5);
+      if(index.isImm()) {
+        // Immediate offsets wrap within this word. The decoded displacement
+        // already includes any adjustment made by the source assembler.
+        width=bitWidth;
+      } else if(index.isReg()) {
+        auto reg=asm_lifter::machineRegister(registers->getName(index.getReg()));
+        if(reg && reg->bits==bitWidth*8 && reg->index!=4 && !changed.count(reg->index)) {
+          width=bitWidth;bitIndexBank=reg->index;
+        }
+      }
+    }
     if((reads || writes) && width) {
       std::optional<AssemblyMemoryAccess> access;bool ambiguous=false;
       for(unsigned first=0;first+5<=instruction.getNumOperands();++first) {
@@ -316,12 +342,12 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
           // cannot be a C local or an escaped callback object. Positive or
           // crossing spans can touch return addresses and source storage.
           int64_t end;
-          if(stackChanged || segment.getReg() || displacement.getImm() < -8 || displacement.getImm()>=0 ||
+          if(stackChanged || bitIndexBank || segment.getReg() || displacement.getImm() < -8 || displacement.getImm()>=0 ||
              __builtin_add_overflow(displacement.getImm(),int64_t(width),&end) || end>0)continue;
           effects.requiresNoRedZone=true;attributed=true;continue;
         }
         if(access){ambiguous=true;break;}
-        access=AssemblyMemoryAccess{reg->index,width,displacement.getImm(),reads,writes,perCpu};
+        access=AssemblyMemoryAccess{reg->index,width,displacement.getImm(),reads,writes,perCpu,bitIndexBank};
       }
       if(access && !ambiguous){
         effects.accesses.push_back(*access);attributed=true;

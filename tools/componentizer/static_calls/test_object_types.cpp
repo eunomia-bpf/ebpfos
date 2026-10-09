@@ -665,6 +665,44 @@ int main(int argc,char **argv) {
   auto lockedOverrun=assemblyEffect(lockRecord+"incq 164($0)","r,~{memory},~{cc}",recordArray);
   if(lockedData.reads || lockedData.writes || !lockedCode.reads || !lockedCode.writes ||
      !lockedCrossing.reads || !lockedCrossing.writes || !lockedOverrun.reads || !lockedOverrun.writes)return 1;
+  auto bitEffect=[&](Value *address,Value *index,StringRef text="btsq $1, $0",StringRef constraints="=*m,r,~{memory},~{cc}") {
+    auto *signature=FunctionType::get(builder.getVoidTy(),{address->getType(),index->getType()},false);
+    auto *call=builder.CreateCall(InlineAsm::get(signature,text,constraints,true),{address,index});
+    call->addParamAttr(0,Attribute::get(context,Attribute::ElementType,builder.getInt64Ty()));
+    return spans.callEffects(call);
+  };
+  auto bitData=bitEffect(recordArray,builder.getInt64(255));
+  auto bitCallbackEffect=bitEffect(recordArray,builder.getInt64(320));
+  auto bitNegative=bitEffect(recordArray,builder.getInt64(-1));
+  auto bitPriorData=bitEffect(codeAddress,builder.getInt64(-1));
+  auto bitBounded=bitEffect(recordArray,builder.CreateAnd(unknownIndex,builder.getInt64(255)));
+  auto bitCrossing=bitEffect(recordArray,builder.CreateAnd(unknownIndex,builder.getInt64(511)));
+  auto bitUnbounded=bitEffect(recordArray,unknownIndex);
+  auto bitImmediate=bitEffect(recordArray,builder.getInt64(200),"btsq $1, $0","=*m,i,~{memory},~{cc}");
+  auto bitImmediateCode=bitEffect(codeAddress,builder.getInt64(200),"btsq $1, $0","=*m,i,~{memory},~{cc}");
+  auto bitLocked=bitEffect(recordArray,builder.getInt64(255),lockRecord+"btsq $1, $0");
+  auto bitChanged=bitEffect(recordArray,builder.getInt64(255),"xorq $1, $1; btsq $1, $0");
+  auto bitRead=bitEffect(recordArray,builder.getInt64(255),"btq $1, $0","*m,r,~{memory},~{cc}");
+  auto bitReadCode=bitEffect(recordArray,builder.getInt64(320),"btq $1, $0","*m,r,~{memory},~{cc}");
+  auto bit32=bitEffect(recordArray,builder.getInt32(255),"btsl $1, $0");
+  auto bit16=bitEffect(recordArray,builder.getInt16(255),"btsw $1, $0");
+  auto bit32Prior=bitEffect(codeAddress,builder.getInt32(-33),"btsl $1, $0");
+  auto bit16Prior=bitEffect(codeAddress,builder.getInt16(-17),"btsw $1, $0");
+  auto bit32Truncated=bitEffect(recordArray,builder.getInt64(0x1000000ff),"btsl ${1:k}, $0");
+  auto bit16Truncated=bitEffect(recordArray,builder.getInt64(0x100ff),"btsw ${1:w}, $0");
+  auto point=builder.saveIP();builder.SetInsertPoint(inside->getTerminator());
+  auto guardedBitSpan=bitEffect(recordArray,guarded->getArg(0));
+  auto bitOtherInput=bitEffect(recordArray,guarded->getArg(1));
+  builder.SetInsertPoint(outside->getTerminator());
+  auto bitOtherPath=bitEffect(recordArray,guarded->getArg(0));builder.restoreIP(point);
+  if(bitData.reads || bitData.writes || !bitCallbackEffect.writes || !bitNegative.writes ||
+     bitPriorData.writes || bitBounded.writes || !bitCrossing.writes || !bitUnbounded.writes ||
+     bitImmediate.writes || !bitImmediateCode.writes || bitLocked.writes || !bitChanged.writes ||
+     bitRead.reads || !bitReadCode.reads || bitReadCode.writes || bit32.writes || bit16.writes ||
+     bit32Prior.writes || bit16Prior.writes || bit32Truncated.writes || bit16Truncated.writes ||
+     guardedBitSpan.writes || !bitOtherInput.writes || !bitOtherPath.writes) {
+    errs()<<"native bit-string spans lost source index or callback bounds\n";return 1;
+  }
   auto stateEffect=assemblyEffect("cli; pause; lfence; sti","r,~{memory},~{cc}",recordArray);
   if(stateEffect.reads || stateEffect.writes)return 1;
   auto *flagsSignature=FunctionType::get(builder.getInt64Ty(),false);

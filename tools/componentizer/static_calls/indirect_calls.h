@@ -237,7 +237,36 @@ struct IndirectAnalysis {
           // Native per-CPU source qualification selects the GS domain.
           // The complete access must still exclude callback storage below.
           if(data && access.perCpu)data=a.perCpuAddress(address);
-          data=data && nonCodeSpan(address,access.bytes,access.offset,call);
+          uint64_t bytes=access.bytes;int64_t offset=access.offset;
+          if(data && access.bitIndexBank) {
+            Value *index=nullptr;bool ambiguousIndex=false;
+            for(auto &operand:bindings.operands)
+              if(operand.reg=="R"+std::to_string(*access.bitIndexBank) && operand.value) {
+                if(index && index!=operand.value){ambiguousIndex=true;break;}
+                index=operand.value;
+              }
+            unsigned bits=access.bytes*8;
+            data=!ambiguousIndex && index && index->getType()->isIntegerTy() &&
+              index->getType()->getIntegerBitWidth()>=bits;
+            if(data) {
+              auto range=integerRange(index,true,call);
+              if(range.getBitWidth()>bits)range=range.truncate(bits);
+              data=!range.isEmptySet();
+              if(data) {
+                // Native register indices are signed. Arithmetic division
+                // rounds down, including -1 selecting the preceding word.
+                auto wordOffset=[&](int64_t bit) {
+                  int64_t word=bit/bits;if(bit<0 && bit%bits)--word;
+                  return word*int64_t(access.bytes);
+                };
+                int64_t low=wordOffset(range.getSignedMin().getSExtValue());
+                int64_t high=wordOffset(range.getSignedMax().getSExtValue());
+                data=!__builtin_add_overflow(offset,low,&offset);
+                bytes+=uint64_t(high-low);
+              }
+            }
+          }
+          data=data && nonCodeSpan(address,bytes,offset,call);
           if(!data){relevant.reads|=access.reads;relevant.writes|=access.writes;}
         }
         return relevant;
