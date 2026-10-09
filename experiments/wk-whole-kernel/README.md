@@ -6,24 +6,19 @@ Run from the repository:
 python3 experiments/wk-whole-kernel/run.py --watch
 ```
 
-The default uses every CPU. Four C++ reader jobs extract referenced IR in
-bounded ranges, releasing LLVM contexts between ranges; compiler processes use all cores. Up to four canonical
-KVM guests load batches, using all cores between them. `--jobs N` controls
-parallelism; `--limit N` is a diagnostic prefix that never publishes a
-whole-image headline. `--batch-size N` changes only guest packing.
-Load preparation limits whole-image linkers to eight: a linker reaches about
-1.6 GiB RSS. `--load-jobs N` can reduce that number when other batches share
-memory; compilation and KVM retain `--jobs` parallelism. Resuming with an
+The default uses every CPU: `--jobs N` sets the number of C++ readers,
+compiler workers and concurrent KVM guests. Readers extract referenced IR in
+bounded ranges, releasing LLVM contexts between ranges. Each guest has four
+virtual CPUs and 4 GiB RAM. `--limit N` is a diagnostic prefix that never
+publishes a whole-image headline. `--batch-size N` changes only guest packing.
+Load preparation also defaults to `--jobs`; `--load-jobs N` sets its worker
+count separately. Resuming with an
 unchanged measurement driver reuses completed compressed load objects and
 recorded preparation failures. A changed driver rebuilds those objects.
 Resumes keep the original lowering pass list, recovered from saved compiler
 commands for older runs. Preparations made with later pass wiring are archived
 and retried with the original binaries and recipe; new rules enter the next
 full compilation.
-Whole-image parsers also share eight host slots across batches, including
-extraction and preparation passes. Slots are released when the holding process
-exits; waiting for memory capacity does not consume a compiler timeout or
-change stock verifier limits.
 
 Inputs stay at `/workspaces/canonical/20261006-2d3e88d9f/`; the runner does not
 use the changed persistent `vmlinux`. It records the actual LLVM version,
@@ -119,7 +114,7 @@ bytes drained. `--resume-verification results/wk-<UTC>` preserves interrupted
 streams, recovers complete records and repeats only loads missing records.
 Three bitmap loaders were killed before writing their result in the canonical
 whole-image run. Complete records in those guest archives remain usable;
-missing records are retried individually in one-CPU guests with the same
+missing records are retried in individual guests with the same
 image, real compiled bodies and stock verifier limits. Original partial
 archives and loader output remain compressed. A missing result never becomes
 a verifier rejection or an admission. Verification recovery also applies
@@ -173,6 +168,9 @@ removed; retention operations are serialized across full runs.
 Admission deltas compare full runs with the same canonical IR, descriptor BTF
 and guest image. An explicit alternate `--kernel-build` starts a separate
 baseline; its first report has no compiler delta against the canonical guest.
+Every run saves its report as `results/RUN/STATUS.md.gz`. Alternate-image runs
+leave the canonical `STATUS.md` unchanged unless `--publish` or `--watch`
+requests publication after the saved-result audit.
 Historical identities remain available after raw-log retention.
 
 Full runs and verification recovery automatically compare the reported

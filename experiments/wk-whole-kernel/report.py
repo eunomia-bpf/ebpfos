@@ -486,8 +486,9 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         'Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members '
         'and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.\n\n'
         'Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).\n')
-    destination = run/'STATUS.md.gz' if limit else HERE/'STATUS.md'
-    if limit:
-        with gzip.open(destination, 'wt') as stream: stream.write(header)
-    else: destination.write_text(header)
+    with gzip.open(run/'STATUS.md.gz', 'wt') as stream: stream.write(header)
+    # Alternate L1 rounds can finish beside the canonical watcher. Keep their
+    # reports with their own image results unless publication was requested.
+    if not limit and not identity.get('kernel_build'):
+        (HERE/'STATUS.md').write_text(header)
     return summary

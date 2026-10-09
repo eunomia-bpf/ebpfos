@@ -79,6 +79,28 @@ class Results(unittest.TestCase):
             with gzip.open(folder/'unverified-summary.json.gz','rt') as f:
                 self.assertEqual(json.load(f),summary)
 
+    def test_alternate_image_report_does_not_replace_canonical_status(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); folder=root/'results/wk-20261009T000001Z'; folder.mkdir(parents=True)
+            status=root/'STATUS.md'; status.write_text('completed canonical report\n')
+            identity=dict(kernel_build='alternate-build', input={
+                'linked-ir.bc':'ir','vmlinux.btf':'alternate-btf','image.bzImage':'alternate-image'})
+            with gzip.open(folder/'identity.json.gz','wt') as f:json.dump(identity,f)
+            rows=[dict(id=0,function='body',compiled=True,admitted=True,
+                       verification='admitted',own_body_verdict='admitted',shared_state_external=True)]
+            inventory=[dict(id='0',function='body',callees='',indirect='0')]
+            with patch.object(report,'ROOT',root), patch.object(report,'HERE',root), \
+                 patch.object(report,'idioms',return_value={}), \
+                 patch.object(report,'recover_auxiliary',return_value=[]), \
+                 patch.object(report,'refresh_failure_diagnostics'), \
+                 patch.object(report,'enrich_compiler_failures'):
+                report.publish(folder,rows,inventory,0)
+            self.assertEqual(status.read_text(),'completed canonical report\n')
+            with gzip.open(folder/'STATUS.md.gz','rt') as f:saved=f.read()
+            self.assertIn('alternate-im',saved)
+            self.assertIn('own-body admitted **1/20,965**',saved)
+            self.assertIn('no comparable prior delta',saved)
+
     def test_report_keeps_completed_retry_when_later_archive_has_only_killed_output(self):
         row=dict(id=1,function='body',compiled=True,admitted=False,rc=-999)
         raw=b'0: (79) r1 = *(u64 *)(r2 +0)\nR2 invalid mem access \'scalar\'\n'

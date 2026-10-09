@@ -533,6 +533,8 @@ def verifier_failure(text):
 def publish_status(run):
     """Publish only WK's completed report; leave concurrent staging intact."""
     path = 'experiments/wk-whole-kernel/STATUS.md'
+    with gzip.open(run/'STATUS.md.gz', 'rt') as stream:
+        (HERE/'STATUS.md').write_text(stream.read())
     commands = [
         ['git', 'status', '--short'],
         ['git', 'add', '--', path],
