@@ -236,7 +236,9 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         return llvm::all_of(attributes, [&](Attribute attribute) {
           if (attribute.isStringAttribute())
             return attribute.getKindAsString() == "ebpfos.btf.pointee" ||
-                attribute.getKindAsString() == "ebpfos.address.value";
+                attribute.getKindAsString() == "ebpfos.address.value" ||
+                (attribute.getKindAsString() == "ebpfos.read.graph" &&
+                 attribute.getValueAsString() == "read");
           return !attribute.isStringAttribute() && attribute.isEnumAttribute() &&
               (attribute.getKindAsEnum() == Attribute::NoUndef ||
                attribute.getKindAsEnum() == Attribute::ReadOnly ||

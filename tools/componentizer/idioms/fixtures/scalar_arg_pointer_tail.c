@@ -32,6 +32,20 @@ __attribute__((noinline)) static struct node *error_node(word seed) {
 static inline word observed_error(word seed) { return (word)error_node(seed); }
 #endif
 #ifdef ADDRESS_COPY_CONTROL
+#ifdef ADDRESS_COPY_FORWARDED_CONTROL
+word six_with_copy(const struct node *, volatile word *, volatile word *,
+    volatile word *, struct node *, word);
+// Preparation visits the forwarding export first and retains the callee's
+// read graph. That contract must not prevent its own argument conversion.
+__attribute__((noinline)) word six_with_forwarded_copy(const struct node *input,
+    volatile word *q, volatile word *r, volatile word *s,
+    struct node *out, word seed) {
+  return six_with_copy(input, q, r, s, out, seed);
+}
+#define COPY_CALL six_with_forwarded_copy
+#else
+#define COPY_CALL six_with_copy
+#endif
 // A read-only address forwards in the second slot of an ordinary function;
 // its loaded pointer is observed through an unowned output field.
 __attribute__((noinline)) static void copy_node(struct node *out,
@@ -123,15 +137,15 @@ __attribute__((section("syscall"))) int __v_scalar_driver(struct context *ctx) {
   if (seed & 4) {
     out = &root;
     if (seed & 1)
-      ctx->result = six_with_copy(&root, &words[2], &words[3], last, out, seed);
+      ctx->result = COPY_CALL(&root, &words[2], &words[3], last, out, seed);
     else
-      ctx->result = six_with_copy((const struct node *)0, &words[2], &words[3], last, out, seed);
+      ctx->result = COPY_CALL((const struct node *)0, &words[2], &words[3], last, out, seed);
   } else {
     out = &copied;
     if (seed & 1)
-      ctx->result = six_with_copy(&root, &words[2], &words[3], last, out, seed);
+      ctx->result = COPY_CALL(&root, &words[2], &words[3], last, out, seed);
     else
-      ctx->result = six_with_copy((const struct node *)0, &words[2], &words[3], last, out, seed);
+      ctx->result = COPY_CALL((const struct node *)0, &words[2], &words[3], last, out, seed);
   }
   // Compare stable values across the separate native and BPF address spaces.
   words[0] = out->next != (const struct node *)0;

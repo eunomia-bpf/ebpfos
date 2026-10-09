@@ -113,6 +113,11 @@ define i64 @caller(i64 %n, ptr %memory) {
 }
 ''', '', None, '', True),
         ('load', '%x = load i64, ptr %a\n ret i64 %x', '', '', None, '', True),
+        ('retained-read-graph', '%x = load volatile i64, ptr %a\n ret i64 %x', '', '"ebpfos.read.graph"="read"', None, '', True),
+        ('retained-graph-write', 'store i64 %n, ptr %a\n ret i64 %n', '', '"ebpfos.read.graph"="read"', None, '', False),
+        ('retained-graph-atomic', '%x = load atomic i64, ptr %a seq_cst, align 8\n ret i64 %x', '', '"ebpfos.read.graph"="read"', None, '', False),
+        ('retained-graph-escape', '%r = call i64 @unknown(ptr %a)\n ret i64 %r', 'declare i64 @unknown(ptr)', '"ebpfos.read.graph"="read"', None, '', False),
+        ('unknown-graph-value', '%x = load i64, ptr %a\n ret i64 %x', '', '"ebpfos.read.graph"="other"', None, '', False),
         ('nonnull-read', '%x = load i64, ptr %a\n ret i64 %x', '', 'nonnull', None, '', True),
         ('volatile-read', '%p = getelementptr i8, ptr %a, i64 %n\n %x = load volatile i8, ptr %p, align 1\n %z = zext i8 %x to i64\n ret i64 %z', '', '', None, '', True),
         ('atomic-read', '%x = load atomic i64, ptr %a seq_cst, align 8\n ret i64 %x', '', '', None, '', False),
