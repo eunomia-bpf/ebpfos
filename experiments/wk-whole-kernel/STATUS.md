@@ -4,7 +4,7 @@ Last completed run: compiled **13572/20,965**; own-body admitted **2676/20,965**
 
 Delta from previous full run on the same IR/BTF/guest image: compiled -13, admitted +76, closure_complete +77.
 
-Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
+Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Entries never run.
 
 | Normalized cause | Functions | Owner | Largest M2 candidate set (breakdown only) | Three examples |
 |---|---:|---|---|---|
@@ -31,10 +31,10 @@ Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own
 
 Blocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): `sized_strscpy` 8699 (not compiled, P); `__ebpfos_bound_apic_call_read` 8681 (unavailable body or binding, SC); `copy_from_kernel_nofault` 8681 (not compiled, P); `_prb_read_valid` 8677 (not compiled, P); `ktime_get_with_offset` 8676 (not compiled, SC). Unresolved extern bindings to compiled functions (SC): `acpi_fwnode_device_is_available` 14; `rcu_sr_normal_gp_cleanup_work` 11; `ftrace_stub` 9.
 
-U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261009T091650Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; one completed raw directory remains; prior `wk-20261009T061904Z` is unavailable.
+U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Cause, idiom and named-callee rankings: `results/wk-20261009T091650Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; one completed raw directory remains; prior `wk-20261009T061904Z` is unavailable.
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
 
-Audit: 13,711 complete KVM loads; four missing records retried. Raw named verdicts, first failures, closure and rankings match (`whole-run-audit.json.gz`). Gains/losses: compiled 18/31, own-body 80/4, closure 77/0. Lost admissions remain unchecked: two unavailable dependencies, two entry complexity failures. No new rejection of a previously admitted body. No per-rule attribution; owner differential tests required.
+Completed-run audit: 13,711 complete KVM loads; four missing records retried. Raw named verdicts, first failures, closure and rankings match (`whole-run-audit.json.gz`). Gains/losses: compiled 18/31, own-body 80/4, closure 77/0. Lost admissions remain unchecked: two unavailable dependencies, two entry complexity failures. No new rejection of a previously admitted body. No per-rule attribution; owner differential tests required.
 
-Active `wk-20261009T121314Z`: compiler-only **13799/20,965**, **227 gained/0 lost** (223 assembly, three argument ABI, one stack limit). Stock KVM: **1510** named original bodies admitted across 45 batches (partial); full admission/closure delta pending. Evidence: `partial-admission-evidence.json.gz`.
+Active `wk-20261009T121314Z`: compiled **13799/20,965** (**227 gained/0 lost**); KVM running. Partial: **2112** named admissions/72 batches; 18 formerly admitted bodies rejected (12 loops U, three pointers V, two stores U, one scalar V). Final admission/closure pending. Evidence: `partial-body-verdict-evidence.json.gz`.
