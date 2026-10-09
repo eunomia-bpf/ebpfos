@@ -110,6 +110,10 @@ struct Analysis {
     SmallVector<Instruction *,2> definitions;
   };
   std::map<Value *,std::vector<SourceView>> sourceViews;
+  // Equivalent native declarations can constrain a memory effect without
+  // choosing which nominal field supplies a call target. Keep these views
+  // separate from address/type discovery and visit every alternative.
+  std::map<Value *,std::vector<SourceView>> effectSourceViews;
   std::map<Function *,std::unique_ptr<DominatorTree>> sourceDominators;
   DenseMap<const Instruction *,unsigned> positions;
   std::map<unsigned,bool> uniqueRecordViews;
@@ -777,7 +781,8 @@ struct Analysis {
     // Validate against native source anchors before installing any views.
     // A preceding debug cast must not suppress a later conflicting cast by
     // supplying the nominal type used to validate that later description.
-    decltype(sourceViews) pending;
+    decltype(sourceViews) pending,effectPending;
+    std::map<unsigned,SmallVector<unsigned,2>> effectAlternatives;
     for(auto &f:m)for(auto &instruction:instructions(f)) {
       auto *description=dyn_cast<DbgValueInst>(&instruction);
       if(!description || description->getNumVariableLocationOps()!=1)continue;
@@ -816,7 +821,24 @@ struct Analysis {
           }
           // Equal storage graphs alone cannot pick which nominal field's
           // producers feed an erased pointer. Keep that call unresolved.
-          if(!found->second)continue;
+          if(!found->second) {
+            auto alternatives=effectAlternatives.find(parent);
+            if(alternatives==effectAlternatives.end()) {
+              SmallVector<unsigned,2> records;
+              for(unsigned candidate:types.image.find(BTF_KIND_STRUCT,types.image.name(parent))) {
+                std::set<std::pair<unsigned,unsigned>> seen;
+                if(types.sameStorage(parent,candidate,seen))records.push_back(candidate);
+              }
+              alternatives=effectAlternatives.emplace(parent,std::move(records)).first;
+            }
+            for(unsigned record:alternatives->second) {
+              auto &views=effectPending[root];
+              auto view=llvm::find_if(views,[&](auto &view){return view.offset==offset && view.record==record;});
+              if(view==views.end())views.push_back({root,offset,record,{description}});
+              else view->definitions.push_back(description);
+            }
+            continue;
+          }
         }
       }
       auto &views=pending[root];
@@ -825,6 +847,7 @@ struct Analysis {
       else view->definitions.push_back(description);
     }
     sourceViews=std::move(pending);
+    effectSourceViews=std::move(effectPending);
   }
   bool perCpuPointerType(unsigned id) {
     auto *pointer=btf.type(btf.strip(id));

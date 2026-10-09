@@ -1466,6 +1466,63 @@ int main(int argc,char **argv) {
   consensusEffects.erasedCodeFields.insert({unsigned(consensusDuplicate),2});
   if(consensusEffects.nonCodeSpan(consensusTail,1,0,consensusUse))return 1;
   consensusEffects.erasedCodeFields.clear();
+  // The same declarations also constrain an erased SSA pointer's effects.
+  // Neither duplicate gets selected as a field or a source of callees.
+  DIBuilder pointerConsensusDebug(*module);
+  auto *pointerConsensus=Function::Create(FunctionType::get(builder.getVoidTy(),{add->getType()},false),
+    GlobalValue::ExternalLinkage,"ambiguous_pointer_effect_controls",*module);
+  auto *pointerScope=pointerConsensusDebug.createFunction(firstFile,pointerConsensus->getName(),
+    pointerConsensus->getName(),firstFile,0,pointerConsensusDebug.createSubroutineType(
+      pointerConsensusDebug.getOrCreateTypeArray({nullptr,pointerConsensusDebug.createPointerType(nullptr,64,64)})),
+    0,DINode::FlagZero,DISubprogram::SPFlagDefinition);
+  pointerScope->replaceUnit(reader->getSubprogram()->getUnit());pointerConsensus->setSubprogram(pointerScope);
+  IRBuilder<> pointerBuilder(BasicBlock::Create(context,"entry",pointerConsensus));
+  auto *pointerRoot=pointerConsensus->getArg(0);
+  auto *pointerTail=pointerBuilder.CreateConstGEP1_64(builder.getInt8Ty(),pointerRoot,16);
+  auto *pointerCode=pointerBuilder.CreateConstGEP1_64(builder.getInt8Ty(),pointerRoot,8);
+  auto *pointerEarly=pointerBuilder.CreateStore(builder.getInt64(0),pointerTail);
+  auto *pointerUse=pointerBuilder.CreateStore(builder.getInt64(0),pointerTail);
+  auto *pointerCodeUse=pointerBuilder.CreateStore(builder.getInt16(0),pointerCode);
+  auto *pointerReturn=pointerBuilder.CreateRetVoid();
+  pointerConsensusDebug.insertDbgValueIntrinsic(pointerRoot,pointerConsensusDebug.createAutoVariable(
+    pointerScope,"record",firstFile,0,firstPointer),pointerConsensusDebug.createExpression(),
+    DILocation::get(context,0,0,pointerScope),pointerUse);
+  pointerConsensusDebug.finalize();
+  Analysis pointerSource(*module,consensusPath.c_str(),false);
+  IndirectAnalysis pointerEffects(pointerSource);
+  if(pointerSource.objectType(pointerRoot) || pointerSource.addressField(pointerCode,0,pointerCodeUse).first ||
+     !pointerSource.sourceViews[pointerRoot].empty() ||
+     !pointerEffects.nonCodeSpan(pointerTail,8,0,pointerUse) ||
+     pointerEffects.nonCodeSpan(pointerTail,9,0,pointerUse) ||
+     pointerEffects.nonCodeSpan(pointerCode,1,0,pointerCodeUse) ||
+     pointerEffects.nonCodeSpan(pointerTail,1,0,pointerEarly) ||
+     pointerEffects.nonCodeSpan(pointerRoot,1,-1,pointerUse)) {
+    errs()<<"ambiguous SSA storage views selected a call field or lost effects/bounds/dominance\n";return 1;
+  }
+  pointerEffects.erasedCodeFields.insert({unsigned(consensusDuplicate),2});
+  if(pointerEffects.nonCodeSpan(pointerTail,1,0,pointerUse)) {
+    errs()<<"ambiguous SSA effect ignored an erased native alternative\n";return 1;
+  }
+  pointerEffects.erasedCodeFields.clear();
+  int pointerShort=btf__add_struct(pointerSource.btf.data,"short_ambiguous_pointer_view",16);
+  if(pointerShort<0 || btf__add_field(pointerSource.btf.data,"first",word,0,0)<0 ||
+     btf__add_field(pointerSource.btf.data,"second",word,64,0)<0)return 2;
+  pointerSource.sourceViews[pointerRoot]={{pointerRoot,0,unsigned(pointerShort),{pointerEarly}}};
+  if(pointerEffects.nonCodeSpan(pointerTail,1,0,pointerUse)) {
+    errs()<<"ambiguous SSA effect ignored an additional ordinary view\n";return 1;
+  }
+  pointerSource.sourceViews.erase(pointerRoot);
+  pointerBuilder.SetInsertPoint(pointerReturn);
+  auto *pointerTransportBits=pointerBuilder.CreateLoad(builder.getInt64Ty(),pointerTail);
+  pointerBuilder.CreateCall(target->getFunctionType(),pointerBuilder.CreateIntToPtr(pointerTransportBits,target->getType()),
+    {builder.getInt64(0)});
+  Analysis erasedPointerSource(*module,consensusPath.c_str(),false);
+  IndirectAnalysis erasedPointerEffects(erasedPointerSource);
+  if(!erasedPointerEffects.erasedCodeObjects.count(pointerRoot) ||
+     erasedPointerEffects.nonCodeSpan(pointerTail,8,0,pointerUse)) {
+    errs()<<"ambiguous SSA effect ignored code transport on its source address\n";return 1;
+  }
+  outs()<<"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass\n";
   consensusBuilder.SetInsertPoint(consensusReturn);
   auto *consensusBits=consensusBuilder.CreateLoad(builder.getInt64Ty(),consensusTail);
   auto *consensusCallee=consensusBuilder.CreateIntToPtr(consensusBits,target->getType());

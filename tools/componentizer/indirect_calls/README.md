@@ -199,3 +199,11 @@ retaining callback overlays, copy reads, unknown addresses and overruns. Other
 ABIs remain unresolved. This summarizes source effects and preserves the
 intrinsics and attributes; it does not lower varargs or grant pointer bounds.
 The footprint follows [LLVM 18's X86 lowering](https://github.com/llvm/llvm-project/blob/release/18.x/llvm/lib/Target/X86/X86ISelLowering.cpp).
+
+Duplicate native storage graphs remain ambiguous for call discovery. Their
+retained SSA declarations can still constrain memory effects: every matching
+native record and every applicable ordinary declaration must exclude code
+over the complete access span. Code uses without an identified native field
+protect the whole ambiguous source address. Bounds, callback overlays and
+declaration dominance remain required; no field, prototype or callee is
+selected from these effect views, and no pointer authority is supplied.

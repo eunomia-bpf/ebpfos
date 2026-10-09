@@ -144,6 +144,10 @@ struct IndirectAnalysis {
     if(markErasedCode(a.addressField(address,0,use)))return;
     int64_t offset=0;
     auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+    // An ambiguous native declaration cannot choose an erased code slot.
+    // Any observed code use therefore protects its whole source address.
+    if(auto views=a.effectSourceViews.find(base);
+       views!=a.effectSourceViews.end() && !views->second.empty()) {erasedCodeObjects.insert(base);return;}
     if(auto cpu=a.currentCpuSource(base)) {
       if(__builtin_add_overflow(offset,cpu->offset,&offset))return;
       auto root=a.objectType(cpu->object);
@@ -791,6 +795,25 @@ struct IndirectAnalysis {
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
     if(erasedCodeObjects.count(base))return false;
+    std::optional<bool> effectView;
+    auto views=a.effectSourceViews.find(base);
+    if(views!=a.effectSourceViews.end()) {
+      for(auto &view:views->second)if(spanViewApplies(view,use ? use : dyn_cast<Instruction>(address))) {
+        if(!effectView)effectView=true;
+        int64_t delta;
+        *effectView &= !__builtin_sub_overflow(offset,view.offset,&delta) &&
+          delta>=0 && dataSpan(view.record,delta,bytes);
+      }
+      // Ordinary declarations remain additional views of this same storage;
+      // an alternative cannot hide a callback overlay or a smaller extent.
+      if(effectView)for(auto &view:a.sourceViews[base])
+        if(spanViewApplies(view,use ? use : dyn_cast<Instruction>(address))) {
+          int64_t delta;
+          *effectView &= !__builtin_sub_overflow(offset,view.offset,&delta) &&
+            delta>=0 && dataSpan(view.record,delta,bytes);
+        }
+      if(effectView && !*effectView)return false;
+    }
     if(auto cpu=a.currentCpuSource(base)) {
       if(erasedCodeObjects.count(cpu->object) || __builtin_add_overflow(offset,cpu->offset,&offset))return false;
       return offset>=0 && dataSpan(a.objectType(cpu->object),offset,bytes);
@@ -915,6 +938,7 @@ struct IndirectAnalysis {
         dataSpan(view->first,delta,bytes);
     }
     if(present)return false;
+    if(effectView)return *effectView;
     return boundedDataSpan(address,bytes,displacement,use);
   }
   bool nonCodeAccess(Value *address,Type *valueType,Instruction *use=nullptr) {
@@ -938,6 +962,7 @@ struct IndirectAnalysis {
     auto views=a.sourceViews.find(local);
     if(views!=a.sourceViews.end())for(auto &view:views->second)
       known &= !containsCodeStorage(view.record);
+    for(auto &view:a.effectSourceViews[local])known &= !containsCodeStorage(view.record);
     auto span=[&](Value *address,uint64_t width,Instruction *use) {
       int64_t offset=0;
       auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
@@ -986,6 +1011,7 @@ struct IndirectAnalysis {
               auto *formal=callee->getArg(index);
               if(unsigned native=a.objectType(formal))known &= !containsCodeStorage(native);
               for(auto &view:a.sourceViews[formal])known &= !containsCodeStorage(view.record);
+              for(auto &view:a.effectSourceViews[formal])known &= !containsCodeStorage(view.record);
             }
           }
           known &= observed;
