@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Cross-record constructors keep each source extent and close every sibling use."""
-import argparse,json,subprocess
+import argparse,json,os,struct,subprocess,sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from test_abi_frame_types import btf_types
 SOURCE=r'''
 #define OWN __attribute__((btf_decl_tag("owner")))
 #define RCU __attribute__((btf_type_tag("rcu")))
@@ -38,18 +40,90 @@ void atomic_pointer(struct container *p,struct link *q) {p->link.next=q;__atomic
 void optional(struct container *p,struct link *q) {p->link.next=q;if(q)q->next=&p->link;}
 struct link *returned(struct container *p,struct link *q) {p->link.next=q;q->next=&p->link;return q;}
 void scalar_sibling(struct container *p,struct link *q) {p->link.next=q;q->next=&p->link;*(struct link **)&p->count=q;}
+struct state {struct link *link;unsigned words[4];unsigned ready:1, other:31;};
+struct counter {struct state *state;unsigned count;unsigned remaining;};
+void scalar_effects(struct state *p,struct counter *q) {
+ p->link=(struct link *)q;q->state=p;
+ __builtin_memset(p->words,255,sizeof(p->words));p->ready=1;
+ __atomic_fetch_add(&q->count,1,__ATOMIC_SEQ_CST);
+}
+void coalesced_effects(struct state *p,struct counter *q) {
+ p->link=(struct link *)q;q->state=p;
+ __builtin_memcpy(&q->count,p->words,8);
+}
+void fill_pointer(struct state *p,struct counter *q) {
+ p->link=(struct link *)q;q->state=p;__builtin_memset(p,255,8);
+}
+void fill_outside(struct state *p,struct counter *q) {
+ p->link=(struct link *)q;q->state=p;__builtin_memset(p->words,255,sizeof(*p));
+}
+struct owned_counter {struct state *state;unsigned count OWN;};
+void owned_effect(struct state *p,struct owned_counter *q) {
+ p->link=(struct link *)q;q->state=p;__atomic_fetch_add(&q->count,1,__ATOMIC_SEQ_CST);
+}
+#ifdef LIFTED_TESTS
+#define ADD(p,n) __asm__ volatile("lock xaddl %0,%1" : "+r"(n), "+m"(*(p)) : : "memory", "cc")
+void lifted_effects(struct state *p,struct counter *q) {
+ unsigned n=1;p->link=(struct link *)q;q->state=p;ADD(&q->count,n);
+}
+void lifted_pointer(struct state *p,struct counter *q) {
+ unsigned n=1;p->link=(struct link *)q;q->state=p;ADD((unsigned *)&q->state,n);
+}
+void lifted_owned(struct state *p,struct owned_counter *q) {
+ unsigned n=1;p->link=(struct link *)q;q->state=p;ADD(&q->count,n);
+}
+void lifted_outside(struct state *p,struct counter *q) {
+ unsigned n=1;p->link=(struct link *)q;q->state=p;ADD((unsigned *)(q+1),n);
+}
+#endif
 '''
 def main():
- p=argparse.ArgumentParser(__doc__);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
- def run(name,args):
-  args=list(map(str,args));r=subprocess.run(args,capture_output=True,text=True);(a.out/(name+'.log')).write_text(r.stdout+r.stderr);commands.append(dict(argv=args,returncode=r.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');r.check_returncode();return r.stdout
+ p=argparse.ArgumentParser(__doc__);p.add_argument('--out',type=Path,required=True)
+ for option in ('instruction-plugin','operation-plugin','btf'):p.add_argument('--'+option,type=Path)
+ p.add_argument('--type-plugin',type=Path)
+ a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
+ lifted=all((a.instruction_plugin,a.operation_plugin,a.btf))
+ assert lifted or not any((a.instruction_plugin,a.operation_plugin,a.btf))
+ def run(name,args,env=None):
+  args=list(map(str,args));r=subprocess.run(args,capture_output=True,text=True,env=env);(a.out/(name+'.log')).write_text(r.stdout+r.stderr);commands.append(dict(argv=args,returncode=r.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');r.check_returncode();return r.stdout
  (a.out/'source.c').write_text(SOURCE)
- run('source',['clang-18','-target','bpf','-mcpu=v3','-O1','-g','-fno-delete-null-pointer-checks','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
+ run('source',['clang-18','-target','bpf','-mcpu=v3','-O1','-g',*(['-DLIFTED_TESTS'] if lifted else []),'-fno-delete-null-pointer-checks','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
+ source=a.out/'source.bc'
+ if lifted:
+  (a.out/'table.tsv').write_text('')
+  env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.btf.resolve()),P_X86_TABLE=str((a.out/'table.tsv').resolve()))
+  source=a.out/'lifted.bc'
+  run('lift',['opt-18','-load-pass-plugin='+str(a.operation_plugin.resolve()),'-load-pass-plugin='+str(a.instruction_plugin.resolve()),'-passes=ebpfos-koperation-bindings,p-x86-lower,verify',a.out/'source.bc','-o',source],env)
  flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','analysis','transformutils'],text=True).split()
  run('build',['clang++-18',*flags,'-std=c++17','-Ikernel/tools/lib','-Ikernel/tools/include',Path(__file__).with_suffix('.cpp'),'-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',a.out/'check'])
- rows={line.split()[0]:line.split()[1:] for line in run('check',[a.out/'check',a.out/'source.bc']).splitlines()}
- positive=['pair','volatile_pair','three'];negative=['unknown','escape','followed','owned','frozen','rcu','const_source','tagged_argument','one_past','before','dynamic','partial','atomic_pointer','optional','returned','scalar_sibling']
+ rows={line.split()[0]:line.split()[1:] for line in run('check',[a.out/'check',source]).splitlines()}
+ positive=['pair','volatile_pair','three','scalar_effects','coalesced_effects'];negative=['unknown','escape','followed','owned','frozen','rcu','const_source','tagged_argument','one_past','before','dynamic','partial','atomic_pointer','optional','returned','scalar_sibling','fill_pointer','fill_outside','owned_effect']
+ if lifted:positive+=['lifted_effects'];negative+=['lifted_pointer','lifted_owned','lifted_outside']
  for name in positive:assert all(x=='1:1' for x in rows[name]),(name,rows[name])
  for name in negative:assert all(x=='0:0' for x in rows[name]),(name,rows[name])
+ if a.type_plugin:
+  (a.out/'image.c').write_text('unsigned unrelated(unsigned n){return n;}\n')
+  run('image',['clang-18','-target','bpf','-g','-c',a.out/'image.c','-o',a.out/'image.o'])
+  env=dict(os.environ,EBPFOS_TYPE_BTF=str((a.out/'image.o').resolve()))
+  current=source
+  for label in ('typed','twice'):
+   target=a.out/(label+'.bc')
+   run(label,['opt-18','-load-pass-plugin='+str(a.type_plugin.resolve()),'-passes=ebpfos-btf-types,verify',current,'-o',target],env)
+   # BPF instruction selection does not implement the excluded atomic pointer
+   # store. Keep its refusal in the IR graph test; inspect BTF for the other
+   # bodies without claiming this negative control compiles or is admitted.
+   object_input=a.out/(label+'-object.bc')
+   run(label+'-object-input',['llvm-extract-18','--delete','--func=atomic_pointer',target,'-o',object_input])
+   run(label+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',object_input,'-o',a.out/(label+'.o')])
+   current=target
+  run('unchanged-writes',['llvm-diff-18',source,a.out/'typed.bc'])
+  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
+  tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
+  for name in positive:
+   for index in range(len(rows[name])):assert (functions[name],'arg:nonnull',index) in tags,(name,index)
+  for name in negative:
+   if name=='atomic_pointer':continue
+   for index in range(len(rows[name])):assert (functions[name],'arg:nonnull',index) not in tags,(name,index)
+  assert btf_types(a.out/'twice.o')==types
  summary=dict(contracts=len(positive),excluded=len(negative),stock_admission_claim=False,kvm_execution_claim=False);(a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(summary)
 if __name__=='__main__':main()

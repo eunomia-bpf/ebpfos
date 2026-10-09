@@ -118,6 +118,16 @@ This proves storage coverage, not hardware alignment, ownership or permission
 to follow a stored pointer. Loops, indices, stores and caller reference
 obligations remain unchanged; the stock verifier checks the real body.
 
+Cross-record constructors close the address-use graph of every connected
+incoming object together. Fixed numeric fills, bitfield storage, coalesced
+numeric accesses and lifted KOperations with decoded scalar footprints may
+participate in that graph. Each object still requires its own complete writable
+extent; unknown calls, pointer-slot atomics, padding, owned fields and following
+saved links refuse the contract. Original operations and ordering stay intact;
+saving an address neither transfers ownership nor grants access through it.
+`tlb_gather_mmu_fullmm` is the targeted canonical stock admission and separate
+native/eBPF differential example; whole-image attribution awaits WK.
+
 Explicit pointer-to-integer observations may store their numeric result in
 proved mutable scalar bytes of the same record. Follow every numeric use;
 reconstructed addresses, unknown escapes, atomic stores and pointer-slot
