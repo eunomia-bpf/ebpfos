@@ -434,7 +434,4 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     if limit:
         with gzip.open(destination, 'wt') as stream: stream.write(header)
     else: destination.write_text(header)
-    if not limit:
-        from retention import prune
-        prune(ROOT/'results')
     return summary

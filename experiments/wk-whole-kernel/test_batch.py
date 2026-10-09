@@ -16,6 +16,7 @@ from unittest.mock import patch
 from report import complete_functions, recover_auxiliary, refresh_failure_diagnostics, cause, owner
 from run import verifier_failure, classify, global_root_verified, apply_verdict, decode_results
 import run
+import report
 from subprograms import verdicts, collect_evidence, configure_names, source_name
 from retention import RawDirectory, bundle_raw, prune
 from report import compiler_cause, dependency_rank, compiled_binding_rank, previous_reports, comparison_inputs, enrich_compiler_failures
@@ -54,18 +55,28 @@ class Results(unittest.TestCase):
 
     def test_failed_evidence_audit_preserves_raw_run_without_completed_baseline(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp); folder=root/'wk-20261009T000001Z'; folder.mkdir()
-            summary=dict(diagnostic=False,compiled=2,admitted=2,closure_complete=2)
-            with gzip.open(folder/'summary.json.gz','wt') as f:json.dump(summary,f)
-            with gzip.open(folder/'per-function.jsonl.gz','wt') as f:f.write('{}\n')
+            root=Path(tmp); results=root/'results'; results.mkdir()
+            folder=results/'wk-20261009T000001Z'; folder.mkdir()
             (folder/'load-objects').mkdir()
+            (folder/'load-objects/0.o.gz').write_bytes(gzip.compress(b'real compiled object'))
+            identity=dict(input={'linked-ir.bc':'ir','vmlinux.btf':'btf','image.bzImage':'stock'})
+            with gzip.open(folder/'identity.json.gz','wt') as f:json.dump(identity,f)
+            rows=[dict(id=0,function='body',compiled=True,admitted=True,
+                       verification='admitted',own_body_verdict='admitted',shared_state_external=True)]
+            inventory=[dict(id='0',function='body',callees='',indirect='0')]
+            with patch.object(report,'ROOT',root), patch.object(report,'HERE',root), \
+                 patch.object(report,'idioms',return_value={}), \
+                 patch.object(report,'recover_auxiliary',return_value=[]), \
+                 patch.object(report,'refresh_failure_diagnostics'), \
+                 patch.object(report,'enrich_compiler_failures'):
+                summary=report.publish(folder,rows,inventory,0)
             with patch('run.invoke',return_value=(1,'own-body verdicts differ from named stock successes')):
                 with self.assertRaisesRegex(RuntimeError,'saved compiler/KVM result audit'):
                     run.audit_results(folder)
-            self.assertEqual(previous_reports(root,'wk-20261009T000002Z'),[])
-            prune(root)
+            self.assertEqual(previous_reports(results,'wk-20261009T000002Z'),[])
+            prune(results)
             self.assertTrue((folder/'per-function.jsonl.gz').exists())
-            self.assertTrue((folder/'load-objects').exists())
+            self.assertEqual(gzip.decompress((folder/'load-objects/0.o.gz').read_bytes()),b'real compiled object')
             with gzip.open(folder/'unverified-summary.json.gz','rt') as f:
                 self.assertEqual(json.load(f),summary)
 
