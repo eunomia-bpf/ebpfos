@@ -449,7 +449,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         f'Full cause, diagnostic, idiom and named-callee rankings: `{summary["raw"]}/summary.json.gz`; '
         f'per-function table and subprogram verdicts alongside compressed KVM logs. '
         'Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members '
-        'and discard load objects/units; only two full raw directories remain.\n\n'
+        'and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.\n\n'
         'Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).\n')
     destination = run/'STATUS.md.gz' if limit else HERE/'STATUS.md'
     if limit:
