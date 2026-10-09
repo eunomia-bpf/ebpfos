@@ -4,7 +4,7 @@
 #endif
 #define SEC(name) __attribute__((section(name),used))
 /* Linux's own four-byte SMP lock-site annotation, not executable bytes. */
-#define LOCK_SITE ".pushsection .smp_locks,\"a\"\n.balign 4\n.long 671f-.\n.popsection\n671:\n\tlock "
+#define LOCK_SITE ".pushsection .smp_locks,\"a\"\n.balign 4\n.long 671f-.\n.popsection\n671:\n\tlock; "
 struct request {unsigned function,seed;};
 struct answer {int result;unsigned untouched;unsigned long values[4];};
 struct answer closure_answer SEC(".bss.answer");

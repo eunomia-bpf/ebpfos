@@ -12,6 +12,38 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_separate_lock_prefix_binds_to_one_memory_instruction(self):
+        for bits,suffix in ((32,'l'),(64,'q')):
+            for opcode,operation in (('inc','add'),('dec','sub'),('add','add'),('sub','sub'),('or','or')):
+                binary=opcode in ('add','sub','or')
+                operands=f'ptr elementtype(i{bits}) %p'+(f',i{bits} %value' if binary else '')+f',ptr elementtype(i{bits}) %p'
+                constraints='=*m,'+('r,' if binary else '')+'*m,~{memory},~{flags}'
+                instruction=f'{opcode}{suffix} '+('$1,$0' if binary else '$0')
+                body=f'''define void @update(ptr align {bits//8} %p,i{bits} %value) {{
+call void asm sideeffect "lock; {instruction}", "{constraints}"({operands})
+ret void
+}}'''
+                lifted,_=self.lower(body)
+                self.assertNotIn('lock;',lifted)
+                self.assertIn('atomicrmw volatile '+operation,lifted)
+                for control in (body.replace(f'ptr align {bits//8} %p','ptr align 1 %p'),
+                                body.replace('lock; ','lock; lock '),
+                                body.replace(instruction,instruction+'; '+instruction)):
+                    retained,_=self.lower(control)
+                    self.assertIn('lock;',retained)
+                    self.assertNotIn('atomicrmw',retained)
+        # The same normalization serves old-value and flag-output bindings.
+        for source in ('''define i64 @exchange(ptr align 8 %p,i64 %value) {
+%old=call i64 asm sideeffect "lock; xaddq $0,$1", "=r,=*m,0,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,i64 %value,ptr elementtype(i64) %p)
+ret i64 %old
+}''', '''define {i8,i64} @compare(ptr align 8 %p,i64 %expected,i64 %value) {
+%old=call {i8,i64} asm sideeffect "lock; cmpxchgq $3,$1", "={@ccz},=*m,={ax},r,*m,2,~{memory},~{flags}"(ptr elementtype(i64) %p,i64 %value,ptr elementtype(i64) %p,i64 %expected)
+ret {i8,i64} %old
+}'''):
+            lifted,_=self.lower(source)
+            self.assertNotIn('lock;',lifted)
+            self.assertTrue('atomicrmw' in lifted or 'cmpxchg' in lifted)
+
     def test_legacy_table_cannot_bypass_mc_memory_checks(self):
         # These are real rejected families: unknown/insufficient alignment
         # for LOCK and shared storage for an unlocked bit update. The old

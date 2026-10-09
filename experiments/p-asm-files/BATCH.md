@@ -6,6 +6,7 @@ compile. Static-call trampolines remain SC's lane.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Normalize one standalone MC LOCK prefix into its memory instruction for arithmetic, XADD and CMPXCHG | +0 replacements in the full prepared-image replay; WK admission pending, no rule acceptance claimed | 32 host controls pass; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission |
 | Remove assembly-template recipes after MC rejection; retain unsupported instructions and require module assembly preparation | Pending WK's next full run. The full prepared-image replay retains 1,929 sites in 1,029 functions previously replaced by the fallback | No new opcode semantics. 31 host constraint tests pass; regression fails on the old compiler for guessed atomic alignment and shared unlocked bit updates |
 | Frozen configured-image compiler, including the removed fallback | 14,464/20,965 original functions compile; full stock admission and closure-complete pending. Partial KVM records: 2,788 prepared objects, 625 named admissions including auxiliaries | Existing local arithmetic/exchange families: 1,024 separate native/eBPF KVM pairs each, zero differences; no rule acceptance claimed |
 | Shared YMM shuffle scratch and SHA register aliases (previously committed) | +0 matched source admissions; 27/29 compile, eight admit | One representative per family: 1,024 native/eBPF KVM pairs each, zero differences |
@@ -21,7 +22,9 @@ Whole-image MC replacements: 19,359 → 17,430; unresolved sites:
 
 Evidence: `results/p-fallback-audit-20261009.tar.gz` (executed-template audit,
 MC-only full-image replay, build commands, before/after regression and host
-controls). The frozen baseline remains active in
+controls). Prefix normalization: `results/p-source-alignment-20261009.tar.gz`
+and `results/p-lock-prefix-kvm-20261009.tar.gz`; the alignment trial in the
+former archive was discarded and no alignment contracts were shipped. The frozen baseline remains active in
 `results/p-mc-configured-20261008T233556Z/` and will compress its own outputs;
 it uses matching U L1 descriptor BTF/image and still includes the removed
 fallback. Its counts cannot establish MC-only compilation.

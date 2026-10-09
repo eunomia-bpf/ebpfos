@@ -71,6 +71,7 @@ alias obligations / {assembly['unavailable']} unavailable**. SC owns trampolines
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Normalize a standalone MC LOCK prefix for arithmetic, XADD and CMPXCHG | +0 full-image MC replacements; corrected WK admission pending, no acceptance claimed | 32 host controls; 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-lock-prefix-kvm-20261009.tar.gz` |
 | Remove template fallback after MC rejection | Corrected-compiler WK admission pending; 1,929 sites in 1,029 functions retained explicitly in full-image replay | No new opcode semantics; 31 host controls pass; old compiler fails alignment/shared-bit regression |
 | Frozen inline/file compiler with matching U L1 BTF/image, including removed fallback | First diagnostic baseline: {summary['admitted']:,} original bodies admit; {compiled}/29 lifted file bodies compile, {admitted}/29 admit | Existing local arithmetic/exchange families: 1,024 separate native/eBPF KVM pairs each, zero differences |
 | Previously committed YMM shuffle scratch and SHA register aliases | Earlier matched replay: +0 source admissions, 27/29 compile, eight admit | One representative per family: 1,024 native/eBPF KVM pairs each, zero differences |
