@@ -30,6 +30,10 @@ refined, including three CORE sites. No new write sites. Known targets, source f
 prototypes and dispatches are unchanged, so this ranking still applies.
 Unknown values and additional writers remain on affected fields. Global
 unknown writes still block both sets.
+The retained-pointer storage candidate closes neither set and fails two
+source-effect coverage checks; it is deferred. Inspection of the 49 existing
+allocation/scheduler sites confirms that child-node spans need containing
+object provenance on every incoming path, beyond additional storage views.
 Random-number families are
 left for later: their diagnostic sites have no CORE members.
 
