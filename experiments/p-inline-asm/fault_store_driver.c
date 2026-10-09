@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-/* One MOV-store family, Linux handler data 1/3, with preserved carry. */
+/* One MOV load/store family with preserved carry and register aliases. */
 #include <linux/types.h>
 #include <asm/asm.h>
 #ifdef NATIVE_ORACLE
@@ -19,10 +19,12 @@ static unsigned char bytes[32] SEC(".bss.bytes");
 
 #define STORE(type, suffix, part, kind) do { \
  unsigned char carry; \
- asm goto volatile("stc\n1: mov" suffix " %" part "2,%1\n" \
-                   _ASM_EXTABLE_TYPE(1b, %l3, kind) \
-                   : "=@ccc"(carry), "=m"(*(type *)(bytes+8+offset)) \
-                   : "r"(value) : "memory" : failed); \
+ asm goto volatile("stc\n1:mov" suffix " %3,%" part "2\n" \
+                   "2:mov" suffix " %" part "2,%1\n" \
+                   _ASM_EXTABLE_TYPE(1b, %l5, 3) \
+                   _ASM_EXTABLE_TYPE(2b, %l5, kind) \
+                   : "=@ccc"(carry), "=m"(*(type *)(bytes+8+offset)), "+r"(value) \
+                   : "m"(*(type *)(bytes+offset)) : "memory" : failed); \
  result=carry; \
 } while (0)
 SEC("syscall") int write_closure_driver(const struct request *request)

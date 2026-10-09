@@ -90,7 +90,7 @@ def main():
             (args.out/(name+'-'+kind+'.log')).write_bytes(data)
         if object:
             failure=(args.out/(name+'-verifier.log')).read_text()
-            if 'REP_RC=1' not in text or not any(x in failure for x in ('invalid access to map value','type=scalar expected=','Possibly NULL pointer passed to trusted arg1')):
+            if 'REP_RC=1' not in text or not any(x in failure for x in ('invalid access to map value','type=scalar expected=','Possibly NULL pointer passed to trusted arg0','Possibly NULL pointer passed to trusted arg1')):
                 raise RuntimeError('expected typed footprint rejection: '+name)
             return []
         if 'REP_RC=0' not in text:raise RuntimeError('eBPF load/execution failed')
@@ -167,10 +167,34 @@ char closure_license[] SEC("license")="GPL";
             command(name+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
                 args.build/(name+'-lifted.bc'),'-o',args.build/(name+'.o')])
             guest(name,args.admission_build/'arch/x86/boot/bzImage',args.build/(name+'.o'))
+        for width,suffix,part in ((16,'w','w'),(32,'l','k'),(64,'q','q'),(8,'b','b')):
+            name='short-source-'+str(width)
+            source=fr'''#include <asm/asm.h>
+#define SEC(name) __attribute__((section(name),used))
+unsigned char source[{width//8-1 if width!=8 else 1}] SEC(".data.source")={{1}};
+SEC("syscall") int write_closure_driver(void *context) {{
+ unsigned long value=1; unsigned char carry;
+ void *target={'0' if width==8 else 'source'};
+ asm goto volatile("stc;1:mov{suffix} %2,%{part}1\n" _ASM_EXTABLE_TYPE(1b,%l4,3)
+ : "=@ccc"(carry), "+r"(value)
+ : "m"(*((unsigned {'char' if width==8 else 'short' if width==16 else 'int' if width==32 else 'long'} *)target)) : "memory" : failed);
+ return carry;
+failed:return value;
+}}
+char closure_license[] SEC("license")="GPL";
+'''
+            (args.out/(name+'.c')).write_text(source)
+            cflags=flags.copy();cflags[cflags.index('-o')+1]=str(args.build/(name+'.bc'));cflags[-1]=str(args.out/(name+'.c'))
+            command(name+'-compile',cflags)
+            command(name+'-lift',['opt-18','-load-pass-plugin='+str(args.bindings),'-load-pass-plugin='+str(args.plugin),
+                '-passes=ebpfos-koperation-bindings,'+passes,args.build/(name+'.bc'),'-o',args.build/(name+'-lifted.bc')])
+            command(name+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
+                args.build/(name+'-lifted.bc'),'-o',args.build/(name+'.o')])
+            guest(name,args.admission_build/'arch/x86/boot/bzImage',args.build/(name+'.o'))
     differences=[(a,b) for a,b in zip(native,bpf) if a!=b]
     summary=dict(native_cases=len(native),bpf_cases=len(bpf),differences=len(differences),
-        scope='valid typed destinations; recovery untested' if store else 'valid typed sources/destinations; partial fault and MCE recovery untested',
-        controls='stock undersized/null destination rejection' if store else 'stock source and destination bounds rejection',image_admission_delta='unmeasured')
+        scope='valid typed MOV sources/destinations; recovery untested' if store else 'valid typed sources/destinations; partial fault and MCE recovery untested',
+        controls='stock undersized/null source and destination rejection' if store else 'stock source and destination bounds rejection',image_admission_delta='unmeasured')
     (args.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     (args.out/'differences.json').write_text(json.dumps(differences,indent=2)+'\n')
     for name in ('driver.bc','file.bc','lifted.bc','closure.o'):shutil.copyfile(args.build/name,args.out/name)

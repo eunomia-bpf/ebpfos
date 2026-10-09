@@ -161,16 +161,21 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
         decoder.opcodes->getName(instruction->inst.getOpcode());
     bool repeatedMove=opcode=="MOVSB" && instruction->inst.getFlags()==decoder.repeatPrefix &&
         (record.data==3 || record.data==14);
-    bool scalarStore=false;
-    for (unsigned width:{8U,16U,32U,64U})
+    bool scalarStore=false,scalarLoad=false;
+    for (unsigned width:{8U,16U,32U,64U}) {
       if (opcode=="MOV"+std::to_string(width)+"mr" &&
           (instruction->inst.getFlags()==0 ||
            (width==16 && instruction->inst.getFlags()==decoder.operandSizePrefix)) &&
           (record.data==1 || record.data==3)) scalarStore=true;
+      if (opcode=="MOV"+std::to_string(width)+"rm" &&
+          (instruction->inst.getFlags()==0 ||
+           (width==16 && instruction->inst.getFlags()==decoder.operandSizePrefix)) &&
+          record.data==3) scalarLoad=true;
+    }
     // These handlers preserve registers and flags. All other faulting
     // opcodes and handler data retain their explicit requirements.
     if (instruction==instructions.end() || instruction->recovery ||
-        (!repeatedMove && !scalarStore) || record.replacement.section!=start.section ||
+        (!repeatedMove && !scalarStore && !scalarLoad) || record.replacement.section!=start.section ||
         record.replacement.offset<start.offset || record.replacement.offset>=start.offset+length)
       return createStringError(inconvertibleErrorCode(),
           "exception recovery required at offset %llu: type/data %u, fixup section %s offset %llu",
@@ -630,27 +635,38 @@ public:
           return fail(Twine("instruction prefixes require semantics: ")+opcode);
         if (item.recovery && !stringMove) {
           unsigned width=0;
+          bool load=opcode.ends_with("rm");
           for (unsigned candidate:{8U,16U,32U,64U})
-            if (opcode=="MOV"+std::to_string(candidate)+"mr") width=candidate;
-          if (!width || inst.getNumOperands()!=6 || !inst.getOperand(5).isReg())
-            return fail("unsupported fault-store operands");
+            if (opcode=="MOV"+std::to_string(candidate)+(load?"rm":"mr")) width=candidate;
+          if (!width || inst.getNumOperands()!=6 || !inst.getOperand(load?0:5).isReg())
+            return fail("unsupported fault-MOV operands");
           unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-              "fault_store"+std::to_string(width));
-          if (!descriptor) return fail("fault store requires its image descriptor");
-          Value *address=memoryAddress(inst,0,width/8,true);
-          Value *value=read(inst.getOperand(5).getReg());
+              std::string(load?"fault_mov":"fault_store")+std::to_string(width));
+          if (!descriptor) return fail("fault MOV requires its image descriptor");
+          Value *address=memoryAddress(inst,load?1:0,width/8,!load);
+          Value *value=load?builder.getIntN(width,0):read(inst.getOperand(5).getReg());
           if (!address || !value || !value->getType()->isIntegerTy(width)) return fail(error);
           IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
-          auto *status=entry.CreateAlloca(builder.getInt32Ty(),nullptr,"asm.store.fault");
+          auto *status=entry.CreateAlloca(builder.getInt32Ty(),nullptr,"asm.mov.fault");
           builder.CreateStore(builder.getInt32(0),status);
           auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,
               (uint64_t(descriptor)<<8)|item.exceptionData,
               {builder.CreateZExtOrTrunc(value,builder.getInt64Ty()),
                builder.CreateIntToPtr(address,builder.getPtrTy()),status},64,true));
           auto *operation=cast<CallInst>(result->getAggregateOperand());
-          ebpfos::describeKoperationMemory(*operation,1,width/8,true);
+          ebpfos::describeKoperationMemory(*operation,1,width/8,!load);
           Value *fault=builder.CreateICmpNE(builder.CreateLoad(builder.getInt32Ty(),status),builder.getInt32(0));
-          builder.CreateCondBr(fault,blocks[*item.recovery],blocks[instructions[i+1].offset]);
+          auto *success=blocks[instructions[i+1].offset];
+          if (load) {
+            // The faulting MOV does not write its destination. Keep the
+            // previous register and aliases on recovery; only the success
+            // edge performs the decoded write (including EAX zero-extension).
+            success=BasicBlock::Create(function.getContext(),"asm.load.success",&function);
+            builder.CreateCondBr(fault,blocks[*item.recovery],success);
+            builder.SetInsertPoint(success);
+            if (!write(inst.getOperand(0).getReg(),result)) return fail(error);
+            builder.CreateBr(blocks[instructions[i+1].offset]);
+          } else builder.CreateCondBr(fault,blocks[*item.recovery],success);
           break;
         }
         if (opcode=="CLD" || opcode=="STD") {flag(5,builder.getInt1(opcode=="STD"));continue;}
