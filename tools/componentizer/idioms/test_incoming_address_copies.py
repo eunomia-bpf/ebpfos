@@ -31,12 +31,15 @@ struct bundle {unsigned pad; struct input nested; struct input *opaque;};
 struct view_out {const struct input *saved; unsigned n; const struct input *opaque;};
 struct owned_bundle {unsigned pad; struct input nested; struct input *opaque OWN;};
 void bounded_view(struct view_out *o,struct bundle *p) {o->saved=&p->nested;o->n=p->nested.n;o->opaque=p->opaque;}
+void const_view(struct view_out *o,const struct bundle *p) {o->saved=&p->nested;o->n=p->nested.n;o->opaque=p->opaque;}
 void nullable_view(struct view_out *o,struct bundle *p) {o->n=0;if(p){o->saved=&p->nested;o->n=p->nested.n;}}
 void one_past(struct view_out *o,struct bundle *p) {o->saved=(struct input *)(p+1);o->n=p->nested.n;}
 void before_object(struct view_out *o,struct bundle *p) {o->saved=(struct input *)((char *)p-4);o->n=p->nested.n;}
 void variable_view(struct view_out *o,struct bundle *p,unsigned n) {o->saved=(struct input *)((char *)p+n);o->n=p->nested.n;}
 void opaque_dereference(struct view_out *o,struct bundle *p) {o->saved=&p->nested;o->n=p->opaque->n;}
 void owned_pointer_read(struct view_out *o,struct owned_bundle *p) {o->saved=&p->nested;o->n=p->nested.n;o->opaque=p->opaque;}
+void const_source_write(struct view_out *o,const struct bundle *p) {o->saved=&p->nested;o->n=p->nested.n;((struct bundle *)p)->nested.n=2;}
+void const_owned_pointer_read(struct view_out *o,const struct owned_bundle *p) {o->saved=&p->nested;o->n=p->nested.n;o->opaque=p->opaque;}
 void atomic_pointer_read(struct view_out *o,struct bundle *p) {o->saved=&p->nested;o->n=p->nested.n;o->opaque=__atomic_load_n(&p->opaque,__ATOMIC_SEQ_CST);}
 void derived_escape(struct view_out *o,struct bundle *p) {o->saved=&p->nested;o->n=p->nested.n;escaped=&p->nested;}
 '''
@@ -50,7 +53,7 @@ def main():
  flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','analysis','transformutils'],text=True).split()
  run('build',['clang++-18',*flags,'-std=c++17','-Ikernel/tools/lib','-Ikernel/tools/include',Path(__file__).with_suffix('.cpp'),'-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',a.out/'check'])
  result=run('check',[a.out/'check',a.out/'source.bc']);rows={n:(int(i),int(w)) for n,i,w in (s.split() for s in result.splitlines())}
- positive=['copy','volatile_read','nullable','bounded_view','nullable_view'];negative=['write_input','atomic_read','atomic_store','unknown_call','escape','owned_slot','const_slot','rcu_slot','rcu_input','owned_input','partial','unbounded','one_past','before_object','variable_view','opaque_dereference','owned_pointer_read','atomic_pointer_read','derived_escape']
+ positive=['copy','volatile_read','nullable','bounded_view','const_view','nullable_view'];negative=['write_input','atomic_read','atomic_store','unknown_call','escape','owned_slot','const_slot','rcu_slot','rcu_input','owned_input','partial','unbounded','one_past','before_object','variable_view','opaque_dereference','owned_pointer_read','atomic_pointer_read','derived_escape','const_source_write','const_owned_pointer_read']
  for n in positive:assert rows[n]==(1,1),(n,rows[n])
  for n in negative:assert rows[n]==(0,0),(n,rows[n])
  summary=dict(closed_copies=len(positive),excluded=len(negative),stock_admission_claim=False,kvm_execution_claim=False);(a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(summary)

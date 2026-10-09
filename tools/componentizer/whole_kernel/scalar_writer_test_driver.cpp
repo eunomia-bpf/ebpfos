@@ -411,6 +411,8 @@ static std::optional<WriterView> writerView(Argument &argument) {
             auto *pointer=dyn_cast_or_null<DIDerivedType>(ebpfos::mutableStorageType(
                 ebpfos::scalarArgumentSource(*sourceArgument)));
             auto *pointee=pointer ? pointer->getBaseType() : nullptr;
+            if(ebpfos::incomingAddressCopyArgument(*sourceArgument))
+              pointee=ebpfos::incomingReadObject(*sourceArgument);
             if((!ebpfos::argumentPointerRepresentation(*sourceValue) &&
                 !ebpfos::incomingAddressCopyArgument(*sourceArgument)) || !pointee ||
                 !pointee->getSizeInBits() || pointee->getSizeInBits()%8)return std::nullopt;

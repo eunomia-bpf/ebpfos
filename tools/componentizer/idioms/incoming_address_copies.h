@@ -8,6 +8,24 @@
 #include "llvm/IR/InstIterator.h"
 
 namespace ebpfos {
+// A const source view may be read and its address observed. Strip only these
+// outer read qualifiers for layout lookup; never change the retained source
+// type or the qualifiers/ownership of any member or destination slot.
+inline llvm::DIType *incomingReadObject(llvm::Argument &argument) {
+  using namespace llvm;
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(argument)));
+  if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+      !readonlySourcePointee(pointer->getBaseType()))return nullptr;
+  DIType *type=pointer->getBaseType();SmallPtrSet<DIType *,8> seen;
+  while(auto *qualifier=dyn_cast_or_null<DIDerivedType>(type)) {
+    if(!seen.insert(type).second || !qualifier->getAnnotations().empty())return nullptr;
+    unsigned tag=qualifier->getTag();
+    if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+        tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+    type=qualifier->getBaseType();
+  }
+  return type;
+}
 // Fixed views stay within the actual incoming source object. This proves only
 // an address observation; it does not grant access through the saved value.
 inline llvm::Argument *incomingAddressCopyRoot(llvm::Value &value) {
@@ -21,8 +39,7 @@ inline llvm::Argument *incomingAddressCopyRoot(llvm::Value &value) {
   auto *root=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(&value,offset,module->getDataLayout()));
   if(!root || offset<0)return nullptr;
   if(&value==root)return root;
-  auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(*root)));
-  auto *source=pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type ? pointer->getBaseType() : nullptr;
+  auto *source=incomingReadObject(*root);
   uint64_t bits=source ? source->getSizeInBits() : 0;
   return bits && !(bits%8) && uint64_t(offset)<bits/8 ? root : nullptr;
 }
@@ -59,7 +76,7 @@ inline bool incomingAddressCopyArgument(llvm::Argument &argument) {
         auto *base=GetPointerBaseWithConstantOffset(value,offset,argument.getParent()->getParent()->getDataLayout());
         bool representation=type->isPointerTy() && !type->getPointerAddressSpace() &&
             base==&argument && offset>=0 &&
-            pointerSourceSpan(pointer->getBaseType(),offset,8,8) && numericPointerRead(*load);
+            pointerSourceSpan(incomingReadObject(argument),offset,8,8) && numericPointerRead(*load);
         if(load->getPointerOperand()!=value || load->isAtomic() ||
             (!type->isIntegerTy(8) && !type->isIntegerTy(16) &&
              !type->isIntegerTy(32) && !type->isIntegerTy(64) && !representation))return false;
