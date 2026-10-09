@@ -1042,8 +1042,8 @@ static bool scalarMemoryReads(Argument &argument) {
 
 // Unobserved pointees, address equality and read-only scalar field accesses
 // need no native record identity. Describe the register as untrusted memory,
-// retaining the logical source signature for component linking. Keep usable
-// native record contracts; pointer-valued loads, writes and escapes are excluded
+// retaining the logical source signature for component linking. Closed scalar
+// reads need no native record capability; pointer-valued loads, writes and escapes are excluded
 // from the observed profile. No source instructions or addresses change.
 static unsigned memoryPointeeABI(Function &function,
     const std::function<bool(unsigned,DIType *)> &nativeRecord) {
@@ -1096,10 +1096,7 @@ static unsigned memoryPointeeABI(Function &function,
       }
       bool unobserved=!observesArgument(argument);
       bool scalarMemory=(memoryShape || (record && record->getAnnotations().empty())) &&
-          scalarMemoryReads(argument) &&
-          (!nativeRecord(index-1,source) ||
-           (record && record->getSizeInBits() && !(record->getSizeInBits()%8) &&
-            ebpfos::readonlyViewOutsidePointee(argument,record->getSizeInBits()/8)));
+          scalarMemoryReads(argument);
       bool addressOnly=(!record || record->getAnnotations().empty()) &&
           addressEquality(argument) && !nativeRecord(index-1,source);
       if (described && !conflict && (unobserved || scalarMemory || addressOnly))changed.push_back(index);
@@ -1490,7 +1487,14 @@ static unsigned readonlyChains(Module &module) {
       // A NULL-preserving member view can produce scalar address bits even
       // without a pointer-valued load. Keep that calculation and check each
       // scalar read through the same independently verified memory ABI.
-      if (ebpfos::chainReads(argument,function,reads,adjusted || equalityView))selected.insert(reads.begin(),reads.end());
+      // A complete scalar-only graph also consumes no native record identity.
+      // Check each read through the existing ordinary reader ABI, including
+      // fixed fields, unions, bitfields and indexed source arrays. Preserve
+      // NULL tests, offsets, load widths and volatility; writes and escapes
+      // remain outside the graph and keep their original pointer contract.
+      bool scalarView=scalarMemoryReads(argument);
+      if (ebpfos::chainReads(argument,function,reads,adjusted || equalityView || scalarView))
+        selected.insert(reads.begin(),reads.end());
     }
     // A bounded writer can also read a pointer field whose complete use
     // graph is read-only. Keep the required input extent established before

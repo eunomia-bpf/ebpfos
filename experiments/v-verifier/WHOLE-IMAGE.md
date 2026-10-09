@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Check closed scalar-only reads through ordinary readers; erase native record identity only from the physical read interface, retaining source linking types | Pending next WK full run. Whole-image LLVM verification adds 4,968 checked reads; core `ip6_string` gains three while retaining stores, masks, shifts and joins | Existing read control: 4,096 paired native/eBPF KVM cases, zero differences across six words; volatile 8/16/32/64-bit fields, union-byte selection, signed bitfields and NULL-preserving forwarding. Eight globals independently accepted |
 | Retain exact source records on extracted writer declarations; forward complete matching subobjects and check reads through compiled scalar address results | Pending next WK full run. Whole-image LLVM verification adds 885 checked reads; core `xas_find_conflict` and `xas_find` gain 56-byte state contracts and nine/eight checked reads, preserving stores, masks, joins and volatility | Existing link control, compiled as separate units: 4,096 paired native/eBPF KVM cases, zero differences across six words; all eight tags, NULL/live cursors and limits 0–3. Five globals independently accepted; previous compiler fails the required non-null call contract |
 | Save loaded or decoded read cursors in complete unowned source slots; check origins and every downstream read separately | Pending next WK full run. Whole-image LLVM verification adds 100 checked reads; core `xas_find_marked` gains its 56-byte writer contract and 15 checked reads, retaining 11 stores, masks, joins and four volatile reads | Existing link control: 4,096 paired native/eBPF KVM cases, zero differences across six words; all eight tags, NULL/live cursors and iteration limits 0–3. Cursor, address reader and both word readers independently accepted; previous compiler rejects nullable memory |
 | Retain complete read graphs and source prototypes on extracted callee declarations; recheck real bodies and remove stale profiles | Pending next WK full run. Whole-image LLVM verification passes; no isolated compilation gain in the three core diagnostics | Existing forwarded-link control compiled as separate units: 4,096 paired native/eBPF KVM cases, zero differences across six words; NULL/live links, scalar-only forwarding and a non-first pointer input. Both callers, callee and readers independently accepted; previous compiler rejects nullable memory |
@@ -71,6 +72,13 @@
 | Check read-only enclosing-record views beyond the declared member through ordinary global readers; retain source address choices and linking types | Pending WK's next full run | Original core `ns_cmp`: 4,096 cases in separate native/eBPF KVM boots, zero differences; all three results exercised; root and reader independently accepted. Previous compiler rejects the negative member access |
 | Read pointer fields used only as boxed integers through checked integer readers; retain source casts, masks and volatility | Pending WK's next full run | Original core `mp_irqdomain_ioapic_idx`: 4,096 cases in separate native/eBPF KVM boots, zero differences, 60 results; root and reader independently accepted. Previous compiler reproduces WK's non-scalar return rejection |
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
+
+Scalar-read raw: `results/v-scalar-read-20261009.tar.gz` (`whole-type-counts.json`,
+`core-observations.json`, `records-complete/`, `chains/`, `writers/`,
+`differential-final/`, `observations.json`, baseline logs and compiler snapshots).
+The baseline load fails native record matching before the root is checked;
+its eBPF execution has zero cases. The first after-run passed verification but
+failed the harness's source-name match. Core execution and WK delta are unmeasured.
 
 
 

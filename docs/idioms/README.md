@@ -31,6 +31,10 @@ read uses the ordinary reader. Forwarded writable records require the exact
 source subobject, including qualifiers and annotations, and the complete callee
 extent. Extraction preserves these prototypes; an extent alone cannot reinterpret
 pointer slots.
+Closed scalar-only read graphs also use ordinary checked readers for fixed
+record fields, unions, bitfields and indexed arrays. Their input needs no native
+record capability; source linking types, NULL branches, offsets, widths and
+volatile observations remain intact. Stores and escapes retain their contracts.
 The whole-image admission delta is pending WK's next full run.
 
 M2's [source census](../../experiments/m2-busybox-set/IDIOMS.md) ranks direct

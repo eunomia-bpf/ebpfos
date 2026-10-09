@@ -108,7 +108,7 @@ word declared_view(const struct member *p) { return p->value; }
     assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
     run('unchanged-bodies', ['llvm-diff-18', a.out / 'source.bc', a.out / 'typed.bc'])
     ir = run('typed-ir', ['llvm-dis-18', a.out / 'typed.bc', '-o', '-'])
-    assert ir.count('!ebpfos.source.value-abi') == 12
+    assert ir.count('!ebpfos.source.value-abi') == 13
     assert 'ptrtoint' in ir and 'and i64' in ir
     run('after', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         a.out / 'typed.bc', '-o', a.out / 'after.o'])
@@ -118,7 +118,7 @@ word declared_view(const struct member *p) { return p->value; }
             for t in types.values() if t['kind'] == 17}
     for name in ('read_record', 'read_union', 'read_leaf', 'read_forward',
                  'read_volatile_record', 'volatile_leaf', 'volatile_forward',
-                 'view_before', 'view_after', 'address_guard', 'described_forward', 'backend_numeric_read'):
+                 'view_before', 'view_after', 'view_inside', 'address_guard', 'described_forward', 'backend_numeric_read'):
         assert (functions[name][0], 'arg:untrusted', 0) in tags, name
         proto = functions[name][1]
         _, parameter = struct.unpack('<II', proto['payload'][:8])
@@ -128,13 +128,9 @@ word declared_view(const struct member *p) { return p->value; }
         assert types[parameter]['kind']==2 and types[parameter]['target']==0
     assert (functions['described_forward'][0],'arg:untrusted',1) in tags
     assert (functions['read_volatile_primitive'][0], 'arg:untrusted', 0) in tags
-    # A matching native record remains usable for reads within that member.
-    _, inside_param = struct.unpack('<II', functions['view_inside'][1]['payload'][:8])
-    assert types[inside_param]['kind'] == 2
-    inside_pointee = types[inside_param]['target']
-    while types[inside_pointee]['kind'] in (8, 9, 10, 11):
-        inside_pointee = types[inside_pointee]['target']
-    assert types[inside_pointee]['kind'] == 4 and types[inside_pointee]['name'] == 'member'
+    # A matching native record also supplies no capability to a closed scalar
+    # reader. Its logical source identity remains in the linking metadata.
+    assert re.search(r'^define[^\n]*@view_inside\([^\n]*!ebpfos.source.value-abi', ir, re.M)
     for name in ('write_view', 'escape_view', 'declared_view'):
         _, parameter = struct.unpack('<II', functions[name][1]['payload'][:8])
         target = types[parameter]['target']
@@ -159,9 +155,9 @@ word declared_view(const struct member *p) { return p->value; }
         '-passes=ebpfos-btf-types,verify', a.out / 'source.bc', '-o', a.out / 'full.bc'], env)
     full_ir = run('full-ir', ['llvm-dis-18', a.out / 'full.bc', '-o', '-'])
     bodies = dict(re.findall(r'^define[^\n]*@([^ (]+)[^\n]*\{\n(.*?)^}', full_ir, re.M | re.S))
-    for name in ('view_before', 'view_after'):
+    for name in ('view_before', 'view_after', 'view_inside'):
         assert '@__ebpfos_read_' in bodies[name] and not re.search(r'\bload\b', bodies[name]), name
-    for name in ('view_inside', 'write_view', 'escape_view', 'declared_view'):
+    for name in ('write_view', 'escape_view', 'declared_view'):
         assert '@__ebpfos_read_' not in bodies[name], name
 
     # Exercise logical source contracts after physical pointee erasure.
@@ -178,7 +174,7 @@ int main(int argc, char **argv) {
   auto before=parseIRFile(argv[1],error,context), after=parseIRFile(argv[2],error,context), wrong=parseIRFile(argv[3],error,context);
   if (!before || !after || !wrong)return 1;
   for (auto name:{"read_record","read_union","read_leaf","read_forward",
-                  "read_volatile_record","volatile_leaf","volatile_forward", "view_before", "view_after", "described_forward"}) {
+                  "read_volatile_record","volatile_leaf","volatile_forward", "view_before", "view_after", "view_inside", "described_forward"}) {
     if (!component_link::sameUnitSourceTypes(*before->getFunction(name),*after->getFunction(name)))return 2;
     if (component_link::sameUnitSourceTypes(*wrong->getFunction(name),*after->getFunction(name)))return 3;
   }
@@ -190,12 +186,12 @@ int main(int argc, char **argv) {
         '--libs', 'core', 'irreader'], text=True).split()
     run('build-check', ['clang++-18', *flags, '-std=c++17', a.out / 'check.cpp', '-o', a.out / 'check'])
     run('source-contracts', [a.out.resolve() / 'check', a.out / 'source.bc', a.out / 'typed.bc', a.out / 'wrong.bc'])
-    summary = dict(numeric_address_guards_preserved=True, backend_integer_comparisons_preserved=True, readonly_nocapture_callee_contracts=True, readonly_scalar_record_inputs=11, readonly_volatile_primitive_inputs=1,
+    summary = dict(numeric_address_guards_preserved=True, backend_integer_comparisons_preserved=True, readonly_nocapture_callee_contracts=True, readonly_scalar_record_inputs=12, readonly_volatile_primitive_inputs=1,
         executable_bytes_unchanged=True, volatile_instructions_preserved=True,
         source_signatures_retained=True, pointer_loads_writes_escapes_and_tags_excluded=True,
         incompatible_source_layout_rejected=True,
         readonly_inputs_gain_no_native_identity_trust_extent_or_nonnull=True, idempotent=True,
-        incompatible_native_member_views_erased=2, compatible_native_member_retained=True,
+        incompatible_native_member_views_erased=2, closed_native_member_uses_untrusted_readers=True,
         stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

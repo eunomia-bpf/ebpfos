@@ -184,14 +184,14 @@ def main():
              '-passes=ebpfos-btf-read-chains,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'chains.bc']))
     repeat = json.loads(run('repeat', [*lower, a.out / 'chains.bc', '-o', a.out / 'repeat.bc']))
-    assert first['read_chain_loads'] == 68, first
+    assert first['read_chain_loads'] == 69, first
     assert repeat['read_chain_loads'] == 0, repeat
     assert (a.out / 'chains.bc').read_bytes() == (a.out / 'repeat.bc').read_bytes()
     ir = run('chains-ir', ['llvm-dis-18', a.out / 'chains.bc', '-o', '-'])
     bodies = {m[0]: m[1] for m in re.findall(r'^define[^\n]*@([^ (]+)[^\n]*\{\n(.*?)^}', ir, re.M | re.S)}
     lowered = ('chain', 'guarded', 'volatile_chain', 'volatile_pointer_chain',
                'barrier_chain', 'widths', 'unaligned', 'void_chain',
-               'volatile_void_chain', 'indirect_chain', 'array_chain',
+               'volatile_void_chain', 'indirect_chain', 'array_chain', 'array_read',
                'encoded', 'boxed_mask', 'boxed_trunc', 'volatile_box',
                'boxed_count', 'numeric_choice', 'offset_read', 'subtract_read',
                'volatile_offset', 'offset_merge', 'offset_loop', 'reinterpreted',
@@ -213,7 +213,7 @@ def main():
                  'tagged', 'declared', 'record_tag', 'unknown_call',
                  'global_write', 'global_escape', 'global_unknown', 'global_atomic',
                  'global_tagged', 'global_annotated', 'indirect_tagged',
-                 'indirect_write', 'array_read'):
+                 'indirect_write'):
         assert '@__ebpfos_read_' not in bodies[name], name
     # The pointer field supplies only a numeric Boolean observation. Its
     # separately reconstructed Boolean address keeps the original raw read.
@@ -230,7 +230,7 @@ def main():
     for bits in (8, 16, 32):
         assert any(re.search(r'load i' + str(bits) + r', ptr', body) for name, body in bodies.items()
                    if name.startswith('__ebpfos_read_'))
-    assert all('inttoptr i64' in bodies[name] for name in lowered)
+    assert all('inttoptr i64' in bodies[name] for name in lowered if name != 'array_read')
     assert 'phi i64' in bodies['offset_loop']
     assert 'load volatile i64, ptr @address_stride' in bodies['offset_loop']
     assert bodies['barrier_chain'].count('asm sideeffect') == 2
@@ -253,7 +253,7 @@ def main():
         for line in source_ir.splitlines()) + '\n')
     untyped = json.loads(run('missing-global-descriptions', [*lower,
         a.out / 'no-global-descriptions.ll', '-o', a.out / 'untyped.bc']))
-    assert untyped['read_chain_loads'] == 63, untyped
+    assert untyped['read_chain_loads'] == 64, untyped
 
     env = {**os.environ, 'EBPFOS_TYPE_BTF': str((a.out / 'image.o').resolve())}
     run('contracts', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),

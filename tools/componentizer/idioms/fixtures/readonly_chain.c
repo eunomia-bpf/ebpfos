@@ -5,6 +5,31 @@ struct node { struct node *volatile next; word value; };
 static struct node head, tail;
 
 
+#ifdef SCALAR_READ_CONTROL
+struct scalar_record {
+    volatile unsigned char byte;
+    volatile unsigned short half;
+    volatile unsigned int integer;
+    volatile word whole;
+    union { word whole; unsigned char bytes[8]; } choice;
+    unsigned flag:7;
+    int signed_flag:9;
+};
+__attribute__((noinline)) word v_read_scalar_record(const struct scalar_record *p,word selector)
+{
+    // Read only numeric fields from the exact source record, retaining widths,
+    // union selection, signed bitfields and volatile observations.
+    word result=p->byte + p->half + p->integer;
+    result^=p->whole;
+    result+=p->choice.bytes[selector & 7];
+    return result ^ p->flag ^ (word)p->signed_flag;
+}
+__attribute__((noinline)) word v_read_scalar_optional(const struct scalar_record *p,word selector)
+{
+    return p ? v_read_scalar_record(p,selector) : 0x13579UL;
+}
+#endif
+
 #ifdef SAVED_READ_CONTROL
 struct cursor { word total; struct node *volatile node; };
 __attribute__((noinline)) word v_read_cursor_bits(const struct cursor *p)
@@ -98,7 +123,15 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     head.value = input[2];
     tail.next = (void *)0;
     tail.value = input[1];
-#ifdef SAVED_READ_CONTROL
+#ifdef SCALAR_READ_CONTROL
+    struct scalar_record state={.byte=input[1],.half=input[2],
+        .integer=input[3],.whole=input[4],.choice.whole=input[5],
+        .flag=input[0] >> 3,.signed_flag=(int)(input[3] & 511)-256};
+    input[2]=v_read_scalar_record(&state,input[0]);
+    input[3]=v_read_scalar_optional(input[0] & 8 ? (void *)0 : &state,input[0] >> 4);
+    input[4]=state.whole;
+    input[5]=((word)state.flag << 32) ^ (word)state.signed_flag;
+#elif defined(SAVED_READ_CONTROL)
     struct cursor state={input[3],&head};
     if (input[0] & 8) state.node=(void *)0;
     // Obtain address bits through the same compiled field-reader export.
