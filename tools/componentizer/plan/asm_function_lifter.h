@@ -756,6 +756,16 @@ public:
           break;
         }
         if (opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW" || opcode=="ENDBR64") continue;
+        if (opcode=="SETCCr") {
+          if (inst.getNumOperands()!=2 || !inst.getOperand(0).isReg() ||
+              !inst.getOperand(1).isImm()) return fail("invalid condition-result operands");
+          Value *value=condition(inst.getOperand(1).getImm());
+          if (!value || !write(inst.getOperand(0).getReg(),
+                              builder.CreateZExt(value,builder.getInt8Ty()))) return fail(error);
+          // SETcc writes one byte and preserves every flag, including when
+          // that flag supplies the following asm-goto branch.
+          continue;
+        }
         if (opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB" ||
             opcode=="PREFETCHT0" || opcode=="PREFETCHW") {
           if (inst.getNumOperands()!=5 || !inst.getOperand(4).isReg())

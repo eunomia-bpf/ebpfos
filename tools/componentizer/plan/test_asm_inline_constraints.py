@@ -1738,6 +1738,90 @@ ret i32 %result
                 'no: ret i32 0\nyes: ret i32 1\n}')
             self.assertIn('callbr',retained)
 
+    def test_valued_asm_goto_keeps_outputs_flags_and_successor_separate(self):
+        source='''define i64 @choose(i64 %input,i64 %delta) {
+entry:
+%out=callbr {i64,i8} asm sideeffect "addq $2,$0; jc ${4:l}; testq $0,$0; jz ${5:l}", "={ax},={@ccc},r,0,!i,!i,~{memory},~{flags}"(i64 %delta,i64 %input) to label %fall [label %carried,label %zero]
+fall:
+%a=extractvalue {i64,i8} %out,0
+%af=extractvalue {i64,i8} %out,1
+%aw=zext i8 %af to i64
+%ar=xor i64 %a,%aw
+ret i64 %ar
+carried:
+%b=extractvalue {i64,i8} %out,0
+%bf=extractvalue {i64,i8} %out,1
+%bw=zext i8 %bf to i64
+%br=add i64 %b,%bw
+ret i64 %br
+zero:
+%c=extractvalue {i64,i8} %out,0
+ret i64 %c
+}
+define i64 @duplicate(i64 %input) {
+entry:
+%out=callbr i64 asm sideeffect "movq $1,$0; testq $0,$0; je ${2:l}; js ${3:l}", "={ax},r,!i,!i,~{flags}"(i64 %input) to label %fall [label %yes,label %yes]
+fall: ret i64 %out
+yes:
+%value=phi i64 [%out,%entry],[%out,%entry]
+ret i64 %value
+}
+'''
+        lifted,_=self.lower(source)
+        self.assertNotIn('callbr',lifted)
+        self.assertNotIn('addq',lifted)
+        with tempfile.TemporaryDirectory() as temporary:
+            folder=Path(temporary);input=folder/'lifted.ll';input.write_text(lifted)
+            completed=subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',input,'-o',folder/'code.o'],capture_output=True,text=True)
+            self.assertEqual(completed.returncode,0,completed.stderr)
+            subprocess.run(['clang-18','-shared','-fPIC','-O2',input,'-o',folder/'lifted.so'],check=True,capture_output=True)
+            native=ctypes.CDLL(str(folder/'lifted.so'))
+            native.choose.argtypes=[ctypes.c_uint64,ctypes.c_uint64];native.choose.restype=ctypes.c_uint64
+            native.duplicate.argtypes=[ctypes.c_uint64];native.duplicate.restype=ctypes.c_uint64
+            mask=(1<<64)-1
+            for value,delta in ((0,0),(0,1),(1,mask),(mask,1),(mask,mask),(1<<63,1<<63)):
+                total=value+delta;expected=((total&mask)+int(total>mask))&mask
+                self.assertEqual(native.choose(value,delta),expected)
+                self.assertEqual(native.duplicate(value),value)
+
+        # A register result does not authorize discarding the fault edge.
+        fault='''define i8 @fault(ptr %p) {
+%out=callbr i8 asm sideeffect "1: movb $1,$0\\0A.pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A.balign 4\\0A.long 1b-.\\0A.long ${2:l}-.\\0A.long 3\\0A.popsection", "=q,*m,!i,~{flags}"(ptr elementtype(i8) %p) to label %ok [label %bad]
+ok: ret i8 %out
+bad: ret i8 0
+}'''
+        retained,_=self.lower(fault)
+        self.assertIn('callbr i8',retained)
+        self.assertIn('__ex_table',retained)
+
+    def test_setcc_preserves_other_register_bytes_and_source_flags(self):
+        conditions=('o','no','b','ae','e','ne','be','a','s','ns','p','np','l','ge','le','g')
+        bodies=[]
+        for index,condition in enumerate(conditions):
+            for byte in ('al','ah'):
+                bodies.append(f'''define {{i64,i8}} @set{index}_{byte}(i64 %left,i64 %right) {{
+%out=call {{i64,i8}} asm "cmpq $3,$2; set{condition} %{byte}", "={{ax}},={{@ccc}},0,r,~{{flags}}"(i64 %left,i64 %right)
+ret {{i64,i8}} %out
+}}''')
+        lifted,_=self.lower('\n'.join(bodies))
+        self.assertNotIn(' asm ',lifted)
+        self.assertNotIn('freeze',lifted)
+        # Compare the full RAX word and unchanged carry after the byte write.
+        wrappers='\n'.join(f'define i64 @value{i}_{b}(i64 %x,i64 %y) {{\n%a=call {{i64,i8}} @set{i}_{b}(i64 %x,i64 %y)\n%v=extractvalue {{i64,i8}} %a,0\nret i64 %v\n}}\ndefine i8 @carry{i}_{b}(i64 %x,i64 %y) {{\n%a=call {{i64,i8}} @set{i}_{b}(i64 %x,i64 %y)\n%v=extractvalue {{i64,i8}} %a,1\nret i8 %v\n}}' for i in range(16) for b in ('al','ah'))
+        with tempfile.TemporaryDirectory() as temporary:
+            folder=Path(temporary);input=folder/'lifted.ll';input.write_text(lifted+'\n'+wrappers)
+            subprocess.run(['clang-18','-shared','-fPIC','-O2',input,'-o',folder/'lifted.so'],check=True,capture_output=True)
+            library=ctypes.CDLL(str(folder/'lifted.so'));mask=(1<<64)-1
+            for left,right in ((0,0),(0,1),(1,0),(mask,1),(1<<63,1),((1<<63)-1,mask),(0x1122334455667788,0x8877665544332211)):
+                result=(left-right)&mask;carry=left<right;zero=result==0;sign=bool(result&(1<<63));overflow=bool((left^right)&(left^result)&(1<<63));parity=(result&255).bit_count()%2==0
+                truth=(overflow,not overflow,carry,not carry,zero,not zero,carry or zero,not(carry or zero),sign,not sign,parity,not parity,sign!=overflow,sign==overflow,zero or sign!=overflow,not(zero or sign!=overflow))
+                for i,value in enumerate(truth):
+                    for byte,shift in (('al',0),('ah',8)):
+                        fn=getattr(library,f'value{i}_{byte}');fn.argtypes=[ctypes.c_uint64]*2;fn.restype=ctypes.c_uint64
+                        cf=getattr(library,f'carry{i}_{byte}');cf.argtypes=[ctypes.c_uint64]*2;cf.restype=ctypes.c_uint8
+                        self.assertEqual(fn(left,right),(left&~(255<<shift))|(int(value)<<shift))
+                        self.assertEqual(cf(left,right),int(carry))
+
     def test_configured_feature_alternatives_select_asm_goto_successors(self):
         text='''771: jmp 6f
 772:

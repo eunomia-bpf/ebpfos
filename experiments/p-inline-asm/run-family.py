@@ -232,7 +232,7 @@ try:
             'fences':['LFENCE','RDTSC'],
             'cache':['CLFLUSH','CLFLUSHOPT','CLWB','PREFETCHT0','PREFETCHW','MOV64rm','MOV64mr'],
             'population':['POPCNT32rr','POPCNT64rr'],
-            'branches':['TEST32rr','TEST64rr','BT32rr','BT64rr','JCC_1','JCC_4','MOVSB'],
+            'branches':['TEST32rr','TEST64rr','BT32rr','BT64rr','ADD32rr','ADD64rr','SETCCr','JCC_1','JCC_4','MOVSB'],
             'memory-writes':['MOV'+str(width)+form for width in (8,16,32,64) for form in (('mr',) if width==64 else ('mr','mi'))]+['MOV64mi32'],
             'memory-compare':['CMP'+str(width)+form for width in (8,16,32,64) for form in ('mr','rm')]+['TEST'+str(width)+'mr' for width in (8,16,32,64)]+['TEST8mi','TEST16mi','TEST32mi','TEST64mi32','CMP8mi','CMP16mi','CMP32mi','CMP64mi32','CMP16mi8','CMP32mi8','CMP64mi8'],
             'strings':['MOVSB','MOVSW','MOVSL','MOVSQ','STOSB','STOSW','STOSL','STOSQ','TEST8ri','TEST64rr','JCC_1'],
@@ -242,6 +242,10 @@ try:
     if args.family=='machine-queries':
         summary=json.loads((out/'summary.json').read_text())
         summary['observables']='CPUID register words, non-volatile leaves 0/1 without ECX inputs, indexed leaves and preserved flags; timestamp upper halves and flags, not time values (independent clocks)'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.family=='branches':
+        summary=json.loads((out/'summary.json').read_text())
+        summary['observables']='void and valued asm-goto successors, tied fixed-RAX 32/64-bit register results, explicit SETC byte results written before each branch, compiler memory clobbers, clear direction flag and subsequent string-transfer bytes/pointers'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='fences':
         summary=json.loads((out/'summary.json').read_text())

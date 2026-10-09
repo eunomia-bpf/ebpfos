@@ -19,7 +19,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   auto fail=[&](Twine why) {if (diagnostic) *diagnostic=why.str();return false;};
   auto *branch=dyn_cast<CallBrInst>(call);
   if ((!isa<CallInst>(call) && !branch) || assembly->getDialect()!=InlineAsm::AD_ATT || assembly->canThrow() ||
-      call->getNumOperandBundles() || (branch && !call->getType()->isVoidTy()))
+      call->getNumOperandBundles())
     return fail("control-flow/dialect binding required");
   if (auto *source=dyn_cast<CallInst>(call))
     if (auto indirect=bindIndirectRegisterOutputs(*source,*assembly)) {
@@ -45,15 +45,31 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   }
   std::string expanded;
   if (!expand(assembly->getAsmString(),binding.operands,expanded,true)) return fail("template expansion required");
+  // A valued asm-goto returns its source registers as well as the chosen
+  // successor. The selector is written only in the synthetic return blocks;
+  // select a bank that cannot overwrite any source register result.
+  std::string successorRegister;
+  SmallVector<Type *> branchResults;
+  if (branch) {
+    std::set<unsigned> outputs;
+    for (StringRef output:binding.abi.outputs)
+      if (auto reg=machineRegister(output)) outputs.insert(reg->index);
+    for (unsigned bank:{0U,1U,2U,3U,6U,7U,8U,9U,10U,11U,12U,13U,14U,15U})
+      if (!outputs.count(bank)) {successorRegister=registerText(bank,32);break;}
+    if (successorRegister.empty()) return fail("successor requires an unused result register");
+    if (auto *structure=dyn_cast<StructType>(call->getType()))
+      branchResults.append(structure->element_begin(),structure->element_end());
+    else if (!call->getType()->isVoidTy()) branchResults.push_back(call->getType());
+    branchResults.push_back(Type::getInt32Ty(call->getContext()));
+  }
   // This helper exists only as IR and is inlined by the ordinary O2 pipeline.
   std::string text=".text\n.type __inline_mc_body,@function\n__inline_mc_body:\n"+expanded;
   if (branch) {
-    // Each LLVM successor becomes an ordinary MC return block. EAX carries
-    // only the successor number; the source has no register outputs.
+    // MOV leaves source flags and register outputs intact at every exit.
     text+="\n.text\n";
     for (unsigned i=0;i<=binding.labels;++i)
       text+="__inline_mc_exit_"+std::to_string(i)+":\nmovl $"+
-          std::to_string(i)+",%eax\nretq\n";
+          std::to_string(i)+","+successorRegister+"\nretq\n";
   } else text+="\nretq\n";
   text+=".size __inline_mc_body,.-__inline_mc_body\n";
   InitializeAllTargetInfos();InitializeAllTargetMCs();InitializeAllAsmParsers();
@@ -134,8 +150,9 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   }
   SmallVector<Type *> types;
   for (auto *argument:binding.arguments) types.push_back(argument->getType());
-  if (branch) binding.abi.outputs.push_back("EAX");
-  auto *resultType=branch?Type::getInt32Ty(call->getContext()):call->getType();
+  if (branch) binding.abi.outputs.push_back(StringRef(successorRegister).drop_front().upper());
+  auto *resultType=branch?(branchResults.size()==1?branchResults.front():
+      StructType::get(call->getContext(),branchResults)):call->getType();
   auto *signature=FunctionType::get(resultType,types,false);
   auto *helper=Function::Create(signature,GlobalValue::PrivateLinkage,"p.inline.mc",call->getModule());
   FunctionEmitter emitter(*helper,decoder,object,assembly->hasSideEffects(),true);std::string failure;
@@ -179,10 +196,23 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   if (binding.memoryClobber)
     builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true));
   if (branch) {
+    Value *successor=replacement;
+    if (!call->getType()->isVoidTy()) {
+      successor=builder.CreateExtractValue(replacement,branchResults.size()-1);
+      Value *result;
+      if (call->getType()->isStructTy()) {
+        result=PoisonValue::get(call->getType());
+        for (unsigned i=0;i+1<branchResults.size();++i)
+          result=builder.CreateInsertValue(result,builder.CreateExtractValue(replacement,i),i);
+      } else result=builder.CreateExtractValue(replacement,0);
+      // The ordinary call dominates all original successors, including their
+      // PHIs. Do not move an output load to just the default destination.
+      call->replaceAllUsesWith(result);
+    }
     // Keep exactly the original edge multiplicities, including duplicate
     // successors. Normal LLVM simplification removes unselected edges and
     // updates PHIs once configured alternatives make this result constant.
-    auto *choice=builder.CreateSwitch(replacement,branch->getDefaultDest(),binding.labels);
+    auto *choice=builder.CreateSwitch(successor,branch->getDefaultDest(),binding.labels);
     for (unsigned i=0;i<binding.labels;++i)
       choice->addCase(builder.getInt32(i+1),branch->getIndirectDest(i));
     branch->eraseFromParent();return true;
