@@ -37,6 +37,8 @@ One file per trap or learned fact. Read after [the design](design.md) and [the i
 
 The [reading and consolidation record](history/2026-10-10-lessons-reading-and-consolidation.md) and adjacent CSV retain the mapping of thirteen overlapping records into five lessons, with their content preserved.
 
+The [callback and wait-boundary review](history/2026-10-10-lessons-callbacks-and-wait-boundaries-followup.md) extends fixed source coverage through `4f47def8`: five existing lessons retain trade-offs and dated evidence for private callback transport, selected stock verdicts, source reach, pipe readiness and kernel exit. Its adjacent CSV records 45 commit bodies, 17 data analyses and 14 primary bodies; no new lesson or execution. The 28-entry Must read list remains.
+
 The [source facts and save effects review](history/2026-10-10-lessons-source-facts-and-save-effects-followup.md) extends fixed source coverage through `5f221e8d`: eight existing lessons gain trade-offs or complete sections, with original text and the other lane's duplicate merge preserved. Its adjacent CSV distinguishes all-writer candidates, pointer storage, DF source facts, completed clocks, host audit memory and native save effects. No new lesson; the 28-entry reading list remains.
 
 The [storage and destination review](history/2026-10-10-lessons-storage-and-destination-followup.md) extends the chronological audit through fixed source `abdcca4ad`: existing compiler/verifier recurrences, six completed native-control records and one content-preserving duplicate merge, with the adjacent key CSV. No new lesson file; the 28-entry reading list is unchanged.
