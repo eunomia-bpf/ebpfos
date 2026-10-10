@@ -592,7 +592,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 - [A return value did not identify the relocated callee](lessons/return-value-versus-relocated-call-target.md) — Identical old and moved bodies could produce the same scalar; the target-selection oracle limit is inferred.
 - [A provider name lookup missed a packed function alias](lessons/provider-symbol-versus-packed-alias.md) — A representative symbol search falsely denied reachability; alias ownership and source-relation availability were separate.
-- [Printed verifier visits were treated as total proof work](lessons/verifier-trace-count-versus-total-work.md) — Trace shares, processed work and loop trips needed separate units; corrected instruction coordinates did not prove source argument relationships.
+- [Printed verifier visits were treated as total proof work](lessons/verifier-trace-count-versus-total-work.md) — Trace visits, static body sizes, processed work and loop trips were distinct measurements; neither static coverage nor corrected coordinates proved the stronger claims.
 - [Repeating a shuffled trace during warmup changed measured costs](lessons/px2-shuffled-caller-warmup.md) — Identical timed records had different placement costs after replayed versus other warmup permutations.
 - [A native dispatch option changed both code shape and warmup sensitivity](lessons/px2-native-dispatch-shape-warmup.md) — Common callee bodies retained different measured history effects when native entries used jump tables or branch trees.
 - [Uniform target counts did not price a skewed native dispatch workload](lessons/px2-native-dispatch-target-skew.md) — Changed target frequencies altered relative dispatch costs with the same native entries, callees and work counts.
