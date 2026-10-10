@@ -34,3 +34,5 @@ Before refreshing, compare the proposed analysis/CSV with the published record. 
 ## Related lessons
 
 [Publication before raw deletion](raw-retention-before-data-publication.md), [host-summary extraction](host-test-summary-extraction.md), [header recovery](headerless-result-tables.md), [capped member selection](extract-cap-hides-later-members.md), [shared index lost entries](shared-document-rewrite-lost-entries.md).
+
+A concurrent archive of the [bitfield-array check](../history/data/v-bitfield-array-check-20261010.md) exposed the same missing-source ambiguity during supplemental extraction. The directory disappeared after inspection, and iterating its absent `stock/` path produced an empty output. A streamed read of the retained archive restored the actual baseline/current load records; missing input must remain unavailable rather than becoming zero outcomes. The generic published extract remained intact, and no raw was deleted by this repair. Source availability and nonempty expected records are specific to this observed reporting bug, not a new product admission gate.

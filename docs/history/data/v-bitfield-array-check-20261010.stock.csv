@@ -1,1 +1,8 @@
-
+source,rc,errno,stage,load_instructions,global_functions,argv
+v-bitfield-array-check-20261010/stock/17979-before.json,-13,13,load,29,0,
+v-bitfield-array-check-20261010/stock/17979-current.json,0,22,load,29,2,
+v-bitfield-array-check-20261010/stock/17980-before.json,-13,13,load,16,0,
+v-bitfield-array-check-20261010/stock/17980-current.json,0,22,load,16,2,
+v-bitfield-array-check-20261010/stock/17984-before.json,-13,13,load,18,0,
+v-bitfield-array-check-20261010/stock/17984-current.json,0,22,load,18,2,
+v-bitfield-array-check-20261010/stock/command.json,,,,,,"['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-m', '2048', '-smp', '4', '-kernel', '/workspaces/canonical/20261006-2d3e88d9f/image.bzImage', '-initrd', '/workspaces/repository/.build/v-nested-array-20261010/relational-complete-stock-initramfs.gz', '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot', '-monitor', 'none']"
