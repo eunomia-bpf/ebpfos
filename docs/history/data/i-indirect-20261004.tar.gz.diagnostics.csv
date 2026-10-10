@@ -1,0 +1,741 @@
+source,line,metric,value
+i-indirect-20261004/diagnostic-inputs.json,,tools/componentizer/indirect/pass.cpp,"""67c485c329f473b01bebef80934f0820f6c8a86f03abdc84151a2094fb0209bb"""
+i-indirect-20261004/diagnostic-inputs.json,,tools/componentizer/indirect/test.py,"""7bdd6dab32d78711fee0efbd91fc15dfcb30f8b851e8bd0828ca67c9f620158b"""
+i-indirect-20261004/diagnostic-inputs.json,,experiments/i-indirect/fixture.c,"""3bf6a46bce36e57f61580e2ad3f07cce052a9d2dc26d51509c63fa7093e027ab"""
+i-indirect-20261004/diagnostic-inputs.json,,.build/i-indirect/indirect-query.so,"""72b110786ea5b40082ae6f6a14aa05e8c5a0d3260ee7051a67e52b1f1625cd77"""
+i-indirect-20261004/diagnostic-inputs.json,,.build/i-indirect/fixture-extracted-query.o,"""99fb341f7c6ff18430ffde641ce4346dbc54e4bf27f9ee5cc94df026a6dd0ec5"""
+i-indirect-20261004/diagnostic-inputs.json,,.build/i-indirect/fixture-full.bzImage,"""cdac923fc6cc1b94521334c93f4d0acbc076b8773fc0fa83b91bb82d5a462316"""
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,10,saved_diagnostic,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,354,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,357,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,433,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,434,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,439,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,440,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,443,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,519,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,520,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,525,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,526,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,529,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,605,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,606,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,611,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,612,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=4749526384 native_calls=1
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,615,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,691,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,692,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,697,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,698,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,701,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,777,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,778,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,783,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,784,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,787,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,864,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,865,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,870,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,871,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,872,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,873,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-indirect-20261004/fixture-extracted-query-kvm/guest.log,874,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step10/current-canonical/inputs.json,,revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,f_revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,prune_revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,abi_revision,"""846a3c8d13effad452d77a79e85e4e9388cf7269"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,ir,"""/workspaces/repository/results/i-indirect-20261004/step10/current-canonical/indirect-lto.bc"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,image,"""/workspaces/canonical/20261004-f696333e3/image.bzImage"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,link_unit,"""vmlinux"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,native_addresses,null
+i-indirect-20261004/step10/current-canonical/inputs.json,,section_conventions,true
+i-indirect-20261004/step10/current-canonical/inputs.json,,section_features_sha256,"""b10f15f4230461ee490972ff43c7acf46821a6604b0620599d06bd1ebbbef3c0"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,case_timeout,60
+i-indirect-20261004/step10/current-canonical/inputs.json,,clang,"""Ubuntu clang version 18.1.3 (1ubuntu1)"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,llc,"""Ubuntu LLVM version 18.1.3"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,kop_ids_sha256,"""4dd640a436d6e67a9b444bfdab84a022c1e7c7ee5c35061288e6ee5d0849ec79"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,normalize_btf_lines,true
+i-indirect-20261004/step10/current-canonical/inputs.json,,prune_dead_data,true
+i-indirect-20261004/step10/current-canonical/inputs.json,,pack_defined_abi,true
+i-indirect-20261004/step10/current-canonical/inputs.json,,pack_defined_return,true
+i-indirect-20261004/step10/current-canonical/inputs.json,,lower_wide_mul_compare,false
+i-indirect-20261004/step10/current-canonical/inputs.json,,machine_imports,true
+i-indirect-20261004/step10/current-canonical/inputs.json,,irq_pairs,false
+i-indirect-20261004/step10/current-canonical/inputs.json,,entry_context,true
+i-indirect-20261004/step10/current-canonical/inputs.json,,entry_context_revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,constant_callbacks,true
+i-indirect-20261004/step10/current-canonical/inputs.json,,checked_output_root,4096
+i-indirect-20261004/step10/current-canonical/inputs.json,,root_after_lowering,false
+i-indirect-20261004/step10/current-canonical/inputs.json,,checked_root_mode,"""all-bounded"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,checked_root_entries,16
+i-indirect-20261004/step10/current-canonical/inputs.json,,entry_pointer_fields,true
+i-indirect-20261004/step10/current-canonical/inputs.json,,entry_pointer_graph,true
+i-indirect-20261004/step10/current-canonical/inputs.json,,entry_graph_arguments,true
+i-indirect-20261004/step10/current-canonical/inputs.json,,entry_inline_target,true
+i-indirect-20261004/step10/current-canonical/inputs.json,,optimize_entry,true
+i-indirect-20261004/step10/current-canonical/inputs.json,,prune_dead_entry,false
+i-indirect-20261004/step10/current-canonical/inputs.json,,lower_cttz,false
+i-indirect-20261004/step10/current-canonical/inputs.json,,cttz_revision,null
+i-indirect-20261004/step10/current-canonical/inputs.json,,lower_dynamic_memset,false
+i-indirect-20261004/step10/current-canonical/inputs.json,,memset_revision,null
+i-indirect-20261004/step10/current-canonical/inputs.json,,checked_output_root_revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-indirect-20261004/step10/current-canonical/inputs.json,,global_data_probe,"""syscall"""
+i-indirect-20261004/step10/after-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step10/after-kvm/guest.log,353,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step10/after-kvm/guest.log,356,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step10/after-kvm/guest.log,362,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step10/after-kvm/guest.log,363,saved_diagnostic,INDIRECT_RUN case=0 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step10/after-kvm/guest.log,365,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step10/before-final-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step10/before-final-kvm/guest.log,355,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step10/before-final-kvm/guest.log,358,saved_diagnostic,libbpf: map 'i_native_calls': unsupported map linkage static.
+i-indirect-20261004/step10/before-final-kvm/guest.log,360,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step10/before-final-run.log,1,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step10/before-final-run.log,2,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step10/host-test.log,38,saved_diagnostic,"PASS 2001 inputs: compiled, bound export and native targets, six-argument compiled callback, native call counter, open callback, pointer identity, propagated faults before caller effects"
+i-indirect-20261004/step10/host-test.log,42,saved_diagnostic,"PASS 2001 inputs: compiled, bound export and native targets, six-argument compiled callback, native call counter, open callback, pointer identity, propagated faults before caller effects"
+i-indirect-20261004/step10/fixed-run.log,1,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step10/fixed-run.log,2,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step10/fixed-run.log,3,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step10/fixed-run.log,4,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step10/fixed-run.log,5,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step10/fixed-run.log,6,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step10/fixed-run.log,7,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step10/fixed-run.log,8,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step10/fixed-run.log,9,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step10/fixed-run.log,10,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=4947350802 native_calls=1
+i-indirect-20261004/step10/fixed-run.log,11,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step10/fixed-run.log,12,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step10/fixed-run.log,13,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step10/fixed-run.log,14,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step10/fixed-run.log,15,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step10/fixed-run.log,16,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step10/fixed-run.log,17,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step10/fixed-run.log,18,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step10/fixed-run.log,19,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step10/fixed-run.log,20,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step10/fixed-run.log,21,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-indirect-20261004/step10/fixed-run.log,22,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step10/before-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step10/before-kvm/guest.log,355,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step10/before-kvm/guest.log,358,saved_diagnostic,libbpf: map 'i_native_calls': unsupported map linkage static.
+i-indirect-20261004/step10/before-kvm/guest.log,359,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step10/abi-before-kvm/guest.log,10,saved_diagnostic,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step10/abi-before-kvm/guest.log,354,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step10/abi-before-kvm/guest.log,357,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step10/abi-before-kvm/guest.log,364,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step10/abi-before-kvm/guest.log,365,saved_diagnostic,INDIRECT_RUN case=0 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step10/abi-before-kvm/guest.log,366,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step10/after-run.log,1,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step10/after-run.log,2,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step10/after-run.log,3,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step10/after-run.log,4,saved_diagnostic,INDIRECT_RUN case=0 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step10/after-run.log,5,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step10/canonical-rerun-attempt.log,2,saved_diagnostic,Traceback (most recent call last):
+i-indirect-20261004/step10/after-final-run.log,1,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step10/after-final-run.log,2,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step10/after-final-run.log,3,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step10/after-final-run.log,4,saved_diagnostic,INDIRECT_RUN case=0 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step10/after-final-run.log,5,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step10/after-final-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step10/after-final-kvm/guest.log,356,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step10/after-final-kvm/guest.log,359,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step10/after-final-kvm/guest.log,366,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step10/after-final-kvm/guest.log,367,saved_diagnostic,INDIRECT_RUN case=0 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step10/after-final-kvm/guest.log,368,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step10/fixed-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step10/fixed-kvm/guest.log,354,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step10/fixed-kvm/guest.log,357,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step10/fixed-kvm/guest.log,429,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step10/fixed-kvm/guest.log,430,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,435,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,436,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,439,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step10/fixed-kvm/guest.log,510,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step10/fixed-kvm/guest.log,511,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,516,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,517,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,520,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step10/fixed-kvm/guest.log,591,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step10/fixed-kvm/guest.log,592,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,597,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,598,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=4947350802 native_calls=1
+i-indirect-20261004/step10/fixed-kvm/guest.log,601,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step10/fixed-kvm/guest.log,672,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step10/fixed-kvm/guest.log,673,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,678,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,679,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,682,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step10/fixed-kvm/guest.log,753,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step10/fixed-kvm/guest.log,754,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,759,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,760,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,763,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step10/fixed-kvm/guest.log,835,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step10/fixed-kvm/guest.log,836,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,841,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,842,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step10/fixed-kvm/guest.log,843,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step10/fixed-kvm/guest.log,844,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-indirect-20261004/step10/fixed-kvm/guest.log,845,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step10/before-run.log,1,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step10/before-run.log,2,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step10/host-before-abi.log,38,saved_diagnostic,"PASS 2001 inputs: compiled, bound export and native targets, six-argument compiled callback, native call counter, open callback, pointer identity, propagated faults before caller effects"
+i-indirect-20261004/step10/host-before-abi.log,39,saved_diagnostic,Traceback (most recent call last):
+i-indirect-20261004/step10/abi-before-run.log,1,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step10/abi-before-run.log,2,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step10/abi-before-run.log,3,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step10/abi-before-run.log,4,saved_diagnostic,INDIRECT_RUN case=0 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step10/abi-before-run.log,5,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,355,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,358,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,434,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,435,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,440,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,441,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,444,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,520,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,521,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,526,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,527,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,530,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,606,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,607,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,612,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,613,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=9184167252 native_calls=1
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,616,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,692,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,693,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,698,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,699,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,702,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,778,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,779,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,784,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,785,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,788,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,864,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,865,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,870,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,871,saved_diagnostic,INDIRECT_RUN case=5 retval=0 result=18446744071581433264 native_calls=0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,872,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81277db0 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,873,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,874,saved_diagnostic,INDIRECT_STATIC_QUERY_PASS real_kernel_key=pv_steal_clock current_pointer_read=1
+i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log,876,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,10,saved_diagnostic,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,359,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,360,saved_diagnostic,INDIRECT_COMPILED_KERNEL_TARGET_ADDRESS ffffffff812f72a0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,363,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,444,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,445,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,450,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,451,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,454,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,534,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,535,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,540,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,541,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,544,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,624,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,625,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,630,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,631,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=7415128817 native_calls=1
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,634,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,714,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,715,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,720,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,721,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,724,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,804,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,805,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,810,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,811,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,814,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,894,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,895,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,900,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,901,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,904,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,985,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,986,saved_diagnostic,INDIRECT_LOAD case=6 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,991,saved_diagnostic,INDIRECT_TEST_RUN case=6 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,992,saved_diagnostic,INDIRECT_RUN case=6 retval=0 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,993,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,994,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,995,saved_diagnostic,INDIRECT_COMPILED_KERNEL_TARGET_PASS target=native_steal_clock result=0 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log,997,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step8/canonical-rerun-attempt.log,1,saved_diagnostic,Traceback (most recent call last):
+i-indirect-20261004/step8/canonical-rerun-attempt.log,13,saved_diagnostic,FileNotFoundError: [Errno 2] No such file or directory: '/tmp/p-atomicxor8-20261003/build/arch/x86/boot/bzImage'
+i-indirect-20261004/step8/canonical-rerun-attempt.log,14,saved_diagnostic,Traceback (most recent call last):
+i-indirect-20261004/step8/fixture-static-kvm/guest.log,10,saved_diagnostic,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step8/fixture-static-kvm/guest.log,354,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step8/fixture-static-kvm/guest.log,355,saved_diagnostic,INDIRECT_STATIC_COMPILED_TARGET_ADDRESS ffffffff812f72a0
+i-indirect-20261004/step8/fixture-static-kvm/guest.log,358,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-static-kvm/guest.log,438,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-static-kvm/guest.log,442,saved_diagnostic,INDIRECT_LOAD case=0 status=-13
+i-indirect-20261004/step8/fixture-static-kvm/guest.log,474,saved_diagnostic,calling kernel function native_steal_clock is not allowed
+i-indirect-20261004/step8/fixture-static-kvm/guest.log,478,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,10,saved_diagnostic,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,354,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,355,saved_diagnostic,INDIRECT_STATIC_COMPILED_TARGET_ADDRESS ffffffff812f72a0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,358,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,439,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,440,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,445,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,446,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,449,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,529,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,530,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,535,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,536,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,539,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,619,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,620,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,625,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,626,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=4775494700 native_calls=1
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,629,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,709,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,710,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,715,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,716,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,719,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,799,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,800,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,805,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,806,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,809,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,890,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,891,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,896,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,897,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-static-compiled-kvm/guest.log,898,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,354,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,357,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,434,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,435,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,440,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,441,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,444,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,520,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,521,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,526,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,527,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,530,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,606,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,607,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,612,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,613,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=7324308217 native_calls=1
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,616,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,692,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,693,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,698,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,699,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,702,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,778,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,779,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,784,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,785,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,788,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,864,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,865,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,870,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,871,saved_diagnostic,INDIRECT_RUN case=5 retval=0 result=18446744071581433264 native_calls=0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,872,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81277db0 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,873,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,874,saved_diagnostic,INDIRECT_STATIC_QUERY_PASS real_kernel_key=pv_steal_clock current_pointer_read=1
+i-indirect-20261004/step8/fixture-query-current-kvm/guest.log,876,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,10,saved_diagnostic,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,355,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,356,saved_diagnostic,INDIRECT_STATIC_COMPILED_TARGET_ADDRESS ffffffff812f72a0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,359,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,439,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,440,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,445,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,446,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,449,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,529,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,530,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,535,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,536,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,542,saved_diagnostic,ing error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,622,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,623,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,628,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,629,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=7324213639 native_calls=1
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,632,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,712,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,713,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,718,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,719,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,722,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,802,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,803,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,808,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,809,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,812,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,892,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,893,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,898,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,899,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,902,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,982,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,983,saved_diagnostic,INDIRECT_LOAD case=6 status=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,988,saved_diagnostic,INDIRECT_TEST_RUN case=6 error=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,989,saved_diagnostic,INDIRECT_RUN case=6 retval=0 result=0 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,990,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,991,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,992,saved_diagnostic,INDIRECT_COMPILED_KERNEL_TARGET_PASS target=native_steal_clock result=0 native_calls=0
+i-indirect-20261004/step8/fixture-kernel-callback-kvm/guest.log,994,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step7/diagnostic-inputs.json,,tools/componentizer/indirect/pass.cpp,"""490059161397e3b405c1784548f5333cb42e0d59400aca94384a2802ba12be0f"""
+i-indirect-20261004/step7/diagnostic-inputs.json,,tools/componentizer/indirect/test.py,"""1db86a9dd445da84a987539a60fc94ca25f9edff6c02a663f9b2ecf7bad9b7a7"""
+i-indirect-20261004/step7/diagnostic-inputs.json,,experiments/i-indirect/rerun.py,"""7a836eafe039c63e5822d5d1cb45574075f75a9603f8bb890c708080e01b17cc"""
+i-indirect-20261004/step7/diagnostic-inputs.json,,.build/i-indirect/indirect-query.so,"""fb2e6f9617c61621c00db1695c3a55f85d8318e3a5db2af795d249204fedc379"""
+i-indirect-20261004/step7/diagnostic-inputs.json,,.build/i-indirect/fixture-exports.tsv,"""5f511129dc47611910be3d88088ac335146a76563eab9ace2e5cf4f2a58ab510"""
+i-indirect-20261004/step7/diagnostic-inputs.json,,.build/i-indirect/fixture-extracted-query.o,"""99fb341f7c6ff18430ffde641ce4346dbc54e4bf27f9ee5cc94df026a6dd0ec5"""
+i-indirect-20261004/step7/host-test.log,33,saved_diagnostic,"PASS 2001 inputs: compiled, bound export and native targets, six-argument compiled callback, native call counter, open callback, pointer identity, propagated faults before caller effects"
+i-indirect-20261004/step7/fixture-kvm/guest.log,10,saved_diagnostic,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step7/fixture-kvm/guest.log,354,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step7/fixture-kvm/guest.log,357,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step7/fixture-kvm/guest.log,433,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step7/fixture-kvm/guest.log,434,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,439,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,440,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,443,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step7/fixture-kvm/guest.log,521,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step7/fixture-kvm/guest.log,522,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,527,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,528,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,531,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step7/fixture-kvm/guest.log,607,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step7/fixture-kvm/guest.log,608,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,613,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,614,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=4835143606 native_calls=1
+i-indirect-20261004/step7/fixture-kvm/guest.log,617,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step7/fixture-kvm/guest.log,693,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step7/fixture-kvm/guest.log,694,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,699,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,700,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,703,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step7/fixture-kvm/guest.log,779,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step7/fixture-kvm/guest.log,780,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,785,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,786,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,789,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step7/fixture-kvm/guest.log,866,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step7/fixture-kvm/guest.log,867,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,872,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,873,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step7/fixture-kvm/guest.log,874,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step7/fixture-kvm/guest.log,875,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-indirect-20261004/step7/fixture-kvm/guest.log,876,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step7/canonical-rerun-attempt.log,1,saved_diagnostic,Traceback (most recent call last):
+i-indirect-20261004/step7/canonical-rerun-attempt.log,13,saved_diagnostic,FileNotFoundError: [Errno 2] No such file or directory: '/tmp/p-atomicxor8-20261003/build/arch/x86/boot/bzImage'
+i-indirect-20261004/step7/canonical-rerun-attempt.log,14,saved_diagnostic,Traceback (most recent call last):
+i-indirect-20261004/canonical-rerun-attempt.log,1,saved_diagnostic,Traceback (most recent call last):
+i-indirect-20261004/canonical-rerun-attempt.log,13,saved_diagnostic,FileNotFoundError: [Errno 2] No such file or directory: '/tmp/p-atomicxor8-20261003/build/arch/x86/boot/bzImage'
+i-indirect-20261004/canonical-rerun-attempt.log,14,saved_diagnostic,Traceback (most recent call last):
+i-indirect-20261004/host-extracted-query-test.log,33,saved_diagnostic,"PASS 2001 inputs: compiled, bound export and native targets, six-argument compiled callback, native call counter, open callback, pointer identity, propagated faults before caller effects"
+i-indirect-20261004/step9/before-final-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step9/before-final-kvm/guest.log,354,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step9/before-final-kvm/guest.log,357,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/before-final-kvm/guest.log,443,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/before-final-kvm/guest.log,447,saved_diagnostic,INDIRECT_LOAD case=0 status=-13
+i-indirect-20261004/step9/before-final-kvm/guest.log,463,saved_diagnostic,R1 invalid mem access 'scalar'
+i-indirect-20261004/step9/before-final-kvm/guest.log,467,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step9/before-final-run.log,1,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step9/before-final-run.log,2,saved_diagnostic,INDIRECT_LOAD case=0 status=-13
+i-indirect-20261004/step9/before-final-run.log,3,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step9/host-test.log,38,saved_diagnostic,"PASS 2001 inputs: compiled, bound export and native targets, six-argument compiled callback, native call counter, open callback, pointer identity, propagated faults before caller effects"
+i-indirect-20261004/step9/static-key-kvm/guest.log,10,saved_diagnostic,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step9/static-key-kvm/guest.log,354,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step9/static-key-kvm/guest.log,357,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/static-key-kvm/guest.log,434,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/static-key-kvm/guest.log,435,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,440,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,441,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,444,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/static-key-kvm/guest.log,520,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/static-key-kvm/guest.log,521,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,526,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,527,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,530,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/static-key-kvm/guest.log,606,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/static-key-kvm/guest.log,607,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,612,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,613,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=5401992987 native_calls=1
+i-indirect-20261004/step9/static-key-kvm/guest.log,616,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/static-key-kvm/guest.log,692,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/static-key-kvm/guest.log,693,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,698,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,699,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,702,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/static-key-kvm/guest.log,778,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/static-key-kvm/guest.log,779,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,784,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,785,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,788,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/static-key-kvm/guest.log,867,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/static-key-kvm/guest.log,868,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,873,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,874,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/static-key-kvm/guest.log,875,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step9/static-key-kvm/guest.log,876,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-indirect-20261004/step9/static-key-kvm/guest.log,877,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step9/run.log,1,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step9/run.log,2,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step9/run.log,3,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step9/run.log,4,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step9/run.log,5,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step9/run.log,6,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step9/run.log,7,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step9/run.log,8,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step9/run.log,9,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step9/run.log,10,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=9449070088 native_calls=1
+i-indirect-20261004/step9/run.log,11,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step9/run.log,12,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step9/run.log,13,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/run.log,14,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step9/run.log,15,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step9/run.log,16,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/run.log,17,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step9/run.log,18,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step9/run.log,19,saved_diagnostic,INDIRECT_RUN case=5 retval=0 result=18446744071581433264 native_calls=0
+i-indirect-20261004/step9/run.log,20,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81277db0 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step9/run.log,21,saved_diagnostic,INDIRECT_LOAD case=6 status=0
+i-indirect-20261004/step9/run.log,22,saved_diagnostic,INDIRECT_TEST_RUN case=6 error=0
+i-indirect-20261004/step9/run.log,23,saved_diagnostic,INDIRECT_RUN case=6 retval=0 result=18446744071581406864 native_calls=0
+i-indirect-20261004/step9/run.log,24,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81271690 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step9/run.log,25,saved_diagnostic,INDIRECT_SELECTED_QUERY_CURRENT key=apic_call_na[    2.867951] runner (71) used greatest stack depth: 12888 bytes left
+i-indirect-20261004/step9/run.log,26,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step9/run.log,27,saved_diagnostic,INDIRECT_STATIC_QUERY_PASS real_kernel_key=pv_steal_clock current_pointer_read=1
+i-indirect-20261004/step9/run.log,28,saved_diagnostic,INDIRECT_[    2.878265] ACPI: PM: Preparing to enter system sleep state S5
+i-indirect-20261004/step9/before-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step9/before-kvm/guest.log,356,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step9/before-kvm/guest.log,359,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/before-kvm/guest.log,444,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/before-kvm/guest.log,448,saved_diagnostic,INDIRECT_LOAD case=0 status=-13
+i-indirect-20261004/step9/before-kvm/guest.log,459,saved_diagnostic,R2 invalid mem access 'scalar'
+i-indirect-20261004/step9/before-kvm/guest.log,463,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-indirect-20261004/step9/selected-key-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step9/selected-key-kvm/guest.log,356,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step9/selected-key-kvm/guest.log,359,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-kvm/guest.log,439,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-kvm/guest.log,440,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,445,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,446,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,449,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-kvm/guest.log,525,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-kvm/guest.log,526,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,531,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,532,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,535,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-kvm/guest.log,611,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-kvm/guest.log,612,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,617,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,618,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=9449070088 native_calls=1
+i-indirect-20261004/step9/selected-key-kvm/guest.log,621,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-kvm/guest.log,697,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-kvm/guest.log,698,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,703,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,704,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,707,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-kvm/guest.log,783,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-kvm/guest.log,784,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,789,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,790,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,793,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-kvm/guest.log,869,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-kvm/guest.log,870,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,875,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,876,saved_diagnostic,INDIRECT_RUN case=5 retval=0 result=18446744071581433264 native_calls=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,877,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81277db0 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,880,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-kvm/guest.log,956,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-kvm/guest.log,957,saved_diagnostic,INDIRECT_LOAD case=6 status=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,962,saved_diagnostic,INDIRECT_TEST_RUN case=6 error=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,963,saved_diagnostic,INDIRECT_RUN case=6 retval=0 result=18446744071581406864 native_calls=0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,964,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81271690 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step9/selected-key-kvm/guest.log,965,saved_diagnostic,INDIRECT_SELECTED_QUERY_CURRENT key=apic_call_na[    2.867951] runner (71) used greatest stack depth: 12888 bytes left
+i-indirect-20261004/step9/selected-key-kvm/guest.log,967,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step9/selected-key-kvm/guest.log,968,saved_diagnostic,INDIRECT_STATIC_QUERY_PASS real_kernel_key=pv_steal_clock current_pointer_read=1
+i-indirect-20261004/step9/selected-key-kvm/guest.log,969,saved_diagnostic,INDIRECT_[    2.878265] ACPI: PM: Preparing to enter system sleep state S5
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,357,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,360,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,436,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,437,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,442,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,443,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,446,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,522,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,523,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,528,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,529,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,535,saved_diagnostic,ing error: -EINVAL
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,611,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,612,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,617,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,618,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=9970884434 native_calls=1
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,621,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,697,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,698,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,703,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,704,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,707,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,783,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,784,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,789,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,790,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,793,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,869,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,870,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,875,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,876,saved_diagnostic,INDIRECT_RUN case=5 retval=0 result=18446744071581433264 native_calls=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,877,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81277db0 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,880,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,956,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,957,saved_diagnostic,INDIRECT_LOAD case=6 status=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,962,saved_diagnostic,INDIRECT_TEST_RUN case=6 error=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,963,saved_diagnostic,INDIRECT_RUN case=6 retval=0 result=18446744071581406864 native_calls=0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,964,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81271690 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,965,saved_diagnostic,INDIRECT_SELECTED_QUERY_CURRENT key=apic_call_native_eoi address=ffffffff81271690
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,966,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,967,saved_diagnostic,INDIRECT_STATIC_QUERY_PASS real_kernel_key=pv_steal_clock current_pointer_read=1
+i-indirect-20261004/step9/selected-key-final-kvm/guest.log,969,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step9/read-fault-run.log,1,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step9/read-fault-run.log,2,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step9/read-fault-run.log,3,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step9/read-fault-run.log,4,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step9/read-fault-run.log,5,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step9/read-fault-run.log,6,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step9/read-fault-run.log,7,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step9/read-fault-run.log,8,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step9/read-fault-run.log,9,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step9/read-fault-run.log,10,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=9461155852 native_calls=1
+i-indirect-20261004/step9/read-fault-run.log,11,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step9/read-fault-run.log,12,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step9/read-fault-run.log,13,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/read-fault-run.log,14,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step9/read-fault-run.log,15,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step9/read-fault-run.log,16,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/read-fault-run.log,17,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step9/read-fault-run.log,18,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step9/read-fault-run.log,19,saved_diagnostic,INDIRECT_RUN case=5 retval=0 result=18446744071581433264 native_calls=0
+i-indirect-20261004/step9/read-fault-run.log,20,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81277db0 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step9/read-fault-run.log,21,saved_diagnostic,INDIRECT_LOAD case=6 status=0
+i-indirect-20261004/step9/read-fault-run.log,22,saved_diagnostic,INDIRECT_TEST_RUN case=6 error=0
+i-indirect-20261004/step9/read-fault-run.log,23,saved_diagnostic,INDIRECT_RUN case=6 retval=0 result=18446744071581406864 native_calls=0
+i-indirect-20261004/step9/read-fault-run.log,24,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81271690 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step9/read-fault-run.log,25,saved_diagnostic,INDIRECT_SELECTED_QUERY_CURRENT key=apic_call_native_eoi address=ffffffff81271690
+i-indirect-20261004/step9/read-fault-run.log,26,saved_diagnostic,INDIRECT_LOAD case=7 status=0
+i-indirect-20261004/step9/read-fault-run.log,27,saved_diagnostic,INDIRECT_TEST_RUN case=7 error=0
+i-indirect-20261004/step9/read-fault-run.log,28,saved_diagnostic,INDIRECT_RUN case=7 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/read-fault-run.log,29,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step9/read-fault-run.log,30,saved_diagnostic,INDIRECT_STATIC_QUERY_PASS real_kernel_key=pv_steal_clock current_pointer_read=1
+i-indirect-20261004/step9/read-fault-run.log,31,saved_diagnostic,INDIRECT_SELECTED_QUERY_PASS keys=2 unreadable_key_fault=1
+i-indirect-20261004/step9/read-fault-run.log,32,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,355,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,358,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,434,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,435,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,440,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,441,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,444,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,520,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,521,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,526,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,527,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,530,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,606,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,607,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,612,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,613,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=9461155852 native_calls=1
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,616,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,692,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,693,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,698,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,699,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,702,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,778,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,779,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,784,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,785,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,788,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,864,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,865,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,870,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,871,saved_diagnostic,INDIRECT_RUN case=5 retval=0 result=18446744071581433264 native_calls=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,872,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81277db0 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,875,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,951,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,952,saved_diagnostic,INDIRECT_LOAD case=6 status=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,957,saved_diagnostic,INDIRECT_TEST_RUN case=6 error=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,958,saved_diagnostic,INDIRECT_RUN case=6 retval=0 result=18446744071581406864 native_calls=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,959,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81271690 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,960,saved_diagnostic,INDIRECT_SELECTED_QUERY_CURRENT key=apic_call_native_eoi address=ffffffff81271690
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,963,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,1039,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,1040,saved_diagnostic,INDIRECT_LOAD case=7 status=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,1045,saved_diagnostic,INDIRECT_TEST_RUN case=7 error=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,1046,saved_diagnostic,INDIRECT_RUN case=7 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,1047,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,1048,saved_diagnostic,INDIRECT_STATIC_QUERY_PASS real_kernel_key=pv_steal_clock current_pointer_read=1
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,1049,saved_diagnostic,INDIRECT_SELECTED_QUERY_PASS keys=2 unreadable_key_fault=1
+i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log,1051,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step9/canonical-rerun-attempt.log,2,saved_diagnostic,Traceback (most recent call last):
+i-indirect-20261004/step9/static-run.log,1,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step9/static-run.log,2,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step9/static-run.log,3,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step9/static-run.log,4,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step9/static-run.log,5,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step9/static-run.log,6,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step9/static-run.log,7,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step9/static-run.log,8,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step9/static-run.log,9,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step9/static-run.log,10,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=5401992987 native_calls=1
+i-indirect-20261004/step9/static-run.log,11,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step9/static-run.log,12,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step9/static-run.log,13,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/static-run.log,14,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step9/static-run.log,15,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step9/static-run.log,16,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/static-run.log,17,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step9/static-run.log,18,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step9/static-run.log,19,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/static-run.log,20,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step9/static-run.log,21,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-indirect-20261004/step9/static-run.log,22,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step9/final-run.log,1,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step9/final-run.log,2,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-indirect-20261004/step9/final-run.log,3,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-indirect-20261004/step9/final-run.log,4,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-indirect-20261004/step9/final-run.log,5,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-indirect-20261004/step9/final-run.log,6,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-indirect-20261004/step9/final-run.log,7,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-indirect-20261004/step9/final-run.log,8,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-indirect-20261004/step9/final-run.log,9,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-indirect-20261004/step9/final-run.log,10,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=9970884434 native_calls=1
+i-indirect-20261004/step9/final-run.log,11,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-indirect-20261004/step9/final-run.log,12,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-indirect-20261004/step9/final-run.log,13,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/final-run.log,14,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-indirect-20261004/step9/final-run.log,15,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-indirect-20261004/step9/final-run.log,16,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-indirect-20261004/step9/final-run.log,17,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-indirect-20261004/step9/final-run.log,18,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-indirect-20261004/step9/final-run.log,19,saved_diagnostic,INDIRECT_RUN case=5 retval=0 result=18446744071581433264 native_calls=0
+i-indirect-20261004/step9/final-run.log,20,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81277db0 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step9/final-run.log,21,saved_diagnostic,INDIRECT_LOAD case=6 status=0
+i-indirect-20261004/step9/final-run.log,22,saved_diagnostic,INDIRECT_TEST_RUN case=6 error=0
+i-indirect-20261004/step9/final-run.log,23,saved_diagnostic,INDIRECT_RUN case=6 retval=0 result=18446744071581406864 native_calls=0
+i-indirect-20261004/step9/final-run.log,24,saved_diagnostic,INDIRECT_STATIC_QUERY_CURRENT address=ffffffff81271690 native_default=ffffffff812f72a0 kvm=ffffffff81277db0
+i-indirect-20261004/step9/final-run.log,25,saved_diagnostic,INDIRECT_SELECTED_QUERY_CURRENT key=apic_call_native_eoi address=ffffffff81271690
+i-indirect-20261004/step9/final-run.log,26,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-indirect-20261004/step9/final-run.log,27,saved_diagnostic,INDIRECT_STATIC_QUERY_PASS real_kernel_key=pv_steal_clock current_pointer_read=1
+i-indirect-20261004/step9/final-run.log,28,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-indirect-20261004/step9/before-run.log,1,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-indirect-20261004/step9/before-run.log,2,saved_diagnostic,INDIRECT_LOAD case=0 status=-13
+i-indirect-20261004/step9/before-run.log,3,saved_diagnostic,INDIRECT_GUEST_EXIT 1
