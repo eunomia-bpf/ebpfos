@@ -14,6 +14,6 @@ sh experiments/kfifo-bsr-lowering/run.sh \
 The frozen-loader BPF guest recipe is removed. Native-only source-versus-lifted
 compiler oracle fixtures remain diagnostics; they provide no eBPF admission
 or complete kfifo lifecycle credit.
-[Previous description](../../docs/history/toolchain-before-end-state/kfifo-postcodegen/BSR-COMPILER.md)
-and [earlier measurements](../../docs/history/toolchain-before-end-state/kfifo-bsr-lowering.md)
+[Previous description](../../toolchain-before-end-state/kfifo-postcodegen/BSR-COMPILER.md)
+and [earlier measurements](../../toolchain-before-end-state/kfifo-bsr-lowering.md)
 remain history. No new KVM result is claimed by the recipe removal.

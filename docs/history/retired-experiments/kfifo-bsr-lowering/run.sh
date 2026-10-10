@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # The generic C++ LLVM MC lifter handles BSR; no textual IR substitution.
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 canonical=${1:?canonical directory containing linked-ir.bc required}
 result=$(realpath -m "${2:?result directory required}")
 build="$root/.build/u-kfifo-bsr-probe"

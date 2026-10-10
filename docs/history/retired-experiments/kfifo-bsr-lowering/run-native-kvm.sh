@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 canonical=${1:?canonical directory containing linked-ir.bc required}
 kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
