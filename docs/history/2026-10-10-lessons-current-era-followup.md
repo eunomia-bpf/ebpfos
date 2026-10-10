@@ -1,5 +1,7 @@
 # Current-era lessons follow-up, 2026-10-10
 
+The [small CSV extract](2026-10-10-lessons-current-era-followup.csv) records retained check counts from `results/lessons-era-followup-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by AGENTS.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
+
 This extends [LS's October 6–10 collection](2026-10-06-to-now-problems.md)
 from `d3f05b5f` through
 [e9c50b0432f96483de3ea6e566f1c1bbb50c4343](https://github.com/eunomia-bpf/ebpfos/commit/e9c50b0432f96483de3ea6e566f1c1bbb50c4343).

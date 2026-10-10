@@ -1,5 +1,7 @@
 # Current-era entry, proof and restart lessons, 2026-10-10
 
+The [small CSV extract](2026-10-10-lessons-entry-and-proof-followup.csv) records retained check counts from `results/lessons-entry-proof-review-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by AGENTS.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
+
 This continues [the preceding current-era review](2026-10-10-lessons-current-era-followup.md)
 from `e9c50b04` through
 [051ba581cadc446ceca5daac7c5df0d286ae968b](https://github.com/eunomia-bpf/ebpfos/commit/051ba581cadc446ceca5daac7c5df0d286ae968b).
