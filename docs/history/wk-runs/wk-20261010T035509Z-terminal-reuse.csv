@@ -17,3 +17,8 @@ independent payload comparison after timing,matching_typed_units,14101,records,p
 independent payload comparison after timing,elapsed_seconds,38.62300313357264,seconds,payload-audit.json.gz
 host regressions,tests_passed,90,tests,tests.txt.gz
 initial new test fixture,errors,1,errors,tests-first.txt.gz
+after pushed analysis/CSV,objects_removed,14101,records,cleanup.json.gz
+after pushed analysis/CSV,objects_bytes_removed,907773547,bytes,cleanup.json.gz
+after pushed analysis/CSV,units_removed,14101,records,cleanup.json.gz
+after pushed analysis/CSV,units_bytes_removed,1764524727,bytes,cleanup.json.gz
+after pushed analysis/CSV,elapsed_seconds,142.64041984640062,seconds,cleanup.json.gz
