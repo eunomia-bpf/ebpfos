@@ -1,0 +1,23 @@
+# A runtime checksum was not an independent mutation witness
+
+The mechanism under test cannot establish that its fault provider mutated private state merely by printing its own checksum. The observation must inspect the state the claim concerns.
+
+## What happened
+
+The 2026-08-15 [historical experiment-real-file-20260815T025641-0700/plan-review-round-2](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/bootstrap/step-0001-20260815T014618-0700/experiment-real-file-20260815T025641-0700/plan-review-round-2.md) rejected the nucleus-reported E3 checksum. [historical experiment-real-file-20260815T025641-0700/plan-review-round-3](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/bootstrap/step-0001-20260815T014618-0700/experiment-real-file-20260815T025641-0700/plan-review-round-3.md) retained a controller map FD and direct BPF_MAP_LOOKUP_ELEM forensic dumps after E3 was fenced. The review records a repaired observation design, not an independently executed experiment in this documentation lane.
+
+## Root cause
+
+The proposed evidence and the mechanism shared the same reporting source, so a reporting error could agree with the claim without witnessing actual state.
+
+## Options and trade-offs
+
+Direct inspection costs instrumentation and retained-resource handling but catches a real observation gap. Printing a checksum is cheaper and useful for diagnosis but not independent. Full Linux equivalence needs complete state/effect observations, while stock verification separately checks access safety. These forensic checks establish no latency distribution.
+
+## Decision and rule location
+
+[Design P4/P5 and Measurement](../design.md) owns faithful Linux behavior and differential evidence; [AGENTS.md](../../AGENTS.md) forbids promoting bounded checks to proofs. The native/BPF file slice was retired; complete compiled switching remains open.
+
+## Notice it early
+
+Follow the observation to the actual map bytes and hold its FD through fencing. Use a deliberately missing mutation as an oracle negative control.

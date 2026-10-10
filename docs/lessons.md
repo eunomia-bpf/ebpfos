@@ -120,6 +120,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
+- [File-byte continuity did not establish complete file semantics](lessons/file-byte-contract-metadata.md) — Preserving append bytes and file identity does not preserve every Linux file effect.
 - [Read calls advanced the call sequence without changing file state](lessons/call-sequence-state-frontier.md) — Total call order and mutation progress are different quantities.
 - [Reader failure after writer commit could invite a duplicate append](lessons/committed-writer-reader-recovery.md) — When one provider has committed an append, returning an ordinary retryable failure or replaying that writer can duplicate completed work.
 - [Separate route updates exposed a mixed provider graph](lessons/graph-publication-atomicity.md) — Local compatibility of two replacements does not preserve a coupled Linux object if a caller can observe one new role and one old role during publication.
@@ -182,6 +183,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [A runtime checksum was not an independent mutation witness](lessons/self-reported-forensic-witness.md) — The mechanism under test cannot establish that its fault provider mutated private state merely by printing its own checksum.
 - [A prefix of the final file could still be a stale read](lessons/final-prefix-stale-read.md) — A read can return an old but otherwise valid prefix of the eventual file.
 - [Tracer arrival order did not define syscall real-time order](lessons/tracer-arrival-versus-real-time.md) — The order in which a tracer receives stopped-process events is not necessarily the application’s invocation/response order across CPUs.
 - [Several writers shared one serialized open file description](lessons/shared-ofd-false-concurrency.md) — Multiple processes or vCPUs do not establish concurrent provider execution when all writers share an open file description whose position lock serializes the path.
@@ -234,6 +236,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Delaying affinity verification did not repair malformed QMP requests](lessons/vcpu-affinity-control.md) — A timing delay cannot fix a controller that never completes its protocol.
 - [Generated dependency files retained the old workspace path](lessons/dependency-files-old-workspace.md) — A relocatable source checkout can reuse nonrelocatable generated dependency files.
 - [An earlier root build left generated files unwritable](lessons/generated-build-file-ownership.md) — Reusing generated products across users can stop an otherwise valid experiment before compilation or guest execution.
 - [New test definitions appeared after the test runner started](lessons/tests-after-runner-entry.md) — A source file can contain the intended tests while its normal execution never collects them.
