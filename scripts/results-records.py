@@ -20,6 +20,7 @@ import re
 import subprocess
 import struct
 import tarfile
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs/history/data"
@@ -136,7 +137,17 @@ def write(rows):
     page_bytes = len(page.getvalue().encode())
     def save_page():
         path = DATA / ("inventory.csv" if not page_paths else f"inventory-{len(page_paths)+1:03d}.csv")
-        path.write_text(page.getvalue())
+        # Readers share this checkout; never expose a partially rewritten page.
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=DATA,
+                                         prefix=f".{path.name}.", delete=False) as output:
+            temporary = Path(output.name)
+            try:
+                output.write(page.getvalue())
+                output.flush()
+                temporary.chmod(path.stat().st_mode & 0o777 if path.exists() else 0o644)
+                os.replace(temporary, path)
+            finally:
+                temporary.unlink(missing_ok=True)
         page_paths.append(path)
     for row in rows:
         row["analysis"] = row["analysis"].split(";")[0]

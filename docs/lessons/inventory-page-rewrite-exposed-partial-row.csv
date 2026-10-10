@@ -1,0 +1,6 @@
+scope,observation,result
+host age-queue reader at 2026-10-10 12:36 UTC,CSV row date is None,"TypeError: '<' not supported between instances of 'NoneType' and 'str'"
+host age-queue reread,complete inventory read,succeeded
+isolated host writer control,concurrent reader during atomic page publication,complete CSV pages observed
+isolated host writer control,controlled replacement failure,previous inventory bytes preserved
+isolated host writer control,success and failure cleanup,temporary pages absent

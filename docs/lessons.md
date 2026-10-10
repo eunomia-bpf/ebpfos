@@ -991,6 +991,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A rejected load retained its logs but lost the producer object](lessons/failed-producer-object-retention.md) — Failure-path retention now preserves actual producer inputs while the earlier missing object remains unavailable.
 - [Git-quoted filenames omitted whole historical documents](lessons/git-quoted-paths-omitted-unicode-documents.md) — Git’s quoted path display hid eight Chinese-named reviews until literal filename coverage was checked.
 - [A reader restart left record references ahead of their files](lessons/reader-restart-unpublished-records.md) — Recovery published complete local analyses and extracts before cleanup could rely on their inventory references.
+- [An inventory rewrite exposed an incomplete CSV row](lessons/inventory-page-rewrite-exposed-partial-row.md) — Atomic page replacement preserves complete reader input and the prior bytes when publication fails.
 - [A numbered failure reason was filtered as an instruction trace](lessons/numbered-failure-text-filter.md) — Instruction-syntax filtering recovered omitted missing-map reasons from retained raw before cleanup.
 - [Compact archival dropped metadata needed to reproduce the report](lessons/compact-archive-lost-report-metadata.md) — Retaining actual report inputs kept live and archived checkpoint extracts equal.
 
