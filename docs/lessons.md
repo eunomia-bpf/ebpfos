@@ -6,6 +6,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Compilation and lifting
 
+- [Component boundaries were mistaken for loaded BPF subprogram boundaries](lessons/loaded-subprogram-partition.md) — The stock verifier sees subprograms formed by actual pseudo-call targets after relocation, not the project’s component layout.
 - [A loop cut did not establish transport of its live resources](lessons/continuation-live-resource-transport.md) — A continuation boundary must preserve every live reference, mapping, early exit and ordered effect.
 - [Freelist storage overwrote a constructed slab payload](lessons/slab-constructor-freelist-storage.md) — Allocator bookkeeping and the object constructor can write the same storage.
 - [Rebasing a frozen initializer could overwrite live state](lessons/frozen-initializer-runtime-state.md) — A rebuilt code or data layout invalidates embedded initializer addresses.
@@ -178,6 +179,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Regex parsers disagreed about the same LLVM traversal census](lessons/regex-ir-census.md) — Counting an LLVM pattern that spans PHIs and latch loads requires the real control-flow and value graph.
+- [Dropping malformed records turned missing calls into a success claim](lessons/malformed-records-erased-obligations.md) — An invalid metadata record must not disappear from the denominator of an execution claim.
 - [Instruction numbers belonged to different transformed artifacts](lessons/instruction-coordinate-domains.md) — A verifier log index, packed instruction number and LLVM ordinal need not identify the same instruction.
 - [A failed state read was replaced with plausible zeros](lessons/unreadable-state-zero-fill.md) — A failed diagnostic read must remain unknown.
 - [Publication success was reported as workload success](lessons/publication-workload-oracle.md) — A root publication, a running virtual machine or a repository test pass does not establish that the requested application executed.
