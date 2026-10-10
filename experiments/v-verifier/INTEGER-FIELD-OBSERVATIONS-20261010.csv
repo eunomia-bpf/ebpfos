@@ -1,0 +1,83 @@
+scope,metric,value
+WK 073245,reference_size_cluster,91
+WK 073245,expected_measured_candidates,1
+WK 073245,function,bpf_image_ksym_init
+WK 073245,prepared_id,9556
+canonical extraction,original_id,9549
+WK next containing run,newly_admitted,pending
+stock baseline,rc,-22
+stock baseline,errno,22
+stock baseline,stage,load
+stock baseline,load_instructions,15
+stock baseline,global_functions,0
+stock baseline,processed,5
+stock baseline,entry_executions,0
+stock candidate,rc,0
+stock candidate,errno,22
+stock candidate,stage,load
+stock candidate,load_instructions,18
+stock candidate,global_functions,2
+stock candidate,processed,15
+stock candidate,entry_executions,0
+stock candidate,independent_named_body_safe,Func#1 ('__wk_btf_6270665f696d6167655f6b73796d5f696e6974') is safe for any args that match its prototype
+generic,native_cases,4096
+generic,bpf_cases,0
+generic,native_kernel,(none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+generic,bpf_kernel,(none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux
+generic-final,native_cases,4096
+generic-final,bpf_cases,0
+generic-final,native_kernel,(none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+generic-final,bpf_kernel,(none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux
+generic-executed,native_cases,4096
+generic-executed,bpf_cases,4096
+generic-executed,native_kernel,(none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+generic-executed,bpf_kernel,(none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux
+generic-executed,paired_cases,4096
+generic-executed,differences,0
+generic-executed,verifier_entry,__wk_btf_616464726573735f63617074757265
+generic-executed,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+generic-executed,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+generic-executed,vcpus,4
+generic-executed,distinct_returns,3297
+generic-executed,output_words_per_case,6
+generic-executed,independently_safe_exports,3
+generic-executed,processed,53
+generic-executed,translated_instructions,58
+host-final,numeric_profiles,"[""hash"", ""member"", ""equal"", ""record_bits"", ""nested_bits"", ""array_bits""]"
+host-final,excluded_profiles,"[""read"", ""write"", ""rebuild"", ""escape"", ""store"", ""owned"", ""pointer_field_bits"", ""padding_bits"", ""partial_field_bits"", ""const_field_bits"", ""union_pointer_bits"", ""atomic_field_bits"", ""rebuilt_record_bits"", ""bitfield_bits"", ""tagged_field_bits""]"
+host-final,extracted_declaration_abi_retained,True
+host-final,definitions_rechecked,True
+host-final,instructions_preserved,True
+host-final,no_read_authority_added,True
+host-final,changed_pointer_field_descriptor_rechecked,True
+host-final,host_field_and_effect_pairs,480
+host-final,host_differences,0
+host-final,stock_admission_claim,False
+host-code-regression,lowered,6
+host-code-regression,excluded,10
+host-code-regression,idempotent,True
+host-code-regression,native_unchanged,True
+host-code-regression,extracted_declaration_consistent,True
+host-code-regression,changed_body_rechecked,True
+host-code-regression,transitive_body_rechecked,True
+host-code-regression,extracted_forwarding_consistent,True
+host-code-regression,module_order_independent,True
+host-code-regression,constrained_calls_excluded,True
+host-code-regression,stale_data_pointer_descriptor_excluded,True
+host-code-regression,producer_effect_retained,True
+compiler,LLVM,18.1.3
+compiler,BPF ISA,v3
+stock,instruction_limit,1000000
+scope,separate_full_image_batches,0
+scope,typed_pointer_kernel_patch,False
+artifact,derived/candidate-packets.so SHA256,fa3c39a49b9687d6d58c526eacd53a956ac5cf295a36ce6e601bc059e2db08a2
+artifact,derived/candidate-units SHA256,46552a7be8114fbce8bab5a7710e805f0706e6b77b0ddaf6b2ad7a3d8902f7a7
+artifact,derived/types.so SHA256,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230
+artifact,derived/subprograms.so SHA256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+artifact,derived/baseline/load.o SHA256,a1597c98a90e2c62fc96caefe45289a64520d3cd5f1e128fc5ef709aed53cc0e
+artifact,derived/candidate/load.o SHA256,b8c56524a329dfce9b069013b62ba392b3da0bf0178fa37fa7edfb47574b4fa0
+artifact,derived/generic-executed/program.o SHA256,4223ae66cfb96462b0cbbd203ef06a2bdf3fe22d3a589316f937ede683e6147e
+raw archive,path,results/v-integer-observations-20261010.tar.gz
+raw archive,manifest_files,558
+raw archive,bytes,46669025
+raw archive,SHA256,258f04b1276354f0afc8ab91f413d71bec4b9baeac04b1e1500c9a80e1da3247

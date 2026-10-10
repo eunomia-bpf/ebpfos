@@ -90,3 +90,9 @@ both runs remain in `results/v-record-array-20261010.tar.gz`.
 ## Related lessons
 
 [per function compilation](per-function-compilation.md), [pointer return globals](pointer-return-globals.md), [guest output attribution](guest-output-attribution.md), [hot functions without executable closures](hot-functions-without-executable-closures.md).
+
+The [integer-field ABI control/CSV](../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md)
+loaded twice without executing cases: first it requested the source name,
+then the encoded syscall entry, whose entry check has no independent global
+success line. The final runner checks the actual `address_capture` export and
+executes 4,096 matching pairs. All attempts remain compressed separately.

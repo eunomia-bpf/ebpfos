@@ -349,3 +349,14 @@ The available body is rechecked even when preparation marked its input unused.
 The [unused-argument record](../../experiments/v-verifier/UNUSED-PROTOTYPES-20261010.md)
 contains focused stock checks and separate native/eBPF effect comparisons;
 WK alone measures the whole-image admission change.
+
+An explicit numeric address argument can also be observed in a complete
+integer field of a declared record or nested fixed array. The argument
+classifier resolves permitted source aliases and checks the exact field,
+width and constant displacement; padding, pointer fields, unions, bitfields,
+const/annotated storage, atomic stores and reconstructed addresses are excluded.
+Only its existing scalar-tail transport changes. Every original store and
+writer contract remains; pointer-read analysis is unchanged. The
+[integer-field control/CSV](../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md)
+records one scoped Linux admission and the separate KVM comparison; WK credit
+awaits a containing run.

@@ -4,6 +4,7 @@
 #include "../debug_linkage.h"
 #include "readonly_source_types.h"
 #include "numeric_address_uses.h"
+#include "integer_field_observations.h"
 #include "numeric_pointer_reads.h"
 #include "checked_pointer_reads.h"
 #include "pointer_exchange_values.h"
@@ -57,7 +58,10 @@ inline bool numericAddressArgument(llvm::Argument &argument) {
       if (isa<DbgVariableIntrinsic>(user)) continue;
       if (auto *integer = dyn_cast<PtrToIntInst>(user)) {
         if (integer->getType()->getIntegerBitWidth() > 64 ||
-            !numericAddressUses(*integer, numericAddressIndex)) return false;
+            !numericAddressUses(*integer,[](User &user, Value &value, Use &use) {
+              return numericAddressIndex(user,value,use) ||
+                  integerFieldAddressObservationStore(user,value,use);
+            })) return false;
         observed = true; continue;
       }
       if (isa<ICmpInst>(user)) { observed = true; continue; }

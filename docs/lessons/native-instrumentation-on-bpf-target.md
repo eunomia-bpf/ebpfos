@@ -23,3 +23,9 @@ The C++ lifter owns native-attribute cleanup before BPF codegen. [AGENTS.md](../
 ## Notice it early
 
 Decode the backend instruction number with the actual LLVM version, inspect target attributes and reproduce emission on IR without inline assembly. Count object emission separately from stock load and execution.
+
+The reverse host-only retarget in the [integer-field ABI controls/CSV](../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md)
+kept `target-cpu=v3` from BPF input and failed x86 code generation. Removing
+backend CPU/features/tuning attributes in that diagnostic allowed 480 paired
+field/effect observations. The failed host build remains compressed and
+supplies no KVM evidence or product change.
