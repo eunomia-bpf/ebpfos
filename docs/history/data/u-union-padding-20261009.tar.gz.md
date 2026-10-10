@@ -16,4 +16,4 @@ All six table-schema holds are resolved. Prior reader limitations remain labelle
 
 ## Retention
 
-Raw remains until this analysis and both companion CSVs are pushed and indexed. No canonical IR/BTF/image was copied.
+Raw removed after this analysis and its CSV were pushed (commit `aaa377aa`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
