@@ -1,30 +1,13 @@
 # sc-asm-call-effects-20261009-archive-audit.json
 
-Recorded 2026-10-10 from `results/sc-asm-call-effects-20261009-archive-audit.json`. Run date 2026-10-09 (name); lane SC; stored allocation 4,096 bytes.
+Reviewed 2026-10-10 from `results/sc-asm-call-effects-20261009-archive-audit.json`; named run date 2026-10-09. No new execution.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc asm call effects 20261009 archive audit.json. The commands, tables and diagnostics below define the recoverable scope.
+## Recorded audit
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+[Saved fields](sc-asm-call-effects-20261009-archive-audit.json.001.csv) retains every original JSON field: the referenced archive, storage/read measurements, claimed archive hash and recorded completion/CRC observations. Synthetic artifact-count fields are labelled separately. The preceding record used reader inspection version 9.
 
-Observed results (source statements, including failed attempts):
+These are the original lane's archive-audit statements, not an independent revalidation of that archive. No audit invocation or compiler/verifier/guest identity was recovered. No compilation, admission, Linux equivalence, switching or BusyBox result follows from these metadata fields. Comparing saved JSON fields with the published extract checked reporting completeness only; no new audit or execution was run.
 
-- `sc-asm-call-effects-20261009-archive-audit.json`: regular_files=694
-- `sc-asm-call-effects-20261009-archive-audit.json`: member_bytes=450562923
-- `sc-asm-call-effects-20261009-archive-audit.json:artifact-counts`: regular_files=1
-- `sc-asm-call-effects-20261009-archive-audit.json:artifact-counts`: member_bytes=360
+## Retention
 
-The extract contains 13 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-asm-call-effects-20261009-archive-audit.json.001.csv](sc-asm-call-effects-20261009-archive-audit.json.001.csv).
+The complete saved fields are published. Raw can be retired after this condensed analysis is pushed; historical paths identify the original artifact.
