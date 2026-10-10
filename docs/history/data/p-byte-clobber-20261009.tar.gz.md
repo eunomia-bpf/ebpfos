@@ -1,6 +1,6 @@
 # p-byte-clobber-20261009.tar.gz
 
-Recorded 2026-10-10 from `results/p-byte-clobber-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 2,682,880 bytes.
+Recorded 2026-10-10 from `results/p-byte-clobber-20261009.tar.gz`. Run date 2026-10-09 (name); lane P.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p byte clobber 20261009. The commands, tables and diagnostics below define the recoverable scope.
 
@@ -13,9 +13,8 @@ Observed results (source statements, including failed attempts):
 - `p-byte-clobber-20261009/baseline-codegen.log`: error: couldn't allocate output register for constraint '{@ccz}' at line 2147509752
 - `p-byte-clobber-20261009/sources/experiments/p-asm-files/BATCH.md`: still exceed the unchanged stack limit.
 - `p-byte-clobber-20261009.tar.gz:artifact-counts`: regular_files=31
-- `p-byte-clobber-20261009.tar.gz:artifact-counts`: member_bytes=4274150
 
-The extract contains 25,427 observation/field/table rows from 11 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
@@ -29,4 +28,4 @@ Reader inspection version: 9.
 
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-CSV extracts: [p-byte-clobber-20261009.tar.gz.001.csv](p-byte-clobber-20261009.tar.gz.001.csv), [p-byte-clobber-20261009.tar.gz.002.csv](p-byte-clobber-20261009.tar.gz.002.csv), [p-byte-clobber-20261009.tar.gz.003.csv](p-byte-clobber-20261009.tar.gz.003.csv).
+CSV extracts: [Adjacent extract pages listed in the data index](INDEX.md). Each source-page link remains in that run's indexed entry.
