@@ -213,7 +213,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Native entry instrumentation survived BPF retargeting](lessons/native-instrumentation-on-bpf-target.md) — A native fentry backend attribute caused MCInst 26 without source assembly.
 - [A generated native bridge used SIMD before FPU setup](lessons/native-bridge-target-attributes.md) — New functions needed the source target constraints without stale purity promises.
 - [Separate architecture source layouts](lessons/arch-port-source-layout.md) — Avoid changing the configured Linux type/effect environment to bypass assembly.
-- [A native diagnostic image linked an unavailable substrate symbol](lessons/optional-substrate-link-dependencies.md) — Optional kernel services need their actual configuration and assembly dependencies at link time.
+- [A native diagnostic image linked an unavailable substrate symbol](lessons/optional-substrate-link-dependencies.md) — August BPF destruction referenced a disabled service; later tiny-image failures retained their separate dependency and diagnostic-only scope.
 - [LLVM 18 BPF did not emit a plain fence](lessons/llvm-fence.md) — A memory-ordering operation cannot be discarded to get code generation.
 - [Clang 18 BPF v3 could not select acquire/release loads and stores](lessons/llvm18-acquire-release-selection.md) — Retained source ordering still failed backend selection; stronger locked scratch operations were only a diagnostic substitute.
 - [Making shared globals private let O2 erase their behavior](lessons/shared-state-extraction.md) — Extraction changed visibility before verification ever saw the source accesses.
