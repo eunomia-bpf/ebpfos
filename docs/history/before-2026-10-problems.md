@@ -23,6 +23,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-16:** [Several compile jobs were one experiment, not several repetitions](../lessons/compile-jobs-versus-experiment-repetitions.md) — Job/repetition accounting corrected; neither count implies independent boots.
 - **06-16:** [Checks without a safety property obstructed delivery](../lessons/unnecessary-admission-gates.md) — Removed; retain checks for real safety properties or observed bugs.
 - **06-16:** [Call-shape and noisy timings did not establish product speed](../lessons/performance-attribution.md) — Invalid comparisons withheld; faithful native performance remains **open**.
+- **06-29:** [Large native benchmark arrays exhausted the process stack](../lessons/native-benchmark-stack-exhaustion.md) — Repaired in retired runner; native stack limits remain relevant.
+- **06-29:** [Exported agent transcripts lacked explicit replay commands](../lessons/trajectory-transcript-without-replay-actions.md) — Source selection corrected; transcript export alone cannot establish replay.
+- **06-29:** [An SDK credential requirement did not establish endpoint access](../lessons/sdk-authentication-versus-public-endpoint.md) — Historical public read succeeded; current endpoint access is not asserted.
 - **06-30:** [Available dependencies were incompatible with the historical workload](../lessons/third-party-dependency-abi-drift.md) — Compatibility scoped; original IndexFS remained unavailable, retired workload.
 - **06-30:** [Unmounting before watcher convergence lost a recent edit](../lessons/watcher-convergence-before-unmount.md) — Wait repaired one external smoke; no convergence deadline established.
 - **06-30:** [A volume fork used the checkpoint rather than the dirty live state](../lessons/checkpoint-fork-versus-live-state.md) — Checkpoint frontier corrected the fork oracle; no faulty fork claimed.

@@ -236,6 +236,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Exported agent transcripts lacked explicit replay commands](lessons/trajectory-transcript-without-replay-actions.md) — A downloadable transcript can retain observations while omitting the command invocations needed for deterministic workload replay.
 - [The observer opened a database still owned by the mounted writer](lessons/sqlite-mounted-writer-observation.md) — A separate command can fail to inspect a filesystem’s backing database while the mounted service holds its required database locks.
 - [A volume fork used the checkpoint rather than the dirty live state](lessons/checkpoint-fork-versus-live-state.md) — A snapshot-based fork can correctly omit changes made after its last checkpoint.
 - [Unmounting before watcher convergence lost a recent edit](lessons/watcher-convergence-before-unmount.md) — An asynchronous synchronization command can return before the backing store contains a local edit.
@@ -321,6 +322,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [An SDK credential requirement did not establish endpoint access](lessons/sdk-authentication-versus-public-endpoint.md) — A client library can require credentials before making a request even when the specific public endpoint can be read without them.
+- [Large native benchmark arrays exhausted the process stack](lessons/native-benchmark-stack-exhaustion.md) — A benchmark can crash before its first observation because large automatic arrays exceed the native process stack.
 - [A long retained mount path overflowed an old filesystem buffer](lessons/fixed-mount-path-buffer.md) — An artifact directory can be a valid Linux path while exceeding a third-party program’s fixed internal buffer.
 - [Mounting a FUSE view could hide its own backing files](lessons/mount-hides-fuse-backing.md) — A userspace filesystem that opens backing paths through its own mountpoint can conceal the backing directory it needs.
 - [Available dependencies were incompatible with the historical workload](lessons/third-party-dependency-abi-drift.md) — A package name or successful configure step does not establish that old workload code, generated bindings and runtime libraries use compatible APIs and ABIs.
