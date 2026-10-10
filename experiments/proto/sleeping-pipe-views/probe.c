@@ -1,0 +1,214 @@
+// SPDX-License-Identifier: GPL-2.0
+/* Native bounded pipe-like objects; task comm selects only creation.
+ * Two anonymous endpoint files bind operations for the object's lifetime. */
+#include <linux/module.h>
+#include <linux/miscdevice.h>
+#include <linux/fs.h>
+#include <linux/file.h>
+#include <linux/anon_inodes.h>
+#include <linux/slab.h>
+#include <linux/uaccess.h>
+#include <linux/sched.h>
+#include <linux/mutex.h>
+#include <linux/wait.h>
+#include <linux/refcount.h>
+
+#define CREATE 0x701
+#define INFO 0x702
+struct pair { int reader, writer; };
+struct info { u32 view, queued, writers, waiters, registered; };
+struct common {
+ struct mutex lock;
+ wait_queue_head_t wait;
+ refcount_t endpoints;
+ atomic_t writers, waiters;
+ u32 view;
+};
+struct ring { struct common c; u32 magic, head, count; char data[64]; };
+struct linear { char data[64]; u32 count, magic; struct common c; };
+struct endpoint { struct common *c; void *allocation; bool writer; };
+static atomic64_t created, freed, live, bad, reads, writes, sleeps;
+static const struct file_operations ring_ops, linear_ops;
+
+static u32 *count_ptr(struct common *c)
+{
+ if (c->view == 1) return &container_of(c, struct ring, c)->count;
+ return &container_of(c, struct linear, c)->count;
+}
+static bool ready(struct common *c)
+{
+ return READ_ONCE(*count_ptr(c)) || !atomic_read(&c->writers);
+}
+static bool valid(struct common *c, unsigned int view)
+{
+ if (c->view != view || (view == 1 ?
+     container_of(c, struct ring, c)->magic != 0x1122aabb :
+     container_of(c, struct linear, c)->magic != 0x3344aabb)) {
+  atomic64_inc(&bad);
+  return false;
+ }
+ return true;
+}
+static ssize_t read_body(struct file *file, char __user *dst, size_t len, unsigned int view)
+{
+ struct endpoint *e = file->private_data;
+ struct common *c = e->c;
+ char tmp[32];
+ unsigned int take, i;
+ bool slept = false;
+ int rc;
+ if (e->writer || !valid(c, view)) return -EINVAL;
+ if (!len) return 0;
+ for (;;) {
+  mutex_lock(&c->lock);
+  take = min_t(size_t, min_t(size_t, len, sizeof(tmp)), *count_ptr(c));
+  if (take || !atomic_read(&c->writers)) break;
+  mutex_unlock(&c->lock);
+  slept = true;
+  atomic_inc(&c->waiters);
+  rc = wait_event_interruptible(c->wait, ready(c));
+  atomic_dec(&c->waiters);
+  if (rc) return rc;
+ }
+ if (view == 1) {
+  struct ring *o = container_of(c, struct ring, c);
+  for (i = 0; i < take; i++) tmp[i] = o->data[(o->head + i) % 64];
+ } else memcpy(tmp, container_of(c, struct linear, c)->data, take);
+ if (copy_to_user(dst, tmp, take)) {
+  mutex_unlock(&c->lock);
+  return -EFAULT;
+ }
+ if (view == 1) {
+  struct ring *o = container_of(c, struct ring, c);
+  o->head = (o->head + take) % 64;
+  WRITE_ONCE(o->count, o->count - take);
+ } else {
+  struct linear *o = container_of(c, struct linear, c);
+  WRITE_ONCE(o->count, o->count - take);
+  memmove(o->data, o->data + take, o->count);
+ }
+ mutex_unlock(&c->lock);
+ atomic64_inc(&reads);
+ if (slept) atomic64_inc(&sleeps);
+ return take;
+}
+static ssize_t write_body(struct file *file, const char __user *src, size_t len, unsigned int view)
+{
+ struct endpoint *e = file->private_data;
+ struct common *c = e->c;
+ char tmp[32];
+ unsigned int take = min_t(size_t, len, sizeof(tmp)), i;
+ if (!e->writer || !valid(c, view)) return -EINVAL;
+ if (copy_from_user(tmp, src, take)) return -EFAULT;
+ mutex_lock(&c->lock);
+ if (64 - *count_ptr(c) < take) {
+  mutex_unlock(&c->lock);
+  return -EAGAIN;
+ }
+ if (view == 1) {
+  struct ring *o = container_of(c, struct ring, c);
+  for (i = 0; i < take; i++) o->data[(o->head + o->count + i) % 64] = tmp[i];
+  WRITE_ONCE(o->count, o->count + take);
+ } else {
+  struct linear *o = container_of(c, struct linear, c);
+  memcpy(o->data + o->count, tmp, take);
+  WRITE_ONCE(o->count, o->count + take);
+ }
+ mutex_unlock(&c->lock);
+ atomic64_inc(&writes);
+ wake_up_interruptible(&c->wait);
+ return take;
+}
+static ssize_t ring_read(struct file *f, char __user *d, size_t n, loff_t *p) { return read_body(f,d,n,1); }
+static ssize_t linear_read(struct file *f, char __user *d, size_t n, loff_t *p) { return read_body(f,d,n,2); }
+static ssize_t ring_write(struct file *f, const char __user *d, size_t n, loff_t *p) { return write_body(f,d,n,1); }
+static ssize_t linear_write(struct file *f, const char __user *d, size_t n, loff_t *p) { return write_body(f,d,n,2); }
+static long info(struct file *file, unsigned int cmd, unsigned long arg)
+{
+ struct common *c = ((struct endpoint *)file->private_data)->c;
+ struct info out;
+ if (cmd != INFO) return -ENOTTY;
+ mutex_lock(&c->lock);
+ out.view = c->view; out.queued = *count_ptr(c);
+ out.writers = atomic_read(&c->writers); out.waiters = atomic_read(&c->waiters);
+ out.registered = waitqueue_active(&c->wait);
+ mutex_unlock(&c->lock);
+ return copy_to_user((void __user *)arg, &out, sizeof(out)) ? -EFAULT : 0;
+}
+static int release(struct inode *inode, struct file *file)
+{
+ struct endpoint *e = file->private_data;
+ struct common *c = e->c;
+ if (e->writer) {
+  atomic_dec(&c->writers);
+  wake_up_interruptible(&c->wait);
+ }
+ if (refcount_dec_and_test(&c->endpoints)) {
+  kfree(e->allocation);
+  atomic64_inc(&freed); atomic64_dec(&live);
+ }
+ kfree(e);
+ return 0;
+}
+static const struct file_operations ring_ops = {
+ .owner=THIS_MODULE, .read=ring_read, .write=ring_write, .release=release, .unlocked_ioctl=info,
+};
+static const struct file_operations linear_ops = {
+ .owner=THIS_MODULE, .read=linear_read, .write=linear_write, .release=release, .unlocked_ioctl=info,
+};
+static long create(struct file *file, unsigned int cmd, unsigned long arg)
+{
+ const struct file_operations *ops;
+ struct endpoint *r, *w;
+ struct common *c;
+ struct file *rf, *wf;
+ struct pair out;
+ void *allocation;
+ unsigned int view = !strcmp(current->comm, "px1-a") ? 1 : 2;
+ int error;
+ if (cmd != CREATE) return -ENOTTY;
+ r = kzalloc(sizeof(*r), GFP_KERNEL); w = kzalloc(sizeof(*w), GFP_KERNEL);
+ allocation = kzalloc(view == 1 ? sizeof(struct ring) : sizeof(struct linear), GFP_KERNEL);
+ if (!r || !w || !allocation) { kfree(r); kfree(w); kfree(allocation); return -ENOMEM; }
+ if (view == 1) {
+  struct ring *o = allocation; o->magic = 0x1122aabb; c = &o->c; ops = &ring_ops;
+ } else {
+  struct linear *o = allocation; o->magic = 0x3344aabb; c = &o->c; ops = &linear_ops;
+ }
+ c->view = view; mutex_init(&c->lock); init_waitqueue_head(&c->wait);
+ refcount_set(&c->endpoints, 2); atomic_set(&c->writers, 1); atomic_set(&c->waiters, 0);
+ r->c = w->c = c; r->allocation = w->allocation = allocation; w->writer = true;
+ rf = anon_inode_getfile("px1-pipe-reader", ops, r, O_RDONLY);
+ if (IS_ERR(rf)) { error=PTR_ERR(rf); kfree(r); kfree(w); kfree(allocation); return error; }
+ /* Count allocation before any endpoint release can free it. */
+ atomic64_inc(&created); atomic64_inc(&live);
+ wf = anon_inode_getfile("px1-pipe-writer", ops, w, O_WRONLY);
+ if (IS_ERR(wf)) {
+  error=PTR_ERR(wf); refcount_dec(&c->endpoints); kfree(w); fput(rf); return error;
+ }
+ out.reader = get_unused_fd_flags(O_CLOEXEC);
+ if (out.reader < 0) { error=out.reader; goto put_files; }
+ out.writer = get_unused_fd_flags(O_CLOEXEC);
+ if (out.writer < 0) { error=out.writer; put_unused_fd(out.reader); goto put_files; }
+ if (copy_to_user((void __user *)arg, &out, sizeof(out))) {
+  error=-EFAULT; put_unused_fd(out.reader); put_unused_fd(out.writer); goto put_files;
+ }
+ fd_install(out.reader, rf); fd_install(out.writer, wf);
+ return 0;
+put_files:
+ fput(wf); fput(rf); return error;
+}
+static const struct file_operations control_ops = { .owner=THIS_MODULE, .unlocked_ioctl=create };
+static struct miscdevice device = { .minor=MISC_DYNAMIC_MINOR, .name="px1sleepipe", .fops=&control_ops };
+static int __init start(void) { return misc_register(&device); }
+static void __exit finish(void)
+{
+ misc_deregister(&device);
+ pr_info("PX1_RESULT created=%lld freed=%lld live=%lld wrong_layout=%lld reads=%lld writes=%lld sleeping_reads=%lld\n",
+  atomic64_read(&created), atomic64_read(&freed), atomic64_read(&live), atomic64_read(&bad),
+  atomic64_read(&reads), atomic64_read(&writes), atomic64_read(&sleeps));
+}
+module_init(start);
+module_exit(finish);
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Native inherited sleeping pipe objects and last writer release");
