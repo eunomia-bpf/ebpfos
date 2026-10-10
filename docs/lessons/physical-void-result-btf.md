@@ -12,13 +12,15 @@ The combined retained-comparison/seven-argument discarded-result control admits 
 
 The source result description survived an optimization that legitimately removed the physical result. Source linking metadata and the actual emitted calling convention therefore described different contracts. Requiring an integer result from the latter created the rejection; merely having a recognizable source type did not make that description correct.
 
+The [pruned integer-result follow-up](../../experiments/v-verifier/PRUNED-INTEGER-RESULT-20261010.md) records the same producer/description mismatch with a partially retained record. LLVM's `DW_CC_nocall` prototype still returned the 80-bit `arg_track`, while `arg_join_imprecise` physically returned one `i64`. That stale result also blocked complete four-register argument recovery. Describing the live scalar before fragment recovery preserves the original logical signature and every executable instruction. Canonical stock KVM changes rc −22 to rc 0 at 39 processed instructions; 4,096 separately booted native/eBPF pairs match under the recorded valid frame-input domain. Pointer and float payloads, ordinary/unoptimized descriptions and the native target remain excluded; containing WK credit is pending. Its adjacent CSVs retain the source equality, binary section equality, failures, guest identities and compressed member audit.
+
 ## Options and trade-offs
 
 Keeping the stale result requires an undefined register and correctly fails stock checking. Synthesizing a zero return adds executable behavior and conceals the ABI mismatch. Preventing all dead-result elimination retains unnecessary work. Describing the actual void result while retaining the original signature as `ebpfos.source.value-abi` costs metadata handling and scope rebasing, with no changed call, return or runtime instructions. It preserves Linux semantics and source linking information, fits [Design P2–P4/P9](../design.md), and requires no verifier change. Performance and whole-image credit were not measured separately.
 
 ## Decision and rule location
 
-[`normalizeVoidResultABI`](../../tools/componentizer/component_link/value_debug.h) owns BPF-only physical-result normalization for definitions and declarations; [the ABI debug pass](../../tools/componentizer/abi_debug_pass.cpp) invokes it. [Design Compilation](../design.md) owns faithful source/physical contracts, and [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics and honest measured scope.
+[`normalizeVoidResultABI` and `normalizePrunedIntegerResultABI`](../../tools/componentizer/component_link/value_debug.h) own BPF-only physical-result normalization for definitions and declarations; [the ABI debug pass](../../tools/componentizer/abi_debug_pass.cpp) invokes them. The latter uses the optimizer's noncallable source-prototype marker and integer-only source eligibility, without reconstructing eliminated fields or granting pointer authority. [Design Compilation](../design.md) owns faithful source/physical contracts, and [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics and honest measured scope.
 
 ## Notice it early
 

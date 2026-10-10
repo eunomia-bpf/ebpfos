@@ -9,6 +9,56 @@
 #include "llvm/TargetParser/Triple.h"
 
 namespace component_link {
+// LLVM's dead-argument/result elimination marks the old source prototype
+// DW_CC_nocall. An integer-only record may then have only one live integer
+// result register, even though the retained logical record is larger. Describe
+// that actual register before recovering the remaining parameter fragments.
+// No source layout is reconstructed and no executable value is changed.
+inline bool normalizePrunedIntegerResultABI(llvm::Function &function) {
+  using namespace llvm;
+  Module &module = *function.getParent();
+  auto *scope = function.getSubprogram();
+  auto *integer = dyn_cast<IntegerType>(function.getReturnType());
+  if (!Triple(module.getTargetTriple()).isBPF() || !integer ||
+      integer->getBitWidth() > 64 || !scope || !scope->isOptimized() ||
+      !scope->getType() || scope->getType()->getCC() != dwarf::DW_CC_nocall)
+    return false;
+  auto original = scope->getType()->getTypeArray();
+  if (!original.size()) return false;
+  auto *source = dyn_cast_or_null<DIType>(original[0]);
+  SmallPtrSet<DIType *, 16> active;
+  if (!ebpfos::integerResultSource(source, active)) return false;
+  while (auto *alias = dyn_cast<DIDerivedType>(source)) source = alias->getBaseType();
+  auto *record = dyn_cast<DICompositeType>(source);
+  if (!record || (record->getTag() != dwarf::DW_TAG_structure_type &&
+      record->getTag() != dwarf::DW_TAG_class_type &&
+      record->getTag() != dwarf::DW_TAG_union_type)) return false;
+  if (!function.getMetadata("ebpfos.source.value-abi"))
+    function.setMetadata("ebpfos.source.value-abi",
+        MDNode::get(module.getContext(), {scope->getType()}));
+  DIBuilder debug(module, true);
+  SmallVector<Metadata *, 8> types(original.begin(), original.end());
+  unsigned bits = integer->getBitWidth();
+  types[0] = debug.createBasicType("__ebpfos_live_result_bits", bits == 1 ? 8 : bits,
+      bits == 1 ? dwarf::DW_ATE_boolean : dwarf::DW_ATE_unsigned);
+  auto *signature = DISubroutineType::get(module.getContext(), scope->getType()->getFlags(),
+      scope->getType()->getCC(), debug.getOrCreateTypeArray(types).get());
+  if (function.isDeclaration()) {
+    function.setSubprogram(DISubprogram::get(module.getContext(), scope->getScope(), scope->getName(),
+        scope->getLinkageName(), scope->getFile(), scope->getLine(), signature,
+        scope->getScopeLine(), scope->getContainingType(), scope->getVirtualIndex(),
+        scope->getThisAdjustment(), scope->getFlags(), scope->getSPFlags(), scope->getUnit(),
+        scope->getTemplateParams(), scope->getDeclaration(), nullptr, scope->getThrownTypes(),
+        scope->getAnnotations(), scope->getTargetFuncName()));
+  } else {
+    auto *revised = MDNode::replaceWithDistinct(scope->clone());
+    ebpfos::rebaseDebugSubprogram(function, revised);
+    revised->replaceType(signature);
+  }
+  debug.finalize();
+  errs() << "pruned_integer_result_abi " << function.getName() << '\n';
+  return true;
+}
 // Dead-result elimination may leave a void LLVM body with the original C
 // result in its debug signature. Describe the actual no-result ABI, retaining
 // the source signature for component linking. No return or call is changed.

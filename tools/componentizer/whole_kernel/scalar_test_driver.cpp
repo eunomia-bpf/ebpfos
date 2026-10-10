@@ -26,6 +26,8 @@ static cl::opt<std::string> Entry("entry", cl::Required);
 static cl::opt<bool> Native("native", cl::init(false));
 static cl::opt<bool> ExportOnly("export-only", cl::init(false));
 static cl::opt<bool> MemoryInput("memory-input", cl::init(false));
+static cl::list<std::string> ScalarArgumentMasks("scalar-argument-mask",
+    cl::desc("diagnostic input domain: zero-based scalar argument=unsigned mask"));
 
 struct MemoryRead { int64_t offset; IntegerType *type; Align alignment; };
 struct MemoryPointer { int64_t offset; unsigned target; };
@@ -283,6 +285,16 @@ int main(int argc, char **argv) {
   IRBuilder<> b(BasicBlock::Create(c, "entry", entry));
   auto *storage = ArrayType::get(b.getInt64Ty(), 6);
   SmallVector<Value *, 5> args;
+  DenseMap<unsigned, uint64_t> scalarMasks;
+  for (const std::string &description : ScalarArgumentMasks) {
+    auto [indexText, maskText] = StringRef(description).split('=');
+    unsigned index; uint64_t mask;
+    if (indexText.getAsInteger(10, index) || maskText.getAsInteger(0, mask) ||
+        index >= root->arg_size() || !root->getArg(index)->getType()->isIntegerTy() ||
+        !scalarMasks.try_emplace(index, mask).second) {
+      errs() << "invalid scalar argument mask: " << description << '\n'; return 1;
+    }
+  }
   AllocaInst *resultStorage = nullptr;
   if (resultBytes) {
     auto *type = sretBytes ? root->getArg(0)->getParamStructRetType() : root->getReturnType();
@@ -295,6 +307,9 @@ int main(int argc, char **argv) {
     unsigned inputIndex = arg.getArgNo() - (sretBytes ? 1 : 0);
     auto *slot = b.CreateConstInBoundsGEP2_32(storage, entry->getArg(0), 0, inputIndex);
     auto *word = b.CreateAlignedLoad(b.getInt64Ty(), slot, Align(8));
+    Value *scalar = word;
+    if (auto mask = scalarMasks.find(arg.getArgNo()); mask != scalarMasks.end())
+      scalar = b.CreateAnd(word, b.getInt64(mask->second));
     auto found=memory.find(arg.getArgNo());
     if (found!=memory.end()) {
       SmallVector<GlobalVariable *,4> buffers;SmallVector<Value *,4> roots;
@@ -326,7 +341,7 @@ int main(int argc, char **argv) {
     } else if (arg.getType()->isPointerTy())
       args.push_back(b.CreateSelect(b.CreateICmpEQ(b.CreateAnd(word,b.getInt64(1)),b.getInt64(0)),
           ConstantPointerNull::get(cast<PointerType>(arg.getType())),entry->getArg(0)));
-    else args.push_back(b.CreateZExtOrTrunc(word, arg.getType()));
+    else args.push_back(b.CreateZExtOrTrunc(scalar, arg.getType()));
   }
   auto *call = b.CreateCall(root, args); call->setCallingConv(root->getCallingConv());
   Value *result;

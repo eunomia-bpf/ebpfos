@@ -26,6 +26,7 @@ struct pointers { void *p; unsigned long long value; };
 struct floats { double x, y; };
 struct oversized { unsigned long long word[6]; };
 struct sret { unsigned long long word[3]; };
+unsigned long long pointer_scalar(void *p) { return 0; }
 __attribute__((noinline)) struct sret sret_result(unsigned long long x, unsigned long long y) {
   return (struct sret){{x,y,x^y}};
 }
@@ -45,9 +46,11 @@ for name in ('pointer_result', 'float_result', 'oversized_result'):
                '--entry', name, '--out', args.out / (name + '.bc')], expected=2)
 
 pairs = 0
-for name in ('integer_compact', 'integer_seed', 'sret_result', 'integer_observe'):
+for name in ('integer_compact', 'integer_seed', 'sret_result', 'integer_observe', 'integer_compact_masked'):
+    entry = 'integer_compact' if name == 'integer_compact_masked' else name
+    domain = ['--scalar-argument-mask=1=15', '--scalar-argument-mask=2=7'] if name.endswith('_masked') else []
     run(name, [args.driver, '--native', '--input', args.out / 'source.bc',
-               '--entry', name, '--out', args.out / (name + '.bc')])
+               '--entry', entry, *domain, '--out', args.out / (name + '.bc')])
     library = (args.out / (name + '.so')).resolve()
     run(name + '-build', ['clang-18', '-O2', '-fPIC', '-shared',
                          args.out / (name + '.bc'), '-o', library])
@@ -60,8 +63,10 @@ for name in ('integer_compact', 'integer_seed', 'sret_result', 'integer_observe'
             for flags in (0, 1, 7, 8, 31, 128, 255):
                 words = [value, frame, flags, 0xDEADBEEF, mask, 0]
                 expected = words.copy()
-                if name == 'integer_compact':
-                    expected[0:2] = [value, frame | (flags << 8)]
+                if entry == 'integer_compact':
+                    observed_frame = frame & 15 if domain else frame
+                    observed_flags = flags & 7 if domain else flags
+                    expected[0:2] = [value, observed_frame | (observed_flags << 8)]
                     expected[5] = 16
                 elif name == 'integer_seed':
                     expected[0:2] = [value, ((value << 13) | (value >> 51)) & mask]
@@ -73,9 +78,19 @@ for name in ('integer_compact', 'integer_seed', 'sret_result', 'integer_observe'
                 assert call(request) == 0
                 assert list(request) == expected, (name, words, list(request), expected)
                 pairs += 1
+for label, domain in [('unknown_argument', ['--scalar-argument-mask=999=15']),
+                      ('duplicate_argument', ['--scalar-argument-mask=0=15', '--scalar-argument-mask=0=7'])]:
+    run(label, [args.driver, '--native', '--input', args.out / 'source.bc',
+                '--entry', 'integer_seed', *domain, '--out', args.out / (label + '.bc')], expected=1)
+run('unused_pointer', [args.driver, '--native', '--input', args.out / 'source.bc',
+                       '--entry', 'pointer_scalar', '--out', args.out / 'unused-pointer.bc'])
+run('pointer_argument', [args.driver, '--native', '--input', args.out / 'source.bc',
+                        '--entry', 'pointer_scalar', '--scalar-argument-mask=0=15',
+                        '--out', args.out / 'pointer-argument.bc'], expected=1)
 (args.out / 'summary.json').write_text(json.dumps({
     'host_diagnostic_pairs': pairs, 'differences': 0,
     'rejected_result_kinds': ['pointer', 'floating', 'over_five_output_words'],
-    'controls': ['union_and_bitfield_payload_with_padding', 'two_integer_words', 'existing_sret_result', 'existing_scalar_result'],
+    'controls': ['union_and_bitfield_payload_with_padding', 'two_integer_words', 'existing_sret_result', 'existing_scalar_result', 'masked_scalar_domain'],
+    'rejected_mask_options': ['unknown_argument', 'duplicate_argument', 'pointer_argument'],
 }, indent=2) + '\n')
 print(f'{pairs} host diagnostic pairs; zero differences; three unsupported result kinds refused')

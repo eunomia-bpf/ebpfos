@@ -76,6 +76,8 @@ def main():
     parser.add_argument('--first-max', type=int, default=64)
     parser.add_argument('--input-seed-stride', type=int, default=1,
                         help='sample both scalar-input axes without enumerating their whole product')
+    parser.add_argument('--scalar-argument-mask', action='append', default=[],
+                        help='same diagnostic scalar argument=index mask domain in both arms (index=mask)')
     a = parser.parse_args()
     if not 0 < a.input_seed_stride < 1 << 64:
         parser.error('--input-seed-stride must fit a positive uint64')
@@ -86,6 +88,8 @@ def main():
         parser.error('provide either a WK unit or a generic C ABI control')
     if a.memory_input and not a.bpf_unit:
         parser.error('--memory-input requires an original source unit')
+    if a.scalar_argument_mask and not a.bpf_unit:
+        parser.error('--scalar-argument-mask requires an original source unit')
     if a.native_scalar_global_input and (not a.memory_input or not a.instruction_effects):
         parser.error('--native-scalar-global-input requires --memory-input and --instruction-effects')
     if a.percpu_scalar_storage and (not a.memory_input or not a.instruction_effects):
@@ -148,6 +152,7 @@ def main():
         source = a.build / 'bpf-source.bc'
         source.write_bytes(gzip.decompress(a.bpf_unit.read_bytes()))
         memory_options = ['--memory-input'] if a.memory_input else []
+        memory_options += ['--scalar-argument-mask=' + value for value in a.scalar_argument_mask]
         if a.writer_view:
             memory_options += ['--view-input',str(a.writer_view.resolve())]
         if a.observation_selector:
@@ -327,6 +332,7 @@ while true; do /bin/busybox sleep 60; done
     result = {'entry': a.entry, 'paired_cases': a.cases, 'differences': differences,
         'writer_address_input_mask': a.writer_address_input_mask,
         'scalar_input_limit': a.scalar_input_limit,
+        'scalar_argument_masks': a.scalar_argument_mask,
         'percpu_scalar_storage': a.percpu_scalar_storage,
         'observation_start': a.observation_start, 'observation_selector': a.observation_selector,
         'writer_view': str(a.writer_view) if a.writer_view else None, 'pinned_guest_cpu': a.pin_cpu,
