@@ -6,6 +6,14 @@
 
 namespace ebpfos {
 inline bool assemblyAddresslessState(llvm::StringRef opcode) {
+  // Scalar port I/O accesses the I/O address space and CPU registers, not
+  // addressable source storage. String I/O (INS/OUTS) also touches memory
+  // and deliberately does not qualify. Keep execution/ordering unchanged.
+  for(unsigned width:{8U,16U,32U}) {
+    auto bits=std::to_string(width);
+    if(opcode=="IN"+bits+"ri" || opcode=="IN"+bits+"rr" ||
+       opcode=="OUT"+bits+"ir" || opcode=="OUT"+bits+"rr")return true;
+  }
   return opcode=="CLI" || opcode=="STI" || opcode=="STAC" || opcode=="CLAC" ||
     opcode=="PAUSE" || opcode=="LFENCE" || opcode=="MFENCE" || opcode=="SFENCE" ||
     opcode=="CPUID" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="RDPMC" || opcode=="RDPKRUr" || opcode=="WRPKRUr";

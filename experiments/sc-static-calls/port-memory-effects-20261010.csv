@@ -1,0 +1,11 @@
+function,instruction,source_line,before_classified,after_classified,after_reads,after_writes,after_unknown_reads,after_unknown_writes,source_unchanged
+acpi_pm_read,6,24,0,1,0,0,0,0,1
+acpi_pm_read_verified,12,24,0,1,0,0,0,0,1
+acpi_pm_read_verified,20,24,0,1,0,0,0,0,1
+acpi_pm_read_verified,28,24,0,1,0,0,0,0,1
+native_calibrate_tsc,25,29,1,1,0,0,0,0,1
+native_calibrate_tsc,55,55,1,1,1,1,0,0,1
+native_calibrate_tsc,60,55,1,1,1,1,0,0,1
+native_calibrate_tsc,79,29,1,1,0,0,0,0,1
+native_calibrate_tsc,103,55,1,1,1,1,0,0,1
+native_calibrate_tsc,108,55,1,1,1,1,0,0,1

@@ -26,6 +26,33 @@ int main() {
     assert(value && !value->reads && !value->writes && !value->pointerRead &&
       !value->unknownReads && !value->unknownWrites && !value->requiresNoRedZone);
   }
+  for(StringRef text:{"inb %dx, %al","inw %dx, %ax","inl %dx, %eax",
+      "inb $$4, %al","inw $$4, %ax","inl $$4, %eax",
+      "outb %al, %dx","outw %ax, %dx","outl %eax, %dx",
+      "outb %al, $$4","outw %ax, $$4","outl %eax, $$4"}) {
+    auto value=effects(text);
+    assert(value && !value->reads && !value->writes && !value->pointerRead &&
+      !value->unknownReads && !value->unknownWrites && !value->requiresNoRedZone);
+  }
+  // An input changes the accumulator used by a later address; an output
+  // leaves ordinary data addresses intact. Neither erases adjacent accesses.
+  for(StringRef text:{"inb %dx, %al; movq %rbx, (%rax)",
+      "inw %dx, %ax; movq %rbx, (%rax)","inl %dx, %eax; movq (%rax), %rbx"}) {
+    auto value=effects(text);
+    assert(value && (value->unknownReads || value->unknownWrites) && value->accesses.empty());
+  }
+  auto portAndWrite=effects("outl %eax, %dx; movq %rax, (%rbx)");
+  assert(portAndWrite && portAndWrite->writes && !portAndWrite->unknownWrites &&
+    portAndWrite->accesses.size()==1 && portAndWrite->accesses[0].bank==3);
+  for(StringRef text:{"insb","insw","insl","outsb","outsw","outsl",
+      "rep insb","rep outsl"}) {
+    auto value=effects(text);
+    assert(!value || value->unknownReads || value->unknownWrites);
+  }
+  auto *portCall=builder.CreateCall(InlineAsm::get(signature,"inl %dx, %eax","~{memory}",true));
+  auto portMemory=portCall->getMemoryEffects();auto portAttributes=portCall->getAttributes();
+  assert(ebpfos::assemblyMemoryEffects(*portCall) && portCall->getMemoryEffects()==portMemory &&
+    portCall->getAttributes()==portAttributes && cast<InlineAsm>(portCall->getCalledOperand())->hasSideEffects());
   for(StringRef text:{"cpuid; movq %rax, (%rbx)","rdtscp; movq %rax, (%rcx)",
       "rdpmc; movq %rdx, (%rax)"}) {
     auto value=effects(text);
