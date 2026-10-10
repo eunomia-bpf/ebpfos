@@ -46,6 +46,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [An optional inlining budget rejected callees left unchanged](lessons/inlining-budget-rejected-unmodified-callees.md) — Producer retained over-budget bodies while consumers rejected their records; source-derived preparation mismatch, with no executed control.
 - [A REP word count did not establish a safe byte footprint](lessons/rep-word-count-versus-byte-footprint.md) — Local nonoverflowing word-to-byte proof preserves machine progress while leaving the real aggregate-return barrier unresolved.
 - [A native anonymous record projection lost its containing field](lessons/native-anonymous-record-projection.md) — A unique actual zero-offset storage graph recovers field dependencies without closing unresolved callback targets.
 - [A non-temporal store cannot become an ordinary store](lessons/non-temporal-store-lowering-preserves-ordering.md) — MOVNTI needs its actual write operation and source fence; passing family controls left the original Linux load unresolved.
