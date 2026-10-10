@@ -6,8 +6,8 @@ The [field query](sc-merge-dispatch-20261010.field-query.csv) retains closed/enc
 
 The [later commands](sc-merge-dispatch-20261010.commands.csv) select compatible, observer and mismatched controls plus a baseline build, but retain no return status for those invocations in this snapshot. Empty later build logs cannot supply a terminal passing comparison. Original diagnostic extracts remain in the index.
 
-Current assessment: active source/control work, with final outcomes not retained. Raw remains held for the SC producer's completed comparison. No automatic merged-dispatch correctness, source pointer authority, stock admission, execution or WK gain is inferred.
+Current assessment: active source/control work, with final outcomes not retained. The producer subsequently moved the expanded output to `results/sc-merge-dispatch-20261010.tar.gz`; this record retains the earlier failed-control snapshot, and the later archive awaits its own review. No automatic merged-dispatch correctness, source pointer authority, stock admission, execution or WK gain is inferred.
 
-Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+Storage, date and raw status are in the [index](INDEX.md). The expanded raw was archived by its owner; current availability is in the index. No compiler or guest was run in this data review.
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
