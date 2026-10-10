@@ -166,6 +166,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-29:** [A suite passed direct boot files as the nested-evidence count](../lessons/direct-files-passed-as-nested-evidence-count.md) — Caller repaired; failed original root retained and excluded from formal results.
 - **07-29:** [Selected-target traversal skipped completed symlink cleanup](../lessons/selected-target-skipped-symlink-stack-cleanup.md) — Historical lifetime branch repaired and bounded functional cases passed.
 - **07-29:** [Inherited pipe ends prevented a barrier from seeing child failure](../lessons/inherited-barrier-pipe-writers-hid-child-failure.md) — Historical controller repaired; paired start is not measured overlap.
+- **07-29:** [Cleanup success lacked the planned per-operation observations](../lessons/cleanup-summary-without-operation-records.md) — Historical raw cleanup gap repaired; formal 02 recorded both removals in each boot.
 - **07-30:** [Delaying verification did not repair asynchronous vCPU pinning](../lessons/vcpu-affinity-control.md) — Replacement pinning/read-back observed; original QMP server-close cause remains open historically.
 - **07-30:** [One read did not establish complete payload contents](../lessons/single-read-versus-complete-payload.md) — Both historical controllers repaired and bounded complete-byte source comparison passed.
 - **07-30:** [mdtest could report a rate after failed stat operations](../lessons/mdtest-warnings-counted-as-work.md) — Historical protocol repaired; initial guest attempts executed no mdtest phases.
@@ -186,6 +187,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-01:** [Portal thread membership changed across resource snapshots](../lessons/changing-thread-set-resource-delta.md) — Open historical accounting failure; closed preflight supplied no formal portal comparison.
 - **08-01:** [A variable-length directory record used the wrong header size](../lessons/variable-dirent-header-size.md) — Historical parser repaired in host smoke; no performance result for that repair.
 - **08-01:** [The first-after-update sample followed an earlier state probe](../lessons/first-after-acknowledgement-was-already-probed.md) — Historical observation order repaired; later paired run remained invalid for resources.
+- **08-01:** [Success/error normalization erased syscall return values](../lessons/success-class-erased-numeric-syscall-results.md) — Historical comparator repaired in fresh V2; V1 retains its narrower claim.
+- **08-01:** [Differential arms shared a supposedly independent fixture](../lessons/shared-fixtures-between-differential-arms.md) — Historical fixtures separated in fresh V2; no actual V1 cross-arm mutation was reported.
 - **08-02:** [A missing preload library did not identify the plugin doing translation](../lessons/dmtcp-internal-plugin-activation.md) — Fixed in the recorded scope.
 - **08-02:** [DMTCP private state could not use the host-shared result filesystem](../lessons/dmtcp-shared-result-mapping.md) — Fixed in the recorded scope.
 - **08-02:** [A remaining process-group member did not establish a live Spindle process](../lessons/process-group-zombie-completion.md) — Fixed in the recorded scope.

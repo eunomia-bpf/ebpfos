@@ -305,6 +305,8 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Measurement
 
+- [Differential arms shared a supposedly independent fixture](lessons/shared-fixtures-between-differential-arms.md) — Independent direct and selected executions can accidentally use the same physical test object.
+- [Success/error normalization erased syscall return values](lessons/success-class-erased-numeric-syscall-results.md) — Two successful system calls can return different byte counts or other meaningful numbers.
 - [The first-after-update sample followed an earlier state probe](lessons/first-after-acknowledgement-was-already-probed.md) — A sample labeled first after grant or revoke is not the first operation when an earlier correctness probe already accessed the updated view.
 - [Portal thread membership changed across resource snapshots](lessons/changing-thread-set-resource-delta.md) — Two per-thread snapshots cannot provide a complete resource delta when threads appear or disappear between them.
 - [Unrelated summary rows overwrote the selected operation rate](lessons/nonmatching-summary-row-overwrote-match.md) — A summary parser can find the requested benchmark row and then overwrite its value while parsing another row.
@@ -465,6 +467,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Infrastructure
 
+- [Cleanup success lacked the planned per-operation observations](lessons/cleanup-summary-without-operation-records.md) — A terminal success count can fold cleanup failures correctly while still omitting the raw operation results needed to review which resources were actually removed.
 - [A variable-length directory record used the wrong header size](lessons/variable-dirent-header-size.md) — A directory record with a trailing variable-length name must be parsed from the name field’s offset.
 - [MPI placement options contradicted each other](lessons/conflicting-mpi-placement-options.md) — Individually plausible launcher options can request incompatible placement policies and prevent the workload from starting.
 - [Inherited pipe ends prevented a barrier from seeing child failure](lessons/inherited-barrier-pipe-writers-hid-child-failure.md) — A parent waiting for a child’s ready byte can block after that child exits if another process retains an unused write end of the pipe.
