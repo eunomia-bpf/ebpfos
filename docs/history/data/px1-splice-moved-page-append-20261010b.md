@@ -1,36 +1,15 @@
-# px1-splice-moved-page-append-20261010b
+# Moved pipe buffers can append into a page shared with a tee alias
 
-Recorded 2026-10-10 from `results/px1-splice-moved-page-append-20261010b`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px1-splice-moved-page-append-20261010b/`. GCC/G++ 13.3.0 and GNU ld 2.42 build a native module/client; QEMU 8.2.2 runs four-vCPU/512-MiB KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC. There is no BPF compilation, stock admission or code replacement.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 splice moved page append 20261010b. The commands, tables and diagnostics below define the recoverable scope.
+Fresh ordinary pipes receive one/seven/full-page seed writes and one/seven-byte tails. Optional `tee` creates an alias before whole-buffer destination `splice` or destination `tee`. Both original descriptors close before a real destination append. Mutex-held snapshots observe each queue's own length, flags, page identity and references. The observer acquires no page reference and retains only an integer original address for comparison with live pages, never a saved-address dereference.
 
-Recorded command/input/tool observations:
+The [cases, snapshots, histories and timings](px1-splice-moved-page-append-20261010b.cases.csv) show whole moves retaining `CAN_MERGE`, while tee destinations clear it. Small moved buffers append in the original page even with a live alias and extra reference. Full-page moves and tee destinations allocate a separate tail page. The alias retains its original queued length and returns seed bytes alone while the destination returns seed plus tail. All designed histories and EOFs match. Shared backing does not merge independently stored lengths or imply exclusive-write permission.
 
-- `px1-splice-moved-page-append-20261010b/console.log.gz`: Booting from ROM...[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+The extract retains the producer's exact serial reassembly fragments and input/watchdog notices; raw stays unchanged. The [serial lesson](../../lessons/interleaved-serial-records.md) applies. The [failed module preparation](px1-splice-moved-page-append-20261010a.md) remains separate.
 
-Observed results (source statements, including failed attempts):
+Current assessment: the [producer analysis](../../../experiments/proto/splice-moved-page-append/analysis.md) and [merge-permission lesson](../../lessons/px1-moved-pipe-page-append.md) identify a concrete stored-flag and range obligation for migration. This sequential anonymous-pipe fixture proves no general page-write permission, file-backed behavior, concurrent replacement or RCU code reclamation. Timings include allocation, syscalls, instrumentation, clocks and scheduling; they supply no isolated flag cost, retirement bound or WK gain.
 
-- `px1-splice-moved-page-append-20261010b/summary.txt`: PX1_ROW index=0 method=0 seed_bytes=1 tail_bytes=1 alias=0 repeat=0 seed_q0_present=1 seed_q0_slots=1 seed_q0_bytes=1 seed_q0_offset0=0 seed_q0_len0=1 seed_q0_flags0=16 seed_q0_refs0=1 seed_q0_match0=1 seed_q0_offset1=0 seed_q0_len1=0 seed_q0_flags1=0 seed_q0_refs1=0 seed_q0_match1=0 seed_q0_same_page=0 seed_q1_present=1 seed_q1_slots=0 seed_q1_bytes=0 seed_q1_offset0=0 seed_q1_len0=0 seed_q1_flags0=0 seed_q1_refs0=0 seed_q1_match0=0 seed_q1_offset1=0 seed_q1_len1=0 seed_q1_flags1=0 seed_q1_refs1=0 seed_q1_match1=0 seed_q1_same_page=0 seed_q2_present=1 seed_q2_slots=0 seed_q2_bytes=0 seed_q2_offset0=0 seed_q2_len0=0 seed_q2_flags0=0
-- `px1-splice-moved-page-append-20261010b/summary.txt`: PX1_ROW index=1 method=0 seed_bytes=1 tail_bytes=1 alias=0 repeat=1 seed_q0_present=1 seed_q0_slots=1 seed_q0_bytes=1 seed_q0_offset0=0 seed_q0_len0=1 seed_q0_flags0=16 seed_q0_refs0=1 seed_q0_match0=1 seed_q0_offset1=0 seed_q0_len1=0 seed_q0_flags1=0 seed_q0_refs1=0 seed_q0_match1=0 seed_q0_same_page=0 seed_q1_present=1 seed_q1_slots=0 seed_q1_bytes=0 seed_q1_offset0=0 seed_q1_len0=0 seed_q1_flags0=0 seed_q1_refs0=0 seed_q1_match0=0 seed_q1_offset1=0 seed_q1_len1=0 seed_q1_flags1=0 seed_q1_refs1=0 seed_q1_match1=0 seed_q1_same_page=0 seed_q2_present=1 seed_q2_slots=0 seed_q2_bytes=0 seed_q2_offset0=0 seed_q2_len0=0 seed_q2_fla[
-- `px1-splice-moved-page-append-20261010b/summary.txt`: PX1_ROW index=2 method=0 seed_bytes=1 tail_bytes=1 alias=1 repeat=0 seed_q0_present=1 seed_q0_slots=1 seed_q0_bytes=1 seed_q0_offset0=0 seed_q0_len0=1 seed_q0_flags0=16 seed_q0_refs0=1 seed_q0_match0=1 seed_q0_offset1=0 seed_q0_len1=0 seed_q0_flags1=0 seed_q0_refs1=0 seed_q0_match1=0 seed_q0_same_page=0 seed_q1_present=1 seed_q1_slots=0 seed_q1_bytes=0 seed_q1_offset0=0 seed_q1_len0=0 seed_q1_flags0=0 seed_q1_refs0=0 seed_q1_match0=0 seed_q1_offset1=0 seed_q1_len1=0 seed_q1_flags1=0 seed_q1_refs1=0 seed_q1_match1=0 seed_q1_same_page=0 seed_q2_present=1 seed_q2_slots=0 seed_q2_bytes=0 seed_q2_offset0=0 seed_q2_len0=0 seed_q2_flags0=0
-- `px1-splice-moved-page-append-20261010b/summary.txt.gz`: PX1_CLIENT cases=48 merged=16 shared_merges=8 destination_bytes=65856 alias_bytes=32832 status=pass
-- `px1-splice-moved-page-append-20261010b/summary.txt.gz`: [    7.803058] PX1_RESULT cases=48 calls=864 status=pass
-- `px1-splice-moved-page-append-20261010b/summary.txt.gz`: PX1_EXIT=0
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 7 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px1-splice-moved-page-append-20261010b.001.csv](px1-splice-moved-page-append-20261010b.001.csv), [px1-splice-moved-page-append-20261010b.002.csv](px1-splice-moved-page-append-20261010b.002.csv), [px1-splice-moved-page-append-20261010b.003.csv](px1-splice-moved-page-append-20261010b.003.csv), [px1-splice-moved-page-append-20261010b.004.csv](px1-splice-moved-page-append-20261010b.004.csv), [px1-splice-moved-page-append-20261010b.005.csv](px1-splice-moved-page-append-20261010b.005.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
