@@ -18,6 +18,8 @@ query and KVM execution in `-02/`,
 `experiments/proto/bootstrap-precompiled/export.cpp`. Prototype scope remains
 in `AGENTS.md`.
 
+The same API error occurred on 2026-10-05: [f5ed34d4](https://github.com/eunomia-bpf/ebpfos/commit/f5ed34d4) repaired the diagnostic program-map query by constructing a fresh `bpf_prog_info` requesting only map IDs, rather than retaining JIT output lengths from the first query. Its committed `bridge-run.c` preserves the exact separate structs. The associated four-vCPU KVM suite exercised two diagnostic providers in 8,000 ordinary compiled calls with no ordinary fallback or load/bind failure; it claimed zero BusyBox gain. Raw: `results/s-generated-bridge-20261005.tar.gz`. This earlier recurrence concerns stale in/out fields regardless of which optional buffer the caller wants; the native bridge itself is retired today.
+
 ## Root cause
 
 The first info query left a translated-length request active without a translated output buffer.

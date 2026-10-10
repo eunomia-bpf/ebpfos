@@ -315,6 +315,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Repinning copied a retained library onto itself](lessons/same-library-copy.md) — SameFileError stopped orchestration before the intended measurement.
 - [Kernel wording triggered an agent-session risk flag](lessons/agent-session-wording.md) — The recorded tooling interruption required clearer compiler and OS descriptions.
 - [Reused output directories retained an obsolete optional report](lessons/stale-output-files.md) — Absent input left old candidate-opcodes.tsv looking current.
+- [Missing assertion command](lessons/missing-check-command.md) — A search execution error cannot stand for absence of a forbidden pattern.
 - [TSV output corrupted original assembly fields](lessons/report-field-quoting.md) — Tabs, newlines and quotes needed byte-preserving quoting.
 - [Archiving runners can break repository lookup](lessons/archive-relocation.md) — Relocation changed the meaning of fixed-depth repository lookup.
 - [Reset info buffer lengths before requesting only JIT bytes](lessons/jit-info-buffer-query.md) — The first info query left a translated-length request active without a translated output buffer.
