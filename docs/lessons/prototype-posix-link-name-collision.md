@@ -14,6 +14,10 @@ Later assignments and libbpf calls also failed because that identifier
 denoted the function. The module and small BPF source had compiled, but no
 controller or KVM guest ran in this attempt.
 
+Publication: [b13cfa9f](https://github.com/eunomia-bpf/ebpfos/commit/b13cfa9fb5d77c500418af70f7e2238b1026f668),
+which retains both host failures separately from the final executed context
+control and its adjacent 585-record CSV.
+
 Evidence: `results/px3-user-store-interrupt-context-20261010-02/build.log.gz`
 and its command list. The analyzed
 [README and combined CSV](../../experiments/proto/user-store-interrupt-context/README.md)
@@ -38,6 +42,12 @@ the error and change the setup. Inspecting host diagnostics before treating
 an incomplete run as a verifier rejection keeps admission/execution evidence
 accurate. This fix has no measured OS performance effect.
 
+The descriptive handle name preserves the fixture's Linux/libbpf calls and
+changes neither generated component bytes nor stock acceptance. It fits
+[Design Measurement/P2](../design.md): host orchestration must build before
+actual guest evidence can exist, and a setup repair is not a compiler or
+runtime improvement. [Recorded failed/passing scopes](../../experiments/proto/user-store-interrupt-context/README.md).
+
 ## Decision and rule location
 
 Only the prototype controller changes. [AGENTS.md](../../AGENTS.md) owns
@@ -47,3 +57,9 @@ honest failure and execution attribution; no new product or admission rule.
 
 Read the first declaration diagnostic and its cited header location. Keep
 host build errors separate from actual stock load verdicts and KVM cases.
+
+## Related lessons
+
+[C++ libbpf initialization](libbpf-options-cxx-initialization.md),
+[tracepoint suffixes](bare-tracepoint-name-suffix.md),
+[actual interrupt copy semantics](interrupt-context-versus-disabled-irqs-user-copy.md).
