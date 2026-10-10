@@ -6,6 +6,8 @@ An admitted BPF object may lack a usable execution method on the configured gues
 
 The 2026-10-05 [explicit-relocation archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md), raw `results/q-kop-explicit-reloc-20261005/`, records canonical/development comparison: syscall test-run returned `-524` with CONFIG_NET=n after admission. The [inline archive](../history/2026-10-10-p-inline-asm-rounds.md) and [U history](../history/2026-10-10-u-imports-rounds.md) retain later canonical load successes and alternate matching-L1 execution attempts without reclassifying the unsupported result.
 
+The [earlier I record, Step 2](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md) dates the same boundary to 2026-10-03: the canonical Clang image admitted its fixture but returned -524 on invocation. A separate existing GCC-built full-config image executed five nested diagnostic cases; its successful execution was explicitly a different-image fixture result and supplied no canonical composed gain. Raw: `results/i-indirect-20261003/fixture-kvm-status-live/guest.log` and `fixture-nested-kvm/guest.log`.
+
 The 2026-10-10 current-task control reproduced that exact failure after four
 instructions were admitted. Source inspection found the syscall test-run
 implementation in `net/bpf/test_run.c` and its CONFIG_NET=n `-ENOTSUPP` stub
@@ -15,6 +17,8 @@ configuration, four-vCPU KVM then executes all five priority cases, matching
 the separately run native IR oracle. Raw before/after verdicts and JIT bytes:
 `results/u-current-task-control-20261010.tar.gz`; retained
 `results/u-current-task-control-20261010/core-test-run/summary.json`.
+
+On 2026-09-19 [79ffd64e](https://github.com/eunomia-bpf/ebpfos/commit/79ffd64e) reported a CONFIG_NET-disabled compiler guest admitting every fixture and executing none, with CALL_ORACLE_LOAD_ONLY and a failing execution claim. [6b5d1fcd](https://github.com/eunomia-bpf/ebpfos/commit/6b5d1fcd) separately measured EPERM for component-marked test-run and required the real executor ABI. Its non-component twin returned 42 and distinguished no-op/wrong callees, but the commit explicitly kept that execution separate from the marked-provider load verdict. This earlier separation anticipates the October -524 case; different configured drivers are diagnostics, not interchangeable execution evidence.
 
 ## Root cause
 
