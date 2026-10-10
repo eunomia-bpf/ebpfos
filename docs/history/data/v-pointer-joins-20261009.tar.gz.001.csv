@@ -6114,3 +6114,6 @@ v-pointer-joins-20261009/baseline-source/tools/componentizer/whole_kernel/kopera
 v-pointer-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1889].function,bpf_obj_get_info_by_fd
 v-pointer-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1889].lowering_status,not_lowered
 v-pointer-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1890].function,bpf_obj_get_info_by_fd
+v-pointer-joins-20261009.tar.gz,0,retention,raw_availability,removed by another lane after published analysis and all companion extracts
+v-pointer-joins-20261009.tar.gz,0,retention,pre_deletion_published_commit,72534a4f
+v-pointer-joins-20261009.tar.gz,0,retention,published_retirement_commit,4d9fad4df

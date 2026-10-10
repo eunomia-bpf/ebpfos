@@ -33,6 +33,4 @@ current-image identity. Exact fixture-table comparison also matches
 
 ## Retention
 
-All four unnamed table-schema holds are resolved; the two explicit-header tables also retain source evidence. Raw remains until this analysis
-and every companion CSV are pushed. Earlier positional observations remain
-alongside the named recovery.
+All table-schema notes are resolved; earlier positional observations remain beside the named recovery. Another lane removed raw after the actual age cutoff and after this analysis and all then-linked CSVs were pushed (pre-deletion commit `72534a4f`, retirement `4d9fad4df`). M2 observed the published deletion and reconciled availability; it did not delete this archive. Historical raw paths identify the original run, with no rerun claimed.
