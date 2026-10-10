@@ -50,6 +50,8 @@ Matching a small canonical byte fixture is cheap and isolates recognition, but r
 
 [AGENTS.md honest identities/check hygiene](../../AGENTS.md) and [design Compilation/Measurement](../design.md) own emitted source attribution. The historical coordinate defect was repaired.
 
+The September 30 compiler-barrier list correction belongs to the successor packer deleted by the [October 1 removal](https://github.com/eunomia-bpf/ebpfos/commit/6c54c86127220040998dd9c4a6e83c1cac71313b). Its repaired static coordinates are inherited history, not current stock admission. The [September 30 bridge report](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1f484f5857d094eb166edfbf06f835a1fd/results/successor-gate-ab7bbbc2b-bridge-20260930/README.txt) explicitly ends before the intended KVM verifier run. Today [Design Compilation](../design.md) assigns final instruction and metadata positions to the C++ compiler; fixing an old index list does not authorize the retired arena projection or bytecode bridge.
+
 ## Notice it early
 
 Rederive each reported position from the finished artifact and name the index axis. Trace call targets after every insertion rather than applying an unexplained constant shift.
