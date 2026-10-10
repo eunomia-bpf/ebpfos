@@ -242,6 +242,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [New result fields broke formatting and literal-order consumers](lessons/generated-result-format.md) — A generated report can fail even after the tested operation succeeds if its format arguments or consumers’ literal field sequences are out of sync.
 - [Simultaneous source and target maps exhausted the guest](lessons/migration-peak-residency.md) — A replacement’s peak memory includes the live source, privately prepared targets and temporary conversion state.
 - [A two-digit writer label violated the workload’s fixed record format](lessons/fixed-width-workload-records.md) — A failing correctness oracle can originate in invalid new fixture data before the new mechanism is exercised.
 - [Image-wide roles were checked against a different request’s bound](lessons/resource-bound-scope.md) — A size limit applies to the object it protects.
@@ -304,6 +305,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Process
 
+- [Project prompts stopped already-authorized implementation](lessons/artificial-authorization-stops.md) — A prompt or skill can impose coordinator-only roles, repeated preflights or blanket dirty-tree stops after the operator has authorized useful work.
+- [Supervisor activity and retry timing did not track real work](lessons/automation-activity-and-retry.md) — A supervisor can launch competing work from stale process evidence or postpone an authorized continuation because its retry clock starts at the wrong event.
 - [Archiving a document removed a live orchestration input](lessons/cleanup-external-document-consumers.md) — Document cleanup can break a tool that still expects a canonical path.
 - [Regenerating a shared index removed concurrent lessons](lessons/shared-document-rewrite-lost-entries.md) — A stale scratch catalog erased another lane’s index entries despite retaining the lesson files.
 - [Pilots and documents displaced the whole-image compiler](lessons/whole-image-course-correction.md) — Local closures and extensive design work provided little whole-kernel progress.
