@@ -1,0 +1,31 @@
+#ifndef PROTO_BPF_LOOP_RUNTIME_STRIDE_SHARED_H
+#define PROTO_BPF_LOOP_RUNTIME_STRIDE_SHARED_H
+#define BASE_INPUTS 64
+#define INPUTS 256
+#define PATHS 8
+struct Input { unsigned long count, seed, selector; };
+struct Data { struct Input inputs[INPUTS]; unsigned long result, observed, records, stride_minus_one; };
+extern volatile struct Data data;
+#define MIX(i) (0x9e3779b97f4a7c15UL * ((i) + 1UL))
+#define TAG(i) (17UL * (i) + 3UL)
+#ifndef CALLERS
+#define CALLERS 8
+#endif
+#define CASE0(X) X(0)
+#if CALLERS >= 2
+#define CASE1(X) X(1)
+#else
+#define CASE1(X)
+#endif
+#if CALLERS >= 4
+#define CASE23(X) X(2) X(3)
+#else
+#define CASE23(X)
+#endif
+#if CALLERS >= 8
+#define CASE4567(X) X(4) X(5) X(6) X(7)
+#else
+#define CASE4567(X)
+#endif
+#define CALLER_CASES(X) CASE0(X) CASE1(X) CASE23(X) CASE4567(X)
+#endif

@@ -1,0 +1,3 @@
+entry,bytes,conditional_branches,direct_calls,pushes,pops,leaves
+runtime_guard_inline,295,10,8,5,4,1
+split_guard_inline,440,19,16,5,4,1
