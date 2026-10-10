@@ -1,34 +1,19 @@
-# p-mc-configured-20261008T233556Z.tar.gz
+# Historical configured-image MC and stock record
 
-Reviewed 2026-10-10 from `results/p-mc-configured-20261008T233556Z.tar.gz`; named run date 2026-10-08T23:35:56Z. No new execution.
+Raw: `results/p-mc-configured-20261008T233556Z.tar.gz`. [Earlier key selection](p-mc-configured-20261008T233556Z.tar.gz.key.csv) retains commands, identities, assembly failures and the previous technical report. [Named verdicts, debug names and outcome summary](INDEX.md) preserve the recovered observations. This reads saved evidence only; no compiler, verifier or KVM is launched.
 
-## Scope
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Historical MC configuration; no per-rule attribution | Saved snapshot: 14,464 compiled, 2,491 admitted and 2,335 closure-complete original bodies; no newly admitted delta inferred | Saved stock loads; no executed-entry or differential claim |
 
-Retained p mc configured 20261008T233556Z experiment output.
+## Current result and open problems
 
-No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+Complete original and auxiliary JSONL reads agree with their saved summary totals. They retain named compilation, admission, load, verifier and closure outcomes, with absence/null distinct from false. This snapshot is historical and does not replace today's [WK join](../../../experiments/m2-busybox-set/STATUS.md). Early-stock admission is a separate cohort. The original `sha256_blocks_phe` raw x86 assembly failure and constraints remain explicit; no repair is inferred.
 
-This is the original diagnostic/reporting output named by the archive. Its selected counts, tool observations and failures are retained in the CSV; no guest success or differential result is inferred from an exit status or verifier processing line.
+The declared inventory header is `id`, `function`, `callees`, `indirect`, `assembly`. Its complete streaming summary records no malformed widths. The headerless debug-name table includes its first record. The source producer prints LLVM name followed by source debug name, falling back to LLVM name; the actual archived WK caller saves that output. Supplemental pages retain the declared names and decoded source coordinates. Names supply no new callable binding.
 
-## Observations
-
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `p-mc-configured-20261008T233556Z/summary.json.gz` | `compiled` | 14464 |
-| `p-mc-configured-20261008T233556Z/summary.json.gz` | `admitted` | 2491 |
-| `p-mc-configured-20261008T233556Z/early-stock.json.gz` | `admitted` | 625 |
-| `p-mc-configured-20261008T233556Z/inline-mc.json` | `failure_forms\[0].asm` | .byte 0xf3,0x0f,0xa6,0xd0 |
-| `p-mc-configured-20261008T233556Z/inline-mc.json` | `failure_forms\[0].constraints` | ={ax},={cx},={si},{di},0,1,2,~{memory},~{dirflag},~{fpsr},~{flags} |
-| `p-mc-configured-20261008T233556Z/inline-mc.json` | `failure_forms\[0].first_function` | sha256_blocks_phe |
-
-
-[Key extract](p-mc-configured-20261008T233556Z.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 678 regular members; 17 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+The named verdict pages preserve original field names; `source` distinguishes original and auxiliary JSONL and `line` identifies the decoded input line. Outcome summaries retain distributions. Long dependency lists and object bytes are not copied into these pages. The prior reader size/cap and heading notes remain labelled historical in the earlier key selection; complete reads resolve those extraction holds. Repeated logs keep selected source coordinates and occurrence counts, rather than full ordering. Host diagnostics, artifact counts and process exits establish no additional guest success, boot/BusyBox or all-input proof.
 
 ## Retention
 
-Raw retained: 5 extraction limitations. p-mc-configured-20261008T233556Z/auxiliary-functions.jsonl.gz: decompressed text exceeds 2000000 bytes p-mc-configured-20261008T233556Z/function-debug-names.tsv.gz: unknown header; first row retained as data. p-mc-configured-20261008T233556Z/functions.tsv.gz: decompressed text exceeds 2000000 bytes Full limitation fields are in the CSV.
-
+Raw remains until this analysis and every companion CSV are pushed and indexed. No canonical IR/BTF/image was copied.
