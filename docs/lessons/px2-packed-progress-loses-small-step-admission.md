@@ -1,0 +1,50 @@
+# Packing private progress loses admission even at one visit
+
+Removing another private continuation read by carrying index with cursor can
+make verification much more expensive. A compact native interface does not
+establish a cheap BPF verification interface.
+
+The [packed-progress prototype](../../experiments/proto/bpf-private-continuation-packed-progress/README.md)
+pairs cursor-only and packed returns at step sizes 1/4/16/40. Both callers pass
+captured end and previous cursor and keep a 24-byte private continuation.
+The packed form also passes index, initially zero, then receives it in the
+high half of an eight-byte return with cursor in the low half. It removes the
+private volatile index read but retains state/result stores, final publication,
+early completion and direct static call ceilings 255/64/16/7. LLVM 18.1.3/BPF v3
+ran in one stock Linux 7.1.8 #10 KVM guest with unchanged budgets.
+
+Cursor-only controls admit at 68,460/62,246/112,768 processed instructions for
+sizes 1/4/16. Every packed form reaches the 1,000,001-instruction work limit;
+both forty-visit forms reject. No pair has a completed-work difference.
+All failures occur during contextual checking before independent global
+recurrence validation, with no memory rejection. First packing/unpacking
+excerpts preserve exact cursor/index values 1/255, 4/252, 16/240 and 40/216
+at the next step call. Useful values surviving those logged paths do not
+establish eventual admission or identify why exploration expands elsewhere.
+These excerpts are verifier paths, not execution traces.
+
+Both LLVM and BTF retain three versus four arguments and four- versus
+eight-byte results, with static step linkage. Packed BPF entries grow from
+34 to 41 slots and steps from 37 to 40 or 57 to 60. Frames remain 24 bytes for
+entries and 8/24 for steps; record dispatch bytes remain identical within
+pairs. Meanwhile packed native entries shrink 151→148 bytes and steps
+128→118 or 194→176. Packing, unpacking, an additional scalar argument and
+register allocation all change, so this is not one opcode's cost or an
+identified verifier pruning mechanism.
+
+All 32,768 native final comparisons match across counts 0–255, two recurrence
+cohorts, two target distributions and four walk patterns. The admitted cursor
+forms also match 12,288 BPF comparisons. Packed BPF forms never execute;
+no packed JIT size or timing is measured. The report and 14 adjacent CSVs cite
+compressed raw at `results/proto-bpf-private-continuation-packed-progress-20261010/`.
+
+Measure the entire progress representation and its emitted caller/callee code.
+Less native code, fewer private reads and exact values on selected verifier
+paths can coexist with lost admission. This synthetic final-state comparison
+does not justify removing a Linux volatile read or establish read/write history,
+faults, concurrency, lock/IRQ/RCU continuation safety, independent pointer
+authority, a compiler rule or WK gain. [Design Execution and Verification](../design.md)
+retain those obligations.
+
+Related: [carried cursor](px2-carried-cursor-reduces-work-with-larger-code.md),
+[scalar end](px2-scalar-end-restores-private-sixteen-visit-admission.md).

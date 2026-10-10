@@ -1,0 +1,9 @@
+entry,admitted,log_bytes,log_lines,memory_failures,work_limits
+cursor1,1,177,2,,0
+packed1,0,1836246,25729,,1
+cursor4,1,177,2,,0
+packed4,0,1495415,19575,,1
+cursor16,1,178,2,,0
+packed16,0,1238410,16222,,1
+cursor40,0,180860,2312,,1
+packed40,0,1229190,16125,,1

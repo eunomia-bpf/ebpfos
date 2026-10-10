@@ -1,0 +1,131 @@
+entry,line_number,text
+packed1,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+packed1,2,0: R1=ctx() R10=fp0
+packed1,3,; if (((unsigned long *)ctx)[1] != 39) return 0; @ entries.c:48
+packed1,4,0: (79) r1 = *(u64 *)(r1 +8)          ; R1=scalar()
+packed1,5,1: (55) if r1 != 0x27 goto pc+37      ; R1=39
+packed1,6,; unsigned end = (unsigned)data.records & 255; @ entries.c:49
+packed1,25710,58: (bc) w1 = w6                      ; frame1: R1=242 R6=242
+packed1,25711,"59: (0f) r9 += r1                     ; frame1: R1=242 R9=map_value(ks=4,vs=6448,imm=242)"
+packed1,25712,"60: (71) r2 = *(u8 *)(r9 +6144)       ; frame1: R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R9=map_value(ks=4,vs=6448,imm=242)"
+packed1,25713,"61: (54) w2 &= 1                      ; frame1: R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+packed1,25714,62: (b4) w1 = 1                       ; frame1: R1=1
+packed1,25715,63: (16) if w2 == 0x0 goto pc+1       ; frame1: R2=1
+packed1,25716,64: (b4) w1 = 255                     ; frame1: R1=255
+packed1,25717,; sum+=RECORD_NAME(&data.inputs[index & 255]); @ entries.c:32
+packed1,25718,65: (79) r2 = *(u64 *)(r10 -8)        ; frame1: R2=scalar(id=28067) R10=fp0 fp-8=scalar(id=28067)
+packed1,25719,66: (0f) r0 += r2                     ; frame1: R0=scalar() R2=scalar(id=28067)
+packed1,25720,; index=(index+((data.commands[cursor]&1)?-1U:1U))&255; @ entries.c:33
+packed1,25721,67: (0c) w1 += w8                     ; frame1: R1=313 R8=58
+packed1,25722,; ++cursor; @ entries.c:34
+packed1,25723,68: (04) w6 += 1                      ; frame1: R6=243
+packed1,25724,; index=(index+((data.commands[cursor]&1)?-1U:1U))&255; @ entries.c:33
+packed1,25725,69: (54) w1 &= 255                    ; frame1: R1=57
+packed1,25726,; state->cursor=cursor;state->index=index;state->sum=sum; @ entries.c:36
+packed1,25727,70: (63) *(u32 *)(r7 +8) = r6
+packed1,25728,BPF program is too large. Processed 1000001 insn
+packed1,25729,processed 1000001 insns (limit 1000000) max_states_per_insn 42 total_states 26937 peak_states 576 mark_read 0
+packed4,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+packed4,2,0: R1=ctx() R10=fp0
+packed4,3,; if (((unsigned long *)ctx)[1] != 39) return 0; @ entries.c:48
+packed4,4,0: (79) r1 = *(u64 *)(r1 +8)          ; R1=scalar()
+packed4,5,1: (55) if r1 != 0x27 goto pc+37      ; R1=39
+packed4,6,; unsigned end = (unsigned)data.records & 255; @ entries.c:49
+packed4,19556,115: (15) if r3 == 0x2 goto pc+9 125: frame2: R1=scalar() R2=scalar() R3=2 R4=253 R5=scalar(id=46772) R10=fp0
+packed4,19557,; switch(selected) { CALLER_CASES(ONE) default:return 0; } @ entries.c:12
+packed4,19558,125: (85) call pc+447
+packed4,19559,Func#9 ('inline_rec2') is global and assumed valid.
+packed4,19560,126: frame2: R0=scalar()
+packed4,19561,126: (05) goto pc+1
+packed4,19562,; } @ entries.c:14
+packed4,19563,128: (95) exit
+packed4,19564,returning from callee:
+packed4,19565, frame2: R0=scalar() R10=fp0
+packed4,19566,to caller at 80:
+packed4,19567," frame1: R0=scalar() R6=49 R7=1 R8=scalar() R9=252 R10=fp0 fp-8=map_value(ks=4,vs=6448,imm=6396) fp-16=scalar(id=1,smin=umin=smin32=umin32=254,smax=umax=smax32=umax32=255,var_off=(0xfe; 0x1)) fp-24=fp[0]-24"
+packed4,19568,; sum+=RECORD_NAME(&data.inputs[index & 255]); @ entries.c:32
+packed4,19569,80: (bf) r5 = r0                      ; frame1: R0=scalar(id=46831) R5=scalar(id=46831)
+packed4,19570,; index=(index+((data.commands[cursor]&1)?-1U:1U))&255; @ entries.c:33
+packed4,19571,"81: (79) r2 = *(u64 *)(r10 -8)        ; frame1: R2=map_value(ks=4,vs=6448,imm=6396) R10=fp0 fp-8=map_value(ks=4,vs=6448,imm=6396)"
+packed4,19572,"82: (0f) r2 += r7                     ; frame1: R2=map_value(ks=4,vs=6448,imm=6397) R7=1"
+packed4,19573,83: (71) r2 = *(u8 *)(r2 +0)
+packed4,19574,BPF program is too large. Processed 1000001 insn
+packed4,19575,processed 1000001 insns (limit 1000000) max_states_per_insn 42 total_states 28662 peak_states 589 mark_read 0
+packed16,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+packed16,2,0: R1=ctx() R10=fp0
+packed16,3,; if (((unsigned long *)ctx)[1] != 39) return 0; @ entries.c:48
+packed16,4,0: (79) r1 = *(u64 *)(r1 +8)          ; R1=scalar()
+packed16,5,1: (55) if r1 != 0x27 goto pc+37      ; R1=39
+packed16,6,; unsigned end = (unsigned)data.records & 255; @ entries.c:49
+packed16,16203,"111: (65) if r3 s> 0x5 goto pc+6      ; frame2: R3=scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=5,var_off=(0x4; 0x1))"
+packed16,16204,112: (15) if r3 == 0x4 goto pc+10     ; frame2: R3=5
+packed16,16205,; switch(selected) { CALLER_CASES(ONE) default:return 0; } @ entries.c:12
+packed16,16206,113: (85) call pc+89
+packed16,16207,Func#4 ('inline_rec5') is global and assumed valid.
+packed16,16208,114: frame2: R0=scalar()
+packed16,16209,114: (05) goto pc+13
+packed16,16210,; } @ entries.c:14
+packed16,16211,128: (95) exit
+packed16,16212,returning from callee:
+packed16,16213, frame2: R0=scalar() R10=fp0
+packed16,16214,to caller at 80:
+packed16,16215," frame1: R0=scalar() R6=47 R7=3 R8=scalar(id=51891) R9=240 R10=fp0 fp-8=map_value(ks=4,vs=6448,imm=6384) fp-16=scalar(id=1,smin=umin=smin32=umin32=244,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf)) fp-24=fp[0]-24"
+packed16,16216,; sum+=RECORD_NAME(&data.inputs[index & 255]); @ entries.c:32
+packed16,16217,80: (bf) r5 = r0                      ; frame1: R0=scalar(id=52235) R5=scalar(id=52235)
+packed16,16218,; index=(index+((data.commands[cursor]&1)?-1U:1U))&255; @ entries.c:33
+packed16,16219,"81: (79) r2 = *(u64 *)(r10 -8)        ; frame1: R2=map_value(ks=4,vs=6448,imm=6384) R10=fp0 fp-8=map_value(ks=4,vs=6448,imm=6384)"
+packed16,16220,82: (0f) r2 += r7
+packed16,16221,BPF program is too large. Processed 1000001 insn
+packed16,16222,processed 1000001 insns (limit 1000000) max_states_per_insn 47 total_states 31492 peak_states 524 mark_read 0
+cursor40,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+cursor40,2,0: R1=ctx() R10=fp0
+cursor40,3,; if (((unsigned long *)ctx)[1] != 39) return 0; @ entries.c:48
+cursor40,4,0: (79) r1 = *(u64 *)(r1 +8)          ; R1=scalar()
+cursor40,5,1: (55) if r1 != 0x27 goto pc+30      ; R1=39
+cursor40,6,; unsigned end = (unsigned)data.records & 255; @ entries.c:49
+cursor40,2293,to caller at 73:
+cursor40,2294," frame1: R0=scalar() R6=11 R7=37 R8=scalar(id=32579) R9=0 R10=fp0 fp-8=map_value(ks=4,vs=6448,imm=6144) fp-16=scalar(id=1,smin=umin=smin32=umin32=38,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-24=fp[0]-24"
+cursor40,2295,; index=(index+((data.commands[cursor]&1)?-1U:1U))&255; @ entries.c:33
+cursor40,2296,"73: (79) r1 = *(u64 *)(r10 -8)        ; frame1: R1=map_value(ks=4,vs=6448,imm=6144) R10=fp0 fp-8=map_value(ks=4,vs=6448,imm=6144)"
+cursor40,2297,"74: (0f) r1 += r7                     ; frame1: R1=map_value(ks=4,vs=6448,imm=6181) R7=37"
+cursor40,2298,"75: (71) r2 = *(u8 *)(r1 +0)          ; frame1: R1=map_value(ks=4,vs=6448,imm=6181) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+cursor40,2299,"76: (54) w2 &= 1                      ; frame1: R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+cursor40,2300,77: (b4) w5 = 1                       ; frame1: R5=1
+cursor40,2301,78: (16) if w2 == 0x0 goto pc-27      ; frame1: R2=1
+cursor40,2302,79: (b4) w5 = 255                     ; frame1: R5=255
+cursor40,2303,80: (05) goto pc-29
+cursor40,2304,; sum+=RECORD_NAME(&data.inputs[index & 255]); @ entries.c:32
+cursor40,2305,52: (0f) r0 += r8                     ; frame1: R0=scalar() R8=scalar(id=32579)
+cursor40,2306,; index=(index+((data.commands[cursor]&1)?-1U:1U))&255; @ entries.c:33
+cursor40,2307,53: (0c) w5 += w6                     ; frame1: R5=266 R6=11
+cursor40,2308,; for(unsigned remaining=QUANTUM; remaining && cursor<end; --remaining) { @ entries.c:31
+cursor40,2309,54: (bf) r2 = r7                      ; frame1: R2=37 R7=37
+cursor40,2310,55: (07) r2 += 1
+cursor40,2311,BPF program is too large. Processed 1000001 insn
+cursor40,2312,processed 1000001 insns (limit 1000000) max_states_per_insn 54 total_states 32390 peak_states 494 mark_read 0
+packed40,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+packed40,2,0: R1=ctx() R10=fp0
+packed40,3,; if (((unsigned long *)ctx)[1] != 39) return 0; @ entries.c:48
+packed40,4,0: (79) r1 = *(u64 *)(r1 +8)          ; R1=scalar()
+packed40,5,1: (55) if r1 != 0x27 goto pc+37      ; R1=39
+packed40,6,; unsigned end = (unsigned)data.records & 255; @ entries.c:49
+packed40,16106,85: (b4) w0 = 1                       ; frame1: R0=1
+packed40,16107,86: (16) if w2 == 0x0 goto pc-28      ; frame1: R2=1
+packed40,16108,87: (b4) w0 = 255                     ; frame1: R0=255
+packed40,16109,88: (05) goto pc-30
+packed40,16110,; sum+=RECORD_NAME(&data.inputs[index & 255]); @ entries.c:32
+packed40,16111,59: (0f) r5 += r8                     ; frame1: R5=scalar() R8=scalar(id=52088)
+packed40,16112,; index=(index+((data.commands[cursor]&1)?-1U:1U))&255; @ entries.c:33
+packed40,16113,60: (0c) w0 += w6                     ; frame1: R0=278 R6=23
+packed40,16114,; for(unsigned remaining=QUANTUM; remaining && cursor<end; --remaining) { @ entries.c:31
+packed40,16115,61: (bf) r2 = r7                      ; frame1: R2=9 R7=9
+packed40,16116,62: (07) r2 += 1                      ; frame1: R2=10
+packed40,16117,; index=(index+((data.commands[cursor]&1)?-1U:1U))&255; @ entries.c:33
+packed40,16118,63: (54) w0 &= 255                    ; frame1: R0=22
+packed40,16119,; for(unsigned remaining=QUANTUM; remaining && cursor<end; --remaining) { @ entries.c:31
+packed40,16120,64: (16) if w7 == 0x27 goto pc+24     ; frame1: R7=9
+packed40,16121,65: (bf) r4 = r2                      ; frame1: R2=10 R4=10
+packed40,16122,66: (0f) r4 += r9                     ; frame1: R4=250 R9=240
+packed40,16123,67: (bf) r7 = r2
+packed40,16124,BPF program is too large. Processed 1000001 insn
+packed40,16125,processed 1000001 insns (limit 1000000) max_states_per_insn 45 total_states 30661 peak_states 535 mark_read 0
