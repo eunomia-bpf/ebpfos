@@ -2,28 +2,12 @@
 
 Reviewed 2026-10-10 from `results/p-source-local-align-atomic-kvm-20261009-execution.log`; named run date 2026-10-09. No new execution.
 
-## Scope
+## Scope and result
 
-Retained p source local align atomic kvm 20261009 execution.log experiment output.
+The standalone execution log is empty. Reading the entire file resolves the earlier extraction limitation, “No result observations recovered”: there is no text to recover. No command, compiler/image identity, exit status, guest output, admission verdict or differential result is established by this file. Its name does not establish that a KVM control ran.
 
-No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
-
-This is the original diagnostic/reporting output named by the archive. Its selected counts, tool observations and failures are retained in the CSV; no guest success or differential result is inferred from an exit status or verifier processing line.
-
-## Observations
-
-| Raw member | Recorded field | Value |
-|---|---|---|
-| Selected raw text | Execution/admission result | Not established |
-
-
-[Key extract](p-source-local-align-atomic-kvm-20261009-execution.log.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 1 regular members; 1 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+[Key extract](p-source-local-align-atomic-kvm-20261009-execution.log.key.csv) records the empty content, physical file size and unresolved execution result. This observation applies only to this standalone log; it neither substitutes for nor contradicts separately recorded experiment evidence. Images, IR/BTF and objects were not copied.
 
 ## Retention
 
-Raw retained: 1 extraction limitations. No result observations recovered. Full limitation fields are in the CSV.
-
+The analysis and extract are ready for publication. The empty raw log will be removed only after both are pushed. Its original path remains above as a historical identifier.
