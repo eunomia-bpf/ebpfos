@@ -10211,3 +10211,5 @@ p-cmp-kop-20261009/baseline-mc.json,0,json,opcodes[76].function_names[213],ptrac
 p-cmp-kop-20261009/baseline-mc.json,0,json,opcodes[76].function_names[214],put_itimerspec64
 p-cmp-kop-20261009/baseline-mc.json,0,json,opcodes[76].function_names[215],put_old_itimerspec32
 p-cmp-kop-20261009/baseline-mc.json,0,json,opcodes[76].function_names[216],put_old_timespec32
+p-cmp-kop-20261009.tar.gz,0,retention,freed_allocated_bytes,2834432
+p-cmp-kop-20261009.tar.gz,0,retention,deleted_after_pushed_commit,cf35c5c31930be7d56e6f7e9f4edc249bf77c1ca
