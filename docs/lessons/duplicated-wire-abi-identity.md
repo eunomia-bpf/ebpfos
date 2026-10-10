@@ -6,6 +6,8 @@ Package generation and the kernel can use the same named contract while embeddin
 
 The 2026-08-21 [adapter-seal result](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-adapter-seal-result.md) records an EKEYREJECTED bootstrap: admission.c retained the old native contract digest after its public constant changed. Kernel `083ea5e` and parent [9243557a](https://github.com/eunomia-bpf/ebpfos/commit/9243557a) repaired parity. Raw `results/split-adapter-seal-preflight-20260821a/` and subsequent preflights preserve the failed path. This is evidence of a duplicated definition, not justification for restoring the retired signature machinery.
 
+The same day, [53a2ce98](https://github.com/eunomia-bpf/ebpfos/commit/53a2ce98) changed the KOperation test’s copied ioctl magic from 0xeb to the actual eBPFOS value 0xe7. This inspected one-line correction establishes a mismatched consumer constant, not a claimed ioctl collision or a new KVM result. The 2026-06-13 [attach/artifact review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-13-phase1-validation-and-artifact-gates-implementation.md) had already identified the absence of a shared UAPI layout/header check; it checked real field offsets as well as size.
+
 ## Root cause
 
 The same contract bytes were maintained independently in the kernel implementation and wire definition; the report identifies the stale copy.

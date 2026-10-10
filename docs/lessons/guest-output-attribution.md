@@ -30,6 +30,8 @@ An independent 2026-10-03 shutdown defect in [10930374](https://github.com/eunom
 
 The 2026-08-17 [signed recovery review](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/signed-file-recovery-20260817/result-review.md) preserves a guest that completed assertions while stack-depth printk split the retirement marker. [9337b5fa](https://github.com/eunomia-bpf/ebpfos/commit/9337b5fa) moved that marker after cleanup; the next signed/control runs retained intact evidence. On 09-20 [f828df20](https://github.com/eunomia-bpf/ebpfos/commit/f828df20) also records reboot splitting compiler_exit=0 during console drain. These were evidence-transport failures, not provider rejection or proof that a successful guest had failed semantically.
 
+The 2026-06-13 [artifact-gate report](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-13-phase1-validation-and-artifact-gates-implementation.md) records another false verdict: a dmesg scan counted the command-line text panic=30 oops=panic as a crash. Matching actual diagnostic lines after the timestamp fixed it. Raw `results/phase1/20260613T161016Z-0effa4f9/`. Diagnostic words in configuration are not observations that the failure occurred.
+
 ## Root cause
 
 The transport lost or interleaved evidence after or during a real load. Inference: failure to observe a complete record was confused with a semantic verdict.
