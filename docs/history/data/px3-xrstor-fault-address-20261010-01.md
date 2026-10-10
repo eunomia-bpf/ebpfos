@@ -1,39 +1,13 @@
-# px3-xrstor-fault-address-20261010-01
+# XRSTOR fault addresses retain endpoint and stale exception state
 
-Recorded 2026-10-10 from `results/px3-xrstor-fault-address-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xrstor-fault-address-20261010-01/`. Native GCC 13.3/GNU ld 2.42 builds a probe using frozen kernel source/headers; four-vCPU/512-MiB QEMU 8.2.2 KVM boots existing Linux 7.1.8-b809cfaaf37b-dirty #63 on AMD EPYC 7R12. [Commands](px3-xrstor-fault-address-20261010-01.commands.csv) and [audit](px3-xrstor-fault-address-20261010-01.audit.csv) retain setup and terminal success. The CPU-1 worker owns FPU state, snapshots original XSAVE state and prepares changed header/YMM0/MXCSR images. Seven mapped prefixes, three header variants and SSE/AVX/both selections vary actual inputs.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 xrstor fault address 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+[Cases](px3-xrstor-fault-address-20261010-01.cases.csv) preserve CR2 before/after, trap marker/vector, source address, guard delta, measured YMM0/MXCSR effects, explicit original restoration, full source-memory/context/flag checks and window intervals. The attempt, recovery, CR2 read, post-attempt state read and valid-original restore occur in one IRQ-disabled assembly window before C resumes. `EX_TYPE_FAULT` recovers vector 14 in RAX; exception error codes/access order are untraced. Only measured YMM0/MXCSR restoration is checked, not every FPU register.
 
-Recorded command/input/tool observations:
+[Audit groups](px3-xrstor-fault-address-20261010-01.audit-groups.csv) retain unmapped-source faults at offset zero, missing-header faults at offset 512 and shortened AVX selections reporting offset 831 rather than the first unmapped byte. Marking selected AVX state absent does not remove those faults. Complete mapped areas and shortened SSE-only inputs succeed. Successful attempts retain incoming CR2, often left by an earlier guard fault: CR2 alone cannot classify the current outcome. The probe does not restore CR2. Faulting measured YMM0/MXCSR remain unchanged here; this finite observation is not general fault atomicity or a memory-access trace.
 
-- `px3-xrstor-fault-address-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-xrstor-fault-address-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Current assessment: the [producer analysis](../../../experiments/proto/xrstor-fault-address/analysis.md) and [fault-address lesson](../../lessons/xrstor-fault-address-is-not-first-unmapped-byte.md) retain actual exception address/status rather than calculating the guard boundary. Context and checked restoration pass with no reported warnings. Instrumented window times include recovery, snapshots and restoration; no isolated instruction cost, BPF admission, IRQ FPU permission, JIT, compiled handoff or WK gain follows.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-- `px3-xrstor-fault-address-20261010-01/audit-summary.json.gz`: totals.failures=0
-- `px3-xrstor-fault-address-20261010-01/probe-disassembly.log.gz`: d2a: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-xrstor-fault-address-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-xrstor-fault-address-20261010-01/orchestrator.log.gz`: Table report recorded in the linked CSV.
-- `px3-xrstor-fault-address-20261010-01/audit-summary.json.gz`: totals.cases=504
-- `px3-xrstor-fault-address-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.679161] busybox (67) used greatest stack depth: 13848 bytes left
-- `px3-xrstor-fault-address-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.858558] PX3_RESTORE_FAULT_RESULT cases=504 pf_cases=288 successes=216 failures=0
-- `px3-xrstor-fault-address-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.858907] busybox (74) used greatest stack depth: 13800 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 17 regular files and read 12 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xrstor-fault-address-20261010-01.001.csv](px3-xrstor-fault-address-20261010-01.001.csv), [px3-xrstor-fault-address-20261010-01.002.csv](px3-xrstor-fault-address-20261010-01.002.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
