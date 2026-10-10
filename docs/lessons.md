@@ -250,6 +250,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [The upstream reference solution failed its own workload tests](lessons/reference-solution-versus-tested-outcome.md) — A supplied reference solution is an input to a correctness experiment, not evidence that the experiment passed.
+- [A live network dependency changed or prevented the oracle](lessons/live-network-workload-oracle.md) — A workload whose setup or correctness assertion depends on live external services can fail independently of the candidate implementation, making the result unstable across hosts and dates.
 - [A published evaluation script contained a test-patch placeholder](lessons/trajectory-placeholder-test-patch.md) — Generated evaluation text can look complete while omitting the concrete test patch its correctness oracle needs.
 - [A zero container exit concealed a failed evaluator result](lessons/evaluator-failure-not-propagated-to-process-exit.md) — A wrapper or evaluation script can exit zero while its embedded test-result marker reports failure.
 - [The runner umask changed the modes expected by the syscall oracle](lessons/umask-versus-fixed-permission-oracle.md) — A permission test that assumes fixed mode bits can fail on correct file creation when the runner’s umask removes those bits.
@@ -447,6 +449,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Process
 
+- [An unsuccessful search was mistaken for unavailable code](lessons/search-absence-versus-artifact-absence.md) — Failing to locate an implementation is weaker evidence than checking the implementation repository.
 - [The parent branch name was not the kernel submodule's ref](lessons/submodule-upstream-ref.md) — Publishing the pinned kernel required its existing upstream rather than the parent's branch name.
 - [Existing component interfaces were mistaken for the research gap](lessons/novelty-from-interface-or-execution-format.md) — A typed component interface or a change of execution format does not establish a new live operating-system replacement result.
 - [Project prompts stopped already-authorized implementation](lessons/artificial-authorization-stops.md) — A prompt or skill can impose coordinator-only roles, repeated preflights or blanket dirty-tree stops after the operator has authorized useful work.
