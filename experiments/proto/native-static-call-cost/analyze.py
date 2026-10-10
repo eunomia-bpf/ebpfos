@@ -11,6 +11,7 @@ raw = (out/'summary.txt').read_text()
 rows = [(int(r), int(m), int(t)/int(n)) for r, m, n, t in re.findall(
     r'repeat=(\d+) mode=(\d+) calls=(\d+) tsc_ticks=(\d+)', raw)]
 def stats(values):
+    values = list(values)
     return {'min': min(values), 'median': statistics.median(values), 'max': max(values)}
 by = {m: [x for r, mm, x in rows if mm == m] for m in range(3)}
 if any(len(values) != 50 for values in by.values()):
