@@ -6,6 +6,8 @@ Restoring pre-switch bytes after an aborted update can undo completed calls or d
 
 The 2026-10-07 [M2 model history](../history/m2-closure-measurement-rounds.md), raw `results/m2-switching-preservation-20261007.tar.gz`, records counterexamples for stale arrival rollback, queue snapshot overwrite and stale progress. [Migration-values](../idioms/migration-values.md) distinguishes retained current fields from removed-field defaults. [Switching obligations](../idioms/component-switching.md) requires rollback from post-drain state, serialized arrivals and no duplicate effects. These are conditional diagnostics; no full compiled switch is claimed.
 
+The 2026-10-10 native KVM [rearming rollback report](../../experiments/proto/rearming-work-rollback/README.md), committed in [a0c636c5](https://github.com/eunomia-bpf/ebpfos/commit/a0c636c5), supplies a further negative control: restoring an early snapshot and resuming duplicated one effect although the final counter was 64. A separate effect record caught the duplicate in `results/px1-rearming-rollback-20261010a/console.log.gz`. This is bounded native evidence, not external I/O recovery or compiled switching proof; this lane did not rerun it.
+
 ## Root cause
 
 Inference: update transaction state was confused with ordinary ongoing kernel state. A saved checkpoint is not authoritative after real work has completed.

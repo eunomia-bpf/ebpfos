@@ -115,6 +115,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Placed JIT instructions also needed matching fault fixups](lessons/jit-fault-fixup-placement.md) — Resolving text operands alone omitted the exception metadata required at the final address.
 - [An invalidation reply did not establish pathname withdrawal](lessons/fuse-invalidation-visible-state.md) — Targeted FUSE notification errors coexisted with a still-visible stale cached entry.
 - [A workqueue flush did not finish a self-rearming chain](lessons/px1-work-flush-generations.md) — A later work generation survived the flush that drained the preceding generation.
+- [Rollback preserved state but lost a suppressed work invocation](lessons/px1-rollback-pending-work.md) — Enabling the drained old item did not recreate its rejected tail enqueue.
 
 ## Measurement
 
