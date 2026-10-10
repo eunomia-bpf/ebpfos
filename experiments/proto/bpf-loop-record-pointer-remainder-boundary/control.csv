@@ -1,0 +1,7 @@
+entry,prior_entry,prior_raw,current_admitted,prior_admitted,current_text_bytes,prior_text_bytes,equal_entry_relocations,differing_byte_offsets,prior_processed,current_processed
+o33_guard_inline,o40_guard_inline,results/proto-bpf-loop-four-static-dispatch-20261010,1,1,984,984,1,76;84,7018,6283
+n33_guard_inline,n40_guard_inline,results/proto-bpf-loop-record-nonnull-work-20261010,1,0,1200,1200,1,76;84,1000001,576971
+o34_guard_inline,o40_guard_inline,results/proto-bpf-loop-four-static-dispatch-20261010,1,1,984,984,1,76;84,7018,6283
+n34_guard_inline,n40_guard_inline,results/proto-bpf-loop-record-nonnull-work-20261010,1,0,1200,1200,1,76;84,1000001,576971
+o35_guard_inline,o40_guard_inline,results/proto-bpf-loop-four-static-dispatch-20261010,1,1,984,984,1,76;84,7018,6283
+n35_guard_inline,n40_guard_inline,results/proto-bpf-loop-record-nonnull-work-20261010,1,0,1200,1200,1,76;84,1000001,576971

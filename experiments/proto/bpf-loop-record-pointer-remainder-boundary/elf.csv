@@ -1,0 +1,7 @@
+entry,instructions,slots,conditional_branches,direct_calls,call_order
+o33_guard_inline,119,123,13,7,inline_record;inline_record;inline_record;inline_record;inline_record;inline_record;inline_record
+n33_guard_inline,139,150,13,7,nonnull_record;nonnull_record;nonnull_record;nonnull_record;nonnull_record;nonnull_record;nonnull_record
+o34_guard_inline,119,123,13,7,inline_record;inline_record;inline_record;inline_record;inline_record;inline_record;inline_record
+n34_guard_inline,139,150,13,7,nonnull_record;nonnull_record;nonnull_record;nonnull_record;nonnull_record;nonnull_record;nonnull_record
+o35_guard_inline,119,123,13,7,inline_record;inline_record;inline_record;inline_record;inline_record;inline_record;inline_record
+n35_guard_inline,139,150,13,7,nonnull_record;nonnull_record;nonnull_record;nonnull_record;nonnull_record;nonnull_record;nonnull_record

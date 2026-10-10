@@ -1,0 +1,11 @@
+bound,entry,raw,admitted,processed,limit,max_states_per_insn,total_states,peak_states,mark_read,translated_slots,jit_bytes,equal_relocations_to_bound32,differing_byte_offsets_to_bound32
+32,o32_guard_inline,results/proto-bpf-loop-record-pointer-smaller-bounds-20261010,1,6283,1000000,7,155,136,0,747,4296,1,
+32,n32_guard_inline,results/proto-bpf-loop-record-pointer-smaller-bounds-20261010,1,576971,1000000,24,21024,275,0,770,4388,1,
+33,o33_guard_inline,results/proto-bpf-loop-record-pointer-remainder-boundary-20261010,1,6283,1000000,7,155,136,0,747,4296,1,76;84
+33,n33_guard_inline,results/proto-bpf-loop-record-pointer-remainder-boundary-20261010,1,576971,1000000,24,21024,275,0,770,4388,1,76;84
+34,o34_guard_inline,results/proto-bpf-loop-record-pointer-remainder-boundary-20261010,1,6283,1000000,7,155,136,0,747,4296,1,76;84
+34,n34_guard_inline,results/proto-bpf-loop-record-pointer-remainder-boundary-20261010,1,576971,1000000,24,21024,275,0,770,4388,1,76;84
+35,o35_guard_inline,results/proto-bpf-loop-record-pointer-remainder-boundary-20261010,1,6283,1000000,7,155,136,0,747,4296,1,76;84
+35,n35_guard_inline,results/proto-bpf-loop-record-pointer-remainder-boundary-20261010,1,576971,1000000,24,21024,275,0,770,4388,1,76;84
+36,o36_guard_inline,results/proto-bpf-loop-record-pointer-smaller-bounds-20261010,1,6619,1000000,7,164,137,0,747,4296,1,76;84
+36,n36_guard_inline,results/proto-bpf-loop-record-pointer-smaller-bounds-20261010,0,1000001,1000000,30,35014,226,0,,,1,76;84

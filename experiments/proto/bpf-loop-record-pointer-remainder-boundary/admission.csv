@@ -1,0 +1,7 @@
+entry,shape,max_visits,count_bits,visit_group_width,remainder_placement,record_dispatch,arg_nonnull,record_argument,command_addressing,command_ordinal_bits,command_ordinal_signedness,entry_overflow_flags,dispatch,style,rc,errno,verifier_tail,translated_slots,jit_bytes,entry_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+o33_guard_inline,o33,33,64,4,last,global-noinline,0,uint32-index,pointer,,,-fno-strict-overflow,guard,inline,0,22,,747,4296,596,6283,1000000,7,155,136,0
+n33_guard_inline,n33,33,64,4,last,global-noinline,1,nonnull-record-pointer,pointer,,,-fno-strict-overflow,guard,inline,0,22,,770,4388,708,576971,1000000,24,21024,275,0
+o34_guard_inline,o34,34,64,4,last,global-noinline,0,uint32-index,pointer,,,-fno-strict-overflow,guard,inline,0,22,,747,4296,596,6283,1000000,7,155,136,0
+n34_guard_inline,n34,34,64,4,last,global-noinline,1,nonnull-record-pointer,pointer,,,-fno-strict-overflow,guard,inline,0,22,,770,4388,708,576971,1000000,24,21024,275,0
+o35_guard_inline,o35,35,64,4,last,global-noinline,0,uint32-index,pointer,,,-fno-strict-overflow,guard,inline,0,22,,747,4296,596,6283,1000000,7,155,136,0
+n35_guard_inline,n35,35,64,4,last,global-noinline,1,nonnull-record-pointer,pointer,,,-fno-strict-overflow,guard,inline,0,22,,770,4388,708,576971,1000000,24,21024,275,0

@@ -1,0 +1,7 @@
+entry,admitted,global_symbol,log_bytes,retained_caller_assumption_messages,retained_dispatch_validation_messages,invalid_memory_messages,work_limit_messages
+o33_guard_inline,1,inline_record,173,0,0,,0
+n33_guard_inline,1,nonnull_record,178,0,0,,0
+o34_guard_inline,1,inline_record,173,0,0,,0
+n34_guard_inline,1,nonnull_record,178,0,0,,0
+o35_guard_inline,1,inline_record,173,0,0,,0
+n35_guard_inline,1,nonnull_record,178,0,0,,0
