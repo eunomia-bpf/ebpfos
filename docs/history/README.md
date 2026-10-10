@@ -78,6 +78,7 @@ Prototype diagnostics follow lane records.
 | Paired odd placement | [Record](2026-10-10-proto-paired-odd-placement-rounds.md) |
 | Posix timer pending | [Record](2026-10-10-proto-posix-timer-pending-rounds.md) |
 | Posix timer running callback | [Record](2026-10-10-proto-posix-timer-running-callback-rounds.md) |
+| Hard interrupt faults | [Record](2026-10-10-proto-hard-interrupt-faults-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments

@@ -1,8 +1,5 @@
 # Fault recovery inside a hard timer interrupt
 
-Question: do real unmapped kernel loads recover from hard-interrupt context
-without changing the inherited IRQ, preemption or RCU state?
-
 Setup: a native test module allocates a `vmalloc` page and confirms its guard
 is unmapped. Four addresses cover a nonzero word, a mapped zero, the guard,
 and a word crossing into the guard with four readable bytes. A native MOV
@@ -11,14 +8,12 @@ fault flag. Two Clang BPF v3 raw tracepoint components use either an untrusted
 `timespec64.tv_sec` read through stock `bpf_rdonly_cast` or
 `bpf_probe_read_kernel`. No kernel, verifier or JIT changes.
 
-The same components run in preemption-disabled task context and real pinned
-hard hrtimer callbacks on CPU 0. Each context tests three inherited RCU
-levels, four addresses and 64 calls per address. Task programs finish before
-the timer is armed, so this does not test program recursion. Native samples
-compare IRQ state, preemption count and explicit RCU depth before/after the
-native load and the complete compiled entry. Volatile compiled RCU reads
-remain on either side of the studied load; saved instructions confirm that
-order. The stock entry wrapper adds one explicit RCU level.
+Preemption-disabled task calls finish before CPU-0 pinned hard hrtimers;
+no recursion test. Each context tests three inherited RCU levels, four
+addresses and 64 calls/address. Native load/compiled entry boundary samples
+compare IRQ, preemption count and explicit RCU depth. Saved instructions
+confirm volatile RCU reads surround the compiled load. Stock wrapper adds
+one explicit RCU level.
 
 Result: real four-vCPU x86 KVM, 3,072 compiled reads, zero value/status/depth
 errors, zero timeouts and zero recursion misses. There were 768 native task
@@ -63,6 +58,5 @@ bytes and JIT disassembly. The admission failure remains in
 [CSV extract](measurements.csv) retains both runs' verdicts and all final
 native/compiled context, count, value and status records.
 
-```sh
-python3 experiments/proto/hard-interrupt-faults/run.py --out results/px3-irq-fault-repeat
-```
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-hard-interrupt-faults-rounds.md).
+[Cleanup audit](../../../results/docs-cleanup-hard-interrupt-faults-20261010.tar.gz); [CSV](cleanup-hard-interrupt-faults.csv).
