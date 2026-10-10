@@ -11864,3 +11864,29 @@ All three short analyses and extracts are pushed before retirement. Raw
 remains until the actual archive/audit cutoffs, 16:01:20/21 UTC, and commit
 record cutoff, 16:05:25 UTC. These are prepared upcoming records, not completed
 retirements. Active WK data remains owned by WK.
+
+
+## Newly aged stack-code retirement — 2026-10-10 16:02 UTC
+
+| Rule / record | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| [Fixed stack-code transport](data/sc-stack-code-transport-20261009.tar.gz.md) | 0; candidate deferred, canonical effect deltas empty | Saved host candidate passes/baseline fails; no KVM differential. Archive and audit raw retired after all analyses/extracts pushed and actual cutoffs passed. |
+| [Non-overlapping bitfield code transport](data/sc-bitfield-code-transport-20261009.tar.gz.md) | 0; candidate deferred, no target closure or call lowering | Saved host suites pass; effects retain targets/calls while adding writers. No KVM differential. Short archive/audit/commit analyses and extracts pushed; raw still inside retention window. |
+
+The earlier technical narratives remain in their original companion CSVs.
+Initial failed comparisons and final decisions are separate observations;
+source-effect accounting is not admission. Existing zero-gain lesson entries
+link both deferred records. No compiler, verifier or guest was launched,
+canonical inputs were not copied, and current CORE/STATUS remain joined to
+completed WK `132432` with no attribution to these historical candidates.
+
+No uncovered aged run or eligible unheld raw remained at the check. The
+stack-code commit record becomes eligible at 16:05:25 UTC. Bitfield archive,
+audit and commit cutoffs are 16:16:25, 16:16:26 and 16:20:59 UTC respectively.
+Active WK and documented tool inputs remain with their owners.
+
+<a id="m2-maintenance-detail-before-2026-10-10-1602-utc"></a>
+
+### M2 maintenance detail before this retirement handoff
+
+| M2 | assistant (assistant model) | CORE/STATUS joined to completed WK `132432`; switching frozen. Oct 7+ data: retire pushed aged raw, then newly aged runs, then resolve extraction holds. | One-page [STATUS/CSVs](../../experiments/m2-busybox-set/STATUS.md) and [CORE/CSV](../../experiments/m2-busybox-set/CORE.md): 2,904 original own-body admissions / 2,696 closures; +38/+37 with no losses against `110731`, no per-rule attribution. Recorded CORE: 1,928 image members, 73 admitted/59 closed. [Data index](data/INDEX.md): three more raw archives retired after all extracts pushed. [Historical P MC](data/p-mc-configured-20261008T233556Z.tar.gz.md) text-size/name holds and [U union-padding](data/u-union-padding-20261009.tar.gz.md) six table-schema holds resolved; [V enclosing-atomic](data/v-enclosing-atomic-regression-20261009.tar.gz.md) retired at actual cutoff. No uncovered aged run or eligible unheld raw at check; active WK/tool inputs stay owned by their lanes. [Writer-span review](data/v-type-writer-spans-20261008.tar.gz.md) retains positional cells despite absent raw and unresolved schema. [Earlier detail](2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1554-utc) preserves prior technical records. No M2 compiler/KVM run; boot/BusyBox untested. |
