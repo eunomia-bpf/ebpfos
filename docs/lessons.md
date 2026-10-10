@@ -109,7 +109,6 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
 - [Excluding every parameter lost an inlined callee's enclosing-object view](lessons/inlined-parameter-source-views.md) — An inlined callee parameter is a local source view only with its actual scope evidence.
 - [Recursive native types were imported before their nodes were complete](lessons/recursive-debug-graph-construction.md) — Empty record merging and callback cycles lost distinct native graphs.
-- [An empty void debug alias blocked a real native pointer fact](lessons/void-debug-fact-shadowing.md) — An absent pointee must not shadow a checked concrete source origin.
 - [Recursive type comparison revisited the same graph pairs](lessons/btf-graph-comparison-complexity.md) — Shared visited pairs repaired an abandoned exponential traversal.
 - [LLVM and BTF described the same flexible array differently](lessons/btf-flexible-array-representation.md) — Normalize equivalent zero-storage encodings without inferring tail bounds.
 - [A recovered function prototype disagreed with its parameter nodes](lessons/recovered-parameter-node-consistency.md) — Signature repair also needed retained argument variables and debug uses updated.
