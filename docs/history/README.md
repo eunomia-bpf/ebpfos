@@ -72,6 +72,7 @@ Prototype diagnostics follow lane records.
 | Loop pairing | [Record](2026-10-10-proto-loop-pairing-rounds.md) |
 | Robust futex list order | [Record](2026-10-10-proto-robust-futex-list-order-rounds.md) |
 | Untrusted btf faults | [Record](2026-10-10-proto-untrusted-btf-faults-rounds.md) |
+| Narrow signed faults | [Record](2026-10-10-proto-narrow-signed-faults-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments

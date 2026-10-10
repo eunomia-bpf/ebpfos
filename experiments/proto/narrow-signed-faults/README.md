@@ -1,8 +1,5 @@
 # Narrow and signed faulting loads
 
-Question: do signed BPF v4 loads preserve sign extension and fault recovery
-at a real kernel page boundary, compared with BPF v3 and native instructions?
-
 Setup: one native module supplies a mapped `vmalloc` page and its confirmed
 unmapped guard to two stock raw tracepoint components at a time. Clang 18
 compiles unsigned and signed interpretations at 8/16/32/64 bits for BPF v3
@@ -58,9 +55,7 @@ Raw: `results/px3-narrow-signed-faults-20261010-01/` contains compressed
 build/disassembly, serial, verifier logs, own objects and admitted machine
 bytes. [measurements.csv](measurements.csv) extracts all admission, size,
 native-value and compiled-count/value records; [load-modes.csv](load-modes.csv)
-extracts object/exported field opcodes and relocated offsets. This is the
-only run created for this prototype; it passed without a diagnostic retry.
+extracts object/exported field opcodes and relocated offsets. Single run; passed without retry.
 
-```sh
-python3 experiments/proto/narrow-signed-faults/run.py --out results/px3-narrow-repeat
-```
+
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-narrow-signed-faults-rounds.md). [Cleanup audit](../../../results/docs-cleanup-narrow-signed-faults-20261010.tar.gz); [CSV](cleanup-narrow-signed-faults.csv).
