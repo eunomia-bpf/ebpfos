@@ -55,6 +55,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Internal device numbers did not match the userspace map-key ABI](lessons/device-number-abi-encoding.md) — Kernel s_dev and stat st_dev encoded the same device differently.
 - [LLVM’s stack diagnostic included the valid 512-byte boundary](lessons/px2-stack-diagnostic-boundary.md) — Three diagnosed frames equalled the stock limit rather than exceeding it.
 - [Native extension promises did not bound independent global inputs](lessons/scalar-entry-extension.md) — LLVM relied on zeroext callers while independent stock verification supplied an unconstrained scalar.
+- [The same UD2 assembly form represented warnings and terminal BUGs](lessons/warning-versus-terminal-traps.md) — Callsite exception metadata determined whether the trap could resume.
 
 ## Verification model
 
@@ -167,3 +168,4 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A probe’s unsequenced counter update changed its branch target](lessons/probe-backedge-sequencing.md) — The generated backedge reset the visit counter instead of entering the loop body.
 - [An arena probe cast a map immediate instead of its mapped address](lessons/arena-probe-address-origin.md) — The wrong input address made a coherence failure uninterpretable.
 - [A store-only BPF probe still needed a defined return register](lessons/probe-defined-return-register.md) — An unwritten R0 rejected the second arena probe after the first defect was fixed.
+- [Compiler progress reached a missing state-map setup](lessons/loader-skipped-state-map.md) — A newly emitted jiffies user failed in guest loading because its component .bss map was absent.
