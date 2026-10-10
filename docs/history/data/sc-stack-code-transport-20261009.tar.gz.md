@@ -1,42 +1,23 @@
-# sc-stack-code-transport-20261009.tar.gz
+# Fixed native stack code transport: deferred control
 
-Recorded 2026-10-10 from `results/sc-stack-code-transport-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC; stored allocation 19,951,616 bytes.
+Raw: `results/sc-stack-code-transport-20261009.tar.gz`. [Key CSV](sc-stack-code-transport-20261009.tar.gz.001.csv); [all companion CSVs](INDEX.md) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc stack code transport 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Fixed native stack records retain every exact code slot; candidate not shipped | 0 credited; no canonical effect or closed-set change | Saved identical final host control passes candidate and fails baseline; KVM differential not executed. |
 
-Recorded command/input/tool observations:
+## Current result and open problems
 
-- `sc-stack-code-transport-20261009/static_calls-suite/__SCK__open-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-stack-code-transport-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-stack-code-transport-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-stack-code-transport-20261009/static_calls-suite/__SCK__sample-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-stack-code-transport-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-stack-code-transport-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-stack-code-transport-20261009/static_calls-suite/field-selection-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-stack-code-transport-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-stack-code-transport-20261009/static_calls-suite/fields-lowered.bc -disable-output
+The saved decision defers this candidate because canonical target sets, calls, writes and binding/effect reports do not change. It repairs neither prioritized compiler hub, `__ebpfos_bound_apic_call_read` nor `ktime_get_with_offset`. The candidate source paths were restored to their committed baseline; only the historical report was shipped.
 
-Observed results (source statements, including failed attempts):
+The summary compares against SC `ba3e7697`. All existing fields, targets, prototypes, callback arguments, source identities, assembly body calls, object effects and static bindings remain retained. Saved removed/added/scoped/source/field/object deltas are empty; no field closes, no source set or admission is inferred. The C++ unit control distinguishes the stack candidate: baseline builds then fails the same final control, candidate passes; guarded/merged builds and static/indirect suites pass. These are host diagnostics, not executed Linux functions.
 
-- `sc-stack-code-transport-20261009/baseline-compiler/indirect_calls/README.md`: Unknown writes/values are rejected by completeness analysis before this
-- `sc-stack-code-transport-20261009/before-assembly.json`: failure_clusters.No such file or directory=3
-- `sc-stack-code-transport-20261009/baseline-compiler/indirect_calls/README.md`: this summary does not lower an instruction or grant pointer authority.
-- `sc-stack-code-transport-20261009/baseline-compiler/indirect_calls/README.md`: For a copy from a known global object, the source summary includes only that
-- `sc-stack-code-transport-20261009/baseline-compiler/indirect_calls/README.md`: mappings are not guessed. An IR ABI verdict is only reported for an actual
-- `sc-stack-code-transport-20261009.tar.gz:artifact-counts`: member_bytes=316973226
-- `sc-stack-code-transport-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=5
-- `sc-stack-code-transport-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=27
+The initial comparison-attempt check records `resolved_writes_are_native_data_or_scoped_fields=false`; the final decision keeps no claimed canonical effect refinement. Prior assembly-image comparison is unequal, with both original image hashes retained. The earlier comparison references the published code-transport-field record, whose raw has since been retired; its preserved CSV observations remain available.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Historical WK 121314 regression accounting assigns none of its recorded losses to SC. It is a saved ownership snapshot, not today's admission delta. The original LLVM 18.1.3 commands, identities, failed controls, unresolved effects and early missing-file failures remain explicit in the CSVs. No new target binding, compiler change, stock admission, KVM execution, semantic proof or boot/BusyBox result follows.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
 
-Inspection listed 639 regular files and read 156 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+## Retention
 
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-stack-code-transport-20261009.tar.gz.001.csv](sc-stack-code-transport-20261009.tar.gz.001.csv), [sc-stack-code-transport-20261009.tar.gz.002.csv](sc-stack-code-transport-20261009.tar.gz.002.csv), [sc-stack-code-transport-20261009.tar.gz.003.csv](sc-stack-code-transport-20261009.tar.gz.003.csv), [sc-stack-code-transport-20261009.tar.gz.004.csv](sc-stack-code-transport-20261009.tar.gz.004.csv), [sc-stack-code-transport-20261009.tar.gz.005.csv](sc-stack-code-transport-20261009.tar.gz.005.csv).
+Raw remains until this short analysis and every companion CSV are pushed and actual file/member timestamps are older than a day. The [INDEX](INDEX.md) records retention.
