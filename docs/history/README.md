@@ -80,6 +80,7 @@ Prototype diagnostics follow lane records.
 | Posix timer running callback | [Record](2026-10-10-proto-posix-timer-running-callback-rounds.md) |
 | Hard interrupt faults | [Record](2026-10-10-proto-hard-interrupt-faults-rounds.md) |
 | Paired byte counter | [Record](2026-10-10-proto-paired-byte-counter-rounds.md) |
+| Posix timer periodic callbacks | [Record](2026-10-10-proto-posix-timer-periodic-callbacks-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
