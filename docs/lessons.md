@@ -139,6 +139,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Syscall-driven re-entry did not establish kernel continuation cost](lessons/bounded-step-context-and-cost.md) — A resumable recurrence matched native values but did not preserve arbitrary kernel contexts.
 - [A 32-bit test-run result could not carry a 64-bit sentinel](lessons/test-run-return-width.md) — The oracle compared the narrow syscall result with a full-width memory word.
 - [An ext4 mount could still have memory-backed or shared-host storage](lessons/benchmark-storage-backing.md) — The visible filesystem type concealed the actual timed I/O substrate.
+- [A page cutoff hid required low-frequency failure causes](lessons/cause-table-mandatory-blockers.md) — A correct full ranking could still publish a misleading truncated cause table.
 
 ## Infrastructure
 
