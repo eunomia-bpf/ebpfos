@@ -21,3 +21,7 @@ A constant or current BPF frame is cheap and can change source behavior. Native 
 ## Notice it early
 
 Inventory return/frame-address intrinsics before backend selection. Compare helper and root callers, nesting, recursion and re-entry, with full-width observations where claimed.
+
+## Related lessons
+
+[BPF call ABI](bpf-call-abi.md), [native caller bridges](native-caller-bridges.md), [loop continuation snapshots](checkpoint-scalar-snapshots.md).

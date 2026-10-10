@@ -21,3 +21,7 @@ Disabling optimization globally sacrifices code quality and did not fix the reco
 ## Notice it early
 
 Inspect final IR after the complete optimization order. Include overlapping, disjoint, zero-length and volatile controls, then test actual stock loads separately from native arithmetic equivalence.
+
+## Related lessons
+
+[Optimizer effect attributes](optimizer-attributes-effects.md), [bounded I/O continuation](loop-caps-short-io.md), [target selection before a pass](target-triple-before-specific-pass.md).

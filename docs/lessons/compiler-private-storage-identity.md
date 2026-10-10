@@ -21,3 +21,7 @@ The generic assembler distinguished marked private storage. [Design Data stays w
 ## Notice it early
 
 Link two independently generated entries with different initialized data and pointee types. Check each relocation and loaded value, and reverse input order; object-open success alone cannot prove correct state identity.
+
+## Related lessons
+
+[Shared-state extraction](shared-state-extraction.md), [map section relocations](map-section-relocations.md), [BTF storage extent](btf-storage-extent.md).
