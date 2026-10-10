@@ -89,7 +89,7 @@ define i64 @integer(i64 %row, i64 %col) {{
     lower = ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
              '-passes=ebpfos-constant-table-loads,verify']
     counts = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'fixed.bc']))
-    assert counts == dict(pointer_table_loads=4, integer_table_loads=2, functions=5), counts
+    assert counts == dict(pointer_table_loads=4, integer_table_loads=2, finite_global_reads=0, functions=5), counts
     after = run('fixed-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
     for name in ['lookup', 'first', 'narrow', 'dependent']:
         body = after.split('@' + name + '(', 1)[1].split('\n}', 1)[0]
@@ -98,7 +98,7 @@ define i64 @integer(i64 %row, i64 %col) {{
         assert 'load ' in after.split('@keep_' + name + '_read(', 1)[1].split('\n}', 1)[0], name
     assert 'ptrtoint' not in after and 'inttoptr' not in after
     counts = json.loads(run('repeat', [*lower, a.out / 'fixed.bc', '-o', a.out / 'twice.bc']))
-    assert counts == dict(pointer_table_loads=0, integer_table_loads=0, functions=0)
+    assert counts == dict(pointer_table_loads=0, integer_table_loads=0, finite_global_reads=0, functions=0)
     twice = run('twice-ir', ['llvm-dis-18', a.out / 'twice.bc', '-o', '-'])
     assert after.splitlines()[1:] == twice.splitlines()[1:]
     libraries = []

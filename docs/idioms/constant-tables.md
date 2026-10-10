@@ -1,4 +1,4 @@
-# Immutable scalar tables
+# Scalar table reads
 
 `constant_table_loads.cpp` selects initialized scalar values from immutable
 LLVM arrays. For narrow power-of-two integer widths it packs several logical
@@ -34,3 +34,15 @@ Volatile/atomic reads, mutable or interposable storage, undefined initializers,
 unsupported storage widths and mismatched GEP/load types remain unchanged.
 This grants no pointer or write contract. WK measures admissions; the
 [type-rule table](../../experiments/v-verifier/WHOLE-IMAGE.md) records focused checks and differential execution.
+
+For mutable globals, a separate lowering retains the actual loads instead of
+selecting initializer values. A dynamic read of a complete i8/i16/i32/i64 cell
+in an actual one-dimensional array of at most 32 elements becomes branches
+to constant-address loads and a result PHI. The normalized index preserves
+defined modular GEP addresses. Out-of-allocation source reads are undefined;
+the default arm reads the existing first cell. Every defined source execution
+still reads exactly its original cell once, with its load metadata intact.
+Known nonnegative indices already bounded within the array stay unchanged.
+Pointer cells, partial/mismatched layouts, weak or externally initialized
+storage, TLS, volatile/atomic reads and larger arrays retain their source loads.
+Shared storage and writes remain intact; no pointer or write contract is added.

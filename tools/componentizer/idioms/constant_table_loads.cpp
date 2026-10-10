@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Select the actual contents of small immutable tables, retaining pointer roots.
 #include "constant_record_tables.h"
+#include "finite_global_loads.h"
 #include "llvm/ADT/MapVector.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
@@ -214,7 +215,7 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
     const auto &layout = module.getDataLayout();
     if (layout.getPointerSizeInBits(0) != 64 || layout.getIndexSizeInBits(0) != 64 ||
         layout.isNonIntegralAddressSpace(0)) return PreservedAnalyses::all();
-    unsigned pointers = 0, integers = 0, functions = 0;
+    unsigned pointers = 0, integers = 0, functions = 0, finiteReads = 0;
     auto &functionAnalyses=analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
     for (Function &function : module) {
       if(function.isDeclaration())continue;
@@ -229,7 +230,9 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
             if (!source) source = storageTable(*load, layout);
             if (source) loads.emplace_back(load, *source);
           }
-      bool changed = records!=0;
+      unsigned finite = ebpfos::lowerFiniteGlobalLoads(function);
+      finiteReads += finite;
+      bool changed = records!=0 || finite!=0;
       for (auto &[load, sourceValue] : loads) {
         Table *source = &sourceValue;
         IRBuilder<> builder(load); builder.SetCurrentDebugLocation(load->getDebugLoc());
@@ -328,7 +331,8 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
     // visible storage and every remaining address use are preserved.
     if (functions) GlobalDCEPass().run(module, analyses);
     outs() << json::Value(json::Object{{"pointer_table_loads", pointers},
-        {"integer_table_loads", integers}, {"functions", functions}}) << '\n';
+        {"integer_table_loads", integers}, {"finite_global_reads", finiteReads},
+        {"functions", functions}}) << '\n';
     return functions ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
