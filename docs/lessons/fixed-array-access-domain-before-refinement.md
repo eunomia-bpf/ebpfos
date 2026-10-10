@@ -10,6 +10,16 @@ The [analysis and CSV](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.
 
 ## Root cause
 
+The same obstruction remained for exact integer fields of larger records.
+The [record-array extension/CSV](../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md)
+retains a 128-row, 72-byte-stride source allocation: both IO-APIC readers
+reproduce the old negative-offset rejection and independently pass the scoped
+stock KVM check after index refinement. Constant member displacement and full
+field width establish the same defined row domain, even when other fields
+are pointers. Those pointer fields and all record stores remain excluded.
+Eight supported host functions, 22 exclusions and 151 paired values pass;
+4,096 separate native/eBPF KVM pairs match. Whole-image credit remains pending.
+
 The actual allocation and executed access determine the defined index domain. A non-`inbounds` wide index can wrap to a valid cell; replacing it with a remainder of the array length need not preserve that address. An escaping pointer has no immediate full-cell access establishing the same domain. This is the rule's semantic argument, rather than an observed published wrong-code incident. The wrapping controls deliberately exercise this distinction. [Compiler conditions and test](../../tools/componentizer/idioms/fixed_global_array_indices.h), [controls](../../tools/componentizer/idioms/test_fixed_global_array_indices.py).
 
 ## Options and trade-offs

@@ -35,6 +35,8 @@ target triple = "bpf"
 @tls = internal thread_local global [10 x i64] zeroinitializer
 @floats = internal global [10 x double] zeroinitializer
 @large = internal global [10 x { i64, i64 }] zeroinitializer
+@records = internal global [17 x { i64, i32, i8, ptr }] zeroinitializer
+@nested = internal global [17 x { i32, [2 x i64] }] zeroinitializer
 @sink = internal global ptr null
 '''
     narrow = '%index = sext i32 %i to i64\n'
@@ -58,6 +60,15 @@ target triple = "bpf"
         'scalar_union': ('void', 'i32 %i, ptr %callback', narrow +
                          '%p = getelementptr [10 x { ptr }], ptr @callbacks, i64 0, i64 %index\n'
                          'store ptr %callback, ptr %p\nret void', 1),
+        'record_field': ('i32', 'i32 %i', narrow +
+                         '%p = getelementptr [17 x { i64, i32, i8, ptr }], ptr @records, i64 0, i64 %index, i32 1\n'
+                         '%value = load volatile i32, ptr %p\nret i32 %value', 1),
+        'record_first': ('i64', 'i32 %i', narrow +
+                         '%p = getelementptr [17 x { i64, i32, i8, ptr }], ptr @records, i64 0, i64 %index, i32 0\n'
+                         '%value = load i64, ptr %p\nret i64 %value', 1),
+        'nested_field': ('i64', 'i32 %i', narrow +
+                         '%p = getelementptr [17 x { i32, [2 x i64] }], ptr @nested, i64 0, i64 %index, i32 1, i64 1\n'
+                         '%value = load i64, ptr %p\nret i64 %value', 1),
         # Scaling a wide non-inbounds index can wrap into a valid cell.
         'wrapping_wide': ('i64', 'i64 %index', gep + load, 0),
         'already_bounded': ('i64', 'i64 %i', '%index = and i64 %i, 7\n' + gep + load, 0),
@@ -85,9 +96,30 @@ target triple = "bpf"
         'whole_array_step': ('i64', 'i32 %i', narrow +
                              gep.replace('i64 0,', 'i64 1,') + load, 0),
     }
+    field_gep = '%p = getelementptr [17 x { i64, i32, i8, ptr }], ptr @records, i64 0, i64 %index, i32 1\n'
+    for name, result, args, body in (
+        ('record_partial', 'i16', 'i32 %i', narrow + field_gep + '%value = load i16, ptr %p\nret i16 %value'),
+        ('record_store', 'void', 'i32 %i', narrow + field_gep + 'store i32 7, ptr %p\nret void'),
+        ('record_escape', 'ptr', 'i32 %i', narrow + field_gep + 'ret ptr %p'),
+        ('record_pointer', 'ptr', 'i32 %i', narrow + field_gep.replace('i32 1\n', 'i32 3\n') + '%value = load ptr, ptr %p\nret ptr %value'),
+        ('record_atomic', 'i32', 'i32 %i', narrow + field_gep + '%value = load atomic i32, ptr %p monotonic, align 4\nret i32 %value'),
+        ('record_wrapping', 'i32', 'i64 %index', field_gep + '%value = load i32, ptr %p\nret i32 %value'),
+        ('nested_dynamic', 'i64', 'i32 %i, i64 %j', narrow + '%p = getelementptr [17 x { i32, [2 x i64] }], ptr @nested, i64 0, i64 %index, i32 1, i64 %j\n%value = load i64, ptr %p\nret i64 %value'),
+    ):
+        cases[name] = (result, args, body, 0)
     cells = ', '.join('i64 ' + str(101 + i * 37) for i in range(10))
     prefix = prefix.replace('@a = internal global [10 x i64] zeroinitializer',
                             '@a = internal global [10 x i64] [' + cells + ']')
+    records = ', '.join('{ i64, i32, i8, ptr } { i64 ' + str(i * 7001) +
+                        ', i32 ' + str(9001 + i * 237) + ', i8 ' + str(i * 13) +
+                        ', ptr null }' for i in range(17))
+    prefix = prefix.replace('@records = internal global [17 x { i64, i32, i8, ptr }] zeroinitializer',
+                            '@records = internal global [17 x { i64, i32, i8, ptr }] [' + records + ']')
+    nested = ', '.join('{ i32, [2 x i64] } { i32 ' + str(i) +
+                       ', [2 x i64] [i64 ' + str(i * 103) + ', i64 ' + str(i * 709 + 17) + '] }'
+                       for i in range(17))
+    prefix = prefix.replace('@nested = internal global [17 x { i32, [2 x i64] }] zeroinitializer',
+                            '@nested = internal global [17 x { i32, [2 x i64] }] [' + nested + ']')
     source = prefix + '\n'.join('define ' + result + ' @' + name + '(' + args +
                                 ') {\n' + body + '\n}\n'
                                 for name, (result, args, body, _) in cases.items())
@@ -135,7 +167,8 @@ target triple = "bpf"
         assert library.wrap_returns_cell_one()
         libraries.append(library)
     pairs = 0
-    for name in ('signed_narrow', 'inbounds_wide', 'wrapping_wide', 'selected', 'joined'):
+    for name in ('signed_narrow', 'inbounds_wide', 'wrapping_wide', 'selected', 'joined',
+                 'record_field', 'record_first', 'nested_field'):
         for library in libraries:
             function = getattr(library, name)
             function.restype = ctypes.c_uint64
@@ -144,7 +177,8 @@ target triple = "bpf"
             if name in ('selected', 'joined'):
                 function.argtypes.append(ctypes.c_bool)
         indices = [offset + i for offset in (0, 1 << 61, 1 << 62, -(1 << 61))
-                   for i in range(10)] if name == 'wrapping_wide' else range(10)
+                   for i in range(10)] if name == 'wrapping_wide' else range(
+                       17 if name in ('record_field', 'record_first', 'nested_field') else 10)
         for index in indices:
             for which in (False, True) if name in ('selected', 'joined') else (None,):
                 args = [index] if which is None else [index, which]
@@ -152,6 +186,11 @@ target triple = "bpf"
                 assert before == after, (name, args, before, after)
                 if name == 'wrapping_wide':
                     assert before == 101 + (index % (1 << 61)) * 37
+                if name in ('record_field', 'record_first', 'nested_field'):
+                    expected = {'record_field': 9001 + index * 237,
+                                'record_first': index * 7001,
+                                'nested_field': index * 709 + 17}[name]
+                    assert before == expected, (name, index, before, expected)
                 pairs += 1
     summary = {'positive_functions': sum(case[3] > 0 for case in cases.values()),
                'bounded_geps': sum(case[3] for case in cases.values()),

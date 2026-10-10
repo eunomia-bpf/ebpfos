@@ -37,6 +37,16 @@ offsets, modular wraparound, PHI uses and the rejected pointer forms. Kernel
 execution and the unavailable AVX512 native oracle are recorded separately
 in the assembly lane's [status](../../experiments/p-asm-files/STATUS.md).
 
+The same pass bounds direct integer-field reads from an actual fixed global
+array of records. All member indices are constant, and the complete field
+lies inside one row. An `inbounds` GEP or a nonwrapping signed row scale
+establishes that every defined read has an index inside the allocation;
+remainder by its actual extent preserves that index. The original load,
+metadata, alignment and ordering stay in place. This field rule excludes
+stores, pointer fields, partial reads, dynamic subfields, escaping addresses
+and per-CPU storage; it adds no pointer or write authority.
+[Record-array control/CSV](../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md).
+
 For a fixed stack array, even a bounded variable index can become a prohibited
 pointer OR during BPF instruction selection. The late ABI pass reuses finite
 array dispatch for nonvolatile integer reads: each branch executes the

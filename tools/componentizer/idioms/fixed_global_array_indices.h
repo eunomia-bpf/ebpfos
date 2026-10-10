@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
@@ -28,7 +29,7 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function) {
     if (!global || !global->hasDefinitiveInitializer() || global->isThreadLocal() ||
         global->getAddressSpace() || global->getValueType() != array || !array ||
         !array->getNumElements() || global->getSection().contains("percpu") ||
-        gep->getNumIndices() != 2) continue;
+        gep->getNumIndices() < 2) continue;
     auto *zero = dyn_cast<ConstantInt>(gep->getOperand(1));
     Value *index = gep->getOperand(2);
     auto *integer = dyn_cast<IntegerType>(index->getType());
@@ -36,14 +37,33 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function) {
     if (!zero || !zero->isZero() || !integer || isa<Constant>(index) ||
         !element->isSized() || layout.getTypeAllocSize(element).isScalable()) continue;
     uint64_t stride = layout.getTypeAllocSize(element).getFixedValue();
-    // Only scalar cells, including a record whose sole cell is a scalar.
-    // Larger records and CPU storage instances retain their existing rules.
-    if (auto *record = dyn_cast<StructType>(element)) {
+    // A whole scalar cell keeps the existing access graph. An exact integer
+    // field of a larger record may instead be read directly: its constant
+    // displacement must stay wholly within one row of the actual allocation.
+    bool fieldRead = gep->getNumIndices() > 2;
+    Type *field = gep->getResultElementType();
+    if (fieldRead) {
+      if (layout.getIndexSizeInBits(0) != 64 ||
+          !field->isIntegerTy() || field->getIntegerBitWidth() < 8 ||
+          field->getIntegerBitWidth() > 64 ||
+          !isPowerOf2_32(field->getIntegerBitWidth())) continue;
+      MapVector<Value *, APInt> terms;
+      APInt displacement(layout.getIndexSizeInBits(0), 0);
+      if (!gep->collectOffset(layout, displacement.getBitWidth(), terms, displacement) ||
+          terms.size() != 1 || terms.begin()->first != index ||
+          terms.begin()->second != stride || displacement.isNegative() ||
+          displacement.getZExtValue() >= stride ||
+          layout.getTypeStoreSize(field) > stride - displacement.getZExtValue()) continue;
+      for (unsigned i = 3; i < gep->getNumOperands(); ++i)
+        if (!isa<ConstantInt>(gep->getOperand(i))) { field = nullptr; break; }
+      if (!field) continue;
+    }
+    if (auto *record = dyn_cast<StructType>(element); record && !fieldRead) {
       if (record->getNumElements() != 1) continue;
       element = record->getElementType(0);
     }
-    if ((!element->isIntegerTy() && !element->isPointerTy()) || !stride || stride > 8 ||
-        layout.getTypeStoreSize(element) != stride) continue;
+    if (!stride || (!fieldRead && ((!element->isIntegerTy() && !element->isPointerTy()) ||
+        stride > 8 || layout.getTypeStoreSize(element) != stride))) continue;
     unsigned width = integer->getBitWidth();
     unsigned pointerWidth = layout.getIndexSizeInBits(0);
     if (width > pointerWidth || width > 64 ||
@@ -73,9 +93,11 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function) {
         if (auto *load = dyn_cast<LoadInst>(user); load &&
             &use == &load->getOperandUse(0) && !load->isAtomic() &&
             (load->getType()->isIntegerTy() || load->getType()->isPointerTy()) &&
-            layout.getTypeStoreSize(load->getType()) == stride) {
+            (fieldRead ? load->getType() == field :
+             layout.getTypeStoreSize(load->getType()) == stride)) {
           accessed = true; continue;
         }
+        if (fieldRead) { supported = false; break; }
         if (auto *store = dyn_cast<StoreInst>(user); store &&
             &use == &store->getOperandUse(1) && !store->isAtomic() &&
             (store->getValueOperand()->getType()->isIntegerTy() ||

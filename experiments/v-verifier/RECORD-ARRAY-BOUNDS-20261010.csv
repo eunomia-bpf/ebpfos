@@ -1,0 +1,31 @@
+scope,metric,function,before,after,detail,evidence
+representative KVM,paired cases,record_selected,,4096,separate native/eBPF guests; all six words,generic-final/comparison.json
+representative KVM,differences,record_selected,,0,full outputs,generic-final/comparison.json
+representative KVM,distinct returns,record_selected,,1562,observed variety,generic-final/comparison.json
+representative KVM,independent exports,record_selected,,3,entry excluded; 4 loaded global functions including test driver,generic-final/stock-verifier.log
+representative KVM,processed instructions,record_selected,,279,limit 1000000 unchanged,generic-final/stock-verifier.log
+scoped stock KVM,load rc,mpc_ioapic_id,-22,0,named Linux Func#1 independently safe; Linux entry never executed,stock/baseline-2185.json;stock/candidate-2185.json
+scoped stock KVM,loaded instructions,mpc_ioapic_id,22,12,includes diagnostic entry,stock/baseline-2185.json;stock/candidate-2185.json
+scoped stock KVM,processed instructions,mpc_ioapic_id,10,10,old negative scaled offset; new bounded row,stock/candidate-2185.verifier
+selection,canonical/prepared id,mpc_ioapic_id,2185,2189,source-name mapping; actual array128 rows x72 bytes,selection.json
+scoped stock KVM,load rc,mpc_ioapic_addr,-22,0,named Linux Func#1 independently safe; Linux entry never executed,stock/baseline-2186.json;stock/candidate-2186.json
+scoped stock KVM,loaded instructions,mpc_ioapic_addr,21,12,includes diagnostic entry,stock/baseline-2186.json;stock/candidate-2186.json
+scoped stock KVM,processed instructions,mpc_ioapic_addr,10,10,old negative scaled offset; new bounded row,stock/candidate-2186.verifier
+selection,canonical/prepared id,mpc_ioapic_addr,2186,2190,source-name mapping; actual array128 rows x72 bytes,selection.json
+acceptance,expected WK candidates,,0,2,focused only; no new whole-image admission count,wk-selected-rows.json
+acceptance,WK delta,record-field bounds,,pending,WK only; next run containing this rule required,experiments/wk-whole-kernel/STATUS.md
+host,positive_functions,,,8,compiler diagnostic,host-final/summary.json
+host,bounded_geps,,,10,compiler diagnostic,host-final/summary.json
+host,excluded_functions,,,22,compiler diagnostic,host-final/summary.json
+host,idempotent,,,True,compiler diagnostic,host-final/summary.json
+host,native_no_change,,,True,compiler diagnostic,host-final/summary.json
+host,wrapping_pointer_identity_controls,,,2,compiler diagnostic,host-final/summary.json
+host,host_pairs,,,151,compiler diagnostic,host-final/summary.json
+host,host_differences,,,0,compiler diagnostic,host-final/summary.json
+failed diagnostic,BPF cases,first generic,,0,loaded successfully; wrong requested BTF name,generic/bpf-kvm.log
+failed diagnostic,selection,initial canonical,prepared 2189/2190,canonical 2185/2186,incorrect initial selection; corrected by original inventory before compile/load,extract.log;selection.json
+identity,image,,,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage,generic-final/comparison.json
+identity,native_image,,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,generic-final/comparison.json
+identity,offset plugin,,,aa0aa57417047753da9284df19209f11a6af6796c4253914fcefbbb9d219eeff,actual executed rule,derived/offsets.so
+archive,verified files/SHA256,,244,0bf97896045c8256839e07b5aec5f8975be8cb4edcb6ac24a9badab627f1c7e6,25304399 bytes; complete streaming member verification,results/v-record-array-20261010.tar.gz
+archive,verified files/SHA256,,244,0bf97896045c8256839e07b5aec5f8975be8cb4edcb6ac24a9badab627f1c7e6,25304399 bytes; complete streaming member verification,results/v-record-array-20261010.tar.gz

@@ -82,6 +82,11 @@ are retained in `results/u-sha-source-control-20261010.tar.gz`,
 `btf-name-failure/` and `stock-btf/`;
 [analysis/CSV](../../experiments/u-imports/sha-source-control-20261010.md).
 
+V's [record-array control/CSV](../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md)
+also loaded successfully but executed zero BPF cases when its runner requested
+the source name. Supplying the emitted name completed 4,096 matching pairs;
+both runs remain in `results/v-record-array-20261010.tar.gz`.
+
 ## Related lessons
 
 [per function compilation](per-function-compilation.md), [pointer return globals](pointer-return-globals.md), [guest output attribution](guest-output-attribution.md), [hot functions without executable closures](hot-functions-without-executable-closures.md).

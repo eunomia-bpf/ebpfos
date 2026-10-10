@@ -22,6 +22,14 @@ The whole [September 30 bridge README](https://github.com/eunomia-bpf/ebpfos/blo
 
 ## Root cause
 
+The 2026-10-10 [record-array control/CSV](../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md)
+first used prepared WK IDs 2189/2190 against canonical unprepared IR, extracting
+two unrelated bodies. Reading the original inventory by function name supplied
+the correct canonical IDs 2185/2186 before compilation or loading. Both
+extractions and the name mapping remain in `results/v-record-array-20261010.tar.gz`;
+the mistaken extraction supplies no compiler or execution verdict for the
+IO-APIC readers. Function names, source IDs and prepared IDs belong together.
+
 Insertion and rewriting changed coordinate systems, while the metadata omitted which module the index described. A proposed defensive calculation was separately withdrawn as an unobserved bug in efa15cbb.
 
 ## Options and trade-offs
