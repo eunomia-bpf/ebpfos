@@ -1,34 +1,15 @@
-# v-core-time-result-20261010.tar.gz
+# Actual time conversion compares both returned integer words
 
-Recorded 2026-10-10 from `results/v-core-time-result-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/v-core-time-result-20261010.tar.gz`. LLVM 18.1.3/BPF v3 and C++ compiler passes prepare the original `ns_to_timespec64` aggregate result for stock checking. Separate four-vCPU/1-GiB KVM guests run the native Linux 7.1.8 #10 oracle and test-run-enabled Linux 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC for BPF. Captured commands reference existing images and canonical inputs in place; this review copied none. Verifier limits remain unchanged.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is v core time result 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The initial `wide` attempt loads successfully and independently checks the encoded global, but its harness requests the source name and reports `MISSING_GLOBAL_ROOT`. Native output is retained; no BPF case executes there. The [attempt records](v-core-time-result-20261010.tar.gz.attempts.csv) distinguish this harness failure from verifier rejection. The completed `final` and `signed-boundary` calls use the encoded BTF name; successful loads and both guest completion markers are preserved in the [scope](v-core-time-result-20261010.tar.gz.scope.csv).
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [wide comparisons](v-core-time-result-20261010.tar.gz.final-pairs.csv) preserve actual returned seconds/nanoseconds, the other observation words and recovered signed input bits. The [signed-boundary comparisons](v-core-time-result-20261010.tar.gz.signed-boundary-pairs.csv) cover the INT64 sign boundary. All saved native/BPF words agree; an independent integer division/remainder check in this data review also matches both complete result words. The summary's `distinct_results` describes the sixth observation word, the returned storage size, rather than distinct timespec pairs. Original/native body snippets match exactly after recorded debug removal. Body equality is not a proof of all compiler transformations.
 
-Observed results (source statements, including failed attempts):
+The [host controls](v-core-time-result-20261010.tar.gz.host-controls.csv) separate the first summary from completed scalar/SRet/union/bitfield and two-word controls. Pointer, floating and oversized results remain refused. The archived driver observes integer lanes into initialized storage without treating unspecified aggregate padding as a source obligation. These are host diagnostics, not additional KVM comparisons or admission gains.
 
-- `v-core-time-result-20261010/wide/bpf-kvm.log`: ADMITTED btf=13 functions=2 globals=2 instructions=125
-- `v-core-time-result-20261010/wide/bpf-register-abi.log`: INTEGER_RESULT_ABI ns_to_timespec64 bytes=16
-- `v-core-time-result-20261010/wide/stock-verifier.log`: processed 129 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-- `v-core-time-result-20261010/final/bpf-kvm.log`: ADMITTED btf=13 functions=2 globals=2 instructions=125
-- `v-core-time-result-20261010/final/bpf-register-abi.log`: INTEGER_RESULT_ABI ns_to_timespec64 bytes=16
-- `v-core-time-result-20261010/final/stock-verifier.log`: processed 129 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+Current assessment: these bounded real-source samples support the existing integer aggregate ABI and complete returned-word observation. The [global-name lesson](../../lessons/global-verification-attribution.md) already records this recurrence; no new trap is invented. Prior WK gains remain prior whole-image evidence, with no added gain attributed to this harness change. There are no timing results, pointer-authority or concurrent replacement claims, whole-kernel execution or BusyBox boot. The producer's final report was still awaiting publication at this review; this record uses archived raw independently.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 118 regular files and read 63 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 10.
-
-Table format revision: 2.
-
-CSV extracts: [v-core-time-result-20261010.tar.gz.001.csv](v-core-time-result-20261010.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

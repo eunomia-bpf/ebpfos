@@ -1,0 +1,3 @@
+source,arm,host_diagnostic_pairs,differences,rejected_result_kinds,controls
+v-core-time-result-20261010/host/summary.json,host,630,0,"[""pointer"", ""floating"", ""over_five_output_words""]","[""union_and_bitfield_payload_with_padding"", ""two_integer_words"", ""existing_scalar_result""]"
+v-core-time-result-20261010/host-complete/summary.json,host-complete,840,0,"[""pointer"", ""floating"", ""over_five_output_words""]","[""union_and_bitfield_payload_with_padding"", ""two_integer_words"", ""existing_sret_result"", ""existing_scalar_result""]"

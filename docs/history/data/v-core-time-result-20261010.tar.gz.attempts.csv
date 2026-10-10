@@ -1,0 +1,11 @@
+source,source_line,arm,kind,observation
+v-core-time-result-20261010/wide/native-kvm.log,4109,wide,native,V_SCALAR_RC=0
+v-core-time-result-20261010/wide/bpf-kvm.log,14,wide,bpf,ADMITTED btf=13 functions=2 globals=2 instructions=125
+v-core-time-result-20261010/wide/bpf-kvm.log,15,wide,bpf,MISSING_GLOBAL_ROOT ns_to_timespec64
+v-core-time-result-20261010/wide/bpf-kvm.log,80,wide,bpf,V_SCALAR_RC=1
+v-core-time-result-20261010/final/native-kvm.log,4109,final,native,V_SCALAR_RC=0
+v-core-time-result-20261010/final/bpf-kvm.log,14,final,bpf,ADMITTED btf=13 functions=2 globals=2 instructions=125
+v-core-time-result-20261010/final/bpf-kvm.log,4176,final,bpf,V_SCALAR_RC=0
+v-core-time-result-20261010/signed-boundary/native-kvm.log,141,signed-boundary,native,V_SCALAR_RC=0
+v-core-time-result-20261010/signed-boundary/bpf-kvm.log,14,signed-boundary,bpf,ADMITTED btf=13 functions=2 globals=2 instructions=125
+v-core-time-result-20261010/signed-boundary/bpf-kvm.log,208,signed-boundary,bpf,V_SCALAR_RC=0
