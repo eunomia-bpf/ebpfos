@@ -1,0 +1,13 @@
+source,source_line,diagnostic,scope
+build.log.gz,2,probe.c:89:2: error: function declaration isn’t a prototype [-Werror=strict-prototypes],host module compilation; no KVM execution
+build.log.gz,3,"   89 |  u64 initial, final, mask, current, begin, wait_ns;",host module compilation; no KVM execution
+build.log.gz,13,/workspaces/repository/results/px3-xchg-memory-implicit-lock-20261010-01/build-wtkvk7dk/source/arch/x86/include/asm/current.h:28:17: error: conflicting types for ‘get_current’; have ‘u64()’ {aka ‘long long unsigned int()’},host module compilation; no KVM execution
+build.log.gz,14,   28 | #define current get_current(),host module compilation; no KVM execution
+build.log.gz,16,probe.c:89:28: note: in expansion of macro ‘current’,host module compilation; no KVM execution
+build.log.gz,17,"   89 |  u64 initial, final, mask, current, begin, wait_ns;",host module compilation; no KVM execution
+build.log.gz,19,/workspaces/repository/results/px3-xchg-memory-implicit-lock-20261010-01/build-wtkvk7dk/source/arch/x86/include/asm/current.h:20:44: note: previous definition of ‘get_current’ with type ‘struct task_struct *(void)’,host module compilation; no KVM execution
+build.log.gz,20,   20 | static __always_inline struct task_struct *get_current(void),host module compilation; no KVM execution
+build.log.gz,22,probe.c:115:13: error: lvalue required as left operand of assignment,host module compilation; no KVM execution
+build.log.gz,23,  115 |     current = initial & mask; used = 0; steps = 0; order = 0;,host module compilation; no KVM execution
+build.log.gz,25,probe.c:120:66: error: lvalue required as left operand of assignment,host module compilation; no KVM execution
+build.log.gz,26,  120 |      used |= 1U << j; order |= (j + 1) << (4 * steps++); current = obs[j].incoming & mask;,host module compilation; no KVM execution
