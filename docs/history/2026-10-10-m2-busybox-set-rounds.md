@@ -12411,3 +12411,32 @@ Canonical LLVM 18.1.3 IR/BTF; stock guest image `b068d04e3e74`, BTF `2148e80a7b6
 The [current-source compiler checkpoint/CSV](wk-runs/wk-20261010T162136Z-compiler-checkpoint.md) emits 32 additional originals without losses. All three bodies are outside CORE. RTC repair preserves Linux instructions; parent rows stay unchanged. Partial loads do not replace the completed canonical/replay join above or isolate a rule.
 
 Raw: `results/wk-20261010T132432Z/`, `results/wk-20261010T155611Z/`. [Canonical WK analysis/CSV](wk-runs/wk-20261010T132432Z.md); [changed names CSV](../../experiments/m2-busybox-set/STATUS-132432-changes.csv); [history](2026-10-10-m2-busybox-set-rounds.md). Historical fixtures add no coverage. [IDIOMS](../../experiments/m2-busybox-set/IDIOMS.md) and [switching obligations](../idioms/component-switching.md) remain frozen; P10/VIEWS/model extensions deferred.
+
+## Completed WK 162136 joined and historical raw retired — 2026-10-10 18:22 UTC
+
+| Rule / record | Functions newly admitted | Differential test / evidence |
+| --- | --- | --- |
+| Completed current-source WK `162136` versus `132432` | 6 gained, 0 lost; closures +3; no per-rule attribution | [WK analysis/CSV](wk-runs/wk-20261010T162136Z.md); [M2 STATUS/counts/changes](../../experiments/m2-busybox-set/STATUS.md) join saved per-function outcomes, not entry execution. |
+| Separate RTC physical SRet measurement-entry repair | Both RTC globals admitted/closed, outside frozen CORE | [WK repair/CSV](wk-runs/wk-20261010T162136Z-driver-sret-storage.md); unchanged Linux instructions; excluded from parent totals. |
+
+M2's saved-row join verifies 13,964 compiled, 2,910 admitted and 2,699 closed
+originals. Frozen `132432` CORE membership joins 1,926 measured members,
+782 compiled, 73 admitted and 59 closed, including the two auxiliary thunks.
+No graph reranking occurred. All six full-run admission gains lie outside CORE.
+The parent RTC row remains `not_checked`; its separately repaired successes are
+not substituted into the completed batch. Join publication: `21fb1806d`.
+The superseded one-page reports remain [above](#core-and-status-before-completed-wk-162136-join).
+
+Historical core raw was deleted after every companion was pushed/indexed and
+its actual cutoff passed: [analysis/CSVs](data/m2-core-wk-151459-20261009.tar.gz.md),
+`bd4ba1bf7` and selected index update `e50562bfa`. Another lane retired the
+[historical full join](data/m2-wk-full-151459-20261009.tar.gz.md) and
+[V delta](data/v-wk-delta-151459-20261009.tar.gz.md); M2 observed both already
+absent and reconciled their analysis/CSV availability in `5e2070901` and
+`dcbdfa9a8`. Their published retirement records remain `463afa40c` and
+`e7462b0ef`, respectively. M2 did not delete either again or claim their cleanup.
+
+No uncovered eligible or unrecorded run remains. Next actual cutoff is
+P REP at 18:25:06 UTC, followed by SC pointer-storage records. Documented
+extraction/tool holds and active WK/canonical inputs remain. No M2 compiler,
+verifier, whole-image round or guest ran; boot/BusyBox remains untested.
