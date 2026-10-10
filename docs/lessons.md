@@ -55,6 +55,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [LLVM inbounds did not bound a native array member](lessons/array-member-bounds-versus-allocation.md) — A variable address could reach an adjacent callback while remaining inside its allocation.
 - [The generated global’s unnamed parameter invalidated program BTF](lessons/unnamed-btf-function-parameters.md) — A wrapper’s missing parameter metadata caused libbpf to discard the typed-contract experiment.
 - [Loop state consumed preserved registers before all inputs fit](lessons/px2-call-live-value-spills.md) — Call-boundary spills depended on loop state and retained addresses as well as explicit inputs.
+- [Seeing a callee did not remove its call-boundary spills](lessons/px2-visible-callee-call-boundary.md) — Stronger inferred effects left caller allocation unchanged when the call was retained.
 
 
 ## Verification model
@@ -87,6 +88,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Folding a signed-index bias lost the verifier’s address bounds](lessons/signed-index-bounds-folding.md) — A control for scalar extension also introduced a separate signed table-address failure.
 - [Stock call-chain stack limits depended on private-stack eligibility](lessons/px2-private-stack-call-chains.md) — A possible tail call disabled the mode that admitted separate 320-byte frames.
 - [A context field address was not an allowed map-key pointer](lessons/context-field-as-helper-key.md) — The policy needed a scalar copy whose stack address the helper contract permitted.
+- [A user-copy helper lost the native partial prefix and byte count](lessons/user-copy-partial-prefix.md) — Normalizing errors concealed observable differences in partially completed copies.
+- [A valid user mapping still failed a nofault read](lessons/user-memory-residency-and-sleeping.md) — Faulting access populated an untouched page while nofault access returned EFAULT.
 
 
 ## Components and switching

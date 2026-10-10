@@ -1,27 +1,27 @@
-# A user-copy helper loses the native partial prefix and byte count
+# A user-copy helper lost the native partial prefix and byte count
 
-The syscall-user-memory prototype ran eight-byte copies across a readable
-page and a `PROT_NONE` page in KVM. With one through seven readable bytes,
-native Linux `copy_from_user` retained all those bytes, zeroed the remaining
-tail and returned seven through one uncopied bytes. The compiled component's
-stock `bpf_copy_from_user` helper instead returned `-EFAULT` and cleared all
-eight destination bytes. All seven inputs exposed a difference, even after
-the native carrier normalized its error to `-EFAULT`.
+A stock helper can have different failure semantics from the Linux operation with a similar name. Equal Boolean errors do not preserve a partial result or uncopied-byte count.
 
-This is the wrapper's documented source behavior, confirmed by execution:
-the helper calls `copy_from_user`, then clears the entire destination after
-any nonzero result. A helper name or Boolean error comparison cannot justify
-replacing a native copy whose caller may observe a partial prefix or count.
+## What happened
 
-Evidence: [the prototype](../../experiments/proto/syscall-user-memory/README.md)
-and `results/px3-syscall-user-memory-20261010-03/`, including complete verifier
-logs and all 48 native/BPF cases. Native controls and helper components are
-small diagnostics; no original Linux copy closure was compiled or admitted.
+On 2026-10-10 [910a0618](https://github.com/eunomia-bpf/ebpfos/commit/910a0618) ran eight-byte copies across readable/PROT_NONE page boundaries in four-vCPU repository-test KVM. With one through seven readable bytes, native `copy_from_user` retained the prefix, zeroed the tail and returned the uncopied count. The compiled helper returned EFAULT and cleared all eight bytes: seven expected differences among 48 completed cases, even after native error normalization. Evidence: [the report](../../experiments/proto/syscall-user-memory/README.md), `results/px3-syscall-user-memory-20261010-03/`, complete verifier logs and output rows. These are helper/native controls, with zero original copy-closure or image-function admission credit.
 
-The source-preservation contract is already in
-[user-copies.md](../idioms/user-copies.md) and [design.md](../design.md) P4.
-The experiment adds evidence, not a new rule. A helper can be appropriate
-only when the source does not observe its lost information. Preserving
-arbitrary native short-copy behavior requires the source copy and fault
-recovery paths, rather than a broader helper substitution. Cost of that
-compiled closure remains unmeasured.
+## Root cause
+
+The helper calls native copy_from_user but then clears the whole destination on any nonzero result and exposes an errno, rather than the native uncopied-byte count.
+
+## Options and trade-offs
+
+Using the helper is compact and stock-admissible where the source truly observes neither lost prefix nor count. Substituting it generally changes Linux behavior. Compiling the real copy/fault-recovery closure preserves arbitrary short-copy semantics with more compiler and assembly work; runtime fallback does not establish P3’s static goal. P4 requires exact partial writes and returns, while P6 cost remains unmeasured for that closure. No verifier weakening or new helper policy follows.
+
+## Decision and rule location
+
+[The user-copy idiom](../idioms/user-copies.md) and [design P4](../design.md) own partial-copy semantics. The prototype adds evidence rather than a product entry or blanket substitution.
+
+## Notice it early
+
+Test every readable prefix length and capture destination bytes plus native uncopied count before converting errors. A shared EFAULT result is insufficient.
+
+## Related lessons
+
+[fault semantics](fault-semantics.md), [exception table types](exception-table-types.md), [user memory residency and sleeping](user-memory-residency-and-sleeping.md).

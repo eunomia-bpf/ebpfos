@@ -1,29 +1,27 @@
-# A valid user mapping can still fail a nofault read
+# A valid user mapping still failed a nofault read
 
-In the four-vCPU KVM syscall-user-memory control, an anonymous page was
-mapped but untouched. Each independent read began after `MADV_DONTNEED`,
-with `mincore` reporting nonresident. Native `copy_from_user` and a compiled
-component using stock `bpf_copy_from_user` returned zero successfully and
-made the page resident. Native and BPF nofault reads returned `-EFAULT` and
-left it nonresident. Thus mapped address validity did not imply success
-without a page fault.
+User-address validity does not imply success without resolving a page fault. Choosing nofault access for a valid mapping can change the source’s result and execution-context requirement.
 
-The verifier admitted both helper components as sleepable syscall programs.
-The loaded address remained `scalar()`, legal as the copy helper's
-`ARG_ANYTHING` input, but its direct dereference was rejected as scalar
-memory access. A raw-tracepoint control calling the faulting helper was
-rejected with `sleepable helper bpf_copy_from_user#148 in non-sleepable prog`.
-The native carrier uses the kernel's sleepable entry wrapper and a real
-bounded context buffer; it does not invent pointer authority or IRQ state.
+## What happened
 
-Evidence: [the prototype](../../experiments/proto/syscall-user-memory/README.md)
-and `results/px3-syscall-user-memory-20261010-03/`. The experiment tests
-ordinary anonymous memory, not swapped/file-backed pages, contention,
-signals, user writes or actual task-register typing.
+On 2026-10-10 [910a0618](https://github.com/eunomia-bpf/ebpfos/commit/910a0618) reset anonymous pages with MADV_DONTNEED and checked mincore in four-vCPU repository-test KVM. Native copy_from_user and a compiled sleepable helper returned zero successfully and made the page resident; native/BPF nofault reads returned EFAULT and left it nonresident. Both helper components admitted as sleepable SYSCALL programs. Direct dereference of their scalar address rejected; faulting helper use in raw tracepoint rejected as non-sleepable. Evidence: [the report](../../experiments/proto/syscall-user-memory/README.md), `results/px3-syscall-user-memory-20261010-03/`. The native carrier used the kernel’s bounded sleepable entry wrapper; it supplies no actual task-register typing or compiled syscall-entry result.
 
-The context and semantic requirements remain in [design.md](../design.md)
-P4/P7 and [user-copies.md](../idioms/user-copies.md). Choosing nofault access
-avoids resolving a page fault but changes success into failure for this
-valid input. Sleepable access can populate the page, but its helper's
-partial-copy semantics still differ from the native source. Neither route
-establishes a general compiled syscall entry.
+## Root cause
+
+Nofault operations do not service the missing page, while faulting access can sleep to resolve it. Helper acceptance of address bits as ARG_ANYTHING does not turn them into directly dereferenceable kernel pointers.
+
+## Options and trade-offs
+
+Nofault access avoids resolving faults and can suit source operations with that contract, but is not a faithful replacement for general faulting Linux copies. Sleepable access preserves this valid-page result at context/scheduling cost and still has the separate partial-prefix mismatch. Compiling the actual copy and entry context costs more work but fits P3/P4/P7. Neither helper route grants pointer authority, changes stock rules or demonstrates kernel-wide performance.
+
+## Decision and rule location
+
+[Design P4/P7](../design.md) and [user-copy idiom](../idioms/user-copies.md) own faithful access/context semantics. The native carrier remains diagnostic.
+
+## Notice it early
+
+Test untouched-but-mapped pages separately from resident and invalid pages. Record residency and helper context; check direct dereference independently from helper acceptance.
+
+## Related lessons
+
+[user copy partial prefix](user-copy-partial-prefix.md), [execution context](execution-context.md), [pointer roundtrip origin](pointer-roundtrip-origin.md).
