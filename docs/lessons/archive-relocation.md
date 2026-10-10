@@ -44,6 +44,8 @@ On 2026-10-10 the H1 consolidation check found a newly published [data report](.
 
 Relocated source excerpts can contain meaningful historical text and unusable live navigation at once. Updating rendered targets costs a small documentation change; retaining immutable originals preserves the old evidence without recreating retired files. Treating every copied relative URL as current breaks navigation, while changing the extracted source records would alter the archival observation. This repair affects report readability, not source semantics, verifier admission or performance; [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) owns preservation of the actual observations.
 
+The same presentation defect recurred in the [reader refresh c5904522](https://github.com/eunomia-bpf/ebpfos/commit/c59045221), after [a69ec0f1](https://github.com/eunomia-bpf/ebpfos/commit/a69ec0f19) had repaired it. The regenerated report again copied the four relative lesson targets, including the consolidated DMTCP item. The H1 committed-link check caught the recurrence; the rendered links were repaired again, and the adjacent CSV's bytes were checked unchanged. Inference: regenerating a report from historical extracted strings can undo a presentation-only repair, so refreshed rendered links need resolving from their actual directory. This remains a navigation fix, with no new execution, data collection or compiler policy. [Affected report](../history/data/docs-cleanup-overflow-lesson-index-20261010.tar.gz.md).
+
 ## Notice it early
 
 Run both original and archived paths; check resolved working directory before touching outputs.

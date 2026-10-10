@@ -14,10 +14,10 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `original-index.md`: - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
-- `original-index.md`: - [DMTCP private state could not use the host-shared result filesystem](lessons/dmtcp-shared-result-mapping.md) — MAP_SHARED failed before checkpoint when runtime backing files lived beside retained logs.
-- `original-index.md`: - [Checked multiplication acquired a wide libcall after IR lowering](lessons/backend-overflow-libcalls.md) — Backend expansion of a narrow overflow intrinsic needed faithful two-result lowering before code generation.
-- `original-index.md`: - [A sentinel-loop countdown overwrote the lookup result](lessons/sentinel-loop-result-clobber.md) — Stale byte layout and a shared result register broke a counted lookup.
+- `original-index.md`: - [Assembly spelling is not an instruction semantics](../../lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
+- `original-index.md`: - [DMTCP private state could not use the host-shared result filesystem](https://github.com/eunomia-bpf/ebpfos/blob/4505a83a/docs/lessons/dmtcp-shared-result-mapping.md) — MAP_SHARED failed before checkpoint when runtime backing files lived beside retained logs.
+- `original-index.md`: - [Checked multiplication acquired a wide libcall after IR lowering](../../lessons/backend-overflow-libcalls.md) — Backend expansion of a narrow overflow intrinsic needed faithful two-result lowering before code generation.
+- `original-index.md`: - [A sentinel-loop countdown overwrote the lookup result](../../lessons/sentinel-loop-result-clobber.md) — Stale byte layout and a shared result register broke a counted lookup.
 - `references.txt`: docs/lessons/shared-document-rewrite-lost-entries.md:7:On 2026-10-10 this lessons lane regenerated `docs/lessons.md` from a scratch catalog. [275a028c](https://github.com/eunomia-bpf/ebpfos/commit/275a028c) removed the four historical entries just added by [7d987697](https://github.com/eunomia-bpf/ebpfos/commit/7d987697): callback closure, substituted addresses, verified/executed program divergence and concurrent JIT retirement. The subsequent working-tree audit found those files unindexed, along with the unread-timer lesson. Concurrent arena/BTF additions also appeared twice. [a357a0b2](https://github.com/eunomia-bpf/ebpfos/commit/
 - `docs-cleanup-overflow-lesson-index-20261010.tar.gz:artifact-counts`: regular_files=4
 - `docs-cleanup-overflow-lesson-index-20261010.tar.gz:artifact-counts`: member_bytes=143980
