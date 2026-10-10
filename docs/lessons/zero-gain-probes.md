@@ -62,6 +62,26 @@ This check is the 2026-10-10 [bbd1e744](https://github.com/eunomia-bpf/ebpfos/co
 
 Inference: candidate prevalence was mistaken for an immediately removable first failure; the affected functions still had other compiler, prototype, descriptor or memory barriers.
 
+## Unchanged totals concealed remaining barriers, 2026-10-10
+
+The [complete WK compilation checkpoint/CSV](../history/wk-runs/wk-20261010T181917Z-compiler-checkpoint.md)
+retains 13,964 compiled originals with zero named compilation gains/losses.
+Four actual first failures nevertheless move from an unproved C-call DF
+contract to missing linked scalar register ABI; those bodies remain uncompiled.
+The cause counts move 8→4 and 41→45. A newly recorded static-call edge also
+raises `memremap` reach from 15 to 8,974 compiled originals, while aggregate
+source root-stop counts remain equal. Independent reverse traversals confirm
+both missing-callee counts; no new compiler or guest is invoked by this readback.
+
+An initial publication assertion assumed all cause/blocker rows were equal
+because compiled flags and stop totals matched. It fails before any dependent
+publication mutation. Raw `results/wk-20261010T181917Z/compiler-checkpoint/`
+retains that failure, full terminal-log checks, actual changed cause members
+and the new `_printk`→`memremap` source path. Removing an earlier obligation
+can expose another barrier without an emitted or admitted body. Compare the
+remaining first failures and target reach before inferring a gain; this
+recurs within the existing expected-gain problem and adds no compiler rule.
+
 ## Options and trade-offs
 
 A broad prototype can teach an important semantic fact but takes effort and may add no admitted source. Ranking first failures and checking remaining dependencies costs report analysis and targets useful work. A representative differential remains necessary for fidelity even when gain is predicted. Neither expected gain nor a host probe proves stock acceptance or runtime performance.
