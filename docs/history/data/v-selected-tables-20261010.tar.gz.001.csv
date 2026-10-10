@@ -1,0 +1,695 @@
+member,line_in_preview,record,key,value
+v-selected-tables-20261010/compiler-identities.json,0,json,compiler,Ubuntu LLVM version 18.1.3
+v-selected-tables-20261010/compiler-identities.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-selected-tables-20261010/compiler-identities.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-selected-tables-20261010/compiler-identities.json,0,json,artifacts.tables-baseline.so,4a5f8e09f4b24f34231aa191dc62f682e09f6c8f57c16fd1d538850fbafbc367
+v-selected-tables-20261010/compiler-identities.json,0,json,artifacts.tables.so,c728a3a1857f2402244c5e46eb694e2a937f9d33ec0085c07ee1badbdb140743
+v-selected-tables-20261010/compiler-identities.json,0,json,artifacts.subprograms.so,6bbfb64b704bf2ed346b8337734dfbb55fd0842f3945719d6c62ded622cbcf95
+v-selected-tables-20261010/compiler-identities.json,0,json,artifacts.abi.so,e2e792d0cca5f4a41f50c8ca00ca948a5cf4c825344a9fd8e52818f38cbe0c5f
+v-selected-tables-20261010/compiler-identities.json,0,json,artifacts.compiler-base.tar.gz,9ed05866022e4ae10c8deb62cc80bf33a4993ea1afd8ee85d695fff7cc46ed4e
+v-selected-tables-20261010/compiler-identities.json,0,json,artifacts.opcode-source.bc,d30579ca67eb3ed1c4c3946f935e6bb67c606667509abe9b749bf4151ae5edde
+v-selected-tables-20261010/differential/commands.json,0,json,.length,2
+v-selected-tables-20261010/differential/commands.json,0,json,[0].label,build-driver
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv.length,15
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[0],clang++-18
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[1],-I/usr/lib/llvm-18/include
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[2],-std=c++17
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[3],-fno-exceptions
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[4],-funwind-tables
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[5],-D_GNU_SOURCE
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[6],-D__STDC_CONSTANT_MACROS
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[7],-D__STDC_FORMAT_MACROS
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[8],-D__STDC_LIMIT_MACROS
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[9],-O2
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[11],-L/usr/lib/llvm-18/lib
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[12],-lLLVM-18
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[13],-o
+v-selected-tables-20261010/differential/commands.json,0,json,[0].argv[14],/workspaces/repository/.build/v-selected-tables-20261010/kvm/driver
+v-selected-tables-20261010/differential/commands.json,0,json,[0].returncode,0
+v-selected-tables-20261010/differential/commands.json,0,json,[1].label,native-source
+v-selected-tables-20261010/differential/commands.json,0,json,[1].argv.length,8
+v-selected-tables-20261010/differential/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/v-selected-tables-20261010/kvm/driver
+v-selected-tables-20261010/differential/commands.json,0,json,[1].argv[1],--native
+v-selected-tables-20261010/differential/commands.json,0,json,[1].argv[2],--input
+v-selected-tables-20261010/differential/commands.json,0,json,[1].argv[3],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-selected-tables-20261010/differential/commands.json,0,json,[1].argv[4],--entry
+v-selected-tables-20261010/differential/commands.json,0,json,[1].argv[5],bpf_opcode_in_insntable
+v-selected-tables-20261010/differential/commands.json,0,json,[1].argv[6],--out
+v-selected-tables-20261010/differential/commands.json,0,json,[1].argv[7],/workspaces/repository/.build/v-selected-tables-20261010/kvm/native.bc
+v-selected-tables-20261010/differential/commands.json,0,json,[1].returncode,2
+v-selected-tables-20261010/differential-baseline/bpf-kvm.log,13,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=13
+v-selected-tables-20261010/differential-baseline/bpf-kvm.log,13,field,btf,13
+v-selected-tables-20261010/differential-baseline/bpf-kvm.log,13,field,functions,2
+v-selected-tables-20261010/differential-baseline/bpf-kvm.log,13,field,globals,2
+v-selected-tables-20261010/differential-baseline/bpf-kvm.log,13,field,instructions,13
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,.length,11
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].label,build-driver
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv.length,15
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[0],clang++-18
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[1],-I/usr/lib/llvm-18/include
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[2],-std=c++17
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[3],-fno-exceptions
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[4],-funwind-tables
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[5],-D_GNU_SOURCE
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[6],-D__STDC_CONSTANT_MACROS
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[7],-D__STDC_FORMAT_MACROS
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[8],-D__STDC_LIMIT_MACROS
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[9],-O2
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[11],-L/usr/lib/llvm-18/lib
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[12],-lLLVM-18
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[13],-o
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[14],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/driver
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[0].returncode,0
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[1].label,native-source
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[1].argv.length,8
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/driver
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[1].argv[1],--native
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[1].argv[2],--input
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[1].argv[3],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[1].argv[4],--entry
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[1].argv[5],bpf_opcode_in_insntable
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[1].argv[6],--out
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[1].argv[7],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/native.bc
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[1].returncode,0
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[2].label,bpf-source
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[2].argv.length,7
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[0],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/driver
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[1],--input
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/bpf-source.bc
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[3],--entry
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[4],bpf_opcode_in_insntable
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[5],--out
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/bpf.bc
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[2].returncode,0
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[3].label,bpf-constant-tables
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[3].argv.length,8
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[0],opt-18
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[3],/workspaces/repository/results/v-selected-tables-20261010/tables-baseline.so
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[4],"-passes=ebpfos-constant-table-loads,verify"
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/bpf.bc
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[6],-o
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/tables.bc
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[3].returncode,0
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[4].label,bpf-register-abi
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[4].argv.length,8
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[0],opt-18
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[3],/workspaces/repository/results/v-selected-tables-20261010/abi.so
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/tables.bc
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[6],-o
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/register-abi.bc
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[4].returncode,0
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[5].label,bpf-export-linkage
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[5].argv.length,8
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[0],opt-18
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[2],-load-pass-plugin
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[3],/workspaces/repository/results/v-selected-tables-20261010/subprograms.so
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/register-abi.bc
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[6],-o
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/fixed.bc
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[5].returncode,0
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[6].label,bpf-object
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[6].argv.length,7
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[0],llc-18
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[2],-mcpu=v3
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[3],-filetype=obj
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[4],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/fixed.bc
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[5],-o
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[6],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/program.o
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[6].returncode,0
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[7].label,native-runner
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[7].argv.length,8
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[0],clang-18
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[1],-O2
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[2],-static
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[3],-DNATIVE_ORACLE
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[5],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/native.bc
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[6],-o
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[7],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/native
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[7].returncode,0
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].label,bpf-runner
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv.length,14
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[0],clang-18
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[1],-O2
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[2],-static
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[4],-I
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[5],/workspaces/repository/kernel/tools/lib
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[6],-I
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[7],/workspaces/repository/kernel/tools/include
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[9],-lelf
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[10],-lz
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[11],-lzstd
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[12],-o
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[13],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/bpf
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[8].returncode,0
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].label,native-kvm
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv.length,16
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[0],qemu-system-x86_64
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[1],-enable-kvm
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[2],-cpu
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[3],host
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[4],-smp
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[5],4
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[6],-m
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[7],1024
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[8],-kernel
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[10],-initrd
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[11],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/native-initramfs.gz
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[12],-append
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[14],-nographic
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].argv[15],-no-reboot
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].returncode,0
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[9].stopped_after_marker,true
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].label,bpf-kvm
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv.length,16
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[0],qemu-system-x86_64
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[1],-enable-kvm
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[2],-cpu
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[3],host
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[4],-smp
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[5],4
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[6],-m
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[7],1024
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[8],-kernel
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[10],-initrd
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[11],/workspaces/repository/.build/v-selected-tables-20261010/kvm-baseline/bpf-initramfs.gz
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[12],-append
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[14],-nographic
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].argv[15],-no-reboot
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].returncode,0
+v-selected-tables-20261010/differential-baseline/commands.json,0,json,[10].stopped_after_marker,true
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,entry,bpf_opcode_in_insntable
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,paired_cases,4096
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,differences,0
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,writer_address_input_mask,null
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,scalar_input_limit,null
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,percpu_scalar_storage,false
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,observation_start,null
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,observation_selector,false
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,writer_view,null
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,pinned_guest_cpu,null
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,verifier_entry,__wk_btf_6270665f6f70636f64655f696e5f696e736e7461626c65
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,distinct_results.length,2
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,distinct_results[0],0000000000000000
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,distinct_results[1],0000000000000001
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,first_argument_range.length,2
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,first_argument_range[0],0
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,first_argument_range[1],255
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,vcpus,4
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,input_seed_stride,1
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,native_control_bitcode,null
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,bpf_unit,/workspaces/repository/results/v-selected-tables-20261010/opcode-source.bc.gz
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,bpf_control_bitcode,null
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-selected-tables-20261010/differential-baseline/comparison.json,0,json,plugin_sha256,6bbfb64b704bf2ed346b8337734dfbb55fd0842f3945719d6c62ded622cbcf95
+v-selected-tables-20261010/differential-baseline/stock-verifier.log,75,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-selected-tables-20261010/regression/commands.json,0,json,.length,21
+v-selected-tables-20261010/regression/commands.json,0,json,[0].argv.length,4
+v-selected-tables-20261010/regression/commands.json,0,json,[0].argv[0],llvm-as-18
+v-selected-tables-20261010/regression/commands.json,0,json,[0].argv[1],results/v-selected-tables-20261010/regression/source.ll
+v-selected-tables-20261010/regression/commands.json,0,json,[0].argv[2],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[0].argv[3],results/v-selected-tables-20261010/regression/source.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[0].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[1].argv.length,6
+v-selected-tables-20261010/regression/commands.json,0,json,[1].argv[0],opt-18
+v-selected-tables-20261010/regression/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-selected-tables-20261010/tables.so
+v-selected-tables-20261010/regression/commands.json,0,json,[1].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-selected-tables-20261010/regression/commands.json,0,json,[1].argv[3],results/v-selected-tables-20261010/regression/source.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[1].argv[4],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[1].argv[5],results/v-selected-tables-20261010/regression/fixed.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[1].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[2].argv.length,6
+v-selected-tables-20261010/regression/commands.json,0,json,[2].argv[0],opt-18
+v-selected-tables-20261010/regression/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-selected-tables-20261010/tables.so
+v-selected-tables-20261010/regression/commands.json,0,json,[2].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-selected-tables-20261010/regression/commands.json,0,json,[2].argv[3],results/v-selected-tables-20261010/regression/fixed.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[2].argv[4],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[2].argv[5],results/v-selected-tables-20261010/regression/twice.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[2].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[3].argv.length,4
+v-selected-tables-20261010/regression/commands.json,0,json,[3].argv[0],llvm-dis-18
+v-selected-tables-20261010/regression/commands.json,0,json,[3].argv[1],results/v-selected-tables-20261010/regression/fixed.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[3].argv[2],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[3].argv[3],-
+v-selected-tables-20261010/regression/commands.json,0,json,[3].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[4].argv.length,4
+v-selected-tables-20261010/regression/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-selected-tables-20261010/regression/commands.json,0,json,[4].argv[1],results/v-selected-tables-20261010/regression/twice.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[4].argv[2],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[4].argv[3],-
+v-selected-tables-20261010/regression/commands.json,0,json,[4].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[5].argv.length,7
+v-selected-tables-20261010/regression/commands.json,0,json,[5].argv[0],llc-18
+v-selected-tables-20261010/regression/commands.json,0,json,[5].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-selected-tables-20261010/regression/commands.json,0,json,[5].argv[2],-relocation-model=pic
+v-selected-tables-20261010/regression/commands.json,0,json,[5].argv[3],-filetype=obj
+v-selected-tables-20261010/regression/commands.json,0,json,[5].argv[4],results/v-selected-tables-20261010/regression/source.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[5].argv[5],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[5].argv[6],results/v-selected-tables-20261010/regression/source.o
+v-selected-tables-20261010/regression/commands.json,0,json,[5].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[6].argv.length,5
+v-selected-tables-20261010/regression/commands.json,0,json,[6].argv[0],clang-18
+v-selected-tables-20261010/regression/commands.json,0,json,[6].argv[1],-shared
+v-selected-tables-20261010/regression/commands.json,0,json,[6].argv[2],results/v-selected-tables-20261010/regression/source.o
+v-selected-tables-20261010/regression/commands.json,0,json,[6].argv[3],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[6].argv[4],results/v-selected-tables-20261010/regression/source.so
+v-selected-tables-20261010/regression/commands.json,0,json,[6].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[7].argv.length,7
+v-selected-tables-20261010/regression/commands.json,0,json,[7].argv[0],llc-18
+v-selected-tables-20261010/regression/commands.json,0,json,[7].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-selected-tables-20261010/regression/commands.json,0,json,[7].argv[2],-relocation-model=pic
+v-selected-tables-20261010/regression/commands.json,0,json,[7].argv[3],-filetype=obj
+v-selected-tables-20261010/regression/commands.json,0,json,[7].argv[4],results/v-selected-tables-20261010/regression/fixed.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[7].argv[5],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[7].argv[6],results/v-selected-tables-20261010/regression/fixed.o
+v-selected-tables-20261010/regression/commands.json,0,json,[7].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[8].argv.length,5
+v-selected-tables-20261010/regression/commands.json,0,json,[8].argv[0],clang-18
+v-selected-tables-20261010/regression/commands.json,0,json,[8].argv[1],-shared
+v-selected-tables-20261010/regression/commands.json,0,json,[8].argv[2],results/v-selected-tables-20261010/regression/fixed.o
+v-selected-tables-20261010/regression/commands.json,0,json,[8].argv[3],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[8].argv[4],results/v-selected-tables-20261010/regression/fixed.so
+v-selected-tables-20261010/regression/commands.json,0,json,[8].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[9].argv.length,5
+v-selected-tables-20261010/regression/commands.json,0,json,[9].argv[0],opt-18
+v-selected-tables-20261010/regression/commands.json,0,json,[9].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-selected-tables-20261010/regression/commands.json,0,json,[9].argv[2],results/v-selected-tables-20261010/regression/source.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[9].argv[3],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[9].argv[4],results/v-selected-tables-20261010/regression/native.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[9].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[10].argv.length,6
+v-selected-tables-20261010/regression/commands.json,0,json,[10].argv[0],opt-18
+v-selected-tables-20261010/regression/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/results/v-selected-tables-20261010/tables.so
+v-selected-tables-20261010/regression/commands.json,0,json,[10].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-selected-tables-20261010/regression/commands.json,0,json,[10].argv[3],results/v-selected-tables-20261010/regression/native.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[10].argv[4],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[10].argv[5],results/v-selected-tables-20261010/regression/native-fixed.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[10].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[11].argv.length,4
+v-selected-tables-20261010/regression/commands.json,0,json,[11].argv[0],llvm-dis-18
+v-selected-tables-20261010/regression/commands.json,0,json,[11].argv[1],results/v-selected-tables-20261010/regression/native.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[11].argv[2],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[11].argv[3],-
+v-selected-tables-20261010/regression/commands.json,0,json,[11].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[12].argv.length,4
+v-selected-tables-20261010/regression/commands.json,0,json,[12].argv[0],llvm-dis-18
+v-selected-tables-20261010/regression/commands.json,0,json,[12].argv[1],results/v-selected-tables-20261010/regression/native-fixed.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[12].argv[2],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[12].argv[3],-
+v-selected-tables-20261010/regression/commands.json,0,json,[12].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[13].argv.length,4
+v-selected-tables-20261010/regression/commands.json,0,json,[13].argv[0],llvm-as-18
+v-selected-tables-20261010/regression/commands.json,0,json,[13].argv[1],results/v-selected-tables-20261010/regression/packed-source.ll
+v-selected-tables-20261010/regression/commands.json,0,json,[13].argv[2],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[13].argv[3],results/v-selected-tables-20261010/regression/packed-source.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[13].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[14].argv.length,6
+v-selected-tables-20261010/regression/commands.json,0,json,[14].argv[0],opt-18
+v-selected-tables-20261010/regression/commands.json,0,json,[14].argv[1],-load-pass-plugin=/workspaces/repository/results/v-selected-tables-20261010/tables.so
+v-selected-tables-20261010/regression/commands.json,0,json,[14].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-selected-tables-20261010/regression/commands.json,0,json,[14].argv[3],results/v-selected-tables-20261010/regression/packed-source.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[14].argv[4],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[14].argv[5],results/v-selected-tables-20261010/regression/packed-fixed.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[14].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[15].argv.length,4
+v-selected-tables-20261010/regression/commands.json,0,json,[15].argv[0],llvm-dis-18
+v-selected-tables-20261010/regression/commands.json,0,json,[15].argv[1],results/v-selected-tables-20261010/regression/packed-fixed.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[15].argv[2],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[15].argv[3],-
+v-selected-tables-20261010/regression/commands.json,0,json,[15].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[16].argv.length,6
+v-selected-tables-20261010/regression/commands.json,0,json,[16].argv[0],opt-18
+v-selected-tables-20261010/regression/commands.json,0,json,[16].argv[1],-load-pass-plugin=/workspaces/repository/results/v-selected-tables-20261010/tables.so
+v-selected-tables-20261010/regression/commands.json,0,json,[16].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-selected-tables-20261010/regression/commands.json,0,json,[16].argv[3],results/v-selected-tables-20261010/regression/packed-fixed.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[16].argv[4],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[16].argv[5],results/v-selected-tables-20261010/regression/packed-twice.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[16].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[17].argv.length,7
+v-selected-tables-20261010/regression/commands.json,0,json,[17].argv[0],llc-18
+v-selected-tables-20261010/regression/commands.json,0,json,[17].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-selected-tables-20261010/regression/commands.json,0,json,[17].argv[2],-relocation-model=pic
+v-selected-tables-20261010/regression/commands.json,0,json,[17].argv[3],-filetype=obj
+v-selected-tables-20261010/regression/commands.json,0,json,[17].argv[4],results/v-selected-tables-20261010/regression/packed-source.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[17].argv[5],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[17].argv[6],results/v-selected-tables-20261010/regression/packed-source.o
+v-selected-tables-20261010/regression/commands.json,0,json,[17].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[18].argv.length,5
+v-selected-tables-20261010/regression/commands.json,0,json,[18].argv[0],clang-18
+v-selected-tables-20261010/regression/commands.json,0,json,[18].argv[1],-shared
+v-selected-tables-20261010/regression/commands.json,0,json,[18].argv[2],results/v-selected-tables-20261010/regression/packed-source.o
+v-selected-tables-20261010/regression/commands.json,0,json,[18].argv[3],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[18].argv[4],results/v-selected-tables-20261010/regression/packed-source.so
+v-selected-tables-20261010/regression/commands.json,0,json,[18].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[19].argv.length,7
+v-selected-tables-20261010/regression/commands.json,0,json,[19].argv[0],llc-18
+v-selected-tables-20261010/regression/commands.json,0,json,[19].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-selected-tables-20261010/regression/commands.json,0,json,[19].argv[2],-relocation-model=pic
+v-selected-tables-20261010/regression/commands.json,0,json,[19].argv[3],-filetype=obj
+v-selected-tables-20261010/regression/commands.json,0,json,[19].argv[4],results/v-selected-tables-20261010/regression/packed-fixed.bc
+v-selected-tables-20261010/regression/commands.json,0,json,[19].argv[5],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[19].argv[6],results/v-selected-tables-20261010/regression/packed-fixed.o
+v-selected-tables-20261010/regression/commands.json,0,json,[19].returncode,0
+v-selected-tables-20261010/regression/commands.json,0,json,[20].argv.length,5
+v-selected-tables-20261010/regression/commands.json,0,json,[20].argv[0],clang-18
+v-selected-tables-20261010/regression/commands.json,0,json,[20].argv[1],-shared
+v-selected-tables-20261010/regression/commands.json,0,json,[20].argv[2],results/v-selected-tables-20261010/regression/packed-fixed.o
+v-selected-tables-20261010/regression/commands.json,0,json,[20].argv[3],-o
+v-selected-tables-20261010/regression/commands.json,0,json,[20].argv[4],results/v-selected-tables-20261010/regression/packed-fixed.so
+v-selected-tables-20261010/regression/commands.json,0,json,[20].returncode,0
+v-selected-tables-20261010/regression/fixed-ir.log,37,repeated_observation,occurrences,11
+v-selected-tables-20261010/regression/fixed-ir.log,37,repeated_observation,last_source_line,132
+v-selected-tables-20261010/regression/fixed-ir.log,56,repeated_observation,occurrences,2
+v-selected-tables-20261010/regression/fixed-ir.log,56,repeated_observation,last_source_line,134
+v-selected-tables-20261010/regression/fixed-ir.log,61,repeated_observation,occurrences,2
+v-selected-tables-20261010/regression/fixed-ir.log,61,repeated_observation,last_source_line,139
+v-selected-tables-20261010/regression/fixed-ir.log,37,observation,text,br label %table.result
+v-selected-tables-20261010/regression/fixed-ir.log,56,observation,text,"table.result:                                     ; preds = %table.next4, %table.element3, %table.element1, %table.element"
+v-selected-tables-20261010/regression/fixed-ir.log,61,observation,text,read:                                             ; preds = %table.result
+v-selected-tables-20261010/regression/fixed-ir.log,65,observation,text,empty:                                            ; preds = %table.result
+v-selected-tables-20261010/regression/fixed-ir.log,94,observation,text,"table.result:                                     ; preds = %table.next2, %table.element1, %table.element"
+v-selected-tables-20261010/regression/fixed-ir.log,143,observation,text,"empty:                                            ; preds = %table.result, %0"
+v-selected-tables-20261010/regression/summary.json,0,json,pointer_origins_preserved,true
+v-selected-tables-20261010/regression/summary.json,0,json,scalar_values_preserved,true
+v-selected-tables-20261010/regression/summary.json,0,json,modular_gep_indices_preserved,true
+v-selected-tables-20261010/regression/summary.json,0,json,host_comparisons,30
+v-selected-tables-20261010/regression/summary.json,0,json,source_index_based_null_test_preserved,true
+v-selected-tables-20261010/regression/summary.json,0,json,mutable_weak_volatile_atomic_and_mismatched_objects_excluded,true
+v-selected-tables-20261010/regression/summary.json,0,json,function_tables_excluded,true
+v-selected-tables-20261010/regression/summary.json,0,json,native_unchanged,true
+v-selected-tables-20261010/regression/summary.json,0,json,idempotent,true
+v-selected-tables-20261010/regression/summary.json,0,json,packed_integer_host_cases,867
+v-selected-tables-20261010/regression/summary.json,0,json,packed_selection_limit,32
+v-selected-tables-20261010/regression/summary.json,0,json,packed_capacity_partial_volatile_atomic_excluded,true
+v-selected-tables-20261010/regression/summary.json,0,json,stock_admission_claim,false
+v-selected-tables-20261010/regression/twice-ir.log,37,repeated_observation,occurrences,11
+v-selected-tables-20261010/regression/twice-ir.log,37,repeated_observation,last_source_line,132
+v-selected-tables-20261010/regression/twice-ir.log,56,repeated_observation,occurrences,2
+v-selected-tables-20261010/regression/twice-ir.log,56,repeated_observation,last_source_line,134
+v-selected-tables-20261010/regression/twice-ir.log,61,repeated_observation,occurrences,2
+v-selected-tables-20261010/regression/twice-ir.log,61,repeated_observation,last_source_line,139
+v-selected-tables-20261010/regression/twice-ir.log,37,observation,text,br label %table.result
+v-selected-tables-20261010/regression/twice-ir.log,56,observation,text,"table.result:                                     ; preds = %table.next4, %table.element3, %table.element1, %table.element"
+v-selected-tables-20261010/regression/twice-ir.log,61,observation,text,read:                                             ; preds = %table.result
+v-selected-tables-20261010/regression/twice-ir.log,65,observation,text,empty:                                            ; preds = %table.result
+v-selected-tables-20261010/regression/twice-ir.log,94,observation,text,"table.result:                                     ; preds = %table.next2, %table.element1, %table.element"
+v-selected-tables-20261010/regression/twice-ir.log,143,observation,text,"empty:                                            ; preds = %table.result, %0"
+v-selected-tables-20261010/summary.json,0,json,change,Scalar differential driver accepts exact integer widths 1–64
+v-selected-tables-20261010/summary.json,0,json,new_rule_admission_delta,0
+v-selected-tables-20261010/summary.json,0,json,whole_image_delta,Earlier scalar-extension rule awaits WK full-run measurement
+v-selected-tables-20261010/summary.json,0,json,original_source,bpf_opcode_in_insntable
+v-selected-tables-20261010/summary.json,0,json,root_slots,6
+v-selected-tables-20261010/summary.json,0,json,processed_instructions,12
+v-selected-tables-20261010/summary.json,0,json,stock_instruction_limit,1000000
+v-selected-tables-20261010/summary.json,0,json,total_states,1
+v-selected-tables-20261010/summary.json,0,json,peak_states,1
+v-selected-tables-20261010/summary.json,0,json,paired_cases,4096
+v-selected-tables-20261010/summary.json,0,json,differences,0
+v-selected-tables-20261010/summary.json,0,json,input_values,256
+v-selected-tables-20261010/summary.json,0,json,result_counts.0000000000000000,2032
+v-selected-tables-20261010/summary.json,0,json,result_counts.0000000000000001,2064
+v-selected-tables-20261010/summary.json,0,json,candidate.shipped,false
+v-selected-tables-20261010/summary.json,0,json,candidate.reason,Current baseline already admits the target after the scalar-extension repair
+v-selected-tables-20261010/summary.json,0,json,candidate.host.host_paired_cases,1112
+v-selected-tables-20261010/summary.json,0,json,candidate.host.differences,0
+v-selected-tables-20261010/summary.json,0,json,candidate.host.widths.length,4
+v-selected-tables-20261010/summary.json,0,json,candidate.host.widths[0],8
+v-selected-tables-20261010/summary.json,0,json,candidate.host.widths[1],16
+v-selected-tables-20261010/summary.json,0,json,candidate.host.widths[2],32
+v-selected-tables-20261010/summary.json,0,json,candidate.host.widths[3],64
+v-selected-tables-20261010/summary.json,0,json,candidate.host.integer_loads_removed,8
+v-selected-tables-20261010/summary.json,0,json,candidate.host.exclusions.length,10
+v-selected-tables-20261010/summary.json,0,json,candidate.host.exclusions[0],smaller
+v-selected-tables-20261010/summary.json,0,json,candidate.host.exclusions[1],reinterpret
+v-selected-tables-20261010/summary.json,0,json,candidate.host.exclusions[2],padded_view
+v-selected-tables-20261010/summary.json,0,json,candidate.host.exclusions[3],partial
+v-selected-tables-20261010/summary.json,0,json,candidate.host.exclusions[4],mutable
+v-selected-tables-20261010/summary.json,0,json,candidate.host.exclusions[5],weak
+v-selected-tables-20261010/summary.json,0,json,candidate.host.exclusions[6],large
+v-selected-tables-20261010/summary.json,0,json,candidate.host.exclusions[7],poisoned
+v-selected-tables-20261010/summary.json,0,json,candidate.host.exclusions[8],volatile
+v-selected-tables-20261010/summary.json,0,json,candidate.host.exclusions[9],atomic
+v-selected-tables-20261010/summary.json,0,json,candidate.kvm_execution,unrun
+v-selected-tables-20261010/summary.json,0,json,initial_driver_failure,32/64-bit-only filter returned status 2 before KVM
+v-selected-tables-20261010/views/commands.json,0,json,.length,14
+v-selected-tables-20261010/views/commands.json,0,json,[0].argv.length,4
+v-selected-tables-20261010/views/commands.json,0,json,[0].argv[0],llvm-as-18
+v-selected-tables-20261010/views/commands.json,0,json,[0].argv[1],results/v-selected-tables-20261010/views/source.ll
+v-selected-tables-20261010/views/commands.json,0,json,[0].argv[2],-o
+v-selected-tables-20261010/views/commands.json,0,json,[0].argv[3],results/v-selected-tables-20261010/views/source.bc
+v-selected-tables-20261010/views/commands.json,0,json,[0].rc,0
+v-selected-tables-20261010/views/commands.json,0,json,[1].argv.length,6
+v-selected-tables-20261010/views/commands.json,0,json,[1].argv[0],opt-18
+v-selected-tables-20261010/views/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-selected-tables-20261010/tables.so
+v-selected-tables-20261010/views/commands.json,0,json,[1].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-selected-tables-20261010/views/commands.json,0,json,[1].argv[3],results/v-selected-tables-20261010/views/source.bc
+v-selected-tables-20261010/views/commands.json,0,json,[1].argv[4],-o
+v-selected-tables-20261010/views/commands.json,0,json,[1].argv[5],results/v-selected-tables-20261010/views/fixed.bc
+v-selected-tables-20261010/views/commands.json,0,json,[1].rc,0
+v-selected-tables-20261010/views/commands.json,0,json,[2].argv.length,6
+v-selected-tables-20261010/views/commands.json,0,json,[2].argv[0],opt-18
+v-selected-tables-20261010/views/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-selected-tables-20261010/tables.so
+v-selected-tables-20261010/views/commands.json,0,json,[2].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-selected-tables-20261010/views/commands.json,0,json,[2].argv[3],results/v-selected-tables-20261010/views/fixed.bc
+v-selected-tables-20261010/views/commands.json,0,json,[2].argv[4],-o
+v-selected-tables-20261010/views/commands.json,0,json,[2].argv[5],results/v-selected-tables-20261010/views/twice.bc
+v-selected-tables-20261010/views/commands.json,0,json,[2].rc,0
+v-selected-tables-20261010/views/commands.json,0,json,[3].argv.length,3
+v-selected-tables-20261010/views/commands.json,0,json,[3].argv[0],llvm-diff-18
+v-selected-tables-20261010/views/commands.json,0,json,[3].argv[1],results/v-selected-tables-20261010/views/fixed.bc
+v-selected-tables-20261010/views/commands.json,0,json,[3].argv[2],results/v-selected-tables-20261010/views/twice.bc
+v-selected-tables-20261010/views/commands.json,0,json,[3].rc,0
+v-selected-tables-20261010/views/commands.json,0,json,[4].argv.length,4
+v-selected-tables-20261010/views/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-selected-tables-20261010/views/commands.json,0,json,[4].argv[1],results/v-selected-tables-20261010/views/fixed.bc
+v-selected-tables-20261010/views/commands.json,0,json,[4].argv[2],-o
+v-selected-tables-20261010/views/commands.json,0,json,[4].argv[3],-
+v-selected-tables-20261010/views/commands.json,0,json,[4].rc,0
+v-selected-tables-20261010/views/commands.json,0,json,[5].argv.length,7
+v-selected-tables-20261010/views/commands.json,0,json,[5].argv[0],opt-18
+v-selected-tables-20261010/views/commands.json,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/results/v-selected-tables-20261010/tables.so
+v-selected-tables-20261010/views/commands.json,0,json,[5].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-selected-tables-20261010/views/commands.json,0,json,[5].argv[3],-mtriple=x86_64-pc-linux-gnu
+v-selected-tables-20261010/views/commands.json,0,json,[5].argv[4],results/v-selected-tables-20261010/views/source.bc
+v-selected-tables-20261010/views/commands.json,0,json,[5].argv[5],-o
+v-selected-tables-20261010/views/commands.json,0,json,[5].argv[6],results/v-selected-tables-20261010/views/native-kept.bc
+v-selected-tables-20261010/views/commands.json,0,json,[5].rc,0
+v-selected-tables-20261010/views/commands.json,0,json,[6].argv.length,3
+v-selected-tables-20261010/views/commands.json,0,json,[6].argv[0],llvm-diff-18
+v-selected-tables-20261010/views/commands.json,0,json,[6].argv[1],results/v-selected-tables-20261010/views/source.bc
+v-selected-tables-20261010/views/commands.json,0,json,[6].argv[2],results/v-selected-tables-20261010/views/native-kept.bc
+v-selected-tables-20261010/views/commands.json,0,json,[6].rc,0
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv.length,20
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[0],llvm-extract-18
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[1],--func=record_to_array8
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[2],--func=array_to_record8
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[3],--func=record_to_array16
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[4],--func=array_to_record16
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[5],--func=record_to_array32
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[6],--func=array_to_record32
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[7],--func=record_to_array64
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[8],--func=array_to_record64
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[9],--glob=record8
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[10],--glob=array8
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[11],--glob=record16
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[12],--glob=array16
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[13],--glob=record32
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[14],--glob=array32
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[15],--glob=record64
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[16],--glob=array64
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[17],results/v-selected-tables-20261010/views/source.bc
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[18],-o
+v-selected-tables-20261010/views/commands.json,0,json,[7].argv[19],results/v-selected-tables-20261010/views/source-leaf.bc
+v-selected-tables-20261010/views/commands.json,0,json,[7].rc,0
+v-selected-tables-20261010/views/commands.json,0,json,[8].argv.length,7
+v-selected-tables-20261010/views/commands.json,0,json,[8].argv[0],llc-18
+v-selected-tables-20261010/views/commands.json,0,json,[8].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-selected-tables-20261010/views/commands.json,0,json,[8].argv[2],-relocation-model=pic
+v-selected-tables-20261010/views/commands.json,0,json,[8].argv[3],-filetype=obj
+v-selected-tables-20261010/views/commands.json,0,json,[8].argv[4],results/v-selected-tables-20261010/views/source-leaf.bc
+v-selected-tables-20261010/views/commands.json,0,json,[8].argv[5],-o
+v-selected-tables-20261010/views/commands.json,0,json,[8].argv[6],results/v-selected-tables-20261010/views/source.o
+v-selected-tables-20261010/views/commands.json,0,json,[8].rc,0
+v-selected-tables-20261010/views/commands.json,0,json,[9].argv.length,5
+v-selected-tables-20261010/views/commands.json,0,json,[9].argv[0],clang-18
+v-selected-tables-20261010/views/commands.json,0,json,[9].argv[1],-shared
+v-selected-tables-20261010/views/commands.json,0,json,[9].argv[2],results/v-selected-tables-20261010/views/source.o
+v-selected-tables-20261010/views/commands.json,0,json,[9].argv[3],-o
+v-selected-tables-20261010/views/commands.json,0,json,[9].argv[4],results/v-selected-tables-20261010/views/source.so
+v-selected-tables-20261010/views/commands.json,0,json,[9].rc,0
+v-selected-tables-20261010/views/commands.json,0,json,[10].argv.length,12
+v-selected-tables-20261010/views/commands.json,0,json,[10].argv[0],llvm-extract-18
+v-selected-tables-20261010/views/commands.json,0,json,[10].argv[1],--func=record_to_array8
+v-selected-tables-20261010/views/commands.json,0,json,[10].argv[2],--func=array_to_record8
+v-selected-tables-20261010/views/commands.json,0,json,[10].argv[3],--func=record_to_array16
+v-selected-tables-20261010/views/commands.json,0,json,[10].argv[4],--func=array_to_record16
+v-selected-tables-20261010/views/commands.json,0,json,[10].argv[5],--func=record_to_array32
+v-selected-tables-20261010/views/commands.json,0,json,[10].argv[6],--func=array_to_record32
+v-selected-tables-20261010/views/commands.json,0,json,[10].argv[7],--func=record_to_array64
+v-selected-tables-20261010/views/commands.json,0,json,[10].argv[8],--func=array_to_record64
+v-selected-tables-20261010/views/commands.json,0,json,[10].argv[9],results/v-selected-tables-20261010/views/fixed.bc
+v-selected-tables-20261010/views/commands.json,0,json,[10].argv[10],-o
+v-selected-tables-20261010/views/commands.json,0,json,[10].argv[11],results/v-selected-tables-20261010/views/fixed-leaf.bc
+v-selected-tables-20261010/views/commands.json,0,json,[10].rc,0
+v-selected-tables-20261010/views/commands.json,0,json,[11].argv.length,7
+v-selected-tables-20261010/views/commands.json,0,json,[11].argv[0],llc-18
+v-selected-tables-20261010/views/commands.json,0,json,[11].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-selected-tables-20261010/views/commands.json,0,json,[11].argv[2],-relocation-model=pic
+v-selected-tables-20261010/views/commands.json,0,json,[11].argv[3],-filetype=obj
+v-selected-tables-20261010/views/commands.json,0,json,[11].argv[4],results/v-selected-tables-20261010/views/fixed-leaf.bc
+v-selected-tables-20261010/views/commands.json,0,json,[11].argv[5],-o
+v-selected-tables-20261010/views/commands.json,0,json,[11].argv[6],results/v-selected-tables-20261010/views/fixed.o
+v-selected-tables-20261010/views/commands.json,0,json,[11].rc,0
+v-selected-tables-20261010/views/commands.json,0,json,[12].argv.length,5
+v-selected-tables-20261010/views/commands.json,0,json,[12].argv[0],clang-18
+v-selected-tables-20261010/views/commands.json,0,json,[12].argv[1],-shared
+v-selected-tables-20261010/views/commands.json,0,json,[12].argv[2],results/v-selected-tables-20261010/views/fixed.o
+v-selected-tables-20261010/views/commands.json,0,json,[12].argv[3],-o
+v-selected-tables-20261010/views/commands.json,0,json,[12].argv[4],results/v-selected-tables-20261010/views/fixed.so
+v-selected-tables-20261010/views/commands.json,0,json,[12].rc,0
+v-selected-tables-20261010/views/commands.json,0,json,[13].argv.length,7
+v-selected-tables-20261010/views/commands.json,0,json,[13].argv[0],llc-18
+v-selected-tables-20261010/views/commands.json,0,json,[13].argv[1],-mtriple=bpf
+v-selected-tables-20261010/views/commands.json,0,json,[13].argv[2],-mcpu=v3
+v-selected-tables-20261010/views/commands.json,0,json,[13].argv[3],-filetype=obj
+v-selected-tables-20261010/views/commands.json,0,json,[13].argv[4],results/v-selected-tables-20261010/views/fixed-leaf.bc
+v-selected-tables-20261010/views/commands.json,0,json,[13].argv[5],-o
+v-selected-tables-20261010/views/commands.json,0,json,[13].argv[6],results/v-selected-tables-20261010/views/program.o
+v-selected-tables-20261010/views/commands.json,0,json,[13].rc,0
+v-selected-tables-20261010/views/summary.json,0,json,host_paired_cases,1112
+v-selected-tables-20261010/views/summary.json,0,json,differences,0
+v-selected-tables-20261010/views/summary.json,0,json,widths.length,4
+v-selected-tables-20261010/views/summary.json,0,json,widths[0],8
+v-selected-tables-20261010/views/summary.json,0,json,widths[1],16
+v-selected-tables-20261010/views/summary.json,0,json,widths[2],32
+v-selected-tables-20261010/views/summary.json,0,json,widths[3],64
+v-selected-tables-20261010/views/summary.json,0,json,integer_loads_removed,8
+v-selected-tables-20261010/views/summary.json,0,json,exclusions.length,10
+v-selected-tables-20261010/views/summary.json,0,json,exclusions[0],smaller
+v-selected-tables-20261010/views/summary.json,0,json,exclusions[1],reinterpret
+v-selected-tables-20261010/views/summary.json,0,json,exclusions[2],padded_view
+v-selected-tables-20261010/views/summary.json,0,json,exclusions[3],partial
+v-selected-tables-20261010/views/summary.json,0,json,exclusions[4],mutable
+v-selected-tables-20261010/views/summary.json,0,json,exclusions[5],weak
+v-selected-tables-20261010/views/summary.json,0,json,exclusions[6],large
+v-selected-tables-20261010/views/summary.json,0,json,exclusions[7],poisoned
+v-selected-tables-20261010/views/summary.json,0,json,exclusions[8],volatile
+v-selected-tables-20261010/views/summary.json,0,json,exclusions[9],atomic
+v-selected-tables-20261010/wk-affected.json,0,json,admitted,false
+v-selected-tables-20261010/wk-affected.json,0,json,blocking_callees.length,0
+v-selected-tables-20261010/wk-affected.json,0,json,blocking_dependencies.length,0
+v-selected-tables-20261010/wk-affected.json,0,json,closure_complete,false
+v-selected-tables-20261010/wk-affected.json,0,json,compiled,true
+v-selected-tables-20261010/wk-affected.json,0,json,compiler_message,
+v-selected-tables-20261010/wk-affected.json,0,json,compiler_stage,compiled
+v-selected-tables-20261010/wk-affected.json,0,json,errno,13
+v-selected-tables-20261010/wk-affected.json,0,json,failed_subprogram,bpf_opcode_in_insntable
+v-selected-tables-20261010/wk-affected.json,0,json,function,bpf_opcode_in_insntable
+v-selected-tables-20261010/wk-affected.json,0,json,global_functions,0
+v-selected-tables-20261010/wk-affected.json,0,json,global_root_verified,false
+v-selected-tables-20261010/wk-affected.json,0,json,id,8371
+v-selected-tables-20261010/wk-affected.json,0,json,idiom_candidates.length,0
+v-selected-tables-20261010/wk-affected.json,0,json,instructions,6
+v-selected-tables-20261010/wk-affected.json,0,json,load_instructions,11
+v-selected-tables-20261010/wk-affected.json,0,json,load_verification,verifier_failure
+v-selected-tables-20261010/wk-affected.json,0,json,load_verifier_class,offset_bounds
+v-selected-tables-20261010/wk-affected.json,0,json,load_verifier_instruction,9
+v-selected-tables-20261010/wk-affected.json,0,json,load_verifier_message,"R2 unbounded memory access, make sure to bounds check any such access"
+v-selected-tables-20261010/wk-affected.json,0,json,own_body_admitted,false
+v-selected-tables-20261010/wk-affected.json,0,json,own_body_evidence.function,bpf_opcode_in_insntable
+v-selected-tables-20261010/wk-affected.json,0,json,own_body_evidence.instruction,9
+v-selected-tables-20261010/wk-affected.json,0,json,own_body_evidence.load_id,8371
+v-selected-tables-20261010/wk-affected.json,0,json,own_body_evidence.message,"R2 unbounded memory access, make sure to bounds check any such access"
+v-selected-tables-20261010/wk-affected.json,0,json,own_body_evidence.raw_function,__wk_btf_6270665f6f70636f64655f696e5f696e736e7461626c65
+v-selected-tables-20261010/wk-affected.json,0,json,own_body_evidence.subprogram,1
+v-selected-tables-20261010/wk-affected.json,0,json,own_body_evidence.verdict,rejected
+v-selected-tables-20261010/wk-affected.json,0,json,own_body_verdict,rejected
+v-selected-tables-20261010/wk-affected.json,0,json,rc,-13
+v-selected-tables-20261010/wk-affected.json,0,json,shared_state_external,true
+v-selected-tables-20261010/wk-affected.json,0,json,stage,load
+v-selected-tables-20261010/wk-affected.json,0,json,stock_verifier_attempted,true
+v-selected-tables-20261010/wk-affected.json,0,json,subprogram_verdicts.length,1
+v-selected-tables-20261010/wk-affected.json,0,json,subprogram_verdicts[0].function,bpf_opcode_in_insntable
+v-selected-tables-20261010/wk-affected.json,0,json,subprogram_verdicts[0].instruction,9
+v-selected-tables-20261010/wk-affected.json,0,json,subprogram_verdicts[0].message,"R2 unbounded memory access, make sure to bounds check any such access"
+v-selected-tables-20261010/wk-affected.json,0,json,subprogram_verdicts[0].raw_function,__wk_btf_6270665f6f70636f64655f696e5f696e736e7461626c65
+v-selected-tables-20261010/wk-affected.json,0,json,subprogram_verdicts[0].subprogram,1
+v-selected-tables-20261010/wk-affected.json,0,json,subprogram_verdicts[0].verdict,rejected
+v-selected-tables-20261010/wk-affected.json,0,json,unresolved_compiled_callees.length,0
+v-selected-tables-20261010/wk-affected.json,0,json,unresolved_load_symbols.length,0
+v-selected-tables-20261010/wk-affected.json,0,json,verification,verifier_failure
+v-selected-tables-20261010/wk-affected.json,0,json,verifier_class,offset_bounds
+v-selected-tables-20261010/wk-affected.json,0,json,verifier_instruction,9
+v-selected-tables-20261010/wk-affected.json,0,json,verifier_message,"R2 unbounded memory access, make sure to bounds check any such access"
