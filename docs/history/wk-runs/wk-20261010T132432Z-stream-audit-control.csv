@@ -94,3 +94,16 @@ source completed run,stock load records,14023,count,comparison.json.gz
 source completed run,raw member bytes,2958640455,bytes,comparison.json.gz
 source,canonical current,experiments/wk-whole-kernel/audit.py,path,comparison.json.gz
 source,candidate recorded,results/wk-20261010T132432Z/stream-audit-control/audit-candidate.py.gz,path,comparison.json.gz
+post-push cleanup,analysis_commit,0f5025eba635b6da2fa5e5cbf1ee5c1dc1461f21,text,cleanup.json.gz
+post-push cleanup,pushed_before_cleanup,1,count,cleanup.json.gz
+post-push cleanup,private_symlinks_removed,18,count,cleanup.json.gz
+post-push cleanup,private_files_removed,15,count,cleanup.json.gz
+post-push cleanup,private_file_bytes_removed,89324,bytes,cleanup.json.gz
+post-push cleanup,compiled_units_objects_removed,0,count,cleanup.json.gz
+post-push cleanup,compiler_calls,0,count,cleanup.json.gz
+post-push cleanup,new_kvm_calls,0,count,cleanup.json.gz
+post-push cleanup,parent_pid,1857242,count,cleanup.json.gz
+post-push cleanup,parent_alive_before,1,count,cleanup.json.gz
+post-push cleanup,compressed_raw_retained,1,count,cleanup.json.gz
+post-push cleanup,parent_alive_after,1,count,cleanup.json.gz
+post-push cleanup,private_directory_remaining,0,count,cleanup.json.gz
