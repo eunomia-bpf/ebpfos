@@ -273,10 +273,12 @@ def inspect(names):
                         stream = gzip.GzipFile(fileobj=raw_stream) if compressed else raw_stream
                         try:
                             for number, raw_line in enumerate(stream, 1):
+                                if SKIP_LOG_BYTES.match(raw_line.lstrip()):
+                                    continue
                                 if b"\0" in raw_line:
                                     continue
                                 line = ANSI.sub("", raw_line.decode("utf-8", errors="replace")).strip()
-                                if key_log_line(member_name, line):
+                                if key_log_line(member_name, line, base):
                                     if len(line.encode()) > 16000:
                                         observations.append((member_name, "large_text_not_read", "oversized single log line"))
                                     else:
@@ -331,6 +333,7 @@ def inspect(names):
 
 
 ANSI = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|.)")
+SKIP_LOG_BYTES = re.compile(rb"(?:\d+[:;]|[Rr]\d+(?:_[a-z]+)?=|;\s|%[^ ]+\s*=|define\s|declare\s|target (?:triple|datalayout)|@[^ ]+\s*=)")
 IMPORTANT = re.compile(r"(?:\b(?:PASS|FAIL|RESULT|SUMMARY|ERROR|VERDICT)\b|_[A-Z]*(?:PASS|FAIL|RESULT)|"
                        r"\b(?:error|fatal|rejected|admitted|verified|processed|elapsed|duration|mismatch|"
                        r"divergence|timeout|panic|invalid|unbounded|unsupported|passed|failed|"
@@ -339,13 +342,14 @@ IMPORTANT = re.compile(r"(?:\b(?:PASS|FAIL|RESULT|SUMMARY|ERROR|VERDICT)\b|_[A-Z
 SOURCE_DIRS = {"node_modules", ".git", "include", "src", "source", "pinned-source", "pyelftools", "Documentation"}
 
 
-def key_log_line(member, line):
-    base = Path(member).name.lower().removesuffix(".gz")
+def key_log_line(member, line, base=None):
     # Instruction/register dumps are raw verifier logs, not a verdict table.
     if re.match(r"(?:\d+[:;]|[Rr]\d+(?:_[a-z]+)?=|;\s|%[^ ]+\s*=|define\s|declare\s|target (?:triple|datalayout)|@[^ ]+\s*=)", line):
         return False
     if "Command line:" in line or "Kernel command line:" in line:
         return False
+    if base is None:
+        base = Path(member).name.lower().removesuffix(".gz")
     is_input = bool(re.search(r"command|identity|version|kernel-head", base))
     is_summary = bool(re.search(r"summary|result|verdict|exit.code|divergence", base))
     return bool(is_input or is_summary or IMPORTANT.search(line) or
@@ -468,7 +472,7 @@ def analyze(names, refresh=False):
                 is_summary = bool(re.search(r"summary|result|verdict|exit.code|divergence", base))
                 significant = bool(IMPORTANT.search(line) or re.search(
                     r"(?:[A-Za-z]+Error|[A-Za-z]+Exception):|Segmentation fault|Bus error|Aborted \(core dumped\)", line))
-                if not key_log_line(member, line):
+                if not key_log_line(member, line, base):
                     continue
                 # Do not turn an IR dump, a compiler stack trace or a boot
                 # configuration line into an execution conclusion.

@@ -27,3 +27,7 @@ Inspect whether the diagnostic parser consumes full members or a display preview
 ## Related lessons
 
 [Sequential archive adapters](streaming-tar-text-wrapper.md), [guest output attribution](guest-output-attribution.md), [partial verifier scopes](partial-stock-cohort-scope.md), [first emitted failure](first-emitted-failure-attribution.md).
+
+## Follow-up: large logs and empty tables
+
+The data review subsequently found multi-megabyte guest logs that the 2 MB reader skipped. Inspection version 6 streams complete `.log`/`.txt` members, retaining selected verdicts, failures and measurements with original line numbers. JSON has a separate 32 MB bound; unsupported large structured members still keep their raw archive. Empty tables contain zero data rows and do not require an invented header. Old records are reread where their raw remains; no fresh execution follows from this report repair. Register/instruction trace lines are filtered during streaming rather than copied into small CSV shards.
