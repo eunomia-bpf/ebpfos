@@ -50,7 +50,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-15:** [The suffix rule redirected its own backing name](../lessons/redirect-rule-also-selected-backing.md) — Historical selector repaired; complete compiled lookup semantics remain open.
 - **06-15:** [Hiding backing names in readdir did not deny direct access](../lessons/directory-hiding-versus-access-control.md) — Historical security claim corrected; presentation alone supplies no authorization.
 - **06-15:** [Lookup-rule counts omitted the directory-view writes](../lessons/lookup-rule-count-omitted-readdir-writes.md) — Historical accounting corrected; release-scale update advantage was not established.
-- **06-16:** [Different source directories changed the build oracle](../lessons/differential-build-source-paths.md) — Same-tree oracle repaired; preprocessing scope retained.
+- **06-15:** [Different source directories changed the build oracle](../lessons/differential-build-source-paths.md) — Same-tree oracle repaired; preprocessing scope retained.
+- **06-15:** [New result fields broke formatting and literal-order consumers](../lessons/generated-result-format.md) — Fixed in the recorded scope.
 - **06-16:** [Two manifest entries tried to mount the same visible path](../lessons/alias-manifest-duplicate-destinations.md) — Directory/name deduplication repaired the recorded bind-mount harness.
 - **06-16:** [Mounting a FUSE view could hide its own backing files](../lessons/mount-hides-fuse-backing.md) — Hazard avoided in the historical backing/mount layout; no failed recursive run claimed.
 - **06-16:** [The cache-hit parser assumed a log form disabled by its run mode](../lessons/cache-log-mode-dependent-success.md) — Mode-aware cached-result parser repaired the recorded smoke.
@@ -200,7 +201,6 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-20:** [Synthetic probes were counted as source admission](../lessons/source-less-admissions.md) — Synthetic/empty-body credit removed; actual compiled bodies required.
 - **09-21:** [Native call ABIs exceeded BPF registers and return forms](../lessons/bpf-call-abi.md) — Entry adapter repaired one boundary; general faithful call lowering remains **open**.
 - **09-21:** [Cold CPU entry was invoked on CPUs already online](../lessons/cold-entry-on-online-cpu.md) — Historical re-entry repaired; correct compiled bootstrap remains **open**.
-- **09-21:** [New result fields broke formatting and literal-order consumers](../lessons/generated-result-format.md) — Fixed in the recorded scope.
 - **09-21:** [Enabling interrupts exposed inherited timer state](../lessons/inherited-interrupt-handoff.md) — Inherited state exposed; faithful compiled IRQ/device handoff remains **open**.
 - **09-22:** [A loop cut did not establish transport of its live resources](../lessons/continuation-live-resource-transport.md) — Unsupported cuts withdrawn; complete typed continuation transport remains **open**.
 - **09-22:** [Host builds concealed unavailable freestanding library calls](../lessons/freestanding-link-dependencies.md) — Historical link repairs recorded; complete compiled bootstrap closure remains **open**.
