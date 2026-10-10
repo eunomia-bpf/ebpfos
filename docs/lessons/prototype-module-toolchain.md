@@ -1,16 +1,31 @@
-# Match module compiler flags and use private ioctl numbers
+# Private ioctl numbers must not collide with VFS commands
 
-The existing GCC-built test image supplied GCC-specific flags to an external
-module; setting `LLVM=1` failed on `-mpreferred-stack-boundary` and indirect
-branch flags. Build the test module with the image's compiler. Separately,
-Clang's BPF assembler rejected a global named `license` in section `license`;
-renaming the symbol resolved it.
+The recorded failure or scope limit shows why private ioctl numbers must not collide with VFS commands.
 
-Literal ioctl command 2 collided with Linux `FIGETBSZ` before reaching the
-module, returning `EFAULT` for the scalar request. `_IO(0xf5, ...)` commands
-reached the intended test handler. These are prototype setup facts, not
-compiler fixes. Prototype scope and git workflow remain in `AGENTS.md`.
+## What happened
 
-Evidence: compressed failures in `results/px3-syscall-20261010-01/`, `-02/`,
-`-04/`; successful KVM comparison in `-07/` and
-`experiments/proto/syscall-component/README.md`.
+On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
+
+On 2026-10-10, literal ioctl command 2 collided with Linux FIGETBSZ before reaching the module and returned EFAULT for the scalar request. Private _IO(0xf5, ...) commands reached the test handler. Evidence: `results/px3-syscall-20261010-01/`, `-02/`, `-04/`, corrected KVM `-07/`; [syscall prototype](../../experiments/proto/syscall-component/README.md). The same setup also hit module-toolchain and license-symbol failures, now recorded separately in the related lessons. The earlier combined note remains in Git history.
+
+## Root cause
+
+The literal ioctl command collided with a common VFS ioctl handled before the private module.
+
+## Options and trade-offs
+
+Literal small numbers are convenient but can select existing Linux behavior. A private _IO command costs little setup work and reaches the intended handler without changing Linux or the stock verifier. Module ABI and timing still need matching-toolchain controls; this is prototype setup rather than product lowering.
+
+## Decision and rule location
+
+The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
+
+Prototype work is listed in [implementation.md](../implementation.md); native/host controls do not establish compiled component execution.
+
+## Notice it early
+
+Inspect the actual ioctl return and dispatch path before interpreting it as component output.
+
+## Related lessons
+
+[px1 module compiler](px1-module-compiler.md), [px2 bpf license symbol](px2-bpf-license-symbol.md), [syscall prototype context](syscall-prototype-context.md).
