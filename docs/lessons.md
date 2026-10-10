@@ -558,14 +558,14 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Absent file-operation bindings changed poll readiness and skipped release](lessons/missing-binding-lifecycle.md) — Read/write coverage cannot substitute for poll and final release.
 - [Per-call staging changed shared-object semantics](lessons/copy-in-staging.md) — Copy-in and delayed writeback obscured aliasing, partial effects and concurrent visibility.
 - [Component grouping could not define safety authority](lessons/function-type-safety-units.md) — Functions and types replaced components as the safety and layout units.
-- [A finite model was not a compiled switching proof](lessons/switching-proof-scope.md) — Conditional models exposed obligations before any complete subsystem executed.
+- [A finite model was not a compiled switching proof](lessons/switching-proof-scope.md) — Abstract validators/tokens and reachability witnesses did not establish actual parsing, caller completion, drain liveness or restart service.
 - [Copying matching fields did not preserve their state meaning](lessons/state-layout-versus-meaning.md) — Equal-layout counter reversal passed copying and loading but failed the FIFO invariant.
 - [A source update did not establish live layout migration](lessons/source-revision-versus-layout-migration.md) — A proposed union update did not establish moved offsets or supported migration; the queue-split candidate needed live waiter reconstruction.
 - [A migration probe read only the field written after migration](lessons/migration-probe-omitted-copied-state.md) — A newly written candidate field and native abort retention did not observe retained state in the migrated candidate.
 - [A migration parser silently omitted the object's pointer member](lessons/migration-parser-omitted-members.md) — Recognizing some fields cannot establish a complete migration layout; unsupported members must remain visible.
 - [Rollback from a stale snapshot lost completed work](lessons/switching-rollback-state.md) — Abort must preserve post-drain state and new arrivals.
 - [Clearing drain state suppressed the final reader’s wakeup](lessons/gate-abort-final-wakeup.md) — An aborted drain retained a sleeping waiter after its admission flag cleared.
-- [Unregistering callbacks did not retire every code reference](lessons/effect-ledger-retirement.md) — Queued, executing and rearming effects needed separate holders and inverses.
+- [Unregistering callbacks did not retire every code reference](lessons/effect-ledger-retirement.md) — Unused predecessor bindings still pinned program/map resources; acquisition counts, effect ownership and actual retirement are distinct.
 - [Opaque pointers hid incompatible source layouts](lessons/stale-pointee-layouts.md) — Equal entry ABIs and equal record sizes did not make linked callers compatible.
 - [Separate LLVM identities falsely rejected equivalent unit types](lessons/llvm-unit-type-identity.md) — Structural ABI and constant mapping distinguished equivalence from compiler object identity.
 - [A signature was judged by unrelated same-tag BTF records](lessons/signature-btf-records.md) — Follow actual signature type IDs instead of aggregating every record with its tag.

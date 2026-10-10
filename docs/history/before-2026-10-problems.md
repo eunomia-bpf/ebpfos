@@ -191,11 +191,11 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **08-18:** [The model's write-return state differed from the guest](../lessons/model-write-return-versus-guest-acknowledgement.md) — Return-event correspondence historically **open**; narrow append/read result retained, retired runtime supplies no compiled proof.
 - **08-18:** [Closing descriptors did not reclaim BPF objects immediately](../lessons/deferred-bpf-object-destruction.md) — Eventual ID-polling oracle repaired; call drain/general latency remain **open**, no synchronous freeing claimed.
 - **08-18:** [Generated dependency files retained the old workspace path](../lessons/dependency-files-old-workspace.md) — Fixed in the recorded scope.
-- **08-18:** [Unregistering callbacks did not retire every code reference](../lessons/effect-ledger-retirement.md) — Historical drains were scoped; complete compiled retirement remains **open**.
+- **08-18:** [Unregistering callbacks did not retire every code reference](../lessons/effect-ledger-retirement.md) — Historical lineage pins detached; counts measured acquisition, not execution; complete compiled retirement remains **open**.
 - **08-18:** [A two-digit writer label violated the workload’s fixed record format](../lessons/fixed-width-workload-records.md) — Fixed in the recorded scope.
 - **08-18:** [An earlier root build left generated files unwritable](../lessons/generated-build-file-ownership.md) — Fixed in the recorded scope.
 - **08-18:** [Separate route updates exposed a mixed provider graph](../lessons/graph-publication-atomicity.md) — Historical graph controls and later kernel dispatch distinguished from simulated epochs; compiled coherent replacement and drain remain **open**.
-- **08-20:** [A finite model was not a compiled switching proof](../lessons/switching-proof-scope.md) — Bounded claims corrected; general compiled switching proof remains **open**.
+- **08-20:** [A finite model was not a compiled switching proof](../lessons/switching-proof-scope.md) — Abstract validators, finite tokens and stopped witnesses scoped; runtime restart/liveness and general compiled proof remain **open**.
 - **08-21:** [A copied ABI constant drifted from its wire header](../lessons/duplicated-wire-abi-identity.md) — Fixed in the recorded scope.
 - **08-21:** [Simultaneous source and target maps exhausted the guest](../lessons/migration-peak-residency.md) — Fixed in the recorded scope.
 - **08-21:** [End-of-test summaries were mistaken for execution order](../lessons/end-of-test-summary-versus-event-timeline.md) — Report order corrected; missing per-failure epochs not reconstructed; compiled replacement evidence remains **open**.
