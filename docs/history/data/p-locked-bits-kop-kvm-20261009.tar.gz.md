@@ -1,32 +1,29 @@
-# p-locked-bits-kop-kvm-20261009.tar.gz
+# LOCK BTS/BTR64: saved guest differential
 
-Recorded 2026-10-10 from `results/p-locked-bits-kop-kvm-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 155,648 bytes.
+Raw run: `results/p-locked-bits-kop-kvm-20261009.tar.gz` (2026-10-09, lane P).
+[CSV](p-locked-bits-kop-kvm-20261009.tar.gz.001.csv) preserves `commands.json`,
+`summary.json` and stock/verifier diagnostics; command labels include separate
+native/eBPF KVM boots, canonical admission and the misaligned-word control.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p locked bits kop kvm 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Existing bit64 recipes for LOCK BTS/BTR64 register and immediate forms; image descriptor ABI | Whole-image gain not measured by this run; stock and canonical stock loads succeed | 1,024 native/eBPF KVM pairs, zero differences; deliberately misaligned 64-bit word rejected |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The recorded observations cover signed register bit-string offsets -256 through
+255; immediate 255 wraps to bit 63. CF and inverted CF are observed together,
+with void updates, all nine words and an unchanged outer-word digest, with and
+without compiler memory clobbers. No helper alignment facts are supplied;
+`late_memory` and `following_alignment` are false. Canonical image/BTF are
+`/workspaces/canonical/20261006-2d3e88d9f/{image.bzImage,vmlinux.btf}`.
+The failed control records `write_closure_driver` load `-EACCES`; its refusal is
+retained separately from successful loads.
 
-Observed results (source statements, including failed attempts):
+This is a sequential differential, not a concurrency proof or whole-kernel
+boot/BusyBox result. Tool versions, arguments and image paths remain in the
+CSV; no new execution is claimed. [Host comparison](p-locked-bits-kop-20261009.tar.gz.md).
 
-- `p-locked-bits-kop-kvm-20261009/admission-misaligned64-execution.log`: libbpf: prog 'write_closure_driver': BPF program load failed: -EACCES
-- `p-locked-bits-kop-kvm-20261009/admission-misaligned64-execution.log`: libbpf: prog 'write_closure_driver': failed to load: -EACCES
-- `p-locked-bits-kop-kvm-20261009/admission-misaligned64-execution.log`: libbpf: failed to load object '/closure.o'
-- `p-locked-bits-kop-kvm-20261009.tar.gz:artifact-counts`: regular_files=31
-- `p-locked-bits-kop-kvm-20261009.tar.gz:artifact-counts`: member_bytes=303337
-- `p-locked-bits-kop-kvm-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=3
-
-The extract contains 213 observation/field/table rows from 3 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 31 regular files and read 24 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-locked-bits-kop-kvm-20261009.tar.gz.001.csv](p-locked-bits-kop-kvm-20261009.tar.gz.001.csv).
+The extracts retain selected observations and artifact/ELF diagnostics, not
+objects, image bytes or full logs. Repeated identical diagnostics retain
+occurrence counts and source coordinates, not repetition order. Reader revision
+9 supersedes the earlier bounded extraction kept in Git history; log occurrences
+and build artifacts are not independent executions.

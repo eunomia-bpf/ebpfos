@@ -6677,3 +6677,12 @@ p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..py,282
 p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..S,16
 p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..gz,1
 p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,3
+p-locked-bits-kop-20261009/btf-controls.log,1,observation,text,KOperation bindings: 2 matching image descriptors
+p-locked-bits-kop-20261009/btf-controls.log,2,observation,text,U_GS_LOCAL_ARITHMETIC sites=0
+p-locked-bits-kop-20261009/btf-controls.log,3,observation,text,U_LOCAL_BITS sites=0
+p-locked-bits-kop-20261009/btf-controls.log,4,observation,text,U_FRAME_ADDRESSES sites=0
+p-locked-bits-kop-20261009/btf-controls.log,5,observation,text,KOperation bindings: 2 matching image descriptors
+p-locked-bits-kop-20261009/btf-controls.log,6,observation,text,U_GS_LOCAL_ARITHMETIC sites=0
+p-locked-bits-kop-20261009/btf-controls.log,7,observation,text,U_LOCAL_BITS sites=0
+p-locked-bits-kop-20261009/btf-controls.log,8,observation,text,U_FRAME_ADDRESSES sites=0
+p-locked-bits-kop-20261009/btf-controls.log,9,observation,text,BTF_BINDINGS checks=19 real_btf=1 stale_id_ignored=1
