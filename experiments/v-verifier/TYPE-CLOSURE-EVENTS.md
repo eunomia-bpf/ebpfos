@@ -37,6 +37,6 @@ only the independently described nullable four-byte argument:
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/v-event-bitfield-repeat`, [results/v-event-bitfield-closures-2d3e88d-20261007.tar.gz](../../results/v-event-bitfield-closures-2d3e88d-20261007.tar.gz), [results/v-event-bitfield-global-btf-control-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-event-bitfield-global-btf-control-2d3e88d-20261007.tar.gz.md), [results/v-event-bitfield-canonical-admission-2d3e88d-20261007.tar.gz](../../results/v-event-bitfield-canonical-admission-2d3e88d-20261007.tar.gz).
+Recorded raw evidence: `results/v-event-bitfield-repeat`, [results/v-event-bitfield-closures-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-event-bitfield-closures-2d3e88d-20261007.tar.gz.md), [results/v-event-bitfield-global-btf-control-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-event-bitfield-global-btf-control-2d3e88d-20261007.tar.gz.md), [results/v-event-bitfield-canonical-admission-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-event-bitfield-canonical-admission-2d3e88d-20261007.tar.gz.md).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-closure-events).

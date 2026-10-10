@@ -65,8 +65,8 @@
       "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
       "paired_cases": 2048,
       "differences": 0,
-      "source_evidence": "results/v-union-retained-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-union-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-union-retained-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-union-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -109,8 +109,8 @@
         "1": 1024
       },
       "differences": 0,
-      "source_evidence": "results/v-container-source-closures-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-container-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-container-source-closures-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-container-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -151,8 +151,8 @@
         "0": 1024
       },
       "differences": 0,
-      "source_evidence": "results/v-bitfield-source-closures-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-bitfield-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-bitfield-source-closures-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-bitfield-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -194,8 +194,8 @@
         "1": 8192
       },
       "differences": 0,
-      "source_evidence": "results/v-event-bitfield-closures-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-event-bitfield-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-event-bitfield-closures-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-event-bitfield-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -251,8 +251,8 @@
         "1": 32
       },
       "differences": 0,
-      "source_evidence": "results/v-tagged-complete-btf-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-tagged-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-tagged-complete-btf-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-tagged-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -286,7 +286,7 @@
         "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
         "observed_source_vmlinux_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b"
       },
-      "source_btf_recheck_evidence": "results/v-tagged-source-join-20261007.tar.gz",
+      "source_btf_recheck_evidence": "docs/history/data/v-tagged-source-join-20261007.tar.gz.md",
       "caller_context_restrictions": "Private nonescaping full-layout folios, aligned persistent fixture targets, ordinary read-only tagged fields and complete direct callers. Shared or atomic publication, unknown producers, ownership escape and standalone decoded-pointer exports remain outside coverage."
     },
     {
@@ -320,8 +320,8 @@
       "state_rows": 1024,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-record-iterator-extent-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-record-iterator-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-record-iterator-extent-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-record-iterator-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -386,8 +386,8 @@
       "state_rows": 4096,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-vma-notify-typed-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-vma-notify-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-vma-notify-typed-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-vma-notify-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -455,8 +455,8 @@
       "state_rows": 2048,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-page-address-base-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-page-address-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-page-address-base-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-page-address-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -516,8 +516,8 @@
       "state_rows": 2048,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-percpu-capacity-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-percpu-capacity-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-percpu-capacity-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-percpu-capacity-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -585,8 +585,8 @@
       "state_rows": 2048,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-percpu-update-initial-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-percpu-update-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-percpu-update-initial-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-percpu-update-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -648,8 +648,8 @@
       "state_rows": 4352,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-alps-alias-updates-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-alps-alias-updates-canonical-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-alps-alias-updates-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-alps-alias-updates-canonical-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -717,7 +717,7 @@
       "state_words_per_row": 40,
       "state_differences": 0,
       "source_evidence": "results/v-dynptr-views-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-dynptr-views-canonical-20261007.tar.gz",
+      "canonical_admission_evidence": "docs/history/data/v-dynptr-views-canonical-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -783,8 +783,8 @@
       "state_rows": 2048,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-rcu-ordered-count-barriers-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-rcu-ordered-count-canonical-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-rcu-ordered-count-barriers-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-rcu-ordered-count-canonical-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -833,7 +833,7 @@
         0
       ],
       "failure": "misaligned stack access off (0xffffffffffffffc0; 0x7)+0 size 4",
-      "evidence": "results/v-record-validation-2d3e88d-20261007.tar.gz",
+      "evidence": "docs/history/data/v-record-validation-2d3e88d-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-RECORDS.md"
     },
     {
@@ -877,7 +877,7 @@
       ],
       "failure": "R4 bitwise operator &= on pointer prohibited",
       "compiler_limitation": "LLVM target-generated Boolean condition excluded from private proof.",
-      "evidence": "results/v-tree-next-expanded-2d3e88d-20261007-boolean-marker-control.tar.gz",
+      "evidence": "docs/history/data/v-tree-next-expanded-2d3e88d-20261007-boolean-marker-control.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-TOPOLOGIES.md"
     },
     {
@@ -899,7 +899,7 @@
       ],
       "failure": "R4 bitwise operator &= on pointer prohibited",
       "compiler_limitation": "Private volatile observation classified as an unsupported memory effect.",
-      "evidence": "results/v-tree-next-expanded-words-2d3e88d-20261007-volatile-effect-control.tar.gz",
+      "evidence": "docs/history/data/v-tree-next-expanded-words-2d3e88d-20261007-volatile-effect-control.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-TOPOLOGIES.md"
     },
     {
@@ -924,7 +924,7 @@
       "class_unit": "One composed program, not two independently established root failures.",
       "failure": "cannot spill pointers to stack into stack frame of the caller",
       "compiler_limitation": "Separate source constructor attempts to store caller-frame private stack pointers into the caller frame.",
-      "evidence": "results/v-bitfield-updates-2d3e88d-20261007-caller-frame-control.tar.gz",
+      "evidence": "docs/history/data/v-bitfield-updates-2d3e88d-20261007-caller-frame-control.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-BITFIELD-UPDATES.md"
     },
     {
@@ -953,7 +953,7 @@
       "class_unit": "One composed returned-access program, not four independently established root failures.",
       "failure": "R0 unbounded memory access, make sure to bounds check any such access",
       "compiler_limitation": "Full-width map_value backing pointer survives. Upper-half 32-bit stack offset reload has range 0..0xffffffff; source extent/offset relation is not preserved for returned-view access.",
-      "evidence": "results/v-dynptr-views-2d3e88d-20261007-returned-access-control.tar.gz",
+      "evidence": "docs/history/data/v-dynptr-views-2d3e88d-20261007-returned-access-control.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-DYNPTR.md"
     },
     {
@@ -982,7 +982,7 @@
       "class_unit": "One composed driver program; not four independent source-root failures.",
       "failure": "cannot spill pointers to stack into stack frame of the caller",
       "processed_instructions": 40,
-      "evidence": "results/v-rcu-callback-lists-20261007.tar.gz",
+      "evidence": "docs/history/data/v-rcu-callback-lists-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-RCU-CALLBACK-LISTS.md"
     },
     {
@@ -1011,7 +1011,7 @@
       "class_unit": "One composed driver program; not four independent source-root failures.",
       "failure": "cannot return stack pointer to the caller",
       "processed_instructions": 605,
-      "evidence": "results/v-rcu-callback-lists-inline-20261007.tar.gz",
+      "evidence": "docs/history/data/v-rcu-callback-lists-inline-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-RCU-CALLBACK-LISTS.md"
     },
     {
@@ -1040,7 +1040,7 @@
       "class_unit": "One composed driver program; not four independent source-root failures.",
       "failure": "cannot return stack pointer to the caller",
       "processed_instructions": 605,
-      "evidence": "results/v-rcu-callback-lists-return-20261007.tar.gz",
+      "evidence": "docs/history/data/v-rcu-callback-lists-return-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-RCU-CALLBACK-LISTS.md"
     }
   ],
@@ -1076,12 +1076,12 @@
         0
       ],
       "source_evidence": "results/v-tree-first-library-inline-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-tree-first-library-inline-canonical-20261007.tar.gz",
+      "canonical_admission_evidence": "docs/history/data/v-tree-first-library-inline-canonical-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-INLINING.md",
       "native_oracle": "Original Linux x86 closure, run separately in four-vCPU KVM on identical whole-node logical inputs.",
       "controls": [
         {
-          "evidence": "results/v-tree-first-inline-2d3e88d-20261007.tar.gz",
+          "evidence": "docs/history/data/v-tree-first-inline-2d3e88d-20261007.tar.gz.md",
           "failure": "cannot return stack pointer to the caller",
           "classes_a_b_c": [
             0,
@@ -1094,7 +1094,7 @@
           "paired_cases": 0
         },
         {
-          "evidence": "results/v-tree-first-context-inline-2d3e88d-20261007.tar.gz",
+          "evidence": "docs/history/data/v-tree-first-context-inline-2d3e88d-20261007.tar.gz.md",
           "failure": "cannot return stack pointer to the caller",
           "classes_a_b_c": [
             0,
@@ -1147,8 +1147,8 @@
         "low_mask": 3
       },
       "source_evidence": "results/v-tree-next-private-slots-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-tree-next-private-slots-canonical-20261007.tar.gz",
-      "compiler_diagnostic_evidence": "results/v-private-encoded-slots-unit-20261007.tar.gz",
+      "canonical_admission_evidence": "docs/history/data/v-tree-next-private-slots-canonical-20261007.tar.gz.md",
+      "compiler_diagnostic_evidence": "docs/history/data/v-private-encoded-slots-unit-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-PRIVATE-PARENTS.md",
       "native_oracle": "Original Linux x86 closure, run separately in four-vCPU KVM on identical whole-node logical inputs.",
       "baseline_evidence": "results/v-tree-next-library-inline-2d3e88d-20261007.tar.gz",
@@ -1192,8 +1192,8 @@
         0
       ],
       "source_evidence": "results/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-tree-first-expanded-words-canonical-20261007.tar.gz",
-      "compiler_diagnostic_evidence": "results/v-tree-expanded-observer-unit-20261007.tar.gz",
+      "canonical_admission_evidence": "docs/history/data/v-tree-first-expanded-words-canonical-20261007.tar.gz.md",
+      "compiler_diagnostic_evidence": "docs/history/data/v-tree-expanded-observer-unit-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-TOPOLOGIES.md",
       "native_oracle": "Original Linux x86 closure, run separately in four-vCPU KVM on identical whole-node logical inputs.",
       "closure_object_sha256": "06cbe66419b8c6fd3a92e3ddaad462527d6289ea0a003ad337da570834bc9781",
@@ -1242,8 +1242,8 @@
         0
       ],
       "source_evidence": "results/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-tree-next-expanded-words-canonical-20261007.tar.gz",
-      "compiler_diagnostic_evidence": "results/v-tree-expanded-observer-unit-20261007.tar.gz",
+      "canonical_admission_evidence": "docs/history/data/v-tree-next-expanded-words-canonical-20261007.tar.gz.md",
+      "compiler_diagnostic_evidence": "docs/history/data/v-tree-expanded-observer-unit-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-TOPOLOGIES.md",
       "native_oracle": "Original Linux x86 closure, run separately in four-vCPU KVM on identical whole-node logical inputs.",
       "closure_object_sha256": "1107bb66c49b40a9f0d752c3d30200c29322de2736fcb3cb8601b97711b89a6f",
@@ -1302,7 +1302,7 @@
         0
       ],
       "source_evidence": "results/v-kset-init-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-kset-init-canonical-20261007.tar.gz",
+      "canonical_admission_evidence": "docs/history/data/v-kset-init-canonical-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-BITFIELD-UPDATES.md",
       "native_oracle": "Original Linux x86 closure run separately in four-vCPU KVM on identical complete private inputs.",
       "closure_object_sha256": "b8029b4833b0c40e61087a739f7979efd910a22af5c01dba75cf805706078713",
@@ -1348,7 +1348,7 @@
         0
       ],
       "source_evidence": "results/v-rcu-callback-lists-scalar-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-rcu-callback-lists-canonical-20261007.tar.gz",
+      "canonical_admission_evidence": "docs/history/data/v-rcu-callback-lists-canonical-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-RCU-CALLBACK-LISTS.md",
       "native_oracle": "Original Linux x86 IR run separately in four-vCPU KVM with the same export-built private inputs.",
       "closure_object_sha256": "d9adf84667fff47a02f24a7d5fc0dfe0c92efc26b3194f27b08b6d016c779f8c"

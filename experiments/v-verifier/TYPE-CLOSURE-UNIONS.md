@@ -39,6 +39,6 @@ pointer, concurrent mutation or bitfield update in this proof subset.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/v-union-closures-repeat`, [results/v-union-retained-2d3e88d-20261007.tar.gz](../../results/v-union-retained-2d3e88d-20261007.tar.gz), [results/v-list-closure-regression-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-list-closure-regression-2d3e88d-20261007.tar.gz.md), [results/v-union-canonical-admission-2d3e88d-20261007.tar.gz](../../results/v-union-canonical-admission-2d3e88d-20261007.tar.gz).
+Recorded raw evidence: `results/v-union-closures-repeat`, [results/v-union-retained-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-union-retained-2d3e88d-20261007.tar.gz.md), [results/v-list-closure-regression-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-list-closure-regression-2d3e88d-20261007.tar.gz.md), [results/v-union-canonical-admission-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-union-canonical-admission-2d3e88d-20261007.tar.gz.md).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-closure-unions).

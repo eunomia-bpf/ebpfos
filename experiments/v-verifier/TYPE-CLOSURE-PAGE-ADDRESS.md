@@ -40,6 +40,6 @@ reference, locking and allocation protocols are not exercised.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/v-page-address-base-2d3e88d-20261007.tar.gz](../../results/v-page-address-base-2d3e88d-20261007.tar.gz), [results/v-page-address-canonical-admission-2d3e88d-20261007.tar.gz](../../results/v-page-address-canonical-admission-2d3e88d-20261007.tar.gz), [results/v-page-address-type-controls-2d3e88d-20261007.tar.gz](../../results/v-page-address-type-controls-2d3e88d-20261007.tar.gz), [results/v-private-argument-equality-copy-attrs-20261007.tar.gz (record)](../../docs/history/data/v-private-argument-equality-copy-attrs-20261007.tar.gz.md).
+Recorded raw evidence: [results/v-page-address-base-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-page-address-base-2d3e88d-20261007.tar.gz.md), [results/v-page-address-canonical-admission-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-page-address-canonical-admission-2d3e88d-20261007.tar.gz.md), [results/v-page-address-type-controls-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-page-address-type-controls-2d3e88d-20261007.tar.gz.md), [results/v-private-argument-equality-copy-attrs-20261007.tar.gz (record)](../../docs/history/data/v-private-argument-equality-copy-attrs-20261007.tar.gz.md).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-closure-page-address).

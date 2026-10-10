@@ -39,6 +39,6 @@ borrowed and no unrelated integer is trusted as its address.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/v-percpu-capacity-2d3e88d-20261007.tar.gz](../../results/v-percpu-capacity-2d3e88d-20261007.tar.gz), [results/v-percpu-capacity-canonical-admission-2d3e88d-20261007.tar.gz](../../results/v-percpu-capacity-canonical-admission-2d3e88d-20261007.tar.gz), [results/v-percpu-capacity-baseline-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-percpu-capacity-baseline-2d3e88d-20261007.tar.gz.md), [results/v-private-global-facts-unit-20261007.tar.gz (record)](../../docs/history/data/v-private-global-facts-unit-20261007.tar.gz.md).
+Recorded raw evidence: [results/v-percpu-capacity-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-percpu-capacity-2d3e88d-20261007.tar.gz.md), [results/v-percpu-capacity-canonical-admission-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-percpu-capacity-canonical-admission-2d3e88d-20261007.tar.gz.md), [results/v-percpu-capacity-baseline-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-percpu-capacity-baseline-2d3e88d-20261007.tar.gz.md), [results/v-private-global-facts-unit-20261007.tar.gz (record)](../../docs/history/data/v-private-global-facts-unit-20261007.tar.gz.md).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-closure-percpu-capacity).

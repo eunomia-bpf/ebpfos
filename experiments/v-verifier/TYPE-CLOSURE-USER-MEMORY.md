@@ -42,6 +42,6 @@ loop code is changed by this step.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/v-user-memory-loops-closure-20261007`, [results/v-user-memory-closure-20261007.tar.gz (record)](../../docs/history/data/v-user-memory-closure-20261007.tar.gz.md), [results/v-user-memory-loops-closure-20261007.tar.gz](../../results/v-user-memory-loops-closure-20261007.tar.gz), `results/v-user-memory-clamp-closure-20261007/`.
+Recorded raw evidence: `results/v-user-memory-loops-closure-20261007`, [results/v-user-memory-closure-20261007.tar.gz (record)](../../docs/history/data/v-user-memory-closure-20261007.tar.gz.md), [results/v-user-memory-loops-closure-20261007.tar.gz (record)](../../docs/history/data/v-user-memory-loops-closure-20261007.tar.gz.md), `results/v-user-memory-clamp-closure-20261007/`.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-closure-user-memory).

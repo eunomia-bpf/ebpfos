@@ -32,6 +32,6 @@ orchestrates and reports.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/v-dynptr-views-2d3e88d-20261007.tar.gz](../../results/v-dynptr-views-2d3e88d-20261007.tar.gz), [results/v-dynptr-views-canonical-20261007.tar.gz](../../results/v-dynptr-views-canonical-20261007.tar.gz), [results/v-dynptr-views-2d3e88d-20261007-returned-access-control.tar.gz](../../results/v-dynptr-views-2d3e88d-20261007-returned-access-control.tar.gz), [results/v-dynptr-views-join-20261007.json (record)](../../docs/history/data/v-dynptr-views-join-20261007.json.md).
+Recorded raw evidence: [results/v-dynptr-views-2d3e88d-20261007.tar.gz](../../results/v-dynptr-views-2d3e88d-20261007.tar.gz), [results/v-dynptr-views-canonical-20261007.tar.gz (record)](../../docs/history/data/v-dynptr-views-canonical-20261007.tar.gz.md), [results/v-dynptr-views-2d3e88d-20261007-returned-access-control.tar.gz (record)](../../docs/history/data/v-dynptr-views-2d3e88d-20261007-returned-access-control.tar.gz.md), [results/v-dynptr-views-join-20261007.json (record)](../../docs/history/data/v-dynptr-views-join-20261007.json.md).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-closure-dynptr).

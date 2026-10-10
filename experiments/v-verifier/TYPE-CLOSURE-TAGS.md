@@ -39,6 +39,6 @@ lifetime. Source branches and field layouts remain unchanged.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/v-tagged-source-join-20261007.tar.gz](../../results/v-tagged-source-join-20261007.tar.gz), `results/v-tagged-units-repeat`, `results/v-tagged-private-units-repeat`, `results/v-tagged-readers-repeat`.
+Recorded raw evidence: [results/v-tagged-source-join-20261007.tar.gz (record)](../../docs/history/data/v-tagged-source-join-20261007.tar.gz.md), `results/v-tagged-units-repeat`, `results/v-tagged-private-units-repeat`, `results/v-tagged-readers-repeat`.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-closure-tags).
