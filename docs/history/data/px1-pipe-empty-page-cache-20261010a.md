@@ -1,44 +1,13 @@
-# px1-pipe-empty-page-cache-20261010a
+# Empty pipe queues retain page ownership in their reuse caches
 
-Recorded 2026-10-10 from `results/px1-pipe-empty-page-cache-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px1-pipe-empty-page-cache-20261010a/`. GCC/G++ 13.3.0/GNU ld 2.42 build a native observer/client. QEMU 8.2.2 runs four-vCPU/512-MiB KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC. This is native execution, with no BPF program or verifier result.
 
-The existing committed document records experiment context and inputs:
+Fresh ordinary pipes receive small/full-page anonymous seed writes, optionally tee-duplicated. Different consumption orders leave the original page queued in an alias or cached in the pipe that consumed its final reference. An actual RCU grace period precedes later writes and complete drains. Mutex-held observations examine queues and both cache slots without adding a page reference; the original address is retained only as an integer for comparison with live owned pages. Read descriptors remain open through final observations.
 
-From [experiments/proto/pipe-empty-page-cache/README.md](../../../experiments/proto/pipe-empty-page-cache/README.md):
+The [cases, snapshots, histories and timings](px1-pipe-empty-page-cache-20261010a.cases.csv) show a shared release dropping its reference without caching, then the final consumer caching the page when a slot is available. Empty queues keep that owned storage across grace. Later writes reuse it only from the owning pipe and install fresh buffer lengths/flags; an earlier tee flag does not become the rewrite flag. Held alias seeds and all later histories/EOFs match. Cache pointers own storage independently of queued operation pointers.
 
-> **Evidence.** Analysis, key CSV, and
-> lesson.
-> Raw: `results/px1-pipe-empty-page-cache-20261010a/`, five retained gzip files,
-> 39,665 bytes. The adjacent CSV contains 75 records, 63,719 bytes. The first
-> build, KVM execution and extraction passed; all rows are intact.
+Current assessment: the [producer analysis](../../../experiments/proto/pipe-empty-page-cache/analysis.md) and [empty-cache lesson](../../lessons/px1-empty-pipe-page-cache.md) identify reachable migration state omitted by queue traversal alone. No cache migration, concurrent user, eviction/full-cache pressure, file-backed case, code unload or compiled replacement executes. Grace/write timings include scheduling, allocation, instrumentation and retained watchdog/outliers; they establish no general pause bound, isolated reuse cost or WK gain.
 
-Recorded command/input/tool observations:
+Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 
-- `px1-pipe-empty-page-cache-20261010a/console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-
-Observed results (source statements, including failed attempts):
-
-- `px1-pipe-empty-page-cache-20261010a/console.log.gz`: [    3.378788] kwatchdog (69) used greatest stack depth: 15616 bytes left
-- `px1-pipe-empty-page-cache-20261010a/console.log.gz`: [    3.418843] x86/mm: Checked W+X mappings: passed, no W+X pages found.
-- `px1-pipe-empty-page-cache-20261010a/console.log.gz`: [    3.445543] busybox (70) used greatest stack depth: 13848 bytes left
-- `px1-pipe-empty-page-cache-20261010a/summary.txt.gz`: PX1_CLIENT cases=72 original_reuses=36 alias_reuses=36 empty_cache_cases=54 received_bytes=369360 status=pass
-- `px1-pipe-empty-page-cache-20261010a/summary.txt.gz`: [   32.458290] PX1_RESULT cases=72 calls=1296 graces=72 status=pass
-- `px1-pipe-empty-page-cache-20261010a/summary.txt.gz`: PX1_EXIT=0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 5 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px1-pipe-empty-page-cache-20261010a.001.csv](px1-pipe-empty-page-cache-20261010a.001.csv), [px1-pipe-empty-page-cache-20261010a.002.csv](px1-pipe-empty-page-cache-20261010a.002.csv), [px1-pipe-empty-page-cache-20261010a.003.csv](px1-pipe-empty-page-cache-20261010a.003.csv), [px1-pipe-empty-page-cache-20261010a.004.csv](px1-pipe-empty-page-cache-20261010a.004.csv), [px1-pipe-empty-page-cache-20261010a.005.csv](px1-pipe-empty-page-cache-20261010a.005.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
