@@ -27,6 +27,7 @@ p-funcinfo-current-20261002/kop-ids.tsv,0,json,columns[0],column_1
 p-funcinfo-current-20261002/kop-ids.tsv,0,json,columns[1],column_2
 p-funcinfo-current-20261002/kop-ids.tsv,0,json,malformed_rows,0
 p-funcinfo-current-20261002/kop-ids.tsv,0,json,header_recognized,false
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,preface.length,0
 p-funcinfo-current-20261002/kop-ids.tsv,0,json,schema_known,false
 p-funcinfo-current-20261002/kop-ids.tsv,0,json,schema_source,unknown
 p-funcinfo-current-20261002/kop-ids.tsv,0,json,outcomes.length,0

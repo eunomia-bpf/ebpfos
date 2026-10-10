@@ -79,6 +79,7 @@ p-kop-20261001/matching-image-18/sources/kernel/time/alarmtimer/forms.tsv,0,json
 p-kop-20261001/matching-image-18/sources/kernel/time/alarmtimer/forms.tsv,0,json,columns[6],call_kind
 p-kop-20261001/matching-image-18/sources/kernel/time/alarmtimer/forms.tsv,0,json,malformed_rows,0
 p-kop-20261001/matching-image-18/sources/kernel/time/alarmtimer/forms.tsv,0,json,header_recognized,false
+p-kop-20261001/matching-image-18/sources/kernel/time/alarmtimer/forms.tsv,0,json,preface.length,0
 p-kop-20261001/matching-image-18/sources/kernel/time/alarmtimer/forms.tsv,0,json,schema_known,true
 p-kop-20261001/matching-image-18/sources/kernel/time/alarmtimer/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 p-kop-20261001/matching-image-18/sources/kernel/time/alarmtimer/forms.tsv,0,json,counts.kind.module_asm,86
@@ -138,6 +139,7 @@ p-kop-20261001/whole-tree-round-1/components/drivers/thermal/intel/x86_pkg_temp_
 p-kop-20261001/whole-tree-round-1/components/drivers/thermal/intel/x86_pkg_temp_thermal/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/drivers/thermal/intel/x86_pkg_temp_thermal/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/drivers/thermal/intel/x86_pkg_temp_thermal/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/drivers/thermal/intel/x86_pkg_temp_thermal/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/drivers/thermal/intel/x86_pkg_temp_thermal/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/drivers/thermal/intel/x86_pkg_temp_thermal/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/drivers/thermal/intel/x86_pkg_temp_thermal/variadic-imports.tsv,0,json,outcomes.length,0
@@ -182,6 +184,7 @@ p-kop-20261001/whole-tree-round-1/components/drivers/block/brd/variadic-imports.
 p-kop-20261001/whole-tree-round-1/components/drivers/block/brd/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/drivers/block/brd/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/drivers/block/brd/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/drivers/block/brd/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/drivers/block/brd/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/drivers/block/brd/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/drivers/block/brd/variadic-imports.tsv,0,json,outcomes.length,0
@@ -236,6 +239,7 @@ p-kop-20261001/whole-tree-round-1/components/drivers/net/veth/variadic-imports.t
 p-kop-20261001/whole-tree-round-1/components/drivers/net/veth/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/drivers/net/veth/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/drivers/net/veth/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/drivers/net/veth/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/drivers/net/veth/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/drivers/net/veth/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/drivers/net/veth/variadic-imports.tsv,0,json,outcomes.length,0
@@ -265,6 +269,7 @@ p-kop-20261001/whole-tree-round-1/components/drivers/net/dummy/variadic-imports.
 p-kop-20261001/whole-tree-round-1/components/drivers/net/dummy/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/drivers/net/dummy/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/drivers/net/dummy/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/drivers/net/dummy/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/drivers/net/dummy/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/drivers/net/dummy/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/drivers/net/dummy/variadic-imports.tsv,0,json,outcomes.length,0
@@ -293,6 +298,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/inode.c_mgts_fops/variadic-impor
 p-kop-20261001/whole-tree-round-1/components/fs/inode.c_mgts_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/inode.c_mgts_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/inode.c_mgts_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/inode.c_mgts_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/inode.c_mgts_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/inode.c_mgts_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/inode.c_mgts_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -325,6 +331,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_empty_dir_operations/var
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_empty_dir_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_empty_dir_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_empty_dir_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_empty_dir_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_empty_dir_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_empty_dir_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_empty_dir_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -350,6 +357,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/inode.c_inode_init_always_gfp.no
 p-kop-20261001/whole-tree-round-1/components/fs/inode.c_inode_init_always_gfp.no_open_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/inode.c_inode_init_always_gfp.no_open_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/inode.c_inode_init_always_gfp.no_open_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/inode.c_inode_init_always_gfp.no_open_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/inode.c_inode_init_always_gfp.no_open_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/inode.c_inode_init_always_gfp.no_open_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/inode.c_inode_init_always_gfp.no_open_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -375,6 +383,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/aio.c_aio_ring_fops/variadic-imp
 p-kop-20261001/whole-tree-round-1/components/fs/aio.c_aio_ring_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/aio.c_aio_ring_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/aio.c_aio_ring_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/aio.c_aio_ring_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/aio.c_aio_ring_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/aio.c_aio_ring_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/aio.c_aio_ring_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -400,6 +409,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_status_operatio
 p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_status_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_status_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_status_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_status_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_status_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_status_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_status_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -429,6 +439,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountinfo_
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountinfo_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountinfo_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountinfo_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountinfo_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountinfo_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountinfo_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountinfo_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -462,6 +473,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_offset_dir_operat
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_offset_dir_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_offset_dir_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_offset_dir_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_offset_dir_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_offset_dir_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_offset_dir_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_offset_dir_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -490,6 +502,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/fsopen.c_fscontext_fops/variadic
 p-kop-20261001/whole-tree-round-1/components/fs/fsopen.c_fscontext_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/fsopen.c_fscontext_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/fsopen.c_fscontext_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/fsopen.c_fscontext_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/fsopen.c_fscontext_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/fsopen.c_fscontext_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/fsopen.c_fscontext_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -532,6 +545,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operatio
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations_dotl/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations_dotl/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations_dotl/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations_dotl/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations_dotl/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations_dotl/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations_dotl/variadic-imports.tsv,0,json,outcomes.length,0
@@ -566,6 +580,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operatio
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_file.c_v9fs_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -594,6 +609,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations_dotl/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations_dotl/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations_dotl/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations_dotl/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations_dotl/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations_dotl/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations_dotl/variadic-imports.tsv,0,json,outcomes.length,0
@@ -622,6 +638,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/9p/vfs_dir.c_v9fs_dir_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -653,6 +670,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_timersl
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_timerslack_ns_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_timerslack_ns_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_timerslack_ns_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_timerslack_ns_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_timerslack_ns_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_timerslack_ns_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_timerslack_ns_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -681,6 +699,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_timens_offsets_
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_timens_offsets_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_timens_offsets_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_timens_offsets_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_timens_offsets_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_timens_offsets_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_timens_offsets_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_timens_offsets_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -731,6 +750,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_r
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -761,6 +781,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/namespaces.c_proc_ns_dir_op
 p-kop-20261001/whole-tree-round-1/components/fs/proc/namespaces.c_proc_ns_dir_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/namespaces.c_proc_ns_dir_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/namespaces.c_proc_ns_dir_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/namespaces.c_proc_ns_dir_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/namespaces.c_proc_ns_dir_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/namespaces.c_proc_ns_dir_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/namespaces.c_proc_ns_dir_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -791,6 +812,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fd_operations/var
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -858,6 +880,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tgid_base_opera
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tgid_base_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tgid_base_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tgid_base_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tgid_base_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tgid_base_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tgid_base_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tgid_base_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -902,6 +925,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_comm_op
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_comm_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_comm_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_comm_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_comm_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_comm_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_comm_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_set_comm_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -942,6 +966,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_mem_operations/
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_mem_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_mem_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_mem_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_mem_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_mem_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_mem_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_mem_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -987,6 +1012,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_maps_op
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_maps_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_maps_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_maps_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_maps_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_maps_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_maps_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_maps_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1017,6 +1043,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_file
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1052,6 +1079,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_clear_refs_
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_clear_refs_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_clear_refs_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_clear_refs_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_clear_refs_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_clear_refs_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_clear_refs_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_clear_refs_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1087,6 +1115,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_cmdline_ops
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_cmdline_ops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_cmdline_ops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_cmdline_ops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_cmdline_ops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_cmdline_ops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_cmdline_ops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_cmdline_ops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1120,6 +1149,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_file_opera
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1161,6 +1191,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_adj_operati
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_adj_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_adj_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_adj_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_adj_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_adj_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_adj_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_adj_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1189,6 +1220,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_net.c_proc_net_operati
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_net.c_proc_net_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_net.c_proc_net_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_net.c_proc_net_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_net.c_proc_net_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_net.c_proc_net_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_net.c_proc_net_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_net.c_proc_net_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1219,6 +1251,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_attr_operat
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_attr_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_attr_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_attr_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_attr_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_attr_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_attr_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_attr_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1244,6 +1277,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/root.c_proc_root_operations
 p-kop-20261001/whole-tree-round-1/components/fs/proc/root.c_proc_root_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/root.c_proc_root_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/root.c_proc_root_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/root.c_proc_root_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/root.c_proc_root_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/root.c_proc_root_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/root.c_proc_root_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1275,6 +1309,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/generic.c_proc_dir_operatio
 p-kop-20261001/whole-tree-round-1/components/fs/proc/generic.c_proc_dir_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/generic.c_proc_dir_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/generic.c_proc_dir_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/generic.c_proc_dir_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/generic.c_proc_dir_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/generic.c_proc_dir_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/generic.c_proc_dir_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1306,6 +1341,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops_
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops_compat/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops_compat/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops_compat/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops_compat/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops_compat/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops_compat/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops_compat/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1337,6 +1373,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops/
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_iter_file_ops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1363,6 +1400,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_sessionid_opera
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_sessionid_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_sessionid_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_sessionid_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_sessionid_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_sessionid_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_sessionid_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_sessionid_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1413,6 +1451,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_o
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_smaps_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1452,6 +1491,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_numa_ma
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1494,6 +1534,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_dir_
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1525,6 +1566,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops/v
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1560,6 +1602,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_attr_dir_operat
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_attr_dir_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_attr_dir_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_attr_dir_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_attr_dir_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_attr_dir_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_attr_dir_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_attr_dir_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1588,6 +1631,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_sched_opera
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_sched_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_sched_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_sched_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_sched_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_sched_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_sched_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_pid_sched_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1622,6 +1666,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_score_adj_o
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_score_adj_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_score_adj_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_score_adj_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_score_adj_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_score_adj_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_score_adj_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_oom_score_adj_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1651,6 +1696,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_auxv_operations
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_auxv_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_auxv_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_auxv_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_auxv_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_auxv_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_auxv_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_auxv_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1682,6 +1728,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops_c
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops_compat/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops_compat/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops_compat/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops_compat/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops_compat/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops_compat/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/inode.c_proc_reg_file_ops_compat/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1712,6 +1759,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_environ_operati
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_environ_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_environ_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_environ_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_environ_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_environ_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_environ_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_environ_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1768,6 +1816,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tid_base_operat
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tid_base_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tid_base_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tid_base_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tid_base_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tid_base_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tid_base_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_tid_base_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1837,6 +1886,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_task_operations
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_task_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_task_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_task_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_task_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_task_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_task_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_task_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1909,6 +1959,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pagemap_ope
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pagemap_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pagemap_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pagemap_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pagemap_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pagemap_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pagemap_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/task_mmu.c_proc_pagemap_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1946,6 +1997,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_operations
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/fd.c_proc_fdinfo_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -1978,6 +2030,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_loginuid_operat
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_loginuid_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_loginuid_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_loginuid_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_loginuid_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_loginuid_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_loginuid_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_loginuid_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2009,6 +2062,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_coredump_filter
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_coredump_filter_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_coredump_filter_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_coredump_filter_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_coredump_filter_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_coredump_filter_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_coredump_filter_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_coredump_filter_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2035,6 +2089,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_single_file_ope
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_single_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_single_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_single_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_single_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_single_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_single_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_single_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2074,6 +2129,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_map_files_opera
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_map_files_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_map_files_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_map_files_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_map_files_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_map_files_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_map_files_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc/base.c_proc_map_files_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2113,6 +2169,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/nfs/file.c_nfs_file_operations/v
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/file.c_nfs_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/file.c_nfs_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/file.c_nfs_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/nfs/file.c_nfs_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/file.c_nfs_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/file.c_nfs_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/file.c_nfs_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2166,6 +2223,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/nfs/dir.c_nfs_dir_operations/var
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/dir.c_nfs_dir_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/dir.c_nfs_dir_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/dir.c_nfs_dir_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/nfs/dir.c_nfs_dir_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/dir.c_nfs_dir_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/dir.c_nfs_dir_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/dir.c_nfs_dir_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2201,6 +2259,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/nfs/nfs4file.c_nfs4_file_operati
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/nfs4file.c_nfs4_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/nfs4file.c_nfs4_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/nfs4file.c_nfs4_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/nfs/nfs4file.c_nfs4_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/nfs4file.c_nfs4_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/nfs4file.c_nfs4_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/nfs/nfs4file.c_nfs4_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2234,6 +2293,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/nsfs.c_ns_file_operations/variad
 p-kop-20261001/whole-tree-round-1/components/fs/nsfs.c_ns_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/nsfs.c_ns_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/nsfs.c_ns_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/nsfs.c_ns_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/nsfs.c_ns_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/nsfs.c_ns_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/nsfs.c_ns_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2266,6 +2326,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/tracefs/event_inode.c_eventfs_fi
 p-kop-20261001/whole-tree-round-1/components/fs/tracefs/event_inode.c_eventfs_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/tracefs/event_inode.c_eventfs_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/tracefs/event_inode.c_eventfs_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/tracefs/event_inode.c_eventfs_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/tracefs/event_inode.c_eventfs_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/tracefs/event_inode.c_eventfs_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/tracefs/event_inode.c_eventfs_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2291,6 +2352,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/tracefs/inode.c_tracefs_file_ope
 p-kop-20261001/whole-tree-round-1/components/fs/tracefs/inode.c_tracefs_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/tracefs/inode.c_tracefs_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/tracefs/inode.c_tracefs_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/tracefs/inode.c_tracefs_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/tracefs/inode.c_tracefs_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/tracefs/inode.c_tracefs_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/tracefs/inode.c_tracefs_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2332,6 +2394,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/eventpoll.c_eventpoll_fops/varia
 p-kop-20261001/whole-tree-round-1/components/fs/eventpoll.c_eventpoll_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/eventpoll.c_eventpoll_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/eventpoll.c_eventpoll_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/eventpoll.c_eventpoll_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/eventpoll.c_eventpoll_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/eventpoll.c_eventpoll_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/eventpoll.c_eventpoll_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2366,6 +2429,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mounts_ope
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mounts_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mounts_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mounts_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mounts_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mounts_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mounts_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mounts_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2394,6 +2458,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountstats
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountstats_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountstats_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountstats_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountstats_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountstats_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountstats_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/proc_namespace.c_proc_mountstats_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2423,6 +2488,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/autofs/dev-ioctl.c__dev_ioctl_fo
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/dev-ioctl.c__dev_ioctl_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/dev-ioctl.c__dev_ioctl_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/dev-ioctl.c__dev_ioctl_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/autofs/dev-ioctl.c__dev_ioctl_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/dev-ioctl.c__dev_ioctl_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/dev-ioctl.c__dev_ioctl_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/dev-ioctl.c__dev_ioctl_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2461,6 +2527,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_root_operat
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_root_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_root_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_root_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_root_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_root_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_root_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_root_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2487,6 +2554,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_dir_operati
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_dir_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_dir_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_dir_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_dir_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_dir_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_dir_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/autofs/root.c_autofs_dir_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2515,6 +2583,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/timerfd.c_timerfd_fops/variadic-
 p-kop-20261001/whole-tree-round-1/components/fs/timerfd.c_timerfd_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/timerfd.c_timerfd_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/timerfd.c_timerfd_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/timerfd.c_timerfd_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/timerfd.c_timerfd_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/timerfd.c_timerfd_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/timerfd.c_timerfd_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2545,6 +2614,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/ramfs/file-mmu.c_ramfs_file_oper
 p-kop-20261001/whole-tree-round-1/components/fs/ramfs/file-mmu.c_ramfs_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/ramfs/file-mmu.c_ramfs_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/ramfs/file-mmu.c_ramfs_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/ramfs/file-mmu.c_ramfs_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/ramfs/file-mmu.c_ramfs_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/ramfs/file-mmu.c_ramfs_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/ramfs/file-mmu.c_ramfs_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2570,6 +2640,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/bad_inode.c_bad_file_ops/variadi
 p-kop-20261001/whole-tree-round-1/components/fs/bad_inode.c_bad_file_ops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/bad_inode.c_bad_file_ops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/bad_inode.c_bad_file_ops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/bad_inode.c_bad_file_ops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/bad_inode.c_bad_file_ops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/bad_inode.c_bad_file_ops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/bad_inode.c_bad_file_ops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2604,6 +2675,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/pidfs.c_pidfs_file_operations/va
 p-kop-20261001/whole-tree-round-1/components/fs/pidfs.c_pidfs_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/pidfs.c_pidfs_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/pidfs.c_pidfs_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/pidfs.c_pidfs_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/pidfs.c_pidfs_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/pidfs.c_pidfs_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/pidfs.c_pidfs_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2652,6 +2724,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/hugetlbfs/inode.c_hugetlbfs_file
 p-kop-20261001/whole-tree-round-1/components/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2677,6 +2750,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/read_write.c_generic_ro_fops/var
 p-kop-20261001/whole-tree-round-1/components/fs/read_write.c_generic_ro_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/read_write.c_generic_ro_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/read_write.c_generic_ro_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/read_write.c_generic_ro_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/read_write.c_generic_ro_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/read_write.c_generic_ro_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/read_write.c_generic_ro_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2702,6 +2776,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/char_dev.c_def_chr_fops/variadic
 p-kop-20261001/whole-tree-round-1/components/fs/char_dev.c_def_chr_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/char_dev.c_def_chr_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/char_dev.c_def_chr_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/char_dev.c_def_chr_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/char_dev.c_def_chr_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/char_dev.c_def_chr_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/char_dev.c_def_chr_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2734,6 +2809,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/signalfd.c_signalfd_fops/variadi
 p-kop-20261001/whole-tree-round-1/components/fs/signalfd.c_signalfd_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/signalfd.c_signalfd_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/signalfd.c_signalfd_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/signalfd.c_signalfd_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/signalfd.c_signalfd_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/signalfd.c_signalfd_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/signalfd.c_signalfd_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2777,6 +2853,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/kernfs/dir.c_kernfs_dir_fops/var
 p-kop-20261001/whole-tree-round-1/components/fs/kernfs/dir.c_kernfs_dir_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/kernfs/dir.c_kernfs_dir_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/kernfs/dir.c_kernfs_dir_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/kernfs/dir.c_kernfs_dir_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/kernfs/dir.c_kernfs_dir_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/kernfs/dir.c_kernfs_dir_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/kernfs/dir.c_kernfs_dir_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2812,6 +2889,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/kernfs/file.c_kernfs_file_fops/v
 p-kop-20261001/whole-tree-round-1/components/fs/kernfs/file.c_kernfs_file_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/kernfs/file.c_kernfs_file_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/kernfs/file.c_kernfs_file_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/kernfs/file.c_kernfs_file_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/kernfs/file.c_kernfs_file_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/kernfs/file.c_kernfs_file_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/kernfs/file.c_kernfs_file_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2845,6 +2923,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/notify/inotify/inotify_user.c_in
 p-kop-20261001/whole-tree-round-1/components/fs/notify/inotify/inotify_user.c_inotify_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/notify/inotify/inotify_user.c_inotify_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/notify/inotify/inotify_user.c_inotify_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/notify/inotify/inotify_user.c_inotify_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/notify/inotify/inotify_user.c_inotify_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/notify/inotify/inotify_user.c_inotify_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/notify/inotify/inotify_user.c_inotify_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2893,6 +2972,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_dev_fo
 p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_dev_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_dev_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_dev_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_dev_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_dev_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_dev_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_dev_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2931,6 +3011,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/eventfd.c_eventfd_fops/variadic-
 p-kop-20261001/whole-tree-round-1/components/fs/eventfd.c_eventfd_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/eventfd.c_eventfd_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/eventfd.c_eventfd_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/eventfd.c_eventfd_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/eventfd.c_eventfd_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/eventfd.c_eventfd_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/eventfd.c_eventfd_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -2963,6 +3044,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_register_operat
 p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_register_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_register_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_register_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_register_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_register_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_register_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/binfmt_misc.c_bm_register_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3008,6 +3090,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/fat/dir.c_fat_dir_operations/var
 p-kop-20261001/whole-tree-round-1/components/fs/fat/dir.c_fat_dir_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/fat/dir.c_fat_dir_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/fat/dir.c_fat_dir_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/fat/dir.c_fat_dir_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/fat/dir.c_fat_dir_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/fat/dir.c_fat_dir_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/fat/dir.c_fat_dir_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3041,6 +3124,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/fat/file.c_fat_file_operations/v
 p-kop-20261001/whole-tree-round-1/components/fs/fat/file.c_fat_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/fat/file.c_fat_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/fat/file.c_fat_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/fat/file.c_fat_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/fat/file.c_fat_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/fat/file.c_fat_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/fat/file.c_fat_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3070,6 +3154,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_dir_operations/va
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_dir_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_dir_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_dir_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_dir_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_dir_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_dir_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/libfs.c_simple_dir_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3106,6 +3191,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipeanon_fops/variadic-im
 p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipeanon_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipeanon_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipeanon_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipeanon_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipeanon_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipeanon_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipeanon_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3140,6 +3226,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipefifo_fops/variadic-im
 p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipefifo_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipefifo_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipefifo_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipefifo_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipefifo_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipefifo_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/pipe.c_pipefifo_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3166,6 +3253,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_regset32_
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_regset32_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_regset32_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_regset32_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_regset32_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_regset32_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_regset32_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_regset32_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3211,6 +3299,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_prox
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_proxy_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_proxy_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_proxy_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_proxy_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_proxy_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_proxy_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_proxy_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3250,6 +3339,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_ro/variad
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_ro/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_ro/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_ro/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_ro/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_ro/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_ro/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_ro/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3289,6 +3379,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8/variadic-
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3328,6 +3419,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32/variadic
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3367,6 +3459,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_ro/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_ro/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_ro/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_ro/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_ro/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_ro/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_ro/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_ro/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3406,6 +3499,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64/variadic
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3445,6 +3539,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_ro/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_ro/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_ro/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_ro/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_ro/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_ro/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_ro/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_ro/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3485,6 +3580,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_wo/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_wo/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_wo/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_wo/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_wo/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str_wo/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3524,6 +3620,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32/variadic
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3563,6 +3660,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_ro/variad
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_ro/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_ro/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_ro/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_ro/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_ro/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_ro/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_ro/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3602,6 +3700,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16/variadic
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3641,6 +3740,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_wo/
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_wo/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_wo/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_wo/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_wo/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_wo/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3680,6 +3780,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_wo/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_wo/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_wo/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_wo/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_wo/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_wo/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3719,6 +3820,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_wo/variad
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_wo/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_wo/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_wo/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_wo/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8_wo/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3758,6 +3860,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_wo/va
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_wo/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_wo/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_wo/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_wo/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_wo/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3783,6 +3886,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_devm_entr
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3820,6 +3924,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_wo/vari
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_wo/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_wo/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_wo/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_wo/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_wo/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3859,6 +3964,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8/variadic-
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x8/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3898,6 +4004,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_wo/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_wo/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_wo/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_wo/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_wo/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x32_wo/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3937,6 +4044,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_wo/variad
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,outcomes.length,0
@@ -3976,6 +4084,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4015,6 +4124,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_open_prox
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_open_proxy_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_open_proxy_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_open_proxy_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_open_proxy_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_open_proxy_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_open_proxy_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_open_proxy_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4054,6 +4164,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64/variadic
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4093,6 +4204,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_wo/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_wo/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_wo/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_wo/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_wo/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_wo/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4132,6 +4244,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_ro/va
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_ro/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_ro/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_ro/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_ro/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_ro/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_ro/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_size_t_ro/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4171,6 +4284,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_wo/var
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_wo/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_wo/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_wo/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_wo/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_wo/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4210,6 +4324,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_ro/var
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_ro/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_ro/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_ro/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_ro/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_ro/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_ro/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong_ro/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4249,6 +4364,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_ro/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_ro/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_ro/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_ro/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_ro/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_ro/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_ro/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_ro/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4274,6 +4390,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_noop_file
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_noop_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_noop_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_noop_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_noop_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_noop_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_noop_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_noop_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4313,6 +4430,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_wo/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_wo/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_wo/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_wo/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_wo/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_wo/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4352,6 +4470,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong/variad
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_ulong/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4377,6 +4496,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_u32_array_fops/va
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_u32_array_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_u32_array_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_u32_array_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_u32_array_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_u32_array_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_u32_array_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_u32_array_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4416,6 +4536,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_ro/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_ro/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_ro/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_ro/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_ro/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_ro/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_ro/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16_ro/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4453,6 +4574,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_ro/vari
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_ro/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_ro/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_ro/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_ro/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_ro/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_ro/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool_ro/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4492,6 +4614,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t/var
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4531,6 +4654,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_blob/variadi
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_blob/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_blob/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_blob/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_blob/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_blob/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_blob/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_blob/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4570,6 +4694,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_ro/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_ro/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_ro/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_ro/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_ro/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_ro/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_ro/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u32_ro/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4609,6 +4734,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool/variadi
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_bool/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4648,6 +4774,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_ro/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_ro/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_ro/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_ro/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_ro/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_ro/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_ro/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x16_ro/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4688,6 +4815,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str/variadic
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_str/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4727,6 +4855,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_wo/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_wo/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_wo/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_wo/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_wo/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_wo/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4766,6 +4895,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_ro/
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_ro/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_ro/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_ro/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_ro/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_ro/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_ro/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_atomic_t_ro/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4805,6 +4935,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_wo/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_wo/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_wo/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_wo/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_wo/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u64_wo/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4844,6 +4975,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_ro/varia
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_ro/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_ro/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_ro/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_ro/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_ro/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_ro/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_x64_ro/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4883,6 +5015,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_shor
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_short_proxy_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_short_proxy_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_short_proxy_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_short_proxy_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_short_proxy_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_short_proxy_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_debugfs_full_short_proxy_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4922,6 +5055,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16/variadic
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/debugfs/file.c_fops_u16/variadic-imports.tsv,0,json,outcomes.length,0
@@ -4970,6 +5104,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_fops/v
 p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_fops/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_fops/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_fops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_fops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_fops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_fops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/userfaultfd.c_userfaultfd_fops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -5000,6 +5135,7 @@ p-kop-20261001/whole-tree-round-1/components/fs/efivarfs/file.c_efivarfs_file_op
 p-kop-20261001/whole-tree-round-1/components/fs/efivarfs/file.c_efivarfs_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/efivarfs/file.c_efivarfs_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/efivarfs/file.c_efivarfs_file_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-1/components/fs/efivarfs/file.c_efivarfs_file_operations/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-1/components/fs/efivarfs/file.c_efivarfs_file_operations/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-1/components/fs/efivarfs/file.c_efivarfs_file_operations/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-1/components/fs/efivarfs/file.c_efivarfs_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
@@ -5030,93 +5166,3 @@ p-kop-20261001/whole-tree-round-1/components/fs/isofs/dir.c_isofs_dir_operations
 p-kop-20261001/whole-tree-round-1/components/fs/isofs/dir.c_isofs_dir_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
 p-kop-20261001/whole-tree-round-1/components/fs/isofs/dir.c_isofs_dir_operations/variadic-imports.tsv,0,json,malformed_rows,0
 p-kop-20261001/whole-tree-round-1/components/fs/isofs/dir.c_isofs_dir_operations/variadic-imports.tsv,0,json,header_recognized,true
-p-kop-20261001/whole-tree-round-1/components/fs/isofs/dir.c_isofs_dir_operations/variadic-imports.tsv,0,json,schema_known,true
-p-kop-20261001/whole-tree-round-1/components/fs/isofs/dir.c_isofs_dir_operations/variadic-imports.tsv,0,json,schema_source,named header
-p-kop-20261001/whole-tree-round-1/components/fs/isofs/dir.c_isofs_dir_operations/variadic-imports.tsv,0,json,outcomes.length,0
-p-kop-20261001/whole-tree-round-1/components/fs/isofs/dir.c_isofs_dir_operations/variadic-imports.tsv,0,json,small_rows.length,0
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen-command.txt,1,observation,text,llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/bound.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/component.o
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen-command.txt,1,field,mtriple,bpf
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen-command.txt,1,field,mcpu,v3
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen-command.txt,1,field,filetype,obj
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/bind-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-planner-20261001/u-bound.so -passes=u-bound-imports,verify -S /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/lowered.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/bound.ll"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/bind-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-planner-20261001/u-bound.so
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/bind-command.txt,1,field,passes,"u-bound-imports,verify"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/abi-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-planner-20261001/arena_abi_pass.so -passes=ebpfos-arena-abi,verify -S /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/abi-linked.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/lowered.ll"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/abi-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-planner-20261001/arena_abi_pass.so
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/abi-command.txt,1,field,passes,"ebpfos-arena-abi,verify"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,1,repeated_observation,occurrences,2
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,1,repeated_observation,last_source_line,47
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,7,repeated_observation,occurrences,2
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,7,repeated_observation,last_source_line,53
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,11,repeated_observation,occurrences,3
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,11,repeated_observation,last_source_line,35
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,15,repeated_observation,occurrences,3
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,15,repeated_observation,last_source_line,39
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,19,repeated_observation,occurrences,3
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,19,repeated_observation,last_source_line,43
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,1,observation,text,"error: invalid operand in inline asm: '.pushsection .smp_locks,""a"""
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,7,observation,text,<inline asm>:6:7: error: invalid operand for instruction
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,11,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,15,observation,text,<inline asm>:8:2: error: unknown directive
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,19,observation,text,<inline asm>:9:2: error: unknown directive
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,57,observation,text,error: couldn't allocate output register for constraint '{@cce}' at line 2149831702
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,58,observation,text,error: couldn't allocate output register for constraint '{rsp}' at line 2153910190
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,59,observation,text,LLVM ERROR: Named registers not implemented for this target
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,62,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/bound.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/component.o
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,62,field,mtriple,bpf
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,62,field,mcpu,v3
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,62,field,filetype,obj
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,63,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/bound.ll'.
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/codegen.log,64,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@sb_start_intwrite_trylock'
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/lower-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-kop-20261001/x86-kop-pass.so -passes=p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify -S /workspaces/repository/results/p-x86-20261001/round-0/sources/fs/ext4/file/source.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/pre-abi.ll"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/lower-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-kop-20261001/x86-kop-pass.so
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/lower-command.txt,1,field,passes,"p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/variadic-imports.tsv,0,json,rows,0
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/variadic-imports.tsv,0,json,columns.length,4
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/variadic-imports.tsv,0,json,columns[0],symbol
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/variadic-imports.tsv,0,json,columns[1],native_symbol
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/variadic-imports.tsv,0,json,columns[2],fixed_signature
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/variadic-imports.tsv,0,json,malformed_rows,0
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/variadic-imports.tsv,0,json,header_recognized,true
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/variadic-imports.tsv,0,json,schema_known,true
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/variadic-imports.tsv,0,json,schema_source,named header
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/variadic-imports.tsv,0,json,outcomes.length,0
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/file.c_ext4_file_operations/variadic-imports.tsv,0,json,small_rows.length,0
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen-command.txt,1,observation,text,llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/bound.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/component.o
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen-command.txt,1,field,mtriple,bpf
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen-command.txt,1,field,mcpu,v3
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen-command.txt,1,field,filetype,obj
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/bind-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-planner-20261001/u-bound.so -passes=u-bound-imports,verify -S /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/lowered.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/bound.ll"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/bind-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-planner-20261001/u-bound.so
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/bind-command.txt,1,field,passes,"u-bound-imports,verify"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/abi-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-planner-20261001/arena_abi_pass.so -passes=ebpfos-arena-abi,verify -S /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/abi-linked.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/lowered.ll"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/abi-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-planner-20261001/arena_abi_pass.so
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/abi-command.txt,1,field,passes,"ebpfos-arena-abi,verify"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,1,repeated_observation,occurrences,12
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,1,repeated_observation,last_source_line,63
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,53,repeated_observation,occurrences,2
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,53,repeated_observation,last_source_line,67
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,59,repeated_observation,occurrences,2
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,59,repeated_observation,last_source_line,73
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,5,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function ext4_readdir i32 (ptr, ptr): 0x5f54bd8ee750: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5f54bd5f9f60, 0x5f54bd8ee980, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/ext4/dir.c:545:8 @[ kernel/fs/ext4/dir.c:583:7 @[ kernel/fs/ext4/dir.c:147:9 ] ] ] too many arguments"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,7,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function ext4_readdir i32 (ptr, ptr): 0x5f54bd8eeec0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5f54bd5f9f60, 0x5f54bd8ee830, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/ext4/dir.c:545:8 @[ kernel/fs/ext4/dir.c:616:7 @[ kernel/fs/ext4/dir.c:147:9 ] ] ] too many arguments"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,9,observation,text,"error: kernel/fs/ext4/dir.c:263:8: in function ext4_readdir i32 (ptr, ptr): 0x5f54bd8f2040: i64 = GlobalAddress<ptr @__ext4_check_dir_entry> 0, kernel/fs/ext4/dir.c:263:8 too many arguments"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,11,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function ext4_readdir i32 (ptr, ptr): 0x5f54bd8ee520: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5f54bd5f9f60, 0x5f54bd8f29e0, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/ext4/dir.c:277:11 ] too many arguments"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,53,observation,text,"error: invalid operand in inline asm: '.pushsection .smp_locks,""a"""
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,59,observation,text,<inline asm>:6:7: error: invalid operand for instruction
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/codegen.log,77,observation,text,"error: <unknown>:0:0: in function __ext4_check_dir_entry i32 (ptr, i32, ptr, ptr, ptr, ptr, ptr, i32, i32): stack arguments are not supported"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/lower-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-kop-20261001/x86-kop-pass.so -passes=p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify -S /workspaces/repository/results/p-x86-20261001/round-0/sources/fs/ext4/dir/source.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/pre-abi.ll"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/lower-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-kop-20261001/x86-kop-pass.so
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/lower-command.txt,1,field,passes,"p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify"
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/variadic-imports.tsv,0,json,rows,4
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/variadic-imports.tsv,0,json,columns.length,4
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/variadic-imports.tsv,0,json,columns[0],symbol
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/variadic-imports.tsv,0,json,columns[1],native_symbol
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/variadic-imports.tsv,0,json,columns[2],fixed_signature
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/variadic-imports.tsv,0,json,malformed_rows,0
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/variadic-imports.tsv,0,json,header_recognized,true
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/variadic-imports.tsv,0,json,schema_known,true
-p-kop-20261001/whole-tree-round-1/components/fs/ext4/dir.c_ext4_dir_operations/variadic-imports.tsv,0,json,schema_source,named header

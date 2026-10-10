@@ -512,38 +512,38 @@ f-l1-scoped-20261001/guest.log,6643,observation,text,libbpf: failed to find BTF 
 f-l1-scoped-20261001/guest.log,6717,observation,text,libbpf: failed to find BTF for extern '__folio_put' [65] section: -2
 f-l1-scoped-20261001/plugin-command.txt,1,observation,text,sh /workspaces/repository/experiments/f-per-function/build.sh /workspaces/repository/results/f-l1-scoped-20261001/unit_pass.so
 f-l1-scoped-20261001/eventfd/baseline-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-l1-scoped-20261001/eventfd/baseline
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,rows,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,rows,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns.length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[0],column_1
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[1],column_2
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[2],column_3
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[3],column_4
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[1],class
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[2],bytes
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[3],align
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,malformed_rows,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,header_recognized,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,schema_known,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,schema_source,unknown
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,preface.length,0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,schema_known,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,outcomes.length,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows.length,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows.length,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/clang-version.txt,3,observation,text,Thread model: posix
@@ -572,6 +572,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,columns[4],location
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -1073,6 +1074,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,j
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,columns[2],result
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -1096,38 +1098,38 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,j
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,rows,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,rows,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns.length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[0],column_1
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[1],column_2
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[2],column_3
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[3],column_4
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[1],class
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[2],bytes
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[3],align
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,malformed_rows,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,header_recognized,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,schema_known,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,schema_source,unknown
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,preface.length,0
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,schema_known,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,outcomes.length,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows.length,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows.length,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/clang-version.txt,3,observation,text,Thread model: posix
@@ -1156,6 +1158,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,c
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,columns[4],location
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -1657,6 +1660,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,col
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,columns[2],result
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -1680,38 +1684,38 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,sma
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-l1-scoped-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,rows,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,rows,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns.length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[0],column_1
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[1],column_2
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[2],column_3
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[3],column_4
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[1],class
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[2],bytes
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[3],align
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,malformed_rows,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,header_recognized,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,schema_known,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,schema_source,unknown
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,preface.length,0
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,schema_known,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,outcomes.length,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows.length,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows.length,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/clang-version.txt,3,observation,text,Thread model: posix
@@ -1740,6 +1744,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,columns[4],location
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -2241,6 +2246,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,j
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,columns[2],result
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -2264,38 +2270,38 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,j
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-l1-scoped-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,rows,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,rows,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns.length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[0],column_1
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[1],column_2
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[2],column_3
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[3],column_4
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[1],class
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[2],bytes
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[3],align
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,malformed_rows,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,header_recognized,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,schema_known,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,schema_source,unknown
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,preface.length,0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,schema_known,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,outcomes.length,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows.length,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows.length,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/clang-version.txt,3,observation,text,Thread model: posix
@@ -2324,6 +2330,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,j
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,columns[4],location
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -2825,6 +2832,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,jso
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,columns[2],result
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -2848,38 +2856,38 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,jso
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,rows,4
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,rows,3
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns.length,4
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[0],column_1
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[1],column_2
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[2],column_3
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[3],column_4
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[1],class
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[2],bytes
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[3],align
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,malformed_rows,0
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,header_recognized,false
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,schema_known,false
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,schema_source,unknown
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,preface.length,0
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,schema_known,true
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,outcomes.length,0
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows.length,4
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows.length,3
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/clang-version.txt,3,observation,text,Thread model: posix
@@ -2908,6 +2916,7 @@ f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,col
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,columns[4],location
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -3409,6 +3418,7 @@ f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,colum
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,columns[2],result
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -3432,38 +3442,38 @@ f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,small
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-l1-scoped-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,rows,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,rows,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns.length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[0],column_1
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[1],column_2
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[2],column_3
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[3],column_4
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[1],class
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[2],bytes
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[3],align
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,malformed_rows,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,header_recognized,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,schema_known,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,schema_source,unknown
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,preface.length,0
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,schema_known,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,outcomes.length,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows.length,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows.length,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/clang-version.txt,3,observation,text,Thread model: posix
@@ -3492,6 +3502,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,jso
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,columns[4],location
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -3993,6 +4004,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,columns[2],result
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -4016,38 +4028,38 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-l1-scoped-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,rows,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,rows,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns.length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[0],column_1
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[1],column_2
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[2],column_3
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[3],column_4
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[1],class
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[2],bytes
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[3],align
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,malformed_rows,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,header_recognized,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,schema_known,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,schema_source,unknown
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,preface.length,0
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,schema_known,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,outcomes.length,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows.length,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows.length,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/clang-version.txt,3,observation,text,Thread model: posix
@@ -4076,6 +4088,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,c
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,columns[4],location
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -4577,6 +4590,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,col
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,columns[2],result
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -4600,38 +4614,38 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,sma
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-l1-scoped-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,rows,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,rows,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns.length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[0],column_1
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[1],column_2
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[2],column_3
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[3],column_4
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[1],class
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[2],bytes
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[3],align
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,malformed_rows,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,header_recognized,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,schema_known,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,schema_source,unknown
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,preface.length,0
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,schema_known,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,outcomes.length,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows.length,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows.length,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/clang-version.txt,3,observation,text,Thread model: posix
@@ -4660,6 +4674,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,columns[4],location
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -5161,6 +5176,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,co
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,columns[2],result
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -5184,38 +5200,38 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,sm
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-l1-scoped-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,rows,4
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,rows,3
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns.length,4
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[0],column_1
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[1],column_2
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[2],column_3
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[3],column_4
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[1],class
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[2],bytes
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[3],align
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,malformed_rows,0
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,header_recognized,false
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,schema_known,false
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,schema_source,unknown
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,preface.length,0
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,schema_known,true
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,outcomes.length,0
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows.length,4
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows.length,3
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/clang-version.txt,3,observation,text,Thread model: posix
@@ -5244,6 +5260,7 @@ f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,j
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,columns[4],location
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -5745,6 +5762,7 @@ f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,jso
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,columns[2],result
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -5768,38 +5786,38 @@ f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,jso
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,rows,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,rows,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns.length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[0],column_1
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[1],column_2
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[2],column_3
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[3],column_4
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[1],class
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[2],bytes
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[3],align
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,malformed_rows,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,header_recognized,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,schema_known,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,schema_source,unknown
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,preface.length,0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,schema_known,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,outcomes.length,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows.length,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows.length,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/clang-version.txt,3,observation,text,Thread model: posix
@@ -5828,6 +5846,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,columns[4],location
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -6329,6 +6348,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,j
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,columns[2],result
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -6352,38 +6372,38 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,j
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,rows,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,rows,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns.length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[0],column_1
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[1],column_2
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[2],column_3
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[3],column_4
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[1],class
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[2],bytes
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[3],align
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,malformed_rows,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,header_recognized,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,schema_known,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,schema_source,unknown
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,preface.length,0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,schema_known,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,outcomes.length,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows.length,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows.length,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/clang-version.txt,3,observation,text,Thread model: posix
@@ -6412,6 +6432,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inven
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,columns[4],location
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -6913,6 +6934,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-impor
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,columns[2],result
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -6936,38 +6958,38 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-impor
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-l1-scoped-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,rows,4
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,rows,3
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns.length,4
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[0],column_1
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[1],column_2
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[2],column_3
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[3],column_4
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[1],class
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[2],bytes
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[3],align
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,malformed_rows,0
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,header_recognized,false
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,schema_known,false
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,schema_source,unknown
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,preface.length,0
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,schema_known,true
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,outcomes.length,0
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows.length,4
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows.length,3
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/clang-version.txt,3,observation,text,Thread model: posix
@@ -6996,6 +7018,7 @@ f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,js
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,columns[4],location
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -7497,6 +7520,7 @@ f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,columns[2],result
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -7520,38 +7544,38 @@ f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-l1-scoped-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,rows,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,rows,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns.length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[0],column_1
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[1],column_2
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[2],column_3
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[3],column_4
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[1],class
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[2],bytes
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[3],align
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,malformed_rows,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,header_recognized,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,schema_known,false
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,schema_source,unknown
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,preface.length,0
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,schema_known,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,outcomes.length,0
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows.length,4
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows.length,3
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/clang-version.txt,3,observation,text,Thread model: posix
@@ -7580,6 +7604,7 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,c
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,columns[4],location
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,header_recognized,true
+f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,preface.length,0
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,schema_known,true
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,schema_source,named header
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -7775,24 +7800,3 @@ f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,s
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[30][3],0
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[30][4],kernel/fs/eventfd.c:85
 f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[31].length,5
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[31][0],import_candidate_gep
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[31][1],eventfd_write
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[31][2],file
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[31][3],0
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[31][4],kernel/fs/eventfd.c:250
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[32].length,5
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[32][0],owned_gep
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[32][1],eventfd_write
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[32][2],eventfd_ctx
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[32][3],0
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[32][4],kernel/fs/eventfd.c:260
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[33].length,5
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[33][0],sync_candidate
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[33][1],eventfd_write
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[33][2],unknown
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[33][3],0
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[33][4],kernel/fs/eventfd.c:260
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[34].length,5
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[34][0],owned_gep
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[34][1],eventfd_write
-f-l1-scoped-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[34][2],eventfd_ctx

@@ -28,7 +28,7 @@ Observed results (source statements, including failed attempts):
 - `f-poll-matrix-20261001.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=256
 - `f-poll-matrix-20261001.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=2
 
-The extract contains 210,820 observation/field/table rows from 340 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -38,21 +38,12 @@ Identical selected lines within one log are stored once with occurrence count an
 
 Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
+Key-data format revision: 2.
+
 Reader inspection version: 9.
 
-Extraction limitations; raw is retained for further review:
-
-- f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-113 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+Table format revision: 2.
 
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-CSV extracts: [f-poll-matrix-20261001.tar.gz.001.csv](f-poll-matrix-20261001.tar.gz.001.csv), [f-poll-matrix-20261001.tar.gz.002.csv](f-poll-matrix-20261001.tar.gz.002.csv), [f-poll-matrix-20261001.tar.gz.003.csv](f-poll-matrix-20261001.tar.gz.003.csv), [f-poll-matrix-20261001.tar.gz.004.csv](f-poll-matrix-20261001.tar.gz.004.csv), [f-poll-matrix-20261001.tar.gz.005.csv](f-poll-matrix-20261001.tar.gz.005.csv), [f-poll-matrix-20261001.tar.gz.006.csv](f-poll-matrix-20261001.tar.gz.006.csv), [f-poll-matrix-20261001.tar.gz.007.csv](f-poll-matrix-20261001.tar.gz.007.csv), [f-poll-matrix-20261001.tar.gz.008.csv](f-poll-matrix-20261001.tar.gz.008.csv), [f-poll-matrix-20261001.tar.gz.009.csv](f-poll-matrix-20261001.tar.gz.009.csv), [f-poll-matrix-20261001.tar.gz.010.csv](f-poll-matrix-20261001.tar.gz.010.csv), [f-poll-matrix-20261001.tar.gz.011.csv](f-poll-matrix-20261001.tar.gz.011.csv), [f-poll-matrix-20261001.tar.gz.012.csv](f-poll-matrix-20261001.tar.gz.012.csv), [f-poll-matrix-20261001.tar.gz.013.csv](f-poll-matrix-20261001.tar.gz.013.csv), [f-poll-matrix-20261001.tar.gz.014.csv](f-poll-matrix-20261001.tar.gz.014.csv), [f-poll-matrix-20261001.tar.gz.015.csv](f-poll-matrix-20261001.tar.gz.015.csv), [f-poll-matrix-20261001.tar.gz.016.csv](f-poll-matrix-20261001.tar.gz.016.csv), [f-poll-matrix-20261001.tar.gz.017.csv](f-poll-matrix-20261001.tar.gz.017.csv), [f-poll-matrix-20261001.tar.gz.018.csv](f-poll-matrix-20261001.tar.gz.018.csv), [f-poll-matrix-20261001.tar.gz.019.csv](f-poll-matrix-20261001.tar.gz.019.csv), [f-poll-matrix-20261001.tar.gz.020.csv](f-poll-matrix-20261001.tar.gz.020.csv), [f-poll-matrix-20261001.tar.gz.021.csv](f-poll-matrix-20261001.tar.gz.021.csv), [f-poll-matrix-20261001.tar.gz.022.csv](f-poll-matrix-20261001.tar.gz.022.csv), [f-poll-matrix-20261001.tar.gz.023.csv](f-poll-matrix-20261001.tar.gz.023.csv), [f-poll-matrix-20261001.tar.gz.024.csv](f-poll-matrix-20261001.tar.gz.024.csv), [f-poll-matrix-20261001.tar.gz.025.csv](f-poll-matrix-20261001.tar.gz.025.csv).
+CSV extracts: [f-poll-matrix-20261001.tar.gz.001.csv](f-poll-matrix-20261001.tar.gz.001.csv), [f-poll-matrix-20261001.tar.gz.002.csv](f-poll-matrix-20261001.tar.gz.002.csv), [f-poll-matrix-20261001.tar.gz.003.csv](f-poll-matrix-20261001.tar.gz.003.csv), [f-poll-matrix-20261001.tar.gz.004.csv](f-poll-matrix-20261001.tar.gz.004.csv).

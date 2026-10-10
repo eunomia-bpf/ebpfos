@@ -30,6 +30,7 @@ m3-restricted-next-20261001/nullblk-route-generic/route.tsv,0,json,columns[2],co
 m3-restricted-next-20261001/nullblk-route-generic/route.tsv,0,json,columns[3],column_4
 m3-restricted-next-20261001/nullblk-route-generic/route.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nullblk-route-generic/route.tsv,0,json,header_recognized,false
+m3-restricted-next-20261001/nullblk-route-generic/route.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nullblk-route-generic/route.tsv,0,json,schema_known,false
 m3-restricted-next-20261001/nullblk-route-generic/route.tsv,0,json,schema_source,unknown
 m3-restricted-next-20261001/nullblk-route-generic/route.tsv,0,json,outcomes.length,0
@@ -39,28 +40,25 @@ m3-restricted-next-20261001/nullblk-route-generic/route.tsv,0,json,small_rows[0]
 m3-restricted-next-20261001/nullblk-route-generic/route.tsv,0,json,small_rows[0][1],248
 m3-restricted-next-20261001/nullblk-route-generic/route.tsv,0,json,small_rows[0][2],16
 m3-restricted-next-20261001/nullblk-route-generic/route.tsv,0,json,small_rows[0][3],0
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,rows,2
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,rows,1
 m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,columns.length,4
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,columns[0],column_1
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,columns[1],column_2
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,columns[2],column_3
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,columns[3],column_4
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,columns[0],command
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,columns[1],size
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,columns[2],status_offset
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,columns[3],timer_offset
 m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,malformed_rows,0
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,header_recognized,false
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,schema_known,false
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,schema_source,unknown
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,preface.length,0
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,schema_known,true
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,schema_source,named header
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,counts.status_offset.28,1
 m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,outcomes.length,0
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows.length,2
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows.length,1
 m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[0].length,4
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[0][0],command
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[0][1],size
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[0][2],status_offset
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[0][3],timer_offset
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[1].length,4
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[1][0],nbd_cmd
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[1][1],48
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[1][2],28
-m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[1][3],
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[0][0],nbd_cmd
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[0][1],48
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[0][2],28
+m3-restricted-next-20261001/nbd-provider/layout.tsv,0,json,small_rows[0][3],
 m3-restricted-next-20261001/nbd-provider/capabilities.tsv,0,json,rows,0
 m3-restricted-next-20261001/nbd-provider/capabilities.tsv,0,json,columns.length,3
 m3-restricted-next-20261001/nbd-provider/capabilities.tsv,0,json,columns[0],import
@@ -68,6 +66,7 @@ m3-restricted-next-20261001/nbd-provider/capabilities.tsv,0,json,columns[1],cont
 m3-restricted-next-20261001/nbd-provider/capabilities.tsv,0,json,columns[2],may_sleep
 m3-restricted-next-20261001/nbd-provider/capabilities.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nbd-provider/capabilities.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nbd-provider/capabilities.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nbd-provider/capabilities.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nbd-provider/capabilities.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nbd-provider/capabilities.tsv,0,json,outcomes.length,0
@@ -79,6 +78,7 @@ m3-restricted-next-20261001/nbd-provider/imports-softirq.tsv,0,json,columns[1],c
 m3-restricted-next-20261001/nbd-provider/imports-softirq.tsv,0,json,columns[2],status
 m3-restricted-next-20261001/nbd-provider/imports-softirq.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nbd-provider/imports-softirq.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nbd-provider/imports-softirq.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nbd-provider/imports-softirq.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nbd-provider/imports-softirq.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nbd-provider/imports-softirq.tsv,0,json,outcomes.length,0
@@ -96,28 +96,25 @@ m3-restricted-next-20261001/nbd-load/provider-build.log,1,observation,text,conte
 m3-restricted-next-20261001/nbd-load/provider-build.log,1,field,context,softirq
 m3-restricted-next-20261001/nbd-load/provider-build.log,1,field,imports,0
 m3-restricted-next-20261001/nbd-load/provider-build.log,1,field,rejected,0
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,rows,2
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,rows,1
 m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,columns.length,4
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,columns[0],column_1
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,columns[1],column_2
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,columns[2],column_3
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,columns[3],column_4
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,columns[0],command
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,columns[1],size
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,columns[2],status_offset
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,columns[3],timer_offset
 m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,malformed_rows,0
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,header_recognized,false
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,schema_known,false
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,schema_source,unknown
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,preface.length,0
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,schema_known,true
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,schema_source,named header
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,counts.status_offset.28,1
 m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,outcomes.length,0
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows.length,2
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows.length,1
 m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[0].length,4
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[0][0],command
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[0][1],size
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[0][2],status_offset
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[0][3],timer_offset
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[1].length,4
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[1][0],nbd_cmd
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[1][1],48
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[1][2],28
-m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[1][3],
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[0][0],nbd_cmd
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[0][1],48
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[0][2],28
+m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,json,small_rows[0][3],
 m3-restricted-next-20261001/nbd-load/provider/capabilities.tsv,0,json,rows,0
 m3-restricted-next-20261001/nbd-load/provider/capabilities.tsv,0,json,columns.length,3
 m3-restricted-next-20261001/nbd-load/provider/capabilities.tsv,0,json,columns[0],import
@@ -125,6 +122,7 @@ m3-restricted-next-20261001/nbd-load/provider/capabilities.tsv,0,json,columns[1]
 m3-restricted-next-20261001/nbd-load/provider/capabilities.tsv,0,json,columns[2],may_sleep
 m3-restricted-next-20261001/nbd-load/provider/capabilities.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nbd-load/provider/capabilities.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nbd-load/provider/capabilities.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nbd-load/provider/capabilities.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nbd-load/provider/capabilities.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nbd-load/provider/capabilities.tsv,0,json,outcomes.length,0
@@ -136,6 +134,7 @@ m3-restricted-next-20261001/nbd-load/provider/imports-softirq.tsv,0,json,columns
 m3-restricted-next-20261001/nbd-load/provider/imports-softirq.tsv,0,json,columns[2],status
 m3-restricted-next-20261001/nbd-load/provider/imports-softirq.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nbd-load/provider/imports-softirq.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nbd-load/provider/imports-softirq.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nbd-load/provider/imports-softirq.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nbd-load/provider/imports-softirq.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nbd-load/provider/imports-softirq.tsv,0,json,outcomes.length,0
@@ -183,6 +182,7 @@ m3-restricted-next-20261001/inventory/drivers/char/virtio_console/sources/driver
 m3-restricted-next-20261001/inventory/drivers/char/virtio_console/sources/drivers/char/virtio_console/forms.tsv,0,json,columns[6],call_kind
 m3-restricted-next-20261001/inventory/drivers/char/virtio_console/sources/drivers/char/virtio_console/forms.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/inventory/drivers/char/virtio_console/sources/drivers/char/virtio_console/forms.tsv,0,json,header_recognized,false
+m3-restricted-next-20261001/inventory/drivers/char/virtio_console/sources/drivers/char/virtio_console/forms.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/inventory/drivers/char/virtio_console/sources/drivers/char/virtio_console/forms.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/inventory/drivers/char/virtio_console/sources/drivers/char/virtio_console/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 m3-restricted-next-20261001/inventory/drivers/char/virtio_console/sources/drivers/char/virtio_console/forms.tsv,0,json,counts.kind.module_asm,4
@@ -234,6 +234,7 @@ m3-restricted-next-20261001/inventory/drivers/char/hw_random/virtio-rng/sources/
 m3-restricted-next-20261001/inventory/drivers/char/hw_random/virtio-rng/sources/drivers/char/hw_random/virtio-rng/forms.tsv,0,json,columns[6],call_kind
 m3-restricted-next-20261001/inventory/drivers/char/hw_random/virtio-rng/sources/drivers/char/hw_random/virtio-rng/forms.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/inventory/drivers/char/hw_random/virtio-rng/sources/drivers/char/hw_random/virtio-rng/forms.tsv,0,json,header_recognized,false
+m3-restricted-next-20261001/inventory/drivers/char/hw_random/virtio-rng/sources/drivers/char/hw_random/virtio-rng/forms.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/inventory/drivers/char/hw_random/virtio-rng/sources/drivers/char/hw_random/virtio-rng/forms.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/inventory/drivers/char/hw_random/virtio-rng/sources/drivers/char/hw_random/virtio-rng/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 m3-restricted-next-20261001/inventory/drivers/char/hw_random/virtio-rng/sources/drivers/char/hw_random/virtio-rng/forms.tsv,0,json,counts.kind.module_asm,4
@@ -285,6 +286,7 @@ m3-restricted-next-20261001/inventory/drivers/scsi/virtio_scsi/sources/drivers/s
 m3-restricted-next-20261001/inventory/drivers/scsi/virtio_scsi/sources/drivers/scsi/virtio_scsi/forms.tsv,0,json,columns[6],call_kind
 m3-restricted-next-20261001/inventory/drivers/scsi/virtio_scsi/sources/drivers/scsi/virtio_scsi/forms.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/inventory/drivers/scsi/virtio_scsi/sources/drivers/scsi/virtio_scsi/forms.tsv,0,json,header_recognized,false
+m3-restricted-next-20261001/inventory/drivers/scsi/virtio_scsi/sources/drivers/scsi/virtio_scsi/forms.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/inventory/drivers/scsi/virtio_scsi/sources/drivers/scsi/virtio_scsi/forms.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/inventory/drivers/scsi/virtio_scsi/sources/drivers/scsi/virtio_scsi/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 m3-restricted-next-20261001/inventory/drivers/scsi/virtio_scsi/sources/drivers/scsi/virtio_scsi/forms.tsv,0,json,counts.kind.module_asm,4
@@ -336,6 +338,7 @@ m3-restricted-next-20261001/inventory/drivers/block/virtio_blk/sources/drivers/b
 m3-restricted-next-20261001/inventory/drivers/block/virtio_blk/sources/drivers/block/virtio_blk/forms.tsv,0,json,columns[6],call_kind
 m3-restricted-next-20261001/inventory/drivers/block/virtio_blk/sources/drivers/block/virtio_blk/forms.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/inventory/drivers/block/virtio_blk/sources/drivers/block/virtio_blk/forms.tsv,0,json,header_recognized,false
+m3-restricted-next-20261001/inventory/drivers/block/virtio_blk/sources/drivers/block/virtio_blk/forms.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/inventory/drivers/block/virtio_blk/sources/drivers/block/virtio_blk/forms.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/inventory/drivers/block/virtio_blk/sources/drivers/block/virtio_blk/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 m3-restricted-next-20261001/inventory/drivers/block/virtio_blk/sources/drivers/block/virtio_blk/forms.tsv,0,json,counts.kind.module_asm,4
@@ -387,6 +390,7 @@ m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net
 m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,0,json,columns[6],call_kind
 m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,0,json,header_recognized,false
+m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,0,json,counts.kind.module_asm,4
@@ -406,6 +410,7 @@ m3-restricted-next-20261001/inventory/callbacks.tsv,0,json,columns[4],raw_closur
 m3-restricted-next-20261001/inventory/callbacks.tsv,0,json,columns[5],first_boundary
 m3-restricted-next-20261001/inventory/callbacks.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/inventory/callbacks.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/inventory/callbacks.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/inventory/callbacks.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/inventory/callbacks.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/inventory/callbacks.tsv,0,json,outcomes.length,0
@@ -502,6 +507,7 @@ m3-restricted-next-20261001/nbd-route/route.tsv,0,json,columns[2],column_3
 m3-restricted-next-20261001/nbd-route/route.tsv,0,json,columns[3],column_4
 m3-restricted-next-20261001/nbd-route/route.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nbd-route/route.tsv,0,json,header_recognized,false
+m3-restricted-next-20261001/nbd-route/route.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nbd-route/route.tsv,0,json,schema_known,false
 m3-restricted-next-20261001/nbd-route/route.tsv,0,json,schema_source,unknown
 m3-restricted-next-20261001/nbd-route/route.tsv,0,json,outcomes.length,0
@@ -528,28 +534,29 @@ m3-restricted-next-20261001/nullblk-load-final/provider-build.log,2,observation,
 m3-restricted-next-20261001/nullblk-load-final/provider-build.log,2,field,context,timer
 m3-restricted-next-20261001/nullblk-load-final/provider-build.log,2,field,imports,0
 m3-restricted-next-20261001/nullblk-load-final/provider-build.log,2,field,rejected,0
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,rows,2
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,rows,1
 m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,columns.length,4
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,columns[0],column_1
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,columns[1],column_2
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,columns[2],column_3
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,columns[3],column_4
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,columns[0],command
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,columns[1],size
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,columns[2],status_offset
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,columns[3],timer_offset
 m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,malformed_rows,0
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,header_recognized,false
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,schema_known,false
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,schema_source,unknown
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,preface.length,0
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,schema_known,true
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,schema_source,named header
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,counts.status_offset.0,1
 m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,outcomes.length,0
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows.length,2
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,numeric.timer_offset.count,1
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,numeric.timer_offset.min,16.0
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,numeric.timer_offset.max,16.0
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,numeric.timer_offset.sum,16.0
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows.length,1
 m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[0].length,4
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[0][0],command
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[0][1],size
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[0][2],status_offset
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[0][3],timer_offset
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[1].length,4
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[1][0],nullb_cmd
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[1][1],96
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[1][2],0
-m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[1][3],16
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[0][0],nullb_cmd
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[0][1],96
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[0][2],0
+m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,json,small_rows[0][3],16
 m3-restricted-next-20261001/nullblk-load-final/provider/capabilities.tsv,0,json,rows,0
 m3-restricted-next-20261001/nullblk-load-final/provider/capabilities.tsv,0,json,columns.length,3
 m3-restricted-next-20261001/nullblk-load-final/provider/capabilities.tsv,0,json,columns[0],import
@@ -557,6 +564,7 @@ m3-restricted-next-20261001/nullblk-load-final/provider/capabilities.tsv,0,json,
 m3-restricted-next-20261001/nullblk-load-final/provider/capabilities.tsv,0,json,columns[2],may_sleep
 m3-restricted-next-20261001/nullblk-load-final/provider/capabilities.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nullblk-load-final/provider/capabilities.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nullblk-load-final/provider/capabilities.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nullblk-load-final/provider/capabilities.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nullblk-load-final/provider/capabilities.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nullblk-load-final/provider/capabilities.tsv,0,json,outcomes.length,0
@@ -568,6 +576,7 @@ m3-restricted-next-20261001/nullblk-load-final/provider/imports-softirq.tsv,0,js
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-softirq.tsv,0,json,columns[2],status
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-softirq.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-softirq.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nullblk-load-final/provider/imports-softirq.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-softirq.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-softirq.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-softirq.tsv,0,json,outcomes.length,0
@@ -579,6 +588,7 @@ m3-restricted-next-20261001/nullblk-load-final/provider/imports-timer.tsv,0,json
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-timer.tsv,0,json,columns[2],status
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-timer.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-timer.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nullblk-load-final/provider/imports-timer.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-timer.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-timer.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-timer.tsv,0,json,outcomes.length,0
@@ -591,6 +601,7 @@ m3-restricted-next-20261001/nullblk-live/route/route.tsv,0,json,columns[2],colum
 m3-restricted-next-20261001/nullblk-live/route/route.tsv,0,json,columns[3],column_4
 m3-restricted-next-20261001/nullblk-live/route/route.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nullblk-live/route/route.tsv,0,json,header_recognized,false
+m3-restricted-next-20261001/nullblk-live/route/route.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nullblk-live/route/route.tsv,0,json,schema_known,false
 m3-restricted-next-20261001/nullblk-live/route/route.tsv,0,json,schema_source,unknown
 m3-restricted-next-20261001/nullblk-live/route/route.tsv,0,json,outcomes.length,0
@@ -620,28 +631,29 @@ m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,402,field,softirq,5
 m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,402,field,timer,6
 m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,408,observation,text,M3_RESTRICTED_PASS mode=1
 m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,408,field,mode,1
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,rows,2
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,rows,1
 m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,columns.length,4
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,columns[0],column_1
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,columns[1],column_2
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,columns[2],column_3
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,columns[3],column_4
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,columns[0],command
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,columns[1],size
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,columns[2],status_offset
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,columns[3],timer_offset
 m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,malformed_rows,0
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,header_recognized,false
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,schema_known,false
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,schema_source,unknown
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,preface.length,0
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,schema_known,true
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,schema_source,named header
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,counts.status_offset.0,1
 m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,outcomes.length,0
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows.length,2
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,numeric.timer_offset.count,1
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,numeric.timer_offset.min,16.0
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,numeric.timer_offset.max,16.0
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,numeric.timer_offset.sum,16.0
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows.length,1
 m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[0].length,4
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[0][0],command
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[0][1],size
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[0][2],status_offset
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[0][3],timer_offset
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[1].length,4
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[1][0],nullb_cmd
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[1][1],96
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[1][2],0
-m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[1][3],16
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[0][0],nullb_cmd
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[0][1],96
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[0][2],0
+m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,json,small_rows[0][3],16
 m3-restricted-next-20261001/nullblk-live/provider/capabilities.tsv,0,json,rows,0
 m3-restricted-next-20261001/nullblk-live/provider/capabilities.tsv,0,json,columns.length,3
 m3-restricted-next-20261001/nullblk-live/provider/capabilities.tsv,0,json,columns[0],import
@@ -649,6 +661,7 @@ m3-restricted-next-20261001/nullblk-live/provider/capabilities.tsv,0,json,column
 m3-restricted-next-20261001/nullblk-live/provider/capabilities.tsv,0,json,columns[2],may_sleep
 m3-restricted-next-20261001/nullblk-live/provider/capabilities.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nullblk-live/provider/capabilities.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nullblk-live/provider/capabilities.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nullblk-live/provider/capabilities.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nullblk-live/provider/capabilities.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nullblk-live/provider/capabilities.tsv,0,json,outcomes.length,0
@@ -660,6 +673,7 @@ m3-restricted-next-20261001/nullblk-live/provider/imports-softirq.tsv,0,json,col
 m3-restricted-next-20261001/nullblk-live/provider/imports-softirq.tsv,0,json,columns[2],status
 m3-restricted-next-20261001/nullblk-live/provider/imports-softirq.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nullblk-live/provider/imports-softirq.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nullblk-live/provider/imports-softirq.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nullblk-live/provider/imports-softirq.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nullblk-live/provider/imports-softirq.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nullblk-live/provider/imports-softirq.tsv,0,json,outcomes.length,0
@@ -671,6 +685,7 @@ m3-restricted-next-20261001/nullblk-live/provider/imports-timer.tsv,0,json,colum
 m3-restricted-next-20261001/nullblk-live/provider/imports-timer.tsv,0,json,columns[2],status
 m3-restricted-next-20261001/nullblk-live/provider/imports-timer.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nullblk-live/provider/imports-timer.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nullblk-live/provider/imports-timer.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nullblk-live/provider/imports-timer.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nullblk-live/provider/imports-timer.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nullblk-live/provider/imports-timer.tsv,0,json,outcomes.length,0
@@ -687,28 +702,29 @@ m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,404,field,softirq,5
 m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,404,field,timer,6
 m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,410,observation,text,M3_RESTRICTED_PASS mode=2
 m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,410,field,mode,2
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,rows,2
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,rows,1
 m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,columns.length,4
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,columns[0],column_1
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,columns[1],column_2
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,columns[2],column_3
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,columns[3],column_4
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,columns[0],command
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,columns[1],size
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,columns[2],status_offset
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,columns[3],timer_offset
 m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,malformed_rows,0
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,header_recognized,false
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,schema_known,false
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,schema_source,unknown
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,preface.length,0
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,schema_known,true
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,schema_source,named header
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,counts.status_offset.0,1
 m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,outcomes.length,0
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows.length,2
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,numeric.timer_offset.count,1
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,numeric.timer_offset.min,16.0
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,numeric.timer_offset.max,16.0
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,numeric.timer_offset.sum,16.0
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows.length,1
 m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[0].length,4
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[0][0],command
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[0][1],size
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[0][2],status_offset
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[0][3],timer_offset
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[1].length,4
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[1][0],nullb_cmd
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[1][1],96
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[1][2],0
-m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[1][3],16
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[0][0],nullb_cmd
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[0][1],96
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[0][2],0
+m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,json,small_rows[0][3],16
 m3-restricted-next-20261001/nullblk-regression/capabilities.tsv,0,json,rows,0
 m3-restricted-next-20261001/nullblk-regression/capabilities.tsv,0,json,columns.length,3
 m3-restricted-next-20261001/nullblk-regression/capabilities.tsv,0,json,columns[0],import
@@ -716,6 +732,7 @@ m3-restricted-next-20261001/nullblk-regression/capabilities.tsv,0,json,columns[1
 m3-restricted-next-20261001/nullblk-regression/capabilities.tsv,0,json,columns[2],may_sleep
 m3-restricted-next-20261001/nullblk-regression/capabilities.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nullblk-regression/capabilities.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nullblk-regression/capabilities.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nullblk-regression/capabilities.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nullblk-regression/capabilities.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nullblk-regression/capabilities.tsv,0,json,outcomes.length,0
@@ -727,6 +744,7 @@ m3-restricted-next-20261001/nullblk-regression/imports-softirq.tsv,0,json,column
 m3-restricted-next-20261001/nullblk-regression/imports-softirq.tsv,0,json,columns[2],status
 m3-restricted-next-20261001/nullblk-regression/imports-softirq.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nullblk-regression/imports-softirq.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nullblk-regression/imports-softirq.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nullblk-regression/imports-softirq.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nullblk-regression/imports-softirq.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nullblk-regression/imports-softirq.tsv,0,json,outcomes.length,0
@@ -738,6 +756,7 @@ m3-restricted-next-20261001/nullblk-regression/imports-timer.tsv,0,json,columns[
 m3-restricted-next-20261001/nullblk-regression/imports-timer.tsv,0,json,columns[2],status
 m3-restricted-next-20261001/nullblk-regression/imports-timer.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nullblk-regression/imports-timer.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nullblk-regression/imports-timer.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nullblk-regression/imports-timer.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nullblk-regression/imports-timer.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nullblk-regression/imports-timer.tsv,0,json,outcomes.length,0
@@ -755,28 +774,25 @@ m3-restricted-next-20261001/nbd-load-final/provider-build.log,1,observation,text
 m3-restricted-next-20261001/nbd-load-final/provider-build.log,1,field,context,softirq
 m3-restricted-next-20261001/nbd-load-final/provider-build.log,1,field,imports,0
 m3-restricted-next-20261001/nbd-load-final/provider-build.log,1,field,rejected,0
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,rows,2
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,rows,1
 m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,columns.length,4
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,columns[0],column_1
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,columns[1],column_2
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,columns[2],column_3
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,columns[3],column_4
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,columns[0],command
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,columns[1],size
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,columns[2],status_offset
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,columns[3],timer_offset
 m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,malformed_rows,0
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,header_recognized,false
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,schema_known,false
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,schema_source,unknown
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,preface.length,0
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,schema_known,true
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,schema_source,named header
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,counts.status_offset.28,1
 m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,outcomes.length,0
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows.length,2
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows.length,1
 m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[0].length,4
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[0][0],command
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[0][1],size
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[0][2],status_offset
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[0][3],timer_offset
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[1].length,4
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[1][0],nbd_cmd
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[1][1],48
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[1][2],28
-m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[1][3],
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[0][0],nbd_cmd
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[0][1],48
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[0][2],28
+m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,json,small_rows[0][3],
 m3-restricted-next-20261001/nbd-load-final/provider/capabilities.tsv,0,json,rows,0
 m3-restricted-next-20261001/nbd-load-final/provider/capabilities.tsv,0,json,columns.length,3
 m3-restricted-next-20261001/nbd-load-final/provider/capabilities.tsv,0,json,columns[0],import
@@ -784,6 +800,7 @@ m3-restricted-next-20261001/nbd-load-final/provider/capabilities.tsv,0,json,colu
 m3-restricted-next-20261001/nbd-load-final/provider/capabilities.tsv,0,json,columns[2],may_sleep
 m3-restricted-next-20261001/nbd-load-final/provider/capabilities.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nbd-load-final/provider/capabilities.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nbd-load-final/provider/capabilities.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nbd-load-final/provider/capabilities.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nbd-load-final/provider/capabilities.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nbd-load-final/provider/capabilities.tsv,0,json,outcomes.length,0
@@ -795,6 +812,7 @@ m3-restricted-next-20261001/nbd-load-final/provider/imports-softirq.tsv,0,json,c
 m3-restricted-next-20261001/nbd-load-final/provider/imports-softirq.tsv,0,json,columns[2],status
 m3-restricted-next-20261001/nbd-load-final/provider/imports-softirq.tsv,0,json,malformed_rows,0
 m3-restricted-next-20261001/nbd-load-final/provider/imports-softirq.tsv,0,json,header_recognized,true
+m3-restricted-next-20261001/nbd-load-final/provider/imports-softirq.tsv,0,json,preface.length,0
 m3-restricted-next-20261001/nbd-load-final/provider/imports-softirq.tsv,0,json,schema_known,true
 m3-restricted-next-20261001/nbd-load-final/provider/imports-softirq.tsv,0,json,schema_source,named header
 m3-restricted-next-20261001/nbd-load-final/provider/imports-softirq.tsv,0,json,outcomes.length,0

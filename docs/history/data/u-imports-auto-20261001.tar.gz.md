@@ -30,14 +30,14 @@ Observed results (source statements, including failed attempts):
 
 - `u-imports-auto-20261001/components/fs/aio.c_aio_ring_fops/codegen.log`: error: couldn't allocate output register for constraint '{@ccs}' at line 2148659720
 - `u-imports-auto-20261001/components/fs/aio.c_aio_ring_fops/codegen.log`: error: kernel/arch/x86/include/asm/bitops.h:75:3: in function filemap_fault i32 (ptr): unsupported atomic operation, please use 32/64 bit version
-- `u-imports-auto-20261001/frontier-bindings.tsv`: rows=5047
+- `u-imports-auto-20261001/frontier-bindings.tsv`: rows=5046
+- `u-imports-auto-20261001/frontier-bindings.tsv`: counts.status.pending=5046
 - `u-imports-auto-20261001/components/fs/inode.c_inode_init_always_gfp.no_open_fops/imports.tsv`: rows=0
-- `u-imports-auto-20261001/components/fs/inode.c_inode_init_always_gfp.no_open_fops/frontier.tsv`: rows=0
 - `u-imports-auto-20261001.tar.gz:artifact-counts`: regular_files=379
 - `u-imports-auto-20261001.tar.gz:artifact-counts`: member_bytes=7578154
 - `u-imports-auto-20261001.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=4
 
-The extract contains 76,920 observation/field/table rows from 115 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -47,14 +47,12 @@ Identical selected lines within one log are stored once with occurrence count an
 
 Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
+Key-data format revision: 2.
+
 Reader inspection version: 9.
 
-Extraction limitations; raw is retained for further review:
-
-- u-imports-auto-20261001/frontier-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-imports-auto-20261001/components/fs/ramfs/file-mmu.c_ramfs_file_operations/recursion.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-imports-auto-20261001/coverage.tsv: no unambiguous named header; cells retained by position, column meanings need review
+Table format revision: 2.
 
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-CSV extracts: [u-imports-auto-20261001.tar.gz.001.csv](u-imports-auto-20261001.tar.gz.001.csv), [u-imports-auto-20261001.tar.gz.002.csv](u-imports-auto-20261001.tar.gz.002.csv), [u-imports-auto-20261001.tar.gz.003.csv](u-imports-auto-20261001.tar.gz.003.csv), [u-imports-auto-20261001.tar.gz.004.csv](u-imports-auto-20261001.tar.gz.004.csv), [u-imports-auto-20261001.tar.gz.005.csv](u-imports-auto-20261001.tar.gz.005.csv), [u-imports-auto-20261001.tar.gz.006.csv](u-imports-auto-20261001.tar.gz.006.csv), [u-imports-auto-20261001.tar.gz.007.csv](u-imports-auto-20261001.tar.gz.007.csv), [u-imports-auto-20261001.tar.gz.008.csv](u-imports-auto-20261001.tar.gz.008.csv), [u-imports-auto-20261001.tar.gz.009.csv](u-imports-auto-20261001.tar.gz.009.csv), [u-imports-auto-20261001.tar.gz.010.csv](u-imports-auto-20261001.tar.gz.010.csv), [u-imports-auto-20261001.tar.gz.011.csv](u-imports-auto-20261001.tar.gz.011.csv), [u-imports-auto-20261001.tar.gz.012.csv](u-imports-auto-20261001.tar.gz.012.csv), [u-imports-auto-20261001.tar.gz.013.csv](u-imports-auto-20261001.tar.gz.013.csv), [u-imports-auto-20261001.tar.gz.014.csv](u-imports-auto-20261001.tar.gz.014.csv), [u-imports-auto-20261001.tar.gz.015.csv](u-imports-auto-20261001.tar.gz.015.csv).
+CSV extracts: [u-imports-auto-20261001.tar.gz.001.csv](u-imports-auto-20261001.tar.gz.001.csv), [u-imports-auto-20261001.tar.gz.002.csv](u-imports-auto-20261001.tar.gz.002.csv).

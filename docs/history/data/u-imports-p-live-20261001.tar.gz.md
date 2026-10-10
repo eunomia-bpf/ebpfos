@@ -28,11 +28,11 @@ Observed results (source statements, including failed attempts):
 - `u-imports-p-live-20261001/classes.tsv`: rows=175
 - `u-imports-p-live-20261001/classes.tsv`: counts.btf_status.needs_pointer_provenance=137
 - `u-imports-p-live-20261001/classes.tsv`: counts.btf_status.no_func_btf=13
-- `u-imports-p-live-20261001/bindings.tsv`: rows=347
+- `u-imports-p-live-20261001/bindings.tsv`: counts.status.too_many_args=1
 - `u-imports-p-live-20261001.tar.gz:artifact-counts`: regular_files=44
 - `u-imports-p-live-20261001.tar.gz:artifact-counts`: member_bytes=147192
 
-The extract contains 3,928 observation/field/table rows from 5 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -42,12 +42,11 @@ Identical selected lines within one log are stored once with occurrence count an
 
 Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
+Key-data format revision: 2.
+
 Reader inspection version: 9.
 
-Extraction limitations; raw is retained for further review:
-
-- u-imports-p-live-20261001/counts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-imports-p-live-20261001/bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
+Table format revision: 2.
 
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 

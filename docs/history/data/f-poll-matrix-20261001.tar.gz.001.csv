@@ -516,38 +516,38 @@ f-poll-matrix-20261001/guest.log,7318,observation,text,libbpf: failed to find BT
 f-poll-matrix-20261001/guest.log,7392,observation,text,libbpf: failed to find BTF for extern '__folio_put' [65] section: -2
 f-poll-matrix-20261001/plugin-command.txt,1,observation,text,sh /workspaces/repository/experiments/f-per-function/build.sh /workspaces/repository/results/f-poll-matrix-20261001/unit_pass.so
 f-poll-matrix-20261001/eventfd/baseline-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-poll-matrix-20261001/eventfd/baseline
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,rows,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,rows,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns.length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[0],column_1
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[1],column_2
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[2],column_3
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[3],column_4
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[1],class
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[2],bytes
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,columns[3],align
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,malformed_rows,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,header_recognized,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,schema_known,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,schema_source,unknown
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,preface.length,0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,schema_known,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,outcomes.length,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows.length,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows.length,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/clang-version.txt,3,observation,text,Thread model: posix
@@ -576,6 +576,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,columns[4],location
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -1077,6 +1078,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,columns[2],result
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -1100,38 +1102,38 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,rows,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,rows,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns.length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[0],column_1
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[1],column_2
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[2],column_3
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[3],column_4
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[1],class
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[2],bytes
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,columns[3],align
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,malformed_rows,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,header_recognized,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,schema_known,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,schema_source,unknown
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,preface.length,0
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,schema_known,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,outcomes.length,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows.length,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows.length,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/clang-version.txt,3,observation,text,Thread model: posix
@@ -1160,6 +1162,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,columns[4],location
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -1661,6 +1664,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,c
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,columns[2],result
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -1684,38 +1688,38 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,s
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-poll-matrix-20261001/eventfd/closure/eventfd_read/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,rows,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,rows,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns.length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[0],column_1
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[1],column_2
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[2],column_3
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[3],column_4
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[1],class
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[2],bytes
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,columns[3],align
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,malformed_rows,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,header_recognized,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,schema_known,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,schema_source,unknown
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,preface.length,0
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,schema_known,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,outcomes.length,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows.length,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows.length,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/clang-version.txt,3,observation,text,Thread model: posix
@@ -1744,6 +1748,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,columns[4],location
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -2245,6 +2250,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,columns[2],result
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -2268,38 +2274,38 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-poll-matrix-20261001/eventfd/closure/eventfd_signal_mask/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,rows,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,rows,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns.length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[0],column_1
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[1],column_2
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[2],column_3
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[3],column_4
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[1],class
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[2],bytes
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,columns[3],align
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,malformed_rows,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,header_recognized,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,schema_known,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,schema_source,unknown
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,preface.length,0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,schema_known,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,outcomes.length,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows.length,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows.length,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/clang-version.txt,3,observation,text,Thread model: posix
@@ -2328,6 +2334,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,columns[4],location
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -2829,6 +2836,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,j
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,columns[2],result
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -2852,38 +2860,38 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,j
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,rows,4
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,rows,3
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns.length,4
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[0],column_1
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[1],column_2
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[2],column_3
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[3],column_4
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[1],class
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[2],bytes
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,columns[3],align
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,malformed_rows,0
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,header_recognized,false
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,schema_known,false
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,schema_source,unknown
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,preface.length,0
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,schema_known,true
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,outcomes.length,0
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows.length,4
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows.length,3
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/clang-version.txt,3,observation,text,Thread model: posix
@@ -2912,6 +2920,7 @@ f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,c
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,columns[4],location
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -3413,6 +3422,7 @@ f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,col
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,columns[2],result
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -3436,38 +3446,38 @@ f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,sma
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-poll-matrix-20261001/eventfd/closure/do_eventfd/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,rows,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,rows,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns.length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[0],column_1
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[1],column_2
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[2],column_3
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[3],column_4
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[1],class
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[2],bytes
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,columns[3],align
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,malformed_rows,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,header_recognized,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,schema_known,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,schema_source,unknown
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,preface.length,0
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,schema_known,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,outcomes.length,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows.length,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows.length,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/clang-version.txt,3,observation,text,Thread model: posix
@@ -3496,6 +3506,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,j
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,columns[4],location
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -3997,6 +4008,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,jso
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,columns[2],result
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -4020,38 +4032,38 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,jso
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-poll-matrix-20261001/eventfd/closure/eventfd_release/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,rows,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,rows,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns.length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[0],column_1
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[1],column_2
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[2],column_3
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[3],column_4
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[1],class
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[2],bytes
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,columns[3],align
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,malformed_rows,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,header_recognized,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,schema_known,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,schema_source,unknown
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,preface.length,0
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,schema_known,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,outcomes.length,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows.length,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows.length,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/clang-version.txt,3,observation,text,Thread model: posix
@@ -4080,6 +4092,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,columns[4],location
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -4581,6 +4594,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,c
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,columns[2],result
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -4604,38 +4618,38 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,s
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-poll-matrix-20261001/eventfd/closure/eventfd_poll/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,rows,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,rows,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns.length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[0],column_1
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[1],column_2
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[2],column_3
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[3],column_4
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[1],class
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[2],bytes
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,columns[3],align
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,malformed_rows,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,header_recognized,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,schema_known,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,schema_source,unknown
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,preface.length,0
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,schema_known,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,outcomes.length,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows.length,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows.length,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/clang-version.txt,3,observation,text,Thread model: posix
@@ -4664,6 +4678,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,jso
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,columns[4],location
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -5165,6 +5180,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,columns[2],result
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -5188,38 +5204,38 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-poll-matrix-20261001/eventfd/closure/eventfd_write/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,rows,4
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,rows,3
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns.length,4
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[0],column_1
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[1],column_2
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[2],column_3
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[3],column_4
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[1],class
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[2],bytes
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,columns[3],align
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,malformed_rows,0
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,header_recognized,false
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,schema_known,false
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,schema_source,unknown
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,preface.length,0
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,schema_known,true
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,outcomes.length,0
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows.length,4
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows.length,3
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/clang-version.txt,3,observation,text,Thread model: posix
@@ -5248,6 +5264,7 @@ f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,columns[4],location
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -5749,6 +5766,7 @@ f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,j
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,columns[2],result
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -5772,38 +5790,38 @@ f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,j
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,rows,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,rows,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns.length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[0],column_1
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[1],column_2
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[2],column_3
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[3],column_4
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[1],class
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[2],bytes
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,columns[3],align
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,malformed_rows,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,header_recognized,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,schema_known,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,schema_source,unknown
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,preface.length,0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,schema_known,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,outcomes.length,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows.length,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows.length,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/clang-version.txt,3,observation,text,Thread model: posix
@@ -5832,6 +5850,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,columns[4],location
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -6333,6 +6352,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,columns[2],result
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -6356,38 +6376,38 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,rows,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,rows,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns.length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[0],column_1
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[1],column_2
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[2],column_3
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[3],column_4
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[1],class
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[2],bytes
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,columns[3],align
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,malformed_rows,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,header_recognized,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,schema_known,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,schema_source,unknown
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,preface.length,0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,schema_known,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,outcomes.length,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows.length,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows.length,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/clang-version.txt,3,observation,text,Thread model: posix
@@ -6416,6 +6436,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inv
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,columns[4],location
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -6917,6 +6938,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imp
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,columns[2],result
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -6940,38 +6962,38 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imp
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-poll-matrix-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,rows,4
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,rows,3
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns.length,4
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[0],column_1
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[1],column_2
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[2],column_3
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[3],column_4
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[1],class
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[2],bytes
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,columns[3],align
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,malformed_rows,0
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,header_recognized,false
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,schema_known,false
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,schema_source,unknown
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,preface.length,0
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,schema_known,true
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,outcomes.length,0
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows.length,4
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows.length,3
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/clang-version.txt,3,observation,text,Thread model: posix
@@ -7000,6 +7022,7 @@ f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,columns[4],location
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -7501,6 +7524,7 @@ f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,js
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,columns[2],result
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,counts.result.scoped_kfunc,3
@@ -7524,38 +7548,38 @@ f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,js
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,small_rows[2][0],eventfd_read
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,small_rows[2][1],file.f_flags
 f-poll-matrix-20261001/eventfd/closure/__se_sys_eventfd/eventfd-imports.tsv,0,json,small_rows[2][2],scoped_kfunc
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,rows,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,rows,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns.length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[0],column_1
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[1],column_2
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[2],column_3
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[3],column_4
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[0],llvm_type
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[1],class
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[2],bytes
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,columns[3],align
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,malformed_rows,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,header_recognized,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,schema_known,false
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,schema_source,unknown
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,preface.length,0
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,schema_known,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,outcomes.length,0
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows.length,4
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,numeric.bytes.count,3
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,numeric.bytes.min,48.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,numeric.bytes.max,1664.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,numeric.bytes.sum,1880.0
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows.length,3
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][0],llvm_type
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][1],class
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][2],bytes
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][3],align
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][0],struct.task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][1],task_struct
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[0][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][0],struct.task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][1],task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][2],1664
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][0],struct.eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][1],eventfd_ctx
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][2],48
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[1][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][0],struct.eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][1],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][2],48
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][0],struct.file
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][1],file
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][2],168
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[2][3],8
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[3].length,4
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[3][0],struct.file
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[3][1],file
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[3][2],168
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-layout.tsv,0,json,small_rows[3][3],8
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/clang-version.txt,3,observation,text,Thread model: posix
@@ -7584,6 +7608,7 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,columns[4],location
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,malformed_rows,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,header_recognized,true
+f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,preface.length,0
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,schema_known,true
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,schema_source,named header
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,counts.kind.import_candidate_gep,16
@@ -7628,24 +7653,3 @@ f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[5][2],eventfd_ctx
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[5][3],0
 f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[5][4],kernel/fs/eventfd.c:74
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[6].length,5
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[6][0],owned_gep
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[6][1],eventfd_signal_mask
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[6][2],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[6][3],0
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[6][4],kernel/fs/eventfd.c:75
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[7].length,5
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[7][0],owned_gep
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[7][1],eventfd_signal_mask
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[7][2],eventfd_ctx
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[7][3],0
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[7][4],kernel/fs/eventfd.c:76
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[8].length,5
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[8][0],import_candidate_gep
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[8][1],eventfd_signal_mask
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[8][2],task_struct
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[8][3],0
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[8][4],kernel/fs/eventfd.c:77
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[9].length,5
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[9][0],owned_gep
-f-poll-matrix-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,json,small_rows[9][1],eventfd_signal_mask

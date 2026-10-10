@@ -42,6 +42,7 @@ m3-vnet-rx-provider-20261001/x86/sources/drivers/net/virtio_net/forms.tsv,0,json
 m3-vnet-rx-provider-20261001/x86/sources/drivers/net/virtio_net/forms.tsv,0,json,columns[6],call_kind
 m3-vnet-rx-provider-20261001/x86/sources/drivers/net/virtio_net/forms.tsv,0,json,malformed_rows,0
 m3-vnet-rx-provider-20261001/x86/sources/drivers/net/virtio_net/forms.tsv,0,json,header_recognized,false
+m3-vnet-rx-provider-20261001/x86/sources/drivers/net/virtio_net/forms.tsv,0,json,preface.length,0
 m3-vnet-rx-provider-20261001/x86/sources/drivers/net/virtio_net/forms.tsv,0,json,schema_known,true
 m3-vnet-rx-provider-20261001/x86/sources/drivers/net/virtio_net/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 m3-vnet-rx-provider-20261001/x86/sources/drivers/net/virtio_net/forms.tsv,0,json,counts.kind.module_asm,4
@@ -61,6 +62,7 @@ m3-vnet-rx-provider-20261001/layout.tsv,0,json,columns[0],field
 m3-vnet-rx-provider-20261001/layout.tsv,0,json,columns[1],offset
 m3-vnet-rx-provider-20261001/layout.tsv,0,json,malformed_rows,0
 m3-vnet-rx-provider-20261001/layout.tsv,0,json,header_recognized,true
+m3-vnet-rx-provider-20261001/layout.tsv,0,json,preface.length,0
 m3-vnet-rx-provider-20261001/layout.tsv,0,json,schema_known,true
 m3-vnet-rx-provider-20261001/layout.tsv,0,json,schema_source,named header
 m3-vnet-rx-provider-20261001/layout.tsv,0,json,outcomes.length,0
@@ -93,6 +95,7 @@ m3-vnet-rx-provider-20261001/imports.tsv,0,json,columns[1],context
 m3-vnet-rx-provider-20261001/imports.tsv,0,json,columns[2],status
 m3-vnet-rx-provider-20261001/imports.tsv,0,json,malformed_rows,0
 m3-vnet-rx-provider-20261001/imports.tsv,0,json,header_recognized,true
+m3-vnet-rx-provider-20261001/imports.tsv,0,json,preface.length,0
 m3-vnet-rx-provider-20261001/imports.tsv,0,json,schema_known,true
 m3-vnet-rx-provider-20261001/imports.tsv,0,json,schema_source,named header
 m3-vnet-rx-provider-20261001/imports.tsv,0,json,outcomes.length,0
@@ -116,6 +119,7 @@ m3-vnet-rx-provider-20261001/route.tsv,0,json,columns[13],column_14
 m3-vnet-rx-provider-20261001/route.tsv,0,json,columns[14],column_15
 m3-vnet-rx-provider-20261001/route.tsv,0,json,malformed_rows,0
 m3-vnet-rx-provider-20261001/route.tsv,0,json,header_recognized,false
+m3-vnet-rx-provider-20261001/route.tsv,0,json,preface.length,0
 m3-vnet-rx-provider-20261001/route.tsv,0,json,schema_known,false
 m3-vnet-rx-provider-20261001/route.tsv,0,json,schema_source,unknown
 m3-vnet-rx-provider-20261001/route.tsv,0,json,outcomes.length,0
@@ -143,6 +147,7 @@ m3-vnet-rx-provider-20261001/capabilities.tsv,0,json,columns[1],contexts
 m3-vnet-rx-provider-20261001/capabilities.tsv,0,json,columns[2],may_sleep
 m3-vnet-rx-provider-20261001/capabilities.tsv,0,json,malformed_rows,0
 m3-vnet-rx-provider-20261001/capabilities.tsv,0,json,header_recognized,true
+m3-vnet-rx-provider-20261001/capabilities.tsv,0,json,preface.length,0
 m3-vnet-rx-provider-20261001/capabilities.tsv,0,json,schema_known,true
 m3-vnet-rx-provider-20261001/capabilities.tsv,0,json,schema_source,named header
 m3-vnet-rx-provider-20261001/capabilities.tsv,0,json,outcomes.length,0
@@ -154,6 +159,7 @@ m3-vnet-rx-provider-20261001/owner-bind.tsv,0,json,columns[1],column_2
 m3-vnet-rx-provider-20261001/owner-bind.tsv,0,json,columns[2],column_3
 m3-vnet-rx-provider-20261001/owner-bind.tsv,0,json,malformed_rows,0
 m3-vnet-rx-provider-20261001/owner-bind.tsv,0,json,header_recognized,false
+m3-vnet-rx-provider-20261001/owner-bind.tsv,0,json,preface.length,0
 m3-vnet-rx-provider-20261001/owner-bind.tsv,0,json,schema_known,false
 m3-vnet-rx-provider-20261001/owner-bind.tsv,0,json,schema_source,unknown
 m3-vnet-rx-provider-20261001/owner-bind.tsv,0,json,outcomes.length,0

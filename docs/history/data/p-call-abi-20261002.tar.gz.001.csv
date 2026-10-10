@@ -9,6 +9,7 @@ p-call-abi-20261002/audit/overlimit-calls.tsv,0,json,columns[4],arguments
 p-call-abi-20261002/audit/overlimit-calls.tsv,0,json,columns[5],location
 p-call-abi-20261002/audit/overlimit-calls.tsv,0,json,malformed_rows,0
 p-call-abi-20261002/audit/overlimit-calls.tsv,0,json,header_recognized,true
+p-call-abi-20261002/audit/overlimit-calls.tsv,0,json,preface.length,0
 p-call-abi-20261002/audit/overlimit-calls.tsv,0,json,schema_known,true
 p-call-abi-20261002/audit/overlimit-calls.tsv,0,json,schema_source,named header
 p-call-abi-20261002/audit/overlimit-calls.tsv,0,json,counts.kind.loaded_indirect,63
@@ -578,6 +579,7 @@ p-call-abi-20261002/audit/first-errors.tsv,0,json,columns[4],callee
 p-call-abi-20261002/audit/first-errors.tsv,0,json,columns[5],arguments
 p-call-abi-20261002/audit/first-errors.tsv,0,json,malformed_rows,0
 p-call-abi-20261002/audit/first-errors.tsv,0,json,header_recognized,true
+p-call-abi-20261002/audit/first-errors.tsv,0,json,preface.length,0
 p-call-abi-20261002/audit/first-errors.tsv,0,json,schema_known,true
 p-call-abi-20261002/audit/first-errors.tsv,0,json,schema_source,named header
 p-call-abi-20261002/audit/first-errors.tsv,0,json,counts.call_kind.loaded_indirect,22
@@ -772,6 +774,7 @@ p-call-abi-20261002/audit/counts.tsv,0,json,columns[0],column_1
 p-call-abi-20261002/audit/counts.tsv,0,json,columns[1],column_2
 p-call-abi-20261002/audit/counts.tsv,0,json,malformed_rows,0
 p-call-abi-20261002/audit/counts.tsv,0,json,header_recognized,false
+p-call-abi-20261002/audit/counts.tsv,0,json,preface.length,0
 p-call-abi-20261002/audit/counts.tsv,0,json,schema_known,false
 p-call-abi-20261002/audit/counts.tsv,0,json,schema_source,unknown
 p-call-abi-20261002/audit/counts.tsv,0,json,outcomes.length,0
@@ -798,6 +801,7 @@ p-call-abi-20261002/audit-strict/overlimit-calls.tsv,0,json,columns[4],arguments
 p-call-abi-20261002/audit-strict/overlimit-calls.tsv,0,json,columns[5],location
 p-call-abi-20261002/audit-strict/overlimit-calls.tsv,0,json,malformed_rows,0
 p-call-abi-20261002/audit-strict/overlimit-calls.tsv,0,json,header_recognized,true
+p-call-abi-20261002/audit-strict/overlimit-calls.tsv,0,json,preface.length,0
 p-call-abi-20261002/audit-strict/overlimit-calls.tsv,0,json,schema_known,true
 p-call-abi-20261002/audit-strict/overlimit-calls.tsv,0,json,schema_source,named header
 p-call-abi-20261002/audit-strict/overlimit-calls.tsv,0,json,counts.kind.loaded_indirect,63
@@ -1367,6 +1371,7 @@ p-call-abi-20261002/audit-strict/first-errors.tsv,0,json,columns[4],callee
 p-call-abi-20261002/audit-strict/first-errors.tsv,0,json,columns[5],arguments
 p-call-abi-20261002/audit-strict/first-errors.tsv,0,json,malformed_rows,0
 p-call-abi-20261002/audit-strict/first-errors.tsv,0,json,header_recognized,true
+p-call-abi-20261002/audit-strict/first-errors.tsv,0,json,preface.length,0
 p-call-abi-20261002/audit-strict/first-errors.tsv,0,json,schema_known,true
 p-call-abi-20261002/audit-strict/first-errors.tsv,0,json,schema_source,named header
 p-call-abi-20261002/audit-strict/first-errors.tsv,0,json,counts.call_kind.loaded_indirect,22
@@ -1561,6 +1566,7 @@ p-call-abi-20261002/audit-strict/counts.tsv,0,json,columns[0],column_1
 p-call-abi-20261002/audit-strict/counts.tsv,0,json,columns[1],column_2
 p-call-abi-20261002/audit-strict/counts.tsv,0,json,malformed_rows,0
 p-call-abi-20261002/audit-strict/counts.tsv,0,json,header_recognized,false
+p-call-abi-20261002/audit-strict/counts.tsv,0,json,preface.length,0
 p-call-abi-20261002/audit-strict/counts.tsv,0,json,schema_known,false
 p-call-abi-20261002/audit-strict/counts.tsv,0,json,schema_source,unknown
 p-call-abi-20261002/audit-strict/counts.tsv,0,json,outcomes.length,0

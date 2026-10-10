@@ -22,14 +22,14 @@ Observed results (source statements, including failed attempts):
 
 - `u-imports-closure-37-20261001/components/fs/binfmt_misc.c_bm_status_operations/codegen.log`: <inline asm>:1:6: error: invalid register/token name
 - `u-imports-closure-37-20261001/components/fs/binfmt_misc.c_bm_status_operations/codegen.log`: <inline asm>:8:2: error: unknown directive
-- `u-imports-closure-37-20261001/frontier-bindings.tsv`: rows=4603
+- `u-imports-closure-37-20261001/frontier-bindings.tsv`: rows=4602
 - `u-imports-closure-37-20261001/components/fs/inode.c_inode_init_always_gfp.no_open_fops/imports.tsv`: rows=0
 - `u-imports-closure-37-20261001/components/fs/inode.c_inode_init_always_gfp.no_open_fops/provider-slices.tsv`: rows=0
 - `u-imports-closure-37-20261001.tar.gz:artifact-counts`: member_bytes=5103712
 - `u-imports-closure-37-20261001.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=5
 - `u-imports-closure-37-20261001.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=1
 
-The extract contains 57,496 observation/field/table rows from 188 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -39,21 +39,12 @@ Identical selected lines within one log are stored once with occurrence count an
 
 Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
+Key-data format revision: 2.
+
 Reader inspection version: 9.
 
-Extraction limitations; raw is retained for further review:
-
-- u-imports-closure-37-20261001/frontier-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-imports-closure-37-20261001/components/fs/inode.c_inode_init_always_gfp.no_open_fops/state.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-imports-closure-37-20261001/components/fs/aio.c_aio_ring_fops/state.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-imports-closure-37-20261001/components/fs/binfmt_misc.c_bm_status_operations/state.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-imports-closure-37-20261001/components/fs/proc/base.c_proc_pid_set_timerslack_ns_operations/state.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-imports-closure-37-20261001/components/fs/proc/base.c_proc_timens_offsets_operations/state.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-imports-closure-37-20261001/components/fs/proc/base.c_proc_pid_set_comm_operations/state.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-imports-closure-37-20261001/components/fs/proc/proc_net.c_proc_net_operations/state.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-39 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+Table format revision: 2.
 
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-CSV extracts: [u-imports-closure-37-20261001.tar.gz.001.csv](u-imports-closure-37-20261001.tar.gz.001.csv), [u-imports-closure-37-20261001.tar.gz.002.csv](u-imports-closure-37-20261001.tar.gz.002.csv), [u-imports-closure-37-20261001.tar.gz.003.csv](u-imports-closure-37-20261001.tar.gz.003.csv), [u-imports-closure-37-20261001.tar.gz.004.csv](u-imports-closure-37-20261001.tar.gz.004.csv), [u-imports-closure-37-20261001.tar.gz.005.csv](u-imports-closure-37-20261001.tar.gz.005.csv), [u-imports-closure-37-20261001.tar.gz.006.csv](u-imports-closure-37-20261001.tar.gz.006.csv), [u-imports-closure-37-20261001.tar.gz.007.csv](u-imports-closure-37-20261001.tar.gz.007.csv), [u-imports-closure-37-20261001.tar.gz.008.csv](u-imports-closure-37-20261001.tar.gz.008.csv), [u-imports-closure-37-20261001.tar.gz.009.csv](u-imports-closure-37-20261001.tar.gz.009.csv), [u-imports-closure-37-20261001.tar.gz.010.csv](u-imports-closure-37-20261001.tar.gz.010.csv), [u-imports-closure-37-20261001.tar.gz.011.csv](u-imports-closure-37-20261001.tar.gz.011.csv), [u-imports-closure-37-20261001.tar.gz.012.csv](u-imports-closure-37-20261001.tar.gz.012.csv).
+CSV extracts: [u-imports-closure-37-20261001.tar.gz.001.csv](u-imports-closure-37-20261001.tar.gz.001.csv), [u-imports-closure-37-20261001.tar.gz.002.csv](u-imports-closure-37-20261001.tar.gz.002.csv).
