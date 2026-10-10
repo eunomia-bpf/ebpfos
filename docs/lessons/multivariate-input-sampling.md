@@ -17,11 +17,13 @@ words, not that constant extent. Both corpora remain in
 
 ## Root cause
 
-The mixed-radix enumeration did not carry into later argument axes within the chosen prefix; a second attempted range still missed the branch outcome.
+The mixed-radix enumeration did not carry into later argument axes within the chosen prefix; a second attempted range still missed the branch outcome. In the [SRet comparison](../../experiments/v-verifier/INTEGER-SRET-ABI-20261010.md), sampled flags frequently selected O_PATH, so the source discarded other bits and returned no nonzero modes. This is observed output concentration, rather than a value mismatch or a compiler defect.
 
 ## Options and trade-offs
 
 Scattered/stratified samples add small harness effort and more meaningful coverage, but remain bounded tests. Exhaustive Cartesian enumeration is expensive; checking only sample count is cheap and misleading. Preserving explicit coverage and the same inputs on both sides supports P4 without changing Linux or stock verification. Coverage is not proof or image-admission gain, and none of these samples measures performance.
+
+For returned records, observing every actual output word costs more extraction than comparing only a constant extent return, but reveals whether branch-selected fields vary. Changing the corpus preserves a comparison only when both native and eBPF receive the same inputs; retain the original narrow corpus too. The two [SRet corpora and CSV](../../experiments/v-verifier/INTEGER-SRET-ABI-20261010.md) demonstrate that distinction without claiming exhaustive flags coverage.
 
 ## Decision and rule location
 

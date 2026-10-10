@@ -1,6 +1,10 @@
 # Draining a shared pipe is not one producer's inverse
 
+Unread shared output is not private state of the producer that failed. Draining a pipe by its remembered length can remove another producer's completed bytes and leave the abandoned bytes behind, even when the remaining length is correct.
+
 ## What happened
+
+On 2026-10-10 [23b75dd7f](https://github.com/eunomia-bpf/ebpfos/commit/23b75dd7f93001e388a7b72373367d1f8abd3043) published the GCC/G++ 13.3.0 native control using Linux `b809cfaaf37b` #63 and QEMU 8.2.2.
 
 The [native prototype](../../experiments/proto/rollback-shared-pipe-drain/README.md)
 ran 96 KVM cases on 2026-10-10. Its
@@ -41,6 +45,8 @@ shared state and source ordering, rather than a remembered local length.
 Failing before any write supplies a clean control, but delaying ordinary
 writes can change Linux-visible behavior and is not a generic compiler fix.
 The fixture proposes no general transaction or selective-removal mechanism.
+
+Tracking shared ordering and externally committed ownership costs source-specific recovery analysis; a private generation or byte count is insufficient. Introducing producer tags or changing ordinary pipes to another transport could simplify selective removal but would change Linux's stream semantics and its readers. Native drains add the measured I/O cost and supply no stock-verifier or compiled-runtime result. Under [Design P4/P5](../design.md), any future effect-ledger recovery must preserve unrelated completed effects without claiming that a local inverse is a transaction. The deterministic parked-reader fixture establishes this limit, not an implementation of that protocol.
 
 ## Decision and rule location
 
