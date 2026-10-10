@@ -34,6 +34,6 @@ In particular, `lfence` and `sfence` are not treated as full barriers;
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/v-rcu-ordered-count-barriers-20261007`, `results/v-srcu-read-side-fences-20261007`, `results/v-hardware-fences-readonly-unit-20261007`, [results/v-rcu-fences-archives-20261007.json](../../results/v-rcu-fences-archives-20261007.json).
+Recorded raw evidence: `results/v-rcu-ordered-count-barriers-20261007`, `results/v-srcu-read-side-fences-20261007`, `results/v-hardware-fences-readonly-unit-20261007`, [results/v-rcu-fences-archives-20261007.json (record)](../../docs/history/data/v-rcu-fences-archives-20261007.json.md).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-closure-rcu-fences).

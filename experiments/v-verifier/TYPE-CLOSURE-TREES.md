@@ -39,6 +39,6 @@ in a separate four-vCPU KVM guest.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/v-tree-contracts-2d3e88d-20261007.tar.gz](../../results/v-tree-contracts-2d3e88d-20261007.tar.gz), [results/v-tree-encoding-fullwords-20261007.tar.gz](../../results/v-tree-encoding-fullwords-20261007.tar.gz).
+Recorded raw evidence: [results/v-tree-contracts-2d3e88d-20261007.tar.gz](../../results/v-tree-contracts-2d3e88d-20261007.tar.gz), [results/v-tree-encoding-fullwords-20261007.tar.gz (record)](../../docs/history/data/v-tree-encoding-fullwords-20261007.tar.gz.md).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-closure-trees).

@@ -31,6 +31,6 @@ rejects overflow. Every copied load context contributes to the bound.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/v-dynptr-full-access-20261007.tar.gz](../../results/v-dynptr-full-access-20261007.tar.gz), [results/v-dynptr-full-access-canonical-20261007.tar.gz](../../results/v-dynptr-full-access-canonical-20261007.tar.gz), [results/v-dynptr-full-access-20261007-control.tar.gz](../../results/v-dynptr-full-access-20261007-control.tar.gz), [results/v-private-scalar-coupled-tests-20261007-final.tar.gz](../../results/v-private-scalar-coupled-tests-20261007-final.tar.gz).
+Recorded raw evidence: [results/v-dynptr-full-access-20261007.tar.gz](../../results/v-dynptr-full-access-20261007.tar.gz), [results/v-dynptr-full-access-canonical-20261007.tar.gz (record)](../../docs/history/data/v-dynptr-full-access-canonical-20261007.tar.gz.md), [results/v-dynptr-full-access-20261007-control.tar.gz](../../results/v-dynptr-full-access-20261007-control.tar.gz), [results/v-private-scalar-coupled-tests-20261007-final.tar.gz (record)](../../docs/history/data/v-private-scalar-coupled-tests-20261007-final.tar.gz.md).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-closure-dynptr-access).
