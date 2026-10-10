@@ -1,32 +1,13 @@
-# p-xchg-kop-kvm-20261009.tar.gz
+# Scalar memory exchange: saved KVM comparison
 
-Recorded 2026-10-10 from `results/p-xchg-kop-kvm-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 172,032 bytes.
+Saved run: `results/p-xchg-kop-kvm-20261009.tar.gz`, using canonical stock BTF/image paths recorded in the [CSV](p-xchg-kop-kvm-20261009.tar.gz.001.csv). This review ran no compiler or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p xchg kop kvm 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Scalar XCHG32/64 exchange descriptor | Original family control loads on stock and canonical guests; no WK function gain measured | 1,024 separate native/eBPF cases, zero differences. Implicitly locked and explicit-LOCK forms retain old values, intermediate/final words and unchanged neighbors. |
+| Descriptor alignment refusal | No admission | Deliberately misaligned 32/64-bit words reject loading `write_closure_driver` with `-EACCES`; refusal is not successful execution. |
+| Optimized register-derived address | Family control only | Saved late-memory observation is enabled; following-alignment inference is disabled. The bounded comparison supplies no concurrency stress proof. |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The CSV retains summary fields, guest observations, commands, actual admission diagnostics and original source coordinates. The [host record](p-xchg-kop-20261009.tar.gz.md) separately retains the baseline failure and compiler controls. Source clobbers and pointer exchanges remain distinct from this scalar descriptor control; no arbitrary alignment, ownership, interleaving, whole-kernel closure or BusyBox boot is proved. Missing identities or outcomes are not inferred from success flags.
 
-Observed results (source statements, including failed attempts):
-
-- `p-xchg-kop-kvm-20261009/admission-misaligned32-execution.log`: libbpf: prog 'write_closure_driver': BPF program load failed: -EACCES
-- `p-xchg-kop-kvm-20261009/admission-misaligned32-execution.log`: libbpf: prog 'write_closure_driver': failed to load: -EACCES
-- `p-xchg-kop-kvm-20261009/admission-misaligned32-execution.log`: libbpf: failed to load object '/closure.o'
-- `p-xchg-kop-kvm-20261009.tar.gz:artifact-counts`: regular_files=40
-- `p-xchg-kop-kvm-20261009.tar.gz:artifact-counts`: member_bytes=353330
-- `p-xchg-kop-kvm-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=4
-
-The extract contains 269 observation/field/table rows from 3 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 40 regular files and read 30 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-xchg-kop-kvm-20261009.tar.gz.001.csv](p-xchg-kop-kvm-20261009.tar.gz.001.csv).
+CSV observations are unchanged. Prior reader revisions remain in Git history. Repeated logs retain counts and first/last coordinates rather than repetition ordering; no canonical IR/BTF/images were copied.
