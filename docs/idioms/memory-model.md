@@ -15,7 +15,7 @@ and switches. Field bounds prove neither liveness nor stored-value safety.
 | --- | --- |
 | Bounded `PTR_TO_MEM` arguments | Byte bounds; ordinary loads produce scalars, including bytes representing pointers. Loading the original `current_task` slot then dereferencing rejects: `invalid mem access 'scalar'`. |
 | Walked `PTR_TO_BTF_ID` | BTF field bounds and pointer types for supported walks; ordinary kernel-object writes default to `only read is supported`. Walking does not generally preserve trust or lifetime; RCU/whitelisted fields have specific rules. |
-| L1 destination-field hook | Checks destination type, offset and width, **not stored-value register or current subprogram**. Allowed `list_head.prev = 7` admits (6 processed instructions); missing/wrong field rejects. Never executed. |
+| Removed destination-only L1 candidate | Checks destination type, offset and width, **not stored-value register or current subprogram**. Allowed `list_head.prev = 7` admits (6 processed instructions); missing/wrong field rejects. Never executed. |
 | Real `__bpf_lru_node_move_to_free` | U rejects its variable offset (`off=48, var_off=(0x0; 0x4)`); PX2 rejects unavailable writer ownership. Neither establishes a safe pointer-store model. |
 | Original per-CPU objects | Struct reads admit; scalar slots are read-only; whole-DATASEC producer BTF rejects. A GS delta is not a bounded base. Instance arrays are retired. |
 
@@ -26,9 +26,16 @@ not landed admissions. PX2's ELF BTF `EINVAL` fallback used static subprograms;
 its trusted/untrusted labels did **not** test global contracts. U's corrected
 controls did independently validate globals, as described below. Valid-object
 `device_is_bound` outputs matched 64/64 separate native/BPF runs. Invalid-pointer
-execution was not tested: probe-read exception handling can return zero where
-native faults; equivalence therefore also needs a proved valid-access domain
-or faithful source fault handling.
+execution was not tested by U. Published [PX3 fault controls](../../experiments/proto/untrusted-btf-faults/README.md)
+on Linux #63 (a different image) do measure it: typed reads return zero on
+unmapped/crossing loads, while native exception recovery retains its sentinel
+and fault flag. In [fault-dependent stores](../../experiments/proto/fault-conditional-store/README.md),
+3,840 compiled calls show value-based fault guesses miss 384 stores and issue
+768 extra stores; explicit helper status preserves that bounded store protocol,
+not the native fault result. Native observations precede compiled observations
+in one prototype guest, not U's separate-guest oracle. These constructed
+controls prove neither object lifetime nor global argument contracts.
+Equivalence needs a proved valid-access domain or faithful source fault handling.
 
 ## Options
 

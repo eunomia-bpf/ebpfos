@@ -24,7 +24,11 @@ The control's setup and emission findings have their own files: [configuration/l
 
 Evidence: [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97), `results/u-typed-memory-20261010.tar.gz` (failed attempts, corrected serial/verifier logs, configuration identity, BPF and JIT exports), retained `results/u-typed-memory-20261010/summary.json`.
 
-On 2026-10-10 [5e82142b](https://github.com/eunomia-bpf/ebpfos/commit/5e82142b) records the [memory-model options](../idioms/memory-model.md) and [evidence CSV](../idioms/memory-model-evidence.csv). Corrected archived U logs independently validate trusted/untrusted globals; PX2's earlier optional-BTF static fallback does not establish those contracts. Valid-object `device_is_bound` outputs match 64/64 separate native/BPF cases. Invalid pointers were not executed; type bounds alone still establish neither lifetime nor native fault equivalence. The 4,216 first-failure candidates are a screening pool from completed WK 001808, not expected admissions, and overlapping blocked closure ranks cannot be added. No option was implemented or authorized by this document.
+On 2026-10-10 [5e82142b](https://github.com/eunomia-bpf/ebpfos/commit/5e82142b) records the [memory-model options](../idioms/memory-model.md) and [evidence CSV](../idioms/memory-model-evidence.csv). Corrected archived U logs independently validate trusted/untrusted globals; PX2's earlier optional-BTF static fallback does not establish those contracts. Valid-object `device_is_bound` outputs match 64/64 separate native/BPF cases. U did not execute invalid pointers; type bounds alone still establish neither lifetime nor native fault equivalence.
+
+Published [PX3 fault reads](../../experiments/proto/untrusted-btf-faults/README.md) on a different image measure zero recovery versus native sentinel/flag; [dependent-store controls](../../experiments/proto/fault-conditional-store/README.md) measure 384 missed and 768 extra stores when fault status is guessed. Their constructed private-memory protocols establish neither global argument contracts nor general lifetime safety. The [fault-status lesson](fault-status-store-effects.md) owns the detailed finding; this update integrates published evidence without a new execution.
+
+The 4,216 first-failure candidates are a screening pool from completed WK 001808, not expected admissions, and overlapping blocked closure ranks cannot be added. No option was implemented or authorized by this document.
 
 ## Root cause
 
