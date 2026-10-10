@@ -1,0 +1,108 @@
+kind,evidence,observation,scope,limit
+commit,3949833c1138e829377a35e1db2b896863f8cff7,docs(data): index recovered arithmetic and DF table meanings,Full parent commit body read,No experiment executed by LS
+commit,0d9f17edae1b3cce4bc6c3d40cf839d9c2a7d4f6,proto(runtime): measure pipe poll readiness against fresh merges,Full parent commit body read,No experiment executed by LS
+commit,a7bc17cae13e491724d77c5e407cc06203fd9177,docs(data): preserve measured scope for lk-parameter-debug-20261005.tar.gz,Full parent commit body read,No experiment executed by LS
+commit,098c37561ffae359a174da6c8d543ab829d911f1,docs(data): retire historical arithmetic and DF raw after publication,Full parent commit body read,No experiment executed by LS
+commit,2a9996e94738d76362fd5e9eca63620a4573edb5,docs(data): record cleanup of 1 published raw entries,Full parent commit body read,No experiment executed by LS
+commit,e4a43d7883cd0a0383b124b842f6158c5156b46e,docs(data): record 2 retained runs through 2026-10-10,Full parent commit body read,No experiment executed by LS
+commit,a1ec59f3bcdcfa31d0b24e1856ab550d5cdc2b68,docs(m2): hand off retired P extraction holds with preserved evidence,Full parent commit body read,No experiment executed by LS
+commit,760a45f9f8edab842b3680a40316c6bf54bb4c32,docs: extend source-address and all-writer lesson trade-offs,Full parent commit body read,No experiment executed by LS
+commit,73076211f65a3efdd0a7de86d0940fcc18722e8d,docs: complete conditional state-save lesson decisions,Full parent commit body read,No experiment executed by LS
+commit,2cc9e9ee23ebeb07759a0aa569a05e34909b7566,docs(data): preserve measured scope for u-typed-store-landing-20261010,Full parent commit body read,No experiment executed by LS
+commit,13ad6d03b4d18496242e8933e8568e46f674b11c,docs(data): preserve measured scope for v-scalar-storage-20261010.tar.gz,Full parent commit body read,No experiment executed by LS
+commit,8c938338c5c941d7847432fb6839f38ab99f8a84,docs(data): link scalar snapshot to completed archived assessment,Full parent commit body read,No experiment executed by LS
+commit,d9f7055a7746d48492985d0a36e7f483d53c38ce,docs(data): release completed poll and optimized-save assessment holds,Full parent commit body read,No experiment executed by LS
+commit,8c849488c88c9f0caa26e94af683b98278fb7db3,docs: distinguish final batch clocks and projected audit memory,Full parent commit body read,No experiment executed by LS
+commit,f8dff0d0b476225d8b5e1125889deccc5afa44a8,wk: publish complete compilation and remaining barrier delta,Full parent commit body read,No experiment executed by LS
+commit,05ff67e27ec4402479a3a0ba67ee22309d3360d9,docs(data): record 2 retained runs through 2026-10-10,Full parent commit body read,No experiment executed by LS
+commit,665e2204694d639447fc89fac17fd2d16618e4d9,docs(data): record 1 retained runs through 2026-10-10,Full parent commit body read,No experiment executed by LS
+commit,e1b3ebf72b96570baa50be500308935ba2110ef4,docs: explain exact scalar-storage refinement trade-offs,Full parent commit body read,No experiment executed by LS
+commit,cf93a777b604300433ce3806691c66be392f36f9,docs(data): preserve P call ABI and indirect output evidence,Full parent commit body read,No experiment executed by LS
+commit,2681a4473b66b5765a9df00968d52cf73a93fc1f,sc: expose local callback records before specialization,Full parent commit body read,No experiment executed by LS
+commit,1b588f997a69037c32b1d3ec3bcbfe1838f65d17,docs(data): index recovered call ABI and indirect output records,Full parent commit body read,No experiment executed by LS
+commit,6f1347207a44536bdb8cd2c7a7bf40577beb25d9,proto: measure XSAVEOPT reuse after saved-header edits,Full parent commit body read,No experiment executed by LS
+commit,693d7ce1b3c549b2d836c2dcfd9fa4f7b7530a2c,docs(data): record retirement of published P call and output raws,Full parent commit body read,No experiment executed by LS
+commit,53402bd810a27786b358beea4298feeef51f964f,docs(data): preserve measured scope for px1-pipe-poll-merge-wait-20261010a,Full parent commit body read,No experiment executed by LS
+commit,d74dbeff880f68f975d7c88503a7e33a2fcf98ee,docs(data): preserve measured scope for px3-xsaveopt-header-edits-20261010-01,Full parent commit body read,No experiment executed by LS
+commit,2664b41acb785cffc2d236d7292b4da80f9217fb,docs(data): preserve measured scope for sc-local-callback-forwarding-20261010.tar.gz,Full parent commit body read,No experiment executed by LS
+commit,20c23fca155405f33b36477485b60a16d7139634,docs(data): connect local callback snapshot to completed compiler archive,Full parent commit body read,No experiment executed by LS
+commit,e36419e24de1b5026f6297a7dd9a2a0eca5c8965,docs(m2): link active WK compilation and extend extraction lesson,Full parent commit body read,No experiment executed by LS
+commit,55644de2b659946d73926476595f5d622ca15164,docs(data): release completed optimized-save header assessment hold,Full parent commit body read,No experiment executed by LS
+commit,f7fc4a1a2a90063171bb9a89c67e22d934916a0b,docs(m2): record P retirement and active compilation handoff,Full parent commit body read,No experiment executed by LS
+commit,53f8fb1a6d10a3975ef4a6f139771cba71b26876,docs(data): close parameter-debug and completed capture retirement continuation,Full parent commit body read,No experiment executed by LS
+commit,dc5d34c0870adf1e5645abc6684e0a06c503cec3,docs: publish source-fact and save-effect history review,Full parent commit body read,No experiment executed by LS
+commit,e311d4ee8914204790abfb70990c5d34a7487d9f,proto(runtime): observe sleeping pipe poll through fresh merges,Full parent commit body read,No experiment executed by LS
+commit,4bb0dbe69cdd83952521af31481afb5dd347a8c0,docs: record the source-fact review in the era and lane handoff,Full parent commit body read,No experiment executed by LS
+commit,8aba5c0ad24c5334f3e32ca022a30a528c0e4acd,docs(data): record 2 retained runs through 2026-10-10,Full parent commit body read,No experiment executed by LS
+commit,a766342691f51b5e2d5b1fdbbd4fd424c229a49b,docs: hand-link the source-fact and save-effect lesson review,Full parent commit body read,No experiment executed by LS
+commit,75353b402004df94e62e0f8337b3faed34b3c0b5,wk: publish early named stock admissions with selected closure,Full parent commit body read,No experiment executed by LS
+commit,7497b6032d51a68d624902839e3ded55ca7767b6,docs(data): preserve pointer join schemas and saved KVM comparisons,Full parent commit body read,No experiment executed by LS
+commit,9818170757efd59a6ff62a86e23b59f9aa7cc143,chore(p): retire completed intermediate builds and preserve WK inputs,Full parent commit body read,No experiment executed by LS
+commit,d11db0ab449262e44a1763cec57596dfff16dcde,wk: retire published selected load payloads and scratch copies,Full parent commit body read,No experiment executed by LS
+commit,5a5aea9712f0cfdfbc5071383f45114fa915e07b,docs(data): index pointer join recovery and final case extracts,Full parent commit body read,No experiment executed by LS
+commit,c40ea10615d68f88830191e47a8677f987d58fe5,docs(data): preserve measured scope for px3-xsaveopt-partial-restore-20261010-01,Full parent commit body read,No experiment executed by LS
+commit,72534a4f46cc530d20321dc61d661e0263f728c6,proto: measure XSAVEOPT writes after partial-mask restore,Full parent commit body read,No experiment executed by LS
+commit,4d9fad4df1a1512e1310199d3b8cf469358c02ce,docs(data): record cleanup of 1 published raw entries,Full parent commit body read,No experiment executed by LS
+commit,4f47def87df595431d56d6da4ada9bc77ec5ae58,docs(data): preserve measured scope for v-record-sentinel-20261010,Full parent commit body read,No experiment executed by LS
+data,docs/history/data/lk-parameter-debug-20261005.tar.gz.md,574 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/p-call-abi-20261008.tar.gz.md,392 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/p-indirect-outputs-20261008.tar.gz.md,388 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/p-local-arithmetic-20261008.tar.gz.md,379 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/p-proof-df-20261008.tar.gz.md,382 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/px1-pipe-merge-poll-readiness-20261010a.md,432 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/px1-pipe-poll-merge-wait-20261010a.md,387 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/px3-xsaveopt-header-edits-20261010-01.md,377 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/px3-xsaveopt-partial-restore-20261010-01.md,410 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/px3-xsaveopt-restore-format-20261010-01.md,412 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/sc-local-callback-forwarding-20261010.md,187 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/sc-local-callback-forwarding-20261010.tar.gz.md,322 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/u-typed-store-landing-20261010.md,316 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/v-pointer-joins-20261009.tar.gz.md,404 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/v-record-sentinel-20261010.md,354 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/v-scalar-storage-20261010.md,289 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+data,docs/history/data/v-scalar-storage-20261010.tar.gz.md,364 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,docs/history/wk-runs/wk-20261010T181917Z-compiler-checkpoint.md,515 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,docs/history/wk-runs/wk-20261010T181917Z-early-ready-stock.md,604 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,experiments/proto/pipe-merge-poll-readiness/README.md,362 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,experiments/proto/pipe-merge-poll-readiness/analysis.md,1397 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,experiments/proto/pipe-poll-merge-wait/README.md,348 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,experiments/proto/pipe-poll-merge-wait/analysis.md,1473 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,experiments/proto/xsaveopt-header-edits/README.md,332 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,experiments/proto/xsaveopt-header-edits/analysis.md,1235 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,experiments/proto/xsaveopt-partial-restore/README.md,335 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,experiments/proto/xsaveopt-partial-restore/analysis.md,1125 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md,187 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,experiments/sc-static-calls/PRIORITY.md,757 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,experiments/sc-static-calls/STATUS.md,1438 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+primary,experiments/wk-whole-kernel/STATUS.md,727 words,Whole body at fixed source 4f47def87df595431d56d6da4ada9bc77ec5ae58,"Producer evidence, not a raw re-audit"
+delta,experiments/p-asm-files/BATCH.md,Chronological delta read,5f221e8d773d16971e42d443d72db404e5868c7f..4f47def87df595431d56d6da4ada9bc77ec5ae58,Earlier full-body coverage inherited
+delta,experiments/m2-busybox-set/CORE.md,Chronological delta read,5f221e8d773d16971e42d443d72db404e5868c7f..4f47def87df595431d56d6da4ada9bc77ec5ae58,Earlier full-body coverage inherited
+delta,experiments/m2-busybox-set/STATUS.md,Chronological delta read,5f221e8d773d16971e42d443d72db404e5868c7f..4f47def87df595431d56d6da4ada9bc77ec5ae58,Earlier full-body coverage inherited
+delta,docs/history/2026-10-10-m2-busybox-set-rounds.md,Chronological delta read,5f221e8d773d16971e42d443d72db404e5868c7f..4f47def87df595431d56d6da4ada9bc77ec5ae58,Earlier full-body coverage inherited
+delta,docs/implementation.md,Chronological delta read,5f221e8d773d16971e42d443d72db404e5868c7f..4f47def87df595431d56d6da4ada9bc77ec5ae58,Earlier full-body coverage inherited
+delta,docs/history/data/RETIREMENT.md,Chronological delta read,5f221e8d773d16971e42d443d72db404e5868c7f..4f47def87df595431d56d6da4ada9bc77ec5ae58,Earlier full-body coverage inherited
+inventory,docs/history/data/INDEX.md,Changed name/size/status projection read,3094 to 3101 entries,Not full ledger or raw reading
+lesson,docs/lessons/module-local-callback-closure.md,Six sections; original prose retained,88 local links/anchors checked across five files,Existing trap extended; no new file
+lesson,docs/lessons/partial-stock-cohort-scope.md,Six sections; original prose retained,88 local links/anchors checked across five files,Existing trap extended; no new file
+lesson,docs/lessons/failure-cause-clustering.md,Six sections; original prose retained,88 local links/anchors checked across five files,Existing trap extended; no new file
+lesson,docs/lessons/px1-pipe-poll-slot-readiness.md,Six sections; original prose retained,88 local links/anchors checked across five files,Existing trap extended; no new file
+lesson,docs/lessons/px1-user-thread-join-kernel-exit.md,Six sections; original prose retained,88 local links/anchors checked across five files,Existing trap extended; no new file
+fact,docs/history/wk-runs/wk-20261010T181917Z-compiler-checkpoint.md,originals_compiled=13964/20965,2026-10-10 fixed source,zero gains/losses; full admission pending
+fact,docs/history/wk-runs/wk-20261010T181917Z-compiler-checkpoint.md,compiler_clock_seconds=1512.989,2026-10-10 fixed source,Ends at compilation; excludes loads/final publication
+fact,docs/history/wk-runs/wk-20261010T181917Z-compiler-checkpoint.md,memremap_reach=15 to 8974,2026-10-10 fixed source,"Overlapping compiled source roots, not execution/gain"
+fact,docs/history/wk-runs/wk-20261010T181917Z-early-ready-stock.md,selected_admission_gains=2,2026-10-10 fixed source,rtc_ktime_to_tm and inat_get_xop_attribute; parent unchanged
+fact,docs/history/wk-runs/wk-20261010T181917Z-early-ready-stock.md,selected_stock_clock_seconds=43.624328,2026-10-10 fixed source,1 fresh KVM load + 2 exact verdict reuses; not whole-image clock
+fact,experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md,local_callback_inlined_calls=25,2026-10-10 fixed source,8 host source queries; 4 changed callers; WK/KVM pending
+fact,experiments/proto/pipe-merge-poll-readiness/analysis.md,immediate_full_ring_polls=72 false readiness,2026-10-10 fixed source,"16 fresh merge successes; native #63, no replacement"
+fact,experiments/proto/pipe-poll-merge-wait/analysis.md,sleeping_poll_cases=24,2026-10-10 fixed source,16 merge successes retain wait; 8 EAGAIN; free-slot positive
+fact,experiments/proto/pipe-poll-merge-wait/analysis.md,post_user_join_on_cpu_samples=4 of 24,2026-10-10 fixed source,"Separate READ_ONCE fields, not execution trace"
+fact,experiments/proto/xsaveopt-header-edits/analysis.md,header_edit_pairs=288,2026-10-10 fixed source,Presence-bit refresh can retain overwritten payload; no altered-image restore
+fact,experiments/proto/xsaveopt-partial-restore/analysis.md,partial_restore_pairs=480,2026-10-10 fixed source,192 restored component instances retained; 128 excluded refresh
+fact,docs/history/data/u-typed-store-landing-20261010.md,typed_store_landing=host #3 ready only at cutoff,2026-10-10 fixed source,Baseline #2 guests are not new landing outcome
+fact,docs/history/data/v-record-sentinel-20261010.md,record_sentinel=2 actual-source load failures; synthetic invocation fails,2026-10-10 fixed source,"MISSING_GLOBAL_ROOT, no paired BPF outcomes at cutoff"
+publication,4e76f645a1f7f83429e54f2153d8fb056e4ca9b1,Verified explicit-path step,Committed and pushed,"Actual own identity, not later shared HEAD"
+publication,74a135de871d2f2d5c108851f74cf42099f3653c,Verified explicit-path step,Committed and pushed,"Actual own identity, not later shared HEAD"
+scope,4f47def87df595431d56d6da4ada9bc77ec5ae58,Source boundary,45 commits / 169 changed paths,Later source work excluded
+scope,docs/design.md,46 total revisions; unchanged in interval,Prior full design reading inherited,No new architecture decision
+check,docs/lessons.md,1283 files all indexed; 28 Must read,Separate publication inventory,Index not regenerated
+check,xsaveopt-destination-depends-on-restore-history.md,Clean-baseline assertion stopped edit after producer publication,Later address-copy append preserved; no LS edit,Later paragraph inspected only for ownership; outside source review
