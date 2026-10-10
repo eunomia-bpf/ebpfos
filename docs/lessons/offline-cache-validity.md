@@ -16,6 +16,23 @@ The follow-up terminal-outcome control, [analysis and CSV](../history/wk-runs/wk
 
 A larger ready-subset control restored 8,604 frozen `035509` loads with six workers in 257.022 seconds (4.28 minutes), with zero compiler/KVM calls and every complete ELF matching its selected hash. The separate byte audit took 22.151 seconds. It reused 8,604 drivers, 7,902 direct codegen results and 702 source links/lowering chains. Source-graph groups (2,783 closed leaves, 447 closed roots with callees, 5,374 open graphs) do not identify the link route by themselves: the existing path inspects actual undefined ELF symbols before reusing a closed leaf without linking. Raw is `results/wk-20261010T035509Z/ready-preparation-reuse/`, cited in [analysis and adjacent CSV](../history/wk-runs/wk-20261010T035509Z-ready-preparation-reuse.md). This measures a selected unchanged host preparation phase, not a whole-image changed-rule time or admission delta; the sequential single-plugin replay remains pending.
 
+The 2026-10-10 [99d46c39](https://github.com/eunomia-bpf/ebpfos/commit/99d46c39)
+[stock-verdict reuse control](../history/wk-runs/wk-20261010T035509Z-verdict-reuse.md)
+selects 10,849 complete exact-key objects from 13,592 prepared objects;
+2,743 cache misses are excluded. The ordinary verification workflow takes
+23.890918 seconds and reuses all 10,849 records, with the forbidden guest
+callback never reached. Its selection/key phase (95.473515 seconds),
+post-timing payload audit (12.869319 seconds) and attribution reparse
+(46.271139 seconds) are separate. Raw is
+`results/wk-20261010T035509Z/verdict-reuse/`; [0dfee9b5](https://github.com/eunomia-bpf/ebpfos/commit/0dfee9b5)
+audits the adjacent 712,511-byte CSV's counts. This is a selected unchanged
+host phase with zero new stock loads, not a full-image or changed-rule time.
+Its own-body admissions remain reused evidence, with [named-root attribution](global-verification-attribution.md)
+separate from whole-load return codes and dependency stops. No new admission
+or closure gain follows. Actual ELF/callee bodies, image/BTF and loader/log
+protocol supply the cache identity; incomplete gzip and later objects are
+outside the frozen selection.
+
 ## Root cause
 
 The separate [recursive source-walk lesson](repeated-recursive-source-closure-walks.md) owns the 2026-10-10 `7f9546e6` preparation cost left after cache hits. Its exact per-root equality control and scoped timing reduce graph work without changing compilation/verdict keys or granting new admission credit. Graph reuse and evidence-cache validity protect different results.

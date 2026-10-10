@@ -8,7 +8,24 @@ A BPF load may contain many global functions, check some successfully and then r
 
 ## Root cause
 
-The October 10 [verdict-reuse control](../history/wk-runs/wk-20261010T035509Z-verdict-reuse.md), raw `results/wk-20261010T035509Z/verdict-reuse/`, reused 10,849 exact stock records with no new KVM loads. Its first diagnostic summary counted `row['admitted']` as whole-load success, but this field already represents named own-body admission. Reparsing the unchanged raw triplets yielded 2,517 own-body admissions and 2,458 successful `rc=0` loads: 60 named roots admitted in failing loads and one successful load without named admission. The dependency counter also used an underscored predicate instead of the stored `dependency not compiled` label; corrected accounting finds 7,340 such stops. The first script, summary and table remain compressed beside the corrected audit and CSV. Actual load return codes, named-body verdicts and dependency classification are separate measured fields, including when their evidence is reused.
+The 2026-10-10 [99d46c39](https://github.com/eunomia-bpf/ebpfos/commit/99d46c39)
+[verdict-reuse control](../history/wk-runs/wk-20261010T035509Z-verdict-reuse.md),
+raw `results/wk-20261010T035509Z/verdict-reuse/`, reused 10,849 exact stock
+records with no new KVM loads. Its first diagnostic summary counted
+`row['admitted']` as whole-load success, but this field already represents
+named own-body admission. Reparsing unchanged raw triplets yielded 2,517
+own-body admissions, 749 own-body rejections, 7,583 unchecked roots and
+2,458 successful `rc=0` loads: 60 named roots admitted in failing loads and
+one successful load without named admission. The dependency counter also
+used an underscored predicate instead of the stored `dependency not compiled`
+label; corrected accounting finds 7,340 such stops and 110 unresolved compiled
+bindings. [0dfee9b5](https://github.com/eunomia-bpf/ebpfos/commit/0dfee9b5)
+checks every selected root exactly once and reconciles cause totals in the
+adjacent CSV. The first script, summary and table remain compressed beside
+the corrected audit. Actual load return codes, named verdicts and dependency
+classification remain separate fields when evidence is reused. The cohort
+includes auxiliaries and excludes cache misses; its overlapping callee ranks
+are neither original-only compiler failure counts nor new whole-image gains.
 
 The verifier’s global checks are prototype-based and independent, but loading still supplies a complete object. Inference: whole-load status was conflated with the individual function’s check.
 
