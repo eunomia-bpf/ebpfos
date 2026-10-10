@@ -113,7 +113,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **07-28:** [An analyzer failure rewrote completed collection as failed](../lessons/analysis-failure-versus-collected-run.md) — Historical lifecycle repaired; failed analysis still supplies no performance verdict.
 - **07-28:** [Invalid target errors depended on pathname walk mode](../lessons/zero-target-error-walk-mode.md) — Historical resolver and cold/warm oracle repaired; no stock-compiler completion claim.
 - **07-28:** [A virtual PID did not identify a fresh checkpoint restart](../lessons/virtual-pid-versus-restart-instance.md) — Plan oracle corrected; general restored continuation remains **open**.
-- **07-28:** [Published analysis bundles omitted their replay inputs](../lessons/published-summary-without-replay-inputs.md) — Historical publication repaired; host replay supplies no new guest execution.
+- **07-28:** [Published analysis bundles omitted their replay inputs](../lessons/published-summary-without-replay-inputs.md) — Portable replay inputs and console facts are distinct; the old guest artifact identity escaped reboot, but its byte handoff was not implemented.
 - **07-28:** [Recursive evidence counts escaped direct-boot validation](../lessons/recursive-evidence-count-versus-direct-validation.md) — Historical boot-boundary validator repaired and bounded Agent preflight passed.
 - **07-28:** [The negative load oracle expected the wrong verifier errno](../lessons/negative-verifier-test-wrong-errno.md) — Historical load errno oracle corrected; no universal stock errno claim.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
