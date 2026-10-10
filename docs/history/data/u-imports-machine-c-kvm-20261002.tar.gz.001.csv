@@ -1,0 +1,131 @@
+member,line_in_preview,record,key,value
+u-imports-machine-c-kvm-20261002/qemu-exit-code.txt,1,observation,text,1
+u-imports-machine-c-kvm-20261002/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00193-g72237ebe70b9-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #65 SMP PREEMPT_DYNAMIC Thu Oct  1 23:04:35 UTC 2026"
+u-imports-machine-c-kvm-20261002/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+u-imports-machine-c-kvm-20261002/guest.log,16,field,console,ttyS0
+u-imports-machine-c-kvm-20261002/guest.log,16,field,init,/init
+u-imports-machine-c-kvm-20261002/guest.log,16,field,panic,-1
+u-imports-machine-c-kvm-20261002/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+u-imports-machine-c-kvm-20261002/guest.log,74,observation,text,[    0.002472] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+u-imports-machine-c-kvm-20261002/guest.log,210,observation,text,[    0.029639] Kernel command line: console=ttyS0 init=/init panic=-1
+u-imports-machine-c-kvm-20261002/guest.log,210,field,console,ttyS0
+u-imports-machine-c-kvm-20261002/guest.log,210,field,init,/init
+u-imports-machine-c-kvm-20261002/guest.log,210,field,panic,-1
+u-imports-machine-c-kvm-20261002/guest.log,214,observation,text,[    0.029677] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+u-imports-machine-c-kvm-20261002/guest.log,228,observation,text,"[    0.034919] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+u-imports-machine-c-kvm-20261002/guest.log,228,field,HWalign,"64,"
+u-imports-machine-c-kvm-20261002/guest.log,228,field,Order,"0-3,"
+u-imports-machine-c-kvm-20261002/guest.log,228,field,MinObjects,"0,"
+u-imports-machine-c-kvm-20261002/guest.log,228,field,CPUs,"4,"
+u-imports-machine-c-kvm-20261002/guest.log,228,field,Nodes,1
+u-imports-machine-c-kvm-20261002/guest.log,236,observation,text,[    0.035926] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+u-imports-machine-c-kvm-20261002/guest.log,236,field,NR_CPUS,64
+u-imports-machine-c-kvm-20261002/guest.log,236,field,nr_cpu_ids,4.
+u-imports-machine-c-kvm-20261002/guest.log,244,observation,text,"[    0.035929] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+u-imports-machine-c-kvm-20261002/guest.log,244,field,rcu_fanout_leaf,"16,"
+u-imports-machine-c-kvm-20261002/guest.log,244,field,nr_cpu_ids,4
+u-imports-machine-c-kvm-20261002/guest.log,246,observation,text,[    0.035943] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+u-imports-machine-c-kvm-20261002/guest.log,246,field,rcu_task_cb_adjust,1
+u-imports-machine-c-kvm-20261002/guest.log,246,field,rcu_task_cpu_ids,4.
+u-imports-machine-c-kvm-20261002/guest.log,274,observation,text,[    0.492467] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+u-imports-machine-c-kvm-20261002/guest.log,274,field,vector,0x30
+u-imports-machine-c-kvm-20261002/guest.log,274,field,apic1,0
+u-imports-machine-c-kvm-20261002/guest.log,274,field,pin1,2
+u-imports-machine-c-kvm-20261002/guest.log,274,field,apic2,-1
+u-imports-machine-c-kvm-20261002/guest.log,274,field,pin2,-1
+u-imports-machine-c-kvm-20261002/guest.log,278,observation,text,[    0.501515] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+u-imports-machine-c-kvm-20261002/guest.log,278,field,lpj,2200000)
+u-imports-machine-c-kvm-20261002/guest.log,378,observation,text,[    0.586951] audit: type=2000 audit(1790911520.120:1): state=initialized audit_enabled=0 res=1
+u-imports-machine-c-kvm-20261002/guest.log,378,field,type,2000
+u-imports-machine-c-kvm-20261002/guest.log,378,field,state,initialized
+u-imports-machine-c-kvm-20261002/guest.log,378,field,audit_enabled,0
+u-imports-machine-c-kvm-20261002/guest.log,378,field,res,1
+u-imports-machine-c-kvm-20261002/guest.log,416,observation,text,"[    0.614571] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+u-imports-machine-c-kvm-20261002/guest.log,416,field,pci,"nocrs"""
+u-imports-machine-c-kvm-20261002/guest.log,530,observation,text,[    0.697527] NetLabel:  domain hash size = 128
+u-imports-machine-c-kvm-20261002/guest.log,532,observation,text,[    0.698523] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+u-imports-machine-c-kvm-20261002/guest.log,546,observation,text,"[    0.965509] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+u-imports-machine-c-kvm-20261002/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+u-imports-machine-c-kvm-20261002/guest.log,616,observation,text,[    1.110527] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+u-imports-machine-c-kvm-20261002/guest.log,616,field,timestamp_bits,56
+u-imports-machine-c-kvm-20261002/guest.log,616,field,max_order,19
+u-imports-machine-c-kvm-20261002/guest.log,616,field,bucket_order,0
+u-imports-machine-c-kvm-20261002/guest.log,646,observation,text,"[    1.160787] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+u-imports-machine-c-kvm-20261002/guest.log,732,observation,text,"[    1.314387]   ""trace_clock=local"""
+u-imports-machine-c-kvm-20261002/guest.log,732,field,trace_clock,"local"""
+u-imports-machine-c-kvm-20261002/guest.log,790,observation,text,"libbpf: elf: section(2) .text, size 16, link 0, flags 6, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,790,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,794,observation,text,"libbpf: elf: section(3) .maps, size 24, link 0, flags 3, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,794,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,796,observation,text,"libbpf: elf: section(12) .BTF, size 12083, link 0, flags 0, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,796,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,798,observation,text,"libbpf: elf: section(14) .BTF.ext, size 80, link 0, flags 0, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,798,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,800,observation,text,"libbpf: elf: section(21) .symtab, size 312, link 1, flags 0, type=2"
+u-imports-machine-c-kvm-20261002/guest.log,800,field,type,2
+u-imports-machine-c-kvm-20261002/guest.log,808,observation,text,libbpf: map 'ebpfos_component_arena': found type = 33.
+u-imports-machine-c-kvm-20261002/guest.log,810,observation,text,libbpf: map 'ebpfos_component_arena': found max_entries = 64.
+u-imports-machine-c-kvm-20261002/guest.log,812,observation,text,libbpf: map 'ebpfos_component_arena': found map_flags = 0x400.
+u-imports-machine-c-kvm-20261002/guest.log,816,observation,text,"libbpf: map 'ebpfos_component_arena': created successfully, fd=4"
+u-imports-machine-c-kvm-20261002/guest.log,816,field,fd,4
+u-imports-machine-c-kvm-20261002/guest.log,832,observation,text,PROGRAM bad_file_open FAIL fd=-2
+u-imports-machine-c-kvm-20261002/guest.log,832,field,fd,-2
+u-imports-machine-c-kvm-20261002/guest.log,834,observation,text,LOAD_RESULT -22
+u-imports-machine-c-kvm-20261002/guest.log,848,observation,text,"libbpf: elf: section(2) .text, size 56, link 0, flags 6, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,848,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,852,observation,text,"libbpf: elf: section(3) .rel.text, size 16, link 23, flags 40, type=9"
+u-imports-machine-c-kvm-20261002/guest.log,852,field,type,9
+u-imports-machine-c-kvm-20261002/guest.log,854,observation,text,"libbpf: elf: section(4) .maps, size 24, link 0, flags 3, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,854,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,856,observation,text,"libbpf: elf: section(14) .BTF, size 15244, link 0, flags 0, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,856,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,858,observation,text,"libbpf: elf: section(16) .BTF.ext, size 160, link 0, flags 0, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,858,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,860,observation,text,"libbpf: elf: section(23) .symtab, size 360, link 1, flags 0, type=2"
+u-imports-machine-c-kvm-20261002/guest.log,860,field,type,2
+u-imports-machine-c-kvm-20261002/guest.log,866,observation,text,OPEN_FAIL -2
+u-imports-machine-c-kvm-20261002/guest.log,880,observation,text,"libbpf: elf: section(2) .text, size 32, link 0, flags 6, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,880,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,886,observation,text,"libbpf: elf: section(3) .maps, size 24, link 0, flags 3, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,886,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,888,observation,text,"libbpf: elf: section(13) .BTF, size 3452, link 0, flags 0, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,888,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,890,observation,text,"libbpf: elf: section(15) .BTF.ext, size 120, link 0, flags 0, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,890,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,892,observation,text,"libbpf: elf: section(22) .symtab, size 360, link 1, flags 0, type=2"
+u-imports-machine-c-kvm-20261002/guest.log,892,field,type,2
+u-imports-machine-c-kvm-20261002/guest.log,900,observation,text,libbpf: map 'ebpfos_component_arena': found type = 33.
+u-imports-machine-c-kvm-20261002/guest.log,902,observation,text,libbpf: map 'ebpfos_component_arena': found max_entries = 64.
+u-imports-machine-c-kvm-20261002/guest.log,904,observation,text,libbpf: map 'ebpfos_component_arena': found map_flags = 0x400.
+u-imports-machine-c-kvm-20261002/guest.log,906,observation,text,"libbpf: map 'ebpfos_component_arena': created successfully, fd=4"
+u-imports-machine-c-kvm-20261002/guest.log,906,field,fd,4
+u-imports-machine-c-kvm-20261002/guest.log,914,observation,text,LOAD_RESULT 0
+u-imports-machine-c-kvm-20261002/guest.log,928,observation,text,"libbpf: elf: section(2) .text, size 16, link 0, flags 6, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,928,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,932,observation,text,"libbpf: elf: section(3) .rel.text, size 16, link 23, flags 40, type=9"
+u-imports-machine-c-kvm-20261002/guest.log,932,field,type,9
+u-imports-machine-c-kvm-20261002/guest.log,934,observation,text,"libbpf: elf: section(4) .maps, size 24, link 0, flags 3, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,934,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,936,observation,text,"libbpf: elf: section(14) .BTF, size 3174, link 0, flags 0, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,936,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,938,observation,text,"libbpf: elf: section(16) .BTF.ext, size 96, link 0, flags 0, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,938,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,940,observation,text,"libbpf: elf: section(23) .symtab, size 360, link 1, flags 0, type=2"
+u-imports-machine-c-kvm-20261002/guest.log,940,field,type,2
+u-imports-machine-c-kvm-20261002/guest.log,946,observation,text,OPEN_FAIL -2
+u-imports-machine-c-kvm-20261002/guest.log,960,observation,text,"libbpf: elf: section(2) .text, size 32, link 0, flags 6, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,960,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,966,observation,text,"libbpf: elf: section(3) .maps, size 24, link 0, flags 3, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,966,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,968,observation,text,"libbpf: elf: section(13) .BTF, size 3453, link 0, flags 0, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,968,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,970,observation,text,"libbpf: elf: section(15) .BTF.ext, size 120, link 0, flags 0, type=1"
+u-imports-machine-c-kvm-20261002/guest.log,970,field,type,1
+u-imports-machine-c-kvm-20261002/guest.log,972,observation,text,"libbpf: elf: section(22) .symtab, size 360, link 1, flags 0, type=2"
+u-imports-machine-c-kvm-20261002/guest.log,972,field,type,2
+u-imports-machine-c-kvm-20261002/guest.log,980,observation,text,libbpf: map 'ebpfos_component_arena': found type = 33.
+u-imports-machine-c-kvm-20261002/guest.log,982,observation,text,libbpf: map 'ebpfos_component_arena': found max_entries = 64.
+u-imports-machine-c-kvm-20261002/guest.log,984,observation,text,libbpf: map 'ebpfos_component_arena': found map_flags = 0x400.
+u-imports-machine-c-kvm-20261002/guest.log,986,observation,text,"libbpf: map 'ebpfos_component_arena': created successfully, fd=4"
+u-imports-machine-c-kvm-20261002/guest.log,986,field,fd,4
+u-imports-machine-c-kvm-20261002/guest.log,994,observation,text,LOAD_RESULT 0

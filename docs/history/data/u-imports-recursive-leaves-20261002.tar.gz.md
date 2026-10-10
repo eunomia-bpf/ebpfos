@@ -1,0 +1,44 @@
+# u-imports-recursive-leaves-20261002.tar.gz
+
+Recorded 2026-10-10 from `results/u-imports-recursive-leaves-20261002.tar.gz`. Run date 2026-10-02 (name); lane U; stored allocation 52,350,976 bytes.
+
+The existing committed analysis describes the experiment and its inputs:
+
+From [docs/history/2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md):
+
+> Of 287 prior C candidates, ten parent slices met the one-hop input shape;
+> they referred to eight distinct providers. One complete closure passed:
+> `__seq_puts` from `fs/seq_file.c` plus `strlen` from `lib/string.c`. The
+> other provider slices still expose external references or writable state.
+> Raw decisions and IR are in `results/u-imports-recursive-leaves-20261002/`.
+
+From [experiments/u-imports/P-RECURSIVE-LEAF.md](../../../experiments/u-imports/P-RECURSIVE-LEAF.md):
+
+> Of 287 prior C candidates, ten parent slices met the one-hop input shape;
+> they referred to eight distinct providers. One complete closure passed:
+> `__seq_puts` from `fs/seq_file.c` plus `strlen` from `lib/string.c`. The
+> other provider slices still expose external references or writable state.
+> Raw decisions and IR are in `results/u-imports-recursive-leaves-20261002/`.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
+
+Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
+
+Inspection listed 518 regular files and read 287 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+
+Extraction limitations; raw is retained for further review:
+
+- u-imports-recursive-leaves-20261002/closed-leaves.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- u-imports-recursive-leaves-20261002/baseline-trial/components/fs/proc/root.c_proc_root_operations/machine-c-roots.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- u-imports-recursive-leaves-20261002/baseline-trial/components/fs/proc/root.c_proc_root_operations/module-assembly.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- u-imports-recursive-leaves-20261002/baseline-trial/components/fs/proc/root.c_proc_root_operations/imports.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- u-imports-recursive-leaves-20261002/baseline-trial/components/fs/proc/root.c_proc_root_operations/provider-slices.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- u-imports-recursive-leaves-20261002/baseline-trial/components/fs/proc/root.c_proc_root_operations/donor-edges.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- u-imports-recursive-leaves-20261002/baseline-trial/components/fs/proc/root.c_proc_root_operations/frontier.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- u-imports-recursive-leaves-20261002/baseline-trial/components/fs/proc/root.c_proc_root_operations/koperations.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+35 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+
+CSV extracts: [u-imports-recursive-leaves-20261002.tar.gz.001.csv](u-imports-recursive-leaves-20261002.tar.gz.001.csv), [u-imports-recursive-leaves-20261002.tar.gz.002.csv](u-imports-recursive-leaves-20261002.tar.gz.002.csv), [u-imports-recursive-leaves-20261002.tar.gz.003.csv](u-imports-recursive-leaves-20261002.tar.gz.003.csv).

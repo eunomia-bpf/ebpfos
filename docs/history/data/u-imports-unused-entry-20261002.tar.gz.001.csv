@@ -1,0 +1,1670 @@
+member,line_in_preview,record,key,value
+u-imports-unused-entry-20261002/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00213-gf22125085ecf (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #19 SMP PREEMPT_DYNAMIC Fri Oct  2 02:56:44 UTC 2026"
+u-imports-unused-entry-20261002/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+u-imports-unused-entry-20261002/guest.log,16,field,console,ttyS0
+u-imports-unused-entry-20261002/guest.log,16,field,init,/init
+u-imports-unused-entry-20261002/guest.log,16,field,panic,-1
+u-imports-unused-entry-20261002/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+u-imports-unused-entry-20261002/guest.log,74,observation,text,[    0.002382] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+u-imports-unused-entry-20261002/guest.log,210,observation,text,[    0.028906] Kernel command line: console=ttyS0 init=/init panic=-1
+u-imports-unused-entry-20261002/guest.log,210,field,console,ttyS0
+u-imports-unused-entry-20261002/guest.log,210,field,init,/init
+u-imports-unused-entry-20261002/guest.log,210,field,panic,-1
+u-imports-unused-entry-20261002/guest.log,214,observation,text,[    0.028948] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+u-imports-unused-entry-20261002/guest.log,228,observation,text,"[    0.034934] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+u-imports-unused-entry-20261002/guest.log,228,field,HWalign,"64,"
+u-imports-unused-entry-20261002/guest.log,228,field,Order,"0-3,"
+u-imports-unused-entry-20261002/guest.log,228,field,MinObjects,"0,"
+u-imports-unused-entry-20261002/guest.log,228,field,CPUs,"4,"
+u-imports-unused-entry-20261002/guest.log,228,field,Nodes,1
+u-imports-unused-entry-20261002/guest.log,236,observation,text,[    0.036062] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+u-imports-unused-entry-20261002/guest.log,236,field,NR_CPUS,64
+u-imports-unused-entry-20261002/guest.log,236,field,nr_cpu_ids,4.
+u-imports-unused-entry-20261002/guest.log,244,observation,text,"[    0.036066] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+u-imports-unused-entry-20261002/guest.log,244,field,rcu_fanout_leaf,"16,"
+u-imports-unused-entry-20261002/guest.log,244,field,nr_cpu_ids,4
+u-imports-unused-entry-20261002/guest.log,246,observation,text,[    0.036083] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+u-imports-unused-entry-20261002/guest.log,246,field,rcu_task_cb_adjust,1
+u-imports-unused-entry-20261002/guest.log,246,field,rcu_task_cpu_ids,4.
+u-imports-unused-entry-20261002/guest.log,274,observation,text,[    0.493649] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+u-imports-unused-entry-20261002/guest.log,274,field,vector,0x30
+u-imports-unused-entry-20261002/guest.log,274,field,apic1,0
+u-imports-unused-entry-20261002/guest.log,274,field,pin1,2
+u-imports-unused-entry-20261002/guest.log,274,field,apic2,-1
+u-imports-unused-entry-20261002/guest.log,274,field,pin2,-1
+u-imports-unused-entry-20261002/guest.log,278,observation,text,[    0.501338] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+u-imports-unused-entry-20261002/guest.log,278,field,lpj,2200000)
+u-imports-unused-entry-20261002/guest.log,378,observation,text,[    0.584848] audit: type=2000 audit(1790921595.689:1): state=initialized audit_enabled=0 res=1
+u-imports-unused-entry-20261002/guest.log,378,field,type,2000
+u-imports-unused-entry-20261002/guest.log,378,field,state,initialized
+u-imports-unused-entry-20261002/guest.log,378,field,audit_enabled,0
+u-imports-unused-entry-20261002/guest.log,378,field,res,1
+u-imports-unused-entry-20261002/guest.log,416,observation,text,"[    0.633379] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+u-imports-unused-entry-20261002/guest.log,416,field,pci,"nocrs"""
+u-imports-unused-entry-20261002/guest.log,530,observation,text,[    0.880337] NetLabel:  domain hash size = 128
+u-imports-unused-entry-20261002/guest.log,532,observation,text,[    0.882318] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+u-imports-unused-entry-20261002/guest.log,546,observation,text,"[    1.121303] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+u-imports-unused-entry-20261002/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+u-imports-unused-entry-20261002/guest.log,616,observation,text,[    1.264754] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+u-imports-unused-entry-20261002/guest.log,616,field,timestamp_bits,56
+u-imports-unused-entry-20261002/guest.log,616,field,max_order,19
+u-imports-unused-entry-20261002/guest.log,616,field,bucket_order,0
+u-imports-unused-entry-20261002/guest.log,646,observation,text,"[    1.318728] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+u-imports-unused-entry-20261002/guest.log,732,observation,text,"[    1.485786]   ""trace_clock=local"""
+u-imports-unused-entry-20261002/guest.log,732,field,trace_clock,"local"""
+u-imports-unused-entry-20261002/guest.log,788,observation,text,"libbpf: elf: section(2) .text, size 16, link 0, flags 6, type=1"
+u-imports-unused-entry-20261002/guest.log,788,field,type,1
+u-imports-unused-entry-20261002/guest.log,792,observation,text,"libbpf: elf: section(3) syscall, size 40, link 0, flags 6, type=1"
+u-imports-unused-entry-20261002/guest.log,792,field,type,1
+u-imports-unused-entry-20261002/guest.log,796,observation,text,"libbpf: elf: section(4) .relsyscall, size 16, link 23, flags 40, type=9"
+u-imports-unused-entry-20261002/guest.log,796,field,type,9
+u-imports-unused-entry-20261002/guest.log,798,observation,text,"libbpf: elf: section(5) license, size 4, link 0, flags 3, type=1"
+u-imports-unused-entry-20261002/guest.log,798,field,type,1
+u-imports-unused-entry-20261002/guest.log,802,observation,text,"libbpf: elf: section(14) .BTF, size 12149, link 0, flags 0, type=1"
+u-imports-unused-entry-20261002/guest.log,802,field,type,1
+u-imports-unused-entry-20261002/guest.log,804,observation,text,"libbpf: elf: section(16) .BTF.ext, size 152, link 0, flags 0, type=1"
+u-imports-unused-entry-20261002/guest.log,804,field,type,1
+u-imports-unused-entry-20261002/guest.log,806,observation,text,"libbpf: elf: section(23) .symtab, size 360, link 1, flags 0, type=2"
+u-imports-unused-entry-20261002/guest.log,806,field,type,2
+u-imports-unused-entry-20261002/guest.log,816,observation,text,libbpf: BTF loading error: -22
+u-imports-unused-entry-20261002/guest.log,838,observation,text,[1] PTR (anon) type_id=2
+u-imports-unused-entry-20261002/guest.log,838,field,type_id,2
+u-imports-unused-entry-20261002/guest.log,840,observation,text,[2] STRUCT inode size=544 vlen=51
+u-imports-unused-entry-20261002/guest.log,840,field,size,544
+u-imports-unused-entry-20261002/guest.log,840,field,vlen,51
+u-imports-unused-entry-20261002/guest.log,842,observation,text,i_mode type_id=3 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,842,field,type_id,3
+u-imports-unused-entry-20261002/guest.log,842,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,844,observation,text,i_opflags type_id=4 bits_offset=16
+u-imports-unused-entry-20261002/guest.log,844,field,type_id,4
+u-imports-unused-entry-20261002/guest.log,844,field,bits_offset,16
+u-imports-unused-entry-20261002/guest.log,846,observation,text,i_flags type_id=5 bits_offset=32
+u-imports-unused-entry-20261002/guest.log,846,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,846,field,bits_offset,32
+u-imports-unused-entry-20261002/guest.log,848,observation,text,i_acl type_id=6 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,848,field,type_id,6
+u-imports-unused-entry-20261002/guest.log,848,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,850,observation,text,i_default_acl type_id=6 bits_offset=128
+u-imports-unused-entry-20261002/guest.log,850,field,type_id,6
+u-imports-unused-entry-20261002/guest.log,850,field,bits_offset,128
+u-imports-unused-entry-20261002/guest.log,852,observation,text,i_uid type_id=8 bits_offset=192
+u-imports-unused-entry-20261002/guest.log,852,field,type_id,8
+u-imports-unused-entry-20261002/guest.log,852,field,bits_offset,192
+u-imports-unused-entry-20261002/guest.log,854,observation,text,i_gid type_id=12 bits_offset=224
+u-imports-unused-entry-20261002/guest.log,854,field,type_id,12
+u-imports-unused-entry-20261002/guest.log,854,field,bits_offset,224
+u-imports-unused-entry-20261002/guest.log,856,observation,text,i_op type_id=16 bits_offset=256
+u-imports-unused-entry-20261002/guest.log,856,field,type_id,16
+u-imports-unused-entry-20261002/guest.log,856,field,bits_offset,256
+u-imports-unused-entry-20261002/guest.log,858,observation,text,i_sb type_id=18 bits_offset=320
+u-imports-unused-entry-20261002/guest.log,858,field,type_id,18
+u-imports-unused-entry-20261002/guest.log,858,field,bits_offset,320
+u-imports-unused-entry-20261002/guest.log,860,observation,text,i_mapping type_id=19 bits_offset=384
+u-imports-unused-entry-20261002/guest.log,860,field,type_id,19
+u-imports-unused-entry-20261002/guest.log,860,field,bits_offset,384
+u-imports-unused-entry-20261002/guest.log,862,observation,text,i_security type_id=20 bits_offset=448
+u-imports-unused-entry-20261002/guest.log,862,field,type_id,20
+u-imports-unused-entry-20261002/guest.log,862,field,bits_offset,448
+u-imports-unused-entry-20261002/guest.log,864,observation,text,i_ino type_id=21 bits_offset=512
+u-imports-unused-entry-20261002/guest.log,864,field,type_id,21
+u-imports-unused-entry-20261002/guest.log,864,field,bits_offset,512
+u-imports-unused-entry-20261002/guest.log,866,observation,text,(anon) type_id=24 bits_offset=576
+u-imports-unused-entry-20261002/guest.log,866,field,type_id,24
+u-imports-unused-entry-20261002/guest.log,866,field,bits_offset,576
+u-imports-unused-entry-20261002/guest.log,868,observation,text,i_rdev type_id=26 bits_offset=608
+u-imports-unused-entry-20261002/guest.log,868,field,type_id,26
+u-imports-unused-entry-20261002/guest.log,868,field,bits_offset,608
+u-imports-unused-entry-20261002/guest.log,870,observation,text,i_size type_id=30 bits_offset=640
+u-imports-unused-entry-20261002/guest.log,870,field,type_id,30
+u-imports-unused-entry-20261002/guest.log,870,field,bits_offset,640
+u-imports-unused-entry-20261002/guest.log,872,observation,text,i_atime_sec type_id=33 bits_offset=704
+u-imports-unused-entry-20261002/guest.log,872,field,type_id,33
+u-imports-unused-entry-20261002/guest.log,872,field,bits_offset,704
+u-imports-unused-entry-20261002/guest.log,874,observation,text,i_mtime_sec type_id=33 bits_offset=768
+u-imports-unused-entry-20261002/guest.log,874,field,type_id,33
+u-imports-unused-entry-20261002/guest.log,874,field,bits_offset,768
+u-imports-unused-entry-20261002/guest.log,876,observation,text,i_ctime_sec type_id=33 bits_offset=832
+u-imports-unused-entry-20261002/guest.log,876,field,type_id,33
+u-imports-unused-entry-20261002/guest.log,876,field,bits_offset,832
+u-imports-unused-entry-20261002/guest.log,878,observation,text,i_atime_nsec type_id=28 bits_offset=896
+u-imports-unused-entry-20261002/guest.log,878,field,type_id,28
+u-imports-unused-entry-20261002/guest.log,878,field,bits_offset,896
+u-imports-unused-entry-20261002/guest.log,880,observation,text,i_mtime_nsec type_id=28 bits_offset=928
+u-imports-unused-entry-20261002/guest.log,880,field,type_id,28
+u-imports-unused-entry-20261002/guest.log,880,field,bits_offset,928
+u-imports-unused-entry-20261002/guest.log,882,observation,text,i_ctime_nsec type_id=28 bits_offset=960
+u-imports-unused-entry-20261002/guest.log,882,field,type_id,28
+u-imports-unused-entry-20261002/guest.log,882,field,bits_offset,960
+u-imports-unused-entry-20261002/guest.log,884,observation,text,i_generation type_id=28 bits_offset=992
+u-imports-unused-entry-20261002/guest.log,884,field,type_id,28
+u-imports-unused-entry-20261002/guest.log,884,field,bits_offset,992
+u-imports-unused-entry-20261002/guest.log,886,observation,text,i_lock type_id=35 bits_offset=1024
+u-imports-unused-entry-20261002/guest.log,886,field,type_id,35
+u-imports-unused-entry-20261002/guest.log,886,field,bits_offset,1024
+u-imports-unused-entry-20261002/guest.log,888,observation,text,i_bytes type_id=4 bits_offset=1056
+u-imports-unused-entry-20261002/guest.log,888,field,type_id,4
+u-imports-unused-entry-20261002/guest.log,888,field,bits_offset,1056
+u-imports-unused-entry-20261002/guest.log,890,observation,text,i_blkbits type_id=46 bits_offset=1072
+u-imports-unused-entry-20261002/guest.log,890,field,type_id,46
+u-imports-unused-entry-20261002/guest.log,890,field,bits_offset,1072
+u-imports-unused-entry-20261002/guest.log,892,observation,text,i_write_hint type_id=52 bits_offset=1080
+u-imports-unused-entry-20261002/guest.log,892,field,type_id,52
+u-imports-unused-entry-20261002/guest.log,892,field,bits_offset,1080
+u-imports-unused-entry-20261002/guest.log,894,observation,text,i_blocks type_id=53 bits_offset=1088
+u-imports-unused-entry-20261002/guest.log,894,field,type_id,53
+u-imports-unused-entry-20261002/guest.log,894,field,bits_offset,1088
+u-imports-unused-entry-20261002/guest.log,896,observation,text,i_state type_id=54 bits_offset=1152
+u-imports-unused-entry-20261002/guest.log,896,field,type_id,54
+u-imports-unused-entry-20261002/guest.log,896,field,bits_offset,1152
+u-imports-unused-entry-20261002/guest.log,898,observation,text,i_rwsem type_id=56 bits_offset=1216
+u-imports-unused-entry-20261002/guest.log,898,field,type_id,56
+u-imports-unused-entry-20261002/guest.log,898,field,bits_offset,1216
+u-imports-unused-entry-20261002/guest.log,900,observation,text,dirtied_when type_id=65 bits_offset=1472
+u-imports-unused-entry-20261002/guest.log,900,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,900,field,bits_offset,1472
+u-imports-unused-entry-20261002/guest.log,902,observation,text,dirtied_time_when type_id=65 bits_offset=1536
+u-imports-unused-entry-20261002/guest.log,902,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,902,field,bits_offset,1536
+u-imports-unused-entry-20261002/guest.log,904,observation,text,i_hash type_id=66 bits_offset=1600
+u-imports-unused-entry-20261002/guest.log,904,field,type_id,66
+u-imports-unused-entry-20261002/guest.log,904,field,bits_offset,1600
+u-imports-unused-entry-20261002/guest.log,906,observation,text,i_io_list type_id=69 bits_offset=1728
+u-imports-unused-entry-20261002/guest.log,906,field,type_id,69
+u-imports-unused-entry-20261002/guest.log,906,field,bits_offset,1728
+u-imports-unused-entry-20261002/guest.log,908,observation,text,i_lru type_id=69 bits_offset=1856
+u-imports-unused-entry-20261002/guest.log,908,field,type_id,69
+u-imports-unused-entry-20261002/guest.log,908,field,bits_offset,1856
+u-imports-unused-entry-20261002/guest.log,910,observation,text,i_sb_list type_id=69 bits_offset=1984
+u-imports-unused-entry-20261002/guest.log,910,field,type_id,69
+u-imports-unused-entry-20261002/guest.log,910,field,bits_offset,1984
+u-imports-unused-entry-20261002/guest.log,912,observation,text,i_wb_list type_id=69 bits_offset=2112
+u-imports-unused-entry-20261002/guest.log,912,field,type_id,69
+u-imports-unused-entry-20261002/guest.log,912,field,bits_offset,2112
+u-imports-unused-entry-20261002/guest.log,914,observation,text,(anon) type_id=71 bits_offset=2240
+u-imports-unused-entry-20261002/guest.log,914,field,type_id,71
+u-imports-unused-entry-20261002/guest.log,914,field,bits_offset,2240
+u-imports-unused-entry-20261002/guest.log,916,observation,text,i_version type_id=58 bits_offset=2368
+u-imports-unused-entry-20261002/guest.log,916,field,type_id,58
+u-imports-unused-entry-20261002/guest.log,916,field,bits_offset,2368
+u-imports-unused-entry-20261002/guest.log,918,observation,text,i_sequence type_id=58 bits_offset=2432
+u-imports-unused-entry-20261002/guest.log,918,field,type_id,58
+u-imports-unused-entry-20261002/guest.log,918,field,bits_offset,2432
+u-imports-unused-entry-20261002/guest.log,920,observation,text,i_count type_id=42 bits_offset=2496
+u-imports-unused-entry-20261002/guest.log,920,field,type_id,42
+u-imports-unused-entry-20261002/guest.log,920,field,bits_offset,2496
+u-imports-unused-entry-20261002/guest.log,922,observation,text,i_dio_count type_id=42 bits_offset=2528
+u-imports-unused-entry-20261002/guest.log,922,field,type_id,42
+u-imports-unused-entry-20261002/guest.log,922,field,bits_offset,2528
+u-imports-unused-entry-20261002/guest.log,924,observation,text,i_writecount type_id=42 bits_offset=2560
+u-imports-unused-entry-20261002/guest.log,924,field,type_id,42
+u-imports-unused-entry-20261002/guest.log,924,field,bits_offset,2560
+u-imports-unused-entry-20261002/guest.log,926,observation,text,i_readcount type_id=42 bits_offset=2592
+u-imports-unused-entry-20261002/guest.log,926,field,type_id,42
+u-imports-unused-entry-20261002/guest.log,926,field,bits_offset,2592
+u-imports-unused-entry-20261002/guest.log,928,observation,text,(anon) type_id=77 bits_offset=2624
+u-imports-unused-entry-20261002/guest.log,928,field,type_id,77
+u-imports-unused-entry-20261002/guest.log,928,field,bits_offset,2624
+u-imports-unused-entry-20261002/guest.log,930,observation,text,i_flctx type_id=82 bits_offset=2688
+u-imports-unused-entry-20261002/guest.log,930,field,type_id,82
+u-imports-unused-entry-20261002/guest.log,930,field,bits_offset,2688
+u-imports-unused-entry-20261002/guest.log,932,observation,text,i_data type_id=84 bits_offset=2752
+u-imports-unused-entry-20261002/guest.log,932,field,type_id,84
+u-imports-unused-entry-20261002/guest.log,932,field,bits_offset,2752
+u-imports-unused-entry-20261002/guest.log,934,observation,text,(anon) type_id=95 bits_offset=3968
+u-imports-unused-entry-20261002/guest.log,934,field,type_id,95
+u-imports-unused-entry-20261002/guest.log,934,field,bits_offset,3968
+u-imports-unused-entry-20261002/guest.log,936,observation,text,(anon) type_id=96 bits_offset=4096
+u-imports-unused-entry-20261002/guest.log,936,field,type_id,96
+u-imports-unused-entry-20261002/guest.log,936,field,bits_offset,4096
+u-imports-unused-entry-20261002/guest.log,938,observation,text,i_fsnotify_mask type_id=29 bits_offset=4160
+u-imports-unused-entry-20261002/guest.log,938,field,type_id,29
+u-imports-unused-entry-20261002/guest.log,938,field,bits_offset,4160
+u-imports-unused-entry-20261002/guest.log,940,observation,text,i_fsnotify_marks type_id=104 bits_offset=4224
+u-imports-unused-entry-20261002/guest.log,940,field,type_id,104
+u-imports-unused-entry-20261002/guest.log,940,field,bits_offset,4224
+u-imports-unused-entry-20261002/guest.log,942,observation,text,i_private type_id=20 bits_offset=4288
+u-imports-unused-entry-20261002/guest.log,942,field,type_id,20
+u-imports-unused-entry-20261002/guest.log,942,field,bits_offset,4288
+u-imports-unused-entry-20261002/guest.log,944,observation,text,[3] TYPEDEF umode_t type_id=4
+u-imports-unused-entry-20261002/guest.log,944,field,type_id,4
+u-imports-unused-entry-20261002/guest.log,946,observation,text,[4] INT unsigned short size=2 bits_offset=0 nr_bits=16 encoding=(none)
+u-imports-unused-entry-20261002/guest.log,946,field,size,2
+u-imports-unused-entry-20261002/guest.log,946,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,946,field,nr_bits,16
+u-imports-unused-entry-20261002/guest.log,946,field,encoding,(none)
+u-imports-unused-entry-20261002/guest.log,948,observation,text,[5] INT unsigned int size=4 bits_offset=0 nr_bits=32 encoding=(none)
+u-imports-unused-entry-20261002/guest.log,948,field,size,4
+u-imports-unused-entry-20261002/guest.log,948,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,948,field,nr_bits,32
+u-imports-unused-entry-20261002/guest.log,948,field,encoding,(none)
+u-imports-unused-entry-20261002/guest.log,950,observation,text,[6] PTR (anon) type_id=7
+u-imports-unused-entry-20261002/guest.log,950,field,type_id,7
+u-imports-unused-entry-20261002/guest.log,954,observation,text,[8] TYPEDEF kuid_t type_id=9
+u-imports-unused-entry-20261002/guest.log,954,field,type_id,9
+u-imports-unused-entry-20261002/guest.log,956,observation,text,[9] STRUCT (anon) size=4 vlen=1
+u-imports-unused-entry-20261002/guest.log,956,field,size,4
+u-imports-unused-entry-20261002/guest.log,956,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,958,observation,text,val type_id=10 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,958,field,type_id,10
+u-imports-unused-entry-20261002/guest.log,958,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,960,observation,text,[10] TYPEDEF uid_t type_id=11
+u-imports-unused-entry-20261002/guest.log,960,field,type_id,11
+u-imports-unused-entry-20261002/guest.log,962,observation,text,[11] TYPEDEF __kernel_uid32_t type_id=5
+u-imports-unused-entry-20261002/guest.log,962,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,964,observation,text,[12] TYPEDEF kgid_t type_id=13
+u-imports-unused-entry-20261002/guest.log,964,field,type_id,13
+u-imports-unused-entry-20261002/guest.log,966,observation,text,[13] STRUCT (anon) size=4 vlen=1
+u-imports-unused-entry-20261002/guest.log,966,field,size,4
+u-imports-unused-entry-20261002/guest.log,966,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,968,observation,text,val type_id=14 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,968,field,type_id,14
+u-imports-unused-entry-20261002/guest.log,968,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,970,observation,text,[14] TYPEDEF gid_t type_id=15
+u-imports-unused-entry-20261002/guest.log,970,field,type_id,15
+u-imports-unused-entry-20261002/guest.log,972,observation,text,[15] TYPEDEF __kernel_gid32_t type_id=5
+u-imports-unused-entry-20261002/guest.log,972,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,974,observation,text,[16] PTR (anon) type_id=17
+u-imports-unused-entry-20261002/guest.log,974,field,type_id,17
+u-imports-unused-entry-20261002/guest.log,976,observation,text,[17] CONST (anon) type_id=299
+u-imports-unused-entry-20261002/guest.log,976,field,type_id,299
+u-imports-unused-entry-20261002/guest.log,978,observation,text,[18] PTR (anon) type_id=295
+u-imports-unused-entry-20261002/guest.log,978,field,type_id,295
+u-imports-unused-entry-20261002/guest.log,980,observation,text,[19] PTR (anon) type_id=84
+u-imports-unused-entry-20261002/guest.log,980,field,type_id,84
+u-imports-unused-entry-20261002/guest.log,982,observation,text,[20] PTR (anon) type_id=0
+u-imports-unused-entry-20261002/guest.log,982,field,type_id,0
+u-imports-unused-entry-20261002/guest.log,984,observation,text,[21] TYPEDEF u64 type_id=22
+u-imports-unused-entry-20261002/guest.log,984,field,type_id,22
+u-imports-unused-entry-20261002/guest.log,986,observation,text,[22] TYPEDEF __u64 type_id=23
+u-imports-unused-entry-20261002/guest.log,986,field,type_id,23
+u-imports-unused-entry-20261002/guest.log,988,observation,text,[23] INT unsigned long long size=8 bits_offset=0 nr_bits=64 encoding=(none)
+u-imports-unused-entry-20261002/guest.log,988,field,size,8
+u-imports-unused-entry-20261002/guest.log,988,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,988,field,nr_bits,64
+u-imports-unused-entry-20261002/guest.log,988,field,encoding,(none)
+u-imports-unused-entry-20261002/guest.log,990,observation,text,[24] UNION (anon) size=4 vlen=2
+u-imports-unused-entry-20261002/guest.log,990,field,size,4
+u-imports-unused-entry-20261002/guest.log,990,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,992,observation,text,i_nlink type_id=25 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,992,field,type_id,25
+u-imports-unused-entry-20261002/guest.log,992,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,994,observation,text,__i_nlink type_id=5 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,994,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,994,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,996,observation,text,[25] CONST (anon) type_id=5
+u-imports-unused-entry-20261002/guest.log,996,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,998,observation,text,[26] TYPEDEF dev_t type_id=27
+u-imports-unused-entry-20261002/guest.log,998,field,type_id,27
+u-imports-unused-entry-20261002/guest.log,1000,observation,text,[27] TYPEDEF __kernel_dev_t type_id=28
+u-imports-unused-entry-20261002/guest.log,1000,field,type_id,28
+u-imports-unused-entry-20261002/guest.log,1002,observation,text,[28] TYPEDEF u32 type_id=29
+u-imports-unused-entry-20261002/guest.log,1002,field,type_id,29
+u-imports-unused-entry-20261002/guest.log,1004,observation,text,[29] TYPEDEF __u32 type_id=5
+u-imports-unused-entry-20261002/guest.log,1004,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,1006,observation,text,[30] TYPEDEF loff_t type_id=31
+u-imports-unused-entry-20261002/guest.log,1006,field,type_id,31
+u-imports-unused-entry-20261002/guest.log,1008,observation,text,[31] TYPEDEF __kernel_loff_t type_id=32
+u-imports-unused-entry-20261002/guest.log,1008,field,type_id,32
+u-imports-unused-entry-20261002/guest.log,1010,observation,text,[32] INT long long size=8 bits_offset=0 nr_bits=64 encoding=SIGNED
+u-imports-unused-entry-20261002/guest.log,1010,field,size,8
+u-imports-unused-entry-20261002/guest.log,1010,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1010,field,nr_bits,64
+u-imports-unused-entry-20261002/guest.log,1010,field,encoding,SIGNED
+u-imports-unused-entry-20261002/guest.log,1012,observation,text,[33] TYPEDEF time64_t type_id=34
+u-imports-unused-entry-20261002/guest.log,1012,field,type_id,34
+u-imports-unused-entry-20261002/guest.log,1014,observation,text,[34] TYPEDEF __s64 type_id=32
+u-imports-unused-entry-20261002/guest.log,1014,field,type_id,32
+u-imports-unused-entry-20261002/guest.log,1016,observation,text,[35] TYPEDEF spinlock_t type_id=36
+u-imports-unused-entry-20261002/guest.log,1016,field,type_id,36
+u-imports-unused-entry-20261002/guest.log,1018,observation,text,[36] STRUCT spinlock size=4 vlen=1
+u-imports-unused-entry-20261002/guest.log,1018,field,size,4
+u-imports-unused-entry-20261002/guest.log,1018,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1020,observation,text,(anon) type_id=37 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1020,field,type_id,37
+u-imports-unused-entry-20261002/guest.log,1020,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1022,observation,text,[37] UNION (anon) size=4 vlen=1
+u-imports-unused-entry-20261002/guest.log,1022,field,size,4
+u-imports-unused-entry-20261002/guest.log,1022,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1024,observation,text,rlock type_id=38 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1024,field,type_id,38
+u-imports-unused-entry-20261002/guest.log,1024,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1026,observation,text,[38] STRUCT raw_spinlock size=4 vlen=1
+u-imports-unused-entry-20261002/guest.log,1026,field,size,4
+u-imports-unused-entry-20261002/guest.log,1026,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1028,observation,text,raw_lock type_id=39 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1028,field,type_id,39
+u-imports-unused-entry-20261002/guest.log,1028,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1030,observation,text,[39] TYPEDEF arch_spinlock_t type_id=40
+u-imports-unused-entry-20261002/guest.log,1030,field,type_id,40
+u-imports-unused-entry-20261002/guest.log,1036,observation,text,size=4 vlen=1
+u-imports-unused-entry-20261002/guest.log,1036,field,size,4
+u-imports-unused-entry-20261002/guest.log,1036,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1040,observation,text,(anon) type_id=41 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1040,field,type_id,41
+u-imports-unused-entry-20261002/guest.log,1040,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1042,observation,text,[41] UNION (anon) size=4 vlen=3
+u-imports-unused-entry-20261002/guest.log,1042,field,size,4
+u-imports-unused-entry-20261002/guest.log,1042,field,vlen,3
+u-imports-unused-entry-20261002/guest.log,1044,observation,text,val type_id=42 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1044,field,type_id,42
+u-imports-unused-entry-20261002/guest.log,1044,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1046,observation,text,(anon) type_id=45 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1046,field,type_id,45
+u-imports-unused-entry-20261002/guest.log,1046,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1048,observation,text,(anon) type_id=49 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1048,field,type_id,49
+u-imports-unused-entry-20261002/guest.log,1048,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1050,observation,text,[42] TYPEDEF atomic_t type_id=43
+u-imports-unused-entry-20261002/guest.log,1050,field,type_id,43
+u-imports-unused-entry-20261002/guest.log,1052,observation,text,[43] STRUCT (anon) size=4 vlen=1
+u-imports-unused-entry-20261002/guest.log,1052,field,size,4
+u-imports-unused-entry-20261002/guest.log,1052,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1054,observation,text,counter type_id=44 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1054,field,type_id,44
+u-imports-unused-entry-20261002/guest.log,1054,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1056,observation,text,[44] INT int size=4 bits_offset=0 nr_bits=32 encoding=SIGNED
+u-imports-unused-entry-20261002/guest.log,1056,field,size,4
+u-imports-unused-entry-20261002/guest.log,1056,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1056,field,nr_bits,32
+u-imports-unused-entry-20261002/guest.log,1056,field,encoding,SIGNED
+u-imports-unused-entry-20261002/guest.log,1058,observation,text,[45] STRUCT (anon) size=2 vlen=2
+u-imports-unused-entry-20261002/guest.log,1058,field,size,2
+u-imports-unused-entry-20261002/guest.log,1058,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1060,observation,text,locked type_id=46 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1060,field,type_id,46
+u-imports-unused-entry-20261002/guest.log,1060,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1062,observation,text,pending type_id=46 bits_offset=8
+u-imports-unused-entry-20261002/guest.log,1062,field,type_id,46
+u-imports-unused-entry-20261002/guest.log,1062,field,bits_offset,8
+u-imports-unused-entry-20261002/guest.log,1064,observation,text,[46] TYPEDEF u8 type_id=47
+u-imports-unused-entry-20261002/guest.log,1064,field,type_id,47
+u-imports-unused-entry-20261002/guest.log,1066,observation,text,[47] TYPEDEF __u8 type_id=48
+u-imports-unused-entry-20261002/guest.log,1066,field,type_id,48
+u-imports-unused-entry-20261002/guest.log,1068,observation,text,[48] INT unsigned char size=1 bits_offset=0 nr_bits=8 encoding=(none)
+u-imports-unused-entry-20261002/guest.log,1068,field,size,1
+u-imports-unused-entry-20261002/guest.log,1068,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1068,field,nr_bits,8
+u-imports-unused-entry-20261002/guest.log,1068,field,encoding,(none)
+u-imports-unused-entry-20261002/guest.log,1070,observation,text,[49] STRUCT (anon) size=4 vlen=2
+u-imports-unused-entry-20261002/guest.log,1070,field,size,4
+u-imports-unused-entry-20261002/guest.log,1070,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1072,observation,text,locked_pending type_id=50 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1072,field,type_id,50
+u-imports-unused-entry-20261002/guest.log,1072,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1074,observation,text,tail type_id=50 bits_offset=16
+u-imports-unused-entry-20261002/guest.log,1074,field,type_id,50
+u-imports-unused-entry-20261002/guest.log,1074,field,bits_offset,16
+u-imports-unused-entry-20261002/guest.log,1076,observation,text,[50] TYPEDEF u16 type_id=51
+u-imports-unused-entry-20261002/guest.log,1076,field,type_id,51
+u-imports-unused-entry-20261002/guest.log,1078,observation,text,[51] TYPEDEF __u16 type_id=4
+u-imports-unused-entry-20261002/guest.log,1078,field,type_id,4
+u-imports-unused-entry-20261002/guest.log,1080,observation,text,[52] ENUM rw_hint size=1 vlen=7
+u-imports-unused-entry-20261002/guest.log,1080,field,size,1
+u-imports-unused-entry-20261002/guest.log,1080,field,vlen,7
+u-imports-unused-entry-20261002/guest.log,1082,observation,text,WRITE_LIFE_NOT_SET val=0
+u-imports-unused-entry-20261002/guest.log,1082,field,val,0
+u-imports-unused-entry-20261002/guest.log,1084,observation,text,WRITE_LIFE_NONE val=1
+u-imports-unused-entry-20261002/guest.log,1084,field,val,1
+u-imports-unused-entry-20261002/guest.log,1086,observation,text,WRITE_LIFE_SHORT val=2
+u-imports-unused-entry-20261002/guest.log,1086,field,val,2
+u-imports-unused-entry-20261002/guest.log,1088,observation,text,WRITE_LIFE_MEDIUM val=3
+u-imports-unused-entry-20261002/guest.log,1088,field,val,3
+u-imports-unused-entry-20261002/guest.log,1090,observation,text,WRITE_LIFE_LONG val=4
+u-imports-unused-entry-20261002/guest.log,1090,field,val,4
+u-imports-unused-entry-20261002/guest.log,1092,observation,text,WRITE_LIFE_EXTREME val=5
+u-imports-unused-entry-20261002/guest.log,1092,field,val,5
+u-imports-unused-entry-20261002/guest.log,1094,observation,text,WRITE_LIFE_HINT_NR val=6
+u-imports-unused-entry-20261002/guest.log,1094,field,val,6
+u-imports-unused-entry-20261002/guest.log,1096,observation,text,[53] TYPEDEF blkcnt_t type_id=21
+u-imports-unused-entry-20261002/guest.log,1096,field,type_id,21
+u-imports-unused-entry-20261002/guest.log,1098,observation,text,[54] STRUCT inode_state_flags size=4 vlen=1
+u-imports-unused-entry-20261002/guest.log,1098,field,size,4
+u-imports-unused-entry-20261002/guest.log,1098,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1100,observation,text,__state type_id=55 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1100,field,type_id,55
+u-imports-unused-entry-20261002/guest.log,1100,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1102,observation,text,[55] ENUM inode_state_flags_enum size=4 vlen=18
+u-imports-unused-entry-20261002/guest.log,1102,field,size,4
+u-imports-unused-entry-20261002/guest.log,1102,field,vlen,18
+u-imports-unused-entry-20261002/guest.log,1104,observation,text,I_NEW val=1
+u-imports-unused-entry-20261002/guest.log,1104,field,val,1
+u-imports-unused-entry-20261002/guest.log,1106,observation,text,I_SYNC val=2
+u-imports-unused-entry-20261002/guest.log,1106,field,val,2
+u-imports-unused-entry-20261002/guest.log,1108,observation,text,I_LRU_ISOLATING val=4
+u-imports-unused-entry-20261002/guest.log,1108,field,val,4
+u-imports-unused-entry-20261002/guest.log,1110,observation,text,I_DIRTY_SYNC val=16
+u-imports-unused-entry-20261002/guest.log,1110,field,val,16
+u-imports-unused-entry-20261002/guest.log,1112,observation,text,I_DIRTY_DATASYNC val=32
+u-imports-unused-entry-20261002/guest.log,1112,field,val,32
+u-imports-unused-entry-20261002/guest.log,1114,observation,text,I_DIRTY_PAGES val=64
+u-imports-unused-entry-20261002/guest.log,1114,field,val,64
+u-imports-unused-entry-20261002/guest.log,1116,observation,text,I_WILL_FREE val=128
+u-imports-unused-entry-20261002/guest.log,1116,field,val,128
+u-imports-unused-entry-20261002/guest.log,1118,observation,text,I_FREEING val=256
+u-imports-unused-entry-20261002/guest.log,1118,field,val,256
+u-imports-unused-entry-20261002/guest.log,1120,observation,text,I_CLEAR val=512
+u-imports-unused-entry-20261002/guest.log,1120,field,val,512
+u-imports-unused-entry-20261002/guest.log,1122,observation,text,I_REFERENCED val=1024
+u-imports-unused-entry-20261002/guest.log,1122,field,val,1024
+u-imports-unused-entry-20261002/guest.log,1124,observation,text,I_LINKABLE val=2048
+u-imports-unused-entry-20261002/guest.log,1124,field,val,2048
+u-imports-unused-entry-20261002/guest.log,1126,observation,text,I_DIRTY_TIME val=4096
+u-imports-unused-entry-20261002/guest.log,1126,field,val,4096
+u-imports-unused-entry-20261002/guest.log,1128,observation,text,I_WB_SWITCH val=8192
+u-imports-unused-entry-20261002/guest.log,1128,field,val,8192
+u-imports-unused-entry-20261002/guest.log,1130,observation,text,I_OVL_INUSE val=16384
+u-imports-unused-entry-20261002/guest.log,1130,field,val,16384
+u-imports-unused-entry-20261002/guest.log,1132,observation,text,I_CREATING val=32768
+u-imports-unused-entry-20261002/guest.log,1132,field,val,32768
+u-imports-unused-entry-20261002/guest.log,1134,observation,text,I_DONTCACHE val=65536
+u-imports-unused-entry-20261002/guest.log,1134,field,val,65536
+u-imports-unused-entry-20261002/guest.log,1136,observation,text,I_SYNC_QUEUED val=131072
+u-imports-unused-entry-20261002/guest.log,1136,field,val,131072
+u-imports-unused-entry-20261002/guest.log,1138,observation,text,I_PINNING_NETFS_WB val=262144
+u-imports-unused-entry-20261002/guest.log,1138,field,val,262144
+u-imports-unused-entry-20261002/guest.log,1140,observation,text,[56] STRUCT rw_semaphore size=32 vlen=5
+u-imports-unused-entry-20261002/guest.log,1140,field,size,32
+u-imports-unused-entry-20261002/guest.log,1140,field,vlen,5
+u-imports-unused-entry-20261002/guest.log,1142,observation,text,count type_id=57 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1142,field,type_id,57
+u-imports-unused-entry-20261002/guest.log,1142,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1144,observation,text,owner type_id=57 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1144,field,type_id,57
+u-imports-unused-entry-20261002/guest.log,1144,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1146,observation,text,osq type_id=61 bits_offset=128
+u-imports-unused-entry-20261002/guest.log,1146,field,type_id,61
+u-imports-unused-entry-20261002/guest.log,1146,field,bits_offset,128
+u-imports-unused-entry-20261002/guest.log,1148,observation,text,wait_lock type_id=62 bits_offset=160
+u-imports-unused-entry-20261002/guest.log,1148,field,type_id,62
+u-imports-unused-entry-20261002/guest.log,1148,field,bits_offset,160
+u-imports-unused-entry-20261002/guest.log,1150,observation,text,first_waiter type_id=63 bits_offset=192
+u-imports-unused-entry-20261002/guest.log,1150,field,type_id,63
+u-imports-unused-entry-20261002/guest.log,1150,field,bits_offset,192
+u-imports-unused-entry-20261002/guest.log,1152,observation,text,[57] TYPEDEF atomic_long_t type_id=58
+u-imports-unused-entry-20261002/guest.log,1152,field,type_id,58
+u-imports-unused-entry-20261002/guest.log,1154,observation,text,[58] TYPEDEF atomic64_t type_id=59
+u-imports-unused-entry-20261002/guest.log,1154,field,type_id,59
+u-imports-unused-entry-20261002/guest.log,1156,observation,text,[59] STRUCT (anon) size=8 vlen=1
+u-imports-unused-entry-20261002/guest.log,1156,field,size,8
+u-imports-unused-entry-20261002/guest.log,1156,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1158,observation,text,counter type_id=60 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1158,field,type_id,60
+u-imports-unused-entry-20261002/guest.log,1158,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1160,observation,text,[60] TYPEDEF s64 type_id=34
+u-imports-unused-entry-20261002/guest.log,1160,field,type_id,34
+u-imports-unused-entry-20261002/guest.log,1162,observation,text,[61] STRUCT optimistic_spin_queue size=4 vlen=1
+u-imports-unused-entry-20261002/guest.log,1162,field,size,4
+u-imports-unused-entry-20261002/guest.log,1162,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1164,observation,text,tail type_id=42 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1164,field,type_id,42
+u-imports-unused-entry-20261002/guest.log,1164,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1166,observation,text,[62] TYPEDEF raw_spinlock_t type_id=38
+u-imports-unused-entry-20261002/guest.log,1166,field,type_id,38
+u-imports-unused-entry-20261002/guest.log,1168,observation,text,[63] PTR (anon) type_id=64
+u-imports-unused-entry-20261002/guest.log,1168,field,type_id,64
+u-imports-unused-entry-20261002/guest.log,1172,observation,text,[65] INT unsigned long size=8 bits_offset=0 nr_bits=64 encoding=(none)
+u-imports-unused-entry-20261002/guest.log,1172,field,size,8
+u-imports-unused-entry-20261002/guest.log,1172,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1172,field,nr_bits,64
+u-imports-unused-entry-20261002/guest.log,1172,field,encoding,(none)
+u-imports-unused-entry-20261002/guest.log,1174,observation,text,[66] STRUCT hlist_node size=16 vlen=2
+u-imports-unused-entry-20261002/guest.log,1174,field,size,16
+u-imports-unused-entry-20261002/guest.log,1174,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1176,observation,text,next type_id=67 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1176,field,type_id,67
+u-imports-unused-entry-20261002/guest.log,1176,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1178,observation,text,pprev type_id=68 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1178,field,type_id,68
+u-imports-unused-entry-20261002/guest.log,1178,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1180,observation,text,[67] PTR (anon) type_id=66
+u-imports-unused-entry-20261002/guest.log,1180,field,type_id,66
+u-imports-unused-entry-20261002/guest.log,1182,observation,text,[68] PTR (anon) type_id=67
+u-imports-unused-entry-20261002/guest.log,1182,field,type_id,67
+u-imports-unused-entry-20261002/guest.log,1184,observation,text,[69] STRUCT list_head size=16 vlen=2
+u-imports-unused-entry-20261002/guest.log,1184,field,size,16
+u-imports-unused-entry-20261002/guest.log,1184,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1186,observation,text,next type_id=70 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1186,field,type_id,70
+u-imports-unused-entry-20261002/guest.log,1186,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1188,observation,text,prev type_id=70 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1188,field,type_id,70
+u-imports-unused-entry-20261002/guest.log,1188,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1190,observation,text,[70] PTR (anon) type_id=69
+u-imports-unused-entry-20261002/guest.log,1190,field,type_id,69
+u-imports-unused-entry-20261002/guest.log,1192,observation,text,[71] UNION (anon) size=16 vlen=2
+u-imports-unused-entry-20261002/guest.log,1192,field,size,16
+u-imports-unused-entry-20261002/guest.log,1192,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1194,observation,text,i_dentry type_id=72 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1194,field,type_id,72
+u-imports-unused-entry-20261002/guest.log,1194,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1196,observation,text,i_rcu type_id=73 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1196,field,type_id,73
+u-imports-unused-entry-20261002/guest.log,1196,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1198,observation,text,[72] STRUCT hlist_head size=8 vlen=1
+u-imports-unused-entry-20261002/guest.log,1198,field,size,8
+u-imports-unused-entry-20261002/guest.log,1198,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1200,observation,text,first type_id=67 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1200,field,type_id,67
+u-imports-unused-entry-20261002/guest.log,1200,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1202,observation,text,[73] STRUCT callback_head size=16 vlen=2
+u-imports-unused-entry-20261002/guest.log,1202,field,size,16
+u-imports-unused-entry-20261002/guest.log,1202,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1204,observation,text,next type_id=74 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1204,field,type_id,74
+u-imports-unused-entry-20261002/guest.log,1204,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1206,observation,text,func type_id=75 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1206,field,type_id,75
+u-imports-unused-entry-20261002/guest.log,1206,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1208,observation,text,[74] PTR (anon) type_id=73
+u-imports-unused-entry-20261002/guest.log,1208,field,type_id,73
+u-imports-unused-entry-20261002/guest.log,1210,observation,text,[75] PTR (anon) type_id=76
+u-imports-unused-entry-20261002/guest.log,1210,field,type_id,76
+u-imports-unused-entry-20261002/guest.log,1212,observation,text,[76] FUNC_PROTO (anon) return=0 args=(74 (anon))
+u-imports-unused-entry-20261002/guest.log,1212,field,return,0
+u-imports-unused-entry-20261002/guest.log,1212,field,args,(74
+u-imports-unused-entry-20261002/guest.log,1214,observation,text,[77] UNION (anon) size=8 vlen=2
+u-imports-unused-entry-20261002/guest.log,1214,field,size,8
+u-imports-unused-entry-20261002/guest.log,1214,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1216,observation,text,i_fop type_id=78 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1216,field,type_id,78
+u-imports-unused-entry-20261002/guest.log,1216,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1218,observation,text,free_inode type_id=80 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1218,field,type_id,80
+u-imports-unused-entry-20261002/guest.log,1218,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1220,observation,text,[78] PTR (anon) type_id=79
+u-imports-unused-entry-20261002/guest.log,1220,field,type_id,79
+u-imports-unused-entry-20261002/guest.log,1222,observation,text,[79] CONST (anon) type_id=109
+u-imports-unused-entry-20261002/guest.log,1222,field,type_id,109
+u-imports-unused-entry-20261002/guest.log,1224,observation,text,[80] PTR (anon) type_id=81
+u-imports-unused-entry-20261002/guest.log,1224,field,type_id,81
+u-imports-unused-entry-20261002/guest.log,1226,observation,text,[81] FUNC_PROTO (anon) return=0 args=(1 (anon))
+u-imports-unused-entry-20261002/guest.log,1226,field,return,0
+u-imports-unused-entry-20261002/guest.log,1226,field,args,(1
+u-imports-unused-entry-20261002/guest.log,1228,observation,text,[82] PTR (anon) type_id=83
+u-imports-unused-entry-20261002/guest.log,1228,field,type_id,83
+u-imports-unused-entry-20261002/guest.log,1232,observation,text,[84] STRUCT address_space size=152 vlen=13
+u-imports-unused-entry-20261002/guest.log,1232,field,size,152
+u-imports-unused-entry-20261002/guest.log,1232,field,vlen,13
+u-imports-unused-entry-20261002/guest.log,1234,observation,text,host type_id=1 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1234,field,type_id,1
+u-imports-unused-entry-20261002/guest.log,1234,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1236,observation,text,i_pages type_id=85 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1236,field,type_id,85
+u-imports-unused-entry-20261002/guest.log,1236,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1238,observation,text,invalidate_lock type_id=56 bits_offset=192
+u-imports-unused-entry-20261002/guest.log,1238,field,type_id,56
+u-imports-unused-entry-20261002/guest.log,1238,field,bits_offset,192
+u-imports-unused-entry-20261002/guest.log,1240,observation,text,gfp_mask type_id=86 bits_offset=448
+u-imports-unused-entry-20261002/guest.log,1240,field,type_id,86
+u-imports-unused-entry-20261002/guest.log,1240,field,bits_offset,448
+u-imports-unused-entry-20261002/guest.log,1242,observation,text,i_mmap_writable type_id=42 bits_offset=480
+u-imports-unused-entry-20261002/guest.log,1242,field,type_id,42
+u-imports-unused-entry-20261002/guest.log,1242,field,bits_offset,480
+u-imports-unused-entry-20261002/guest.log,1244,observation,text,i_mmap type_id=89 bits_offset=512
+u-imports-unused-entry-20261002/guest.log,1244,field,type_id,89
+u-imports-unused-entry-20261002/guest.log,1244,field,bits_offset,512
+u-imports-unused-entry-20261002/guest.log,1246,observation,text,nrpages type_id=65 bits_offset=640
+u-imports-unused-entry-20261002/guest.log,1246,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1246,field,bits_offset,640
+u-imports-unused-entry-20261002/guest.log,1248,observation,text,writeback_index type_id=65 bits_offset=704
+u-imports-unused-entry-20261002/guest.log,1248,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1248,field,bits_offset,704
+u-imports-unused-entry-20261002/guest.log,1250,observation,text,a_ops type_id=92 bits_offset=768
+u-imports-unused-entry-20261002/guest.log,1250,field,type_id,92
+u-imports-unused-entry-20261002/guest.log,1250,field,bits_offset,768
+u-imports-unused-entry-20261002/guest.log,1252,observation,text,flags type_id=65 bits_offset=832
+u-imports-unused-entry-20261002/guest.log,1252,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1252,field,bits_offset,832
+u-imports-unused-entry-20261002/guest.log,1254,observation,text,wb_err type_id=94 bits_offset=896
+u-imports-unused-entry-20261002/guest.log,1254,field,type_id,94
+u-imports-unused-entry-20261002/guest.log,1254,field,bits_offset,896
+u-imports-unused-entry-20261002/guest.log,1256,observation,text,i_private_lock type_id=35 bits_offset=928
+u-imports-unused-entry-20261002/guest.log,1256,field,type_id,35
+u-imports-unused-entry-20261002/guest.log,1256,field,bits_offset,928
+u-imports-unused-entry-20261002/guest.log,1258,observation,text,i_mmap_rwsem type_id=56 bits_offset=960
+u-imports-unused-entry-20261002/guest.log,1258,field,type_id,56
+u-imports-unused-entry-20261002/guest.log,1258,field,bits_offset,960
+u-imports-unused-entry-20261002/guest.log,1260,observation,text,[85] STRUCT xarray size=16 vlen=3
+u-imports-unused-entry-20261002/guest.log,1260,field,size,16
+u-imports-unused-entry-20261002/guest.log,1260,field,vlen,3
+u-imports-unused-entry-20261002/guest.log,1262,observation,text,xa_lock type_id=35 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1262,field,type_id,35
+u-imports-unused-entry-20261002/guest.log,1262,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1264,observation,text,xa_flags type_id=86 bits_offset=32
+u-imports-unused-entry-20261002/guest.log,1264,field,type_id,86
+u-imports-unused-entry-20261002/guest.log,1264,field,bits_offset,32
+u-imports-unused-entry-20261002/guest.log,1266,observation,text,xa_head type_id=88 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1266,field,type_id,88
+u-imports-unused-entry-20261002/guest.log,1266,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1268,observation,text,[86] TYPEDEF gfp_t type_id=5
+u-imports-unused-entry-20261002/guest.log,1268,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,1270,observation,text,[87] TYPE_TAG rcu type_id=0
+u-imports-unused-entry-20261002/guest.log,1270,field,type_id,0
+u-imports-unused-entry-20261002/guest.log,1272,observation,text,[88] PTR (anon) type_id=87
+u-imports-unused-entry-20261002/guest.log,1272,field,type_id,87
+u-imports-unused-entry-20261002/guest.log,1274,observation,text,[89] STRUCT rb_root_cached size=16 vlen=2
+u-imports-unused-entry-20261002/guest.log,1274,field,size,16
+u-imports-unused-entry-20261002/guest.log,1274,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1276,observation,text,rb_root type_id=90 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1276,field,type_id,90
+u-imports-unused-entry-20261002/guest.log,1276,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1278,observation,text,rb_leftmost type_id=91 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1278,field,type_id,91
+u-imports-unused-entry-20261002/guest.log,1278,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1280,observation,text,[90] STRUCT rb_root size=8 vlen=1
+u-imports-unused-entry-20261002/guest.log,1280,field,size,8
+u-imports-unused-entry-20261002/guest.log,1280,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1282,observation,text,rb_node type_id=91 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1282,field,type_id,91
+u-imports-unused-entry-20261002/guest.log,1282,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1284,observation,text,[91] PTR (anon) type_id=198
+u-imports-unused-entry-20261002/guest.log,1284,field,type_id,198
+u-imports-unused-entry-20261002/guest.log,1286,observation,text,[92] PTR (anon) type_id=93
+u-imports-unused-entry-20261002/guest.log,1286,field,type_id,93
+u-imports-unused-entry-20261002/guest.log,1288,observation,text,[93] CONST (anon) type_id=292
+u-imports-unused-entry-20261002/guest.log,1288,field,type_id,292
+u-imports-unused-entry-20261002/guest.log,1290,observation,text,[94] TYPEDEF errseq_t type_id=28
+u-imports-unused-entry-20261002/guest.log,1290,field,type_id,28
+u-imports-unused-entry-20261002/guest.log,1292,observation,text,[95] UNION (anon) size=16 vlen=2
+u-imports-unused-entry-20261002/guest.log,1292,field,size,16
+u-imports-unused-entry-20261002/guest.log,1292,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1294,observation,text,i_devices type_id=69 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1294,field,type_id,69
+u-imports-unused-entry-20261002/guest.log,1294,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1296,observation,text,i_linklen type_id=44 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1296,field,type_id,44
+u-imports-unused-entry-20261002/guest.log,1296,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1298,observation,text,[96] UNION (anon) size=8 vlen=4
+u-imports-unused-entry-20261002/guest.log,1298,field,size,8
+u-imports-unused-entry-20261002/guest.log,1298,field,vlen,4
+u-imports-unused-entry-20261002/guest.log,1300,observation,text,i_pipe type_id=97 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1300,field,type_id,97
+u-imports-unused-entry-20261002/guest.log,1300,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1302,observation,text,i_cdev type_id=99 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1302,field,type_id,99
+u-imports-unused-entry-20261002/guest.log,1302,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1304,observation,text,i_link type_id=101 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1304,field,type_id,101
+u-imports-unused-entry-20261002/guest.log,1304,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1306,observation,text,i_dir_seq type_id=5 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1306,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,1306,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1308,observation,text,[97] PTR (anon) type_id=98
+u-imports-unused-entry-20261002/guest.log,1308,field,type_id,98
+u-imports-unused-entry-20261002/guest.log,1312,observation,text,[99] PTR (anon) type_id=100
+u-imports-unused-entry-20261002/guest.log,1312,field,type_id,100
+u-imports-unused-entry-20261002/guest.log,1316,observation,text,[101] PTR (anon) type_id=102
+u-imports-unused-entry-20261002/guest.log,1316,field,type_id,102
+u-imports-unused-entry-20261002/guest.log,1318,observation,text,[102] INT char size=1 bits_offset=0 nr_bits=8 encoding=(none)
+u-imports-unused-entry-20261002/guest.log,1318,field,size,1
+u-imports-unused-entry-20261002/guest.log,1318,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1318,field,nr_bits,8
+u-imports-unused-entry-20261002/guest.log,1318,field,encoding,(none)
+u-imports-unused-entry-20261002/guest.log,1320,observation,text,[103] TYPE_TAG rcu type_id=105
+u-imports-unused-entry-20261002/guest.log,1320,field,type_id,105
+u-imports-unused-entry-20261002/guest.log,1322,observation,text,[104] PTR (anon) type_id=103
+u-imports-unused-entry-20261002/guest.log,1322,field,type_id,103
+u-imports-unused-entry-20261002/guest.log,1326,observation,text,[106] PTR (anon) type_id=107
+u-imports-unused-entry-20261002/guest.log,1326,field,type_id,107
+u-imports-unused-entry-20261002/guest.log,1328,observation,text,[107] STRUCT file size=184 vlen=20
+u-imports-unused-entry-20261002/guest.log,1328,field,size,184
+u-imports-unused-entry-20261002/guest.log,1328,field,vlen,20
+u-imports-unused-entry-20261002/guest.log,1330,observation,text,f_lock type_id=35 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1330,field,type_id,35
+u-imports-unused-entry-20261002/guest.log,1330,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1332,observation,text,f_mode type_id=108 bits_offset=32
+u-imports-unused-entry-20261002/guest.log,1332,field,type_id,108
+u-imports-unused-entry-20261002/guest.log,1332,field,bits_offset,32
+u-imports-unused-entry-20261002/guest.log,1334,observation,text,f_op type_id=78 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1334,field,type_id,78
+u-imports-unused-entry-20261002/guest.log,1334,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1336,observation,text,f_mapping type_id=19 bits_offset=128
+u-imports-unused-entry-20261002/guest.log,1336,field,type_id,19
+u-imports-unused-entry-20261002/guest.log,1336,field,bits_offset,128
+u-imports-unused-entry-20261002/guest.log,1338,observation,text,private_data type_id=20 bits_offset=192
+u-imports-unused-entry-20261002/guest.log,1338,field,type_id,20
+u-imports-unused-entry-20261002/guest.log,1338,field,bits_offset,192
+u-imports-unused-entry-20261002/guest.log,1340,observation,text,f_inode type_id=1 bits_offset=256
+u-imports-unused-entry-20261002/guest.log,1340,field,type_id,1
+u-imports-unused-entry-20261002/guest.log,1340,field,bits_offset,256
+u-imports-unused-entry-20261002/guest.log,1342,observation,text,f_flags type_id=5 bits_offset=320
+u-imports-unused-entry-20261002/guest.log,1342,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,1342,field,bits_offset,320
+u-imports-unused-entry-20261002/guest.log,1344,observation,text,f_iocb_flags type_id=5 bits_offset=352
+u-imports-unused-entry-20261002/guest.log,1344,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,1344,field,bits_offset,352
+u-imports-unused-entry-20261002/guest.log,1346,observation,text,f_cred type_id=265 bits_offset=384
+u-imports-unused-entry-20261002/guest.log,1346,field,type_id,265
+u-imports-unused-entry-20261002/guest.log,1346,field,bits_offset,384
+u-imports-unused-entry-20261002/guest.log,1348,observation,text,f_owner type_id=267 bits_offset=448
+u-imports-unused-entry-20261002/guest.log,1348,field,type_id,267
+u-imports-unused-entry-20261002/guest.log,1348,field,bits_offset,448
+u-imports-unused-entry-20261002/guest.log,1350,observation,text,(anon) type_id=268 bits_offset=512
+u-imports-unused-entry-20261002/guest.log,1350,field,type_id,268
+u-imports-unused-entry-20261002/guest.log,1350,field,bits_offset,512
+u-imports-unused-entry-20261002/guest.log,1352,observation,text,(anon) type_id=273 bits_offset=640
+u-imports-unused-entry-20261002/guest.log,1352,field,type_id,273
+u-imports-unused-entry-20261002/guest.log,1352,field,bits_offset,640
+u-imports-unused-entry-20261002/guest.log,1354,observation,text,f_pos type_id=30 bits_offset=832
+u-imports-unused-entry-20261002/guest.log,1354,field,type_id,30
+u-imports-unused-entry-20261002/guest.log,1354,field,bits_offset,832
+u-imports-unused-entry-20261002/guest.log,1356,observation,text,f_security type_id=20 bits_offset=896
+u-imports-unused-entry-20261002/guest.log,1356,field,type_id,20
+u-imports-unused-entry-20261002/guest.log,1356,field,bits_offset,896
+u-imports-unused-entry-20261002/guest.log,1358,observation,text,f_wb_err type_id=94 bits_offset=960
+u-imports-unused-entry-20261002/guest.log,1358,field,type_id,94
+u-imports-unused-entry-20261002/guest.log,1358,field,bits_offset,960
+u-imports-unused-entry-20261002/guest.log,1360,observation,text,f_sb_err type_id=94 bits_offset=992
+u-imports-unused-entry-20261002/guest.log,1360,field,type_id,94
+u-imports-unused-entry-20261002/guest.log,1360,field,bits_offset,992
+u-imports-unused-entry-20261002/guest.log,1362,observation,text,f_ep type_id=277 bits_offset=1024
+u-imports-unused-entry-20261002/guest.log,1362,field,type_id,277
+u-imports-unused-entry-20261002/guest.log,1362,field,bits_offset,1024
+u-imports-unused-entry-20261002/guest.log,1364,observation,text,(anon) type_id=278 bits_offset=1088
+u-imports-unused-entry-20261002/guest.log,1364,field,type_id,278
+u-imports-unused-entry-20261002/guest.log,1364,field,bits_offset,1088
+u-imports-unused-entry-20261002/guest.log,1366,observation,text,f_ref type_id=282 bits_offset=1344
+u-imports-unused-entry-20261002/guest.log,1366,field,type_id,282
+u-imports-unused-entry-20261002/guest.log,1366,field,bits_offset,1344
+u-imports-unused-entry-20261002/guest.log,1368,observation,text,f_ebpfos_route type_id=20 bits_offset=1408
+u-imports-unused-entry-20261002/guest.log,1368,field,type_id,20
+u-imports-unused-entry-20261002/guest.log,1368,field,bits_offset,1408
+u-imports-unused-entry-20261002/guest.log,1370,observation,text,[108] TYPEDEF fmode_t type_id=5
+u-imports-unused-entry-20261002/guest.log,1370,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,1372,observation,text,[109] STRUCT file_operations size=272 vlen=34
+u-imports-unused-entry-20261002/guest.log,1372,field,size,272
+u-imports-unused-entry-20261002/guest.log,1372,field,vlen,34
+u-imports-unused-entry-20261002/guest.log,1374,observation,text,owner type_id=110 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1374,field,type_id,110
+u-imports-unused-entry-20261002/guest.log,1374,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1376,observation,text,fop_flags type_id=112 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1376,field,type_id,112
+u-imports-unused-entry-20261002/guest.log,1376,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1378,observation,text,llseek type_id=113 bits_offset=128
+u-imports-unused-entry-20261002/guest.log,1378,field,type_id,113
+u-imports-unused-entry-20261002/guest.log,1378,field,bits_offset,128
+u-imports-unused-entry-20261002/guest.log,1380,observation,text,read type_id=115 bits_offset=192
+u-imports-unused-entry-20261002/guest.log,1380,field,type_id,115
+u-imports-unused-entry-20261002/guest.log,1380,field,bits_offset,192
+u-imports-unused-entry-20261002/guest.log,1382,observation,text,write type_id=127 bits_offset=256
+u-imports-unused-entry-20261002/guest.log,1382,field,type_id,127
+u-imports-unused-entry-20261002/guest.log,1382,field,bits_offset,256
+u-imports-unused-entry-20261002/guest.log,1384,observation,text,read_iter type_id=132 bits_offset=320
+u-imports-unused-entry-20261002/guest.log,1384,field,type_id,132
+u-imports-unused-entry-20261002/guest.log,1384,field,bits_offset,320
+u-imports-unused-entry-20261002/guest.log,1386,observation,text,write_iter type_id=132 bits_offset=384
+u-imports-unused-entry-20261002/guest.log,1386,field,type_id,132
+u-imports-unused-entry-20261002/guest.log,1386,field,bits_offset,384
+u-imports-unused-entry-20261002/guest.log,1388,observation,text,iopoll type_id=142 bits_offset=448
+u-imports-unused-entry-20261002/guest.log,1388,field,type_id,142
+u-imports-unused-entry-20261002/guest.log,1388,field,bits_offset,448
+u-imports-unused-entry-20261002/guest.log,1390,observation,text,iterate_shared type_id=146 bits_offset=512
+u-imports-unused-entry-20261002/guest.log,1390,field,type_id,146
+u-imports-unused-entry-20261002/guest.log,1390,field,bits_offset,512
+u-imports-unused-entry-20261002/guest.log,1392,observation,text,poll type_id=156 bits_offset=576
+u-imports-unused-entry-20261002/guest.log,1392,field,type_id,156
+u-imports-unused-entry-20261002/guest.log,1392,field,bits_offset,576
+u-imports-unused-entry-20261002/guest.log,1394,observation,text,unlocked_ioctl type_id=167 bits_offset=640
+u-imports-unused-entry-20261002/guest.log,1394,field,type_id,167
+u-imports-unused-entry-20261002/guest.log,1394,field,bits_offset,640
+u-imports-unused-entry-20261002/guest.log,1396,observation,text,compat_ioctl type_id=167 bits_offset=704
+u-imports-unused-entry-20261002/guest.log,1396,field,type_id,167
+u-imports-unused-entry-20261002/guest.log,1396,field,bits_offset,704
+u-imports-unused-entry-20261002/guest.log,1398,observation,text,mmap type_id=169 bits_offset=768
+u-imports-unused-entry-20261002/guest.log,1398,field,type_id,169
+u-imports-unused-entry-20261002/guest.log,1398,field,bits_offset,768
+u-imports-unused-entry-20261002/guest.log,1400,observation,text,open type_id=203 bits_offset=832
+u-imports-unused-entry-20261002/guest.log,1400,field,type_id,203
+u-imports-unused-entry-20261002/guest.log,1400,field,bits_offset,832
+u-imports-unused-entry-20261002/guest.log,1402,observation,text,flush type_id=205 bits_offset=896
+u-imports-unused-entry-20261002/guest.log,1402,field,type_id,205
+u-imports-unused-entry-20261002/guest.log,1402,field,bits_offset,896
+u-imports-unused-entry-20261002/guest.log,1404,observation,text,release type_id=203 bits_offset=960
+u-imports-unused-entry-20261002/guest.log,1404,field,type_id,203
+u-imports-unused-entry-20261002/guest.log,1404,field,bits_offset,960
+u-imports-unused-entry-20261002/guest.log,1406,observation,text,fsync type_id=208 bits_offset=1024
+u-imports-unused-entry-20261002/guest.log,1406,field,type_id,208
+u-imports-unused-entry-20261002/guest.log,1406,field,bits_offset,1024
+u-imports-unused-entry-20261002/guest.log,1408,observation,text,fasync type_id=210 bits_offset=1088
+u-imports-unused-entry-20261002/guest.log,1408,field,type_id,210
+u-imports-unused-entry-20261002/guest.log,1408,field,bits_offset,1088
+u-imports-unused-entry-20261002/guest.log,1410,observation,text,lock type_id=212 bits_offset=1152
+u-imports-unused-entry-20261002/guest.log,1410,field,type_id,212
+u-imports-unused-entry-20261002/guest.log,1410,field,bits_offset,1152
+u-imports-unused-entry-20261002/guest.log,1412,observation,text,get_unmapped_area type_id=216 bits_offset=1216
+u-imports-unused-entry-20261002/guest.log,1412,field,type_id,216
+u-imports-unused-entry-20261002/guest.log,1412,field,bits_offset,1216
+u-imports-unused-entry-20261002/guest.log,1414,observation,text,check_flags type_id=218 bits_offset=1280
+u-imports-unused-entry-20261002/guest.log,1414,field,type_id,218
+u-imports-unused-entry-20261002/guest.log,1414,field,bits_offset,1280
+u-imports-unused-entry-20261002/guest.log,1416,observation,text,flock type_id=212 bits_offset=1344
+u-imports-unused-entry-20261002/guest.log,1416,field,type_id,212
+u-imports-unused-entry-20261002/guest.log,1416,field,bits_offset,1344
+u-imports-unused-entry-20261002/guest.log,1418,observation,text,splice_write type_id=220 bits_offset=1408
+u-imports-unused-entry-20261002/guest.log,1418,field,type_id,220
+u-imports-unused-entry-20261002/guest.log,1418,field,bits_offset,1408
+u-imports-unused-entry-20261002/guest.log,1420,observation,text,splice_read type_id=222 bits_offset=1472
+u-imports-unused-entry-20261002/guest.log,1420,field,type_id,222
+u-imports-unused-entry-20261002/guest.log,1420,field,bits_offset,1472
+u-imports-unused-entry-20261002/guest.log,1422,observation,text,splice_eof type_id=224 bits_offset=1536
+u-imports-unused-entry-20261002/guest.log,1422,field,type_id,224
+u-imports-unused-entry-20261002/guest.log,1422,field,bits_offset,1536
+u-imports-unused-entry-20261002/guest.log,1424,observation,text,setlease type_id=226 bits_offset=1600
+u-imports-unused-entry-20261002/guest.log,1424,field,type_id,226
+u-imports-unused-entry-20261002/guest.log,1424,field,bits_offset,1600
+u-imports-unused-entry-20261002/guest.log,1426,observation,text,fallocate type_id=232 bits_offset=1664
+u-imports-unused-entry-20261002/guest.log,1426,field,type_id,232
+u-imports-unused-entry-20261002/guest.log,1426,field,bits_offset,1664
+u-imports-unused-entry-20261002/guest.log,1428,observation,text,show_fdinfo type_id=234 bits_offset=1728
+u-imports-unused-entry-20261002/guest.log,1428,field,type_id,234
+u-imports-unused-entry-20261002/guest.log,1428,field,bits_offset,1728
+u-imports-unused-entry-20261002/guest.log,1430,observation,text,copy_file_range type_id=238 bits_offset=1792
+u-imports-unused-entry-20261002/guest.log,1430,field,type_id,238
+u-imports-unused-entry-20261002/guest.log,1430,field,bits_offset,1792
+u-imports-unused-entry-20261002/guest.log,1432,observation,text,remap_file_range type_id=240 bits_offset=1856
+u-imports-unused-entry-20261002/guest.log,1432,field,type_id,240
+u-imports-unused-entry-20261002/guest.log,1432,field,bits_offset,1856
+u-imports-unused-entry-20261002/guest.log,1434,observation,text,fadvise type_id=208 bits_offset=1920
+u-imports-unused-entry-20261002/guest.log,1434,field,type_id,208
+u-imports-unused-entry-20261002/guest.log,1434,field,bits_offset,1920
+u-imports-unused-entry-20261002/guest.log,1436,observation,text,uring_cmd type_id=242 bits_offset=1984
+u-imports-unused-entry-20261002/guest.log,1436,field,type_id,242
+u-imports-unused-entry-20261002/guest.log,1436,field,bits_offset,1984
+u-imports-unused-entry-20261002/guest.log,1438,observation,text,uring_cmd_iopoll type_id=246 bits_offset=2048
+u-imports-unused-entry-20261002/guest.log,1438,field,type_id,246
+u-imports-unused-entry-20261002/guest.log,1438,field,bits_offset,2048
+u-imports-unused-entry-20261002/guest.log,1440,observation,text,mmap_prepare type_id=248 bits_offset=2112
+u-imports-unused-entry-20261002/guest.log,1440,field,type_id,248
+u-imports-unused-entry-20261002/guest.log,1440,field,bits_offset,2112
+u-imports-unused-entry-20261002/guest.log,1442,observation,text,[110] PTR (anon) type_id=111
+u-imports-unused-entry-20261002/guest.log,1442,field,type_id,111
+u-imports-unused-entry-20261002/guest.log,1446,observation,text,[112] TYPEDEF fop_flags_t type_id=5
+u-imports-unused-entry-20261002/guest.log,1446,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,1448,observation,text,[113] PTR (anon) type_id=114
+u-imports-unused-entry-20261002/guest.log,1448,field,type_id,114
+u-imports-unused-entry-20261002/guest.log,1450,observation,text,"[114] FUNC_PROTO (anon) return=30 args=(106 (anon), 30 (anon), 44 (anon))"
+u-imports-unused-entry-20261002/guest.log,1450,field,return,30
+u-imports-unused-entry-20261002/guest.log,1450,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1452,observation,text,[115] PTR (anon) type_id=116
+u-imports-unused-entry-20261002/guest.log,1452,field,type_id,116
+u-imports-unused-entry-20261002/guest.log,1454,observation,text,"[116] FUNC_PROTO (anon) return=117 args=(106 (anon), 122 (anon), 123 (anon), 126 (anon))"
+u-imports-unused-entry-20261002/guest.log,1454,field,return,117
+u-imports-unused-entry-20261002/guest.log,1454,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1456,observation,text,[117] TYPEDEF ssize_t type_id=118
+u-imports-unused-entry-20261002/guest.log,1456,field,type_id,118
+u-imports-unused-entry-20261002/guest.log,1458,observation,text,[118] TYPEDEF __kernel_ssize_t type_id=119
+u-imports-unused-entry-20261002/guest.log,1458,field,type_id,119
+u-imports-unused-entry-20261002/guest.log,1460,observation,text,[119] TYPEDEF __kernel_long_t type_id=120
+u-imports-unused-entry-20261002/guest.log,1460,field,type_id,120
+u-imports-unused-entry-20261002/guest.log,1462,observation,text,[120] INT long size=8 bits_offset=0 nr_bits=64 encoding=SIGNED
+u-imports-unused-entry-20261002/guest.log,1462,field,size,8
+u-imports-unused-entry-20261002/guest.log,1462,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1462,field,nr_bits,64
+u-imports-unused-entry-20261002/guest.log,1462,field,encoding,SIGNED
+u-imports-unused-entry-20261002/guest.log,1464,observation,text,[121] TYPE_TAG user type_id=102
+u-imports-unused-entry-20261002/guest.log,1464,field,type_id,102
+u-imports-unused-entry-20261002/guest.log,1466,observation,text,[122] PTR (anon) type_id=121
+u-imports-unused-entry-20261002/guest.log,1466,field,type_id,121
+u-imports-unused-entry-20261002/guest.log,1468,observation,text,[123] TYPEDEF size_t type_id=124
+u-imports-unused-entry-20261002/guest.log,1468,field,type_id,124
+u-imports-unused-entry-20261002/guest.log,1470,observation,text,[124] TYPEDEF __kernel_size_t type_id=125
+u-imports-unused-entry-20261002/guest.log,1470,field,type_id,125
+u-imports-unused-entry-20261002/guest.log,1472,observation,text,[125] TYPEDEF __kernel_ulong_t type_id=65
+u-imports-unused-entry-20261002/guest.log,1472,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1474,observation,text,[126] PTR (anon) type_id=30
+u-imports-unused-entry-20261002/guest.log,1474,field,type_id,30
+u-imports-unused-entry-20261002/guest.log,1476,observation,text,[127] PTR (anon) type_id=128
+u-imports-unused-entry-20261002/guest.log,1476,field,type_id,128
+u-imports-unused-entry-20261002/guest.log,1478,observation,text,"[128] FUNC_PROTO (anon) return=117 args=(106 (anon), 130 (anon), 123 (anon), 126 (anon))"
+u-imports-unused-entry-20261002/guest.log,1478,field,return,117
+u-imports-unused-entry-20261002/guest.log,1478,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1480,observation,text,[129] TYPE_TAG user type_id=131
+u-imports-unused-entry-20261002/guest.log,1480,field,type_id,131
+u-imports-unused-entry-20261002/guest.log,1482,observation,text,[130] PTR (anon) type_id=129
+u-imports-unused-entry-20261002/guest.log,1482,field,type_id,129
+u-imports-unused-entry-20261002/guest.log,1484,observation,text,[131] CONST (anon) type_id=102
+u-imports-unused-entry-20261002/guest.log,1484,field,type_id,102
+u-imports-unused-entry-20261002/guest.log,1486,observation,text,[132] PTR (anon) type_id=133
+u-imports-unused-entry-20261002/guest.log,1486,field,type_id,133
+u-imports-unused-entry-20261002/guest.log,1488,observation,text,"[133] FUNC_PROTO (anon) return=117 args=(134 (anon), 140 (anon))"
+u-imports-unused-entry-20261002/guest.log,1488,field,return,117
+u-imports-unused-entry-20261002/guest.log,1488,field,args,(134
+u-imports-unused-entry-20261002/guest.log,1490,observation,text,[134] PTR (anon) type_id=135
+u-imports-unused-entry-20261002/guest.log,1490,field,type_id,135
+u-imports-unused-entry-20261002/guest.log,1492,observation,text,[135] STRUCT kiocb size=48 vlen=8
+u-imports-unused-entry-20261002/guest.log,1492,field,size,48
+u-imports-unused-entry-20261002/guest.log,1492,field,vlen,8
+u-imports-unused-entry-20261002/guest.log,1494,observation,text,ki_filp type_id=106 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1494,field,type_id,106
+u-imports-unused-entry-20261002/guest.log,1494,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1496,observation,text,ki_pos type_id=30 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1496,field,type_id,30
+u-imports-unused-entry-20261002/guest.log,1496,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1498,observation,text,ki_complete type_id=136 bits_offset=128
+u-imports-unused-entry-20261002/guest.log,1498,field,type_id,136
+u-imports-unused-entry-20261002/guest.log,1498,field,bits_offset,128
+u-imports-unused-entry-20261002/guest.log,1500,observation,text,private type_id=20 bits_offset=192
+u-imports-unused-entry-20261002/guest.log,1500,field,type_id,20
+u-imports-unused-entry-20261002/guest.log,1500,field,bits_offset,192
+u-imports-unused-entry-20261002/guest.log,1502,observation,text,ki_flags type_id=44 bits_offset=256
+u-imports-unused-entry-20261002/guest.log,1502,field,type_id,44
+u-imports-unused-entry-20261002/guest.log,1502,field,bits_offset,256
+u-imports-unused-entry-20261002/guest.log,1504,observation,text,ki_ioprio type_id=50 bits_offset=288
+u-imports-unused-entry-20261002/guest.log,1504,field,type_id,50
+u-imports-unused-entry-20261002/guest.log,1504,field,bits_offset,288
+u-imports-unused-entry-20261002/guest.log,1506,observation,text,ki_write_stream type_id=46 bits_offset=304
+u-imports-unused-entry-20261002/guest.log,1506,field,type_id,46
+u-imports-unused-entry-20261002/guest.log,1506,field,bits_offset,304
+u-imports-unused-entry-20261002/guest.log,1508,observation,text,ki_waitq type_id=138 bits_offset=320
+u-imports-unused-entry-20261002/guest.log,1508,field,type_id,138
+u-imports-unused-entry-20261002/guest.log,1508,field,bits_offset,320
+u-imports-unused-entry-20261002/guest.log,1510,observation,text,[136] PTR (anon) type_id=137
+u-imports-unused-entry-20261002/guest.log,1510,field,type_id,137
+u-imports-unused-entry-20261002/guest.log,1512,observation,text,"[137] FUNC_PROTO (anon) return=0 args=(134 (anon), 120 (anon))"
+u-imports-unused-entry-20261002/guest.log,1512,field,return,0
+u-imports-unused-entry-20261002/guest.log,1512,field,args,(134
+u-imports-unused-entry-20261002/guest.log,1514,observation,text,[138] PTR (anon) type_id=139
+u-imports-unused-entry-20261002/guest.log,1514,field,type_id,139
+u-imports-unused-entry-20261002/guest.log,1518,observation,text,[140] PTR (anon) type_id=141
+u-imports-unused-entry-20261002/guest.log,1518,field,type_id,141
+u-imports-unused-entry-20261002/guest.log,1522,observation,text,[142] PTR (anon) type_id=143
+u-imports-unused-entry-20261002/guest.log,1522,field,type_id,143
+u-imports-unused-entry-20261002/guest.log,1524,observation,text,"[143] FUNC_PROTO (anon) return=44 args=(134 (anon), 144 (anon), 5 (anon))"
+u-imports-unused-entry-20261002/guest.log,1524,field,return,44
+u-imports-unused-entry-20261002/guest.log,1524,field,args,(134
+u-imports-unused-entry-20261002/guest.log,1526,observation,text,[144] PTR (anon) type_id=145
+u-imports-unused-entry-20261002/guest.log,1526,field,type_id,145
+u-imports-unused-entry-20261002/guest.log,1530,observation,text,[146] PTR (anon) type_id=147
+u-imports-unused-entry-20261002/guest.log,1530,field,type_id,147
+u-imports-unused-entry-20261002/guest.log,1532,observation,text,"[147] FUNC_PROTO (anon) return=44 args=(106 (anon), 148 (anon))"
+u-imports-unused-entry-20261002/guest.log,1532,field,return,44
+u-imports-unused-entry-20261002/guest.log,1532,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1534,observation,text,[148] PTR (anon) type_id=149
+u-imports-unused-entry-20261002/guest.log,1534,field,type_id,149
+u-imports-unused-entry-20261002/guest.log,1536,observation,text,[149] STRUCT dir_context size=24 vlen=4
+u-imports-unused-entry-20261002/guest.log,1536,field,size,24
+u-imports-unused-entry-20261002/guest.log,1536,field,vlen,4
+u-imports-unused-entry-20261002/guest.log,1538,observation,text,actor type_id=150 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1538,field,type_id,150
+u-imports-unused-entry-20261002/guest.log,1538,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1540,observation,text,pos type_id=30 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1540,field,type_id,30
+u-imports-unused-entry-20261002/guest.log,1540,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1542,observation,text,count type_id=44 bits_offset=128
+u-imports-unused-entry-20261002/guest.log,1542,field,type_id,44
+u-imports-unused-entry-20261002/guest.log,1542,field,bits_offset,128
+u-imports-unused-entry-20261002/guest.log,1544,observation,text,dt_flags_mask type_id=5 bits_offset=160
+u-imports-unused-entry-20261002/guest.log,1544,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,1544,field,bits_offset,160
+u-imports-unused-entry-20261002/guest.log,1546,observation,text,[150] TYPEDEF filldir_t type_id=151
+u-imports-unused-entry-20261002/guest.log,1546,field,type_id,151
+u-imports-unused-entry-20261002/guest.log,1548,observation,text,[151] PTR (anon) type_id=152
+u-imports-unused-entry-20261002/guest.log,1548,field,type_id,152
+u-imports-unused-entry-20261002/guest.log,1550,observation,text,"[152] FUNC_PROTO (anon) return=153 args=(148 (anon), 155 (anon), 44 (anon), 30 (anon), 21 (anon), 5 (anon))"
+u-imports-unused-entry-20261002/guest.log,1550,field,return,153
+u-imports-unused-entry-20261002/guest.log,1550,field,args,(148
+u-imports-unused-entry-20261002/guest.log,1552,observation,text,[153] TYPEDEF bool type_id=154
+u-imports-unused-entry-20261002/guest.log,1552,field,type_id,154
+u-imports-unused-entry-20261002/guest.log,1554,observation,text,[154] INT _Bool size=1 bits_offset=0 nr_bits=8 encoding=BOOL
+u-imports-unused-entry-20261002/guest.log,1554,field,size,1
+u-imports-unused-entry-20261002/guest.log,1554,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1554,field,nr_bits,8
+u-imports-unused-entry-20261002/guest.log,1554,field,encoding,BOOL
+u-imports-unused-entry-20261002/guest.log,1556,observation,text,[155] PTR (anon) type_id=131
+u-imports-unused-entry-20261002/guest.log,1556,field,type_id,131
+u-imports-unused-entry-20261002/guest.log,1558,observation,text,[156] PTR (anon) type_id=157
+u-imports-unused-entry-20261002/guest.log,1558,field,type_id,157
+u-imports-unused-entry-20261002/guest.log,1560,observation,text,"[157] FUNC_PROTO (anon) return=158 args=(106 (anon), 159 (anon))"
+u-imports-unused-entry-20261002/guest.log,1560,field,return,158
+u-imports-unused-entry-20261002/guest.log,1560,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1562,observation,text,[158] TYPEDEF __poll_t type_id=5
+u-imports-unused-entry-20261002/guest.log,1562,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,1564,observation,text,[159] PTR (anon) type_id=160
+u-imports-unused-entry-20261002/guest.log,1564,field,type_id,160
+u-imports-unused-entry-20261002/guest.log,1566,observation,text,[160] STRUCT poll_table_struct size=16 vlen=2
+u-imports-unused-entry-20261002/guest.log,1566,field,size,16
+u-imports-unused-entry-20261002/guest.log,1566,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1568,observation,text,_qproc type_id=161 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1568,field,type_id,161
+u-imports-unused-entry-20261002/guest.log,1568,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1570,observation,text,_key type_id=158 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1570,field,type_id,158
+u-imports-unused-entry-20261002/guest.log,1570,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1572,observation,text,[161] TYPEDEF poll_queue_proc type_id=162
+u-imports-unused-entry-20261002/guest.log,1572,field,type_id,162
+u-imports-unused-entry-20261002/guest.log,1574,observation,text,[162] PTR (anon) type_id=163
+u-imports-unused-entry-20261002/guest.log,1574,field,type_id,163
+u-imports-unused-entry-20261002/guest.log,1576,observation,text,"[163] FUNC_PROTO (anon) return=0 args=(106 (anon), 164 (anon), 159 (anon))"
+u-imports-unused-entry-20261002/guest.log,1576,field,return,0
+u-imports-unused-entry-20261002/guest.log,1576,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1578,observation,text,[164] PTR (anon) type_id=165
+u-imports-unused-entry-20261002/guest.log,1578,field,type_id,165
+u-imports-unused-entry-20261002/guest.log,1580,observation,text,[165] TYPEDEF wait_queue_head_t type_id=166
+u-imports-unused-entry-20261002/guest.log,1580,field,type_id,166
+u-imports-unused-entry-20261002/guest.log,1582,observation,text,[166] STRUCT wait_queue_head size=24 vlen=2
+u-imports-unused-entry-20261002/guest.log,1582,field,size,24
+u-imports-unused-entry-20261002/guest.log,1582,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1584,observation,text,lock type_id=35 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1584,field,type_id,35
+u-imports-unused-entry-20261002/guest.log,1584,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1586,observation,text,head type_id=69 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1586,field,type_id,69
+u-imports-unused-entry-20261002/guest.log,1586,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1588,observation,text,[167] PTR (anon) type_id=168
+u-imports-unused-entry-20261002/guest.log,1588,field,type_id,168
+u-imports-unused-entry-20261002/guest.log,1590,observation,text,"[168] FUNC_PROTO (anon) return=120 args=(106 (anon), 5 (anon), 65 (anon))"
+u-imports-unused-entry-20261002/guest.log,1590,field,return,120
+u-imports-unused-entry-20261002/guest.log,1590,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1592,observation,text,[169] PTR (anon) type_id=170
+u-imports-unused-entry-20261002/guest.log,1592,field,type_id,170
+u-imports-unused-entry-20261002/guest.log,1594,observation,text,"[170] FUNC_PROTO (anon) return=44 args=(106 (anon), 171 (anon))"
+u-imports-unused-entry-20261002/guest.log,1594,field,return,44
+u-imports-unused-entry-20261002/guest.log,1594,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1596,observation,text,[171] PTR (anon) type_id=172
+u-imports-unused-entry-20261002/guest.log,1596,field,type_id,172
+u-imports-unused-entry-20261002/guest.log,1598,observation,text,[172] STRUCT vm_area_struct size=192 vlen=17
+u-imports-unused-entry-20261002/guest.log,1598,field,size,192
+u-imports-unused-entry-20261002/guest.log,1598,field,vlen,17
+u-imports-unused-entry-20261002/guest.log,1600,observation,text,(anon) type_id=173 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1600,field,type_id,173
+u-imports-unused-entry-20261002/guest.log,1600,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1602,observation,text,vm_mm type_id=177 bits_offset=128
+u-imports-unused-entry-20261002/guest.log,1602,field,type_id,177
+u-imports-unused-entry-20261002/guest.log,1602,field,bits_offset,128
+u-imports-unused-entry-20261002/guest.log,1604,observation,text,vm_page_prot type_id=178 bits_offset=192
+u-imports-unused-entry-20261002/guest.log,1604,field,type_id,178
+u-imports-unused-entry-20261002/guest.log,1604,field,bits_offset,192
+u-imports-unused-entry-20261002/guest.log,1606,observation,text,(anon) type_id=181 bits_offset=256
+u-imports-unused-entry-20261002/guest.log,1606,field,type_id,181
+u-imports-unused-entry-20261002/guest.log,1606,field,bits_offset,256
+u-imports-unused-entry-20261002/guest.log,1608,observation,text,vm_lock_seq type_id=5 bits_offset=320
+u-imports-unused-entry-20261002/guest.log,1608,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,1608,field,bits_offset,320
+u-imports-unused-entry-20261002/guest.log,1610,observation,text,anon_vma_chain type_id=69 bits_offset=384
+u-imports-unused-entry-20261002/guest.log,1610,field,type_id,69
+u-imports-unused-entry-20261002/guest.log,1610,field,bits_offset,384
+u-imports-unused-entry-20261002/guest.log,1612,observation,text,anon_vma type_id=188 bits_offset=512
+u-imports-unused-entry-20261002/guest.log,1612,field,type_id,188
+u-imports-unused-entry-20261002/guest.log,1612,field,bits_offset,512
+u-imports-unused-entry-20261002/guest.log,1614,observation,text,vm_ops type_id=190 bits_offset=576
+u-imports-unused-entry-20261002/guest.log,1614,field,type_id,190
+u-imports-unused-entry-20261002/guest.log,1614,field,bits_offset,576
+u-imports-unused-entry-20261002/guest.log,1616,observation,text,vm_pgoff type_id=65 bits_offset=640
+u-imports-unused-entry-20261002/guest.log,1616,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1616,field,bits_offset,640
+u-imports-unused-entry-20261002/guest.log,1618,observation,text,vm_file type_id=106 bits_offset=704
+u-imports-unused-entry-20261002/guest.log,1618,field,type_id,106
+u-imports-unused-entry-20261002/guest.log,1618,field,bits_offset,704
+u-imports-unused-entry-20261002/guest.log,1620,observation,text,vm_private_data type_id=20 bits_offset=768
+u-imports-unused-entry-20261002/guest.log,1620,field,type_id,20
+u-imports-unused-entry-20261002/guest.log,1620,field,bits_offset,768
+u-imports-unused-entry-20261002/guest.log,1622,observation,text,swap_readahead_info type_id=57 bits_offset=832
+u-imports-unused-entry-20261002/guest.log,1622,field,type_id,57
+u-imports-unused-entry-20261002/guest.log,1622,field,bits_offset,832
+u-imports-unused-entry-20261002/guest.log,1624,observation,text,vm_policy type_id=193 bits_offset=896
+u-imports-unused-entry-20261002/guest.log,1624,field,type_id,193
+u-imports-unused-entry-20261002/guest.log,1624,field,bits_offset,896
+u-imports-unused-entry-20261002/guest.log,1626,observation,text,vm_refcnt type_id=195 bits_offset=1024
+u-imports-unused-entry-20261002/guest.log,1626,field,type_id,195
+u-imports-unused-entry-20261002/guest.log,1626,field,bits_offset,1024
+u-imports-unused-entry-20261002/guest.log,1628,observation,text,shared type_id=197 bits_offset=1088
+u-imports-unused-entry-20261002/guest.log,1628,field,type_id,197
+u-imports-unused-entry-20261002/guest.log,1628,field,bits_offset,1088
+u-imports-unused-entry-20261002/guest.log,1630,observation,text,vm_userfaultfd_ctx type_id=199 bits_offset=1344
+u-imports-unused-entry-20261002/guest.log,1630,field,type_id,199
+u-imports-unused-entry-20261002/guest.log,1630,field,bits_offset,1344
+u-imports-unused-entry-20261002/guest.log,1632,observation,text,pfnmap_track_ctx type_id=202 bits_offset=1408
+u-imports-unused-entry-20261002/guest.log,1632,field,type_id,202
+u-imports-unused-entry-20261002/guest.log,1632,field,bits_offset,1408
+u-imports-unused-entry-20261002/guest.log,1634,observation,text,[173] UNION (anon) size=16 vlen=2
+u-imports-unused-entry-20261002/guest.log,1634,field,size,16
+u-imports-unused-entry-20261002/guest.log,1634,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1636,observation,text,(anon) type_id=174 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1636,field,type_id,174
+u-imports-unused-entry-20261002/guest.log,1636,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1638,observation,text,vm_freeptr type_id=175 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1638,field,type_id,175
+u-imports-unused-entry-20261002/guest.log,1638,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1640,observation,text,[174] STRUCT (anon) size=16 vlen=2
+u-imports-unused-entry-20261002/guest.log,1640,field,size,16
+u-imports-unused-entry-20261002/guest.log,1640,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1642,observation,text,vm_start type_id=65 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1642,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1642,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1644,observation,text,vm_end type_id=65 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1644,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1644,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1646,observation,text,[175] TYPEDEF freeptr_t type_id=176
+u-imports-unused-entry-20261002/guest.log,1646,field,type_id,176
+u-imports-unused-entry-20261002/guest.log,1648,observation,text,[176] STRUCT (anon) size=8 vlen=1
+u-imports-unused-entry-20261002/guest.log,1648,field,size,8
+u-imports-unused-entry-20261002/guest.log,1648,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1650,observation,text,v type_id=65 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1650,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1650,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1652,observation,text,[177] PTR (anon) type_id=294
+u-imports-unused-entry-20261002/guest.log,1652,field,type_id,294
+u-imports-unused-entry-20261002/guest.log,1654,observation,text,[178] TYPEDEF pgprot_t type_id=179
+u-imports-unused-entry-20261002/guest.log,1654,field,type_id,179
+u-imports-unused-entry-20261002/guest.log,1656,observation,text,[179] STRUCT pgprot size=8 vlen=1
+u-imports-unused-entry-20261002/guest.log,1656,field,size,8
+u-imports-unused-entry-20261002/guest.log,1656,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1658,observation,text,pgprot type_id=180 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1658,field,type_id,180
+u-imports-unused-entry-20261002/guest.log,1658,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1660,observation,text,[180] TYPEDEF pgprotval_t type_id=65
+u-imports-unused-entry-20261002/guest.log,1660,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1662,observation,text,[181] UNION (anon) size=8 vlen=2
+u-imports-unused-entry-20261002/guest.log,1662,field,size,8
+u-imports-unused-entry-20261002/guest.log,1662,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1664,observation,text,vm_flags type_id=182 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1664,field,type_id,182
+u-imports-unused-entry-20261002/guest.log,1664,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1666,observation,text,flags type_id=184 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1666,field,type_id,184
+u-imports-unused-entry-20261002/guest.log,1666,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1668,observation,text,[182] CONST (anon) type_id=183
+u-imports-unused-entry-20261002/guest.log,1668,field,type_id,183
+u-imports-unused-entry-20261002/guest.log,1670,observation,text,[183] TYPEDEF vm_flags_t type_id=65
+u-imports-unused-entry-20261002/guest.log,1670,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1672,observation,text,[184] TYPEDEF vma_flags_t type_id=185
+u-imports-unused-entry-20261002/guest.log,1672,field,type_id,185
+u-imports-unused-entry-20261002/guest.log,1674,observation,text,[185] STRUCT (anon) size=8 vlen=1
+u-imports-unused-entry-20261002/guest.log,1674,field,size,8
+u-imports-unused-entry-20261002/guest.log,1674,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1676,observation,text,__vma_flags type_id=186 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1676,field,type_id,186
+u-imports-unused-entry-20261002/guest.log,1676,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1678,observation,text,[186] ARRAY (anon) type_id=65 index_type_id=187 nr_elems=1
+u-imports-unused-entry-20261002/guest.log,1678,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1678,field,index_type_id,187
+u-imports-unused-entry-20261002/guest.log,1678,field,nr_elems,1
+u-imports-unused-entry-20261002/guest.log,1680,observation,text,[187] INT __ARRAY_SIZE_TYPE__ size=4 bits_offset=0 nr_bits=32 encoding=(none)
+u-imports-unused-entry-20261002/guest.log,1680,field,size,4
+u-imports-unused-entry-20261002/guest.log,1680,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1680,field,nr_bits,32
+u-imports-unused-entry-20261002/guest.log,1680,field,encoding,(none)
+u-imports-unused-entry-20261002/guest.log,1682,observation,text,[188] PTR (anon) type_id=189
+u-imports-unused-entry-20261002/guest.log,1682,field,type_id,189
+u-imports-unused-entry-20261002/guest.log,1686,observation,text,[190] PTR (anon) type_id=191
+u-imports-unused-entry-20261002/guest.log,1686,field,type_id,191
+u-imports-unused-entry-20261002/guest.log,1688,observation,text,[191] CONST (anon) type_id=192
+u-imports-unused-entry-20261002/guest.log,1688,field,type_id,192
+u-imports-unused-entry-20261002/guest.log,1692,observation,text,[193] PTR (anon) type_id=194
+u-imports-unused-entry-20261002/guest.log,1692,field,type_id,194
+u-imports-unused-entry-20261002/guest.log,1696,observation,text,[195] TYPEDEF refcount_t type_id=196
+u-imports-unused-entry-20261002/guest.log,1696,field,type_id,196
+u-imports-unused-entry-20261002/guest.log,1698,observation,text,[196] STRUCT refcount_struct size=4 vlen=1
+u-imports-unused-entry-20261002/guest.log,1698,field,size,4
+u-imports-unused-entry-20261002/guest.log,1698,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1700,observation,text,refs type_id=42 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1700,field,type_id,42
+u-imports-unused-entry-20261002/guest.log,1700,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1702,observation,text,[197] STRUCT (anon) size=32 vlen=2
+u-imports-unused-entry-20261002/guest.log,1702,field,size,32
+u-imports-unused-entry-20261002/guest.log,1702,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1704,observation,text,rb type_id=198 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1704,field,type_id,198
+u-imports-unused-entry-20261002/guest.log,1704,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1706,observation,text,rb_subtree_last type_id=65 bits_offset=192
+u-imports-unused-entry-20261002/guest.log,1706,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1706,field,bits_offset,192
+u-imports-unused-entry-20261002/guest.log,1708,observation,text,[198] STRUCT rb_node size=24 vlen=3
+u-imports-unused-entry-20261002/guest.log,1708,field,size,24
+u-imports-unused-entry-20261002/guest.log,1708,field,vlen,3
+u-imports-unused-entry-20261002/guest.log,1710,observation,text,__rb_parent_color type_id=65 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1710,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1710,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1712,observation,text,rb_right type_id=91 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1712,field,type_id,91
+u-imports-unused-entry-20261002/guest.log,1712,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1714,observation,text,rb_left type_id=91 bits_offset=128
+u-imports-unused-entry-20261002/guest.log,1714,field,type_id,91
+u-imports-unused-entry-20261002/guest.log,1714,field,bits_offset,128
+u-imports-unused-entry-20261002/guest.log,1716,observation,text,[199] STRUCT vm_userfaultfd_ctx size=8 vlen=1
+u-imports-unused-entry-20261002/guest.log,1716,field,size,8
+u-imports-unused-entry-20261002/guest.log,1716,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1718,observation,text,ctx type_id=200 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1718,field,type_id,200
+u-imports-unused-entry-20261002/guest.log,1718,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1720,observation,text,[200] PTR (anon) type_id=201
+u-imports-unused-entry-20261002/guest.log,1720,field,type_id,201
+u-imports-unused-entry-20261002/guest.log,1724,observation,text,[202] PTR (anon) type_id=300
+u-imports-unused-entry-20261002/guest.log,1724,field,type_id,300
+u-imports-unused-entry-20261002/guest.log,1726,observation,text,[203] PTR (anon) type_id=204
+u-imports-unused-entry-20261002/guest.log,1726,field,type_id,204
+u-imports-unused-entry-20261002/guest.log,1728,observation,text,"[204] FUNC_PROTO (anon) return=44 args=(1 (anon), 106 (anon))"
+u-imports-unused-entry-20261002/guest.log,1728,field,return,44
+u-imports-unused-entry-20261002/guest.log,1728,field,args,(1
+u-imports-unused-entry-20261002/guest.log,1730,observation,text,[205] PTR (anon) type_id=206
+u-imports-unused-entry-20261002/guest.log,1730,field,type_id,206
+u-imports-unused-entry-20261002/guest.log,1732,observation,text,"[206] FUNC_PROTO (anon) return=44 args=(106 (anon), 207 (anon))"
+u-imports-unused-entry-20261002/guest.log,1732,field,return,44
+u-imports-unused-entry-20261002/guest.log,1732,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1734,observation,text,[207] TYPEDEF fl_owner_t type_id=20
+u-imports-unused-entry-20261002/guest.log,1734,field,type_id,20
+u-imports-unused-entry-20261002/guest.log,1736,observation,text,[208] PTR (anon) type_id=209
+u-imports-unused-entry-20261002/guest.log,1736,field,type_id,209
+u-imports-unused-entry-20261002/guest.log,1738,observation,text,"[209] FUNC_PROTO (anon) return=44 args=(106 (anon), 30 (anon), 30 (anon), 44 (anon))"
+u-imports-unused-entry-20261002/guest.log,1738,field,return,44
+u-imports-unused-entry-20261002/guest.log,1738,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1740,observation,text,[210] PTR (anon) type_id=211
+u-imports-unused-entry-20261002/guest.log,1740,field,type_id,211
+u-imports-unused-entry-20261002/guest.log,1742,observation,text,"[211] FUNC_PROTO (anon) return=44 args=(44 (anon), 106 (anon), 44 (anon))"
+u-imports-unused-entry-20261002/guest.log,1742,field,return,44
+u-imports-unused-entry-20261002/guest.log,1742,field,args,(44
+u-imports-unused-entry-20261002/guest.log,1744,observation,text,[212] PTR (anon) type_id=213
+u-imports-unused-entry-20261002/guest.log,1744,field,type_id,213
+u-imports-unused-entry-20261002/guest.log,1746,observation,text,"[213] FUNC_PROTO (anon) return=44 args=(106 (anon), 44 (anon), 214 (anon))"
+u-imports-unused-entry-20261002/guest.log,1746,field,return,44
+u-imports-unused-entry-20261002/guest.log,1746,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1748,observation,text,[214] PTR (anon) type_id=215
+u-imports-unused-entry-20261002/guest.log,1748,field,type_id,215
+u-imports-unused-entry-20261002/guest.log,1752,observation,text,[216] PTR (anon) type_id=217
+u-imports-unused-entry-20261002/guest.log,1752,field,type_id,217
+u-imports-unused-entry-20261002/guest.log,1754,observation,text,"[217] FUNC_PROTO (anon) return=65 args=(106 (anon), 65 (anon), 65 (anon), 65 (anon), 65 (anon))"
+u-imports-unused-entry-20261002/guest.log,1754,field,return,65
+u-imports-unused-entry-20261002/guest.log,1754,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1756,observation,text,[218] PTR (anon) type_id=219
+u-imports-unused-entry-20261002/guest.log,1756,field,type_id,219
+u-imports-unused-entry-20261002/guest.log,1758,observation,text,[219] FUNC_PROTO (anon) return=44 args=(44 (anon))
+u-imports-unused-entry-20261002/guest.log,1758,field,return,44
+u-imports-unused-entry-20261002/guest.log,1758,field,args,(44
+u-imports-unused-entry-20261002/guest.log,1760,observation,text,[220] PTR (anon) type_id=221
+u-imports-unused-entry-20261002/guest.log,1760,field,type_id,221
+u-imports-unused-entry-20261002/guest.log,1762,observation,text,"[221] FUNC_PROTO (anon) return=117 args=(97 (anon), 106 (anon), 126 (anon), 123 (anon), 5 (anon))"
+u-imports-unused-entry-20261002/guest.log,1762,field,return,117
+u-imports-unused-entry-20261002/guest.log,1762,field,args,(97
+u-imports-unused-entry-20261002/guest.log,1764,observation,text,[222] PTR (anon) type_id=223
+u-imports-unused-entry-20261002/guest.log,1764,field,type_id,223
+u-imports-unused-entry-20261002/guest.log,1766,observation,text,"[223] FUNC_PROTO (anon) return=117 args=(106 (anon), 126 (anon), 97 (anon), 123 (anon), 5 (anon))"
+u-imports-unused-entry-20261002/guest.log,1766,field,return,117
+u-imports-unused-entry-20261002/guest.log,1766,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1768,observation,text,[224] PTR (anon) type_id=225
+u-imports-unused-entry-20261002/guest.log,1768,field,type_id,225
+u-imports-unused-entry-20261002/guest.log,1770,observation,text,[225] FUNC_PROTO (anon) return=0 args=(106 (anon))
+u-imports-unused-entry-20261002/guest.log,1770,field,return,0
+u-imports-unused-entry-20261002/guest.log,1770,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1772,observation,text,[226] PTR (anon) type_id=227
+u-imports-unused-entry-20261002/guest.log,1772,field,type_id,227
+u-imports-unused-entry-20261002/guest.log,1774,observation,text,"[227] FUNC_PROTO (anon) return=44 args=(106 (anon), 44 (anon), 228 (anon), 231 (anon))"
+u-imports-unused-entry-20261002/guest.log,1774,field,return,44
+u-imports-unused-entry-20261002/guest.log,1774,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1776,observation,text,[228] PTR (anon) type_id=229
+u-imports-unused-entry-20261002/guest.log,1776,field,type_id,229
+u-imports-unused-entry-20261002/guest.log,1778,observation,text,[229] PTR (anon) type_id=230
+u-imports-unused-entry-20261002/guest.log,1778,field,type_id,230
+u-imports-unused-entry-20261002/guest.log,1782,observation,text,[231] PTR (anon) type_id=20
+u-imports-unused-entry-20261002/guest.log,1782,field,type_id,20
+u-imports-unused-entry-20261002/guest.log,1784,observation,text,[232] PTR (anon) type_id=233
+u-imports-unused-entry-20261002/guest.log,1784,field,type_id,233
+u-imports-unused-entry-20261002/guest.log,1786,observation,text,"[233] FUNC_PROTO (anon) return=120 args=(106 (anon), 44 (anon), 30 (anon), 30 (anon))"
+u-imports-unused-entry-20261002/guest.log,1786,field,return,120
+u-imports-unused-entry-20261002/guest.log,1786,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1788,observation,text,[234] PTR (anon) type_id=235
+u-imports-unused-entry-20261002/guest.log,1788,field,type_id,235
+u-imports-unused-entry-20261002/guest.log,1790,observation,text,"[235] FUNC_PROTO (anon) return=0 args=(236 (anon), 106 (anon))"
+u-imports-unused-entry-20261002/guest.log,1790,field,return,0
+u-imports-unused-entry-20261002/guest.log,1790,field,args,(236
+u-imports-unused-entry-20261002/guest.log,1792,observation,text,[236] PTR (anon) type_id=237
+u-imports-unused-entry-20261002/guest.log,1792,field,type_id,237
+u-imports-unused-entry-20261002/guest.log,1796,observation,text,[238] PTR (anon) type_id=239
+u-imports-unused-entry-20261002/guest.log,1796,field,type_id,239
+u-imports-unused-entry-20261002/guest.log,1798,observation,text,"[239] FUNC_PROTO (anon) return=117 args=(106 (anon), 30 (anon), 106 (anon), 30 (anon), 123 (anon), 5 (anon))"
+u-imports-unused-entry-20261002/guest.log,1798,field,return,117
+u-imports-unused-entry-20261002/guest.log,1798,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1800,observation,text,[240] PTR (anon) type_id=241
+u-imports-unused-entry-20261002/guest.log,1800,field,type_id,241
+u-imports-unused-entry-20261002/guest.log,1802,observation,text,"[241] FUNC_PROTO (anon) return=30 args=(106 (anon), 30 (anon), 106 (anon), 30 (anon), 30 (anon), 5 (anon))"
+u-imports-unused-entry-20261002/guest.log,1802,field,return,30
+u-imports-unused-entry-20261002/guest.log,1802,field,args,(106
+u-imports-unused-entry-20261002/guest.log,1804,observation,text,[242] PTR (anon) type_id=243
+u-imports-unused-entry-20261002/guest.log,1804,field,type_id,243
+u-imports-unused-entry-20261002/guest.log,1806,observation,text,"[243] FUNC_PROTO (anon) return=44 args=(244 (anon), 5 (anon))"
+u-imports-unused-entry-20261002/guest.log,1806,field,return,44
+u-imports-unused-entry-20261002/guest.log,1806,field,args,(244
+u-imports-unused-entry-20261002/guest.log,1808,observation,text,[244] PTR (anon) type_id=245
+u-imports-unused-entry-20261002/guest.log,1808,field,type_id,245
+u-imports-unused-entry-20261002/guest.log,1812,observation,text,[246] PTR (anon) type_id=247
+u-imports-unused-entry-20261002/guest.log,1812,field,type_id,247
+u-imports-unused-entry-20261002/guest.log,1814,observation,text,"[247] FUNC_PROTO (anon) return=44 args=(244 (anon), 144 (anon), 5 (anon))"
+u-imports-unused-entry-20261002/guest.log,1814,field,return,44
+u-imports-unused-entry-20261002/guest.log,1814,field,args,(244
+u-imports-unused-entry-20261002/guest.log,1816,observation,text,[248] PTR (anon) type_id=249
+u-imports-unused-entry-20261002/guest.log,1816,field,type_id,249
+u-imports-unused-entry-20261002/guest.log,1818,observation,text,[249] FUNC_PROTO (anon) return=44 args=(250 (anon))
+u-imports-unused-entry-20261002/guest.log,1818,field,return,44
+u-imports-unused-entry-20261002/guest.log,1818,field,args,(250
+u-imports-unused-entry-20261002/guest.log,1820,observation,text,[250] PTR (anon) type_id=251
+u-imports-unused-entry-20261002/guest.log,1820,field,type_id,251
+u-imports-unused-entry-20261002/guest.log,1822,observation,text,[251] STRUCT vm_area_desc size=144 vlen=11
+u-imports-unused-entry-20261002/guest.log,1822,field,size,144
+u-imports-unused-entry-20261002/guest.log,1822,field,vlen,11
+u-imports-unused-entry-20261002/guest.log,1824,observation,text,mm type_id=177 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1824,field,type_id,177
+u-imports-unused-entry-20261002/guest.log,1824,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1826,observation,text,file type_id=106 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1826,field,type_id,106
+u-imports-unused-entry-20261002/guest.log,1826,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1828,observation,text,start type_id=65 bits_offset=128
+u-imports-unused-entry-20261002/guest.log,1828,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1828,field,bits_offset,128
+u-imports-unused-entry-20261002/guest.log,1830,observation,text,end type_id=65 bits_offset=192
+u-imports-unused-entry-20261002/guest.log,1830,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1830,field,bits_offset,192
+u-imports-unused-entry-20261002/guest.log,1832,observation,text,pgoff type_id=65 bits_offset=256
+u-imports-unused-entry-20261002/guest.log,1832,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1832,field,bits_offset,256
+u-imports-unused-entry-20261002/guest.log,1834,observation,text,vm_file type_id=106 bits_offset=320
+u-imports-unused-entry-20261002/guest.log,1834,field,type_id,106
+u-imports-unused-entry-20261002/guest.log,1834,field,bits_offset,320
+u-imports-unused-entry-20261002/guest.log,1836,observation,text,vma_flags type_id=184 bits_offset=384
+u-imports-unused-entry-20261002/guest.log,1836,field,type_id,184
+u-imports-unused-entry-20261002/guest.log,1836,field,bits_offset,384
+u-imports-unused-entry-20261002/guest.log,1838,observation,text,page_prot type_id=178 bits_offset=448
+u-imports-unused-entry-20261002/guest.log,1838,field,type_id,178
+u-imports-unused-entry-20261002/guest.log,1838,field,bits_offset,448
+u-imports-unused-entry-20261002/guest.log,1840,observation,text,vm_ops type_id=190 bits_offset=512
+u-imports-unused-entry-20261002/guest.log,1840,field,type_id,190
+u-imports-unused-entry-20261002/guest.log,1840,field,bits_offset,512
+u-imports-unused-entry-20261002/guest.log,1842,observation,text,private_data type_id=20 bits_offset=576
+u-imports-unused-entry-20261002/guest.log,1842,field,type_id,20
+u-imports-unused-entry-20261002/guest.log,1842,field,bits_offset,576
+u-imports-unused-entry-20261002/guest.log,1844,observation,text,action type_id=252 bits_offset=640
+u-imports-unused-entry-20261002/guest.log,1844,field,type_id,252
+u-imports-unused-entry-20261002/guest.log,1844,field,bits_offset,640
+u-imports-unused-entry-20261002/guest.log,1846,observation,text,[252] STRUCT mmap_action size=64 vlen=5
+u-imports-unused-entry-20261002/guest.log,1846,field,size,64
+u-imports-unused-entry-20261002/guest.log,1846,field,vlen,5
+u-imports-unused-entry-20261002/guest.log,1848,observation,text,(anon) type_id=253 bitfield_size=0 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1848,field,type_id,253
+u-imports-unused-entry-20261002/guest.log,1848,field,bitfield_size,0
+u-imports-unused-entry-20261002/guest.log,1848,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1850,observation,text,type type_id=260 bitfield_size=0 bits_offset=256
+u-imports-unused-entry-20261002/guest.log,1850,field,type_id,260
+u-imports-unused-entry-20261002/guest.log,1850,field,bitfield_size,0
+u-imports-unused-entry-20261002/guest.log,1850,field,bits_offset,256
+u-imports-unused-entry-20261002/guest.log,1852,observation,text,success_hook type_id=261 bitfield_size=0 bits_offset=320
+u-imports-unused-entry-20261002/guest.log,1852,field,type_id,261
+u-imports-unused-entry-20261002/guest.log,1852,field,bitfield_size,0
+u-imports-unused-entry-20261002/guest.log,1852,field,bits_offset,320
+u-imports-unused-entry-20261002/guest.log,1854,observation,text,error_hook type_id=218 bitfield_size=0 bits_offset=384
+u-imports-unused-entry-20261002/guest.log,1854,field,type_id,218
+u-imports-unused-entry-20261002/guest.log,1854,field,bitfield_size,0
+u-imports-unused-entry-20261002/guest.log,1854,field,bits_offset,384
+u-imports-unused-entry-20261002/guest.log,1856,observation,text,hide_from_rmap_until_complete type_id=153 bitfield_size=1 bits_offset=448
+u-imports-unused-entry-20261002/guest.log,1856,field,type_id,153
+u-imports-unused-entry-20261002/guest.log,1856,field,bitfield_size,1
+u-imports-unused-entry-20261002/guest.log,1856,field,bits_offset,448
+u-imports-unused-entry-20261002/guest.log,1858,observation,text,[253] UNION (anon) size=32 vlen=3
+u-imports-unused-entry-20261002/guest.log,1858,field,size,32
+u-imports-unused-entry-20261002/guest.log,1858,field,vlen,3
+u-imports-unused-entry-20261002/guest.log,1860,observation,text,remap type_id=254 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1860,field,type_id,254
+u-imports-unused-entry-20261002/guest.log,1860,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1862,observation,text,simple_ioremap type_id=255 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1862,field,type_id,255
+u-imports-unused-entry-20261002/guest.log,1862,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1864,observation,text,map_kernel type_id=257 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1864,field,type_id,257
+u-imports-unused-entry-20261002/guest.log,1864,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1866,observation,text,[254] STRUCT (anon) size=32 vlen=4
+u-imports-unused-entry-20261002/guest.log,1866,field,size,32
+u-imports-unused-entry-20261002/guest.log,1866,field,vlen,4
+u-imports-unused-entry-20261002/guest.log,1868,observation,text,start type_id=65 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1868,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1868,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1870,observation,text,start_pfn type_id=65 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1870,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1870,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1872,observation,text,size type_id=65 bits_offset=128
+u-imports-unused-entry-20261002/guest.log,1872,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1872,field,bits_offset,128
+u-imports-unused-entry-20261002/guest.log,1874,observation,text,pgprot type_id=178 bits_offset=192
+u-imports-unused-entry-20261002/guest.log,1874,field,type_id,178
+u-imports-unused-entry-20261002/guest.log,1874,field,bits_offset,192
+u-imports-unused-entry-20261002/guest.log,1876,observation,text,[255] STRUCT (anon) size=16 vlen=2
+u-imports-unused-entry-20261002/guest.log,1876,field,size,16
+u-imports-unused-entry-20261002/guest.log,1876,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1878,observation,text,start_phys_addr type_id=256 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1878,field,type_id,256
+u-imports-unused-entry-20261002/guest.log,1878,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1880,observation,text,size type_id=65 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1880,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1880,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1882,observation,text,[256] TYPEDEF phys_addr_t type_id=21
+u-imports-unused-entry-20261002/guest.log,1882,field,type_id,21
+u-imports-unused-entry-20261002/guest.log,1884,observation,text,[257] STRUCT (anon) size=32 vlen=4
+u-imports-unused-entry-20261002/guest.log,1884,field,size,32
+u-imports-unused-entry-20261002/guest.log,1884,field,vlen,4
+u-imports-unused-entry-20261002/guest.log,1886,observation,text,start type_id=65 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1886,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1886,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1888,observation,text,pages type_id=258 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1888,field,type_id,258
+u-imports-unused-entry-20261002/guest.log,1888,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1890,observation,text,nr_pages type_id=65 bits_offset=128
+u-imports-unused-entry-20261002/guest.log,1890,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1890,field,bits_offset,128
+u-imports-unused-entry-20261002/guest.log,1892,observation,text,pgoff type_id=65 bits_offset=192
+u-imports-unused-entry-20261002/guest.log,1892,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1892,field,bits_offset,192
+u-imports-unused-entry-20261002/guest.log,1894,observation,text,[258] PTR (anon) type_id=259
+u-imports-unused-entry-20261002/guest.log,1894,field,type_id,259
+u-imports-unused-entry-20261002/guest.log,1896,observation,text,[259] PTR (anon) type_id=293
+u-imports-unused-entry-20261002/guest.log,1896,field,type_id,293
+u-imports-unused-entry-20261002/guest.log,1898,observation,text,[260] ENUM mmap_action_type size=4 vlen=5
+u-imports-unused-entry-20261002/guest.log,1898,field,size,4
+u-imports-unused-entry-20261002/guest.log,1898,field,vlen,5
+u-imports-unused-entry-20261002/guest.log,1900,observation,text,MMAP_NOTHING val=0
+u-imports-unused-entry-20261002/guest.log,1900,field,val,0
+u-imports-unused-entry-20261002/guest.log,1902,observation,text,MMAP_REMAP_PFN val=1
+u-imports-unused-entry-20261002/guest.log,1902,field,val,1
+u-imports-unused-entry-20261002/guest.log,1904,observation,text,MMAP_IO_REMAP_PFN val=2
+u-imports-unused-entry-20261002/guest.log,1904,field,val,2
+u-imports-unused-entry-20261002/guest.log,1906,observation,text,MMAP_SIMPLE_IO_REMAP val=3
+u-imports-unused-entry-20261002/guest.log,1906,field,val,3
+u-imports-unused-entry-20261002/guest.log,1908,observation,text,MMAP_MAP_KERNEL_PAGES val=4
+u-imports-unused-entry-20261002/guest.log,1908,field,val,4
+u-imports-unused-entry-20261002/guest.log,1910,observation,text,[261] PTR (anon) type_id=262
+u-imports-unused-entry-20261002/guest.log,1910,field,type_id,262
+u-imports-unused-entry-20261002/guest.log,1912,observation,text,[262] FUNC_PROTO (anon) return=44 args=(263 (anon))
+u-imports-unused-entry-20261002/guest.log,1912,field,return,44
+u-imports-unused-entry-20261002/guest.log,1912,field,args,(263
+u-imports-unused-entry-20261002/guest.log,1914,observation,text,[263] PTR (anon) type_id=264
+u-imports-unused-entry-20261002/guest.log,1914,field,type_id,264
+u-imports-unused-entry-20261002/guest.log,1916,observation,text,[264] CONST (anon) type_id=172
+u-imports-unused-entry-20261002/guest.log,1916,field,type_id,172
+u-imports-unused-entry-20261002/guest.log,1918,observation,text,[265] PTR (anon) type_id=266
+u-imports-unused-entry-20261002/guest.log,1918,field,type_id,266
+u-imports-unused-entry-20261002/guest.log,1920,observation,text,[266] CONST (anon) type_id=298
+u-imports-unused-entry-20261002/guest.log,1920,field,type_id,298
+u-imports-unused-entry-20261002/guest.log,1922,observation,text,[267] PTR (anon) type_id=301
+u-imports-unused-entry-20261002/guest.log,1922,field,type_id,301
+u-imports-unused-entry-20261002/guest.log,1924,observation,text,[268] UNION (anon) size=16 vlen=2
+u-imports-unused-entry-20261002/guest.log,1924,field,size,16
+u-imports-unused-entry-20261002/guest.log,1924,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1926,observation,text,f_path type_id=269 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1926,field,type_id,269
+u-imports-unused-entry-20261002/guest.log,1926,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1928,observation,text,__f_path type_id=270 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1928,field,type_id,270
+u-imports-unused-entry-20261002/guest.log,1928,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1930,observation,text,[269] CONST (anon) type_id=270
+u-imports-unused-entry-20261002/guest.log,1930,field,type_id,270
+u-imports-unused-entry-20261002/guest.log,1932,observation,text,[270] STRUCT path size=16 vlen=2
+u-imports-unused-entry-20261002/guest.log,1932,field,size,16
+u-imports-unused-entry-20261002/guest.log,1932,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1934,observation,text,mnt type_id=271 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1934,field,type_id,271
+u-imports-unused-entry-20261002/guest.log,1934,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1936,observation,text,dentry type_id=272 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1936,field,type_id,272
+u-imports-unused-entry-20261002/guest.log,1936,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1938,observation,text,[271] PTR (anon) type_id=297
+u-imports-unused-entry-20261002/guest.log,1938,field,type_id,297
+u-imports-unused-entry-20261002/guest.log,1940,observation,text,[272] PTR (anon) type_id=296
+u-imports-unused-entry-20261002/guest.log,1940,field,type_id,296
+u-imports-unused-entry-20261002/guest.log,1942,observation,text,[273] UNION (anon) size=24 vlen=2
+u-imports-unused-entry-20261002/guest.log,1942,field,size,24
+u-imports-unused-entry-20261002/guest.log,1942,field,vlen,2
+u-imports-unused-entry-20261002/guest.log,1944,observation,text,f_pos_lock type_id=274 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1944,field,type_id,274
+u-imports-unused-entry-20261002/guest.log,1944,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1946,observation,text,f_pipe type_id=21 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1946,field,type_id,21
+u-imports-unused-entry-20261002/guest.log,1946,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1948,observation,text,[274] STRUCT mutex size=24 vlen=4
+u-imports-unused-entry-20261002/guest.log,1948,field,size,24
+u-imports-unused-entry-20261002/guest.log,1948,field,vlen,4
+u-imports-unused-entry-20261002/guest.log,1950,observation,text,owner type_id=57 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1950,field,type_id,57
+u-imports-unused-entry-20261002/guest.log,1950,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1952,observation,text,wait_lock type_id=62 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1952,field,type_id,62
+u-imports-unused-entry-20261002/guest.log,1952,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1954,observation,text,osq type_id=61 bits_offset=96
+u-imports-unused-entry-20261002/guest.log,1954,field,type_id,61
+u-imports-unused-entry-20261002/guest.log,1954,field,bits_offset,96
+u-imports-unused-entry-20261002/guest.log,1956,observation,text,first_waiter type_id=275 bits_offset=128
+u-imports-unused-entry-20261002/guest.log,1956,field,type_id,275
+u-imports-unused-entry-20261002/guest.log,1956,field,bits_offset,128
+u-imports-unused-entry-20261002/guest.log,1958,observation,text,[275] PTR (anon) type_id=276
+u-imports-unused-entry-20261002/guest.log,1958,field,type_id,276
+u-imports-unused-entry-20261002/guest.log,1962,observation,text,[277] PTR (anon) type_id=72
+u-imports-unused-entry-20261002/guest.log,1962,field,type_id,72
+u-imports-unused-entry-20261002/guest.log,1964,observation,text,[278] UNION (anon) size=32 vlen=4
+u-imports-unused-entry-20261002/guest.log,1964,field,size,32
+u-imports-unused-entry-20261002/guest.log,1964,field,vlen,4
+u-imports-unused-entry-20261002/guest.log,1966,observation,text,f_task_work type_id=73 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1966,field,type_id,73
+u-imports-unused-entry-20261002/guest.log,1966,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1968,observation,text,f_llist type_id=279 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1968,field,type_id,279
+u-imports-unused-entry-20261002/guest.log,1968,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1970,observation,text,f_ra type_id=281 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1970,field,type_id,281
+u-imports-unused-entry-20261002/guest.log,1970,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1972,observation,text,f_freeptr type_id=175 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1972,field,type_id,175
+u-imports-unused-entry-20261002/guest.log,1972,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1974,observation,text,[279] STRUCT llist_node size=8 vlen=1
+u-imports-unused-entry-20261002/guest.log,1974,field,size,8
+u-imports-unused-entry-20261002/guest.log,1974,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,1976,observation,text,next type_id=280 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1976,field,type_id,280
+u-imports-unused-entry-20261002/guest.log,1976,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1978,observation,text,[280] PTR (anon) type_id=279
+u-imports-unused-entry-20261002/guest.log,1978,field,type_id,279
+u-imports-unused-entry-20261002/guest.log,1980,observation,text,[281] STRUCT file_ra_state size=32 vlen=7
+u-imports-unused-entry-20261002/guest.log,1980,field,size,32
+u-imports-unused-entry-20261002/guest.log,1980,field,vlen,7
+u-imports-unused-entry-20261002/guest.log,1982,observation,text,start type_id=65 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,1982,field,type_id,65
+u-imports-unused-entry-20261002/guest.log,1982,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,1984,observation,text,size type_id=5 bits_offset=64
+u-imports-unused-entry-20261002/guest.log,1984,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,1984,field,bits_offset,64
+u-imports-unused-entry-20261002/guest.log,1986,observation,text,async_size type_id=5 bits_offset=96
+u-imports-unused-entry-20261002/guest.log,1986,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,1986,field,bits_offset,96
+u-imports-unused-entry-20261002/guest.log,1988,observation,text,ra_pages type_id=5 bits_offset=128
+u-imports-unused-entry-20261002/guest.log,1988,field,type_id,5
+u-imports-unused-entry-20261002/guest.log,1988,field,bits_offset,128
+u-imports-unused-entry-20261002/guest.log,1990,observation,text,order type_id=4 bits_offset=160
+u-imports-unused-entry-20261002/guest.log,1990,field,type_id,4
+u-imports-unused-entry-20261002/guest.log,1990,field,bits_offset,160
+u-imports-unused-entry-20261002/guest.log,1992,observation,text,mmap_miss type_id=4 bits_offset=176
+u-imports-unused-entry-20261002/guest.log,1992,field,type_id,4
+u-imports-unused-entry-20261002/guest.log,1992,field,bits_offset,176
+u-imports-unused-entry-20261002/guest.log,1994,observation,text,prev_pos type_id=30 bits_offset=192
+u-imports-unused-entry-20261002/guest.log,1994,field,type_id,30
+u-imports-unused-entry-20261002/guest.log,1994,field,bits_offset,192
+u-imports-unused-entry-20261002/guest.log,1996,observation,text,[282] TYPEDEF file_ref_t type_id=283
+u-imports-unused-entry-20261002/guest.log,1996,field,type_id,283
+u-imports-unused-entry-20261002/guest.log,1998,observation,text,[283] STRUCT (anon) size=8 vlen=1
+u-imports-unused-entry-20261002/guest.log,1998,field,size,8
+u-imports-unused-entry-20261002/guest.log,1998,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,2000,observation,text,refcnt type_id=58 bits_offset=0
+u-imports-unused-entry-20261002/guest.log,2000,field,type_id,58
+u-imports-unused-entry-20261002/guest.log,2000,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,2002,observation,text,"[284] FUNC_PROTO (anon) return=44 args=(1 inode, 106 filp)"
+u-imports-unused-entry-20261002/guest.log,2002,field,return,44
+u-imports-unused-entry-20261002/guest.log,2002,field,args,(1
+u-imports-unused-entry-20261002/guest.log,2004,observation,text,[285] FUNC bad_file_open type_id=284
+u-imports-unused-entry-20261002/guest.log,2004,field,type_id,284
+u-imports-unused-entry-20261002/guest.log,2006,observation,text,[286] FUNC_PROTO (anon) return=44 args=(20 (anon))
+u-imports-unused-entry-20261002/guest.log,2006,field,return,44
+u-imports-unused-entry-20261002/guest.log,2006,field,args,(20
+u-imports-unused-entry-20261002/guest.log,2008,observation,text,[287] FUNC ops_provider type_id=286
+u-imports-unused-entry-20261002/guest.log,2008,field,type_id,286
+u-imports-unused-entry-20261002/guest.log,2010,observation,text,[288] INT char size=1 bits_offset=0 nr_bits=8 encoding=SIGNED
+u-imports-unused-entry-20261002/guest.log,2010,field,size,1
+u-imports-unused-entry-20261002/guest.log,2010,field,bits_offset,0
+u-imports-unused-entry-20261002/guest.log,2010,field,nr_bits,8
+u-imports-unused-entry-20261002/guest.log,2010,field,encoding,SIGNED
+u-imports-unused-entry-20261002/guest.log,2012,observation,text,[289] ARRAY (anon) type_id=288 index_type_id=187 nr_elems=4
+u-imports-unused-entry-20261002/guest.log,2012,field,type_id,288
+u-imports-unused-entry-20261002/guest.log,2012,field,index_type_id,187
+u-imports-unused-entry-20261002/guest.log,2012,field,nr_elems,4
+u-imports-unused-entry-20261002/guest.log,2014,observation,text,[290] VAR LICENSE type_id=289 linkage=1
+u-imports-unused-entry-20261002/guest.log,2014,field,type_id,289
+u-imports-unused-entry-20261002/guest.log,2014,field,linkage,1
+u-imports-unused-entry-20261002/guest.log,2016,observation,text,[291] DATASEC license size=4 vlen=1
+u-imports-unused-entry-20261002/guest.log,2016,field,size,4
+u-imports-unused-entry-20261002/guest.log,2016,field,vlen,1
+u-imports-unused-entry-20261002/guest.log,2018,observation,text,type_id=290 offset=0 size=4
+u-imports-unused-entry-20261002/guest.log,2018,field,type_id,290
+u-imports-unused-entry-20261002/guest.log,2018,field,offset,0
+u-imports-unused-entry-20261002/guest.log,2018,field,size,4
+u-imports-unused-entry-20261002/guest.log,2040,observation,text,[287] FUNC ops_provider type_id=286 Invalid arg#1
+u-imports-unused-entry-20261002/guest.log,2040,field,type_id,286
+u-imports-unused-entry-20261002/guest.log,2046,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+u-imports-unused-entry-20261002/guest.log,2058,observation,text,topo_order[0] =
+u-imports-unused-entry-20261002/guest.log,2060,observation,text,topo_order[1] =
+u-imports-unused-entry-20261002/guest.log,2066,observation,text,0: (7b) *(u64 *)(r10 -8) = r1
+u-imports-unused-entry-20261002/guest.log,2068,observation,text,1: (b7) r1 = 0
+u-imports-unused-entry-20261002/guest.log,2070,observation,text,2: (b7) r2 = 0
+u-imports-unused-entry-20261002/guest.log,2080,observation,text,5: (b4) w0 = -5
+u-imports-unused-entry-20261002/guest.log,2086,observation,text,0: (7b) *(u64 *)(r10 -8) = r1        ; def: fp0-8
+u-imports-unused-entry-20261002/guest.log,2088,observation,text,1: (b7) r1 = 0
+u-imports-unused-entry-20261002/guest.log,2090,observation,text,2: (b7) r2 = 0
+u-imports-unused-entry-20261002/guest.log,2098,observation,text,5: (b4) w0 = -5
+u-imports-unused-entry-20261002/guest.log,2104,observation,text,0: .1.345.... (7b) *(u64 *)(r10 -8) =[    2.651177] f-load (87) used greatest stack depth: 13200 bytes left
+u-imports-unused-entry-20261002/guest.log,2108,observation,text,1: ...345.... (b7) r1 = 0
+u-imports-unused-entry-20261002/guest.log,2110,observation,text,2: .1.345.... (b7) r2 = 0
+u-imports-unused-entry-20261002/guest.log,2116,observation,text,5: .......... (b4) w0 = -5
+u-imports-unused-entry-20261002/guest.log,2120,observation,text,0: R1=ctx() R10=fp0
+u-imports-unused-entry-20261002/guest.log,2120,field,R1,ctx()
+u-imports-unused-entry-20261002/guest.log,2120,field,R10,fp0
+u-imports-unused-entry-20261002/guest.log,2122,observation,text,0: (7b) *(u64 *)(r10 -8) = r1         ; R1=ctx() R10=fp0 fp-8=ctx()
+u-imports-unused-entry-20261002/guest.log,2122,field,R1,ctx()
+u-imports-unused-entry-20261002/guest.log,2122,field,R10,fp0
+u-imports-unused-entry-20261002/guest.log,2122,field,fp-8,ctx()
+u-imports-unused-entry-20261002/guest.log,2124,observation,text,1: (b7) r1 = 0                        ; R1=0
+u-imports-unused-entry-20261002/guest.log,2124,field,R1,0
+u-imports-unused-entry-20261002/guest.log,2126,observation,text,2: (b7) r2 = 0                        ; R2=0
+u-imports-unused-entry-20261002/guest.log,2126,field,R2,0
+u-imports-unused-entry-20261002/guest.log,2132,observation,text,R10=fp0
+u-imports-unused-entry-20261002/guest.log,2132,field,R10,fp0
+u-imports-unused-entry-20261002/guest.log,2136,observation,text,frame1: R1=0 R2=0 R10=fp0
+u-imports-unused-entry-20261002/guest.log,2136,field,R1,0
+u-imports-unused-entry-20261002/guest.log,2136,field,R2,0
+u-imports-unused-entry-20261002/guest.log,2136,field,R10,fp0
+u-imports-unused-entry-20261002/guest.log,2138,observation,text,5: frame1: R10=fp0
+u-imports-unused-entry-20261002/guest.log,2138,field,R10,fp0
+u-imports-unused-entry-20261002/guest.log,2140,observation,text,5: (b4) w0 = -5                       ; frame1: R0=0xfffffffb
+u-imports-unused-entry-20261002/guest.log,2140,field,R0,0xfffffffb
+u-imports-unused-entry-20261002/guest.log,2146,observation,text,frame1: R0=0xfffffffb R10=fp0
+u-imports-unused-entry-20261002/guest.log,2146,field,R0,0xfffffffb
+u-imports-unused-entry-20261002/guest.log,2146,field,R10,fp0
+u-imports-unused-entry-20261002/guest.log,2150,observation,text,R0=0xfffffffb R10=fp0
+u-imports-unused-entry-20261002/guest.log,2150,field,R0,0xfffffffb
+u-imports-unused-entry-20261002/guest.log,2150,field,R10,fp0
+u-imports-unused-entry-20261002/guest.log,2154,observation,text,from 6 to 4: R0=0xfffffffb R10=fp0
+u-imports-unused-entry-20261002/guest.log,2154,field,R0,0xfffffffb
+u-imports-unused-entry-20261002/guest.log,2154,field,R10,fp0
+u-imports-unused-entry-20261002/guest.log,2158,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-imports-unused-entry-20261002/guest.log,2164,observation,text,PROGRAM ops_provider PASS fd=3
+u-imports-unused-entry-20261002/guest.log,2164,field,fd,3
+u-imports-unused-entry-20261002/guest.log,2166,observation,text,LOAD_RESULT 0

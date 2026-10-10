@@ -1,0 +1,76 @@
+member,line_in_preview,record,key,value
+u-imports-loader-c-ramfs-kvm-20261002/qemu-exit-code.txt,1,observation,text,1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00193-g72237ebe70b9-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #65 SMP PREEMPT_DYNAMIC Thu Oct  1 23:04:35 UTC 2026"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,16,field,console,ttyS0
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,16,field,init,/init
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,16,field,panic,-1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,74,observation,text,[    0.002378] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,210,observation,text,[    0.028944] Kernel command line: console=ttyS0 init=/init panic=-1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,210,field,console,ttyS0
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,210,field,init,/init
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,210,field,panic,-1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,214,observation,text,[    0.028980] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,228,observation,text,"[    0.034349] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,228,field,HWalign,"64,"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,228,field,Order,"0-3,"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,228,field,MinObjects,"0,"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,228,field,CPUs,"4,"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,228,field,Nodes,1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,236,observation,text,[    0.035376] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,236,field,NR_CPUS,64
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,236,field,nr_cpu_ids,4.
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,244,observation,text,"[    0.035379] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,244,field,rcu_fanout_leaf,"16,"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,244,field,nr_cpu_ids,4
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,246,observation,text,[    0.035396] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,246,field,rcu_task_cb_adjust,1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,246,field,rcu_task_cpu_ids,4.
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,274,observation,text,[    0.493139] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,274,field,vector,0x30
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,274,field,apic1,0
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,274,field,pin1,2
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,274,field,apic2,-1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,274,field,pin2,-1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,278,observation,text,[    0.501922] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,278,field,lpj,2200000)
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,378,observation,text,[    0.586235] audit: type=2000 audit(1790910336.098:1): state=initialized audit_enabled=0 res=1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,378,field,type,2000
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,378,field,state,initialized
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,378,field,audit_enabled,0
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,378,field,res,1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,416,observation,text,"[    0.613975] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,416,field,pci,"nocrs"""
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,530,observation,text,[    0.692947] NetLabel:  domain hash size = 128
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,532,observation,text,[    0.693931] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,546,observation,text,"[    0.956917] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,616,observation,text,[    1.100787] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,616,field,timestamp_bits,56
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,616,field,max_order,19
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,616,field,bucket_order,0
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,646,observation,text,"[    1.153583] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,732,observation,text,"[    1.303719]   ""trace_clock=local"""
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,732,field,trace_clock,"local"""
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,790,observation,text,"libbpf: elf: section(2) .text, size 432, link 0, flags 6, type=1"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,790,field,type,1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,796,observation,text,"libbpf: elf: section(3) .rel.text, size 112, link 27, flags 40, type=9"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,796,field,type,9
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,798,observation,text,"libbpf: elf: section(4) .static_call.text, size 16, link 0, flags 6, type=1"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,798,field,type,1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,804,observation,text,"libbpf: elf: section(5) .rel.static_call.text, size 32, link 27, flags 40, type=9"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,804,field,type,9
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,806,observation,text,"libbpf: elf: section(6) .discard.annotate_insn, size 16, link 0, flags 10, type=1"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,806,field,type,1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,810,observation,text,"libbpf: elf: section(7) .rel.discard.annotate_insn, size 32, link 27, flags 40, type=9"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,810,field,type,9
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,814,observation,text,"libbpf: elf: section(8) .maps, size 24, link 0, flags 3, type=1"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,814,field,type,1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,816,observation,text,"libbpf: elf: section(18) .BTF, size 5119, link 0, flags 0, type=1"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,816,field,type,1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,818,observation,text,"libbpf: elf: section(20) .BTF.ext, size 248, link 0, flags 0, type=1"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,818,field,type,1
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,820,observation,text,"libbpf: elf: section(27) .symtab, size 648, link 1, flags 0, type=2"
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,820,field,type,2
+u-imports-loader-c-ramfs-kvm-20261002/guest.log,826,observation,text,OPEN_FAIL -2
