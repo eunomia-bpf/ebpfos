@@ -889,15 +889,33 @@ struct Analysis {
   }
   bool embeddedRecord(unsigned parent,unsigned child,int64_t offset,std::set<unsigned> seen={}) {
     parent=btf.strip(parent);child=btf.strip(child);auto *record=btf.type(parent);
-    if(offset<0 || !record || (!btf_is_struct(record) && !btf_is_union(record)) ||
+    if(offset<0 || !record || (!btf_is_struct(record) && !btf_is_union(record) && !btf_is_array(record)) ||
        !seen.insert(parent).second)return false;
+    if(btf_is_array(record)) {
+      auto *array=btf_array(record);unsigned element=btf.strip(array->type);
+      auto *type=btf.type(element);auto size=btf__resolve_size(btf.data,element);
+      if(!type || size<=0 || (!btf_is_struct(type) && !btf_is_union(type) && !btf_is_array(type)) ||
+         (array->nelems ? uint64_t(offset/size)>=array->nelems : offset!=0))return false;
+      int64_t within=offset%size;
+      if(!within && element==child)return true;
+      return embeddedRecord(element,child,within,seen);
+    }
     for(unsigned i=0;i<btf_vlen(record);++i) {
       if(btf_member_bitfield_size(record,i) || btf_member_bit_offset(record,i)%8)continue;
       unsigned member=btf.strip(btf_members(record)[i].type);auto *type=btf.type(member);
       int64_t start=btf_member_bit_offset(record,i)/8;
-      if(!type || (!btf_is_struct(type) && !btf_is_union(type)) || offset<start)continue;
+      if(!type || (!btf_is_struct(type) && !btf_is_union(type) && !btf_is_array(type)) || offset<start)continue;
       int64_t delta=offset-start;
       if(!delta && member==child)return true;
+      if(btf_is_array(type)) {
+        // A flexible tail's first element can identify its declared
+        // container, but supplies no array capacity or allocation bounds.
+        // Non-tail zero-length arrays do not establish that relationship.
+        if(!btf_array(type)->nelems &&
+           (!btf_is_struct(record) || i+1!=btf_vlen(record) || start!=record->size))continue;
+        if(embeddedRecord(member,child,delta,seen))return true;
+        continue;
+      }
       if(delta<int64_t(type->size) && embeddedRecord(member,child,delta,seen))return true;
     }
     return false;

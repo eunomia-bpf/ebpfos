@@ -14,6 +14,44 @@ int main(int argc,char **argv) {
   if(!add || !other || !unrelated)return 2;
   unsigned expected=source.objectType(add);
   if(!expected || expected!=source.objectType(other) || expected==source.objectType(unrelated))return 1;
+  // Array elements are actual embedded records. A flexible tail describes
+  // its first element's container relationship, never its runtime capacity.
+  {
+    int word=btf__add_int(source.btf.data,"array_embedding_word",8,0);
+    int fixed=btf__add_array(source.btf.data,word,expected,3);
+    int flexible=btf__add_array(source.btf.data,word,expected,0);
+    int fixedParent=btf__add_struct(source.btf.data,"fixed_embedding_parent",40);
+    if(word<0 || fixed<0 || flexible<0 || fixedParent<0 ||
+       btf__add_field(source.btf.data,"prefix",word,0,0)<0 ||
+       btf__add_field(source.btf.data,"padding",word,64,0)<0 ||
+       btf__add_field(source.btf.data,"elements",fixed,128,0)<0)return 2;
+    int flexibleParent=btf__add_struct(source.btf.data,"flexible_embedding_parent",16);
+    if(flexibleParent<0 || btf__add_field(source.btf.data,"prefix",word,0,0)<0 ||
+       btf__add_field(source.btf.data,"padding",word,64,0)<0 ||
+       btf__add_field(source.btf.data,"elements",flexible,128,0)<0)return 2;
+    int interior=btf__add_struct(source.btf.data,"interior_zero_array",24);
+    if(interior<0 || btf__add_field(source.btf.data,"prefix",word,0,0)<0 ||
+       btf__add_field(source.btf.data,"elements",flexible,64,0)<0 ||
+       btf__add_field(source.btf.data,"suffix",word,128,0)<0)return 2;
+    int unionParent=btf__add_union(source.btf.data,"zero_array_union",8);
+    if(unionParent<0 || btf__add_field(source.btf.data,"elements",flexible,0,0)<0 ||
+       btf__add_field(source.btf.data,"other",word,0,0)<0)return 2;
+    if(!source.embeddedRecord(fixedParent,expected,16) ||
+       !source.embeddedRecord(fixedParent,expected,32) ||
+       !source.embeddedRecord(flexibleParent,expected,16) ||
+       source.embeddedRecord(fixedParent,expected,15) ||
+       source.embeddedRecord(fixedParent,expected,17) ||
+       source.embeddedRecord(fixedParent,expected,40) ||
+       source.embeddedRecord(fixedParent,expected,-1) ||
+       source.embeddedRecord(flexibleParent,expected,24) ||
+       source.embeddedRecord(flexibleParent,source.objectType(unrelated),16) ||
+       source.embeddedRecord(interior,expected,8) ||
+       source.embeddedRecord(unionParent,expected,0) ||
+       source.atOffset(flexibleParent,16)) {
+      errs()<<"native array embedding supplied an unrelated element or flexible capacity\n";return 1;
+    }
+    errs()<<"Native fixed-array elements and first flexible-tail element identify containers; bounds and nominal identity remain separate: pass\n";
+  }
   auto *function=Function::Create(FunctionType::get(Type::getVoidTy(context),{Type::getInt1Ty(context)},false),
     GlobalValue::InternalLinkage,"object_type_controls",*module);
   auto *entry=BasicBlock::Create(context,"entry",function);

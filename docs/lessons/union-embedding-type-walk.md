@@ -8,6 +8,19 @@ The [complete 2026-10-06 report](../history/toolchain-before-end-state/v-native-
 
 The changed object next rejected `bad_page` call permission. Paired four-vCPU KVM stayed 790 built/22 accepted, with zero fresh target admissions. Composition exercised 21 unchanged providers in 4,164 calls; the prior run's 20 reflected one previously admitted provider being uncalled, not a union-rule gain. Host checks included direct/nested embeddings, negative cases and 2,000 native differential pairs. Raw: `results/v-union-containers-6531-20261006.tar.gz`.
 
+On 2026-10-10 SC found this type walk also skipping record-array members.
+The tracepoint registration writer recovers a `tp_probes` header from its
+first flexible-array element, then stores `rcu_free_old_probes` in its RCU
+callback. Following the native element relationship recovers two
+`callback_head.func` producers with compatible BTF prototypes; eight other
+stores remain unchanged. Fixed elements must fit their declared count;
+flexible tails supply the first-element relationship only, without capacity
+or allocation authority. Negative compiler controls cover wrong identities,
+offsets and unsupported zero-length arrays. APIC and clock remain open;
+no immediate admission gain or KVM differential is claimed.
+Raw: `results/sc-hub-source-20261010.tar.gz` (`delta.json`, paired store rows,
+`controls-stderr.log`, `summary.json`, frozen sources).
+
 ## Root cause
 
 The consumer represented enclosing storage relationships as a struct-only graph. The real Linux layout used both record kinds.

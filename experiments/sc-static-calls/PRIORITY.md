@@ -50,7 +50,15 @@ Active WK 001808 ranks APIC at **8,737 compiled roots**; full admission and
 closure verdicts are pending. These counts use a different compiled cohort
 from completed WK 212020.
 
-Two local pointer-slot stores lose global callback effects: merged addresses have bounded, noncapturing readers. Other **65 hub/update rows**/**804 core rows** unchanged. Unknown updates/writes keep leading bindings open; no predicted gain. Controls: foreign domains, writes/capture, overruns, callback views, advancing cycles; WK acceptance pending. `results/sc-key-escape-20261010.tar.gz`: key/store deltas, summary, logs, `uses.json`. APIC's external key still has unknown writers; IR uses do not prove exclusivity. No KVM differential/admission credit.
+Two RCU callback stores in the tracepoint registration writer now resolve to
+`struct callback_head.func`, with compatible target prototypes; eight other
+stores are unchanged. The type walk follows the first flexible-tail record
+without inferring capacity. Raw: `results/sc-hub-source-20261010.tar.gz`
+(`delta.json`, `summary.json`, controls). Both leading bindings remain open;
+no predicted immediate gain, WK acceptance and KVM differential pending.
+Earlier local-address repair: `results/sc-key-escape-20261010.tar.gz` (two of
+67 hub rows changed; 804 core rows unchanged). APIC's external key's visible
+users do not prove exclusivity.
 
 Raw ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
 Target replay: `results/sc-hub-verdicts-20261010.tar.gz`
