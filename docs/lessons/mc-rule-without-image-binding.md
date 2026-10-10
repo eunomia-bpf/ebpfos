@@ -70,6 +70,7 @@ when the original body's independent check never starts.
 ## Related lessons
 
 [Descriptor identity drift](descriptor-id-drift.md),
+[immediate ports and unused DX inputs](immediate-port-unused-register-input.md),
 [assembly backend residue](assembly-backend-residue.md),
 [typed-memory model](typed-memory-model.md),
 [source alignment versus verifier storage](source-alignment-versus-verifier-storage.md),

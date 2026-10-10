@@ -8,7 +8,7 @@ On October 4 at 22:57 UTC, 41cde869 removed the declaration-only ftrace_stub fro
 
 ## Root cause
 
-On 2026-10-10 the source-use audit hit the opposite diagnostic restriction:
+On 2026-10-10 [cc7bba40](https://github.com/eunomia-bpf/ebpfos/commit/cc7bba40c58ae9d1ffea230b7f10e6657d2f4e04) the source-use audit hit the opposite diagnostic restriction:
 it refused to trace `ftrace_stub` because canonical IR contains a declaration,
 although WK's assembly phase supplies its compiled body. The repaired C++
 audit observes symbol uses without claiming a provider. Twelve preceding rows
@@ -16,6 +16,7 @@ stay identical; it completes 34 selected roots, of which 30 directly reference
 globals with the callback initializer. [Scoped analysis and CSV](../../experiments/sc-static-calls/CODE-ADDRESS-IMPORTS.md)
 cite `results/sc-code-address-imports-20261010.tar.gz`. This is a host diagnostic
 repair, with no new stock admission, closed target set or execution claim.
+The selected blocked-root sets have 14/11/9 members, while the root-only audit finds initializer uses in 11/11/8. The remaining four require callee inspection; absence from the root-only result is not absence from their complete closures. [Source-use analysis](../../experiments/sc-static-calls/CODE-ADDRESS-IMPORTS.md).
 
 The generator added every assigned table's callback symbols to member_set without using the PPLAN signature record's import/definition kind. The source repair collects all kinds per symbol and excludes a symbol only when its set is exactly import. Inference: symbol presence in a slot was treated as presence of its body. A declaration in one unit must also not erase a genuine definition in another. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/STATUS.md), [source repair and cross-unit controls](https://github.com/eunomia-bpf/ebpfos/commit/41cde869), [whole README contract](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/README.md).
 
@@ -30,3 +31,7 @@ Historical discovery separates external callback slots from actual local members
 ## Notice it early
 
 Use the same slot with a declaration alone, then with a definition in one unit and an import declaration in another. Check members, exports, external slots and imports together. A compatible prototype or unchanged top-line census cannot replace inspection of the actual provider body. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/STATUS.md), [source repair and cross-unit controls](https://github.com/eunomia-bpf/ebpfos/commit/41cde869), [whole README contract](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/README.md).
+
+## Related lessons
+
+[Private membership versus exports](component-export-ownership.md), [unavailable callee effects](unavailable-callee-effects-keep-bindings-open.md), [native caller address escapes](native-caller-address-escapes.md), [source census authority](source-census-authority.md).

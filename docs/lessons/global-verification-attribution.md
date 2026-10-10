@@ -44,6 +44,8 @@ are neither original-only compiler failure counts nor new whole-image gains.
 
 The verifier’s global checks are prototype-based and independent, but loading still supplies a complete object. Inference: whole-load status was conflated with the individual function’s check.
 
+The next completed October 10 [065157 analysis and CSV](../history/wk-runs/wk-20261010T065157Z.md) report 13,875 compiled / 2,846 own-body admitted / 2,639 closure-complete out of 20,965 originals: net +0/+6/+0 versus `035509`. Its 13,397 reused stock loads and 631 new stock loads sum to 14,028, not 14,028 new executions. Test entries remain unexecuted, missing bodies/bindings unmeasured, and six more admitted roots do not imply six more complete executable closures. Raw: `results/wk-20261010T065157Z/`; the neighboring CSV retains scope and cache counts. This updates the measured boundary without attributing the six admissions to the separate immediate-port probe.
+
 The completed October 10 [035509 delta](../history/wk-runs/wk-20261010T035509Z-delta.md), raw `results/wk-20261010T035509Z/`, has three lost own-body admissions. `btf_resolve_size` and `calculate_node_totalpages` now stop at load-entry instruction/jump budgets before their bodies are checked; only `inat_get_avx_attribute` has a named root rejection (map value size 1024, offset 8160, access size 8). The independent saved-table join and stock-log audit preserve this distinction. A decline in the admitted count alone does not establish a rejection of each formerly admitted root.
 
 ## Options and trade-offs
