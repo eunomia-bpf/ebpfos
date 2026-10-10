@@ -15,6 +15,8 @@ On 2026-09-21 [57c2acfd](https://github.com/eunomia-bpf/ebpfos/commit/57c2acfd) 
 
 The 2026-10-05 [7ecf86da M3 wrapper record](https://github.com/eunomia-bpf/ebpfos/blob/7ecf86da/experiments/m3-components/UNIFIED-BTF.md) repaired one-element scalar-array wrappers and callback prototypes hidden by typedefs/qualifiers. Full size/offset and the real configured LLVM prototype still had to agree; empty, multi-element, misplaced and bare arrays stayed rejected. Four newly resolved signatures moved 1,012→1,016, but only `do_splice_direct_actor` emitted an object; three stopped later at return ABI, instrumentation or missing indirect-target address. Raw: `results/m3-unified-btf-20261005/`. These are host emission diagnostics, not KVM admissions. The separate [bitfield-span lesson](btf-bitfield-spans-versus-storage-width.md) records the next aggregate parse defect. Preserve source layout while describing the actual physical call, rather than declaring every same-size wrapper compatible.
 
+On October 1 [the E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md) specifies that the clean pipe's standalone 4-KiB test context did not match the kernel's canonical 304-byte component-call frame. The adapter used the frame's existing 128-byte input/output regions: an eight-byte request plus at most 120 write bytes, up to 128 read bytes, status zero or negative errno, and program return zero. Larger user operations needed repeated VFS calls. Its frozen-state load at `results/e3-provider-20261001T085302Z/` supplied no package publication or live-object invocation. Kernel frame fix cedc5b87c, parent c2b5237 and `results/e3-repair-20261001/canonical-build.log` are identified in the [whole status](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md).
+
 ## Root cause
 
 BPF calls pass at most five register arguments on the studied backend; Linux’s native calling convention can use more and return aggregates. Inference: representing the IR prototype as if native ABI support transferred directly to BPF created the mismatch.
@@ -23,6 +25,8 @@ BPF calls pass at most five register arguments on the studied backend; Linux’s
 
 Inlining avoids some ABI boundaries but enlarges bodies and couples verification. Generic typed packets or output storage can preserve argument/result values, with extra loads and lifetime obligations. Native slot helpers are convenient but excluded. Compiler lowering must preserve widths, pointers, layout and ordering, then demonstrate stock acceptance and differential behavior; this costs effort but fits P2/P4/P6.
 
+A typed bounded adapter was small enough for that historical entry contract but introduced chunking and distinct program-return/status channels. Passing the standalone structure unchanged would violate the real entry extent; silently dropping bytes or errno changes Linux behavior. Today generic C++ call lowering must preserve the original caller/callee data flow rather than revive a native VFS adapter. Extra packet copies and repeated calls may cost time, but no speed or general pipe-equivalence result was measured by this load. [E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md).
+
 ## Decision and rule location
 
 [Design Compilation](../design.md) requires generic C++ rules; Not part of the design excludes native argument/result bridges. Pointer-return globals have a separate stock restriction.
@@ -30,6 +34,8 @@ Inlining avoids some ABI boundaries but enlarges bodies and couples verification
 ## Notice it early
 
 Inventory argument count and aggregate/pointer returns before codegen. Test signedness, packed layouts and actual caller/callee data flow.
+
+Compare the physical entry frame, input/output extents and status convention at both ends before loading. Include short transfers and negative errors; a matching method ID does not check any of these. [E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md).
 
 ## Related lessons
 
