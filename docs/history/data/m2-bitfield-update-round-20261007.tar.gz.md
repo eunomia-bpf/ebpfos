@@ -11,6 +11,8 @@ Recorded invocation/tool observation (`m2-bitfield-update-round-20261007/alps-so
 
 kset	96
 
+The original review counts ALPS only in its checked private byte-alias caller. The kset constructor remains an accounting limitation: its source root was inlined rather than a named verified global body. The earlier composed control rejected stock loading before BPF execution; its native outputs do not establish paired success.
+
 ## Observations
 
 | Raw member | Recorded field | Value |
@@ -26,9 +28,12 @@ kset	96
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Inspection streamed 117 regular members; 95 selected text observations. Images, IR/BTF and objects were not copied. Logs up to 2 MB were inspected; larger text remains unreviewed. Line coordinates refer to the inspected text after ANSI removal and CR-to-newline normalization, not raw byte positions.
+Images, IR/BTF and objects were not copied. Original observations retain normalized source coordinates; new extracts use streamed source lines or JSON pointers.
+
+## Saved-data review
+
+Adjacent [structured CSV pages](INDEX.md) retain complete JSON parses as scalar fields, small lists and larger collection aggregates; named-table distributions; and selected diagnostic statements from full text streams. Paging removes the former cumulative cap. Graph/witness lists remain summarized and table sums may overlap; they do not establish distinct coverage or new admission. Repeated statements retain occurrence counts and first/last source coordinates. Original non-limitation observations remain in the key extract.
 
 ## Retention
 
-Raw retained: 8 extraction limitations. m2-bitfield-update-round-20261007/closures.json: 69150052 m2-bitfield-update-round-20261007/composed-control/native-kvm.log: 3626150 m2-bitfield-update-round-20261007/joined-idioms.json: 11739358 Full limitation fields are in the CSV.
-
+All original extraction limitations are resolved. Raw can be retired after this analysis and every adjacent extract page are pushed. Historical paths identify the original run; no rerun is claimed.
