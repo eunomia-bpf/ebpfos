@@ -8,7 +8,7 @@ On 2026-10-05 commit 6479978a retained a preliminary final-image KVM run that fa
 
 ## Root cause
 
-The established diagnostic defect is missing constituent observations for a combined assertion. The report explicitly leaves the failed condition unknown; scheduling delay, premature release and a production lifecycle defect are possible explanations, not diagnoses. The independently demonstrated October 6 [hold-window bug](lifecycle-probe-hold-window.md) must not be retroactively assigned to this failure. [Whole contemporaneous report](https://github.com/eunomia-bpf/ebpfos/blob/6479978a/experiments/s-composed-perf/README.md#declared-typed-pointer-return-channel-2026-10-05), [commit and fixture diff](https://github.com/eunomia-bpf/ebpfos/commit/6479978a).
+The fixture combined three conditions: no held-call error, a result equal to s_slot_mix(seed), and drain_ns greater than 150,000,000. The established diagnostic defect is missing constituent observations for that assertion. The report explicitly leaves the failed condition unknown; a passing retry does not recover it. The independently demonstrated October 6 [hold-window bug](lifecycle-probe-hold-window.md) must not be retroactively assigned to this failure. [Whole contemporaneous report](https://github.com/eunomia-bpf/ebpfos/blob/6479978a/experiments/s-composed-perf/README.md#declared-typed-pointer-return-channel-2026-10-05), [commit and fixture diff](https://github.com/eunomia-bpf/ebpfos/commit/6479978a).
 
 ## Options and trade-offs
 
