@@ -6,6 +6,8 @@ Grouping each failure by both its cause and the entire idiom set makes one commo
 
 [45aaf968](https://github.com/eunomia-bpf/ebpfos/commit/45aaf968) fixes cause-first ranking; the starting lessons records roughly 4,800 unlifted-inline-assembly functions obscured by crossed sets. The [WK archive](../history/2026-10-10-wk-whole-kernel-rounds.md) preserves normalized causes, raw diagnostic breakdowns and candidate idioms separately. [Idiom census history](../history/m2-busybox-native-route-measurements.md) documents candidate/first-failure disagreements.
 
+A 2026-10-10 bounded WK checkpoint loaded three newly compiled roots, then its diagnostic publisher raised `KeyError: idiom_candidates`: raw compilation rows had not received the normal report enrichment. [Original failure log](../../results/wk-newly-compiled-stock-20261010/checkpoint.log.gz). Recovery reparsed the retained stock triplets and added actual candidate labels and the complete source graph before clustering. It repeated no KVM loads and independently matched the two reusable verdicts to the parent object keys; the saturated-log verdict stayed uncached. [Recovered rows/audit](../../results/wk-newly-compiled-stock-20261010/summary.json.gz). This report failure did not change the measured loads or turn missing own-body checks into rejections.
+
 ## Root cause
 
 Inference: a source pattern annotation was used as part of the causal key although the actual first failure already identified a common compiler barrier.
