@@ -369,7 +369,7 @@ def previous_reports(results, before, inputs=None):
             if inputs is None or reports[name].get('comparison_inputs') == inputs]
 
 
-def gradient_delta(rows, previous):
+def gradient_delta(rows, previous, names=None):
     """Count gains and losses by source name without retaining old closure lists."""
     metrics = ('compiled', 'admitted', 'closure_complete')
     before = {key:set() for key in metrics}
@@ -377,6 +377,7 @@ def gradient_delta(rows, previous):
 
     def collect(stream, sets):
         for row in stream:
+            if names is not None and row['function'] not in names: continue
             for key in metrics:
                 if row[key]: sets[key].add(row['function'])
 

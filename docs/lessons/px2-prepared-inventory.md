@@ -17,6 +17,8 @@ to the wrong source function. This check catches an observed measurement bug.
 
 ## Root cause
 
+WK caught the same trap in an unpublished ready-object checkpoint: an `id < 20965` filter selected 9,963 originals and 11 assembly auxiliaries, and 9,418 selected IDs named a different function in the previous prepared inventory. Existing early WK checkpoints and full-report comparisons already joined by source name; those results were unaffected. The ready checkpoint retains its initial request and [scope audit](../../results/wk-ready-stock-20261010/cohort-scope-control.json.gz), separates auxiliaries by canonical original names, and compares the same original-name cohort. `gradient_delta` now accepts a source-name scope; a regression swaps root/auxiliary IDs and excludes an unrelated prior admission. All 73 WK tests pass. The stock loads remain tied to their actual objects and reusable keys; their verdicts and whole-image timing are pending at this repair.
+
 The numeric inventory described an older prepared module, so extraction selected another body.
 
 ## Options and trade-offs

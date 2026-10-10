@@ -670,6 +670,20 @@ processed 12 insns (limit 1000000)
             self.assertEqual(batch_audit.previous_value(previous,'summary.json.gz')['compiled'],2)
             self.assertEqual(batch_audit.previous_value(previous,'per-function.jsonl.gz',True),before)
 
+    def test_cohort_delta_uses_source_names_when_prepared_ids_move(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            previous = Path(tmp)
+            before = [dict(id=1, function='root', compiled=True, admitted=True, closure_complete=True),
+                      dict(id=2, function='outside', compiled=True, admitted=True, closure_complete=True)]
+            after = [dict(id=2, function='root', compiled=True, admitted=False, closure_complete=False),
+                     dict(id=1, function='auxiliary', compiled=True, admitted=True, closure_complete=True)]
+            with gzip.open(previous/'per-function.jsonl.gz', 'wt') as stream:
+                for row in before: stream.write(json.dumps(row)+'\n')
+            self.assertEqual(gradient_delta(iter(after), previous, {'root'}), {
+                'compiled': dict(net=0, gained=0, lost=0),
+                'admitted': dict(net=-1, gained=0, lost=1),
+                'closure_complete': dict(net=-1, gained=0, lost=1)})
+
     def test_delta_does_not_mix_guest_images_in_live_or_retired_runs(self):
         canonical = dict(input={'linked-ir.bc':'ir', 'vmlinux.btf':'btf', 'image.bzImage':'stock'})
         alternate = dict(input={'linked-ir.bc':'ir', 'vmlinux.btf':'l1-btf', 'image.bzImage':'l1'})
