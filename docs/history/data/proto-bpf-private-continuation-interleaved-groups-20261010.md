@@ -1,43 +1,13 @@
-# proto-bpf-private-continuation-interleaved-groups-20261010
+# Alternating group precedence retains resident timing disagreement
 
-Recorded 2026-10-10 from `results/proto-bpf-private-continuation-interleaved-groups-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-private-continuation-interleaved-groups-20261010/`. LLVM 18.1.3/BPF v3 and a C++ libbpf harness retain pointer-first/last five-argument private steps, four/sixteen-visit limits, cursor/index/sum state and an empty control. All program descriptors and the shared map remain loaded. One-vCPU/4-GiB KVM uses canonical Linux 7.1.8 #10, unchanged stock verifier/JIT/budgets and AMD EPYC 7R12; clocksource identity is unobserved. [Admission](proto-bpf-private-continuation-interleaved-groups-20261010.admission.csv), [maps](proto-bpf-private-continuation-interleaved-groups-20261010.maps.csv) and [checks](proto-bpf-private-continuation-interleaved-groups-20261010.checks.csv) preserve stock success, shared storage and final agreement separately.
 
-The existing committed document records experiment context and inputs:
+Each trial now runs both rotating group orders with alternating first/second precedence, while retaining both within-group window schedules, a cheap forward recurrence and workload/state reset outside measurement. Sample pages retain trial, group-order position and within-group position. [Baselines](proto-bpf-private-continuation-interleaved-groups-20261010.baselines.csv) and [timing execution](proto-bpf-private-continuation-interleaved-groups-20261010.timing-execution.csv) preserve unmultiplexed perf cycles, separate TSC ticks and matched timed final snapshots. No intermediate replay observation, filtered outlier or converted tick value is inferred.
 
-From [experiments/proto/bpf-private-continuation-interleaved-groups/README.md](../../../experiments/proto/bpf-private-continuation-interleaved-groups/README.md):
+[Argument contrasts](proto-bpf-private-continuation-interleaved-groups-20261010.paired-cycles.csv) preserve each resident group's median sign across group/window orders while groups disagree. [Group-order contrast changes](proto-bpf-private-continuation-interleaved-groups-20261010.paired-group-order-change.csv) include zero in their BPF middle halves, but [precedence subsets](proto-bpf-private-continuation-interleaved-groups-20261010.precedence-cycles.csv) retain exceptions; pooling does not erase them. [Per-form changes](proto-bpf-private-continuation-interleaved-groups-20261010.group-order-cycles.csv), [load contrasts](proto-bpf-private-continuation-interleaved-groups-20261010.paired-load-change.csv) and [window changes](proto-bpf-private-continuation-interleaved-groups-20261010.paired-order-change.csv) retain descriptive quartiles rather than causal effects or confidence intervals. Trial parity still changes rotation/precedence, with warming, predecessor history and scheduling untraced.
 
-> **Raw:** `results/proto-bpf-private-continuation-interleaved-groups-20261010/`.
-> This analysis and 27 adjacent CSVs (896,639 bytes) cover one successful scoped
-> KVM run and host build/code diagnostics.
-> Compressed sources, logs, timing windows and code remain. Archived scratch
-> duplicates retire only after analysis/CSVs are pushed; compressed raw remains.
-> No whole-image batch, product/kernel change or canonical IR/BTF/image copy.
+Current assessment: the [completed producer](../../../experiments/proto/bpf-private-continuation-interleaved-groups/README.md) and [precedence lesson](../../lessons/px2-alternating-group-precedence-keeps-copy-variation.md) choose no general argument order. [Functions](proto-bpf-private-continuation-interleaved-groups-20261010.functions.csv) retain recurrence equality and varying entry/dispatch bytes/addresses. [Native gaps](proto-bpf-private-continuation-interleaved-groups-20261010.native-gap.csv) include distinct entry/map/state/measurement costs, with no isolated call price. This adds no Linux effect history, fault/concurrency/IRQ/RCU proof, independent pointer authority or WK gain.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `proto-bpf-private-continuation-interleaved-groups-20261010/results.json.gz`: record.admitted=40
-- `proto-bpf-private-continuation-interleaved-groups-20261010/results.json.gz`: verification.load0-first4[0].total_states=3202
-- `proto-bpf-private-continuation-interleaved-groups-20261010/results.json.gz`: verification.load0-last4[0].total_states=3202
-- `proto-bpf-private-continuation-interleaved-groups-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-private-continuation-interleaved-groups-20261010/btf-functions.csv.gz`: numeric.arg_count.max=5.0
-- `proto-bpf-private-continuation-interleaved-groups-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=45.0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 472 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-private-continuation-interleaved-groups-20261010.001.csv](proto-bpf-private-continuation-interleaved-groups-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
