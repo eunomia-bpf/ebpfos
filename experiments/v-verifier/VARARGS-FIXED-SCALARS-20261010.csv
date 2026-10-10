@@ -1,0 +1,94 @@
+scope,function,variant,metric,value,detail
+WK,unix98_pty_init,073245,compiled,true,
+WK,unix98_pty_init,073245,id,17852,results/wk-20261010T073245Z/per-function.jsonl.gz
+WK,unix98_pty_init,073245,admitted,false,libbpf: failed to find BTF for extern '__tty_alloc_driver' [118] section: -2
+WK,vcs_init,073245,compiled,true,
+WK,vcs_init,073245,id,17899,results/wk-20261010T073245Z/per-function.jsonl.gz
+WK,vcs_init,073245,admitted,false,libbpf: failed to find BTF for extern '__register_chrdev' [118] section: -2
+WK,chr_dev_init,073245,compiled,true,
+WK,chr_dev_init,073245,id,18393,results/wk-20261010T073245Z/per-function.jsonl.gz
+WK,chr_dev_init,073245,admitted,false,libbpf: failed to find BTF for extern '__register_chrdev' [118] section: -2
+WK,device_create,073245,compiled,false,"error: <unknown>:0:0: in function device_create ptr (ptr, ptr, i32, ptr, ptr, ...): variadic functions are not supported"
+WK,device_create,073245,id,18601,results/wk-20261010T073245Z/per-function.jsonl.gz
+WK,device_create,073245,admitted,false,
+WK,unix98_pty_init,110731,compiled,false,"error: kernel-src/drivers/tty/pty.c:910:2: in function unix98_pty_init void (): 0x5ea5650ca1c0: i64 = GlobalAddress<ptr @device_create> 0, kernel-src/drivers/tty/pty.c:910:2 too many arguments"
+WK,unix98_pty_init,110731,id,17841,results/wk-20261010T110731Z/compilation-only.jsonl.gz
+WK,vcs_init,110731,compiled,false,"error: kernel-src/drivers/tty/vt/vc_screen.c:800:2: in function vcs_init i32 (): 0x5fd7da9cfc10: i64 = GlobalAddress<ptr @device_create> 0, kernel-src/drivers/tty/vt/vc_screen.c:800:2 too many arguments"
+WK,vcs_init,110731,id,17888,results/wk-20261010T110731Z/compilation-only.jsonl.gz
+WK,chr_dev_init,110731,compiled,false,"error: kernel-src/drivers/char/mem.c:784:3: in function chr_dev_init i32 (): 0x593cf3534f20: i64 = GlobalAddress<ptr @device_create> 0, kernel-src/drivers/char/mem.c:784:3 too many arguments"
+WK,chr_dev_init,110731,id,18382,results/wk-20261010T110731Z/compilation-only.jsonl.gz
+WK,device_create,110731,compiled,false,"error: <unknown>:0:0: in function device_create ptr (ptr, ptr, i32, ptr, ptr, ptr): stack arguments are not supported"
+WK,device_create,110731,id,18590,results/wk-20261010T110731Z/compilation-only.jsonl.gz
+scoped,unix98_pty_init,before,compiler_rc,1,"error: kernel-src/drivers/tty/pty.c:910:2: in function unix98_pty_init void (): 0x63d51af64120: i64 = GlobalAddress<ptr @device_create> 0, kernel-src/drivers/tty/pty.c:910:2 too many arguments"
+scoped,unix98_pty_init,before,stage,codegen,
+scoped,unix98_pty_init,after,compiler_rc,0,
+scoped,unix98_pty_init,after,stage,compiled,
+scoped,vcs_init,before,compiler_rc,1,"error: kernel-src/drivers/tty/vt/vc_screen.c:800:2: in function vcs_init i32 (): 0x5ee430993790: i64 = GlobalAddress<ptr @device_create> 0, kernel-src/drivers/tty/vt/vc_screen.c:800:2 too many arguments"
+scoped,vcs_init,before,stage,codegen,
+scoped,vcs_init,after,compiler_rc,0,
+scoped,vcs_init,after,stage,compiled,
+scoped,chr_dev_init,before,compiler_rc,1,"error: kernel-src/drivers/char/mem.c:784:3: in function chr_dev_init i32 (): 0x5693f01adc40: i64 = GlobalAddress<ptr @device_create> 0, kernel-src/drivers/char/mem.c:784:3 too many arguments"
+scoped,chr_dev_init,before,stage,codegen,
+scoped,chr_dev_init,after,compiler_rc,0,
+scoped,chr_dev_init,after,stage,compiled,
+scoped,device_create,before,compiler_rc,1,"error: kernel-src/drivers/base/core.c:4492:8: in function device_create ptr (ptr, ptr, ptr, ptr, ptr): 0x63cd7b957bd0: i64 = GlobalAddress<ptr @device_create_groups_vargs> 0, kernel-src/drivers/base/core.c:4492:8 too many arguments"
+scoped,device_create,before,stage,codegen,
+scoped,device_create,after,compiler_rc,1,"error: kernel-src/drivers/base/core.c:4492:8: in function device_create ptr (ptr, ptr, ptr, ptr, ptr): 0x6503daa56700: i64 = GlobalAddress<ptr @device_create_groups_vargs> 0, kernel-src/drivers/base/core.c:4492:8 too many arguments"
+scoped,device_create,after,stage,codegen,
+host,fixed-scalars,after,width_profiles,8,
+host,fixed-scalars,after,pairs,2136,
+host,fixed-scalars,after,differences,0,
+host,fixed-scalars,after,two_scalar_pointer_result,true,
+host,fixed-scalars,after,guarded_no_vastart_body,true,
+host,fixed-scalars,after,separate_unit_width_mismatch_refused,true,
+host,fixed-scalars,after,pointer_slots_preserved,true,
+host,fixed-scalars,after,physical_debug_parameters_remapped,true,
+host,fixed-scalars,after,stock_admission_claim,false,
+host,existing-varargs,after,mixed_integer_widths,true,
+host,existing-varargs,after,pointer_slots_preserved,true,
+host,existing-varargs,after,pointer_results_and_logical_prototypes_retained,true,
+host,existing-varargs,after,pointer_result_host_pairs,1032,
+host,existing-varargs,after,pointer_result_differences,0,
+host,existing-varargs,after,va_copy_retains_offset_field_widths,true,
+host,existing-varargs,after,repeated_start_and_copy,true,
+host,existing-varargs,after,fixed_allocas_in_entry,true,
+host,existing-varargs,after,idempotent,true,
+host,existing-varargs,after,unsupported_profiles_unchanged,true,
+host,existing-varargs,after,separate_nonvariadic_copy_consumer,true,
+host,existing-varargs,after,typed_linker_checks_varargs_abi,true,
+host,existing-varargs,after,uniqued_declaration_scope,true,
+host,existing-varargs,after,unrelated_partial_volatile_copies_untouched,true,
+host,existing-varargs,after,stock_admission_claim,false,
+KVM,fixed_variadic_control,after,paired_cases,4096,
+KVM,fixed_variadic_control,after,differences,0,
+KVM,fixed_variadic_control,after,vcpus,4,
+KVM,fixed_variadic_control,after,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,
+KVM,fixed_variadic_control,after,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,
+KVM,fixed_variadic_control,after,verifier_entry,__wk_btf_66697865645f76617269616469635f636f6e74726f6c,
+KVM,fixed_variadic_control,after,distinct_results,4096,
+KVM,fixed_variadic_control,after,processed_instructions,289,
+KVM,fixed_variadic_control,after,independently_safe_exports,2,
+diagnostic,generic,before,codegen_rc,0,Existing address-read ABI reduces pointer count; this is not a rejection
+diagnostic,shared,untyped-import,link_verdict,source type mismatch,host-untyped-import-attempt/matching-link.log
+scope,whole-image,after,admission_delta,pending,WK is the only full run; three restored callers previously unmeasured
+scope,compiler,after,llvm_version,18.1.3,
+scope,compiler,after,bpf_cpu,v3,
+final-lowering,generic,after,tested_bitcode_identical,true,288393e390f2fcfef9c7340431ebe048f079194e2dac8d4c49e891925320b33d
+final-lowering,unix98_pty_init,after,tested_bitcode_identical,true,08486079aa33d20f845448ac61e9273cf42a395f085b8d68331bf0d16d16df08
+final-lowering,vcs_init,after,tested_bitcode_identical,true,d72fe60af392961cf478e8883b830079b2d9804f216a1c0e8f2c565c7beb33a0
+final-lowering,chr_dev_init,after,tested_bitcode_identical,true,a14cc2dda5152ef8832d4b3d09a90d13e4df5492bda90ad4d1cd7a0310f1dd80
+final-lowering,device_create,after,tested_bitcode_identical,true,aaa93da62b320efa83be540c14d65e8b94102c4af0339d701885d42085a8014c
+final-lowering,compiler,after,plugin_sha256,7d00e39db4899dfb8bbd275c735fb7685addef0174c20bc2fb5e8a60e0c2cf5d,Final five lowering outputs byte-identical to tested inputs
+host-final,fixed-scalars,after,width_profiles,8,Final source build
+host-final,fixed-scalars,after,pairs,2136,Final source build
+host-final,fixed-scalars,after,differences,0,Final source build
+host-final,fixed-scalars,after,two_scalar_pointer_result,true,Final source build
+host-final,fixed-scalars,after,guarded_no_vastart_body,true,Final source build
+host-final,fixed-scalars,after,separate_unit_width_mismatch_refused,true,Final source build
+host-final,fixed-scalars,after,pointer_slots_preserved,true,Final source build
+host-final,fixed-scalars,after,physical_debug_parameters_remapped,true,Final source build
+host-final,fixed-scalars,after,stock_admission_claim,false,Final source build
+raw,fixed-varargs,after,archive_path,results/v-varargs-fixed-20261010.tar.gz,Full streamed file hash/size comparison passed
+raw,fixed-varargs,after,archive_files,828,Full streamed file hash/size comparison passed
+raw,fixed-varargs,after,archive_bytes,40889412,Full streamed file hash/size comparison passed
+raw,fixed-varargs,after,archive_sha256,7ffab2d2c1f249f3a0b505e91f664f4b88dfcfddd14f65d2a3a4f3398b492f04,Full streamed file hash/size comparison passed

@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../debug_linkage.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -92,6 +94,10 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
     unsigned fixed;
     SmallVector<CallInst *> calls;
     SmallVector<IntrinsicInst *> starts, ends;
+    SmallVector<unsigned> registers, tail;
+    StructType *storage = nullptr;
+    DIType *description = nullptr;
+    std::string abi;
   };
   SmallVector<Plan, 16> plans;
   for (Function &function : module) {
@@ -138,6 +144,17 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
         if (intrinsic->getIntrinsicID() == Intrinsic::vaend) plan.ends.push_back(intrinsic);
       }
     }
+    // Four fixed memory pointers plus the list leave no register for a
+    // separate scalar packet. Append fixed integer words to the list instead;
+    // smaller pointer profiles retain the ordinary scalar-packet lowering.
+    unsigned pointers = 0;
+    for (Argument &argument : function.args()) pointers += argument.getType()->isPointerTy();
+    if (plan.fixed >= 5 && pointers == 4) {
+      for (Argument &argument : function.args()) {
+        auto &indices = argument.getType()->isPointerTy() ? plan.registers : plan.tail;
+        indices.push_back(argument.getArgNo());
+      }
+    } else for (unsigned i = 0; i < plan.fixed; ++i) plan.registers.push_back(i);
     if (supported && (!function.isDeclaration() || !plan.calls.empty()))
       plans.push_back(std::move(plan));
   }
@@ -167,9 +184,9 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
   auto *record = debug.createStructType(nullptr, "__ebpfos_sysv_va_list", nullptr, 0,
       192, 64, DINode::FlagZero, nullptr, debug.getOrCreateArray(fields));
   auto *statePointer = debug.createPointerType(record, 64);
-  auto attributes = [&](AttributeList old, unsigned fixed) {
+  auto attributes = [&](AttributeList old, const Plan &plan) {
     SmallVector<AttributeSet, 8> parameters;
-    for (unsigned i = 0; i < fixed; ++i) parameters.push_back(old.getParamAttrs(i));
+    for (unsigned i : plan.registers) parameters.push_back(old.getParamAttrs(i));
     AttrBuilder incoming(context);
     incoming.addAttribute(Attribute::ReadOnly).addAttribute(Attribute::NoCapture);
     incoming.addAlignmentAttr(Align(8));
@@ -178,7 +195,31 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
   };
   for (Plan &plan : plans) {
     Function *old = plan.old;
-    SmallVector<Type *> parameters(old->getFunctionType()->params());
+    plan.storage = state;
+    plan.description = statePointer;
+    plan.abi = "sysv-x86_64-gp6-overflow8";
+    if (!plan.tail.empty()) {
+      SmallVector<Type *> elements(state->elements());
+      SmallVector<Metadata *> members(fields);
+      for (unsigned i : plan.tail) {
+        elements.push_back(i64);
+        auto *scalar = debug.createBasicType("__ebpfos_va_fixed_word", 64, dwarf::DW_ATE_unsigned);
+        uint64_t offset = (24 + (members.size() - 4) * 8) * 8;
+        members.push_back(debug.createMemberType(nullptr, "fixed_" + std::to_string(i), nullptr, 0,
+            64, 64, offset, DINode::FlagZero, scalar));
+        plan.abi += ";" + std::to_string(i) + ":i" +
+            std::to_string(old->getArg(i)->getType()->getIntegerBitWidth());
+        if (old->hasParamAttribute(i, Attribute::SExt)) plan.abi += "s";
+        if (old->hasParamAttribute(i, Attribute::ZExt)) plan.abi += "z";
+        if (old->hasParamAttribute(i, Attribute::InReg)) plan.abi += "r";
+      }
+      plan.storage = StructType::get(context, elements);
+      plan.description = debug.createPointerType(debug.createStructType(nullptr,
+          "__ebpfos_sysv_va_fixed", nullptr, 0, layout.getTypeAllocSize(plan.storage) * 8,
+          64, DINode::FlagZero, nullptr, debug.getOrCreateArray(members)), 64);
+    }
+    SmallVector<Type *> parameters;
+    for (unsigned i : plan.registers) parameters.push_back(old->getArg(i)->getType());
     parameters.push_back(pointer);
     auto *next = Function::Create(FunctionType::get(old->getReturnType(), parameters, false),
         old->getLinkage(), old->getAddressSpace(), "", &module);
@@ -187,20 +228,21 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
       next->setMetadata("ebpfos.source.value-abi", source);
     else if (auto *scope = old->getSubprogram(); scope && scope->getType())
       next->setMetadata("ebpfos.source.value-abi", MDNode::get(context, {scope->getType()}));
-    next->setAttributes(attributes(old->getAttributes(), plan.fixed));
+    next->setAttributes(attributes(old->getAttributes(), plan));
     next->setCallingConv(old->getCallingConv()); next->takeName(old);
-    next->addFnAttr("ebpfos.varargs", "sysv-x86_64-gp6-overflow8");
+    next->addFnAttr("ebpfos.varargs", plan.abi);
     next->removeFnAttr(Attribute::Speculatable);
     next->removeFnAttr(Attribute::NoReturn);
     next->setMemoryEffects(old->getMemoryEffects() | MemoryEffects::argMemOnly(ModRefInfo::Ref));
-    auto *incoming = next->getArg(plan.fixed); incoming->setName("va_state");
+    auto *incoming = next->getArg(plan.registers.size()); incoming->setName("va_state");
     if (!old->isDeclaration()) {
       next->splice(next->begin(), old);
-      for (Argument &argument : old->args()) {
-        auto *replacement = next->getArg(argument.getArgNo());
+      for (unsigned i = 0; i < plan.registers.size(); ++i) {
+        auto &argument = *old->getArg(plan.registers[i]);
+        auto *replacement = next->getArg(i);
         replacement->takeName(&argument); argument.replaceAllUsesWith(replacement);
       }
-      if (!plan.starts.empty()) {
+      if (!plan.starts.empty() || !plan.tail.empty()) {
         auto *body = &next->getEntryBlock();
         auto *entry = BasicBlock::Create(context, "va.args", next, body);
         auto *missing = BasicBlock::Create(context, "va.args.missing", next, body);
@@ -214,6 +256,13 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
         builder.SetInsertPoint(missing);
         if (next->getReturnType()->isVoidTy()) builder.CreateRetVoid();
         else builder.CreateRet(Constant::getNullValue(next->getReturnType()));
+        IRBuilder<> values(&*body->getFirstInsertionPt());
+        for (unsigned i = 0; i < plan.tail.size(); ++i) {
+          auto *argument = old->getArg(plan.tail[i]);
+          auto *bits = values.CreateAlignedLoad(i64,
+              values.CreateStructGEP(plan.storage, incoming, 4 + i), Align(8));
+          argument->replaceAllUsesWith(values.CreateTruncOrBitCast(bits, argument->getType()));
+        }
         for (IntrinsicInst *start : plan.starts) {
           IRBuilder<> copy(start); copy.SetCurrentDebugLocation(start->getDebugLoc());
           copy.CreateMemCpy(start->getArgOperand(0), MaybeAlign(8), incoming, MaybeAlign(8), 24);
@@ -227,15 +276,38 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
       auto signature = scope->getType() ? scope->getType()->getTypeArray() : DITypeRefArray();
       if (signature.size() >= plan.fixed + 1) {
         SmallVector<Metadata *> types;
-        for (unsigned i = 0; i <= plan.fixed; ++i) types.push_back(signature[i]);
-        types.push_back(statePointer);
+        types.push_back(signature[0]);
+        for (unsigned i : plan.registers) types.push_back(signature[i + 1]);
+        types.push_back(plan.description);
         auto *type = DISubroutineType::get(context, scope->getType()->getFlags(),
             scope->getType()->getCC(), debug.getOrCreateTypeArray(types).get());
         if (!next->isDeclaration()) {
           scope->replaceType(type);
-          SmallVector<Metadata *> retained(scope->getRetainedNodes().begin(), scope->getRetainedNodes().end());
-          retained.push_back(debug.createParameterVariable(scope, "va_state", plan.fixed + 1,
-              scope->getFile(), scope->getLine(), statePointer, false));
+          DenseMap<DILocalVariable *, DILocalVariable *> variables;
+          auto remap = [&](DILocalVariable *variable) {
+            unsigned arg = variable->getArg();
+            if (variable->getScope() != scope || !arg || arg > plan.fixed) return variable;
+            auto position = llvm::find(plan.registers, arg - 1);
+            unsigned physical = position == plan.registers.end() ? 0 : position - plan.registers.begin() + 1;
+            if (physical == arg) return variable;
+            auto found = variables.find(variable);
+            if (found != variables.end()) return found->second;
+            auto *mapped = DILocalVariable::get(context, scope, variable->getName(), variable->getFile(),
+                variable->getLine(), variable->getType(), physical, variable->getFlags(),
+                variable->getAlignInBits(), variable->getAnnotations());
+            variables[variable] = mapped;
+            return mapped;
+          };
+          SmallVector<Metadata *> retained;
+          for (DINode *node : scope->getRetainedNodes())
+            retained.push_back(isa<DILocalVariable>(node) ? remap(cast<DILocalVariable>(node)) : node);
+          for (Instruction &instruction : instructions(*next)) {
+            if (auto *value = dyn_cast<DbgVariableIntrinsic>(&instruction))
+              value->setVariable(remap(value->getVariable()));
+            for (DPValue &value : instruction.getDbgValueRange()) value.setVariable(remap(value.getVariable()));
+          }
+          retained.push_back(debug.createParameterVariable(scope, "va_state", plan.registers.size() + 1,
+              scope->getFile(), scope->getLine(), plan.description, false));
           scope->replaceRetainedNodes(debug.getOrCreateArray(retained));
         } else {
           // Declaration scopes are uniqued; build the revised description.
@@ -274,7 +346,7 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
       if (slots.empty()) slots.push_back(i64); // Stable non-dereferenced address for zero varargs.
       auto *areaType = StructType::get(context, slots);
       auto *area = allocation.CreateAlloca(areaType, nullptr, "va.overflow"); area->setAlignment(Align(8));
-      auto *list = allocation.CreateAlloca(state, nullptr, "va.list"); list->setAlignment(Align(8));
+      auto *list = allocation.CreateAlloca(plan.storage, nullptr, "va.list"); list->setAlignment(Align(8));
       IRBuilder<> builder(old); builder.SetCurrentDebugLocation(old->getDebugLoc());
       // These are the source call's argument-save areas, not objects with
       // function-wide lifetimes. A va_list cannot be used after its variadic
@@ -283,7 +355,7 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
       // without sharing storage across live calls or recursive frames.
       auto *savedBytes = builder.getInt64(layout.getTypeAllocSize(registerType));
       auto *areaBytes = builder.getInt64(layout.getTypeAllocSize(areaType));
-      auto *listBytes = builder.getInt64(layout.getTypeAllocSize(state));
+      auto *listBytes = builder.getInt64(layout.getTypeAllocSize(plan.storage));
       builder.CreateLifetimeStart(saved, savedBytes);
       builder.CreateLifetimeStart(area, areaBytes);
       builder.CreateLifetimeStart(list, listBytes);
@@ -299,17 +371,20 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
       for (unsigned i = firstOverflow; i < old->arg_size(); ++i) {
         builder.CreateAlignedStore(slotValue(i), builder.CreateStructGEP(areaType, area, i - firstOverflow), Align(8));
       }
-      builder.CreateAlignedStore(builder.getInt32(std::min(plan.fixed, 6U) * 8), builder.CreateStructGEP(state, list, 0), Align(4));
-      builder.CreateAlignedStore(builder.getInt32(48), builder.CreateStructGEP(state, list, 1), Align(4));
-      builder.CreateAlignedStore(area, builder.CreateStructGEP(state, list, 2), Align(8));
-      builder.CreateAlignedStore(saved, builder.CreateStructGEP(state, list, 3), Align(8));
+      builder.CreateAlignedStore(builder.getInt32(std::min(plan.fixed, 6U) * 8), builder.CreateStructGEP(plan.storage, list, 0), Align(4));
+      builder.CreateAlignedStore(builder.getInt32(48), builder.CreateStructGEP(plan.storage, list, 1), Align(4));
+      builder.CreateAlignedStore(area, builder.CreateStructGEP(plan.storage, list, 2), Align(8));
+      builder.CreateAlignedStore(saved, builder.CreateStructGEP(plan.storage, list, 3), Align(8));
+      for (unsigned i = 0; i < plan.tail.size(); ++i)
+        builder.CreateAlignedStore(slotValue(plan.tail[i]),
+            builder.CreateStructGEP(plan.storage, list, 4 + i), Align(8));
       SmallVector<Value *> arguments;
-      for (unsigned i = 0; i < plan.fixed; ++i) arguments.push_back(old->getArgOperand(i));
+      for (unsigned i : plan.registers) arguments.push_back(old->getArgOperand(i));
       arguments.push_back(list);
       auto *next = builder.CreateCall(plan.next, arguments);
       next->setCallingConv(old->getCallingConv());
-      next->setAttributes(attributes(old->getAttributes(), plan.fixed));
-      next->addFnAttr(Attribute::get(context, "ebpfos.varargs", "sysv-x86_64-gp6-overflow8"));
+      next->setAttributes(attributes(old->getAttributes(), plan));
+      next->addFnAttr(Attribute::get(context, "ebpfos.varargs", plan.abi));
       next->setMemoryEffects(old->getMemoryEffects() | MemoryEffects::argMemOnly(ModRefInfo::Ref));
       next->copyMetadata(*old); next->takeName(old);
       builder.CreateLifetimeEnd(list, listBytes);

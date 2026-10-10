@@ -430,6 +430,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [An arena free call returned without freeing the intended page](lessons/arena-free-representation.md) — Address-space conversion changed the value consumed by the allocator.
 - [A zero-delta atomic read selected a rejected arena instruction](lessons/arena-atomic-read-selection.md) — Constant and runtime operands selected different atomic opcodes and contracts.
 - [Pointer-return functions could not be BTF-global](lessons/pointer-return-globals.md) — Static caller-context checks remained necessary for real pointer returns.
+- [The variadic state pointer exceeded the call-register limit](lessons/variadic-state-register-pressure.md) — Fixed integer words share the existing frame when four pointer inputs leave no register for a separate scalar packet.
 - [Argument lowering rejected an unchanged pointer result](lessons/variadic-argument-lowering-pointer-results.md) — Preserving the original pointer result and logical prototype unblocked argument lowering without establishing pointer dereference authority.
 - [BTF-global linkage lost the scalar bound supplied by a caller](lessons/btf-global-caller-range-loss.md) — The unchanged two-member diagnostic admitted through synthetic entries but rejected independent global checking of an unconstrained CPU argument.
 - [Admitted faulting reads could return zero](lessons/fault-semantics.md) — JIT exception recovery differed from native Linux fault behavior.

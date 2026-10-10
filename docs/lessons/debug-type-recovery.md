@@ -46,4 +46,14 @@ Take a local source type through the full entry-emission, packing, internalizati
 
 ## Related lessons
 
+The October 10 [fixed-varargs control](../../experiments/v-verifier/VARARGS-FIXED-SCALARS-20261010.md)
+initially compiled a C extern without a declaration `DISubprogram`, while its
+definition retained the logical prototype. Equal five-pointer physical
+signatures still failed `component unit source type mismatch: shared`.
+Supplying the exact declaration debug prototype made the matching control
+link; a different fixed-field width still failed the existing ABI check.
+Raw `results/v-varargs-fixed-20261010.tar.gz` retains both
+`host-untyped-import-attempt/` and `host-fixed/`. This repaired the host
+fixture, not the compiler's source-type compatibility requirement.
+
 [loaded pointer is scalar](loaded-pointer-is-scalar.md), [bpf call abi](bpf-call-abi.md), [btf storage extent](btf-storage-extent.md).
