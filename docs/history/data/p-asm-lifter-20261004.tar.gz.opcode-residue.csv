@@ -1,0 +1,172 @@
+source,source_line,opcode,sites,affected_busybox_functions,example
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,2,STI,143,716,sti
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,3,CLI,117,716,cli
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,4,PUSHF64,114,706,# __raw_save_flags 	pushf ; pop $0
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,5,POP64r,113,706,# __raw_save_flags 	pushf ; pop $0
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,6,<empty>,28,673,
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,7,<unparsed>,16,662,".byte 0xf, 0x1, 0xe8"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,8,CALL64pcrel32,12,662,call __get_user_nocheck_${4:c}
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,9,MOV32rs,9,663,"movl %ds,${0:k}"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,10,LEA64r,8,70,"lea 0(%rip), $0"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,11,MOV64rd,6,662,"mov %db0, $0"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,12,MOV64rc,5,662,"mov %cr0,$0"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,13,WRPKRUr,5,16,wrpkru
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,14,MOV64cr,5,662,"mov $0,%cr4"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,15,SWAPGS,4,7,swapgs
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,16,RDFSBASE64,2,7,rdfsbase $0
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,17,JCC_1,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,18,LAR32rm,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,19,XOR32rr,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,20,INVPCID64,2,663,"invpcid $0, $1"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,21,RDGSBASE64,1,7,rdgsbase $0
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,22,WRGSBASE64,1,6,wrgsbase $0
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,23,WRFSBASE64,1,6,wrfsbase $0
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,24,IRET64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,25,PUSH64r,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,26,PUSH64i8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,27,ADD64mi8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,28,LDMXCSR,1,57,ldmxcsr $0
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,29,FNINIT,1,57,fninit
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,30,FXSAVE64,1,60,fxsaveq $0
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,31,MMX_EMMS,1,12,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,32,ILD_F32m,1,12,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,33,FNCLEX,1,12,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,34,XGETBV,1,5,xgetbv
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,35,XADD16rm,1,663,"xaddw $0, %gs:$1"
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,36,INVLPG,1,663,invlpg ($0)
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,37,WBINVD,1,8,wbinvd
+p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv,38,DIV64m,1,6,divq $2
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,2,<empty>,26,651,
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,3,<unparsed>,16,641,".byte 0xf, 0x1, 0xe8"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,4,CALL64pcrel32,12,641,call __get_user_nocheck_${4:c}
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,5,MOV32rs,9,642,"movl %ds,${0:k}"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,6,LEA64r,8,66,"lea 0(%rip), $0"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,7,MOV64rd,6,641,"mov %db0, $0"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,8,MOV64rc,5,641,"mov %cr0,$0"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,9,WRPKRUr,5,16,wrpkru
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,10,MOV64cr,5,641,"mov $0,%cr4"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,11,SWAPGS,4,7,swapgs
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,12,RDFSBASE64,2,7,rdfsbase $0
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,13,XOR32rr,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,14,JCC_1,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,15,LAR32rm,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,16,INVPCID64,2,642,"invpcid $0, $1"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,17,RDGSBASE64,1,7,rdgsbase $0
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,18,WRGSBASE64,1,6,wrgsbase $0
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,19,WRFSBASE64,1,6,wrfsbase $0
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,20,ADD64mi8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,21,IRET64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,22,PUSH64i8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,23,PUSHF64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,24,PUSH64r,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,25,LDMXCSR,1,53,ldmxcsr $0
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,26,FNINIT,1,53,fninit
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,27,FXSAVE64,1,56,fxsaveq $0
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,28,FNCLEX,1,12,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,29,ILD_F32m,1,12,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,30,MMX_EMMS,1,12,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,31,XGETBV,1,5,xgetbv
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,32,XADD16rm,1,642,"xaddw $0, %gs:$1"
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,33,INVLPG,1,642,invlpg ($0)
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,34,WBINVD,1,8,wbinvd
+p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv,35,DIV64m,1,6,divq $2
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,2,STI,59,43,sti
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,3,CLI,51,44,cli
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,4,PUSHF64,44,38,# __raw_save_flags 	pushf ; pop $0
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,5,POP64r,44,38,# __raw_save_flags 	pushf ; pop $0
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,6,<empty>,23,15,
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,7,CALL64pcrel32,9,3,call __get_user_nocheck_${4:c}
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,8,<unparsed>,7,2,".byte 0x0f, 0x01, 0xfe"
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,9,MOV32rs,4,2,"movl %fs,${0:k}"
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,10,WRPKRUr,4,3,wrpkru
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,11,MOV64cr,3,2,"mov $0,%cr3"
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,12,LAR32rm,2,2,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,13,JCC_1,2,2,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,14,XOR32rr,2,2,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,15,RDFSBASE64,1,1,rdfsbase $0
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,16,WRFSBASE64,1,1,wrfsbase $0
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,17,LDMXCSR,1,1,ldmxcsr $0
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,18,FNINIT,1,1,fninit
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,19,FXSAVE64,1,1,fxsaveq $0
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,20,MMX_EMMS,1,1,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,21,FNCLEX,1,1,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,22,ILD_F32m,1,1,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,23,XGETBV,1,1,xgetbv
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,24,XADD16rm,1,1,"xaddw $0, %gs:$1"
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,25,MOV64rc,1,1,"mov %cr3,$0"
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,26,INVLPG,1,1,invlpg ($0)
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,27,INVPCID64,1,1,"invpcid $0, $1"
+p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv,28,DIV64m,1,1,divq $2
+p-asm-lifter-20261004/unlifted-opcodes.tsv,2,<empty>,26,651,
+p-asm-lifter-20261004/unlifted-opcodes.tsv,3,<unparsed>,16,641,".byte 0xf, 0x1, 0xe8"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,4,CALL64pcrel32,12,641,call __get_user_nocheck_${4:c}
+p-asm-lifter-20261004/unlifted-opcodes.tsv,5,MOV32rs,9,642,"movl %ds,${0:k}"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,6,LEA64r,8,66,"lea 0(%rip), $0"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,7,MOV64rd,6,641,"mov %db0, $0"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,8,MOV64rc,5,641,"mov %cr0,$0"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,9,WRPKRUr,5,16,wrpkru
+p-asm-lifter-20261004/unlifted-opcodes.tsv,10,MOV64cr,5,641,"mov $0,%cr4"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,11,OR16mr,5,642,"orw $1, %gs:$0"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,12,SWAPGS,4,7,swapgs
+p-asm-lifter-20261004/unlifted-opcodes.tsv,13,XADD32rm,3,641,"xaddl $0, %gs:$1"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,14,RDFSBASE64,2,7,rdfsbase $0
+p-asm-lifter-20261004/unlifted-opcodes.tsv,15,JCC_1,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,16,XOR32rr,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,17,LAR32rm,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,18,INVPCID64,2,642,"invpcid $0, $1"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,19,OR64mr,2,4,"orq $1, %gs:$0"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,20,RDGSBASE64,1,7,rdgsbase $0
+p-asm-lifter-20261004/unlifted-opcodes.tsv,21,WRGSBASE64,1,6,wrgsbase $0
+p-asm-lifter-20261004/unlifted-opcodes.tsv,22,WRFSBASE64,1,6,wrfsbase $0
+p-asm-lifter-20261004/unlifted-opcodes.tsv,23,ADD64mi8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,24,PUSHF64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,25,PUSH64r,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,26,IRET64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,27,PUSH64i8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,28,LDMXCSR,1,53,ldmxcsr $0
+p-asm-lifter-20261004/unlifted-opcodes.tsv,29,FNINIT,1,53,fninit
+p-asm-lifter-20261004/unlifted-opcodes.tsv,30,FXSAVE64,1,56,fxsaveq $0
+p-asm-lifter-20261004/unlifted-opcodes.tsv,31,FNCLEX,1,12,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/unlifted-opcodes.tsv,32,MMX_EMMS,1,12,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/unlifted-opcodes.tsv,33,ILD_F32m,1,12,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/unlifted-opcodes.tsv,34,XGETBV,1,5,xgetbv
+p-asm-lifter-20261004/unlifted-opcodes.tsv,35,XADD16rm,1,642,"xaddw $0, %gs:$1"
+p-asm-lifter-20261004/unlifted-opcodes.tsv,36,INVLPG,1,642,invlpg ($0)
+p-asm-lifter-20261004/unlifted-opcodes.tsv,37,WBINVD,1,8,wbinvd
+p-asm-lifter-20261004/unlifted-opcodes.tsv,38,DIV64m,1,6,divq $2
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,2,<empty>,26,651,
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,3,<unparsed>,16,641,".byte 0xf, 0x1, 0xe8"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,4,CALL64pcrel32,12,641,call __get_user_nocheck_${4:c}
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,5,MOV32rs,9,642,"movl %ds,${0:k}"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,6,LEA64r,8,66,"lea 0(%rip), $0"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,7,MOV64rd,6,641,"mov %db0, $0"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,8,MOV64rc,5,641,"mov %cr0,$0"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,9,WRPKRUr,5,16,wrpkru
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,10,MOV64cr,5,641,"mov $0,%cr4"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,11,OR16mr,5,642,"orw $1, %gs:$0"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,12,SWAPGS,4,7,swapgs
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,13,RDFSBASE64,2,7,rdfsbase $0
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,14,XOR32rr,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,15,JCC_1,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,16,LAR32rm,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,17,INVPCID64,2,642,"invpcid $0, $1"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,18,OR64mr,2,4,"orq $1, %gs:$0"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,19,RDGSBASE64,1,7,rdgsbase $0
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,20,WRGSBASE64,1,6,wrgsbase $0
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,21,WRFSBASE64,1,6,wrfsbase $0
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,22,ADD64mi8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,23,PUSHF64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,24,IRET64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,25,PUSH64r,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,26,PUSH64i8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,27,LDMXCSR,1,53,ldmxcsr $0
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,28,FNINIT,1,53,fninit
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,29,FXSAVE64,1,56,fxsaveq $0
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,30,FNCLEX,1,12,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,31,MMX_EMMS,1,12,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,32,ILD_F32m,1,12,fnclex 	emms 	fildl $0
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,33,XGETBV,1,5,xgetbv
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,34,XADD16rm,1,642,"xaddw $0, %gs:$1"
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,35,INVLPG,1,642,invlpg ($0)
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,36,WBINVD,1,8,wbinvd
+p-asm-lifter-20261004/gs-xadd/unlifted-opcodes.tsv,37,DIV64m,1,6,divq $2

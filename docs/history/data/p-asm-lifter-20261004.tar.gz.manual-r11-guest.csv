@@ -1,0 +1,20 @@
+source,source_line,text
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,10,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026"
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,77,"clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns"
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,114,"clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns"
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,118,"clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns"
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,124,"clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x1fb4bbad19a, max_idle_ns: 440795230205 ns"
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,175,clocksource: Switched to clocksource tsc-early
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,177,"clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns"
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,1045,calling kernel function folio_add_new_anon_rmap is not allowed
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,1046,processed 105 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,1049,PROGRAM f_probe_entry FAIL fd=-2
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,1050,LOAD_RESULT -13
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,1051,F_CASE_RC 11936__unit__closure 1
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,1053,F_GUEST_END
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,1055,"clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1fb60556508, max_idle_ns: 440795218508 ns"
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,1056,clocksource: Switched to clocksource tsc
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,1058,clocksource: Marking clocksource tsc unstable due to inter CPU skew
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,1059,clocksource: CPU3       7831461875 < CPU0       7831462821 (cycles)
+p-asm-lifter-20261004/r11-diagnostic/guest/guest.log,1063,clocksource: Switched to clocksource hpet
+p-asm-lifter-20261004/r11-diagnostic/guest/cases.json,1,"{""function"": ""unit"", ""mode"": ""closure"", ""object"": ""/workspaces/repository/results/p-asm-lifter-20261004/r11-diagnostic/cleaned-normalized.o"", ""unit"": ""11936""}"

@@ -1,72 +1,29 @@
-# p-asm-lifter-20261004.tar.gz
+# October 4 assembly-lifter stages
 
-Recorded 2026-10-10 from `results/p-asm-lifter-20261004.tar.gz`. Run date 2026-10-04 (name); lane P; stored allocation 4,333,355,008 bytes.
+Recorded from `results/p-asm-lifter-20261004.tar.gz`, whose members retain `p-asm-lifter-20261004/`. Storage, date, deletion status and freed allocation are in the [index](INDEX.md). This archive contains an assembly-lowering experiment sequence, not only the later system-opcode dependency query that previously summarized it.
 
-The existing committed analysis describes the experiment and its inputs:
+The saved stage settings identify canonical October 4 `f696333e3` linked Linux IR and image, Clang/LLVM 18.1.3, and baseline driver/pass revision `b691a79765ff880eb04cf3a764e13f1f9c7650df`. Experimental pass sources accompany individual stages; a baseline revision does not identify every locally modified candidate. The guest identifies Linux 7.1.8 #1 SMP PREEMPT, built October 4 with Clang/LLD 18.1.3. No canonical input bytes were copied during this review.
 
-From [docs/history/2026-10-10-p-planner-kop-opcodes-rounds.md](../../../docs/history/2026-10-10-p-planner-kop-opcodes-rounds.md):
+The stages cover GS-relative increment/decrement and memory flags, exchange typing and conservative descriptor withholding, GS loads/dynamic addressing, dead LEA and scalar regressions, memory ADD, redundant stack-frame operations, user-read lowering and locked compare/exchange/XADD controls. Native differential fixtures compare results and flags with generated host code. These are host diagnostics, separate from the real stock guest-load outcomes in coverage tables.
 
-> The pinned-image cut diagnostic in
-> `results/p-asm-lifter-20261004/xchg/canonical-cut/coverage.tsv` uses
-> `cut_native_callees=true` and records its base driver revision as
-> `b691a797`. It reports `switch_mm_irqs_off`, `flush_tlb_one_user`, and
-> `flush_tlb_mm_range` as `unmapped_inline_asm`, each with
-> `percpu_access:typed_pointer_proof_needed` among the remaining forms.
-> `handle_mm_fault` first reports `backend_select`, with atomic and per-CPU
-> forms still present. This is a cut-mode diagnostic from P's run, not a new
-> Q compilation or verifier result. A new CR3, TLB or AC descriptor by itself
-> would clear none of these four first failures in that run. The old
-> 112/33/29 whole-closure counts are therefore upper bounds, not expected
-> gains from the next system-opcode landing. **Movement attributable to this
-> lane run: zero roots unblocked, zero additional BPF compilations, verifier
-> admissions, or composed BusyBox functions.**
+The recovered form probes contain a form ordinal, yes/no classification and decoded opcodes. The archived C++ probe consumes base64 assembly/constraints/signature and effect/call-kind inputs. It substitutes artificial immediate/memory bindings, provides an artificial per-CPU global and simulates section stripping before lifting. A yes means that this artificial host form lowered; it proves neither actual Linux source provenance nor stock admission. A blank opcode field does not identify the specific binding or parsing failure.
 
-Recorded command/input/tool observations:
+Opcode-residue tables report overlapping opcode participation and affected source roots. Their saved writers print three leading tab-separated fields followed by an assembly example; tabs inside that final example were never escaped. Supplemental quoted CSV splits only those first three separators and retains the full example. GS-load and dynamic residue tables already declare named headings. Empty, unparsed and unsupported opcodes remain distinct, and none of these root totals is an exclusive first-failure count or predicted admission gain. The GS-XADD residue uses a separate historical atomic-XOR form graph, so its reach cannot be joined as a same-input canonical comparison.
 
-- `p-asm-lifter-20261004/gs-unary/canonical/guests/0/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
-- `p-asm-lifter-20261004/gs-unary/canonical/guests/1/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
-- `p-asm-lifter-20261004/gs-unary/canonical/guests/2/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
+Stage coverage preserves per-function compilation, guest loading, verification, first failures, imports and evidence paths. The initial GS-unary canonical stage has `cut_native_callees=false`; most later canonical stages use a native-callee cut and additional entry/ABI transformations. Their settings and local candidates differ. Adjacent totals therefore cannot isolate the gain from one instruction family. Native imports, pointer typing, remaining assembly and backend failures survive; object emission does not imply guest admission.
 
-Observed results (source statements, including failed attempts):
+Exchange target objects reach libbpf-open or pointer-access failures. A guarded exchange attempt withholds emission pending descriptors, rather than demonstrating a new verifier rejection. Dynamic-GS target `alloc_vfsmnt` reaches unresolved external BTF. The ADD target retains unmapped assembly. The saved full dynamic-GS attempt is interrupted before its separate resumed completion; dead-stackframes also records an interruption before later completion. Both attempts remain distinct in the driver-terminal extract.
 
-- `p-asm-lifter-20261004/gs-unary/canonical/guests/0/guest.log`: libbpf: failed to find BTF for extern 'phys_base': -2
-- `p-asm-lifter-20261004/gs-unary/canonical/guests/0/guest.log`: OPEN_FAIL -2
-- `p-asm-lifter-20261004/xchg-full-driver.log`: guest=1 verified=18
-- `p-asm-lifter-20261004/xchg-full-driver.log`: guest=2 verified=38
-- `p-asm-lifter-20261004/xchg-full-driver.log`: guest=3 verified=57
-- `p-asm-lifter-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=211
-- `p-asm-lifter-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=14543
-- `p-asm-lifter-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=1
+The R11 diagnostic has host-only driver coverage for `set_pte_range`, but a separate manual KVM load of `cleaned-normalized.o` reaches a denied native `folio_add_new_anon_rmap` call. The manual result and later init panic are retained separately; `guest_load=not_run` in the driver table does not erase this guest. The existing [stack-save lesson](../../lessons/fixed-frame-stacksave-r11.md) distinguishes faithful removal of redundant LLVM IR intrinsics from forbidden bytecode concealment. This archive supplies no reason to use bytecode rewriting today.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The complete user-read control/candidate tables have identical compiled and admitted function sets. The paired extract retains changed failure labels for `set_personality_64bit`, `__x64_sys_rt_sigreturn` and `to_shrink_list`; these movements are not additional admission. Targeted host-only stages remain distinct from the final targeted KVM pointer refusal, and an interrupted canonical attempt is distinct from the completed paired batches.
 
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
+Current assessment: these are frozen instruction-lowering and stock diagnostic observations for a historical entry/import pipeline. Their native-call cut, specialized entry representations and coexistence assumptions are retired by [the current design](../../design.md). Host agreement is bounded evidence, and stock loads of historical objects do not establish current closure-complete Linux admission, composed BusyBox execution or an eBPF kernel boot. No compiler or guest was rerun here.
 
-Inspection listed 165,024 regular files and read 148,306 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+The saved source resolves the earlier table holds without dropping the first headerless record or trailing assembly text. The recurring traps are recorded in [headerless tables](../../lessons/headerless-result-tables.md) and [unescaped assembly tabs](../../lessons/unescaped-tabs-in-assembly-tables.md). Earlier positional/diagnostic extracts remain intact and indexed; their inspection warnings describe the original reader, now resolved by the named supplements. After this analysis and all extracts are pushed, the aged raw archive is eligible for retirement.
 
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
 
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+Supplemental extracts: [form-probes](p-asm-lifter-20261004.tar.gz.form-probes.csv), [opcode-residue](p-asm-lifter-20261004.tar.gz.opcode-residue.csv), [named-residue](p-asm-lifter-20261004.tar.gz.named-residue.csv), [coverage-gs-unary-canonical](p-asm-lifter-20261004.tar.gz.coverage-gs-unary-canonical.csv), [coverage-map-size-probe](p-asm-lifter-20261004.tar.gz.coverage-map-size-probe.csv), [coverage-xchg-target-cut](p-asm-lifter-20261004.tar.gz.coverage-xchg-target-cut.csv), [coverage-xchg-canonical-cut](p-asm-lifter-20261004.tar.gz.coverage-xchg-canonical-cut.csv), [coverage-xchg-target-typed](p-asm-lifter-20261004.tar.gz.coverage-xchg-target-typed.csv), [coverage-xchg-target-guarded](p-asm-lifter-20261004.tar.gz.coverage-xchg-target-guarded.csv), [coverage-gs-load-target-cut](p-asm-lifter-20261004.tar.gz.coverage-gs-load-target-cut.csv), [coverage-gs-load-canonical-cut](p-asm-lifter-20261004.tar.gz.coverage-gs-load-canonical-cut.csv), [coverage-gs-dynamic-canonical-cut](p-asm-lifter-20261004.tar.gz.coverage-gs-dynamic-canonical-cut.csv), [coverage-gs-dynamic-target-atomic](p-asm-lifter-20261004.tar.gz.coverage-gs-dynamic-target-atomic.csv), [coverage-dead-lea-canonical-cut](p-asm-lifter-20261004.tar.gz.coverage-dead-lea-canonical-cut.csv), [coverage-add32mi-target-cut](p-asm-lifter-20261004.tar.gz.coverage-add32mi-target-cut.csv), [coverage-add32mi-canonical-cut](p-asm-lifter-20261004.tar.gz.coverage-add32mi-canonical-cut.csv), [coverage-r11-diagnostic-driver-target](p-asm-lifter-20261004.tar.gz.coverage-r11-diagnostic-driver-target.csv), [coverage-r11-diagnostic-run](p-asm-lifter-20261004.tar.gz.coverage-r11-diagnostic-run.csv), [coverage-dead-stackframes-canonical-cut](p-asm-lifter-20261004.tar.gz.coverage-dead-stackframes-canonical-cut.csv), [coverage-user-read-control-full](p-asm-lifter-20261004.tar.gz.coverage-user-read-control-full.csv), [coverage-user-read-candidate-full](p-asm-lifter-20261004.tar.gz.coverage-user-read-candidate-full.csv), [coverage-user-read-targeted](p-asm-lifter-20261004.tar.gz.coverage-user-read-targeted.csv), [coverage-user-read-control-one](p-asm-lifter-20261004.tar.gz.coverage-user-read-control-one.csv), [coverage-user-read-targeted-kvm](p-asm-lifter-20261004.tar.gz.coverage-user-read-targeted-kvm.csv), [stage-outcomes](p-asm-lifter-20261004.tar.gz.stage-outcomes.csv), [stage-inputs](p-asm-lifter-20261004.tar.gz.stage-inputs.csv), [user-read-paired](p-asm-lifter-20261004.tar.gz.user-read-paired.csv), [table-writers](p-asm-lifter-20261004.tar.gz.table-writers.csv), [manual-r11-guest](p-asm-lifter-20261004.tar.gz.manual-r11-guest.csv), [driver-terminals](p-asm-lifter-20261004.tar.gz.driver-terminals.csv), [host-differentials](p-asm-lifter-20261004.tar.gz.host-differentials.csv).
 
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- p-asm-lifter-20261004/gs-unary/probe-before.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv: 12 rows disagree with the table header
-- p-asm-lifter-20261004/gs-unary/probe.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-asm-lifter-20261004/gs-load/opcode-residue.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-asm-lifter-20261004/gs-load/mc-forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-asm-lifter-20261004/gs-dynamic/opcode-residue.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-asm-lifter-20261004/gs-or/unlifted-opcodes.tsv: 11 rows disagree with the table header
-- p-asm-lifter-20261004/dead-lea/unlifted-opcodes.tsv: 8 rows disagree with the table header
-
-11 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-asm-lifter-20261004.tar.gz.001.csv](p-asm-lifter-20261004.tar.gz.001.csv), [p-asm-lifter-20261004.tar.gz.002.csv](p-asm-lifter-20261004.tar.gz.002.csv), [p-asm-lifter-20261004.tar.gz.003.csv](p-asm-lifter-20261004.tar.gz.003.csv), [p-asm-lifter-20261004.tar.gz.004.csv](p-asm-lifter-20261004.tar.gz.004.csv), [p-asm-lifter-20261004.tar.gz.005.csv](p-asm-lifter-20261004.tar.gz.005.csv), [p-asm-lifter-20261004.tar.gz.006.csv](p-asm-lifter-20261004.tar.gz.006.csv), [p-asm-lifter-20261004.tar.gz.007.csv](p-asm-lifter-20261004.tar.gz.007.csv), [p-asm-lifter-20261004.tar.gz.008.csv](p-asm-lifter-20261004.tar.gz.008.csv), [p-asm-lifter-20261004.tar.gz.009.csv](p-asm-lifter-20261004.tar.gz.009.csv), [p-asm-lifter-20261004.tar.gz.010.csv](p-asm-lifter-20261004.tar.gz.010.csv), [p-asm-lifter-20261004.tar.gz.011.csv](p-asm-lifter-20261004.tar.gz.011.csv), [p-asm-lifter-20261004.tar.gz.012.csv](p-asm-lifter-20261004.tar.gz.012.csv), [p-asm-lifter-20261004.tar.gz.013.csv](p-asm-lifter-20261004.tar.gz.013.csv), [p-asm-lifter-20261004.tar.gz.014.csv](p-asm-lifter-20261004.tar.gz.014.csv), [p-asm-lifter-20261004.tar.gz.015.csv](p-asm-lifter-20261004.tar.gz.015.csv), [p-asm-lifter-20261004.tar.gz.016.csv](p-asm-lifter-20261004.tar.gz.016.csv), [p-asm-lifter-20261004.tar.gz.017.csv](p-asm-lifter-20261004.tar.gz.017.csv), [p-asm-lifter-20261004.tar.gz.018.csv](p-asm-lifter-20261004.tar.gz.018.csv).
+Original extracts: [p-asm-lifter-20261004.tar.gz.001.csv](p-asm-lifter-20261004.tar.gz.001.csv), [p-asm-lifter-20261004.tar.gz.002.csv](p-asm-lifter-20261004.tar.gz.002.csv), [p-asm-lifter-20261004.tar.gz.003.csv](p-asm-lifter-20261004.tar.gz.003.csv), [p-asm-lifter-20261004.tar.gz.004.csv](p-asm-lifter-20261004.tar.gz.004.csv), [p-asm-lifter-20261004.tar.gz.005.csv](p-asm-lifter-20261004.tar.gz.005.csv), [p-asm-lifter-20261004.tar.gz.006.csv](p-asm-lifter-20261004.tar.gz.006.csv), [p-asm-lifter-20261004.tar.gz.007.csv](p-asm-lifter-20261004.tar.gz.007.csv), [p-asm-lifter-20261004.tar.gz.008.csv](p-asm-lifter-20261004.tar.gz.008.csv), [p-asm-lifter-20261004.tar.gz.009.csv](p-asm-lifter-20261004.tar.gz.009.csv), [p-asm-lifter-20261004.tar.gz.010.csv](p-asm-lifter-20261004.tar.gz.010.csv), [p-asm-lifter-20261004.tar.gz.011.csv](p-asm-lifter-20261004.tar.gz.011.csv), [p-asm-lifter-20261004.tar.gz.012.csv](p-asm-lifter-20261004.tar.gz.012.csv), [p-asm-lifter-20261004.tar.gz.013.csv](p-asm-lifter-20261004.tar.gz.013.csv), [p-asm-lifter-20261004.tar.gz.014.csv](p-asm-lifter-20261004.tar.gz.014.csv), [p-asm-lifter-20261004.tar.gz.015.csv](p-asm-lifter-20261004.tar.gz.015.csv), [p-asm-lifter-20261004.tar.gz.016.csv](p-asm-lifter-20261004.tar.gz.016.csv), [p-asm-lifter-20261004.tar.gz.017.csv](p-asm-lifter-20261004.tar.gz.017.csv), [p-asm-lifter-20261004.tar.gz.018.csv](p-asm-lifter-20261004.tar.gz.018.csv).

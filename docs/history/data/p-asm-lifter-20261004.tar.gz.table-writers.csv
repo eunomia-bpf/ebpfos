@@ -1,0 +1,46 @@
+source,source_line,text
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,23,"static Type *scalarType(StringRef name, LLVMContext &context) {"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,33,// .smp_locks metadata so the opcode probe sees the instruction P will get.
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,36,"  if (!body.contains("".smp_locks"")) return body.str();"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,46,"            "".smp_locks"")) {"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,62,  const std::string &id = fields[0];
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,63,"  auto reject = [&] { std::cout << id << ""\tno\t\n""; };"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,64,"  if (fields[5] != ""call"") { reject(); return; }"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,65,  std::string body = afterSmpLocks(decode(fields[1]));
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,66,  std::string constraints = decode(fields[2]);
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,67,  std::string signature = decode(fields[3]);
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,80,"    gsGlobal->setSection("".data..percpu"");"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,84,"  Type *result = scalarType(resultText, context);"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,101,"      Type *type = scalarType(part, context);"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,111,"  auto *assembly = InlineAsm::get(type, body, constraints, fields[4] == ""1"");"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,133,"      value = ConstantInt::get(value->getType(), 1);"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,142,"    std::cout << id << ""\tyes\t"" << memoryOpcode << '\n';"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,146,"    std::cout << id << ""\tyes\t"" << memoryOpcode << '\n';"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,150,"    std::cout << id << ""\tyes\t"" << memoryOpcode << '\n';"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,154,"    std::cout << id << ""\tyes\t"" << memoryOpcode << '\n';"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,158,"    std::cout << id << ""\tyes\t"" << memoryOpcode << '\n';"
+p-asm-lifter-20261004/gs-unary/mc_form_probe.cpp,179,"  std::cout << id << '\t' << (lifted ? ""yes"" : ""no"") << '\t'"
+p-asm-lifter-20261004/gs-unary/residue-mc.py,4,"rows=list(csv.DictReader(open(ROOT/'results/m2-canonical-f696-20261004/standard-b691/inventory/functions.tsv'),delimiter='\t'))"
+p-asm-lifter-20261004/gs-unary/residue-mc.py,6,selected=set((ROOT/'results/m2-canonical-f696-20261004/standard-b691/functions.txt').read_text().splitlines())
+p-asm-lifter-20261004/gs-unary/residue-mc.py,14,"  seen.add(n);f=byid[n];names.add(f['function']);todo.extend(filter(None,f['internal_callees'].split(',')))"
+p-asm-lifter-20261004/gs-unary/residue-mc.py,51,"for row in csv.reader(open(ROOT/'results/m2-canonical-f696-20261004/standard-b691/whole-forms.tsv'),delimiter='\t'):"
+p-asm-lifter-20261004/gs-unary/residue-mc.py,58,opsites=collections.Counter();oproots=collections.defaultdict(set);examples={}
+p-asm-lifter-20261004/gs-unary/residue-mc.py,69,"  for name in formnames[asm,cs,sig,side_effect]:oproots[op].update(byname[name])"
+p-asm-lifter-20261004/gs-unary/residue-mc.py,70,"  examples.setdefault(op,asm[:80].replace('\n',' '))"
+p-asm-lifter-20261004/gs-unary/residue-mc.py,71,print('opcode\tsites\taffected_busybox_functions\texample')
+p-asm-lifter-20261004/gs-unary/residue-mc.py,72,"for op,n in opsites.most_common():print(f'{op}\t{n}\t{len(oproots[op])}\t{examples[op]}')"
+p-asm-lifter-20261004/dead-lea/residue.py,6,selected=set((ROOT/'results/m2-canonical-f696-20261004/standard-b691/functions.txt').read_text().splitlines())
+p-asm-lifter-20261004/dead-lea/residue.py,14,"  seen.add(n);f=byid[n];names.add(f['function']);todo.extend(filter(None,f['internal_callees'].split(',')))"
+p-asm-lifter-20261004/dead-lea/residue.py,51,"for row in csv.reader(open(ROOT/'results/u-closure-20261004/canonical-cut/whole-forms.tsv'),delimiter='\t'):"
+p-asm-lifter-20261004/dead-lea/residue.py,58,opsites=collections.Counter();oproots=collections.defaultdict(set);examples={}
+p-asm-lifter-20261004/dead-lea/residue.py,69,"  for name in formnames[asm,cs,sig,side_effect]:oproots[op].update(byname[name])"
+p-asm-lifter-20261004/dead-lea/residue.py,70,"  examples.setdefault(op,asm[:80].replace('\n',' '))"
+p-asm-lifter-20261004/dead-lea/residue.py,71,print('opcode\tsites\taffected_busybox_functions\texample')
+p-asm-lifter-20261004/dead-lea/residue.py,72,"for op,n in opsites.most_common():print(f'{op}\t{n}\t{len(oproots[op])}\t{examples[op]}')"
+p-asm-lifter-20261004/gs-xadd/residue.py,14,"  seen.add(n);f=byid[n];names.add(f['function']);todo.extend(filter(None,f['internal_callees'].split(',')))"
+p-asm-lifter-20261004/gs-xadd/residue.py,57,"for row in csv.reader(open(ROOT/'.build/p-atomicxor8-20261003/whole-forms.tsv'),delimiter='\t'):"
+p-asm-lifter-20261004/gs-xadd/residue.py,64,opsites=collections.Counter();oproots=collections.defaultdict(set);examples={}
+p-asm-lifter-20261004/gs-xadd/residue.py,75,"  for name in formnames[asm,cs,sig,side_effect]:oproots[op].update(byname[name])"
+p-asm-lifter-20261004/gs-xadd/residue.py,76,"  examples.setdefault(op,asm[:80].replace('\n',' '))"
+p-asm-lifter-20261004/gs-xadd/residue.py,77,print('opcode\tsites\taffected_busybox_functions\texample')
+p-asm-lifter-20261004/gs-xadd/residue.py,78,"for op,n in opsites.most_common():print(f'{op}\t{n}\t{len(oproots[op])}\t{examples[op]}')"

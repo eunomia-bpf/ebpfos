@@ -1,0 +1,2 @@
+stage,link_unit,id,function,source,internal_calls,internal_callees,donor_calls,indirect_calls,asm_sites,closure_defs,native_imports,missing_btf_fallbacks,compiled_exports,native_calls,bpf_codegen,guest_load,verified,first_failure,koperation_classes,evidence
+map-size-probe,vmlinux,11453,mod_node_page_state,kernel-src/mm/vmstat.c,0,,0,0,5,2,0,0,,0,pass,fail,fail,verifier_pointer_type,,/workspaces/repository/results/p-asm-lifter-20261004/map-size-probe/work/11453;/workspaces/repository/results/p-asm-lifter-20261004/map-size-probe/guests/0/guest.log

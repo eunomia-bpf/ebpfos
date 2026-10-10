@@ -1,0 +1,100 @@
+source,source_line,text
+p-asm-lifter-20261004/xchg-full-driver.log,11,guest=1 verified=18
+p-asm-lifter-20261004/xchg-full-driver.log,12,guest=2 verified=38
+p-asm-lifter-20261004/xchg-full-driver.log,13,guest=3 verified=57
+p-asm-lifter-20261004/xchg-full-driver.log,14,guest=4 verified=73
+p-asm-lifter-20261004/xchg-full-driver.log,15,guest=5 verified=88
+p-asm-lifter-20261004/xchg-full-driver.log,16,guest=6 verified=114
+p-asm-lifter-20261004/xchg-full-driver.log,17,guest=7 verified=129
+p-asm-lifter-20261004/xchg-full-driver.log,18,guest=8 verified=143
+p-asm-lifter-20261004/xchg-full-driver.log,19,guest=9 verified=159
+p-asm-lifter-20261004/xchg-full-driver.log,20,total=1031 bpf=882 verified=159
+p-asm-lifter-20261004/gs-load-driver.log,11,guest=1 verified=18
+p-asm-lifter-20261004/gs-load-driver.log,12,guest=2 verified=38
+p-asm-lifter-20261004/gs-load-driver.log,13,guest=3 verified=57
+p-asm-lifter-20261004/gs-load-driver.log,14,guest=4 verified=72
+p-asm-lifter-20261004/gs-load-driver.log,15,guest=5 verified=81
+p-asm-lifter-20261004/gs-load-driver.log,16,guest=6 verified=101
+p-asm-lifter-20261004/gs-load-driver.log,17,guest=7 verified=116
+p-asm-lifter-20261004/gs-load-driver.log,18,guest=8 verified=130
+p-asm-lifter-20261004/gs-load-driver.log,19,guest=9 verified=146
+p-asm-lifter-20261004/gs-load-driver.log,20,total=1031 bpf=881 verified=146
+p-asm-lifter-20261004/gs-unary/canonical-driver.log,5,guest=1 verified=38
+p-asm-lifter-20261004/gs-unary/canonical-driver.log,6,guest=2 verified=68
+p-asm-lifter-20261004/gs-unary/canonical-driver.log,7,guest=3 verified=95
+p-asm-lifter-20261004/gs-unary/canonical-driver.log,8,total=1031 bpf=265 verified=95
+p-asm-lifter-20261004/add32mi-target-driver.log,1,total=4 bpf=0 verified=0
+p-asm-lifter-20261004/xchg-target-guarded-driver.log,1,total=2 bpf=0 verified=0
+p-asm-lifter-20261004/gs-dynamic-canonical.log,15,KeyboardInterrupt
+p-asm-lifter-20261004/dead-lea/canonical-cut-driver.log,12,guest=1 verified=18
+p-asm-lifter-20261004/dead-lea/canonical-cut-driver.log,13,guest=2 verified=36
+p-asm-lifter-20261004/dead-lea/canonical-cut-driver.log,14,guest=3 verified=52
+p-asm-lifter-20261004/dead-lea/canonical-cut-driver.log,15,guest=4 verified=69
+p-asm-lifter-20261004/dead-lea/canonical-cut-driver.log,16,guest=5 verified=78
+p-asm-lifter-20261004/dead-lea/canonical-cut-driver.log,17,guest=6 verified=99
+p-asm-lifter-20261004/dead-lea/canonical-cut-driver.log,18,guest=7 verified=116
+p-asm-lifter-20261004/dead-lea/canonical-cut-driver.log,19,guest=8 verified=126
+p-asm-lifter-20261004/dead-lea/canonical-cut-driver.log,20,guest=9 verified=140
+p-asm-lifter-20261004/dead-lea/canonical-cut-driver.log,21,total=1031 bpf=861 verified=140
+p-asm-lifter-20261004/xchg-target-driver.log,1,guest=1 verified=0
+p-asm-lifter-20261004/xchg-target-driver.log,2,total=2 bpf=2 verified=0
+p-asm-lifter-20261004/add32mi-full-driver.log,11,guest=1 verified=18
+p-asm-lifter-20261004/add32mi-full-driver.log,12,guest=2 verified=38
+p-asm-lifter-20261004/add32mi-full-driver.log,13,guest=3 verified=57
+p-asm-lifter-20261004/add32mi-full-driver.log,14,guest=4 verified=72
+p-asm-lifter-20261004/add32mi-full-driver.log,15,guest=5 verified=81
+p-asm-lifter-20261004/add32mi-full-driver.log,16,guest=6 verified=101
+p-asm-lifter-20261004/add32mi-full-driver.log,17,guest=7 verified=116
+p-asm-lifter-20261004/add32mi-full-driver.log,18,guest=8 verified=130
+p-asm-lifter-20261004/add32mi-full-driver.log,19,guest=9 verified=146
+p-asm-lifter-20261004/add32mi-full-driver.log,20,total=1031 bpf=881 verified=146
+p-asm-lifter-20261004/gs-load-target-driver.log,1,guest=1 verified=0
+p-asm-lifter-20261004/gs-load-target-driver.log,2,total=40 bpf=12 verified=0
+p-asm-lifter-20261004/gs-dynamic-canonical-resume.log,9,guest=1 verified=18
+p-asm-lifter-20261004/gs-dynamic-canonical-resume.log,10,guest=2 verified=38
+p-asm-lifter-20261004/gs-dynamic-canonical-resume.log,11,guest=3 verified=57
+p-asm-lifter-20261004/gs-dynamic-canonical-resume.log,12,guest=4 verified=73
+p-asm-lifter-20261004/gs-dynamic-canonical-resume.log,13,guest=5 verified=88
+p-asm-lifter-20261004/gs-dynamic-canonical-resume.log,14,guest=6 verified=114
+p-asm-lifter-20261004/gs-dynamic-canonical-resume.log,15,guest=7 verified=128
+p-asm-lifter-20261004/gs-dynamic-canonical-resume.log,16,guest=8 verified=143
+p-asm-lifter-20261004/gs-dynamic-canonical-resume.log,17,guest=9 verified=159
+p-asm-lifter-20261004/gs-dynamic-canonical-resume.log,18,total=1031 bpf=886 verified=159
+p-asm-lifter-20261004/xchg-target-typed-driver.log,1,guest=1 verified=0
+p-asm-lifter-20261004/xchg-target-typed-driver.log,2,total=2 bpf=2 verified=0
+p-asm-lifter-20261004/dead-stackframes/driver.log,14,KeyboardInterrupt
+p-asm-lifter-20261004/dead-stackframes/driver.log,18,guest=1 verified=19
+p-asm-lifter-20261004/dead-stackframes/driver.log,19,guest=2 verified=36
+p-asm-lifter-20261004/dead-stackframes/driver.log,20,guest=3 verified=52
+p-asm-lifter-20261004/dead-stackframes/driver.log,21,guest=4 verified=69
+p-asm-lifter-20261004/dead-stackframes/driver.log,22,guest=5 verified=80
+p-asm-lifter-20261004/dead-stackframes/driver.log,23,guest=6 verified=101
+p-asm-lifter-20261004/dead-stackframes/driver.log,24,guest=7 verified=116
+p-asm-lifter-20261004/dead-stackframes/driver.log,25,guest=8 verified=126
+p-asm-lifter-20261004/dead-stackframes/driver.log,26,guest=9 verified=140
+p-asm-lifter-20261004/dead-stackframes/driver.log,27,total=1031 bpf=857 verified=140
+p-asm-lifter-20261004/user-read/candidate-full-driver.log,3,guest=1 verified=18
+p-asm-lifter-20261004/user-read/candidate-full-driver.log,4,guest=2 verified=38
+p-asm-lifter-20261004/user-read/candidate-full-driver.log,5,guest=3 verified=57
+p-asm-lifter-20261004/user-read/candidate-full-driver.log,6,guest=4 verified=73
+p-asm-lifter-20261004/user-read/candidate-full-driver.log,7,guest=5 verified=83
+p-asm-lifter-20261004/user-read/candidate-full-driver.log,8,guest=6 verified=104
+p-asm-lifter-20261004/user-read/candidate-full-driver.log,9,guest=7 verified=119
+p-asm-lifter-20261004/user-read/candidate-full-driver.log,10,guest=8 verified=131
+p-asm-lifter-20261004/user-read/candidate-full-driver.log,11,guest=9 verified=146
+p-asm-lifter-20261004/user-read/candidate-full-driver.log,12,total=1031 bpf=868 verified=146
+p-asm-lifter-20261004/user-read/targeted-driver.log,1,total=3 bpf=1 verified=0
+p-asm-lifter-20261004/user-read/control-one-driver.log,1,total=1 bpf=1 verified=0
+p-asm-lifter-20261004/user-read/canonical-driver.log,14,KeyboardInterrupt
+p-asm-lifter-20261004/user-read/control-full-driver.log,3,guest=1 verified=18
+p-asm-lifter-20261004/user-read/control-full-driver.log,4,guest=2 verified=38
+p-asm-lifter-20261004/user-read/control-full-driver.log,5,guest=3 verified=57
+p-asm-lifter-20261004/user-read/control-full-driver.log,6,guest=4 verified=73
+p-asm-lifter-20261004/user-read/control-full-driver.log,7,guest=5 verified=83
+p-asm-lifter-20261004/user-read/control-full-driver.log,8,guest=6 verified=104
+p-asm-lifter-20261004/user-read/control-full-driver.log,9,guest=7 verified=119
+p-asm-lifter-20261004/user-read/control-full-driver.log,10,guest=8 verified=131
+p-asm-lifter-20261004/user-read/control-full-driver.log,11,guest=9 verified=146
+p-asm-lifter-20261004/user-read/control-full-driver.log,12,total=1031 bpf=868 verified=146
+p-asm-lifter-20261004/user-read/targeted-kvm-driver.log,1,guest=1 verified=0
+p-asm-lifter-20261004/user-read/targeted-kvm-driver.log,2,total=3 bpf=1 verified=0

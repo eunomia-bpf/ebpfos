@@ -1,0 +1,2 @@
+stage,link_unit,id,function,source,internal_calls,internal_callees,donor_calls,indirect_calls,asm_sites,closure_defs,native_imports,missing_btf_fallbacks,compiled_exports,native_calls,bpf_codegen,guest_load,verified,first_failure,koperation_classes,evidence
+user-read/control-one,vmlinux,1377,fpu__restore_sig,kernel-src/arch/x86/kernel/fpu/signal.c,8,,0,0,25,33,6,0,,8,pass,not_run,not_run,,,/workspaces/repository/results/p-asm-lifter-20261004/user-read/control-one/work/1377

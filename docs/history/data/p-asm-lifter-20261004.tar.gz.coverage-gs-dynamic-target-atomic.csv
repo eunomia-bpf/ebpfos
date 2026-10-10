@@ -1,0 +1,2 @@
+stage,link_unit,id,function,source,internal_calls,internal_callees,donor_calls,indirect_calls,asm_sites,closure_defs,native_imports,missing_btf_fallbacks,compiled_exports,native_calls,bpf_codegen,guest_load,verified,first_failure,koperation_classes,evidence
+gs-dynamic/target-atomic,vmlinux,13562,alloc_vfsmnt,kernel-src/fs/namespace.c,11,,0,0,1,8,9,0,,11,pass,fail,fail,unresolved_external_btf,,/workspaces/repository/results/p-asm-lifter-20261004/gs-dynamic/target-atomic/work/13562;/workspaces/repository/results/p-asm-lifter-20261004/gs-dynamic/target-atomic/guests/0/guest.log

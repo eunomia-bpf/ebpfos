@@ -1,0 +1,2 @@
+stage,link_unit,id,function,source,internal_calls,internal_callees,donor_calls,indirect_calls,asm_sites,closure_defs,native_imports,missing_btf_fallbacks,compiled_exports,native_calls,bpf_codegen,guest_load,verified,first_failure,koperation_classes,evidence
+r11-diagnostic/driver-target,vmlinux,11936,set_pte_range,kernel-src/mm/memory.c,3,,0,0,1,4,3,0,,3,pass,not_run,not_run,,,/workspaces/repository/results/p-asm-lifter-20261004/r11-diagnostic/driver-target/work/11936

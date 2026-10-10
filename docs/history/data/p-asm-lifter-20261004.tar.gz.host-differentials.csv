@@ -1,0 +1,29 @@
+source,source_line,text
+p-asm-lifter-20261004/gs-unary/differential.log,1,P_X86_LOWER changed=5 unmapped=0
+p-asm-lifter-20261004/gs-unary/differential.log,2,P_X86_LOWER changed=0 unmapped=2
+p-asm-lifter-20261004/gs-unary/differential.log,3,GS INC/DEC32/64 and DEC equality: 100000 random inputs each
+p-asm-lifter-20261004/gs-unary/memory-rmw-regression.log,1,P_X86_LOWER changed=10 unmapped=0
+p-asm-lifter-20261004/gs-unary/memory-rmw-regression.log,2,P_X86_LOWER changed=0 unmapped=4
+p-asm-lifter-20261004/gs-unary/memory-rmw-regression.log,3,memory ADD/SUB/INC/DEC 32/64: 100000 native differential inputs each
+p-asm-lifter-20261004/gs-unary/gs-memory-regression.log,1,P_X86_LOWER changed=15 unmapped=3
+p-asm-lifter-20261004/gs-unary/gs-memory-regression.log,2,"GS ADD32/64, XADD32/64, OR32/64, fields, MOV32 and read: 100000 native differential inputs each"
+p-asm-lifter-20261004/gs-unary/memory-flag-regression.log,1,P_X86_LOWER changed=5 unmapped=0
+p-asm-lifter-20261004/gs-unary/memory-flag-regression.log,2,P_X86_LOWER changed=0 unmapped=3
+p-asm-lifter-20261004/gs-unary/memory-flag-regression.log,3,memory ADD/SUB sign and zero flags 32/64: 100000 native differential inputs each
+p-asm-lifter-20261004/gs-native-differential.log,1,P_X86_LOWER changed=10 unmapped=4
+p-asm-lifter-20261004/gs-native-differential.log,2,"GS ADD32/64, field ADD32, MOV32 and existing read: 100000 native differential inputs each"
+p-asm-lifter-20261004/gs-or/native-differential.log,1,P_X86_LOWER changed=15 unmapped=3
+p-asm-lifter-20261004/gs-or/native-differential.log,2,"GS ADD32/64, XADD32/64, OR32/64, fields, MOV32 and read: 100000 native differential inputs each"
+p-asm-lifter-20261004/gs-xadd/native-differential.log,1,P_X86_LOWER changed=11 unmapped=3
+p-asm-lifter-20261004/gs-xadd/native-differential.log,2,"GS ADD32/64, XADD32/64, fields, MOV32 and read: 100000 native differential inputs each"
+p-asm-lifter-20261004/dead-lea/differential.log,1,P_X86_LOWER changed=1 unmapped=0
+p-asm-lifter-20261004/dead-lea/differential.log,2,P_X86_LOWER changed=0 unmapped=3
+p-asm-lifter-20261004/dead-lea/differential.log,3,dead LEA64r: 100000 native differential inputs
+p-asm-lifter-20261004/dead-lea/mul-regression.log,1,P_X86_LOWER changed=1 unmapped=0
+p-asm-lifter-20261004/dead-lea/mul-regression.log,2,P_X86_LOWER changed=0 unmapped=2
+p-asm-lifter-20261004/dead-lea/mul-regression.log,3,MUL64r: 100000 native differential inputs
+p-asm-lifter-20261004/dead-lea/scalar-regression.log,1,P_X86_LOWER changed=47 unmapped=0
+p-asm-lifter-20261004/dead-lea/scalar-regression.log,2,MC opcode native differential fixtures: match
+p-asm-lifter-20261004/locked-cmpxchg/native-differential.log,1,P_X86_LOWER changed=6 unmapped=0
+p-asm-lifter-20261004/locked-cmpxchg/native-differential.log,2,P_X86_LOWER changed=0 unmapped=2
+p-asm-lifter-20261004/locked-cmpxchg/native-differential.log,3,"CMPXCHG32rm/64rm flag/old, locked 64 old/flag: 100000 native differential inputs each"
