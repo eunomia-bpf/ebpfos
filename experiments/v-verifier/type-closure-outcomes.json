@@ -855,7 +855,7 @@
         0
       ],
       "failure": "R4 bitwise operator &= on pointer prohibited",
-      "evidence": "results/v-tree-next-library-inline-2d3e88d-20261007.tar.gz",
+      "evidence": "docs/history/data/v-tree-next-library-inline-2d3e88d-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-INLINING.md"
     },
     {
@@ -1075,7 +1075,7 @@
         0,
         0
       ],
-      "source_evidence": "results/v-tree-first-library-inline-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-tree-first-library-inline-2d3e88d-20261007.tar.gz.md",
       "canonical_admission_evidence": "docs/history/data/v-tree-first-library-inline-canonical-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-INLINING.md",
       "native_oracle": "Original Linux x86 closure, run separately in four-vCPU KVM on identical whole-node logical inputs.",
@@ -1146,12 +1146,12 @@
         "source_producers": 8,
         "low_mask": 3
       },
-      "source_evidence": "results/v-tree-next-private-slots-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-tree-next-private-slots-2d3e88d-20261007.tar.gz.md",
       "canonical_admission_evidence": "docs/history/data/v-tree-next-private-slots-canonical-20261007.tar.gz.md",
       "compiler_diagnostic_evidence": "docs/history/data/v-private-encoded-slots-unit-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-PRIVATE-PARENTS.md",
       "native_oracle": "Original Linux x86 closure, run separately in four-vCPU KVM on identical whole-node logical inputs.",
-      "baseline_evidence": "results/v-tree-next-library-inline-2d3e88d-20261007.tar.gz",
+      "baseline_evidence": "docs/history/data/v-tree-next-library-inline-2d3e88d-20261007.tar.gz.md",
       "baseline_classes_a_b_c": [
         0,
         1,
@@ -1191,7 +1191,7 @@
         0,
         0
       ],
-      "source_evidence": "results/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz.md",
       "canonical_admission_evidence": "docs/history/data/v-tree-first-expanded-words-canonical-20261007.tar.gz.md",
       "compiler_diagnostic_evidence": "docs/history/data/v-tree-expanded-observer-unit-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-TOPOLOGIES.md",
@@ -1207,7 +1207,7 @@
       "original_256_records_identical": true,
       "volatile_full_word_observations": 4,
       "independent_output_flags": 4,
-      "previous_recorded_selection": "results/v-tree-first-library-inline-2d3e88d-20261007.tar.gz"
+      "previous_recorded_selection": "docs/history/data/v-tree-first-library-inline-2d3e88d-20261007.tar.gz.md"
     },
     {
       "inlined_source_roots": [
@@ -1241,7 +1241,7 @@
         0,
         0
       ],
-      "source_evidence": "results/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz.md",
       "canonical_admission_evidence": "docs/history/data/v-tree-next-expanded-words-canonical-20261007.tar.gz.md",
       "compiler_diagnostic_evidence": "docs/history/data/v-tree-expanded-observer-unit-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-TOPOLOGIES.md",
@@ -1257,7 +1257,7 @@
       "original_256_records_identical": true,
       "volatile_full_word_observations": 4,
       "independent_output_flags": 4,
-      "previous_recorded_selection": "results/v-tree-next-private-slots-2d3e88d-20261007.tar.gz",
+      "previous_recorded_selection": "docs/history/data/v-tree-next-private-slots-2d3e88d-20261007.tar.gz.md",
       "private_encoded_slot_proof": {
         "decoders": 1,
         "cells": 4,
@@ -1301,7 +1301,7 @@
         0,
         0
       ],
-      "source_evidence": "results/v-kset-init-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-kset-init-2d3e88d-20261007.tar.gz.md",
       "canonical_admission_evidence": "docs/history/data/v-kset-init-canonical-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-BITFIELD-UPDATES.md",
       "native_oracle": "Original Linux x86 closure run separately in four-vCPU KVM on identical complete private inputs.",
@@ -1347,7 +1347,7 @@
         0,
         0
       ],
-      "source_evidence": "results/v-rcu-callback-lists-scalar-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-rcu-callback-lists-scalar-20261007.tar.gz.md",
       "canonical_admission_evidence": "docs/history/data/v-rcu-callback-lists-canonical-20261007.tar.gz.md",
       "report": "experiments/v-verifier/TYPE-CLOSURE-RCU-CALLBACK-LISTS.md",
       "native_oracle": "Original Linux x86 IR run separately in four-vCPU KVM with the same export-built private inputs.",
