@@ -10,6 +10,17 @@ The 2026-10-10 [a028b3bf varargs control](https://github.com/eunomia-bpf/ebpfos/
 
 ## Root cause
 
+The [132432 changed-leaf checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-early-changed-leaves.md)
+add a related capacity case: twelve changed prepared leaves yield four named
+admissions and four closed source graphs, but only two whole-load successes.
+`get_MP_intsrc_index` and `find_irq_entry` retain named success markers despite
+ENOSPC; five raw records retain the frozen log-capacity label, including three
+entry jump-budget stops whose named bodies are unchecked. The saved audit
+checks all twelve raw/cache triplets and real global root-body bytes. Neither
+the 32.510685-second selected clock nor its positive-only baseline selection
+supplies whole-image timing, losses or per-rule attribution. No test entry
+executes and no missing check is inferred from the limited log.
+
 The [132432 closed-nonleaf checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-early-closed-nonleaf.md)
 repeat this distinction with two newly compiled original roots and three real
 callees. Both roots admit independently, but `inode_set_ctime_deleg`'s load
