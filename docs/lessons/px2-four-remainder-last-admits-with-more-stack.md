@@ -5,6 +5,9 @@ compiler frames, static stack accesses and peak verifier states grew.
 
 ## What happened
 
+On 2026-10-10, [28971933](https://github.com/eunomia-bpf/ebpfos/commit/28971933e2bf9c5006bf768f0f9c2b8c0021e3e4)
+published this measured source-shape comparison.
+
 The [remainder-placement prototype](../../experiments/proto/bpf-loop-four-remainder-placement/README.md)
 compares four-visit pointer countdown loops at bounds 34/35/36. Only remainder
 placement differs between same-bound builds: up to three visits before or after
@@ -46,6 +49,16 @@ admitted work with the first form's capped failure, never modified verifier limi
 
 ## Options and trade-offs
 
+Keeping remainder first preserves the earlier simple countdown shape but
+rejects these bounds. Moving it last retains ordered source visits while
+carrying remainder state across the loop; the measured price is a larger
+frame and more static stack accesses. Both use ordinary compiler output and
+unchanged stock verification, fitting [Design Compilation](../design.md).
+A generic Linux transformation would additionally need a source argument
+for every intermediate effect and exit; final fixture snapshots alone do
+not provide it. Raising budgets or capping Linux work would violate that
+design. [Measured comparison](../../experiments/proto/bpf-loop-four-remainder-placement/README.md).
+
 Native entry bytes fall 1,407 to 1,323. Admitted last entries load 922 BPF slots,
 JIT 5,036 total/1,492 entry bytes; first entries have no loaded/JIT sizes because
 admission fails. No CPU performance inference follows. Bounds 37/38/39 are a
@@ -64,3 +77,9 @@ compiler rule or WK fix.
 Measure the actual admission after changes to loop/remainder placement. Compare
 work counters with their stopping causes alongside code and stack, and separate
 successful statistics from detailed failure traces.
+
+## Related lessons
+
+[First-placement failures](px2-four-visit-groups-retain-bounds-but-exhaust-work.md),
+[equal counters through 39](px2-four-visit-work-counters-stay-equal-through-39.md),
+[the tenth group](px2-four-last-hits-work-limit-at-40.md).

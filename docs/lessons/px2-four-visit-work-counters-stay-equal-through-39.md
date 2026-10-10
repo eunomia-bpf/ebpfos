@@ -5,6 +5,9 @@ measured verification work within the same maximum number of full groups.
 
 ## What happened
 
+On 2026-10-10, [86b963de](https://github.com/eunomia-bpf/ebpfos/commit/86b963de2bf4614c487835fe6a65b948ae3ff752)
+published these next-bound controls.
+
 The [next-bounds prototype](../../experiments/proto/bpf-loop-four-next-bounds/README.md)
 changes only guards to 37/38/39 for first/last remainder placement in four-visit
 pointer walks. The fixture body and compiler flags remain unchanged. Clang
@@ -45,6 +48,14 @@ boundary is unmeasured; admission through 39 supplies no claim above it.
 
 ## Options and trade-offs
 
+Measuring each remainder class costs additional scoped loads and execution
+but tests whether the preceding result extends within the same group count.
+Extrapolating from code size or bound 36 would save experiment effort while
+leaving the actual stock verdict unknown. Keeping unchanged limits and source
+effect order fits [Design Compilation/Verification](../design.md); the result
+does not justify imposing a smaller bound on Linux or a generic grouping rule.
+[Measured scope](../../experiments/proto/bpf-loop-four-next-bounds/README.md).
+
 Admitted last entries retain 922 loaded slots and JIT 5,036 total/1,492 entry
 bytes. First entries have no loaded/JIT sizes because admission fails. Additional
 source work does not imply more verification work or equal CPU time. Bounds
@@ -63,3 +74,9 @@ records the preceding source-shape comparison. No generic lowering or WK fix fol
 Record exact guard bounds, group/remainder shapes, ordinary compiler output and
 stock stopping causes. Measure newly admitted input lengths and retain the actual
 counter series; do not extrapolate a boundary from a run of equal counters.
+
+## Related lessons
+
+[Remainder placement](px2-four-remainder-last-admits-with-more-stack.md),
+[the tenth group](px2-four-last-hits-work-limit-at-40.md),
+[repeated loop checking](px2-repeated-loop-proof-work.md).
