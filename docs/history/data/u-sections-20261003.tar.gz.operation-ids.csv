@@ -1,0 +1,10 @@
+source,line,operation,image_btf_function_id
+u-sections-20261003/koperation-canonical-ids.tsv,1,xadd64,29699
+u-sections-20261003/koperation-canonical-ids.tsv,2,atomic64,29692
+u-sections-20261003/koperation-canonical-ids.tsv,3,atomic32,29691
+u-sections-20261003/koperation-canonical-ids.tsv,4,bit64,29693
+u-sections-20261003/koperation-canonical-ids.tsv,5,compiler_barrier,29695
+u-sections-20261003/koperation-canonical-ids.tsv,6,tzcnt64,29698
+u-sections-20261003/koperation-canonical-ids.tsv,7,load32,29697
+u-sections-20261003/koperation-canonical-ids.tsv,8,current_task,29696
+u-sections-20261003/koperation-canonical-ids.tsv,9,cmp_mask,29694

@@ -1,65 +1,18 @@
 # u-sections-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/u-sections-20261003.tar.gz`. Run date 2026-10-03 (name); lane U; stored allocation 379,555,840 bytes.
+Raw: `results/u-sections-20261003.tar.gz`. Date, storage and current raw status: [inventory](INDEX.md).
 
-The existing committed analysis describes the experiment and its inputs:
+This archive covers the matching-image x86 section-convention work: metadata-only, single/nested/auxiliary and exception-spanning alternatives, type-4 exception lowering, the full feature vector and conditional nofault-load fallback. The [single-alternative report](../../../experiments/u-imports/SECTION-CONVENTIONS-ALTERNATIVES.md), [auxiliary report](../../../experiments/u-imports/SECTION-CONVENTIONS-AUX-ALTERNATIVES.md), [exception-alternative report](../../../experiments/u-imports/SECTION-CONVENTIONS-EXCEPTION-ALTERNATIVES.md) and [conditional-fallback report](../../../experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md) analyze the corresponding saved attempts.
 
-From [experiments/u-imports/SECTION-CONVENTIONS-ALTERNATIVES.md](../../../experiments/u-imports/SECTION-CONVENTIONS-ALTERNATIVES.md):
+Inputs use the optimized matching Linux IR and image identified in those reports, Clang/LLVM 18.1.3, pinned P revision `33455a62f7e1814dcbfb484e1d00ba9f8b51afa3`, named guest feature bits, matching-image operation IDs and a fixed BusyBox-observed function cohort. This revision identifies the pinned assembly plugin and shared helpers; it does not identify every U pass variant. The [diagnostic CSV](u-sections-20261003.tar.gz.diagnostics.csv) preserves the actual inputs, stage totals, guest identities and completion/load markers.
 
-> The matching image is
-> `65dcb7cd92d23fc92fd259ba1cb888f390c5dded187fde2adc1e973afc388d80`;
-> the optimized IR SHA-256 is
-> `6711fdb806cada815cbcc36441cfd07128a445c75a3a8328a47993f7d574b726`.
-> The named feature/bug vector came from all four KVM CPUs using this image,
-> with SHA-256 `f8c954dc7b4d625aee531b808c9fd4dca13a729f5f8f180a155c03e77ddbbeff`.
-> Its hash is recorded in the driver build inputs. The whole-image inventory
-> selects 815 of 1,693 alternative sites; 878 remain as asm. Raw vector and
-> inventory: `results/u-sections-20261003/cpu-feature-bits-v2.tsv` and
-> `results/u-sections-20261003/alt-selected-current.tsv`.
+The [feature CSV](u-sections-20261003.tar.gz.features.csv) names bit, presence and printed feature/bug name from the three saved vectors, preserving their original source lines and the deliberately absent control separately. Comments are vector metadata, not a header. The [historical feature writer](https://github.com/eunomia-bpf/ebpfos/blob/af17ef5c0/experiments/u-imports/extract-guest-features.py) and C++ section consumer establish the format: absent named bits differ from unknown bits, and bit 117 is ALWAYS. The [operation-ID CSV](u-sections-20261003.tar.gz.operation-ids.csv) names operation and image-local decimal BTF function ID, as emitted by the [pinned writer](https://github.com/eunomia-bpf/ebpfos/blob/33455a62f7e1814dcbfb484e1d00ba9f8b51afa3/tools/componentizer/plan/koperation_image_ids.sh). These are compilation inputs, not admission verdicts. Original positional extracts remain intact.
 
-Recorded command/input/tool observations:
+The supplemental outcome CSVs retain every saved function result for each stage, including the separate focused nofault-load check. Alternative selection changes compilation without increasing admissions in this cohort; auxiliary/exception aggregate compile changes do not establish gains caused by those specific forms. Full-feature and conditional-fallback compile/load/verification verdicts are equal. Saved first-failure classifications change for `sched_ttwu_pending`, `thread_group_cputime` and `d_flags_for_inode`; equal verdicts do not mean identical diagnostics. Failed external-BTF resolution and stock rejections remain visible. The conditional run also retains its successful isolated retry after a split printk result. Load-only synthetic entries and begin/end guest markers establish the recorded admission scope, not execution of the original Linux bodies. Focused native source/CFG controls are diagnostics.
 
-- `u-sections-20261003/canonical-aux/guests/0/guest.log`: Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026
-- `u-sections-20261003/canonical-aux/guests/1/guest.log`: Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026
-- `u-sections-20261003/canonical-aux/guests/2/guest.log`: Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026
+These historical conclusions remain useful for section interpretation and effect ordering. They do not establish current compiler gains, whole-kernel boot, generic fault equivalence or current component authority. Native imports and arena/coexistence mechanisms from these attempts are retired by the current design. No compiler or KVM run was repeated in this review. All selected tables and logs were streamed; no IR, BTF or image was copied.
 
-Observed results (source statements, including failed attempts):
-
-- `u-sections-20261003/canonical-aux/guests/0/guest.log`: libbpf: failed to find BTF for extern 'phys_base': -2
-- `u-sections-20261003/canonical-aux/guests/0/guest.log`: OPEN_FAIL -2
-- `u-sections-20261003/alt-selected-final.tsv`: rows=51341
-- `u-sections-20261003/alt-selected-final.tsv`: counts.kind.module_asm=14212
-- `u-sections-20261003/alt-selected-final.tsv`: counts.kind.asm=32516
-- `u-sections-20261003.tar.gz:artifact-counts`: member_bytes=1127434611
-- `u-sections-20261003.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=83
-- `u-sections-20261003.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=1852
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 48,498 regular files and read 46,129 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
+CSV extracts: [u-sections-20261003.tar.gz.001.csv](u-sections-20261003.tar.gz.001.csv), [u-sections-20261003.tar.gz.002.csv](u-sections-20261003.tar.gz.002.csv), [u-sections-20261003.tar.gz.003.csv](u-sections-20261003.tar.gz.003.csv), [u-sections-20261003.tar.gz.004.csv](u-sections-20261003.tar.gz.004.csv), [u-sections-20261003.tar.gz.005.csv](u-sections-20261003.tar.gz.005.csv), [u-sections-20261003.tar.gz.006.csv](u-sections-20261003.tar.gz.006.csv), [u-sections-20261003.tar.gz.007.csv](u-sections-20261003.tar.gz.007.csv), [u-sections-20261003.tar.gz.008.csv](u-sections-20261003.tar.gz.008.csv), [u-sections-20261003.tar.gz.009.csv](u-sections-20261003.tar.gz.009.csv), [u-sections-20261003.tar.gz.features.csv](u-sections-20261003.tar.gz.features.csv), [u-sections-20261003.tar.gz.operation-ids.csv](u-sections-20261003.tar.gz.operation-ids.csv), [u-sections-20261003.tar.gz.outcomes-001.csv](u-sections-20261003.tar.gz.outcomes-001.csv), [u-sections-20261003.tar.gz.outcomes-002.csv](u-sections-20261003.tar.gz.outcomes-002.csv), [u-sections-20261003.tar.gz.outcomes-003.csv](u-sections-20261003.tar.gz.outcomes-003.csv), [u-sections-20261003.tar.gz.diagnostics.csv](u-sections-20261003.tar.gz.diagnostics.csv).
 
 Reader inspection version: 9.
-
 Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- u-sections-20261003/cpu-feature-bits.tsv: 288 rows disagree with the table header
-- u-sections-20261003/cpu-feature-bits.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-sections-20261003/koperation-canonical-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-sections-20261003/cpu-feature-bits-absent.tsv: 288 rows disagree with the table header
-- u-sections-20261003/cpu-feature-bits-absent.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-sections-20261003/cpu-feature-bits-v2.tsv: 318 rows disagree with the table header
-- u-sections-20261003/cpu-feature-bits-v2.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [u-sections-20261003.tar.gz.001.csv](u-sections-20261003.tar.gz.001.csv), [u-sections-20261003.tar.gz.002.csv](u-sections-20261003.tar.gz.002.csv), [u-sections-20261003.tar.gz.003.csv](u-sections-20261003.tar.gz.003.csv), [u-sections-20261003.tar.gz.004.csv](u-sections-20261003.tar.gz.004.csv), [u-sections-20261003.tar.gz.005.csv](u-sections-20261003.tar.gz.005.csv), [u-sections-20261003.tar.gz.006.csv](u-sections-20261003.tar.gz.006.csv), [u-sections-20261003.tar.gz.007.csv](u-sections-20261003.tar.gz.007.csv), [u-sections-20261003.tar.gz.008.csv](u-sections-20261003.tar.gz.008.csv), [u-sections-20261003.tar.gz.009.csv](u-sections-20261003.tar.gz.009.csv).
