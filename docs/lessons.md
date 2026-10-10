@@ -464,7 +464,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Reference guards and context state](lessons/reference-guard-versus-context-state.md) — Release balance, entry lifetime and preemption state require separate evidence.
 - [Hashing an object’s address needed its original numeric value](lessons/pointer-address-hash-versus-storage-pointer.md) — A relocated storage capability did not preserve Linux wait-bucket identity or authorize integer arithmetic.
 - [Address arithmetic equality did not create pointer authority](lessons/pointer-roundtrip-origin.md) — Round-trip and tag rules needed a complete original pointer graph.
-- [A copied object's address was not the original Linux address](lessons/address-representation-substitution.md) — Kernel, copied-map and arena addresses differ; boot expectation repair does not close source numeric semantics or object identity.
+- [A copied object's address was not the original Linux address](lessons/address-representation-substitution.md) — Kernel/map/arena addresses differ; boot expectations and cache-object alias repair do not close Linux numeric classification, type checks or object identity; faithful compiled behavior remains open.
 - [A numeric counter or free call did not prove lifetime](lessons/allocation-reference-protocols.md) — Owning producers, aliases and cleanup paths had to compile together.
 - [Global helpers lost caller-held preemption and RCU state](lessons/global-scope-effects.md) — Independent prototype checks could not transfer scope effects across the call.
 - [A provider load mode rejected the calls its source required](lessons/provider-call-mode-contract.md) — A mode/image contract must permit the actual calls; a stock label alone does not identify it.
