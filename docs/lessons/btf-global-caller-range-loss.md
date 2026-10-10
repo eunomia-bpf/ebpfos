@@ -1,6 +1,6 @@
-# BTF-global linkage lost the scalar bound supplied by a caller
+# Independent global checking lost caller bounds and pointer contracts
 
-A source helper accepted inside a specialized entry can reject when checked as a BTF-global function against its prototype alone. A scalar type does not carry the particular caller's range, so independent verification can expose an unbounded table or map index even when the source body is unchanged.
+A source helper accepted inside a specialized entry can reject when checked independently as a BTF-global function from its own prototype. That prototype may lack the caller's scalar range or the export's retained native pointer contract, even when the source body is unchanged. These require different remedies: caller-context checking for eligible private callees, or accurate independently valid argument metadata for real globals. Neither confers object lifetime or write authority.
 
 ## What happened
 
@@ -10,9 +10,13 @@ On October 5 [22e36a0b9](https://github.com/eunomia-bpf/ebpfos/commit/22e36a0b9f
 
 The separate October 5 [compiled-cut run](../history/data/lk-compiled-cut-20261005.tar.gz.md) reproduced the fixture's global rejection and static admission with another 48 comparisons; these are separate runs of the bounded fixture, not additional Linux cases. Compiled selection planned 154 groups/330 members, versus admitted selection's 15 single-member groups, while preserving the frozen per-function baseline. That planning expansion granted no new admission. The actual three-member `cut:_raw_read_lock` stopped in `llc` on `_raw_read_unlock`'s x86 `{@cce}`/`{rsp}` constraints, producing no ELF, load or execution. Neither the fixture retry nor planned copies overcome that source-code-generation barrier. [Planning/stage extract](../history/data/lk-compiled-cut-20261005.tar.gz.measured-scope.csv), [guest outcomes](../history/data/lk-compiled-cut-20261005.tar.gz.guest-verdicts.csv), [failed code generation](../history/data/lk-compiled-cut-20261005.tar.gz.attempts.csv).
 
+On October 5 V observed `avg_vruntime` receiving an untrusted native cfs_rq pointer in its export, then failing the original global body’s generic 256-byte span check against `load_weight`. The C++ metadata rule applied the existing arg:untrusted contract only to uniquely matching original native global definitions with a published admission root. Focused executable sections were unchanged. Full matching KVM moved 7 to 9 admissions among 784 objects: `__x64_sys_rseq` and `sigaction_compat_abi`. In this configuration those bodies already returned ENOSYS or were empty. No field-access recovery or composed execution was demonstrated by these gains. Raw: `results/v-btf-source-globals-20261005.tar.xz`. [source-global comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/BTF-SOURCE-GLOBALS.md).
+
 ## Root cause
 
 The synthetic entry and the independent global check supplied different argument facts. The report directly identifies the missing scalar bound. Inference: promoting the retained body to global linkage widened its verification contract without making that wider contract safe. This is separate from the prohibition on global pointer returns. [Whole LK global-member and multi-entry record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md), [whole corrected design](https://github.com/eunomia-bpf/ebpfos/blob/5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04/docs/design.md).
+
+Stock global functions are checked from their own argument contracts. A wrapper’s type and provenance facts were not the original global’s emitted declaration. Source/native matching is descriptive, not a lifetime or write grant. [source-global comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/BTF-SOURCE-GLOBALS.md).
 
 ## Options and trade-offs
 
@@ -20,12 +24,18 @@ Static linkage retains genuine caller facts, at the cost of repeated caller-cont
 
 The C++ retry preserves a real private callee's caller bounds; it must refuse an actual typed publication boundary, whose callers need an independently valid contract. This costs repeated verifier analysis without measuring an execution penalty here. Compiler-derived groups expose candidates earlier, with more compilation/diagnostic work, but need the same stock admission and source-complete closure. Their membership cannot replace that obligation or justify hiding unsupported assembly. [Retry scope and refusal controls](../history/data/lk-caller-context-cpp-20261005.tar.gz.md), [compiled-cut stage evidence](../history/data/lk-compiled-cut-20261005.tar.gz.md).
 
+Inlining or making a helper static can preserve caller facts but changes verification structure and needs real linkage justification. Keeping the actual global body and emitting its uniquely matched stock untrusted contract preserves the source ABI without instructions, at metadata-analysis effort. Guessing by inherited names could tag compiler adapters incorrectly. Skipping ambiguous types is conservative with lower coverage. This fits today’s accurate typed globals and stock checking, but proves neither trust nor mutability nor speed. [source-global comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/BTF-SOURCE-GLOBALS.md).
+
 ## Decision and rule location
 
 The design used global members when independently admissible and static members when caller context is required. [Design Loading and linking and Measurement](../design.md) owns that distinction and requires the actual full closure; [AGENTS.md Safety invariant](../../AGENTS.md) excludes weakened checking and structure-hiding repairs. The two-member rejection was retained honestly; general source-range transport and complete compiled task closure remain **open**. [Whole LK global-member and multi-entry record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md), [whole corrected design](https://github.com/eunomia-bpf/ebpfos/blob/5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04/docs/design.md).
+
+The rule required actual LLVM symbol/debug identity, unique native FUNC/record, matching ABI and parameter index, and published entry; conflicting graphs remained unavailable. [Design Types and layouts/Verification](../design.md) and [AGENTS.md](../../AGENTS.md) own accurate source contracts and real admission. The described boundary loss was repaired in scope; general typed source closure remains open. [source-global comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/BTF-SOURCE-GLOBALS.md).
 
 ## Notice it early
 
 Compare the same helper as global and static, with its actual unknown arguments and real callers. Find the branch or operation establishing the index bound, and inspect whether that fact reaches the independent check. Report synthetic root admission, independent member checking, final program load and execution separately. [Whole LK global-member and multi-entry record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md), [whole corrected design](https://github.com/eunomia-bpf/ebpfos/blob/5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04/docs/design.md).
 
 Check that a retry changes only eligible private-member linkage, and compare actual guest load records with host planning counts. Keep expected-return inputs and guest exit codes separate from observed comparisons. A Linux cut failing before ELF emission remains a compilation problem even when the analogous fixture loads. [Caller retry](../history/data/lk-caller-context-cpp-20261005.tar.gz.md), [compiled-cut failure](../history/data/lk-compiled-cut-20261005.tar.gz.md).
+
+Inspect parameter tags on both the export and original global after full lowering. Keep read-only write failures and empty/configured-away bodies separate from evidence of useful memory access. [source-global comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/BTF-SOURCE-GLOBALS.md).

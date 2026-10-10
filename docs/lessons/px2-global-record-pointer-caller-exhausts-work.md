@@ -71,4 +71,4 @@ spelling does not establish field authority or native object lifetime.
 
 [Static outlining](px2-static-record-dispatch-admits-with-more-work.md),
 [global caller bounds](px2-global-loop-caller-bounds.md),
-[source pointer-contract loss](source-global-pointer-contract-loss.md).
+[source pointer-contract loss](btf-global-caller-range-loss.md).

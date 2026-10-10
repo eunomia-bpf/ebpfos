@@ -583,7 +583,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Pointer-return functions could not be BTF-global](lessons/pointer-return-globals.md) — Static caller-context checks remained necessary for real pointer returns.
 - [The variadic state pointer exceeded the call-register limit](lessons/variadic-state-register-pressure.md) — Fixed integer words share the existing frame when four pointer inputs leave no register for a separate scalar packet.
 - [Argument lowering rejected an unchanged pointer result](lessons/variadic-argument-lowering-pointer-results.md) — Preserving the original pointer result and logical prototype unblocked argument lowering without establishing pointer dereference authority.
-- [BTF-global linkage lost the scalar bound supplied by a caller](lessons/btf-global-caller-range-loss.md) — The unchanged two-member diagnostic admitted through synthetic entries but rejected independent global checking of an unconstrained CPU argument.
+- [Independent global checking lost caller bounds and pointer contracts](lessons/btf-global-caller-range-loss.md) — Compare caller-context scalar bounds with the actual global pointer declaration; published boundaries still need independent contracts.
 - [Admitted faulting reads could return zero](lessons/fault-semantics.md) — JIT exception recovery differed from native Linux fault behavior.
 - [A successful nofault read still issued its fallback read](lessons/nofault-reader-effect-order.md) — Unconditional helper calls changed the tested read-effect sequence.
 - [A read-only cast could erase a source null check](lessons/readonly-cast-source-nullness.md) — August return casts and the later field-load trial rewrote null observations; non-null verifier descriptions must stay separate from source values.
@@ -805,7 +805,6 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Equal storage layouts concealed different pointer tags](lessons/btf-pointer-tag-versions.md) — Dropped user/RCU tags collided in type versions and migration contracts.
 - [A misplaced pointer-tag attribute made the recovery fixture test no tag](lessons/btf-type-tag-fixture-placement.md) — Verify that the native fixture actually emitted the tag being tested.
 - [A registration marker was mistaken for a pointer contract](lessons/registration-tags-versus-pointer-contracts.md) — BTF completion needed precise annotation handling after dispatch reconstruction.
-- [A typed export lost its native pointer kind at the original global body](lessons/source-global-pointer-contract-loss.md) — Retain the actual pointer contract at each independently checked original global, not only its wrapper.
 - [BTF type zero was classified as an unsupported return before checking effects](lessons/btf-void-return-classification.md) — A valid void result still requires actual argument and effect analysis.
 - [An exclusive component lease prevented shared arena methods](lessons/arena-map-lease-sharing.md) — Ordinary arena sharing worked while a project lease rejected the second method.
 - [Path selection was not implementation ownership](lessons/namei-ownership-boundary.md) — The original VFS hook solved a narrower problem than replaceable OS components.
