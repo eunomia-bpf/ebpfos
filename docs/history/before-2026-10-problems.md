@@ -34,11 +34,12 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-15:** [Opening an alias did not test its updated contents](../lessons/opening-file-without-update-content-oracle.md) — Historical content oracle repaired; complete compiled update semantics remain open.
 - **06-15:** [A chained helper failure lost its negative error code](../lessons/negative-return-versus-errno.md) — Historical runner error propagation repaired.
 - **06-15:** [The FUSE control needed a feature absent from the guest kernel](../lessons/guest-module-with-skip-modules.md) — Historical diagnostic kernel repaired; compiled product closure remains open.
+- **06-15:** [Several compile jobs were one experiment, not several repetitions](../lessons/compile-jobs-versus-experiment-repetitions.md) — Job/repetition accounting corrected; neither count implies independent boots.
+- **06-15:** [A passing matrix could omit planned cases](../lessons/passing-matrix-with-missing-cases.md) — Observed semantic omissions repaired; full source-oracle scope remained separate.
 - **06-16:** [Different source directories changed the build oracle](../lessons/differential-build-source-paths.md) — Same-tree oracle repaired; preprocessing scope retained.
 - **06-16:** [Two manifest entries tried to mount the same visible path](../lessons/alias-manifest-duplicate-destinations.md) — Directory/name deduplication repaired the recorded bind-mount harness.
 - **06-16:** [Mounting a FUSE view could hide its own backing files](../lessons/mount-hides-fuse-backing.md) — Hazard avoided in the historical backing/mount layout; no failed recursive run claimed.
 - **06-16:** [The cache-hit parser assumed a log form disabled by its run mode](../lessons/cache-log-mode-dependent-success.md) — Mode-aware cached-result parser repaired the recorded smoke.
-- **06-16:** [Several compile jobs were one experiment, not several repetitions](../lessons/compile-jobs-versus-experiment-repetitions.md) — Job/repetition accounting corrected; neither count implies independent boots.
 - **06-16:** [Checks without a safety property obstructed delivery](../lessons/unnecessary-admission-gates.md) — Removed; retain checks for real safety properties or observed bugs.
 - **06-16:** [Call-shape and noisy timings did not establish product speed](../lessons/performance-attribution.md) — Invalid comparisons withheld; faithful native performance remains **open**.
 - **06-29:** [Large native benchmark arrays exhausted the process stack](../lessons/native-benchmark-stack-exhaustion.md) — Repaired in retired runner; native stack limits remain relevant.
@@ -89,7 +90,6 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-10:** [Writing refinement silently narrowed the research goal](../lessons/silent-goal-narrowing.md) — Historical framing corrected; full compiler and runtime obligations remain open.
 - **07-10:** [Citations remained undefined without a bibliography command](../lessons/missing-bibliography-command.md) — Bibliography integration repaired; rendering remained separate from citation verification.
 - **07-13:** [A Make dry-run executed recursive recipes](../lessons/recursive-make-dry-run.md) — Dry-run execution behavior recorded; the diagnostic supplied no guest result.
-- **07-13:** [A passing matrix could omit planned cases](../lessons/passing-matrix-with-missing-cases.md) — Observed semantic omissions repaired; full source-oracle scope remained separate.
 - **07-13:** [Selected children worked while their directory root failed](../lessons/selected-directory-final-operation-gap.md) — Final-directory operations repaired in the retired selection prototype.
 - **07-14:** [Aggregate operation latency included sample output](../lessons/sample-output-inside-operation-timer.md) — Both historical runners repaired aggregate latency; broad performance remained unproven.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
