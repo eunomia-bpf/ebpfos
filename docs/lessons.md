@@ -740,6 +740,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [Shared range checking changed the provider oracle’s diagnostic](lessons/shared-verifier-check-renamed-provider-diagnostic.md) — The provider negative fixture checked both errno and rejection text; the shared range check emitted the other program mode’s label.
 - [Counting GEP instructions missed inbounds constant expressions](lessons/px2-inbounds-count-omitted-constant-expressions.md) — A correct assigned-instruction count was wrongly extended to absence of constant operands and debug uses.
 
 - [A saved-load audit queried an admission field the report did not contain](lessons/wk-audit-used-nonexistent-admission-field.md) — Correct readback compared actual named-body verdict fields without repeating or redefining the saved KVM load.
