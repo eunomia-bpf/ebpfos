@@ -214,6 +214,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [Stock call-chain stack limits depended on private-stack eligibility](lessons/px2-private-stack-call-chains.md) — A possible tail call disabled the mode that admitted separate 320-byte frames.
 - [A context field address was not an allowed map-key pointer](lessons/context-field-as-helper-key.md) — The policy needed a scalar copy whose stack address the helper contract permitted.
 - [A user-copy helper lost the native partial prefix and byte count](lessons/user-copy-partial-prefix.md) — Normalizing errors concealed observable differences in partially completed copies.
+- [The copy adapter consumed bytes without advancing the iterator count](lessons/iterator-copy-progress.md) — Byte delivery and iterator progress must describe the same source operation.
 - [A valid user mapping still failed a nofault read](lessons/user-memory-residency-and-sleeping.md) — Faulting access populated an untouched page while nofault access returned EFAULT.
 
 
@@ -267,6 +268,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [Publication selected the root instead of the implementation](lessons/program-root-versus-typed-export.md) — Successful load and interface checks did not prove the runtime called its typed export.
 - [Tracing and ops-table hooks were not a general replacement runtime](lessons/substitution-hooks.md) — ftrace, fentry, freplace and struct_ops had distinct context and lifetime limits.
 - [Redirecting methods did not transfer a live object](lessons/live-object-ownership.md) — Bounded live-file results and hook demos needed honest ownership limits.
+- [Absent file-operation bindings changed poll readiness and skipped release](lessons/missing-binding-lifecycle.md) — Read/write coverage cannot substitute for poll and final release.
 - [Per-call staging changed shared-object semantics](lessons/copy-in-staging.md) — Copy-in and delayed writeback obscured aliasing, partial effects and concurrent visibility.
 - [Component grouping could not define safety authority](lessons/function-type-safety-units.md) — Functions and types replaced components as the safety and layout units.
 - [A finite model was not a compiled switching proof](lessons/switching-proof-scope.md) — Conditional models exposed obligations before any complete subsystem executed.
@@ -499,6 +501,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [A page cutoff hid required low-frequency failure causes](lessons/cause-table-mandatory-blockers.md) — A correct full ranking could still publish a misleading truncated cause table.
 - [Emitting frequently called bodies did not make their JIT cost measurable](lessons/hot-functions-without-executable-closures.md) — Seven hot-function objects stopped at unresolved real callees before verification or timing.
 - [Function-entry frequency did not identify time spent in the kernel](lessons/trace-frequency-versus-cpu-time.md) — A complete entry trace ranks calls for one workload, not their cycle cost.
+- [Trace markers worked while the instrumented site format section was absent](lessons/trace-printk-format-retention.md) — Marker presence does not prove source-site instrumentation is active.
 - [A regular-file mknod reached FUSE create rather than mknod](lessons/regular-file-create-callback.md) — The engagement check expected the userspace syscall name to identify the filesystem callback.
 - [A passing unchanged-mapping test missed DMTCP’s restart scan bug](lessons/dmtcp-restart-buffer-scan.md) — A pointer-sized scan bound concealed the changed restart environment from PathTranslator.
 - [Readdir policy invocations exceeded the names returned](lessons/readdir-candidate-retries.md) — A buffer-full candidate was observed before the actor rejected it and retried it.
