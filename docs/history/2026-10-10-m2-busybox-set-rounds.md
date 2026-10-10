@@ -12303,3 +12303,32 @@ retains prior SC retirement details and the site-refinement reporting lesson.
 No M2 compiler, verifier or guest ran; boot and BusyBox remain untested.
 The shared TODO had a concurrent foreign edit; this independently published
 handoff preserves the current lane state without committing that edit.
+
+## Historical 151459 records prepared and RTC stock repair joined — 2026-10-10 18:13 UTC
+
+| Rule / record | Functions newly admitted | Differential test / evidence |
+| --- | --- | --- |
+| Historical `151459` graph/join | No new gain from this review | [Core analysis/CSVs](data/m2-core-wk-151459-20261009.tar.gz.md) and [completed join/CSVs](data/m2-wk-full-151459-20261009.tar.gz.md) retain static reach, named stock verdicts, input identities and saved accounting. |
+| Historical V `151459` delta | `ip6_string` affected gain; mixed-run net +17, isolated total unknown | [Analysis/CSVs](data/v-wk-delta-151459-20261009.tar.gz.md) retain frozen regressions and separately saved representative comparisons; recovery was pending in that compiler snapshot. |
+| WK physical SRet entry sizing | `rtc_ktime_to_tm` and `rtc_time64_to_tm` admitted/closed in the separate repair | [WK repair/CSV](wk-runs/wk-20261010T162136Z-driver-sret-storage.md); unchanged Linux instructions, load only; full parent totals pending. |
+
+All small raw members reconstruct exactly from the supplements, including
+notes, source/report snapshots, structured fields and named tables. The full
+large ranking retains its original selected counts/distributions, with ordering
+omission explicit. Every CSV remains within the repository limit and readable
+with the default CSV parser. Previous technical narratives remain in CSV.
+Publication: `592275ad8`, `c99e15544`, `ca126973d`; shared selected index changes
+were included by another lane in pushed `d7070ebdf`. STATUS/CORE join: `ccda2901c`.
+
+The RTC baseline entry stopped at a 36-byte access into a 16-byte map before
+named checks. The separately repaired hidden output is 36 bytes; both named
+successes and selected closures are read back from WK's saved per-function rows.
+Both RTC functions and `build_open_how` lie outside frozen CORE. Parent rows
+stay unchanged; canonical `132432` and completed replay `155611` stay separate.
+
+No uncovered eligible or unrecorded raw exists at this checkpoint. Prepared
+historical cutoffs are 18:15:27 UTC (core), 18:16:56 UTC (join), and 18:20:03 UTC
+(V delta); raw stays until those actual cutoffs. Documented holds and active WK
+inputs remain. No M2 compiler, verifier, whole-image reader/batch or guest ran.
+The [18:06 handoff](#global-record-raw-retired-and-fourth-wk-feedback-joined--2026-10-10-1806-utc)
+retains the previous retirement and historical failure scope.
