@@ -158,12 +158,73 @@ def main():
     native = run('native-ir', ['llvm-dis-18', a.out / 'native.bc', '-o', '-'])
     native_fixed = run('native-fixed-ir', ['llvm-dis-18', a.out / 'native-fixed.bc', '-o', '-'])
     assert native.splitlines()[1:] == native_fixed.splitlines()[1:]
+    # Larger narrow-integer tables keep at most 32 selectable scalar words.
+    packed_ir = 'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\ntarget triple = "bpf"\n'
+    packed_values = {}
+    for bits, count in ((4, 129), (8, 255), (16, 100), (32, 61)):
+        values = [((i * 1009) ^ (i << 7) ^ 0x9abcdef1) & ((1 << bits) - 1) for i in range(count)]
+        packed_values[bits] = values
+        array = f'[{count} x i{bits}]'
+        packed_ir += f'@packed_{bits} = internal constant {array} [' + ', '.join(f'i{bits} {v}' for v in values) + ']\n'
+        packed_ir += f"""define i64 @packed_{bits}(i64 %index) {{
+  %p = getelementptr {array}, ptr @packed_{bits}, i64 0, i64 %index
+  %v = load i{bits}, ptr %p
+  %answer = zext i{bits} %v to i64
+  ret i64 %answer
+}}
+""".replace(f'@packed_{bits}(i64', f'@read_packed_{bits}(i64')
+    # Partial storage widths cannot be split into equal power-of-two lanes;
+    # excessive tables keep their source loads, as do volatile/atomic reads.
+    for name, bits, count, operation in (('capacity', 8, 257, 'load'),
+            ('partial', 24, 33, 'load'), ('volatile', 16, 100, 'load volatile'),
+            ('atomic', 16, 100, 'load atomic')):
+        array = f'[{count} x i{bits}]'
+        packed_ir += f'@packed_keep_{name} = internal constant {array} zeroinitializer\n'
+        suffix = ' monotonic, align 2' if name == 'atomic' else ''
+        packed_ir += f"""define i{bits} @packed_keep_{name}_read(i64 %index) {{
+  %p = getelementptr {array}, ptr @packed_keep_{name}, i64 0, i64 %index
+  %v = {operation} i{bits}, ptr %p{suffix}
+  ret i{bits} %v
+}}
+"""
+    (a.out / 'packed-source.ll').write_text(packed_ir)
+    run('packed-assemble', ['llvm-as-18', a.out / 'packed-source.ll', '-o', a.out / 'packed-source.bc'])
+    counts = json.loads(run('packed-lower', [*opt, a.out / 'packed-source.bc', '-o', a.out / 'packed-fixed.bc']))
+    assert counts == dict(pointer_table_loads=0, integer_table_loads=4, functions=4), counts
+    packed_text = run('packed-fixed-ir', ['llvm-dis-18', a.out / 'packed-fixed.bc', '-o', '-'])
+    for bits in packed_values:
+        body = packed_text.split(f'@read_packed_{bits}(', 1)[1].split('\n}', 1)[0]
+        assert 'load ' not in body and 'table.cell' in body
+        assert body.count('select ') <= 31, body
+    for name in ('capacity', 'partial', 'volatile', 'atomic'):
+        assert 'load ' in packed_text.split(f'@packed_keep_{name}_read(', 1)[1].split('\n}', 1)[0], name
+    counts = json.loads(run('packed-repeat', [*opt, a.out / 'packed-fixed.bc', '-o', a.out / 'packed-twice.bc']))
+    assert counts == dict(pointer_table_loads=0, integer_table_loads=0, functions=0)
+    libraries = []
+    for label in ('packed-source', 'packed-fixed'):
+        run(label + '-host-object', ['llc-18', '-mtriple=x86_64-pc-linux-gnu',
+            '-relocation-model=pic', '-filetype=obj', a.out / (label + '.bc'), '-o', a.out / (label + '.o')])
+        run(label + '-host-library', ['clang-18', '-shared', a.out / (label + '.o'), '-o', a.out / (label + '.so')])
+        libraries.append(ctypes.CDLL(str((a.out / (label + '.so')).resolve())))
+    packed_cases = 0
+    for bits, values in packed_values.items():
+        functions = [getattr(lib, f'read_packed_{bits}') for lib in libraries]
+        for function in functions:
+            function.argtypes, function.restype = [ctypes.c_int64], ctypes.c_uint64
+        # Non-inbounds GEP multiplication can wrap back into this exact array.
+        period = 64 - (max(1, (bits + 7) // 8).bit_length() - 1)
+        bases = [0] if period == 64 else [0, 1 << period, -(1 << period)]
+        for base in bases:
+            for index, expected in enumerate(values):
+                for function in functions: assert function(base + index) == expected, (bits, base, index)
+                packed_cases += 1
     summary = dict(pointer_origins_preserved=True, scalar_values_preserved=True,
         modular_gep_indices_preserved=True, host_comparisons=3*len(cases)+3,
         source_index_based_null_test_preserved=True,
         mutable_weak_volatile_atomic_and_mismatched_objects_excluded=True,
         function_tables_excluded=True, native_unchanged=True, idempotent=True,
-        stock_admission_claim=False)
+        packed_integer_host_cases=packed_cases, packed_selection_limit=32,
+        packed_capacity_partial_volatile_atomic_excluded=True, stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
 

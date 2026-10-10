@@ -22,6 +22,10 @@ Counting load success is simple and sufficient for that whole load, but loses in
 
 Match every reported admission to its Validating/success section by name. Keep rejected and not-yet-checked bodies distinct.
 
+The emitted BTF name can differ between compiler snapshots and from the source name.
+The initial controls in `results/v-register-results-20261010.tar.gz` and
+`results/v-packed-tables-20261010.tar.gz` loaded but stopped before execution on a wrong expected name; the corrected separate-KVM runs are distinct evidence.
+
 ## Related lessons
 
 [per function compilation](per-function-compilation.md), [pointer return globals](pointer-return-globals.md), [guest output attribution](guest-output-attribution.md).

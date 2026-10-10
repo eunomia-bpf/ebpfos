@@ -46,11 +46,16 @@ std::optional<Table> table(LoadInst &load, const DataLayout &layout) {
   if (!array || !global->isConstant() || !global->hasDefinitiveInitializer() ||
       global->isThreadLocal() || global->getAddressSpace() != 0 ||
       address->getSourceElementType() != array || !first || !first->isZero() ||
-      !array->getNumElements() || array->getNumElements() > 32 ||
+      !array->getNumElements() ||
       load.getType() != array->getElementType()) return std::nullopt;
   auto *type = load.getType();
   if (!((type->isIntegerTy() && type->getIntegerBitWidth() <= 64) ||
         (type->isPointerTy() && type->getPointerAddressSpace() == 0))) return std::nullopt;
+  // Narrow integer cells fit several logical values in one scalar word.
+  // Keep the existing 32-word selection budget; pointer tables are unchanged.
+  unsigned cells = type->isIntegerTy() && isPowerOf2_64(type->getIntegerBitWidth()) ?
+      64 / type->getIntegerBitWidth() : 1;
+  if (divideCeil(array->getNumElements(), uint64_t(cells)) > 32) return std::nullopt;
   auto stride = layout.getTypeAllocSize(type);
   if (stride.isScalable() || !isPowerOf2_64(stride.getFixedValue()) ||
       stride.getFixedValue() > 8) return std::nullopt;
@@ -133,10 +138,35 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
             if (!value->isNullValue()) {fallback = value; break;}
         Value *result = fallback;
         if (load->getType()->isIntegerTy()) {
-          for (unsigned i = 0; i < source->values.size(); ++i) {
-            if (!source->reachable[i]) continue;
-            result = builder.CreateSelect(builder.CreateICmpEQ(index, builder.getInt64(i)),
-                source->values[i], result, "table.value");
+          if (source->values.size() > 32) {
+            unsigned bits = load->getType()->getIntegerBitWidth(), cells = 64 / bits;
+            SmallVector<Constant *, 32> words;
+            for (unsigned begin = 0; begin < source->values.size(); begin += cells) {
+              APInt packed(64, 0);
+              for (unsigned lane = 0; lane < cells; ++lane) {
+                auto *value = cast<ConstantInt>(begin + lane < source->values.size() ?
+                    source->values[begin + lane] : fallback);
+                packed |= value->getValue().zext(64).shl(lane * bits);
+              }
+              words.push_back(ConstantInt::get(module.getContext(), packed));
+            }
+            Value *wordIndex = builder.CreateLShr(index, Log2_64(cells), "table.word.index");
+            Value *word = words.front();
+            for (unsigned i = 1; i < words.size(); ++i)
+              word = builder.CreateSelect(builder.CreateICmpEQ(wordIndex, builder.getInt64(i)),
+                  words[i], word, "table.word");
+            Value *lane = builder.CreateAnd(index, builder.getInt64(cells - 1));
+            Value *shift = builder.CreateShl(lane, Log2_64(bits));
+            // The masked lane keeps the shift below 64. Packing uses logical
+            // integer values, independent of the source target's byte order.
+            result = builder.CreateTrunc(builder.CreateLShr(word, shift), load->getType(),
+                "table.cell");
+          } else {
+            for (unsigned i = 0; i < source->values.size(); ++i) {
+              if (!source->reachable[i]) continue;
+              result = builder.CreateSelect(builder.CreateICmpEQ(index, builder.getInt64(i)),
+                  source->values[i], result, "table.value");
+            }
           }
           ++integers;
         } else {
