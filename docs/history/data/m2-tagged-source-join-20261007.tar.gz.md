@@ -7,9 +7,7 @@ Reviewed 2026-10-10 from `results/m2-tagged-source-join-20261007.tar.gz`; named 
 Retained m2 tagged source join 20261007 experiment output.
 Original experiment context: [m2-closure-measurement-rounds.md](../../../docs/history/m2-closure-measurement-rounds.md).
 
-Recorded invocation/tool observation (`m2-tagged-source-join-20261007/source-btf-recheck/command-2.log`):
-
-folio	256
+The saved `source-btf-recheck/command-2.log` contains type/size inventory rows for `folio`, `anon_vma` and `address_space`, not an invocation. Their original observations remain in the key CSV.
 
 The original recorded control covers `folio_anon_vma`, `folio_mapping`. Its summary records 2 compiled, 2 admitted, 64 cases, 0 differences. Recorded scope: Private read-only tagged mapping leaves: whole nonescaping folio, aligned persistent fixture targets, complete direct-call closure; no shared publication or standalone public export proof.
 
@@ -29,9 +27,14 @@ The original recorded control covers `folio_anon_vma`, `folio_mapping`. Its summ
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Inspection streamed 40 regular members; 34 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Inspection streamed 40 regular members; 34 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. The original large-JSON skips are resolved below. Other original text coordinates retain their original normalization. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+
+## Structured-member review
+
+[Structured key data](m2-tagged-source-join-20261007.tar.gz.structured.csv) retains the saved `closures.json` and `milestone.json` fields after complete in-memory parses. Exact scalar fields and small lists retain JSON-pointer coordinates; larger dependency/name collections retain lengths and per-field aggregates. Row sums can overlap and are not distinct-function coverage. Full graph/witness lists are summarized.
+
+Saved barrier counts agree with the image denominator, qualified-name lists agree with their historical counts, and every candidate's complete-closure size is null. These are separate original snapshots, not new compilation, admission, execution or a new census. Existing key observations remain preserved.
 
 ## Retention
 
-Raw retained: 2 extraction limitations. m2-tagged-source-join-20261007/closures.json: 69241300 m2-tagged-source-join-20261007/milestone.json: 107698747 Full limitation fields are in the CSV.
-
+The large-JSON skips are resolved. Raw can be retired after this analysis and both linked CSVs are pushed. Historical paths identify the original run.
