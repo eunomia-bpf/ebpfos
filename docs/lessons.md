@@ -46,6 +46,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [An opcode-only cluster hid the atomic operation it needed](lessons/opcode-only-clusters-lost-lock-prefix.md) — MC LOCK flags distinguished all selected XOR failures from the passing local candidate, leaving zero expected gain.
 - [Aligned copy bases did not align a backward word access](lessons/backward-copy-end-alignment.md) — The reverse cursor also depended on length; false align-8 promises were removed with the old word path.
 - [A traversal matcher required the loaded value to reuse its address register](lessons/traversal-matcher-required-one-register.md) — A nonzero next-field load can use distinct address and result registers; matching grants no traversal proof.
 - [Repairing reachability invented a scalar in a live pointer register](lessons/cfg-repair-fabricated-pointer-register.md) — New paths need actual values and pointer/spill facts, not invented numeric initialization.
