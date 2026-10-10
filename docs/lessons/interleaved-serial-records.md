@@ -24,6 +24,21 @@ Discarding damaged rows is easy but changes the experiment's scope. Silencing or
 
 Match every expected case before publishing totals, inspect the raw bytes around parser failures, and record every exact removed insertion. Keep clock warnings and outliers with the analysis and distinguish reconstructed parsing from original evidence.
 
+## PX3 archive recovery, 2026-10-10
+
+PX3's [non-temporal store control](../../experiments/proto/non-temporal-completion/README.md)
+on 2026-10-10 encountered one shutdown notice inside a base64 archive line.
+The guest completed 150,000 trials and exited zero, but the host decoder
+reported `Incorrect padding`. Removing the exact `[   10.108645] reboot: Power down`
+insertion, while retaining the line's original base64 prefix, recovered the
+complete archive with its gzip checksum passing. Dropping that whole line
+instead produced corrupted decoded data. The unchanged compressed console,
+recovered archive and recovery metadata remain under
+`results/px3-non-temporal-completion-20261010-01/`; the README and adjacent CSV
+retain both the original decoder error and the recovered measurements.
+No guest was rerun. This is another parsing-view repair, not permission to
+filter unknown notices or silently discard damaged output.
+
 ## Related lessons
 
 [Guest output attribution](guest-output-attribution.md), [report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).
