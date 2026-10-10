@@ -29,6 +29,18 @@ request-level nonexecution causes repeated externally visible output.
 
 ## Options and trade-offs
 
+The [2026-10-10 published control](https://github.com/eunomia-bpf/ebpfos/commit/0d7dc35ee040fc1501552444af3fcb1428008a25)
+compares two policies on the same native work and pipe operations. A Boolean-only
+controller uses little request state but loses Linux's already completed
+effect history. Retaining progress across requeue costs state and migration
+effort and prevents this measured repeat. An effect ledger could record the
+completed write, but a claimed inverse would also have to address what a real
+pipe reader already consumed; that rollback control was not run here. This
+last alternative is a design obligation, not an implemented deduplication rule.
+Stock verifier admission cannot recover logical request history from a
+cancellation Boolean. No policy's compiled execution cost was measured;
+the native intervals below include intentional holds and scheduling.
+
 The cancellation Boolean is enough to decide whether the pending invocation
 was removed; treating it as permission to replay a whole request is cheaper
 but loses completed history. Retaining the known write result prevents the

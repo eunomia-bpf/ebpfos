@@ -18,6 +18,17 @@ The [October 10 packed-state check/CSV](../../experiments/p-asm-files/vector-phi
 
 The [subsequent vector-pressure CSV](../../experiments/p-asm-files/vector-pressure-20261010.csv), raw `results/p-vector-pressure-20261010.tar.gz` (expanded `results/p-vector-pressure-20261010/`), tests two narrower representation changes on the same LLVM 18.1.3/WK `110731` pipeline. Direct packed qword XOR/OR increases SHA RORX's pre-frame spill slots from 66 to 78; paired SIMD memory reads/writes increase them to 72. Both still fail code generation at the unchanged 512-byte limit. Each all-120 MC run preserves 29 definitions, 47 aliases and 44 unavailable bodies, but that says nothing about backend admission. Both trials are withheld; no stock load or execution is claimed. Bitwise equivalence and fewer IR operations do not establish a smaller allocated frame. Inspect the actual backend result before publishing such a rule.
 
+The [2026-10-10 withheld-trial publication](https://github.com/eunomia-bpf/ebpfos/commit/bf10d9595d97d3c7ea78448e06e64bd1f69a6e57)
+keeps both candidate headers and binaries with their pre-frame MIR and failed
+setup attempts. Inference: the different SIMD representation changed register
+allocation pressure, rather than reducing the frame merely by reducing IR
+operations; no detailed allocator cause is proved. The CSV distinguishes
+240 assembly-body rows from the three spill measurements and the single
+scoped no-gain outcome. The eight historical CALL owners still lack usable
+register-ABI user-copy bodies, so more spill probes cannot supply those missing
+source contracts. These are two failed host candidates, not shipped rules or
+two new stock-verifier rejections.
+
 Raising the stack budget is forbidden. Blind per-CPU spill storage changes reentrancy, interrupt and ownership behavior. Proving nonoverlapping lifetimes or scalarizing constant/private data can reduce frames without changing source effects, with compiler effort. Splitting into compiled resumable steps needs continuation/context proof and may cost calls. P3/P4/P6 requires real stock limits and measured code quality.
 
 ## Decision and rule location
