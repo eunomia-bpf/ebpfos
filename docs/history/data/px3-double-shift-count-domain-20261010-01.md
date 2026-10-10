@@ -1,34 +1,11 @@
 # px3-double-shift-count-domain-20261010-01
 
-Recorded 2026-10-10 from `results/px3-double-shift-count-domain-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-double-shift-count-domain-20261010-01/`. Storage, age and raw availability are in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 double shift count domain 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+This first attempt built a native kernel module that would measure CL-count SHLD/SHRD. Its source snapshot uses kernel `b809cfaaf37b` headers. The retained build log rejects the `else ...; break;` formatting under `-Werror=misleading-indentation` in each width branch. Compilation stopped before guest execution; there is no native instruction result, BPF load or KVM workload verdict for this attempt.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The linked observation extract preserves the command and complete relevant diagnostics. Moving each `break` onto its own line appears in the separately completed [second attempt](px3-double-shift-count-domain-20261010-02.md). Current assessment: this remains a failed host build, not a failed instruction control; its successful successor cannot retroactively supply execution to this raw run.
 
-Observed results (source statements, including failed attempts):
+Earlier observation extracts: [px3-double-shift-count-domain-20261010-01.001.csv](px3-double-shift-count-domain-20261010-01.001.csv).
 
-- `px3-double-shift-count-domain-20261010-01/build.log.gz`: probe.c:47:3: error: this ‘else’ clause does not guard... [-Werror=misleading-indentation]
-- `px3-double-shift-count-domain-20261010-01/build.log.gz`: probe.c:50:3: error: this ‘else’ clause does not guard... [-Werror=misleading-indentation]
-- `px3-double-shift-count-domain-20261010-01/build.log.gz`: probe.c:53:3: error: this ‘else’ clause does not guard... [-Werror=misleading-indentation]
-- `px3-double-shift-count-domain-20261010-01/build.log.gz`: make[2]: *** [/workspaces/repository/results/px3-double-shift-count-domain-20261010-01/build-immhsq3d/source/Makefile:2165: .] Error 2
-- `px3-double-shift-count-domain-20261010-01/build.log.gz`: make[1]: *** [/workspaces/repository/results/px3-double-shift-count-domain-20261010-01/build-immhsq3d/source/Makefile:248: __sub-make] Error 2
-- `px3-double-shift-count-domain-20261010-01/build.log.gz`: make: *** [Makefile:248: __sub-make] Error 2
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 5 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px3-double-shift-count-domain-20261010-01.001.csv](px3-double-shift-count-domain-20261010-01.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
