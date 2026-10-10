@@ -203,6 +203,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-02:** [A remaining process-group member did not establish a live Spindle process](../lessons/process-group-zombie-completion.md) — Fixed in the recorded scope.
 - **08-02:** [A long guest command displaced the root-mount arguments](../lessons/encoded-guest-command-truncated-boot-arguments.md) — Guest command shortened; later partial mdtest execution did not complete the comparison.
 - **08-02:** [Cached FUSE backing descriptors exceeded inherited file limits](../lessons/fuse-descriptor-cache-inherited-rlimits.md) — Protocol closed incomplete; actual guest resource limits remain necessary for a new comparison.
+- **08-02:** [The direct loader wrote valid progress to stderr](../lessons/progress-on-stderr-versus-application-failure.md) — Source-specific transcripts repaired; three bounded loader boots completed.
+- **08-02:** [Successful printing masked a failed report expression](../lessons/command-substitution-error-masked-by-output.md) — Derived report failure propagated; original completed raw root preserved.
 - **08-07:** [The FUSE baseline cached more than the focal policy objects](../lessons/fuse-cache-scope-confound.md) — Performance credit withdrawn; matched cache scope required.
 - **08-07:** [An invalidation reply did not establish pathname withdrawal](../lessons/fuse-invalidation-visible-state.md) — Fixed in the recorded scope.
 - **08-08:** [An ext4 mount could still have memory-backed or shared-host storage](../lessons/benchmark-storage-backing.md) — Backing ambiguity identified; mount type alone supplied no performance control.

@@ -310,6 +310,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Measurement
 
+- [The direct loader wrote valid progress to stderr](lessons/progress-on-stderr-versus-application-failure.md) — An empty-stderr success rule can reject a correct application when its normal progress stream uses stderr.
 - [Trace shutdown raced with a marked writer operation](lessons/tracer-shutdown-versus-writer-operation.md) — Stopping instrumentation while the measured writer continues can leave an update in the raw trace without its required association markers.
 - [A live KCSAN gauge was counted as cumulative activity](lessons/live-gauge-versus-cumulative-engagement.md) — A resource gauge can start and end at zero despite substantial intervening activity.
 - [The staged-object inventory omitted twenty TLS libraries](lessons/staged-object-inventory-omitted-loader-dependencies.md) — A loader test can pass while some of its dependency objects come from the original source tree.
@@ -477,6 +478,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Infrastructure
 
+- [Successful printing masked a failed report expression](lessons/command-substitution-error-masked-by-output.md) — A shell command that prints the result of a failed command substitution can itself succeed.
 - [Cached FUSE backing descriptors exceeded inherited file limits](lessons/fuse-descriptor-cache-inherited-rlimits.md) — An optimized FUSE baseline can retain a descriptor for each cached inode and exhaust its inherited open-file budget.
 - [A long guest command displaced the root-mount arguments](lessons/encoded-guest-command-truncated-boot-arguments.md) — Passing repeated long artifact paths through an encoded guest command can exhaust the kernel command line.
 - [The completion check required an event the runner never emitted](lessons/completion-event-name-drift.md) — Updating an evidence producer without updating its completion check can make the supported entrypoint fail after valid work.
