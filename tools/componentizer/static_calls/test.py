@@ -320,6 +320,51 @@ def main():
         if flag=='DESCRIPTOR_UNKNOWN_STORE':
             assert 'parameter_flow' in stored['__SCK__red']['unknown']
     print('Initialized key/value reads stay paired; key stores and unknown public inputs remain open: pass')
+    for flag in ('BASE','REGISTRATION_ERASED_PROBE','REGISTRATION_ERASED_PROBE_STORE',
+                 'REGISTRATION_CONST_OBJECTS','REGISTRATION_TP_STORE','REGISTRATION_CLASS_STORE',
+                 'REGISTRATION_CLASS_COPY','REGISTRATION_UNKNOWN_STORE',
+                 'REGISTRATION_TP_COPY','REGISTRATION_PARTIAL_TP','REGISTRATION_ATOMIC_TP'):
+        stem='registration-'+flag.lower()
+        flags=['-DREGISTRATION_PAIR_CONTROL']+([] if flag=='BASE' else ['-D'+flag])
+        run(['clang','-O1','-g',*flags,'-emit-llvm','-c',fixture,'-o',out/(stem+'.bc')])
+        run(['clang','-target','bpf','-O1','-g',*flags,'-c',fixture,'-o',out/(stem+'.o')])
+        registration_env={**paired_env,'EBPFOS_STATIC_CALL_BTF':str(out/(stem+'.o')),
+                          'EBPFOS_STATIC_CALL_OUT':str(out/(stem+'.json')),
+                          'EBPFOS_STATIC_BINDINGS_OUT':str(out/(stem+'-bindings.json'))}
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-static-call-discovery,ebpfos-static-call-lower,verify',
+             out/(stem+'.bc'),'-o',out/(stem+'-lowered.bc')],env=registration_env)
+        report=json.loads((out/(stem+'.json')).read_text())
+        rows={r['key']:r for r in report['bindings']}
+        probes={key:{r['function'] for r in row['known_targets']}&{'red_probe','blue_probe'}
+                for key,row in rows.items()}
+        assert 'red_probe' in probes['__SCK__red'] and 'blue_probe' in probes['__SCK__blue']
+        if flag in ('BASE','REGISTRATION_ERASED_PROBE','REGISTRATION_CONST_OBJECTS'):
+            assert probes=={'__SCK__red':{'red_probe'},'__SCK__blue':{'blue_probe'}}
+        if flag in ('REGISTRATION_ERASED_PROBE_STORE','REGISTRATION_TP_STORE','REGISTRATION_CLASS_STORE',
+                    'REGISTRATION_CLASS_COPY','REGISTRATION_TP_COPY',
+                    'REGISTRATION_PARTIAL_TP','REGISTRATION_ATOMIC_TP'):
+            assert 'blue_probe' in probes['__SCK__red'], 'a destination or class write lost its callback domain'
+        if flag=='REGISTRATION_ERASED_PROBE_STORE':
+            assert any(origin.get('kind')=='field_store' and origin.get('function')=='change_erased_probe'
+                       for registration in report['registration_effects']
+                       if registration.get('source_object')=='red_event'
+                       for origin in registration['probe']['origins'])
+        for row in rows.values():
+            assert 'dynamic_tracepoint_registration' in row['unknown']
+            assert all(t['btf_prototype_matches'] and t['ir_prototype_matches'] for t in row['known_targets'])
+        assert all(not r['destination_closed'] and not r['effect_ledger_closed']
+                   for r in report['registration_effects'])
+        bindings=json.loads((out/(stem+'-bindings.json')).read_text())['bindings']
+        assert all(not r['complete'] for r in bindings)
+        selection=out/(stem+'-selection.json');selection.write_text(json.dumps({'__SCK__red':'red_probe'}))
+        result=subprocess.run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+            '-passes=ebpfos-static-call-bind,verify',str(out/(stem+'-lowered.bc')),'-disable-output'],
+            env={**registration_env,'EBPFOS_STATIC_CALL_SELECTION':str(selection)},
+            stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        (out/(stem+'-selection.log')).write_bytes(result.stderr)
+        assert result.returncode!=0, 'an incomplete registration set became selectable'
+    print('Registration descriptor/object reads retain paired probes and residual writes; all mutable sets stay open: pass')
     # Reuse the source image and its BTF: a complete native record copy must
     # contribute to static updates just as it contributes to indirect calls.
     ir=subprocess.check_output(['llvm-dis',str(out/'paired.bc'),'-o','-']).decode()

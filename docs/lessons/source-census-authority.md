@@ -14,6 +14,18 @@ The [2026-07-28 source-accounting review](https://github.com/eunomia-bpf/ebpfos/
 
 The 2026-10-10 [read-only local-address merge](read-only-merge-local-effects.md) correction distinguishes excluding observed local data effects from proving exclusive access to the public APIC key. Its two corrected local stores grant no ownership fact for foreign addresses.
 
+The 2026-10-10 registration-pair control exposed the same distinction for
+immutable descriptors. An intermediate compiler query marked two initialized
+tracepoint destinations closed after projecting a public descriptor argument
+onto those objects. That projection did not establish the argument's input
+domain. Retaining its unresolved input changes both flags to false and keeps
+an explicit unknown residual; target selection remains refused. Mutable,
+copied, partially written and atomic descriptors also stay open. Pairing
+positive source objects narrows known producers without replacing source
+loads or supplying pointer authority. Evidence: `immutable-input-intermediate.json`,
+the final eleven registration controls and four scoped source queries in
+`results/sc-registration-pairs-20261010.tar.gz`; [analysis/CSV](../../experiments/sc-static-calls/REGISTRATION-PAIRS-20261010.md).
+
 The [October 4 exact-forwarding record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/m3-components/README.md) demonstrates a concrete false ownership observation: forwarding through a may-alias slot or across a possible modification treated an unproved reload as an exact field address. Requiring AA must-alias and stopping at possible writes/atomics/intrinsics removed 17 unsupported exact-access records and six read-version entries, with no component/import/BusyBox count gain. Raw `results/m3-exact-forwarding-20261004/`. Tracking every compatible reload is cheaper but unsound; conservative exact forwarding preserves source accesses at lower coverage and more alias-analysis work. Probe may-alias, intervening write and atomic cases before converting observations into authority.
 
 The [October 5 C++ port report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/m3-components/CPP-PORT.md), [f40058bb](https://github.com/eunomia-bpf/ebpfos/commit/f40058bb), also found a typedef around an ops-table pointer reduced an exact typed registration store to writer overlap. Traversing libbpf modifiers/typedefs repaired the fixture’s basis, while the full canonical manifest stayed byte-identical. Raw `results/m3-pointer-alias-20261005/`. [7cd1f45c](https://github.com/eunomia-bpf/ebpfos/commit/7cd1f45c) separately reproduced a stale ownership type version still emitting one field declaration; validating the actual full layout made that stale fixture emit zero, with matching canonical rows unchanged. Raw: `results/m3-field-version-20261005/`. Member ID/name/span alone misses a change elsewhere in a record. Conservatively rejecting ambiguous versions costs descriptive coverage; traversing real aliases and complete layout hashes costs modest analysis and preserves Linux type identity. Neither repair proves exclusivity or runtime safety.

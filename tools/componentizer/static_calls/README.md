@@ -96,6 +96,13 @@ Discovery includes `tracepoint_probe_register_prio_may_exist`, alongside
 register, priority-register and unregister. Complete producing flows and
 private caller paths are stored once in `registration_effects`; per-binding
 registration rows summarize candidates and reference their shared effect.
+Reads of a tracepoint and its probe through the same native descriptor retain
+their initialized object/value pairs, including callback objects reached
+through pointer fields. Explicit destination stores retain the ordinary probe
+domain; overlapping copies, partial and atomic writes refuse that refinement.
+These positive address producers never replace mutable loads or grant pointer
+authority. Unknown inputs and writers still keep the registration set open,
+even when its known initialized descriptors are immutable.
 `destination_closed` describes the destination value only. The registration
 ledger remains explicitly incomplete, and every candidate separately reports
 BTF prototype, LLVM prototype/calling convention and body compatibility.

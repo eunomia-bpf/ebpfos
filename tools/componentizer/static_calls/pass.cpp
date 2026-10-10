@@ -1337,6 +1337,83 @@ struct Analysis {
   bool closedInputs(Function *f) {
     return f->hasLocalLinkage() && !f->hasAddressTaken(nullptr,false,false,false,false,false) && !effectCallers[f].empty();
   }
+  struct ObjectAddresses {
+    std::set<std::pair<GlobalVariable *,int64_t>> objects;
+    std::set<std::string> unknown;
+  };
+  // Positive source address producers, not constant folding or pointer
+  // authority. A mutable pointer slot retains its uncertainty even when its
+  // initializer identifies an object. Keep this out of constantAddress.
+  void objectAddresses(Value *value,ObjectAddresses &out,std::set<Value *> &active,
+                       unsigned &visits,const CallContext *context,unsigned depth=0) {
+    if(depth>24 || ++visits>512 || !active.insert(value).second) {
+      out.unknown.insert("cyclic_or_deep_object_flow");return;
+    }
+    auto leave=make_scope_exit([&]{active.erase(value);});
+    auto *bare=value->stripPointerCastsAndAliases();
+    auto follow=[&](Value *next,const CallContext *frame) {
+      objectAddresses(next,out,active,visits,frame,depth+1);
+    };
+    if(auto exact=constantAddress(bare,context);exact.first)out.objects.insert(exact);
+    else if(mergeValue(bare)) {
+      SmallVector<Value *,16> leaves;
+      if(!mergeInputs(bare,context,leaves))out.unknown.insert("cyclic_or_deep_object_flow");
+      for(auto *input:leaves)follow(input,context);
+    } else if(auto *argument=dyn_cast<Argument>(bare)) {
+      if(auto *actual=context ? actualArgument(context->call,argument) : nullptr)
+        follow(actual,context->parent);
+      else {
+        if(!closedInputs(argument->getParent()))out.unknown.insert("parameter_object_flow");
+        for(auto *call:effectCallers[argument->getParent()])
+          if(auto *actual=actualArgument(call,argument))follow(actual,nullptr);
+      }
+    } else if(auto *gep=dyn_cast<GEPOperator>(bare)) {
+      APInt offset(m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
+      if(!gep->accumulateConstantOffset(m.getDataLayout(),offset) || offset.getBitWidth()>64)
+        out.unknown.insert("indexed_object_flow");
+      else {
+        ObjectAddresses bases;objectAddresses(gep->getPointerOperand(),bases,active,visits,context,depth+1);
+        out.unknown.insert(bases.unknown.begin(),bases.unknown.end());
+        for(auto [object,at]:bases.objects) {
+          int64_t projected;
+          if(__builtin_add_overflow(at,offset.getSExtValue(),&projected))
+            out.unknown.insert("overflowing_object_flow");
+          else out.objects.insert({object,projected});
+        }
+      }
+    } else if(auto *load=dyn_cast<LoadInst>(bare)) {
+      if(!load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace() ||
+         m.getDataLayout().getTypeStoreSize(load->getType())!=8) {
+        out.unknown.insert("partial_object_load");return;
+      }
+      ObjectAddresses addresses;objectAddresses(load->getPointerOperand(),addresses,active,visits,context,depth+1);
+      out.unknown.insert(addresses.unknown.begin(),addresses.unknown.end());
+      if(addresses.objects.empty())out.unknown.insert("unresolved_object_load");
+      auto field=addressField(load->getPointerOperand(),0,load);
+      for(auto &address:addresses.objects) {
+        auto *object=address.first;int64_t at=address.second;
+        if(auto *initial=initialAt(object,at);initial && initial->getType()==load->getType())follow(initial,context);
+        else out.unknown.insert("missing_object_initializer");
+        bool readonly=constantStorage(object) && !load->isAtomic() && !load->isVolatile();
+        if(!readonly)out.unknown.insert("mutable_object_memory");
+        if(!readonly && (!field.first || !partitionableKeyField(field)))
+          out.unknown.insert("unmodeled_object_write");
+        if(!readonly && field.first)for(auto stored:producerStores(field)) {
+          if(stored.object && object!=stored.object)continue;
+          std::set<Function *> path;unsigned count=0;
+          contexts(stored.instruction->getFunction(),path,count,[&](const CallContext *frame) {
+            auto destination=constantAddress(stored.instruction->getPointerOperand(),frame);
+            if(destination.first && (object!=destination.first || at!=destination.second))return;
+            follow(stored.instruction->getValueOperand(),frame);
+          });
+        }
+      }
+    } else out.unknown.insert("unresolved_object_value");
+  }
+  ObjectAddresses objectAddresses(Value *value,const CallContext *context=nullptr) {
+    ObjectAddresses out;std::set<Value *> active;unsigned visits=0;
+    objectAddresses(value,out,active,visits,context);return out;
+  }
   void contexts(Function *f,std::set<Function *> &path,unsigned &count,
                 const std::function<void(const CallContext *)> &emit) {
     if(++count>4096 || !closedInputs(f) || !path.insert(f).second) {emit(nullptr);return;}
@@ -1421,6 +1498,52 @@ struct Analysis {
       if(auto type=addressType(l->getPointerOperand(),0,l))r.storageTypes.insert(type);
       if(loads && (*loads)(l,r,context)){active.erase(v);return;}
       if(callbackTableFlow(l,r)){active.erase(v);return;}
+      // Erased pointer slots have source values, but no callable field
+      // prototype. Retain object-paired producers without turning that
+      // erased storage contract into a dispatch or pointer authority.
+      bool partitioned=false;
+      for(auto *frame=context;frame;frame=frame->parent)partitioned |= bool(frame->sourceObject);
+      if(partitioned && l->getType()->isPointerTy() && !l->getType()->getPointerAddressSpace() &&
+         !constantAddress(l->getPointerOperand(),context).first) {
+        auto field=addressField(l->getPointerOperand(),0,l);
+        if(field.first && partitionableKeyField(field)) {
+          auto addresses=objectAddresses(l->getPointerOperand(),context);
+          bool completeSlots=!addresses.objects.empty() && !addresses.unknown.count("unmodeled_object_write");
+          for(auto [object,offset]:addresses.objects) {
+            auto *initial=initialAt(object,offset);
+            completeSlots &= initial && initial->getType()==l->getType();
+          }
+          if(completeSlots) {
+            r.unknown.insert(addresses.unknown.begin(),addresses.unknown.end());
+            for(auto &address:addresses.objects) {
+              auto *object=address.first;int64_t offset=address.second;
+              if(recordFlows)r.origins.push_back(json::Object{{"kind","field_initializer"},
+                {"object",object->getName()},{"record_type",field.first},{"byte_offset",offset}});
+              flow(initialAt(object,offset),r,active,depth+1,context,loads);
+              if(!constantStorage(object) || l->isAtomic() || l->isVolatile())r.unknown.insert("mutable_memory");
+              for(auto stored:producerStores(field)) {
+                if(stored.object && object!=stored.object)continue;
+                std::set<Function *> path;unsigned count=0;
+                contexts(stored.instruction->getFunction(),path,count,[&](const CallContext *frame) {
+                  auto destination=constantAddress(stored.instruction->getPointerOperand(),frame);
+                  if(destination.first && (object!=destination.first || offset!=destination.second))return;
+                  if(recordFlows) {
+                    auto source=site(stored.instruction);source["kind"]="field_store";
+                    source["address"]=operand(stored.instruction->getPointerOperand());
+                    source["value"]=operand(stored.instruction->getValueOperand());
+                    source["record_type"]=field.first;source["byte_offset"]=field.second;
+                    if(destination.first)source["source_object"]=destination.first->getName();
+                    r.origins.push_back(std::move(source));
+                  }
+                  flow(stored.instruction->getValueOperand(),r,active,depth+1,frame,loads);
+                  r.unknown.insert("mutable_memory");
+                });
+              }
+            }
+            active.erase(v);return;
+          }
+        }
+      }
       int64_t off=0;auto *base=GetPointerBaseWithConstantOffset(l->getPointerOperand(),off,m.getDataLayout());
       auto exact=constantAddress(l->getPointerOperand(),context);
       if(exact.first) {base=exact.first;off=exact.second;}
@@ -1660,6 +1783,23 @@ struct Analysis {
     partitionableKeyFields[wanted]=true;return true;
   }
   struct UpdateValue { GlobalVariable *key; Flow value; };
+  void projectRead(Value *root,GlobalVariable *object,int64_t offset,const CallContext *context,
+                   const std::function<void(const CallContext *)> &emit) {
+    SmallVector<CallContext,8> projected;
+    for(auto *frame=context;frame;frame=frame->parent)projected.push_back(*frame);
+    projected.push_back({nullptr,nullptr});
+    for(unsigned i=0;i<projected.size();++i)
+      projected[i].parent=i+1<projected.size() ? &projected[i+1] : nullptr;
+    Value *sourceRoot=root;
+    for(auto &frame:projected) {
+      frame.sourceRoot=sourceRoot;frame.sourceObject=object;frame.sourceOffset=offset;
+      auto *argument=dyn_cast<Argument>(sourceRoot->stripPointerCastsAndAliases());
+      auto *actual=argument ? actualArgument(frame.call,argument) : nullptr;
+      if(!actual)break;
+      sourceRoot=actual->stripPointerCastsAndAliases();
+    }
+    emit(&projected.front());
+  }
   std::vector<UpdateValue> updateValues(CallBase *call,const KeySet &destination,
                                        const CallContext *context,const LoadEffect *loads) {
     auto value=effectFlow(call->getArgOperand(2),context,loads);
@@ -1683,26 +1823,11 @@ struct Analysis {
     if(objects.empty())return ordinary();
     std::vector<UpdateValue> out;std::set<GlobalVariable *> covered;
     for(auto [object,at]:objects) {
-      SmallVector<CallContext,8> projected;
-      for(auto *frame=context;frame;frame=frame->parent)projected.push_back(*frame);
-      // The terminal source function can be public. Its hypothetical object
-      // read still supplies no closed input set or actual pointer guarantee.
-      projected.push_back({nullptr,nullptr});
-      for(unsigned i=0;i<projected.size();++i)
-        projected[i].parent=i+1<projected.size() ? &projected[i+1] : nullptr;
-      Value *sourceRoot=root;
-      for(auto &frame:projected) {
-        frame.sourceRoot=sourceRoot;frame.sourceObject=object;frame.sourceOffset=at-offset;
-        auto *argument=dyn_cast<Argument>(sourceRoot->stripPointerCastsAndAliases());
-        auto *actual=argument ? actualArgument(frame.call,argument) : nullptr;
-        if(!actual)break;
-        // When the callback actual is read in the caller, retain the same
-        // object partition on the matching source argument there as well.
-        sourceRoot=actual->stripPointerCastsAndAliases();
-      }
-      std::set<Value *> active;KeySet keys;keyFlow(keyLoad,keys,active,0,&projected.front());
-      auto stored=effectFlow(call->getArgOperand(2),&projected.front(),loads);
-      for(auto *key:keys.keys){out.push_back({key,stored});covered.insert(key);}
+      projectRead(root,object,at-offset,context,[&](const CallContext *frame) {
+        std::set<Value *> active;KeySet keys;keyFlow(keyLoad,keys,active,0,frame);
+        auto stored=effectFlow(call->getArgOperand(2),frame,loads);
+        for(auto *key:keys.keys){out.push_back({key,stored});covered.insert(key);}
+      });
     }
     // A key stored through an arbitrary instance can select a dynamically
     // created object outside the initialized partitions. Retain its entire
@@ -1718,6 +1843,75 @@ struct Analysis {
     }
     for(auto *key:destination.keys)if(!covered.count(key))residual.insert(key);
     for(auto *key:residual)out.push_back({key,value});
+    return out;
+  }
+  struct RegistrationValue {
+    GlobalVariable *tracepoint; Flow probe; bool destinationClosed;
+    Flow destination; GlobalVariable *sourceObject=nullptr; int64_t sourceOffset=0;
+  };
+  bool knownTracepoint(GlobalVariable *tracepoint) const {
+    for(auto &item:bindings)if(item.second.tracepoint==tracepoint)return true;
+    return false;
+  }
+  std::vector<RegistrationValue> registrationValues(CallBase *call,const CallContext *context,
+                                                   const LoadEffect *loads) {
+    auto ordinary=[&] {
+      auto *literalDestination=literal(call->getArgOperand(0),context);
+      auto *tp=literalDestination ? dyn_cast<GlobalVariable>(literalDestination->stripPointerCastsAndAliases()) : nullptr;
+      return std::vector<RegistrationValue>{{tp,effectFlow(call->getArgOperand(1),context,loads),bool(tp),
+        effectFlow(call->getArgOperand(0),context)}};
+    };
+    auto *load=dyn_cast<LoadInst>(call->getArgOperand(0)->stripPointerCastsAndAliases());
+    if(!load || !load->getType()->isPointerTy() || load->isAtomic() || load->isVolatile() ||
+       constantAddress(load->getPointerOperand(),context).first)return ordinary();
+    int64_t offset=0;
+    auto *root=GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,m.getDataLayout());
+    auto field=addressField(load->getPointerOperand(),0,load);
+    if(!field.first || objectType(root)!=field.first || offset!=field.second ||
+       !partitionableKeyField(field))return ordinary();
+    auto objects=initializerObjects(load->getPointerOperand(),field);
+    if(objects.empty())return ordinary();
+    std::vector<RegistrationValue> out;
+    auto inputs=objectAddresses(root,context);
+    bool unknownInput=inputs.objects.empty() || !inputs.unknown.empty();
+    bool uncertain=unknownInput;
+    for(auto &address:objects) {
+      auto *object=address.first;int64_t at=address.second;
+      projectRead(root,object,at-offset,context,[&](const CallContext *frame) {
+        auto destinations=objectAddresses(call->getArgOperand(0),frame);
+        auto value=effectFlow(call->getArgOperand(0),frame);
+        auto probe=effectFlow(call->getArgOperand(1),frame,loads);
+        uncertain |= !destinations.unknown.empty() || destinations.objects.empty();
+        for(auto [tp,tpOffset]:destinations.objects) {
+          bool known=!tpOffset && knownTracepoint(tp);
+          if(!known){uncertain=true;continue;}
+          out.push_back({tp,probe,!unknownInput && destinations.unknown.empty(),value,object,at});
+        }
+      });
+    }
+    // Explicit destination stores can select an instance outside initialized
+    // partitions. They retain the complete ordinary callback value domain.
+    auto probe=effectFlow(call->getArgOperand(1),context,loads);
+    for(auto stored:producerStores(field)) {
+      std::set<Function *> path;unsigned count=0;
+      contexts(stored.instruction->getFunction(),path,count,[&](const CallContext *frame) {
+        auto destinations=objectAddresses(stored.instruction->getValueOperand(),frame);
+        uncertain |= !destinations.unknown.empty() || destinations.objects.empty();
+        for(auto [tp,at]:destinations.objects) {
+          bool known=!at && knownTracepoint(tp);
+          if(!known){uncertain=true;continue;}
+          out.push_back({tp,probe,false,effectFlow(stored.instruction->getValueOperand(),frame)});
+        }
+      });
+    }
+    if(out.empty())return ordinary();
+    if(uncertain) {
+      // All positive initialized/store partitions are recorded above. The
+      // residual object is unknown, not another Cartesian product of them.
+      Flow residual;residual.unknown=probe.unknown;
+      residual.unknown.insert("unresolved_registration_object");
+      out.push_back({nullptr,std::move(residual),false,effectFlow(call->getArgOperand(0),context)});
+    }
     return out;
   }
   void discover(const LoadEffect *loads=nullptr) {
@@ -1768,16 +1962,20 @@ struct Analysis {
             target->getName()=="tracepoint_probe_unregister") && c->arg_size()>=2) {
           std::set<Function *> path;unsigned count=0;
           contexts(&f,path,count,[&](const CallContext *context) {
-            auto *actual=literal(c->getArgOperand(0),context);
-            auto *tp=actual ? dyn_cast<GlobalVariable>(actual->stripPointerCastsAndAliases()) : nullptr;
-            auto probe=effectFlow(c->getArgOperand(1),context,loads);
+            for(auto &registration:registrationValues(c,context,loads)) {
+            auto *tp=registration.tracepoint;
+            auto &probe=registration.probe;
             unsigned effectIndex=registrationEffects.size();
             if(recordFlows) {
             auto effect=site(c);effect["interface"]=target->getName();
-            effect["tracepoint_value"]=flowJSON(c->getArgOperand(0),effectFlow(c->getArgOperand(0),context));
+            effect["tracepoint_value"]=flowJSON(c->getArgOperand(0),registration.destination);
+            if(registration.sourceObject) {
+              effect["source_object"]=registration.sourceObject->getName();
+              effect["source_byte_offset"]=registration.sourceOffset;
+            }
             effect["probe"]=flowJSON(c->getArgOperand(1),probe);
             effect["tracepoint"]=tp ? json::Value(tp->getName()) : json::Value(nullptr);
-            effect["destination_closed"]=bool(tp);effect["effect_ledger_closed"]=false;
+            effect["destination_closed"]=registration.destinationClosed;effect["effect_ledger_closed"]=false;
             effect["registers"]=target->getName()!="tracepoint_probe_unregister";
             json::Array callers;
             for(auto *frame=context;frame;frame=frame->parent)callers.push_back(site(frame->call));
@@ -1788,6 +1986,7 @@ struct Analysis {
               b.registrations.emplace_back(c,effectIndex);
               if(target->getName()!="tracepoint_probe_unregister")merge(b,probe);
               if(!tp)b.unknown.insert("dynamic_tracepoint_registration");
+            }
             }
           });
         }

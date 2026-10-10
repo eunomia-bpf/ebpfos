@@ -75,3 +75,63 @@ void other_described_field(void) {
     *(unsigned long *)&described_blue.fn=(unsigned long)red_stored;
 }
 #endif
+
+#ifdef REGISTRATION_PAIR_CONTROL
+/* Registration reads its destination and callback from the same mutable
+ * descriptor, with the callback behind a second pointer field. */
+struct tracepoint { struct static_call_key *static_call_key; callback iterator; };
+struct tracepoint red_tracepoint={&__SCK__red,red_target};
+struct tracepoint blue_tracepoint={&__SCK__blue,blue_target};
+long red_probe(long x) { return x+101; }
+long blue_probe(long x) { return x-103; }
+#if defined(REGISTRATION_ERASED_PROBE) || defined(REGISTRATION_ERASED_PROBE_STORE)
+typedef void *stored_probe;
+#else
+typedef callback stored_probe;
+#endif
+struct probe_class { stored_probe probe; };
+#ifdef REGISTRATION_CONST_OBJECTS
+#define EVENT_STORAGE const
+#else
+#define EVENT_STORAGE
+#endif
+EVENT_STORAGE struct probe_class red_class={red_probe},blue_class={blue_probe};
+struct traced_event { struct tracepoint *tp; const struct probe_class *class; };
+EVENT_STORAGE struct traced_event red_event={&red_tracepoint,&red_class};
+EVENT_STORAGE struct traced_event blue_event={&blue_tracepoint,&blue_class};
+#ifdef REGISTRATION_ERASED_PROBE_STORE
+void change_erased_probe(void) { red_class.probe=blue_probe; }
+#endif
+extern void tracepoint_probe_register(struct tracepoint *,callback,void *);
+void register_descriptor(const struct traced_event *event) {
+    tracepoint_probe_register(event->tp,event->class->probe,0);
+}
+#ifdef REGISTRATION_TP_STORE
+void change_event_tp(void) { blue_event.tp=&red_tracepoint; }
+#endif
+#ifdef REGISTRATION_CLASS_STORE
+void change_event_class(void) { red_event.class=&blue_class; }
+#endif
+#ifdef REGISTRATION_CLASS_COPY
+void copy_event_class(void) {
+    __builtin_memcpy(&red_event.class,&blue_event.class,sizeof(red_event.class));
+}
+#endif
+#ifdef REGISTRATION_UNKNOWN_STORE
+void change_event(struct traced_event *event,struct tracepoint *tp,
+                  const struct probe_class *class) { event->tp=tp; event->class=class; }
+#endif
+#ifdef REGISTRATION_TP_COPY
+void copy_event(void) { __builtin_memcpy(&red_event,&blue_event,sizeof(red_event)); }
+#endif
+#ifdef REGISTRATION_PARTIAL_TP
+void partial_event_tp(void) { *(unsigned char *)&red_event.tp=0; }
+#endif
+#ifdef REGISTRATION_ATOMIC_TP
+void atomic_event_tp(void) {
+    struct tracepoint *expected=&red_tracepoint;
+    __atomic_compare_exchange_n(&red_event.tp,&expected,&blue_tracepoint,0,
+                                __ATOMIC_SEQ_CST,__ATOMIC_SEQ_CST);
+}
+#endif
+#endif

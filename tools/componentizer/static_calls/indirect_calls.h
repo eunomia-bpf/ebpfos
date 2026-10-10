@@ -1911,12 +1911,20 @@ struct IndirectAnalysis {
   bool loadFlow(LoadInst *load,Flow &flow,const Analysis::CallContext *frame,
                 std::set<Residence> *dependencies,bool scoped) {
     auto fields=readResidences(load->getPointerOperand(),load);if(fields.empty())return false;
-    auto *object=scoped ? sourceObject(load->getPointerOperand(),frame) : nullptr;
+    Analysis::ObjectAddresses addresses;
+    bool partitioned=false;
+    for(auto *context=frame;context;context=context->parent)partitioned |= bool(context->sourceObject);
+    if(scoped && partitioned)addresses=a.objectAddresses(load->getPointerOperand(),frame);
+    if(!addresses.objects.empty())flow.unknown.insert(addresses.unknown.begin(),addresses.unknown.end());
+    std::set<GlobalVariable *> objects;
+    if(!addresses.unknown.count("unmodeled_object_write"))
+      for(auto [object,offset]:addresses.objects)objects.insert(object);
+    if(objects.empty())objects.insert(scoped ? sourceObject(load->getPointerOperand(),frame) : nullptr);
     if(a.m.getDataLayout().getTypeStoreSize(load->getType())!=8) {
       flow.unknown.insert("partial_callback_load");return true;
     }
     unsigned prototype=0;
-    for(auto field:fields) {
+    for(auto field:fields)for(auto *object:objects) {
       Residence input{field,object};
       auto source=a.site(load);source["kind"]="field_effect";
       source["record"]=field.first;source["member"]=field.second;source["name"]=name(field);

@@ -1,5 +1,13 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+SC's 2026-10-10 host control also reported invalid UTF-8/null bytes in
+`tools/lib/bpf/libbpf.h`, then aborted Clang. Afterward the physical header
+matched the pinned kernel commit; retry passed without a header change.
+The cause remains unresolved: this diagnostic establishes neither source
+corruption nor a verifier rejection. Failed and retry logs plus the header
+digest are in `results/sc-registration-pairs-20261010.tar.gz`;
+[analysis/CSV](../../experiments/sc-static-calls/REGISTRATION-PAIRS-20261010.md).
+
 A compiler snapshot must preserve both its committed dependencies and their relative directory layout. Headers left by a previous build can hide an incomplete snapshot or override the intended revision.
 
 ## What happened
