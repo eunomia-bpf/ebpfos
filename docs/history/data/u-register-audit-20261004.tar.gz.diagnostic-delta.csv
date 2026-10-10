@@ -1,0 +1,3 @@
+id,function,control_cluster,candidate_cluster,control_message,candidate_message,same_failure_class
+11930,finish_fault,bad_native_data_relocation,bad_native_data_relocation,libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_rss_stat' in section '__tracepoints',libbpf: prog 'f_probe_entry': bad map relo agaclocksource: Watchdog remote CPU 3 read timed out,True
+14546,proc_pid_instantiate,missing_extern_btf,missing_extern_btf,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_clocksource: Watchdog remote CPU 3 read timed out,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2,True

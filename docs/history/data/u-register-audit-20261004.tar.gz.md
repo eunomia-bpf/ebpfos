@@ -1,59 +1,15 @@
-# u-register-audit-20261004.tar.gz
+# Native buffer registration bounds and paired image audit
 
-Recorded 2026-10-10 from `results/u-register-audit-20261004.tar.gz`. Run date 2026-10-04 (name); lane U; stored allocation 8,765,440 bytes.
+Recorded from `results/u-register-audit-20261004.tar.gz`. The historical C registration generator consumes a pinned native-import manifest and image BTF. Paired canonical-LTO images use pinned Linux source `f696333e3` and one-set wiring `27c3c9a34`; the generated include is the reported source difference. Frozen Clang/LLVM 18.1.3 cut objects and a fixed loader undergo four-vCPU KVM admission checks. Separately saved non-LTO images are diagnostics with different image-local BTF IDs and cannot substitute for the pinned comparison.
 
-The existing committed analysis describes the experiment and its inputs:
+The [registration comparison](u-register-audit-20261004.tar.gz.registrations.csv) removes unsized scalar-buffer imports such as string and bitmap scans, requiring actual size/string BTF contracts; deferred scalar imports fill the unchanged registration capacity. A const scalar pointer bounds one scalar, not an arbitrary native read. The generator's RCU/nullable branches remain available when actual tags supply them, but the selected image set carries no pointer flags. The [native-buffer lesson](../../lessons/native-buffer-argument-extent.md) retains that contract correction; no size or lifetime fact is invented.
 
-From [experiments/u-imports/CUT-BOUNDS.md](../../../experiments/u-imports/CUT-BOUNDS.md):
+The [per-function coverage](u-register-audit-20261004.tar.gz.coverage.csv) keeps every image arm separate. Both LTO arms retain the same admitted set. The [first failures](u-register-audit-20261004.tar.gz.first-failures.csv) and [diagnostic differences](u-register-audit-20261004.tar.gz.diagnostic-delta.csv) preserve the two changed message strings from console watchdog interleaving without changing their failure classes. Admission is load-only; retained native calls remain native dependencies, and the separate composed route/runtime accounting was not rerun. Later shutdown panics are recorded after workload end markers and do not supply an eBPF kernel boot.
 
-> All 18 guest batches exited 0 with complete case markers. The only two
-> changed first diagnostic strings were console interleavings; their failure
-> classes did not change. The admitted objects retain 1,077 static native
-> call sites. There is **0 compiled / 0 admitted / 0 composed** movement in
-> this step; the latest separate composed route remains 23 substituted / 20
-> exercised, and runtime `D_L` was not rerun. The non-LTO diagnostic builds
-> under the same raw directory are excluded because their BTF IDs differ from
-> the pinned objects. Raw generation reports, build logs, decision tables and
-> KVM logs: `results/u-register-audit-20261004/`.
+The [operation-ID extract](u-register-audit-20261004.tar.gz.operation-ids.csv) resolves unnamed operation/decimal BTF-function-ID pairs using historical [image lookup `3a5f4a470`](https://github.com/eunomia-bpf/ebpfos/blob/3a5f4a470/tools/componentizer/plan/koperation_image_ids.sh). The two LTO tables match, preserving canonical operation identities without changing them. These IDs name historical descriptor functions; they are not source buffer extents or current admission evidence. The [schema lesson](../../lessons/headerless-result-tables.md) records this recurring format.
 
-Recorded command/input/tool observations:
+Current assessment: this corrects an unsafe native argument contract while retaining the original admission result, not a coverage or performance gain. Native-import registration/coexistence is removed by today's design; the underlying distinction between pointer constness and complete access extent still applies to compiled arguments. The [full producer report](../../../experiments/u-imports/CUT-BOUNDS.md) retains paired-source and loader scope.
 
-- `u-register-audit-20261004/candidate-guest/guest-6/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct  4 14:09:09 UTC 2026
-- `u-register-audit-20261004/candidate-guest/guest-5/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct  4 14:09:09 UTC 2026
-- `u-register-audit-20261004/candidate-guest/guest-3/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct  4 14:09:09 UTC 2026
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `u-register-audit-20261004/candidate-guest/guest-6/guest.log`: libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-- `u-register-audit-20261004/candidate-guest/guest-6/guest.log`: OPEN_FAIL -2
-- `u-register-audit-20261004/candidate-guest/guest-6/qemu-exit-code.txt`: 0
-- `u-register-audit-20261004/candidate-guest/guest-6/guest.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
-- `u-register-audit-20261004/candidate-guest/guest-6/guest.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-- `u-register-audit-20261004/lto-control-guest/guest-2/guest.log`: Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
-- `u-register-audit-20261004.tar.gz:artifact-counts`: regular_files=282
-- `u-register-audit-20261004.tar.gz:artifact-counts`: member_bytes=51296407
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 282 regular files and read 235 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- u-register-audit-20261004/lto-control-kop-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-register-audit-20261004/lto-candidate-kop-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [u-register-audit-20261004.tar.gz.001.csv](u-register-audit-20261004.tar.gz.001.csv), [u-register-audit-20261004.tar.gz.002.csv](u-register-audit-20261004.tar.gz.002.csv), [u-register-audit-20261004.tar.gz.003.csv](u-register-audit-20261004.tar.gz.003.csv), [u-register-audit-20261004.tar.gz.004.csv](u-register-audit-20261004.tar.gz.004.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
