@@ -64,11 +64,11 @@ u64 pointer_record(struct pointer_record x) { return (u64)x.pointer+x.count; }
     after = run('after-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
     assert 'scalar_value_abi word values=2' in (a.out / 'lower.log').read_text()
     assert 'scalar_value_abi wide values=1' in (a.out / 'lower.log').read_text()
-    for name, count in (('format', 2), ('pair', 1), ('grouped', 1)):
+    for name, count in (('format', 2), ('pair', 1), ('grouped', 1),
+                        ('bitfield', 1), ('interior_padding', 1)):
         assert f'scalar_value_abi {name} values={count}' in (a.out / 'lower.log').read_text()
     assert '__ebpfos_record_bits' in after
-    for excluded in ('pointer', 'padded', 'alternative', 'bitfield', 'interior_padding',
-                     'float_record', 'pointer_record'):
+    for excluded in ('pointer', 'padded', 'alternative', 'float_record', 'pointer_record'):
         assert 'scalar_value_abi ' + excluded + ' ' not in (a.out / 'lower.log').read_text()
     assert 'ebpfos.source.value-abi' in after and 'ebpfos_value_arg1' in after
     assert 'arg:trusted' not in after and 'arg:nonnull' not in after
@@ -82,6 +82,8 @@ u64 pointer_record(struct pointer_record x) { return (u64)x.pointer+x.count; }
     for name, text in [
         ('overlap', re.sub(r'(!DIDerivedType\(tag: DW_TAG_member, name: "base"[^\n]*)offset: 8', r'\1offset: 0', before)),
         ('gap', re.sub(r'(!DIDerivedType\(tag: DW_TAG_member, name: "base"[^\n]*)offset: 8', r'\1offset: 16', before)),
+        ('outside_word', re.sub(r'(!DIDerivedType\(tag: DW_TAG_member, name: "width"[^\n]*)offset: 32', r'\1offset: 64', before)),
+        ('member_width', re.sub(r'(!DIDerivedType\(tag: DW_TAG_member, name: "precision"[^\n]*)size: 16', r'\1size: 8', before)),
         ('member_annotation', re.sub(r'(!DIDerivedType\(tag: DW_TAG_member, name: "base"[^\n]*)(\))', r'\1, annotations: !9999\2', before) + '\n!9999 = !{!9998}\n!9998 = !{!"btf_decl_tag", !"owned"}\n'),
         ('record_annotation', re.sub(r'(!DICompositeType\(tag: DW_TAG_structure_type, name: "format"[^\n]*)(\))', r'\1, annotations: !9999\2', before) + '\n!9999 = !{!9998}\n!9998 = !{!"btf_decl_tag", !"owned"}\n'),
     ]:
@@ -214,9 +216,9 @@ char __v_license[] __attribute__((section("license"), used)) = "GPL";
     summary = {'fragment_source_fields': True, 'fragment_exclusions': 7,
         'fragment_body_unchanged': True, 'fragment_linker_layout_check': bool(a.units),
         'integer_wrapper_register_types': True, 'nested_wrapper': True,
-        'complete_integer_record_register_types': True, 'record_exclusions': 7,
+        'complete_integer_record_register_types': True, 'record_exclusions': 5,
         'return_and_argument_descriptions': True, 'body_unchanged': True,
-        'pointer_union_padding_bitfield_exclusions': True, 'idempotent': True,
+        'pointer_float_exclusions_and_integer_padding_bitfields': True, 'idempotent': True,
         'source_layout_preserved_through_argument_packing': True,
         'typed_linker_refuses_erased_record_mismatch': True, 'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')

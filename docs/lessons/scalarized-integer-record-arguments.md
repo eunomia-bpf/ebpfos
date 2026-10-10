@@ -22,6 +22,20 @@ Rejecting every record reduces analysis effort and blocks valid source calls. Us
 
 ## Notice it early
 
+The subsequent [whole-register BTF control/CSV](../../experiments/v-verifier/REGISTER-RECORDS-20261010.md)
+found that the older single-member shortcut accepted an annotated member,
+although the recursive classifier excluded it. Both paths now exclude source
+annotations. Sharing record eligibility also requires retaining the existing
+malformed-offset controls: padding is legal, but ordinary field overlap,
+out-of-word fields and inconsistent member widths are not. The control keeps
+logical bitfield layouts for linking and demonstrates byte-identical
+executable sections and 4,096 separate KVM comparisons. An aligned eight-byte
+record may still have only an `i8` physical argument; exact whole-word width
+agreement leaves that case unchanged. The frozen WK extractor predates logical
+record preservation; reusing the published record-aware extractor repairs the
+diagnostic link. Shared mutable control state must have one definition, with
+the other extracted units importing it explicitly.
+
 Compare the source debug type, physical argument type, packet bytes and extracted callee signature together. Vary padding and bitfield layouts, then test an equal-width incompatible record and a pointer/float payload. Count host transport checks, generic independent admissions and real Linux outcomes separately. [Recorded positive and exclusion controls](../../experiments/v-verifier/ALLOCATION-ABI-20261010.csv).
 
 ## Related lessons

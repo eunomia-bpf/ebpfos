@@ -67,6 +67,36 @@ __attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input
   p->result = code_accumulator;
   return 0;
 }
+#elif defined(SCALAR_REGISTER_RECORD_CONTROL)
+typedef struct { u64 bits; } scalar_record;
+typedef union { u64 bits; struct { unsigned low, high; } halves; } scalar_union;
+typedef struct { u64 enabled:9, mode:7, page:48; } scalar_fields;
+static volatile u64 record_state;
+__attribute__((noinline)) void v_register_configure(u64 seed) { record_state = seed; }
+__attribute__((noinline)) u64 v_register_mix(scalar_record protection,
+    scalar_union value, scalar_fields fields, u64 salt) {
+  u64 mixed = protection.bits ^ ((u64)value.halves.low * 17) ^
+      ((u64)value.halves.high * 31) ^ fields.enabled ^ (fields.mode << 9) ^
+      fields.page ^ salt;
+  record_state = (record_state + mixed) ^ (salt * 65537);
+  return mixed;
+}
+__attribute__((noinline)) u64 v_register_observe(void) { return record_state; }
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *p) {
+  v_register_configure(p->argument[2]);
+  scalar_record protection = { p->argument[0] };
+  scalar_union value = { .bits = p->argument[1] };
+  scalar_fields fields = { .enabled = p->argument[2] & 511,
+      .mode = (p->argument[1] >> 9) & 127, .page = p->argument[0] >> 16 };
+  p->result = v_register_mix(protection, value, fields, p->argument[3]);
+  p->argument[3] = v_register_observe();
+  protection.bits ^= p->argument[4];
+  value.bits ^= p->result;
+  fields.enabled ^= p->argument[1] & 511;
+  p->argument[4] = v_register_mix(protection, value, fields, p->argument[3]) ^
+      v_register_observe();
+  return 0;
+}
 #elif defined(SCALAR_RECORD_CONTROL)
 typedef struct { u64 bits; } scalar_record;
 typedef union { u64 bits; struct { unsigned low, high; } halves; } scalar_union;

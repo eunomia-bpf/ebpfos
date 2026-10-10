@@ -1,0 +1,28 @@
+kind,name,verdict,count,detail,evidence
+wk-baseline,ioperm_get,not_checked,1433,Arg#2 type STRUCT in __wk_btf_696f7065726d5f676574() is not supported yet.,wk-selected.json; results/wk-20261010T035509Z/per-function.jsonl.gz
+wk-baseline,__ioapic_write_entry,not_checked,2175,Arg#2 type STRUCT in __wk_btf_5f5f696f617069635f77726974655f656e747279() is not supported yet.,wk-selected.json; results/wk-20261010T035509Z/per-function.jsonl.gz
+wk-baseline,regsafe,not_checked,9527,The sequence of 8193 jumps is too complex.,wk-selected.json; results/wk-20261010T035509Z/per-function.jsonl.gz
+wk-baseline,regs_exact,not_checked,9529,The sequence of 8193 jumps is too complex.,wk-selected.json; results/wk-20261010T035509Z/per-function.jsonl.gz
+wk-baseline,map_lsapic_id,admitted,16267,,wk-selected.json; results/wk-20261010T035509Z/per-function.jsonl.gz
+wk-baseline,acpi_pnp_match,not_checked,16325,BPF program is too large. Processed 1000001 insn,wk-selected.json; results/wk-20261010T035509Z/per-function.jsonl.gz
+wk-baseline,inat_get_avx_attribute,rejected,20935,"invalid access to map value, value_size=1024 off=8160 size=8",wk-selected.json; results/wk-20261010T035509Z/per-function.jsonl.gz
+scoped-compiler,1433,compiled,1,"{""id"": 1433, ""before"": {""__wk_btf_696f7065726d5f676574"": [2, 2, 4]}, ""after"": {""__wk_btf_696f7065726d5f676574"": [2, 2, 4]}, ""unchanged_executable_sections"": true}",linux-btf-kinds.json; linux-final-commands.json
+scoped-compiler,2175,compiled,1,"{""id"": 2175, ""before"": {""__wk_btf_5f5f696f617069635f77726974655f656e747279"": [1, 1, 4], ""__wk_btf_5f5f656270666f735f726561645f33325f6134"": [2, 1, 1, 1, 1]}, ""after"": {""__wk_btf_5f5f696f617069635f77726974655f656e747279"": [1, 1, 1], ""__wk_btf_5f5f656270666f735f726561645f33325f6134"": [2, 1, 1, 1, 1]}, ""unchanged_executable_sections"": true}",linux-btf-kinds.json; linux-final-commands.json
+host-diagnostic,host-bound,passed,1073,"{""host_pairs"": 1073, ""differences"": 0, ""unchanged_executable_sections"": true, ""physical_register_kinds"": {""before"": [1, 5, 4, 1], ""after"": [1, 1, 1, 1]}, ""scalar_records"": 3, ""excluded_payloads"": 3, ""padding_and_short_bitfields"": true, ""incompatible_bitfields_rejected"": true, ""extracted_linking"": true, ""idempotent_btf"": true, ""native_unchanged"": true}",host-bound/summary.json; host-bound/commands.json
+host-diagnostic,legacy-published,passed,,"{""fragment_source_fields"": true, ""fragment_exclusions"": 7, ""fragment_body_unchanged"": true, ""fragment_linker_layout_check"": true, ""integer_wrapper_register_types"": true, ""nested_wrapper"": true, ""complete_integer_record_register_types"": true, ""record_exclusions"": 5, ""return_and_argument_descriptions"": true, ""body_unchanged"": true, ""pointer_float_exclusions_and_integer_padding_bitfields"": true, ""idempotent"": true, ""source_layout_preserved_through_argument_packing"": true, ""typed_linker_refuses_erased_record_mismatch"": true, ""stock_admission_claim"": false}",legacy-published/summary.json; legacy-published/commands.json
+kvm-differential,v_register_mix,zero_differences,4096,six words; 3672 distinct returns; 3 independent safe exports; 66 processed instructions,generic/comparison.json; generic/stock-verifier.log; generic/native-kvm.log; generic/bpf-kvm.log
+identity,image,recorded,,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage,generic/comparison.json
+identity,image_sha256,recorded,,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,generic/comparison.json
+identity,native_image,recorded,,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,generic/comparison.json
+identity,native_image_sha256,recorded,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,generic/comparison.json
+identity,vcpus,recorded,,4,generic/comparison.json
+identity,plugin_sha256,recorded,,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,generic/comparison.json
+compiler,LLVM/BPF,recorded,,LLVM 18.1.3; BPF v3; limits unchanged,generic/commands.json; generic/comparison.json
+wk-admission-delta,record-prototypes,pending,,one known eligible prototype; no Linux load by V,wk-selected.json; linux-btf-kinds.json
+final-artifacts,KVM input replay,byte_identical,2,final fixed.bc and program.o exactly equal executed inputs,published-control.json; executed/fixed.bc; executed/program.o
+sha256,compiler/abi-before.so,recorded,204312,b2c38e95e4ba3f1e08babf005d0335075ec25fa2f7264fb55eb46dc0d7793866,compiler/abi-before.so
+sha256,compiler/abi-after.so,recorded,199600,9031c00531a6df6b873ff3a0f5068e26b6368dc85539426377d24b595e6cf13c,compiler/abi-after.so
+sha256,compiler/units-current,recorded,586952,2dbbb7f66c6a6a6b50789dad028e4b40b3cd027296ce6cc6f718ff316f26e35a,compiler/units-current
+sha256,executed/fixed.bc,recorded,6632,6e3b192f7549b85f7d2a182c65c403025075645982a718a66b58212cab6cbc0e,executed/fixed.bc
+sha256,executed/program.o,recorded,10896,c0ea06fbe94be7e80d9a2caa04fb7847db2ad1f2ab3ab6c1031eba4c9a784b6c,executed/program.o
+archive,results/v-record-prototypes-20261010.tar.gz,manifest_verified,598,3582804 bytes; sha256=d9085ae4959f1aa1f0f0d9e1d419fb13aa29dd444ff7eb080adc3693f0ddcc42,manifest.json

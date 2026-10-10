@@ -2,6 +2,7 @@
 #pragma once
 #include "parameter_debug.h"
 #include "../debug_linkage.h"
+#include "../idioms/scalar_source_bits.h"
 #include "llvm/TargetParser/Triple.h"
 
 namespace component_link {
@@ -92,7 +93,8 @@ inline llvm::DIType *integerWrapperValue(llvm::DIType *source, llvm::Type *value
       auto tag = derived->getTag();
       if (tag != dwarf::DW_TAG_typedef && tag != dwarf::DW_TAG_const_type &&
           tag != dwarf::DW_TAG_volatile_type && tag != dwarf::DW_TAG_restrict_type) break;
-      if (!seen.insert(type).second) return static_cast<DIType *>(nullptr);
+      if (!seen.insert(type).second || !derived->getAnnotations().empty())
+        return static_cast<DIType *>(nullptr);
       type = derived->getBaseType();
     }
     return type;
@@ -103,10 +105,12 @@ inline llvm::DIType *integerWrapperValue(llvm::DIType *source, llvm::Type *value
     if (record->getTag() != dwarf::DW_TAG_structure_type &&
         record->getTag() != dwarf::DW_TAG_class_type) break;
     if (!seen.insert(record).second || record->isForwardDecl() ||
+        !record->getAnnotations().empty() ||
         record->isTypePassByReference() || record->getElements().size() != 1 ||
         record->getSizeInBits() != layout.getTypeStoreSize(value) * 8) return nullptr;
     auto *member = dyn_cast<DIDerivedType>(record->getElements()[0]);
     if (!member || member->getTag() != dwarf::DW_TAG_member || member->isBitField() ||
+        !member->getAnnotations().empty() ||
         member->getOffsetInBits() || member->getSizeInBits() != record->getSizeInBits()) return nullptr;
     leaf = member->getBaseType(); type = unqualified(leaf);
   }
@@ -123,62 +127,13 @@ inline llvm::DIType *integerWrapperValue(llvm::DIType *source, llvm::Type *value
       !enumeration->isForwardDecl() ? leaf : nullptr;
 }
 
-// A complete integer-only record can occupy one LLVM integer register too
-// (for example the flags/base/precision/width record used by formatting).
-// Check every source bit; padding, overlapping members, pointers, annotations
-// and partial bitfields do not establish this scalar ABI. This describes the
-// existing value, without granting any memory capability or changing its bits.
+// Clang already carries this complete integer-only record in one integer.
+// Describe that physical register, retaining the whole logical record for
+// linking. Padding, union alternatives and bitfields do not require repacking:
+// every existing bit and instruction stays unchanged. Use the same source
+// eligibility as scalar argument storage; no pointer payload is scalarized.
 inline bool completeIntegerRecord(llvm::DIType *source, unsigned bits) {
   using namespace llvm;
-  SmallPtrSet<DIType *, 16> active;
-  auto inspect = [&](auto &&self, DIType *type, uint64_t width) -> bool {
-    if (!type || !width || width > 64 || !active.insert(type).second) return false;
-    struct Pop { SmallPtrSetImpl<DIType *> &active; DIType *type;
-      ~Pop() { active.erase(type); } } pop{active, type};
-    if (auto *derived = dyn_cast<DIDerivedType>(type)) {
-      if (!derived->getAnnotations().empty()) return false;
-      switch (derived->getTag()) {
-      case dwarf::DW_TAG_typedef: case dwarf::DW_TAG_const_type:
-      case dwarf::DW_TAG_volatile_type: case dwarf::DW_TAG_restrict_type:
-        return self(self, derived->getBaseType(), width);
-      default: return false;
-      }
-    }
-    if (type->getSizeInBits() != width) return false;
-    if (auto *basic = dyn_cast<DIBasicType>(type)) {
-      switch (basic->getEncoding()) {
-      case dwarf::DW_ATE_boolean: case dwarf::DW_ATE_signed:
-      case dwarf::DW_ATE_unsigned: case dwarf::DW_ATE_signed_char:
-      case dwarf::DW_ATE_unsigned_char: return true;
-      default: return false;
-      }
-    }
-    auto *record = dyn_cast<DICompositeType>(type);
-    if (!record || record->isForwardDecl() || record->isTypePassByReference() ||
-        !record->getAnnotations().empty()) return false;
-    if (record->getTag() == dwarf::DW_TAG_enumeration_type)
-      return self(self, record->getBaseType(), width);
-    if (record->getTag() != dwarf::DW_TAG_structure_type &&
-        record->getTag() != dwarf::DW_TAG_class_type) return false;
-    SmallVector<DIDerivedType *, 8> members;
-    for (DINode *node : record->getElements()) {
-      auto *member = dyn_cast<DIDerivedType>(node);
-      if (!member || member->getTag() != dwarf::DW_TAG_member ||
-          member->isStaticMember() || member->isBitField() ||
-          !member->getAnnotations().empty() ||
-          !self(self, member->getBaseType(), member->getSizeInBits())) return false;
-      members.push_back(member);
-    }
-    llvm::sort(members, [](DIDerivedType *a, DIDerivedType *b) {
-      return a->getOffsetInBits() < b->getOffsetInBits();
-    });
-    uint64_t end = 0;
-    for (auto *member : members) {
-      if (member->getOffsetInBits() != end || member->getSizeInBits() > width - end) return false;
-      end += member->getSizeInBits();
-    }
-    return end == width;
-  };
   // Ordinary scalar types already have the right register description.
   SmallPtrSet<DIType *, 8> seen;
   auto *type = source;
@@ -191,7 +146,9 @@ inline bool completeIntegerRecord(llvm::DIType *source, unsigned bits) {
   }
   auto *record = dyn_cast_or_null<DICompositeType>(type);
   return record && (record->getTag() == dwarf::DW_TAG_structure_type ||
-      record->getTag() == dwarf::DW_TAG_class_type) && inspect(inspect, source, bits);
+      record->getTag() == dwarf::DW_TAG_class_type ||
+      record->getTag() == dwarf::DW_TAG_union_type) && bits && bits <= 64 &&
+      ebpfos::scalarSourceWidth(record) == bits;
 }
 
 // Clang may split a by-value C record into ordinary LLVM arguments. Recover

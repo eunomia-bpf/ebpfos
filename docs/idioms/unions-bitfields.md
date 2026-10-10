@@ -24,6 +24,13 @@ or rewriting a field access. Pointer/float payloads, incomplete records and
 multiword aggregates remain outside this rule. See
 [the ABI result/CSV](../../experiments/v-verifier/ALLOCATION-ABI-20261010.md).
 
+For an existing whole-word integer argument or result, BTF describes that
+physical scalar register while linking retains the logical record. Integer
+union alternatives, bitfields and padding need no repacking. Struct fields
+must stay within the word without overlap; pointer/float alternatives and
+annotations remain excluded. [Register control/CSV](../../experiments/v-verifier/REGISTER-RECORDS-20261010.md)
+records separate native/eBPF KVM comparisons; Linux admission awaits WK.
+
 Bitfields retain source storage-unit loads, endian offsets, masks, shifts,
 signedness and extensions. BTF and LLVM bitfield layouts must agree.
 Preserve volatile widths and tearing; do not split atomic/packed loads.

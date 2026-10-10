@@ -45,8 +45,28 @@ inline uint64_t scalarSourceWidth(llvm::DIType *type) {
           else if (tag == dwarf::DW_TAG_structure_type || tag == dwarf::DW_TAG_union_type ||
                    tag == dwarf::DW_TAG_class_type) {
             supported = !nested->getElements().empty();
-            for (DINode *member : nested->getElements())
-              supported &= self(self, dyn_cast<DIType>(member));
+            SmallVector<std::pair<uint64_t, uint64_t>, 8> occupied;
+            for (DINode *element : nested->getElements()) {
+              auto *member = dyn_cast<DIDerivedType>(element);
+              if (!member || member->getTag() != dwarf::DW_TAG_member ||
+                  !self(self, member)) { supported = false; break; }
+              uint64_t offset = member->getOffsetInBits(), size = member->getSizeInBits();
+              // Padding is carried unchanged. Ordinary fields cannot overlap
+              // or extend outside the word; union alternatives may overlap.
+              if (!size || offset > nested->getSizeInBits() ||
+                  size > nested->getSizeInBits() - offset) { supported = false; break; }
+              DIType *base = member->getBaseType();
+              while (auto *alias = dyn_cast<DIDerivedType>(base)) base = alias->getBaseType();
+              if (!base || (member->isBitField() ? size > base->getSizeInBits()
+                                                : size != base->getSizeInBits())) {
+                supported = false; break;
+              }
+              if (tag != dwarf::DW_TAG_union_type)
+                for (auto interval : occupied)
+                  if (offset < interval.second && interval.first < offset + size)
+                    supported = false;
+              occupied.emplace_back(offset, offset + size);
+            }
           }
         }
       }
