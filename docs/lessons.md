@@ -503,7 +503,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Union embedding type walk](lessons/union-embedding-type-walk.md) — Follow exact source and BTF storage relationships without treating overlapping alternatives as interchangeable.
 - [Repeated narrow contracts signaled a memory-model gap](lessons/typed-memory-model.md) — The approved typed-store rule must check values, modeled lifetime and writer authority, with its decisive matrix still required.
 - [A const scalar pointer did not describe a native function's buffer extent](lessons/native-buffer-argument-extent.md) — Readonly is a permission, not a buffer-length proof.
-- [Arena acceptance did not prove object memory safety](lessons/arena-confinement.md) — Arena bounds and one matching store did not prove receiver ownership; added guards could skip source effects. Cast/byte controls remain scoped.
+- [Arena acceptance did not prove object memory safety](lessons/arena-confinement.md) — Arena bounds and matching stores did not prove ownership; new guards could skip an effect or return from its whole source function. Cast/byte controls remain scoped.
 - [An arena free call returned without freeing the intended page](lessons/arena-free-representation.md) — Address-space conversion changed the value consumed by the allocator.
 - [A zero-delta atomic read selected a rejected arena instruction](lessons/arena-atomic-read-selection.md) — Constant and runtime operands selected different atomic opcodes and contracts.
 - [Pointer-return functions could not be BTF-global](lessons/pointer-return-globals.md) — Static caller-context checks remained necessary for real pointer returns.
