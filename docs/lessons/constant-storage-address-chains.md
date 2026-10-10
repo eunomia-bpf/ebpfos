@@ -6,6 +6,8 @@ A load’s last address operation may describe only a cell inside an earlier row
 
 On 2026-10-10 [8a3bd107](https://github.com/eunomia-bpf/ebpfos/commit/8a3bd107) found chained row/cell GEPs in base64_encode and dense `{i32,i32}` fields in HUF_selectDecoder. Recovering the full chain and checking actual storage offsets removed nine/four loads; bodies grew 132→1,068 and 27→458 instruction slots. The 32-word scalar-selection limit stayed unchanged. [The host control](../../tools/componentizer/idioms/test_constant_storage_tables.py) covers 1,290 defined addresses, negative constant offsets, wrapped row crossings, eight exclusions, unchanged native IR and idempotence. Corrected HUF execution matched 4,096 separate KVM pairs; whole-image gain remains pending. Evidence: `results/v-type-next-20261010.tar.gz` and [table idiom](../idioms/constant-tables.md).
 
+On 2026-10-10 [04ddaef7](https://github.com/eunomia-bpf/ebpfos/commit/04ddaef7) added a distinct [exact scalar-field projection](immutable-record-field-selection.md) for mixed/padded immutable records. This extends supported reads without flattening neighboring fields or padding; the earlier homogeneous-storage restriction still applies to flattening.
+
 ## Root cause
 
 The matcher interpreted one GEP spelling as the allocation description. The load instead needs all constant/scaled offsets rooted in the real immutable global, with DataLayout-checked dense storage.
@@ -24,4 +26,4 @@ Test row and cell addresses formed in separate instructions, negative/wrapped of
 
 ## Related lessons
 
-[nested table modular addresses](nested-table-modular-addresses.md), [array member bounds versus allocation](array-member-bounds-versus-allocation.md), [target triple before specific pass](target-triple-before-specific-pass.md).
+[nested table modular addresses](nested-table-modular-addresses.md), [exact immutable fields](immutable-record-field-selection.md), [array member bounds versus allocation](array-member-bounds-versus-allocation.md), [target triple before specific pass](target-triple-before-specific-pass.md).

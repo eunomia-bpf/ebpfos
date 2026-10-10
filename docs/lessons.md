@@ -130,6 +130,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [Loop state consumed preserved registers before all inputs fit](lessons/px2-call-live-value-spills.md) — Call-boundary spills depended on loop state and retained addresses as well as explicit inputs.
 - [Seeing a callee did not remove its call-boundary spills](lessons/px2-visible-callee-call-boundary.md) — Stronger inferred effects left caller allocation unchanged when the call was retained.
 - [The final GEP did not describe the complete constant-storage address](lessons/constant-storage-address-chains.md) — Separated row/cell addresses and dense record fields escaped the table matcher.
+- [Mixed records did not require flattening every field](lessons/immutable-record-field-selection.md) — Exact immutable scalar-field selection preserved supported reads without flattening pointer neighbors or padding.
 
 
 ## Verification model
