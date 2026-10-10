@@ -127,6 +127,8 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Verification model
 
+- [A raw-tracepoint wrapper adds its own RCU scope](lessons/raw-tracepoint-rcu-entry-depth.md) — Native caller nesting differed from compiled entry nesting because the actual stock wrapper added protection.
+- [Ending a local RCU scope revokes a saved pointer's qualifier](lessons/rcu-pointer-qualifier-after-unlock.md) — A saved parent remained readable but failed task-storage's stronger contract, while reloading could change source observations.
 - [Selected-target traversal skipped completed symlink cleanup](lessons/selected-target-skipped-symlink-stack-cleanup.md) — A new early-return path in pathname lookup must release the traversal state held by the normal path.
 - [Invalid target errors depended on pathname walk mode](lessons/zero-target-error-walk-mode.md) — Validation placed after a pathname fast-path branch can give one malformed request different errors depending on cache and RCU state.
 - [A fixed denylist did not establish a declared-input sandbox](lessons/denylist-versus-declared-input-sandbox.md) — Hiding one known private file does not establish that a build action can access only its declared inputs.
