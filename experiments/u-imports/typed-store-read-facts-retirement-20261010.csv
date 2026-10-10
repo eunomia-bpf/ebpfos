@@ -1,0 +1,5 @@
+kind,path,action,bytes,verified_files
+archive,results/u-typed-store-read-facts-20261010.tar.gz,retained; all raw files byte-verified,6640040,60
+raw,results/u-typed-store-read-facts-20261010,removed after report and both key CSVs pushed,106613951,60
+build,.build/u-typed-store-read-facts-kernel,"removed; diagnostic completed, no active variant",642513493,
+build,.build/u-typed-store-read-facts-control,"removed; diagnostic completed, no active variant",72997489,
