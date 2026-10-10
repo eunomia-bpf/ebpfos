@@ -1,36 +1,13 @@
 # proto-bpf-loop-record-pointer-argument-20261010
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-record-pointer-argument-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-loop-record-pointer-argument-20261010/`. Storage, age and raw availability are in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop record pointer argument 20261010. The commands, tables and diagnostics below define the recoverable scope.
+This stock KVM fixture changes the bound-40, four-visit, remainder-last record selector's argument from a masked integer index to `const volatile Input *`. It compares static/global noinline selectors, retaining the command pointer, recurrence bodies, source order and overflow flags. Clang/LLVM 18.1.3 emits BPF v3; the canonical guest is stock Linux 7.1.8 #10 with unchanged verifier/JIT/budgets.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [admission CSV](proto-bpf-loop-record-pointer-argument-20261010.admission.csv) shows static pointer dispatch admitted and global pointer dispatch stopped at the processed-instruction limit. The rejected global's peak-state counter is lower than the admitted static control, so that counter does not establish a stopping cause. Static admission executes and matches the independent oracle; both native variants run separately and match on the saved inputs, final observations and unchanged input/count/commands. Rejected global BPF never executes and has no loaded/JIT size. No timing was requested.
 
-Observed results (source statements, including failed attempts):
+Current assessment: the argument contract matters alongside linkage. The earlier [integer-argument static/global record](proto-bpf-loop-four-static-dispatch-20261010.md) admitted both and used less work for the global selector; those results cannot be carried over to the pointer version. These source/contract changes support a bounded counterexample to assuming global factoring always saves verification work, without identifying a precise pruning mechanism, generic Linux lowering, WK gain, full-source equivalence or kernel boot. This data review ran no compiler or guest.
 
-- `proto-bpf-loop-record-pointer-argument-20261010/checks.txt.gz`: libbpf: prog 'o40_guard_inline_entry': BPF program load failed: -E2BIG
-- `proto-bpf-loop-record-pointer-argument-20261010/checks.txt.gz`: libbpf: prog 'o40_guard_inline_entry': failed to load: -E2BIG
-- `proto-bpf-loop-record-pointer-argument-20261010/parameters.json.gz`: count_widths[0]=64
-- `proto-bpf-loop-record-pointer-argument-20261010/parameters.json.gz`: count_widths[1]=64
-- `proto-bpf-loop-record-pointer-argument-20261010/parameters.json.gz`: counts[0]=0
-- `proto-bpf-loop-record-pointer-argument-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-loop-record-pointer-argument-20261010/btf-functions.csv.gz`: numeric.arg_count.max=2.0
-- `proto-bpf-loop-record-pointer-argument-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=20.0
+Earlier observation extracts: [proto-bpf-loop-record-pointer-argument-20261010.001.csv](proto-bpf-loop-record-pointer-argument-20261010.001.csv).
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 106 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-loop-record-pointer-argument-20261010.001.csv](proto-bpf-loop-record-pointer-argument-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
