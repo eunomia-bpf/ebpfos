@@ -33,5 +33,4 @@ Inspection streamed 62 regular members; 61 selected text observations. Images, I
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Raw retained for the historical replay/report inputs named by [closure-outcomes.json](../../../experiments/m2-busybox-set/closure-outcomes.json), [review-population-page.py](../../../experiments/m2-busybox-set/review-population-page.py). Those tools inspect the original member files; no new replay is being run.

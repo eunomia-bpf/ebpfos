@@ -33,5 +33,4 @@ Inspection streamed 66 regular members; 66 selected text observations. Images, I
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Published ledgers still name members inside this archive: [closure-outcomes.json](../../../experiments/m2-busybox-set/closure-outcomes.json). Their member-specific evidence references have not been remapped to committed extracts, so this raw is retained.

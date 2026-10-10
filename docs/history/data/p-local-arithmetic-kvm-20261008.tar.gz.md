@@ -29,5 +29,4 @@ Inspection streamed 22 regular members; 17 selected text observations. Images, I
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Raw retained while the active P report publisher still cites it: [publish-configured-image.py](../../../experiments/p-asm-files/publish-configured-image.py). The publisher references have not yet been migrated to the committed data record.

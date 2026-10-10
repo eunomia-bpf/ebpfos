@@ -31,5 +31,4 @@ Inspection streamed 25 regular members; 19 selected text observations. Images, I
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Raw retained for saved wait-effect reporting inputs named by [wait_effects.py](../../../experiments/m2-busybox-set/wait_effects.py).

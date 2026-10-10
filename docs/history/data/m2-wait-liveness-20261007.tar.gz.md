@@ -33,5 +33,4 @@ Inspection streamed 23 regular members; 17 selected text observations. Images, I
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Raw retained as an archive input opened by [wait_callers.py](../../../experiments/m2-busybox-set/wait_callers.py), [wait_liveness.py](../../../experiments/m2-busybox-set/wait_liveness.py).

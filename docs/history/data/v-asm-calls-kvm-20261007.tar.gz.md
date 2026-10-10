@@ -33,5 +33,4 @@ Inspection streamed 43 regular members; 22 selected text observations. Images, I
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Raw retained for the historical replay/report inputs named by [compiler-fixture-diagnostics.json](../../../experiments/m2-busybox-set/compiler-fixture-diagnostics.json), [review-assembly-calls.py](../../../experiments/m2-busybox-set/review-assembly-calls.py). Those tools inspect the original member files; no new replay is being run.
