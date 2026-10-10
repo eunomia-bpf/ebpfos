@@ -275,7 +275,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 - [An inserted offset ceiling lacked its source range argument](lessons/constant-ceiling-without-source-range.md) — A slab offset guard moved the reported verifier frontier without establishing the source bound that made its new condition redundant.
 - [Depending on a loop counter did not prove progress](lessons/ssa-dependence-versus-loop-progress.md) — Machine-operation identity and SSA dependence did not establish an increasing recurrence or a source trip bound.
-- [An inner countdown did not bound its enclosing cycle](lessons/inner-countdown-versus-enclosing-cycle.md) — Counter resets, nested calls and source effects need whole-cycle proof; graph matching alone supplies no outer bound.
+- [An inner countdown did not bound its enclosing cycle](lessons/inner-countdown-versus-enclosing-cycle.md) — Shared synthetic retry counters and later reset countdowns needed whole-cycle source bounds; instruction order and graph reachability supplied none.
 - [A bounded string length does not describe the whole destination](lessons/user-string-termination-and-tail.md) — Equal successful string lengths concealed truncation ambiguity and different tail bytes at page boundaries.
 - [A typed syscall register frame differs from its raw address](lessons/syscall-task-register-pointer-types.md) — Actual entry/helper pointer types permitted readable fields without granting register writes or authority to raw frame bits.
 - [EFAULT at syscall entry can leave user bytes written](lessons/syscall-user-store-failure-effects.md) — Matching nofault helper effects did not establish direct pointer authority, faulting-copy equivalence or completed-byte counts.
