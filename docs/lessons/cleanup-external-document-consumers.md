@@ -6,6 +6,8 @@ Document cleanup can break a tool that still expects a canonical path. Moving hi
 
 On 2026-07-25 [commit 6a9dc0a5](https://github.com/eunomia-bpf/ebpfos/commit/6a9dc0a5) restored a slim docs/evaluation.md after its previous version was archived: the then-used auto-research-orchestrator expected that path for plans, results and open questions. The fix kept scientific state while excluding retired process/gate machinery and updated STATE.md/paper references. This is a documented orchestration dependency repair, not compiler or KVM evidence.
 
+On 2026-10-10 the saved assembly census still named removed `.build/u-endstate-kernel` objects. The first all-120 MC attempt retained only three definitions and reported 66 missing object inputs; this was a setup failure, not a compiler-rule regression. Rebuilt objects were compared in C++ with the canonical image outside understood relocation fields, restoring all 66 source matches and the prior 34 definitions. An empty-build control matched none. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md) cite `results/p-string-ports-20261010.tar.gz`, the missing-object report, catalog-reader controls and 29 retained source objects. The metadata orchestration now supports an explicit rebuilt object root instead of silently reusing old match flags.
+
 ## Root cause
 
 The cleanup treated the document as unused history while an active orchestration consumer still named it, according to the commit body.

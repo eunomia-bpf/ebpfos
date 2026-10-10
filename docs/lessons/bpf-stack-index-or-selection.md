@@ -13,6 +13,8 @@ baseline itself rejected in KVM: Clang 18.1.3 BPF v3 emitted `r2 = r10`,
 `results/px3-stack-barrier-20261010-04/native/guest-logs.tar.gz` and compressed
 BPF disassembly alongside it. This attempt stopped before measurement.
 
+The 2026-10-10 string-port family independently hit the same stock pointer-OR rejection at instruction 316. Typed pointer PHIs inside REP did not fix the fixture's initial aligned array index. An explicit `aligned(1)` attribute still left its large x86 arrays at LLVM alignment 16. Packed buffers with prefix/suffix guards supplied actual alignment-one storage, covering unaligned word/dword IO; this changed the diagnostic layout, not a kernel function. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md) cite `results/p-string-ports-20261010.tar.gz`, `pointer-before/`, `typed-pointer-before/`, `alignment-before/` and the final passing family. This does not repair general stack pointer OR.
+
 ## Root cause
 
 Inference: the backend's address optimization used the aligned stack base's

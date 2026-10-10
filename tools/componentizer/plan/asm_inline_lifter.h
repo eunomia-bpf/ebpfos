@@ -118,6 +118,11 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
         return fail("string memory instruction requires side effects and a proved clear direction flag");
       continue; // Shared emitter validates the address/REP operands and state.
     }
+    if (stringPortWidth(opcode)) {
+      if (!assembly->hasSideEffects() || !directionFlagClear)
+        return fail("string port instruction requires side effects and a proved clear direction flag");
+      continue;
+    }
     if (registerPortWidth(opcode)) {
       if (!assembly->hasSideEffects()) return fail("port instruction requires a side-effecting source");
       continue;

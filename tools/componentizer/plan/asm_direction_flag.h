@@ -19,6 +19,9 @@ inline DirectionFlag joinDirection(DirectionFlag a,DirectionFlag b) {
 inline bool preservesDirection(const MCInst &instruction,const MCInstrInfo &opcodes,
     const MCRegisterInfo &registers) {
   StringRef opcode=opcodes.getName(instruction.getOpcode());
+  // MC marks port effects as unmodeled, but IN/OUT and INS/OUTS do not
+  // change DF. Preserve the actual incoming fact; this grants no IO binding.
+  if (registerPortWidth(opcode) || stringPortWidth(opcode)) return true;
   if (opcode=="LOCK_PREFIX" || opcode=="RET64" || opcode=="PUSHF64" ||
       opcode=="CLI" || opcode=="STI" || opcode=="STAC" || opcode=="CLAC" ||
       opcode=="PAUSE" || opcode=="LFENCE" || opcode=="MFENCE" || opcode=="SFENCE" ||

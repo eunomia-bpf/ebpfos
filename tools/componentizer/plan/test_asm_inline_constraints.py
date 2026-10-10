@@ -13,6 +13,40 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_string_port_io_binds_indices_count_and_fixed_memory_width(self):
+        for opcode,index in (('ins','di'),('outs','si')):
+            for bits,suffix in ((8,'b'),(16,'w'),(32,'l')):
+                for repeat in ('','rep '):
+                    source=f'''define {{ptr,i64,i8,i64}} @ports(ptr %memory,i64 %count,i64 %dx) {{
+%r=call {{ptr,i64,i8,i64}} asm sideeffect "cmpq $$0,%rcx; {repeat}{opcode}{suffix}", "={{ {index} }},={{cx}},={{@ccz}},={{dx}},0,1,3,~{{memory}},~{{flags}}"(ptr %memory,i64 %count,i64 %dx)
+ret {{ptr,i64,i8,i64}} %r
+}}
+!ebpfos.koperation.bindings=!{{!0}}
+!0=!{{!"{opcode}{bits}",i32 101}}
+'''.replace('{ '+index+' }','{'+index+'}')
+                    lifted,_=self.lower(source)
+                    self.assertNotIn('"cmpq',lifted)
+                    self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+                    self.assertIn(f'!{{i32 1, i32 {bits//8}, i1 '+('true' if opcode=='ins' else 'false')+'}',lifted)
+                    # A port effect preserves the native DF fact even when
+                    # its own descriptor is absent. It remains unresolved.
+                    preceding=source.replace('%r=call',
+                        'call void asm sideeffect "outl %eax,%dx", "{ax},{dx}"(i32 7,i64 %dx)\n%r=call')
+                    preserved,_=self.lower(preceding)
+                    self.assertNotIn('"cmpq',preserved)
+                    self.assertIn('"outl %eax,%dx"',preserved)
+                    reverse,_=self.lower(source.replace('%r=call',
+                        'call void asm sideeffect "std", "~{dirflag}"()\n%r=call'))
+                    self.assertIn('"cmpq',reverse)
+                    for control in (source.replace('i32 101','i32 0'),
+                                    source.replace('asm sideeffect','asm'),
+                                    source.replace(repeat+opcode+suffix,'lock; '+opcode+suffix),
+                                    source.replace(repeat+opcode+suffix,'addr32 '+opcode+suffix),
+                                    source.replace(repeat+opcode+suffix,'repne '+opcode+suffix)):
+                        kept,_=self.lower(control)
+                        self.assertIn('"cmpq',kept)
+                        self.assertNotIn('!ebpfos.koperation.func !',kept)
+
     def test_register_port_io_preserves_flags_and_partial_accumulators(self):
         for bits,suffix,register in ((8,'b','al'),(16,'w','ax'),(32,'l','eax')):
             source=f'''define {{i64,i8,i8,i8}} @ports(i16 %port,i64 %initial,i64 %compare) {{

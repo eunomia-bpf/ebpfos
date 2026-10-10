@@ -6,6 +6,8 @@ A generic register operand in an instruction table does not establish that the l
 
 On 2026-10-03 [882fe22d](https://github.com/eunomia-bpf/ebpfos/commit/882fe22d) removed four newly added register-count shift fixtures after they remained unmapped and aborted the P differential. Their `=r,0,r` constraints met a binder using r10–r15, while the actual x86 count form required CL or a fixed count of one; parsed forms did not reach the generic `SHL32rr` table entry. [1dc68857](https://github.com/eunomia-bpf/ebpfos/commit/1dc68857) documented the immediate/fixed-one scope next to the operation table. These commit bodies and diffs are host-test evidence; they identify no KVM result for the excluded forms. The current [lifter](../../tools/componentizer/plan/asm_lifter.h) retains that scope comment.
 
+On 2026-10-10 the string-port differential initially used the LLVM tied-input positions as source C operand numbers. Its native disassembly compared RCX instead of the chosen compare value and reloaded RCX from DX before REP INS. This was caught before execution. Source operands `%9` and `%8` name the explicit compare/count inputs; implicit read/write ties do not move those source operands. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md) cite `results/p-string-ports-20261010.tar.gz`, `operand-numbering-before.c` and `operand-numbering-before.txt`; the corrected family matched 1,024 native/BPF KVM pairs.
+
 ## Root cause
 
 On 2026-10-10 the port family exposed the complementary immediate forms:

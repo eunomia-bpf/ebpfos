@@ -22,6 +22,12 @@ inline unsigned registerPortWidth(StringRef opcode) {
         opcode=="OUT"+std::to_string(bits)+"ir") return bits;
   return 0;
 }
+inline unsigned stringPortWidth(StringRef opcode) {
+  if (opcode=="INSB" || opcode=="OUTSB") return 8;
+  if (opcode=="INSW" || opcode=="OUTSW") return 16;
+  if (opcode=="INSL" || opcode=="OUTSL") return 32;
+  return 0;
+}
 
 struct FunctionInstruction {
   uint64_t offset=0, size=0;
@@ -821,10 +827,10 @@ public:
         // LOCK and other semantic prefixes must still be handled explicitly.
         unsigned prefixes=inst.getFlags();
         if (opcode.contains("16") || opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW" ||
-            opcode=="MOVSW" || opcode=="STOSW" || opcode.starts_with("V") ||
+            opcode=="MOVSW" || opcode=="STOSW" || opcode=="INSW" || opcode=="OUTSW" || opcode.starts_with("V") ||
             opcode=="CLFLUSHOPT" || opcode=="CLWB")
           prefixes&=~decoder.operandSizePrefix;
-        if (prefixes && (!(stringMove || stringStore) || prefixes!=decoder.repeatPrefix))
+        if (prefixes && (!(stringMove || stringStore || stringPortWidth(opcode)) || prefixes!=decoder.repeatPrefix))
           return fail(Twine("instruction prefixes require semantics: ")+opcode);
         if (item.recovery && opcode=="PREFETCHT0") {
           if (item.exceptionData!=1 || i+1>=instructions.size() ||
@@ -1199,6 +1205,54 @@ public:
           if (input && !write(registerNumber(accumulator),value)) return fail(error);
           // IN updates only its accumulator width (EAX clears the upper half).
           // OUT changes no source register; both preserve source flags.
+          continue;
+        }
+        if (unsigned bits=stringPortWidth(opcode)) {
+          bool input=opcode.starts_with("INS"),repeat=prefixes==decoder.repeatPrefix;
+          if (inst.getNumOperands()!=(input?1U:2U) ||
+              !inst.getOperand(0).isReg() ||
+              StringRef(decoder.registers->getName(inst.getOperand(0).getReg()))!=(input?"RDI":"RSI") ||
+              (!input && (!inst.getOperand(1).isReg() || inst.getOperand(1).getReg())))
+            return fail("string port instruction needs a 64-bit flat address context");
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
+              std::string(input?"ins":"outs")+std::to_string(bits));
+          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
+          unsigned index=registerNumber(input?"RDI":"RSI");
+          Value *incomingAddress=read(index);if (!incomingAddress) return fail(error);
+          Value *address=builder.CreateIntToPtr(incomingAddress,builder.getPtrTy());
+          PHINode *addressPhi=nullptr;
+          BasicBlock *loop=nullptr,*next=nullptr;
+          if (repeat) {
+            auto *initial=builder.GetInsertBlock();
+            loop=BasicBlock::Create(function.getContext(),"port.rep.test",&function);
+            auto *body=BasicBlock::Create(function.getContext(),"port.rep.element",&function);
+            next=BasicBlock::Create(function.getContext(),"port.rep.done",&function);
+            builder.CreateBr(loop);builder.SetInsertPoint(loop);
+            // Keep the memory index a pointer throughout the instruction's
+            // iteration. Integerizing a GEP before an integer PHI lets O2
+            // turn an aligned pointer plus a small offset into integer OR.
+            addressPhi=builder.CreatePHI(builder.getPtrTy(),2,"port.address");
+            addressPhi->addIncoming(address,initial);address=addressPhi;
+            Value *count=read(registerNumber("RCX"));if (!count) return fail(error);
+            builder.CreateCondBr(builder.CreateICmpNE(count,builder.getInt64(0)),body,next);
+            builder.SetInsertPoint(body);
+          }
+          Value *port=read(registerNumber("DX"));if (!port) return fail(error);
+          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,descriptor,
+              {builder.CreateZExt(port,builder.getInt64Ty()),address},64,true));
+          ebpfos::describeKoperationMemory(*cast<CallInst>(result->getAggregateOperand()),1,bits/8,input);
+          Value *step=builder.CreateSelect(flag(5),builder.getInt64(-int64_t(bits/8)),builder.getInt64(bits/8));
+          Value *advanced=builder.CreateGEP(builder.getInt8Ty(),address,step);
+          if (!write(index,builder.CreatePtrToInt(advanced,builder.getInt64Ty()))) return fail(error);
+          if (repeat) {
+            Value *count=read(registerNumber("RCX"));if (!count) return fail(error);
+            if (!write(registerNumber("RCX"),builder.CreateSub(count,builder.getInt64(1)))) return fail(error);
+            addressPhi->addIncoming(advanced,builder.GetInsertBlock());
+            builder.CreateBr(loop);builder.SetInsertPoint(next);
+            if (!write(index,builder.CreatePtrToInt(addressPhi,builder.getInt64Ty()))) return fail(error);
+          }
+          // The descriptor performs one element. The source's full DX,
+          // accumulator and arithmetic flags survive, including zero REP.
           continue;
         }
         if (opcode=="RDSEED64r" || opcode=="RDRAND64r") {

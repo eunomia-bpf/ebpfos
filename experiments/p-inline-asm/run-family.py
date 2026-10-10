@@ -30,6 +30,7 @@ parser.add_argument('--local-bit-carry',action='store_true',help='local-bits fam
 parser.add_argument('--inline-call-alternatives',action='store_true',help='caller-registers: configured inline arithmetic replaces the original calls and keeps native-proved upper bits')
 parser.add_argument('--native-integer-definitions',action='store_true',help='caller-registers: prove upper halves after unconditional 32-bit integer writes')
 parser.add_argument('--immediate-ports',action='store_true',help='port-io: include immediate encodings with a live unchanged RDX')
+parser.add_argument('--string-ports',action='store_true',help='port-io: test INS/OUTS widths, REP, indices, count and flags')
 parser.add_argument('--local-bit-toggle',action='store_true',help='local-bits carry family: also test unlocked BTC and its separate image binding')
 parser.add_argument('--exchange-descriptor',action='store_true',help='XCHG family: omit helper alignment facts and check rejection of actually misaligned words')
 parser.add_argument('--late-memory',action='store_true',help='retry MC memory rules after the normal optimizer')
@@ -121,9 +122,23 @@ def file_control(name,define,rejection_fragment):
     for suffix in ('.bc','-lifted.bc','.o'):shutil.copy2(build/(name+suffix),out/(name+suffix))
     guest('admission-'+name,admission_image,build/(name+'.o'),expect_rejected=True,rejection_fragment=rejection_fragment)
 
+def inline_control(name,define,rejection_fragment):
+    command(name+'-driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',
+        '-D'+define,'-emit-llvm','-c',source,'-o',build/(name+'.bc')])
+    command(name+'-lift',['opt-18',*binding_plugins,'-load-pass-plugin='+str(args.plugin.resolve()),
+        '-passes='+binding_pass+'p-x86-lower,default<O2>,verify',
+        build/(name+'.bc'),'-o',build/(name+'-lifted.bc')],
+        env=dict(__import__('os').environ,EBPFOS_TYPE_BTF=str(admission_btf)))
+    command(name+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/(name+'-lifted.bc'),'-o',build/(name+'.o')])
+    for suffix in ('.bc','-lifted.bc','.o'):shutil.copy2(build/(name+suffix),out/(name+suffix))
+    guest('admission-'+name,admission_image,build/(name+'.o'),expect_rejected=True,rejection_fragment=rejection_fragment)
+
 try:
     source=HERE/('c_caller_register_driver.c' if args.family=='c-caller-registers' else 'port_io_driver.c' if args.family=='port-io' else 'random_driver.c' if args.family=='random' else 'memory_logical_driver.c' if args.family=='memory-logical' else 'fault_prefetch_driver.c' if args.family=='fault-prefetch' else 'fault_movzx_driver.c' if args.family=='fault-movzx' else 'constant_call_driver.c' if args.family=='constant-calls' else 'caller_register_driver.c' if args.family=='caller-registers' else 'cfg_driver.c' if args.family=='configured-cfg' else 'shared_fixup_driver.c' if args.family=='shared-fixups' else 'local_bit_driver.c' if args.family=='local-bits' else 'addsub_driver.c' if args.family=='locked-addsub' else 'incdec_driver.c' if args.family=='locked-incdec' else 'locked_compare_driver.c' if args.family=='locked-compare' else 'xadd_driver.c' if args.family=='xadd' else 'following_paths_driver.c' if args.family=='following-paths' else 'pointer_cmp_driver.c' if args.family=='pointer-compare' else 'cmov_driver.c' if args.family=='conditional-moves' else 'merged_exchange_driver.c' if args.family=='merged-exchanges' else 'exchange_driver.c' if args.family=='memory-exchange' else 'late_arithmetic_driver.c' if args.family=='late-arithmetic' else 'private_bits_driver.c' if args.family=='private-bit-updates' else 'indexed_gs_driver.c' if args.family=='indexed-gs' else 'module_writes_driver.c' if args.family=='module-writes' else 'logical_driver.c' if args.family=='locked-logical' else 'narrow_array_driver.c' if args.family=='narrow-arrays' else 'narrow_bits_driver.c' if args.family=='narrow-bits' else 'move_choices_driver.c' if args.family=='memory-choices' else 'sha256_driver.c' if args.family=='sha256' else 'memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else ['-DLOCAL_ARITHMETIC_DRIVER'] if args.family=='local-arithmetic' else ['-DLOCAL_EXCHANGE_DRIVER'] if args.family=='local-exchanges' else []
+    if args.string_ports:
+        if args.family!='port-io':raise ValueError('--string-ports requires port-io')
+        source=HERE/'string_port_driver.c'
     if args.immediate_ports:
         if args.family!='port-io':raise ValueError('--immediate-ports requires port-io')
         defines.append('-DIMMEDIATE_PORTS')
@@ -316,7 +331,7 @@ try:
         native=random_invariants('native',native);bpf=random_invariants('bpf',bpf)
         (out/'random-observations.json').write_text(json.dumps(observations,indent=2)+'\n')
     if len(native)!=1024 or native!=bpf:raise RuntimeError('instruction-family mismatch; raw cases retained')
-    if args.family in ('local-bits','locked-addsub','locked-incdec','locked-compare','memory-exchange','merged-exchanges','conditional-moves','pointer-compare','following-paths'):
+    if args.string_ports or args.family in ('local-bits','locked-addsub','locked-incdec','locked-compare','memory-exchange','merged-exchanges','conditional-moves','pointer-compare','following-paths'):
         if any(line.split()[4]!='0' for line in native+bpf):
             raise RuntimeError('instruction-family invariant failed; raw cases retained')
     if args.family=='memory-compare':
@@ -369,8 +384,14 @@ try:
             summary['instructions'] += [op+str(bits)+form for op,form in (('IN','ri'),('OUT','ir')) for bits in (8,16,32)]
             summary['observables'] += '; immediate byte ports with independent live full RDX'
             summary['immediate_ports']=True
+        if args.string_ports:
+            summary['instructions']=['INSB','INSW','INSL','OUTSB','OUTSW','OUTSL']
+            summary['observables']='bare and REP string I/O, zero through eight elements, byte/word/dword widths, unaligned buffers, whole-buffer guards, RSI/RDI advancement, RCX exhaustion or preservation, unchanged full RDX and RAX, preserved CMP carry/zero/sign, and device bytes; native/BPF run separately'
+            summary['string_ports']=True
         summary['native_image']=str(admission_image)
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+        if args.string_ports:
+            inline_control('short-string-buffer','STRING_PORTS_OOB','invalid read from stack')
     if args.family=='memory-logical':
         summary=json.loads((out/'summary.json').read_text())
         summary['bounds_rejections']=['null byte destination','eight-byte destination starting at final byte of map']
