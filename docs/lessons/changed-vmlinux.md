@@ -6,13 +6,17 @@ A path named canonical can be overwritten. Using its changed vmlinux for symbol 
 
 The [M2 2026-10-10 archive](../history/2026-10-10-m2-busybox-set-rounds.md) repeatedly records a persistent ELF/hash discrepancy and refuses to recount its denominator. Its file-assembly review extracts the original ELF from the pinned image and uses saved linker-map extents. [WK history](../history/2026-10-10-wk-whole-kernel-rounds.md) explicitly avoids the changed vmlinux while retaining saved IR/BTF/image `20261006-2d3e88d9f`. The source reports the discrepancy; this lane has not established who overwrote it.
 
+The October 1 [whole tmpfs record](https://github.com/eunomia-bpf/ebpfos/blob/f85cc0c8/components/clean/tmpfs-file/README.md) identifies `results/tmpfs-clean-kvm-20261001T091934Z/` as a pre-boot failure: a concurrent kernel build replaced vmlinux during BTF extraction. The next run, `...T092049Z/`, used a complete image and retained provider-load and routed Linux-mode read/append observations. This earlier record attributes its own race to concurrent construction; it does not identify the cause of the separate October 10 discrepancy.
+
 ## Root cause
 
-Inference: a stable path was confused with immutable bytes. The cause of the overwrite is unknown; do not assign it to a lane.
+Inference: a stable path was confused with immutable bytes. The cause of the October 10 discrepancy is unknown; do not assign it to a lane.
 
 ## Options and trade-offs
 
 Recounting the changed ELF is easy but invalidates historical joins and apparent compiler deltas. Copying canonical assets per run wastes disk. Reading saved originals, or streaming extraction from the matching image, preserves comparability with orchestration effort and no extra canonical copy. If originals cannot be recovered, a new explicit baseline is honest. These choices support P4/P9; hashes here catch an observed bug, not a new admission gate.
+
+Waiting for the actual image producer to finish and using its matching ELF/BTF avoids this observed race without duplicating canonical inputs. Retrying extraction against a still-changing path can mix type IDs/layouts or fail again. The repair costs coordination and rerun time; it neither changes Linux semantics or stock checking nor establishes a component-mode execution or performance result. [Tmpfs record](https://github.com/eunomia-bpf/ebpfos/blob/f85cc0c8/components/clean/tmpfs-file/README.md).
 
 ## Decision and rule location
 
@@ -21,6 +25,8 @@ Recounting the changed ELF is easy but invalidates historical joins and apparent
 ## Notice it early
 
 Compare actual saved identity before reading a shared path. Keep a discrepancy visible and distinguish original denominator from new-source inventory.
+
+Establish that the shared producer is complete before BTF extraction; distinguish preparation failure from a guest or verifier verdict. The failed October 1 attempt never booted. [Tmpfs record](https://github.com/eunomia-bpf/ebpfos/blob/f85cc0c8/components/clean/tmpfs-file/README.md).
 
 ## Related lessons
 

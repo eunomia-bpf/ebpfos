@@ -8,13 +8,19 @@ The [phase record](../history/2026-06-to-09-phases.md) distinguishes the 2026-08
 
 The 2026-10-01 [E1 routed differential](../history/toolchain-before-end-state/retired-takeover/experiments/e1-carrier/README.md) exposed poll mask `0x4` versus native `0x5` while poll still ran natively against the original pipe. Routing the extracted poll body to the persistent constructed pipe repaired that mismatch. An EOF control also needed initial `r_counter`/`w_counter` equal to one. The final 100-operation seed-7 trace and focused EOF trace matched in four-vCPU KVM, but the harness constructed an empty, single-handle object rather than transferring live Linux state. Raw: `results/e1-lease-20261001/{diff-short2,diff-100-guest,diff-edge-guest}/`. Inference: splitting operations across two state instances preserved method signatures while changing the object protocol. Early controls must include poll/EOF/close and the exact state instance each method observes; bounded matching does not establish automatic ownership or exhaustive concurrency.
 
+The October 1 [whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md) separates its read-only BTF kprobe at `results/e3-20261001T075939Z/` (head=1, tail=0, ring=16, readers=1, writers=1, first_len=1) from the quiesced one-byte snapshot at `...T080547Z/`. Payload came from tee without consuming the native pipe; the BPF probe did not dereference pipe pages. The record explicitly says this is not live migration and still needs call gating/draining, provider publication and state import. Its 30,000-record native route baseline therefore cannot be combined with the separate one-byte export to claim a cutover.
+
 ## Root cause
 
 Inference: narrow method coverage and publication evidence could be generalized beyond the actual object protocol. Manual providers demonstrated a scoped replacement result but not automatic compilation of Linux.
 
+Inference: separately successful metadata, byte-copy and routing fixtures can look like one completed ownership transfer if their different objects and execution windows are omitted. The E3 documents retained those boundaries rather than making that claim. [E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md).
+
 ## Options and trade-offs
 
 A bounded provider demo gives useful migration and rollback oracles cheaply, but cannot establish the source closure or complete subsystem ownership. Native-object routes preserve existing object identity while increasing integration and retirement work. Compiling the actual source and its effect/lifetime protocols is harder; it preserves Linux behavior and fits design P2/P5. Keeping data in place avoids staging cost, but migration and concurrent access still need proof.
+
+tee is a small, non-consuming Linux oracle for bytes in an already quiesced pipe, but supplies native copying and no atomic live-export protocol. BTF metadata alone omits payload and concurrent ownership. Completing the old gate/drain/import route would add synchronization and staging work; today's compiled constructors and typed in-place data avoid that native takeover mechanism while retaining the real lifetime obligations. Stock acceptance of the metadata probe proves neither protocol completeness nor performance. [E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md), [current design](../design.md).
 
 ## Decision and rule location
 
