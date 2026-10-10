@@ -1,36 +1,15 @@
-# px1-tee-operations-rebind-20261010a
+# Tee duplicates retain independently stored operation bindings
 
-Recorded 2026-10-10 from `results/px1-tee-operations-rebind-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px1-tee-operations-rebind-20261010a/`. GCC/G++ 13.3.0 build a native module and C++ client. QEMU 8.2.2 runs four-vCPU KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC, built with GNU ld 2.42. Two resident instrumented method tables delegate to unchanged Linux pipe methods. There is no BPF compilation/admission, code unloading or actual component switch.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 tee operations rebind 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+Fresh pipes receive anonymous written bytes or memfd-backed spliced bytes. After installing old instrumented methods, tee duplicates the buffer. Controls rebind only the source afterward, rebind both afterward, or rebind the source before duplication. Edits and snapshots hold both pipe mutexes with no concurrent pipe user. The client mutates and closes the file, completes `synchronize_rcu()`, holds briefly, then drains both pipes in either order.
 
-Recorded command/input/tool observations:
+The [cases and snapshots](px1-tee-operations-rebind-20261010a.cases.csv) retain stored versions, page references, actual get/confirm/release calls, histories and timing windows. Source-only rebinding leaves the duplicate's old methods queued; its old release occurs after the grace period. Rebinding both existing buffers or rebinding before tee removes future old-method calls in this fixture. Both live buffers retain the page after file close; file-backed reads expose the mutation, and both drains preserve their designed histories. No steal method executes. The [terminal verdicts](px1-tee-operations-rebind-20261010a.verdicts.csv) preserve completed designed comparisons.
 
-- `px1-tee-operations-rebind-20261010a/console.log.gz`: Booting from ROM...[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+The [serial fragments](px1-tee-operations-rebind-20261010a.serial-fragments.csv) identify exact input-device/watchdog insertions inside field names. Only the parsing view rejoins these records; raw remains unchanged. The [serial lesson](../../lessons/interleaved-serial-records.md) and expanded [queued page/method lesson](../../lessons/pipe-page-reference-count-includes-non-pipe-holders.md) apply.
 
-Observed results (source statements, including failed attempts):
+Current assessment: a completed grace period does not rewrite an operation pointer independently captured by a duplicated object. Enumerating and rebinding those holders is distinct from retaining their shared page. Resident tables and quiescent edits establish no concurrent migration, code reclamation, rollback or general Linux replacement protocol. Timing windows include instrumentation, syscalls, scheduling and clocksource disturbances; no isolated binding-store cost, retirement bound, native/BPF overhead or WK gain follows.
 
-- `px1-tee-operations-rebind-20261010a/summary.txt`: PX1_ROW index=0 kind=0 method=0 bytes=1 offset=0 order=0 repeat=0 start_source_slots=1 start_source_len=1 start_source_offset=0 start_source_flags=16 start_source_refs=1 start_source_mapping=0 start_source_version=1 start_copy_slots=0 start_copy_len=0 start_copy_offset=0 start_copy_flags=0 start_copy_refs=0 start_copy_mapping=0 start_copy_version=0 start_old_gets=0 start_old_confirms=0 start_old_releases=0 start_old_steals=0 start_old_confirm_ns=0 start_old_release_ns=0 start_new_gets=0 start_new_confirms=0 start_new_releases=0 start_new_steals=0 start_new_confirm_ns=0 start_new_release_ns=0 start_observed_ns=873318500 before_source
-- `px1-tee-operations-rebind-20261010a/summary.txt`: PX1_ROW index=1 kind=0 method=0 bytes=1 offset=0 order=0 repeat=1 start_source_slots=1 start_source_len=1 start_source_offset=0 start_source_flags=16 start_source_refs=1 start_source_mapping=0 start_source_version=1 start_copy_slots=0 start_copy_len=0 start_copy_offset=0 start_copy_flags=0 start_copy_refs=0 start_copy_mapping=0 start_copy_version=0 start_old_gets=0 start_old_confir[    1.411313] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
-- `px1-tee-operations-rebind-20261010a/summary.txt`: PX1_ROW index=2 kind=0 method=0 bytes=1 offset=0 order=1 repeat=0 start_source_slots=1 start_source_len=1 start_source_offset=0 start_source_flags=16 start_source_refs=1 start_source_mapping=0 start_source_version=1 start_copy_slots=0 start_copy_len=0 start_copy_offset=0 start_copy_flags=0 start_copy_refs=0 start_copy_mapping=0 start_copy_version=0 start_old_gets=0 start_old_confirms=0 start_old_releases=0 start_old_steals=0 start_old_confirm_ns=0 start_old_release_ns=0 start_new_gets=0 start_new_confirms=0 start_new_releases=0 start_new_steals=0 start_new_confirm_ns=0 start_new_release_ns=0 start_observed_ns=1161945670 before_sourc
-- `px1-tee-operations-rebind-20261010a/summary.txt.gz`: PX1_CLIENT cases=72 old_future_cases=24 old_releases=24 new_releases=120 received_bytes=196992 status=pass
-- `px1-tee-operations-rebind-20261010a/summary.txt.gz`: [   11.586627] PX1_RESULT cases=72 calls=672 active=0 status=pass
-- `px1-tee-operations-rebind-20261010a/summary.txt.gz`: PX1_EXIT=0
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 7 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px1-tee-operations-rebind-20261010a.001.csv](px1-tee-operations-rebind-20261010a.001.csv), [px1-tee-operations-rebind-20261010a.002.csv](px1-tee-operations-rebind-20261010a.002.csv), [px1-tee-operations-rebind-20261010a.003.csv](px1-tee-operations-rebind-20261010a.003.csv), [px1-tee-operations-rebind-20261010a.004.csv](px1-tee-operations-rebind-20261010a.004.csv), [px1-tee-operations-rebind-20261010a.005.csv](px1-tee-operations-rebind-20261010a.005.csv), [px1-tee-operations-rebind-20261010a.006.csv](px1-tee-operations-rebind-20261010a.006.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

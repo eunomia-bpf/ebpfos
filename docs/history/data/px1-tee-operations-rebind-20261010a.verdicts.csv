@@ -1,0 +1,3 @@
+source,record,cases,old_future_cases,old_releases,new_releases,received_bytes,status,calls,active
+console.log.gz,PX1_CLIENT,72,24,24,120,196992,pass,,
+console.log.gz,PX1_RESULT,72,,,,,pass,672,0
