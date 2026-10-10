@@ -1,40 +1,11 @@
-# sc-binding-dependencies-20261010
+# Binding-entry dependency host controls in progress
 
-Recorded 2026-10-10 from `results/sc-binding-dependencies-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/sc-binding-dependencies-20261010/`. The SC lane compares C++ dependency inventories before/after following static-call binding-entry contracts, alongside initializer-cycle, alias, function-value, declaration and retention/debug controls. The [selected graph observations](sc-binding-dependencies-20261010.selected-graphs.csv) retain named APIC, scheduling, allocation and clock roots, their reported bound imports and captured dependency sets. The same binding symbol remaining unresolved is distinct from adding candidate-function dependencies; this extract grants no closed target set or pointer authority.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc binding dependencies 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [host control snapshot](sc-binding-dependencies-20261010.host-controls.csv) retains current successful controls separately from the initial `KeyError: 'WK_UNITS'` captured in the [original extract](sc-binding-dependencies-20261010.001.csv). That earlier host selection failure is not a source-function rejection or guest result. The raw table and large inventory fields retain an interpretation hold; no values are silently assigned meanings from a guessed header. The [dependency lesson](../../lessons/used-initializer-code-dependencies.md) distinguishes symbol recovery from complete compiled/admitted dependencies.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: active host graph/accounting controls, with terminal producer assessment and full inventory interpretation pending. Selected dependencies are not stock load verdicts, executed targets, runtime publication or full discovery. There is no KVM differential, whole-image run, closure-admission increase, BusyBox boot or WK gain in this retained snapshot.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-- `sc-binding-dependencies-20261010/selection-controls.log`: KeyError: 'WK_UNITS'
-- `sc-binding-dependencies-20261010/control-before.log`: initializer cycles, aliases, function values, declarations, retention/debug exclusions: pass
-- `sc-binding-dependencies-20261010/lazy-controls.log`: selected PASS
-- `sc-binding-dependencies-20261010/lazy-controls.log`: prepared contracts PASS
-- `sc-binding-dependencies-20261010/control-after.log`: initializer cycles, aliases, function values, declarations, retention/debug exclusions: pass
-- `sc-binding-dependencies-20261010/control-after.log`: binding values, unselected targets, binding cycles, unresolved entries and declarations: pass
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 16 regular files and read 15 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 10.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- sc-binding-dependencies-20261010/selected.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- sc-binding-dependencies-20261010/inventory-after/functions-0.tsv: scalar small_rows[4][2] too large for a key-data record
-- sc-binding-dependencies-20261010/inventory-after/functions-0.tsv: scalar small_rows[5][2] too large for a key-data record
-
-CSV extracts: [sc-binding-dependencies-20261010.001.csv](sc-binding-dependencies-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
