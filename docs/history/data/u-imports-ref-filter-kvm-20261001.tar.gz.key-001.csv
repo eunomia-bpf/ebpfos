@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+u-imports-ref-filter-kvm-20261001/qemu-exit-code.txt,1,observation,text,1
+u-imports-ref-filter-kvm-20261001/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00159-gd9e388f0a9d9-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #46 SMP PREEMPT_DYNAMIC Thu Oct  1 13:29:08 UTC 2026"
+u-imports-ref-filter-kvm-20261001/guest.log,288,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+u-imports-ref-filter-kvm-20261001/guest.log,294,observation,text,PROGRAM u_ref_probe PASS fd=4
+u-imports-ref-filter-kvm-20261001/guest.log,294,field,fd,4
+u-imports-ref-filter-kvm-20261001/guest.log,296,observation,text,LOAD_RESULT 0
+u-imports-ref-filter-kvm-20261001/guest.log,406,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-imports-ref-filter-kvm-20261001/guest.log,412,observation,text,PROGRAM u_ref_probe FAIL fd=-2
+u-imports-ref-filter-kvm-20261001/guest.log,412,field,fd,-2
+u-imports-ref-filter-kvm-20261001/guest.log,414,observation,text,LOAD_RESULT -22
+u-imports-ref-filter-kvm-20261001/kernel-head.txt,1,observation,text,d9e388f0a9d9e6011c7da0d88d6849af87f1113f
+u-imports-ref-filter-kvm-20261001/cases.json,0,json,.length,2
+u-imports-ref-filter-kvm-20261001/cases.json,0,json,[0].unit,ref
+u-imports-ref-filter-kvm-20261001/cases.json,0,json,[0].function,balanced
+u-imports-ref-filter-kvm-20261001/cases.json,0,json,[0].mode,probe
+u-imports-ref-filter-kvm-20261001/cases.json,0,json,[0].object,/workspaces/repository/results/u-imports-ref-filter-kvm-20261001/ref-ok.o
+u-imports-ref-filter-kvm-20261001/cases.json,0,json,[1].unit,ref
+u-imports-ref-filter-kvm-20261001/cases.json,0,json,[1].function,leak
+u-imports-ref-filter-kvm-20261001/cases.json,0,json,[1].mode,probe
+u-imports-ref-filter-kvm-20261001/cases.json,0,json,[1].object,/workspaces/repository/results/u-imports-ref-filter-kvm-20261001/ref-leak.o

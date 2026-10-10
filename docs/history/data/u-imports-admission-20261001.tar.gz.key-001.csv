@@ -1,0 +1,87 @@
+member,line_in_preview,record,key,value
+u-imports-admission-20261001/qemu-exit-code.txt,1,observation,text,1
+u-imports-admission-20261001/brd-submit/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+u-imports-admission-20261001/brd-submit/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+u-imports-admission-20261001/brd-submit/clang-version.txt,3,observation,text,Thread model: posix
+u-imports-admission-20261001/brd-submit/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+u-imports-admission-20261001/brd-submit/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-admission-20261001/brd-submit/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -DMODULE -MD -MF /workspaces/repository/results/u-imports-admission-20261001/brd-submit/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/u-imports-admission-20261001/brd-submit/bounds.s
+u-imports-admission-20261001/brd-submit/bounds-command.txt,1,field,target,bpf
+u-imports-admission-20261001/brd-submit/bounds-command.txt,1,field,mcpu,v3
+u-imports-admission-20261001/brd-submit/bounds-command.txt,1,field,std,gnu11
+u-imports-admission-20261001/brd-submit/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-admission-20261001/brd-submit/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -DMODULE -MD -MF /workspaces/repository/results/u-imports-admission-20261001/brd-submit/brd.d -fpass-plugin=/workspaces/repository/results/u-imports-round2-20261001/lower.so -fpass-plugin=/workspaces/repository/results/f-typed-full-20261001/unit_pass.so -c /workspaces/repository/kernel/drivers/block/brd.c -o /workspaces/repository/results/u-imports-admission-20261001/brd-submit/brd.o
+u-imports-admission-20261001/brd-submit/object-command.txt,1,field,target,bpf
+u-imports-admission-20261001/brd-submit/object-command.txt,1,field,mcpu,v3
+u-imports-admission-20261001/brd-submit/object-command.txt,1,field,std,gnu11
+u-imports-admission-20261001/brd-submit/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/u-imports-round2-20261001/lower.so
+u-imports-admission-20261001/brd-submit/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/f-typed-full-20261001/unit_pass.so
+u-imports-admission-20261001/brd-submit/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-admission-20261001/brd-submit/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -DMODULE -MD -MF /workspaces/repository/results/u-imports-admission-20261001/brd-submit/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/u-imports-admission-20261001/brd-submit/rq-offsets.s
+u-imports-admission-20261001/brd-submit/rq-offsets-command.txt,1,field,target,bpf
+u-imports-admission-20261001/brd-submit/rq-offsets-command.txt,1,field,mcpu,v3
+u-imports-admission-20261001/brd-submit/rq-offsets-command.txt,1,field,std,gnu11
+u-imports-admission-20261001/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00160-g77f43346be62 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #47 SMP PREEMPT_DYNAMIC Thu Oct  1 13:35:12 UTC 2026"
+u-imports-admission-20261001/guest.log,178,observation,text,OPEN_FAIL -2
+u-imports-admission-20261001/guest.log,232,observation,text,OPEN_FAIL -2
+u-imports-admission-20261001/guest.log,278,observation,text,OPEN_FAIL -2
+u-imports-admission-20261001/guest.log,322,observation,text,OPEN_FAIL -95
+u-imports-admission-20261001/kernel-head.txt,1,observation,text,77f43346be627d349a16f09a1313e8d06a4fba97
+u-imports-admission-20261001/eventfd-read/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+u-imports-admission-20261001/eventfd-read/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+u-imports-admission-20261001/eventfd-read/clang-version.txt,3,observation,text,Thread model: posix
+u-imports-admission-20261001/eventfd-read/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+u-imports-admission-20261001/eventfd-read/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-admission-20261001/eventfd-read/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/u-imports-admission-20261001/eventfd-read/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/u-imports-admission-20261001/eventfd-read/bounds.s
+u-imports-admission-20261001/eventfd-read/bounds-command.txt,1,field,target,bpf
+u-imports-admission-20261001/eventfd-read/bounds-command.txt,1,field,mcpu,v3
+u-imports-admission-20261001/eventfd-read/bounds-command.txt,1,field,std,gnu11
+u-imports-admission-20261001/eventfd-read/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-admission-20261001/eventfd-read/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/u-imports-admission-20261001/eventfd-read/eventfd.d -fpass-plugin=/workspaces/repository/results/u-imports-round2-20261001/lower.so -fpass-plugin=/workspaces/repository/results/f-typed-full-20261001/unit_pass.so -c /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/u-imports-admission-20261001/eventfd-read/eventfd.o
+u-imports-admission-20261001/eventfd-read/object-command.txt,1,field,target,bpf
+u-imports-admission-20261001/eventfd-read/object-command.txt,1,field,mcpu,v3
+u-imports-admission-20261001/eventfd-read/object-command.txt,1,field,std,gnu11
+u-imports-admission-20261001/eventfd-read/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/u-imports-round2-20261001/lower.so
+u-imports-admission-20261001/eventfd-read/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/f-typed-full-20261001/unit_pass.so
+u-imports-admission-20261001/eventfd-read/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-admission-20261001/eventfd-read/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/u-imports-admission-20261001/eventfd-read/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/u-imports-admission-20261001/eventfd-read/rq-offsets.s
+u-imports-admission-20261001/eventfd-read/rq-offsets-command.txt,1,field,target,bpf
+u-imports-admission-20261001/eventfd-read/rq-offsets-command.txt,1,field,mcpu,v3
+u-imports-admission-20261001/eventfd-read/rq-offsets-command.txt,1,field,std,gnu11
+u-imports-admission-20261001/cases.json,0,json,.length,6
+u-imports-admission-20261001/cases.json,0,json,[0].unit,eventfd
+u-imports-admission-20261001/cases.json,0,json,[0].function,eventfd_fget
+u-imports-admission-20261001/cases.json,0,json,[0].mode,closure
+u-imports-admission-20261001/cases.json,0,json,[0].object,/workspaces/repository/results/u-imports-round2-20261001/eventfd-fget/eventfd.o
+u-imports-admission-20261001/cases.json,0,json,[1].unit,eventfd
+u-imports-admission-20261001/cases.json,0,json,[1].function,eventfd_read
+u-imports-admission-20261001/cases.json,0,json,[1].mode,closure
+u-imports-admission-20261001/cases.json,0,json,[1].object,/workspaces/repository/results/u-imports-admission-20261001/eventfd-read/eventfd.o
+u-imports-admission-20261001/cases.json,0,json,[2].unit,pipe
+u-imports-admission-20261001/cases.json,0,json,[2].function,anon_pipe_read
+u-imports-admission-20261001/cases.json,0,json,[2].mode,closure
+u-imports-admission-20261001/cases.json,0,json,[2].object,/workspaces/repository/results/u-imports-admission-20261001/pipe-read/pipe.o
+u-imports-admission-20261001/cases.json,0,json,[3].unit,brd
+u-imports-admission-20261001/cases.json,0,json,[3].function,brd_submit_bio
+u-imports-admission-20261001/cases.json,0,json,[3].mode,closure
+u-imports-admission-20261001/cases.json,0,json,[3].object,/workspaces/repository/results/u-imports-admission-20261001/brd-submit/brd.o
+u-imports-admission-20261001/cases.json,0,json,[4].unit,dummy
+u-imports-admission-20261001/cases.json,0,json,[4].function,dummy_source_provider
+u-imports-admission-20261001/cases.json,0,json,[4].mode,closure
+u-imports-admission-20261001/cases.json,0,json,[4].object,/workspaces/repository/results/u-imports-admission-20261001/dummy-source/dummy-provider.bpf.o
+u-imports-admission-20261001/cases.json,0,json,[5].unit,dummy
+u-imports-admission-20261001/cases.json,0,json,[5].function,dummy_whole_unit
+u-imports-admission-20261001/cases.json,0,json,[5].mode,closure
+u-imports-admission-20261001/cases.json,0,json,[5].object,/workspaces/repository/results/u-imports-full-20261001/dummy/source.o
+u-imports-admission-20261001/pipe-read/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+u-imports-admission-20261001/pipe-read/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+u-imports-admission-20261001/pipe-read/clang-version.txt,3,observation,text,Thread model: posix
+u-imports-admission-20261001/pipe-read/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+u-imports-admission-20261001/pipe-read/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-admission-20261001/pipe-read/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/u-imports-admission-20261001/pipe-read/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/u-imports-admission-20261001/pipe-read/bounds.s
+u-imports-admission-20261001/pipe-read/bounds-command.txt,1,field,target,bpf
+u-imports-admission-20261001/pipe-read/bounds-command.txt,1,field,mcpu,v3
+u-imports-admission-20261001/pipe-read/bounds-command.txt,1,field,std,gnu11
+u-imports-admission-20261001/pipe-read/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-admission-20261001/pipe-read/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/u-imports-admission-20261001/pipe-read/pipe.d -fpass-plugin=/workspaces/repository/results/u-imports-round2-20261001/lower.so -fpass-plugin=/workspaces/repository/results/f-typed-full-20261001/unit_pass.so -c /workspaces/repository/kernel/fs/pipe.c -o /workspaces/repository/results/u-imports-admission-20261001/pipe-read/pipe.o
+u-imports-admission-20261001/pipe-read/object-command.txt,1,field,target,bpf
+u-imports-admission-20261001/pipe-read/object-command.txt,1,field,mcpu,v3
+u-imports-admission-20261001/pipe-read/object-command.txt,1,field,std,gnu11
+u-imports-admission-20261001/pipe-read/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/u-imports-round2-20261001/lower.so
+u-imports-admission-20261001/pipe-read/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/f-typed-full-20261001/unit_pass.so
+u-imports-admission-20261001/pipe-read/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-admission-20261001/pipe-read/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/u-imports-admission-20261001/pipe-read/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/u-imports-admission-20261001/pipe-read/rq-offsets.s
+u-imports-admission-20261001/pipe-read/rq-offsets-command.txt,1,field,target,bpf
+u-imports-admission-20261001/pipe-read/rq-offsets-command.txt,1,field,mcpu,v3
+u-imports-admission-20261001/pipe-read/rq-offsets-command.txt,1,field,std,gnu11

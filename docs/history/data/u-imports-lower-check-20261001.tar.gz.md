@@ -1,5 +1,7 @@
 # u-imports-lower-check-20261001.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/u-imports-lower-check-20261001.tar.gz`. Run date 2026-10-01 (name); lane U; stored allocation 417,792 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -24,4 +26,4 @@ Current assessment: the observed outputs remain historical facts for this source
 
 Inspection listed 23 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-CSV extracts: [u-imports-lower-check-20261001.tar.gz.001.csv](u-imports-lower-check-20261001.tar.gz.001.csv).
+CSV extracts: [u-imports-lower-check-20261001.tar.gz.key-001.csv](u-imports-lower-check-20261001.tar.gz.key-001.csv).

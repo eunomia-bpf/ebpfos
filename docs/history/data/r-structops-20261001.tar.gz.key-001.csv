@@ -1,0 +1,130 @@
+member,line_in_preview,record,key,value
+r-structops-20261001/probe-kvm-build.log,2,observation,text,STRUCTOPS_KVM_PASS console=/workspaces/repository/results/r-structops-20261001/probe-kvm/console.log
+r-structops-20261001/probe-kvm-build.log,2,field,console,/workspaces/repository/results/r-structops-20261001/probe-kvm/console.log
+r-structops-20261001/net-bench/qemu-exit-code.txt,1,observation,text,1
+r-structops-20261001/net-bench/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00162-gdf16121768f2-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #48 SMP PREEMPT_DYNAMIC Thu Oct  1 19:12:51 UTC 2026"
+r-structops-20261001/net-bench/guest.log,344,observation,text,M2_ORACLE_FAIL step=ifindex errno=19 No such device
+r-structops-20261001/net-bench/guest.log,344,field,step,ifindex
+r-structops-20261001/net-bench/guest.log,344,field,errno,19
+r-structops-20261001/net-bench/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/net-bench/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/net-bench/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+r-structops-20261001/net-bench/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+r-structops-20261001/net-bench/command.txt,3,observation,text,run=/workspaces/repository/results/r-structops-20261001/net-bench
+r-structops-20261001/net-bench/command.txt,3,field,run,/workspaces/repository/results/r-structops-20261001/net-bench
+r-structops-20261001/net-bench-2/qemu-exit-code.txt,1,observation,text,1
+r-structops-20261001/net-bench-2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00163-g596e8f0f5780-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #49 SMP PREEMPT_DYNAMIC Thu Oct  1 19:18:13 UTC 2026"
+r-structops-20261001/net-bench-2/guest.log,332,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+r-structops-20261001/net-bench-2/guest.log,332,field,provider_fd,5
+r-structops-20261001/net-bench-2/guest.log,352,observation,text,M2_ORACLE_PASS packets=45320 fault_rollback=1 component_entries=22
+r-structops-20261001/net-bench-2/guest.log,352,field,packets,45320
+r-structops-20261001/net-bench-2/guest.log,352,field,fault_rollback,1
+r-structops-20261001/net-bench-2/guest.log,352,field,component_entries,22
+r-structops-20261001/net-bench-2/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/net-bench-2/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/net-bench-2/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+r-structops-20261001/net-bench-2/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+r-structops-20261001/net-bench-2/command.txt,3,observation,text,run=/workspaces/repository/results/r-structops-20261001/net-bench-2
+r-structops-20261001/net-bench-2/command.txt,3,field,run,/workspaces/repository/results/r-structops-20261001/net-bench-2
+r-structops-20261001/identities.txt,6,observation,text,clang=Ubuntu clang version 18.1.3 (1ubuntu1)
+r-structops-20261001/identities.txt,6,field,clang,Ubuntu
+r-structops-20261001/probe-kvm/console.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00162-gdf16121768f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 13:53:50 UTC 2026"
+r-structops-20261001/probe-kvm/console.log,349,observation,text,STRUCTOPS_UNREGISTERED_PASS targets=2
+r-structops-20261001/probe-kvm/console.log,349,field,targets,2
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,.length,2
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[0].type,file_operations
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[0].btf_id,73475
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[0].size,272
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[0].members,34
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[0].callback,read
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[0].prototype,"ssize_t  (struct file *, char *, size_t, loff_t *)"
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[1].type,net_device_ops
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[1].btf_id,84592
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[1].size,688
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[1].members,86
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[1].callback,ndo_start_xmit
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[1].prototype,"netdev_tx_t  (struct sk_buff *, struct net_device *)"
+r-structops-20261001/modules-build.log,13,observation,text,ERROR: modpost: missing MODULE_LICENSE() in drivers/net/dummy.o
+r-structops-20261001/modules-build.log,15,observation,text,ERROR: modpost: missing MODULE_LICENSE() in drivers/net/veth.o
+r-structops-20261001/modules-build.log,17,observation,text,"ERROR: modpost: ""__SCK__cond_resched"" [drivers/net/dummy.ko] undefined!"
+r-structops-20261001/modules-build.log,18,observation,text,"ERROR: modpost: ""__SCK__WARN_trap"" [drivers/net/veth.ko] undefined!"
+r-structops-20261001/modules-build.log,19,observation,text,"ERROR: modpost: ""__SCK__might_resched"" [drivers/net/veth.ko] undefined!"
+r-structops-20261001/modules-build.log,20,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.modpost:147: Module.symvers] Error 1
+r-structops-20261001/modules-build.log,21,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2145: single_modules] Error 2
+r-structops-20261001/modules-build.log,22,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+r-structops-20261001/modules-build.log,24,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+r-structops-20261001/char-bench/qemu-exit-code.txt,1,observation,text,1
+r-structops-20261001/char-bench/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00162-gdf16121768f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 13:53:50 UTC 2026"
+r-structops-20261001/char-bench/guest.log,286,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=151006
+r-structops-20261001/char-bench/guest.log,286,field,name,null
+r-structops-20261001/char-bench/guest.log,286,field,linux_entries,151006
+r-structops-20261001/char-bench/guest.log,288,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+r-structops-20261001/char-bench/guest.log,288,field,provider_fd,6
+r-structops-20261001/char-bench/guest.log,302,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+r-structops-20261001/char-bench/guest.log,302,field,name,null
+r-structops-20261001/char-bench/guest.log,326,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=6
+r-structops-20261001/char-bench/guest.log,326,field,name,zero
+r-structops-20261001/char-bench/guest.log,326,field,linux_entries,6
+r-structops-20261001/char-bench/guest.log,328,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+r-structops-20261001/char-bench/guest.log,328,field,provider_fd,8
+r-structops-20261001/char-bench/guest.log,342,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+r-structops-20261001/char-bench/guest.log,342,field,name,zero
+r-structops-20261001/char-bench/guest.log,366,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+r-structops-20261001/char-bench/guest.log,366,field,name,full
+r-structops-20261001/char-bench/guest.log,366,field,linux_entries,6
+r-structops-20261001/char-bench/guest.log,368,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+r-structops-20261001/char-bench/guest.log,368,field,provider_fd,10
+r-structops-20261001/char-bench/guest.log,378,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+r-structops-20261001/char-bench/guest.log,378,field,name,full
+r-structops-20261001/char-bench/guest.log,386,observation,text,M3_CHAR_NATIVE_PASS
+r-structops-20261001/char-bench/command.txt,1,observation,text,image=/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/char-bench/command.txt,1,field,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/char-bench/command.txt,2,observation,text,build=/workspaces/repository/.build/kvm-test-kernel-x86_64
+r-structops-20261001/char-bench/command.txt,2,field,build,/workspaces/repository/.build/kvm-test-kernel-x86_64
+r-structops-20261001/probe-kvm-2-build.log,2,observation,text,STRUCTOPS_KVM_PASS console=/workspaces/repository/results/r-structops-20261001/probe-kvm-2/console.log
+r-structops-20261001/probe-kvm-2-build.log,2,field,console,/workspaces/repository/results/r-structops-20261001/probe-kvm-2/console.log
+r-structops-20261001/net-bench-3/qemu-exit-code.txt,1,observation,text,1
+r-structops-20261001/net-bench-3/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00163-g596e8f0f5780-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #49 SMP PREEMPT_DYNAMIC Thu Oct  1 19:18:13 UTC 2026"
+r-structops-20261001/net-bench-3/guest.log,333,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+r-structops-20261001/net-bench-3/guest.log,333,field,provider_fd,5
+r-structops-20261001/net-bench-3/guest.log,353,observation,text,M2_ORACLE_PASS packets=45320 fault_rollback=1 component_entries=15122
+r-structops-20261001/net-bench-3/guest.log,353,field,packets,45320
+r-structops-20261001/net-bench-3/guest.log,353,field,fault_rollback,1
+r-structops-20261001/net-bench-3/guest.log,353,field,component_entries,15122
+r-structops-20261001/net-bench-3/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/net-bench-3/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/net-bench-3/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+r-structops-20261001/net-bench-3/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+r-structops-20261001/net-bench-3/command.txt,3,observation,text,run=/workspaces/repository/results/r-structops-20261001/net-bench-3
+r-structops-20261001/net-bench-3/command.txt,3,field,run,/workspaces/repository/results/r-structops-20261001/net-bench-3
+r-structops-20261001/generated/manifest.json,0,json,.length,2
+r-structops-20261001/generated/manifest.json,0,json,[0].type,file_operations
+r-structops-20261001/generated/manifest.json,0,json,[0].btf_id,73475
+r-structops-20261001/generated/manifest.json,0,json,[0].size,272
+r-structops-20261001/generated/manifest.json,0,json,[0].members,34
+r-structops-20261001/generated/manifest.json,0,json,[0].callback,read
+r-structops-20261001/generated/manifest.json,0,json,[0].prototype,"ssize_t  (struct file *, char *, size_t, loff_t *)"
+r-structops-20261001/generated/manifest.json,0,json,[1].type,net_device_ops
+r-structops-20261001/generated/manifest.json,0,json,[1].btf_id,84592
+r-structops-20261001/generated/manifest.json,0,json,[1].size,688
+r-structops-20261001/generated/manifest.json,0,json,[1].members,86
+r-structops-20261001/generated/manifest.json,0,json,[1].callback,ndo_start_xmit
+r-structops-20261001/generated/manifest.json,0,json,[1].prototype,"netdev_tx_t  (struct sk_buff *, struct net_device *)"
+r-structops-20261001/probe-kvm-2/console.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00162-gdf16121768f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 13:53:50 UTC 2026"
+r-structops-20261001/probe-kvm-2/console.log,336,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-structops-20261001/probe-kvm-2/console.log,348,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-structops-20261001/probe-kvm-2/console.log,352,observation,text,STRUCTOPS_UNREGISTERED_PASS targets=2
+r-structops-20261001/probe-kvm-2/console.log,352,field,targets,2
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,.length,2
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[0].type,file_operations
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[0].btf_id,73475
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[0].size,272
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[0].members,34
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[0].callback,read
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[0].prototype,"ssize_t  (struct file *, char *, size_t, loff_t *)"
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[1].type,net_device_ops
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[1].btf_id,84592
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[1].size,688
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[1].members,86
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[1].callback,ndo_start_xmit
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[1].prototype,"netdev_tx_t  (struct sk_buff *, struct net_device *)"

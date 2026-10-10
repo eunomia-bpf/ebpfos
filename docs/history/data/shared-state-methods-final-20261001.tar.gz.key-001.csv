@@ -1,0 +1,22 @@
+member,line_in_preview,record,key,value
+shared-state-methods-final-20261001/summary.txt,1,observation,text,SHARED_STATE_RESULT first_load=pass first_run_value=11 second_load=reject second_errno=16
+shared-state-methods-final-20261001/summary.txt,1,field,first_load,pass
+shared-state-methods-final-20261001/summary.txt,1,field,first_run_value,11
+shared-state-methods-final-20261001/summary.txt,1,field,second_load,reject
+shared-state-methods-final-20261001/summary.txt,1,field,second_errno,16
+shared-state-methods-final-20261001/summary.txt,3,observation,text,SHARED_STATE_CONTROL ordinary_programs=2 shared_value=13
+shared-state-methods-final-20261001/summary.txt,3,field,ordinary_programs,2
+shared-state-methods-final-20261001/summary.txt,3,field,shared_value,13
+shared-state-methods-final-20261001/summary.txt,5,observation,text,qemu_status=1
+shared-state-methods-final-20261001/summary.txt,5,field,qemu_status,1
+shared-state-methods-final-20261001/console.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00167-ga9f8be595b78-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #53 SMP PREEMPT_DYNAMIC Thu Oct  1 19:56:49 UTC 2026"
+shared-state-methods-final-20261001/console.log,344,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+shared-state-methods-final-20261001/console.log,348,observation,text,SHARED_STATE_RESULT first_load=pass first_run_value=11 second_load=reject second_errno=16
+shared-state-methods-final-20261001/console.log,348,field,first_load,pass
+shared-state-methods-final-20261001/console.log,348,field,first_run_value,11
+shared-state-methods-final-20261001/console.log,348,field,second_load,reject
+shared-state-methods-final-20261001/console.log,348,field,second_errno,16
+shared-state-methods-final-20261001/identity.txt,1,observation,text,35ebacfcac777507bdbbe02c6cab5ac343c546069ccd1d73e595632635482133  .build/kernel-x86_64/arch/x86/boot/bzImage
+shared-state-methods-final-20261001/identity.txt,2,observation,text,3f75347dc6bfb5b0eace69b206b6ab6f876f2315a4ff4524fe13bc2f89ad676e  .build/kernel-x86_64/.config
+shared-state-methods-final-20261001/identity.txt,3,observation,text,fdf1e213438e75086a221a6d6a6b2a951d65556f3e05398e41c963579e5a7211  results/shared-state-methods-final-20261001/provider.bpf.o
+shared-state-methods-final-20261001/identity.txt,4,observation,text,4bad430cfed999245363ce586d14007feebe2f2b53003a021e5c134db21e58bf  results/shared-state-methods-final-20261001/runner

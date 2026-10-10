@@ -1,5 +1,7 @@
 # u-imports-live-providers-20261001.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/u-imports-live-providers-20261001.tar.gz`. Run date 2026-10-01 (name); lane U; stored allocation 15,704,064 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -44,4 +46,4 @@ Extraction limitations; raw is retained for further review:
 - u-imports-live-providers-20261001/providers.tsv: structured text exceeds the preview; full table extraction pending
 - u-imports-live-providers-20261001/provider-compile.tsv: structured text exceeds the preview; full table extraction pending
 
-CSV extracts: [u-imports-live-providers-20261001.tar.gz.001.csv](u-imports-live-providers-20261001.tar.gz.001.csv).
+CSV extracts: [u-imports-live-providers-20261001.tar.gz.key-001.csv](u-imports-live-providers-20261001.tar.gz.key-001.csv).

@@ -1,5 +1,7 @@
 # u-imports-admission-20261001.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/u-imports-admission-20261001.tar.gz`. Run date 2026-10-01 (name); lane U; stored allocation 9,441,280 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -34,10 +36,10 @@ Observed results (source statements, including failed attempts):
 - `u-imports-admission-20261001/eventfd-read/object-command.txt`: clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-admission-20261001/eventfd-read/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/u-imports-admission-20261001/eventfd-read/eventfd.d -fpass-plugin=/workspaces/repository/results/u-imports-round2-20261001/lower.so -fpass-plugin=/workspaces/repository/results/f-typed-full-20261001/unit_pass.so -c /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/u-imports-admission-20261001/eventfd-read/eventfd.o
 - `u-imports-admission-20261001/pipe-read/object-command.txt`: clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-admission-20261001/pipe-read/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/u-imports-admission-20261001/pipe-read/pipe.d -fpass-plugin=/workspaces/repository/results/u-imports-round2-20261001/lower.so -fpass-plugin=/workspaces/repository/results/f-typed-full-20261001/unit_pass.so -c /workspaces/repository/kernel/fs/pipe.c -o /workspaces/repository/results/u-imports-admission-20261001/pipe-read/pipe.o
 
-The extract contains 213 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 86 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
 Inspection listed 111 regular files and read 31 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-CSV extracts: [u-imports-admission-20261001.tar.gz.001.csv](u-imports-admission-20261001.tar.gz.001.csv).
+CSV extracts: [u-imports-admission-20261001.tar.gz.key-001.csv](u-imports-admission-20261001.tar.gz.key-001.csv).

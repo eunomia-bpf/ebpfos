@@ -1,5 +1,7 @@
 # u-imports-cache-smoke-20261001.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/u-imports-cache-smoke-20261001.tar.gz`. Run date 2026-10-01 (name); lane U; stored allocation 32,768 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -26,7 +28,7 @@ Observed results (source statements, including failed attempts):
 - `u-imports-cache-smoke-20261001/components/fs/read_write.c_generic_ro_fops/recursion.tsv`: 1 data rows; columns: 1, /workspaces/repository/kernel/kernel/locking/qspinlock.c
 - `u-imports-cache-smoke-20261001/coverage.tsv`: 1 data rows; columns: unit, status, resolved_original_imports, remaining_original_imports, inline_asm_calls, x86_intrinsics
 
-The extract contains 112 observation/field/table rows from 5 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 26 observation/field/table rows from 5 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -36,4 +38,4 @@ Extraction limitations; raw is retained for further review:
 
 - u-imports-cache-smoke-20261001/components/fs/read_write.c_generic_ro_fops/koperations.tsv: structured text exceeds the preview; full table extraction pending
 
-CSV extracts: [u-imports-cache-smoke-20261001.tar.gz.001.csv](u-imports-cache-smoke-20261001.tar.gz.001.csv).
+CSV extracts: [u-imports-cache-smoke-20261001.tar.gz.key-001.csv](u-imports-cache-smoke-20261001.tar.gz.key-001.csv).

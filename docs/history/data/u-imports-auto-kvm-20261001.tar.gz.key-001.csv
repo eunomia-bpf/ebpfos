@@ -1,0 +1,24 @@
+member,line_in_preview,record,key,value
+u-imports-auto-kvm-20261001/qemu-exit-code.txt,1,observation,text,1
+u-imports-auto-kvm-20261001/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00168-g8d3607b8e544-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #54 SMP PREEMPT_DYNAMIC Thu Oct  1 20:07:54 UTC 2026"
+u-imports-auto-kvm-20261001/guest.log,178,observation,text,LOAD_RESULT 0
+u-imports-auto-kvm-20261001/guest.log,268,observation,text,OPEN_FAIL -2
+u-imports-auto-kvm-20261001/guest.log,316,observation,text,OPEN_FAIL -2
+u-imports-auto-kvm-20261001/kernel-head.txt,1,observation,text,000254318882a7009c6f39ee7de6616f1d1a946b
+u-imports-auto-kvm-20261001/cases.json,0,json,.length,4
+u-imports-auto-kvm-20261001/cases.json,0,json,[0].unit,u_compile_in
+u-imports-auto-kvm-20261001/cases.json,0,json,[0].function,bad_inode_c_bad_file_ops
+u-imports-auto-kvm-20261001/cases.json,0,json,[0].mode,auto
+u-imports-auto-kvm-20261001/cases.json,0,json,[0].object,/workspaces/repository/results/u-imports-auto-20261001/components/fs/bad_inode.c_bad_file_ops/component.o
+u-imports-auto-kvm-20261001/cases.json,0,json,[1].unit,u_compile_in
+u-imports-auto-kvm-20261001/cases.json,0,json,[1].function,file_c_debugfs_noop_file_operations
+u-imports-auto-kvm-20261001/cases.json,0,json,[1].mode,auto
+u-imports-auto-kvm-20261001/cases.json,0,json,[1].object,/workspaces/repository/results/u-imports-auto-20261001/components/fs/debugfs/file.c_debugfs_noop_file_operations/component.o
+u-imports-auto-kvm-20261001/cases.json,0,json,[2].unit,u_compile_in
+u-imports-auto-kvm-20261001/cases.json,0,json,[2].function,inode_c_inode_init_always_gfp_no_open_fops
+u-imports-auto-kvm-20261001/cases.json,0,json,[2].mode,auto
+u-imports-auto-kvm-20261001/cases.json,0,json,[2].object,/workspaces/repository/results/u-imports-auto-20261001/components/fs/inode.c_inode_init_always_gfp.no_open_fops/component.o
+u-imports-auto-kvm-20261001/cases.json,0,json,[3].unit,u_compile_in
+u-imports-auto-kvm-20261001/cases.json,0,json,[3].function,inode_c_tracefs_file_operations
+u-imports-auto-kvm-20261001/cases.json,0,json,[3].mode,auto
+u-imports-auto-kvm-20261001/cases.json,0,json,[3].object,/workspaces/repository/results/u-imports-auto-20261001/components/fs/tracefs/inode.c_tracefs_file_operations/component.o
