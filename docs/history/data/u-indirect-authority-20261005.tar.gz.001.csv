@@ -1,0 +1,435 @@
+member,line_in_preview,record,key,value
+u-indirect-authority-20261005/config.json,0,json,input,/workspaces/canonical/20261004-f696333e3/linked-ir.bc
+u-indirect-authority-20261005/config.json,0,json,btf,/workspaces/canonical/20261004-f696333e3/vmlinux
+u-indirect-authority-20261005/config.json,0,json,cohort,/workspaces/repository/results/u-indirect-authority-20261005/cohort.tsv
+u-indirect-authority-20261005/config.json,0,json,jobs,4
+u-indirect-authority-20261005/config.json,0,json,entry_plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_entry.so
+u-indirect-authority-20261005/config.json,0,json,native_abi_plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_native_abi.so
+u-indirect-authority-20261005/config.json,0,json,splitter,/workspaces/repository/.build/u-indirect-authority/split
+u-indirect-authority-20261005/config.json,0,json,native_addresses,/workspaces/canonical/20261004-f696333e3/native-addresses.tsv
+u-indirect-authority-20261005/config.json,0,json,native_btf_functions,/workspaces/repository/.build/r-f696-route/unified/native-btf-functions.txt
+u-indirect-authority-20261005/config.json,0,json,kop_ids,/workspaces/canonical/20261004-f696333e3/koperation-ids-complete.tsv
+u-indirect-authority-20261005/config.json,0,json,env.P_X86_TABLE,/workspaces/canonical/20261004-f696333e3/p-source-table.tsv
+u-indirect-authority-20261005/config.json,0,json,env.U_SECTION_FEATURES,/workspaces/canonical/20261004-f696333e3/feature-bits.tsv
+u-indirect-authority-20261005/config.json,0,json,env.EBPFOS_NATIVE_ADDRESSES,/workspaces/canonical/20261004-f696333e3/native-addresses.tsv
+u-indirect-authority-20261005/config.json,0,json,lowering.sections,/workspaces/repository/.build/r-f696-route/unified-current/sections.so
+u-indirect-authority-20261005/config.json,0,json,lowering.machine,/workspaces/repository/.build/r-f696-route/unified-current/machine.so
+u-indirect-authority-20261005/config.json,0,json,lowering.lifter,/workspaces/repository/.build/r-f696-route/unified-current/lifter.so
+u-indirect-authority-20261005/config.json,0,json,whole_steps.length,1
+u-indirect-authority-20261005/config.json,0,json,whole_steps[0].plugins.length,1
+u-indirect-authority-20261005/config.json,0,json,whole_steps[0].plugins[0],/workspaces/repository/.build/r-f696-route/unified-current/indirect.so
+u-indirect-authority-20261005/config.json,0,json,whole_steps[0].passes,"ebpfos-indirect-candidates,verify"
+u-indirect-authority-20261005/config.json,0,json,steps.length,2
+u-indirect-authority-20261005/config.json,0,json,steps[0].stage,link
+u-indirect-authority-20261005/config.json,0,json,steps[0].plugins.length,1
+u-indirect-authority-20261005/config.json,0,json,steps[0].plugins[0],/workspaces/repository/.build/r-f696-route/unified-current/indirect.so
+u-indirect-authority-20261005/config.json,0,json,steps[0].passes,"ebpfos-indirect-dispatch,verify"
+u-indirect-authority-20261005/config.json,0,json,steps[0].args.length,1
+u-indirect-authority-20261005/config.json,0,json,steps[0].args[0],-mtriple=bpf
+u-indirect-authority-20261005/config.json,0,json,steps[1].stage,lower
+u-indirect-authority-20261005/config.json,0,json,steps[1].plugins.length,1
+u-indirect-authority-20261005/config.json,0,json,steps[1].plugins[0],/workspaces/repository/.build/r-f696-route/unified-current/abi.so
+u-indirect-authority-20261005/config.json,0,json,steps[1].passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,ebpfos-lower-const-tables,internalize,globaldce,verify"
+u-indirect-authority-20261005/config.json,0,json,steps[1].args.length,1
+u-indirect-authority-20261005/config.json,0,json,steps[1].args[0],"-internalize-public-api-list=ebpfos_function_entry,i_native_calls"
+u-indirect-authority-20261005/config.json,0,json,cut_authority,/workspaces/repository/results/u-authorized-unified-20261005/cut-authority
+u-indirect-authority-20261005/config.json,0,json,program_type,RAW_TRACEPOINT
+u-indirect-authority-20261005/config.json,0,json,field_ownership,/workspaces/repository/results/m3-cpp-port-20261005/field-ownership.tsv
+u-indirect-authority-20261005/config-before.json,0,json,input,/workspaces/canonical/20261004-f696333e3/linked-ir.bc
+u-indirect-authority-20261005/config-before.json,0,json,btf,/workspaces/canonical/20261004-f696333e3/vmlinux
+u-indirect-authority-20261005/config-before.json,0,json,cohort,/workspaces/repository/results/u-indirect-authority-20261005/cohort.tsv
+u-indirect-authority-20261005/config-before.json,0,json,jobs,4
+u-indirect-authority-20261005/config-before.json,0,json,entry_plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_entry.so
+u-indirect-authority-20261005/config-before.json,0,json,native_abi_plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_native_abi.so
+u-indirect-authority-20261005/config-before.json,0,json,splitter,/workspaces/repository/.build/u-authorized-unified/split
+u-indirect-authority-20261005/config-before.json,0,json,native_addresses,/workspaces/canonical/20261004-f696333e3/native-addresses.tsv
+u-indirect-authority-20261005/config-before.json,0,json,native_btf_functions,/workspaces/repository/.build/r-f696-route/unified/native-btf-functions.txt
+u-indirect-authority-20261005/config-before.json,0,json,kop_ids,/workspaces/canonical/20261004-f696333e3/koperation-ids-complete.tsv
+u-indirect-authority-20261005/config-before.json,0,json,env.P_X86_TABLE,/workspaces/canonical/20261004-f696333e3/p-source-table.tsv
+u-indirect-authority-20261005/config-before.json,0,json,env.U_SECTION_FEATURES,/workspaces/canonical/20261004-f696333e3/feature-bits.tsv
+u-indirect-authority-20261005/config-before.json,0,json,env.EBPFOS_NATIVE_ADDRESSES,/workspaces/canonical/20261004-f696333e3/native-addresses.tsv
+u-indirect-authority-20261005/config-before.json,0,json,lowering.sections,/workspaces/repository/.build/r-f696-route/unified-current/sections.so
+u-indirect-authority-20261005/config-before.json,0,json,lowering.machine,/workspaces/repository/.build/r-f696-route/unified-current/machine.so
+u-indirect-authority-20261005/config-before.json,0,json,lowering.lifter,/workspaces/repository/.build/r-f696-route/unified-current/lifter.so
+u-indirect-authority-20261005/config-before.json,0,json,whole_steps.length,1
+u-indirect-authority-20261005/config-before.json,0,json,whole_steps[0].plugins.length,1
+u-indirect-authority-20261005/config-before.json,0,json,whole_steps[0].plugins[0],/workspaces/repository/.build/r-f696-route/unified-current/indirect.so
+u-indirect-authority-20261005/config-before.json,0,json,whole_steps[0].passes,"ebpfos-indirect-candidates,verify"
+u-indirect-authority-20261005/config-before.json,0,json,steps.length,2
+u-indirect-authority-20261005/config-before.json,0,json,steps[0].stage,link
+u-indirect-authority-20261005/config-before.json,0,json,steps[0].plugins.length,1
+u-indirect-authority-20261005/config-before.json,0,json,steps[0].plugins[0],/workspaces/repository/.build/r-f696-route/unified-current/indirect.so
+u-indirect-authority-20261005/config-before.json,0,json,steps[0].passes,"ebpfos-indirect-dispatch,verify"
+u-indirect-authority-20261005/config-before.json,0,json,steps[0].args.length,1
+u-indirect-authority-20261005/config-before.json,0,json,steps[0].args[0],-mtriple=bpf
+u-indirect-authority-20261005/config-before.json,0,json,steps[1].stage,lower
+u-indirect-authority-20261005/config-before.json,0,json,steps[1].plugins.length,1
+u-indirect-authority-20261005/config-before.json,0,json,steps[1].plugins[0],/workspaces/repository/.build/r-f696-route/unified-current/abi.so
+u-indirect-authority-20261005/config-before.json,0,json,steps[1].passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,ebpfos-lower-const-tables,internalize,globaldce,verify"
+u-indirect-authority-20261005/config-before.json,0,json,steps[1].args.length,1
+u-indirect-authority-20261005/config-before.json,0,json,steps[1].args[0],"-internalize-public-api-list=ebpfos_function_entry,i_native_calls"
+u-indirect-authority-20261005/config-before.json,0,json,cut_authority,/workspaces/repository/results/u-authorized-unified-20261005/cut-authority
+u-indirect-authority-20261005/config-before.json,0,json,program_type,RAW_TRACEPOINT
+u-indirect-authority-20261005/config-before.json,0,json,field_ownership,/workspaces/repository/results/m3-cpp-port-20261005/field-ownership.tsv
+u-indirect-authority-20261005/round-before/field-load/programs.tsv,0,json,rows,0
+u-indirect-authority-20261005/round-before/field-load/programs.tsv,0,json,columns.length,2
+u-indirect-authority-20261005/round-before/field-load/programs.tsv,0,json,columns[0],id
+u-indirect-authority-20261005/round-before/field-load/programs.tsv,0,json,columns[1],declarations
+u-indirect-authority-20261005/round-before/field-load/programs.tsv,0,json,malformed_rows,0
+u-indirect-authority-20261005/round-before/field-load/programs.tsv,0,json,header_recognized,true
+u-indirect-authority-20261005/round-before/field-load/programs.tsv,0,json,schema_known,true
+u-indirect-authority-20261005/round-before/field-load/programs.tsv,0,json,schema_source,named header
+u-indirect-authority-20261005/round-before/field-load/programs.tsv,0,json,outcomes.length,0
+u-indirect-authority-20261005/round-before/field-load/programs.tsv,0,json,small_rows.length,0
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,rows,0
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,columns.length,9
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,columns[0],id
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,columns[1],function
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,columns[2],program_type
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,columns[3],component
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,columns[4],type_btf_id
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,columns[5],type_version
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,columns[6],field
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,columns[7],offset
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,columns[8],size
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,malformed_rows,0
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,header_recognized,true
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,schema_known,true
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,schema_source,named header
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,outcomes.length,0
+u-indirect-authority-20261005/round-before/field-declarations.tsv,0,json,small_rows.length,0
+u-indirect-authority-20261005/round-before/12769-entry.json,0,json,rw_verify_area.arguments.length,4
+u-indirect-authority-20261005/round-before/12769-entry.json,0,json,rw_verify_area.arguments[0],i32
+u-indirect-authority-20261005/round-before/12769-entry.json,0,json,rw_verify_area.arguments[1],ptr
+u-indirect-authority-20261005/round-before/12769-entry.json,0,json,rw_verify_area.arguments[2],ptr
+u-indirect-authority-20261005/round-before/12769-entry.json,0,json,rw_verify_area.arguments[3],i64
+u-indirect-authority-20261005/round-before/12769-entry.json,0,json,rw_verify_area.btf_func,43804
+u-indirect-authority-20261005/round-before/12769-entry.json,0,json,rw_verify_area.btf_proto,21460
+u-indirect-authority-20261005/round-before/12769-entry.json,0,json,rw_verify_area.entry,ebpfos_function_entry
+u-indirect-authority-20261005/round-before/12769-entry.json,0,json,rw_verify_area.entry_calling_convention,0
+u-indirect-authority-20261005/round-before/12769-entry.json,0,json,rw_verify_area.result,i32
+u-indirect-authority-20261005/round-before/12769-entry.json,0,json,rw_verify_area.source_calling_convention,0
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,rows,3
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,columns.length,4
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,columns[0],function
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,columns[1],first_failure_stage
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,columns[2],first_failure
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,columns[3],detail
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,malformed_rows,0
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,header_recognized,true
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,schema_known,true
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,schema_source,named header
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,counts.first_failure_stage.extract,2
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,counts.first_failure_stage.,1
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,counts.first_failure.unavailable_native_import,2
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,counts.first_failure.,1
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,outcomes.length,3
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,outcomes[0].function,notifier_call_chain
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,outcomes[0].first_failure_stage,extract
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,outcomes[0].first_failure,unavailable_native_import
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,outcomes[1].function,filp_flush
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,outcomes[1].first_failure_stage,extract
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,outcomes[1].first_failure,unavailable_native_import
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,outcomes[2].function,rw_verify_area
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,outcomes[2].first_failure_stage,
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,outcomes[2].first_failure,
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows.length,3
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[0].length,4
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[0][0],notifier_call_chain
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[0][1],extract
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[0][2],unavailable_native_import
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[0][3],unavailable_native_import
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[1].length,4
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[1][0],filp_flush
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[1][1],extract
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[1][2],unavailable_native_import
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[1][3],unavailable_native_import
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[2].length,4
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[2][0],rw_verify_area
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[2][1],
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[2][2],
+u-indirect-authority-20261005/round-before/outcomes.tsv,0,json,small_rows[2][3],
+u-indirect-authority-20261005/round-before/native-declarations.json,0,json,filp_flush,declared
+u-indirect-authority-20261005/round-before/native-declarations.json,0,json,notifier_call_chain,declared
+u-indirect-authority-20261005/round-before/native-declarations.json,0,json,rw_verify_area,declared
+u-indirect-authority-20261005/round-before/summary.json,0,json,cohort,3
+u-indirect-authority-20261005/round-before/summary.json,0,json,built,1
+u-indirect-authority-20261005/round-before/summary.json,0,json,failures.extract,2
+u-indirect-authority-20261005/round-before/summary.json,0,json,accepted,null
+u-indirect-authority-20261005/round-before/summary.json,0,json,loaded,null
+u-indirect-authority-20261005/round-before/summary.json,0,json,running,null
+u-indirect-authority-20261005/round-before/summary.json,0,json,compiled_calls,null
+u-indirect-authority-20261005/round-before/summary.json,0,json,fallbacks,null
+u-indirect-authority-20261005/round-before/build.tsv,0,json,rows,3
+u-indirect-authority-20261005/round-before/build.tsv,0,json,columns.length,6
+u-indirect-authority-20261005/round-before/build.tsv,0,json,columns[0],id
+u-indirect-authority-20261005/round-before/build.tsv,0,json,columns[1],function
+u-indirect-authority-20261005/round-before/build.tsv,0,json,columns[2],stage
+u-indirect-authority-20261005/round-before/build.tsv,0,json,columns[3],reason
+u-indirect-authority-20261005/round-before/build.tsv,0,json,columns[4],entry
+u-indirect-authority-20261005/round-before/build.tsv,0,json,columns[5],object
+u-indirect-authority-20261005/round-before/build.tsv,0,json,malformed_rows,0
+u-indirect-authority-20261005/round-before/build.tsv,0,json,header_recognized,true
+u-indirect-authority-20261005/round-before/build.tsv,0,json,schema_known,true
+u-indirect-authority-20261005/round-before/build.tsv,0,json,schema_source,named header
+u-indirect-authority-20261005/round-before/build.tsv,0,json,counts.stage.extract,2
+u-indirect-authority-20261005/round-before/build.tsv,0,json,counts.stage.built,1
+u-indirect-authority-20261005/round-before/build.tsv,0,json,counts.reason.unavailable_native_import,2
+u-indirect-authority-20261005/round-before/build.tsv,0,json,counts.reason.,1
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes.length,3
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[0].id,3953
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[0].function,notifier_call_chain
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[0].stage,extract
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[0].reason,unavailable_native_import
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[0].entry,
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[1].id,12722
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[1].function,filp_flush
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[1].stage,extract
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[1].reason,unavailable_native_import
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[1].entry,
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[2].id,12769
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[2].function,rw_verify_area
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[2].stage,built
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[2].reason,
+u-indirect-authority-20261005/round-before/build.tsv,0,json,outcomes[2].entry,ebpfos_function_entry
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows.length,3
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[0].length,6
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[0][0],3953
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[0][1],notifier_call_chain
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[0][2],extract
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[0][3],unavailable_native_import
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[0][4],
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[0][5],
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[1].length,6
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[1][0],12722
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[1][1],filp_flush
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[1][2],extract
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[1][3],unavailable_native_import
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[1][4],
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[1][5],
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[2].length,6
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[2][0],12769
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[2][1],rw_verify_area
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[2][2],built
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[2][3],
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[2][4],ebpfos_function_entry
+u-indirect-authority-20261005/round-before/build.tsv,0,json,small_rows[2][5],/workspaces/repository/.build/u-indirect-authority/work-before/objects/12769.o
+u-indirect-authority-20261005/round-before/whole-0.log,264,observation,text,indirect_candidates	__traceiter_x86_fpu_xstate_check_failed	263	533	type
+u-indirect-authority-20261005/round-before/whole-0.log,278,observation,text,indirect_candidates	__do_trace_x86_fpu_xstate_check_failed	277	965	static:__SCK__tp_func_x86_fpu_xstate_check_failed:type
+u-indirect-authority-20261005/round-before/whole-0.log,727,observation,text,indirect_candidates	hw_failure_emergency_action_func	726	271	type
+u-indirect-authority-20261005/round-before/whole-0.log,1564,observation,text,indirect_candidates	__traceiter_bpf_xdp_link_attach_failed	1563	533	type
+u-indirect-authority-20261005/round-before/whole-0.log,2010,observation,text,indirect_candidates	__traceiter_mm_vmscan_kswapd_reclaim_fail	2009	59	type
+u-indirect-authority-20261005/round-before/whole-0.log,2020,observation,text,indirect_candidates	__do_trace_mm_vmscan_kswapd_reclaim_fail	2019	49	static:__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail:type
+u-indirect-authority-20261005/round-before/whole-0.log,2046,observation,text,indirect_candidates	__traceiter_percpu_alloc_percpu_fail	2045	4	type
+u-indirect-authority-20261005/round-before/whole-0.log,2049,observation,text,indirect_candidates	__do_trace_percpu_alloc_percpu_fail	2048	2	static:__SCK__tp_func_percpu_alloc_percpu_fail:type
+u-indirect-authority-20261005/round-before/whole-0.log,2899,observation,text,indirect_candidates	tty_ldisc_failto	2898	2	struct.tty_ldisc_ops:2
+u-indirect-authority-20261005/round-before/whole-0.log,3578,observation,text,indirect_candidates	input_pass_values	3577	121	type
+u-indirect-authority-20261005/round-before/whole-0.log,3579,observation,text,indirect_candidates	input_pass_values	3578	121	type
+u-indirect-authority-20261005/round-final/field-load/programs.tsv,0,json,rows,0
+u-indirect-authority-20261005/round-final/field-load/programs.tsv,0,json,columns.length,2
+u-indirect-authority-20261005/round-final/field-load/programs.tsv,0,json,columns[0],id
+u-indirect-authority-20261005/round-final/field-load/programs.tsv,0,json,columns[1],declarations
+u-indirect-authority-20261005/round-final/field-load/programs.tsv,0,json,malformed_rows,0
+u-indirect-authority-20261005/round-final/field-load/programs.tsv,0,json,header_recognized,true
+u-indirect-authority-20261005/round-final/field-load/programs.tsv,0,json,schema_known,true
+u-indirect-authority-20261005/round-final/field-load/programs.tsv,0,json,schema_source,named header
+u-indirect-authority-20261005/round-final/field-load/programs.tsv,0,json,outcomes.length,0
+u-indirect-authority-20261005/round-final/field-load/programs.tsv,0,json,small_rows.length,0
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,rows,0
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,columns.length,9
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,columns[0],id
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,columns[1],function
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,columns[2],program_type
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,columns[3],component
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,columns[4],type_btf_id
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,columns[5],type_version
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,columns[6],field
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,columns[7],offset
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,columns[8],size
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,malformed_rows,0
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,header_recognized,true
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,schema_known,true
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,schema_source,named header
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,outcomes.length,0
+u-indirect-authority-20261005/round-final/field-declarations.tsv,0,json,small_rows.length,0
+u-indirect-authority-20261005/round-final/12769-entry.json,0,json,rw_verify_area.arguments.length,4
+u-indirect-authority-20261005/round-final/12769-entry.json,0,json,rw_verify_area.arguments[0],i32
+u-indirect-authority-20261005/round-final/12769-entry.json,0,json,rw_verify_area.arguments[1],ptr
+u-indirect-authority-20261005/round-final/12769-entry.json,0,json,rw_verify_area.arguments[2],ptr
+u-indirect-authority-20261005/round-final/12769-entry.json,0,json,rw_verify_area.arguments[3],i64
+u-indirect-authority-20261005/round-final/12769-entry.json,0,json,rw_verify_area.btf_func,43804
+u-indirect-authority-20261005/round-final/12769-entry.json,0,json,rw_verify_area.btf_proto,21460
+u-indirect-authority-20261005/round-final/12769-entry.json,0,json,rw_verify_area.entry,ebpfos_function_entry
+u-indirect-authority-20261005/round-final/12769-entry.json,0,json,rw_verify_area.entry_calling_convention,0
+u-indirect-authority-20261005/round-final/12769-entry.json,0,json,rw_verify_area.result,i32
+u-indirect-authority-20261005/round-final/12769-entry.json,0,json,rw_verify_area.source_calling_convention,0
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,rows,3
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,columns.length,4
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,columns[0],function
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,columns[1],first_failure_stage
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,columns[2],first_failure
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,columns[3],detail
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,malformed_rows,0
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,header_recognized,true
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,schema_known,true
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,schema_source,named header
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,counts.first_failure_stage.extract,2
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,counts.first_failure_stage.,1
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,counts.first_failure.unavailable_native_import,2
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,counts.first_failure.,1
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,outcomes.length,3
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,outcomes[0].function,notifier_call_chain
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,outcomes[0].first_failure_stage,extract
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,outcomes[0].first_failure,unavailable_native_import
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,outcomes[1].function,filp_flush
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,outcomes[1].first_failure_stage,extract
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,outcomes[1].first_failure,unavailable_native_import
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,outcomes[2].function,rw_verify_area
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,outcomes[2].first_failure_stage,
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,outcomes[2].first_failure,
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows.length,3
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[0].length,4
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[0][0],notifier_call_chain
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[0][1],extract
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[0][2],unavailable_native_import
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[0][3],unavailable_native_import
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[1].length,4
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[1][0],filp_flush
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[1][1],extract
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[1][2],unavailable_native_import
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[1][3],unavailable_native_import
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[2].length,4
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[2][0],rw_verify_area
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[2][1],
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[2][2],
+u-indirect-authority-20261005/round-final/outcomes.tsv,0,json,small_rows[2][3],
+u-indirect-authority-20261005/round-final/native-declarations.json,0,json,filp_flush,declared
+u-indirect-authority-20261005/round-final/native-declarations.json,0,json,notifier_call_chain,declared
+u-indirect-authority-20261005/round-final/native-declarations.json,0,json,rw_verify_area,declared
+u-indirect-authority-20261005/round-final/summary.json,0,json,cohort,3
+u-indirect-authority-20261005/round-final/summary.json,0,json,built,1
+u-indirect-authority-20261005/round-final/summary.json,0,json,failures.extract,2
+u-indirect-authority-20261005/round-final/summary.json,0,json,accepted,null
+u-indirect-authority-20261005/round-final/summary.json,0,json,loaded,null
+u-indirect-authority-20261005/round-final/summary.json,0,json,running,null
+u-indirect-authority-20261005/round-final/summary.json,0,json,compiled_calls,null
+u-indirect-authority-20261005/round-final/summary.json,0,json,fallbacks,null
+u-indirect-authority-20261005/round-final/build.tsv,0,json,rows,3
+u-indirect-authority-20261005/round-final/build.tsv,0,json,columns.length,6
+u-indirect-authority-20261005/round-final/build.tsv,0,json,columns[0],id
+u-indirect-authority-20261005/round-final/build.tsv,0,json,columns[1],function
+u-indirect-authority-20261005/round-final/build.tsv,0,json,columns[2],stage
+u-indirect-authority-20261005/round-final/build.tsv,0,json,columns[3],reason
+u-indirect-authority-20261005/round-final/build.tsv,0,json,columns[4],entry
+u-indirect-authority-20261005/round-final/build.tsv,0,json,columns[5],object
+u-indirect-authority-20261005/round-final/build.tsv,0,json,malformed_rows,0
+u-indirect-authority-20261005/round-final/build.tsv,0,json,header_recognized,true
+u-indirect-authority-20261005/round-final/build.tsv,0,json,schema_known,true
+u-indirect-authority-20261005/round-final/build.tsv,0,json,schema_source,named header
+u-indirect-authority-20261005/round-final/build.tsv,0,json,counts.stage.extract,2
+u-indirect-authority-20261005/round-final/build.tsv,0,json,counts.stage.built,1
+u-indirect-authority-20261005/round-final/build.tsv,0,json,counts.reason.unavailable_native_import,2
+u-indirect-authority-20261005/round-final/build.tsv,0,json,counts.reason.,1
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes.length,3
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[0].id,3953
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[0].function,notifier_call_chain
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[0].stage,extract
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[0].reason,unavailable_native_import
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[0].entry,
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[1].id,12722
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[1].function,filp_flush
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[1].stage,extract
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[1].reason,unavailable_native_import
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[1].entry,
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[2].id,12769
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[2].function,rw_verify_area
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[2].stage,built
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[2].reason,
+u-indirect-authority-20261005/round-final/build.tsv,0,json,outcomes[2].entry,ebpfos_function_entry
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows.length,3
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[0].length,6
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[0][0],3953
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[0][1],notifier_call_chain
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[0][2],extract
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[0][3],unavailable_native_import
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[0][4],
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[0][5],
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[1].length,6
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[1][0],12722
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[1][1],filp_flush
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[1][2],extract
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[1][3],unavailable_native_import
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[1][4],
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[1][5],
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[2].length,6
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[2][0],12769
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[2][1],rw_verify_area
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[2][2],built
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[2][3],
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[2][4],ebpfos_function_entry
+u-indirect-authority-20261005/round-final/build.tsv,0,json,small_rows[2][5],/workspaces/repository/.build/u-indirect-authority/work-final/objects/12769.o
+u-indirect-authority-20261005/round-final/whole-0.log,264,observation,text,indirect_candidates	__traceiter_x86_fpu_xstate_check_failed	263	533	type
+u-indirect-authority-20261005/round-final/whole-0.log,278,observation,text,indirect_candidates	__do_trace_x86_fpu_xstate_check_failed	277	965	static:__SCK__tp_func_x86_fpu_xstate_check_failed:type
+u-indirect-authority-20261005/round-final/whole-0.log,727,observation,text,indirect_candidates	hw_failure_emergency_action_func	726	271	type
+u-indirect-authority-20261005/round-final/whole-0.log,1564,observation,text,indirect_candidates	__traceiter_bpf_xdp_link_attach_failed	1563	533	type
+u-indirect-authority-20261005/round-final/whole-0.log,2010,observation,text,indirect_candidates	__traceiter_mm_vmscan_kswapd_reclaim_fail	2009	59	type
+u-indirect-authority-20261005/round-final/whole-0.log,2020,observation,text,indirect_candidates	__do_trace_mm_vmscan_kswapd_reclaim_fail	2019	49	static:__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail:type
+u-indirect-authority-20261005/round-final/whole-0.log,2046,observation,text,indirect_candidates	__traceiter_percpu_alloc_percpu_fail	2045	4	type
+u-indirect-authority-20261005/round-final/whole-0.log,2049,observation,text,indirect_candidates	__do_trace_percpu_alloc_percpu_fail	2048	2	static:__SCK__tp_func_percpu_alloc_percpu_fail:type
+u-indirect-authority-20261005/round-final/whole-0.log,2899,observation,text,indirect_candidates	tty_ldisc_failto	2898	2	struct.tty_ldisc_ops:2
+u-indirect-authority-20261005/round-final/whole-0.log,3578,observation,text,indirect_candidates	input_pass_values	3577	121	type
+u-indirect-authority-20261005/round-final/whole-0.log,3579,observation,text,indirect_candidates	input_pass_values	3578	121	type
+u-indirect-authority-20261005/cohort.tsv,0,json,rows,3
+u-indirect-authority-20261005/cohort.tsv,0,json,columns.length,1
+u-indirect-authority-20261005/cohort.tsv,0,json,columns[0],function
+u-indirect-authority-20261005/cohort.tsv,0,json,malformed_rows,0
+u-indirect-authority-20261005/cohort.tsv,0,json,header_recognized,true
+u-indirect-authority-20261005/cohort.tsv,0,json,schema_known,true
+u-indirect-authority-20261005/cohort.tsv,0,json,schema_source,named header
+u-indirect-authority-20261005/cohort.tsv,0,json,outcomes.length,0
+u-indirect-authority-20261005/cohort.tsv,0,json,small_rows.length,3
+u-indirect-authority-20261005/cohort.tsv,0,json,small_rows[0].length,1
+u-indirect-authority-20261005/cohort.tsv,0,json,small_rows[0][0],notifier_call_chain
+u-indirect-authority-20261005/cohort.tsv,0,json,small_rows[1].length,1
+u-indirect-authority-20261005/cohort.tsv,0,json,small_rows[1][0],filp_flush
+u-indirect-authority-20261005/cohort.tsv,0,json,small_rows[2].length,1
+u-indirect-authority-20261005/cohort.tsv,0,json,small_rows[2][0],rw_verify_area
+u-indirect-authority-20261005/test-cut.log,1,observation,text,"closure, native cut, denied/BTF fallback, targeted export dispatch, recursion: pass"
+u-indirect-authority-20261005/round/field-load/programs.tsv,0,json,rows,0
+u-indirect-authority-20261005/round/field-load/programs.tsv,0,json,columns.length,2
+u-indirect-authority-20261005/round/field-load/programs.tsv,0,json,columns[0],id
+u-indirect-authority-20261005/round/field-load/programs.tsv,0,json,columns[1],declarations
+u-indirect-authority-20261005/round/field-load/programs.tsv,0,json,malformed_rows,0
+u-indirect-authority-20261005/round/field-load/programs.tsv,0,json,header_recognized,true
+u-indirect-authority-20261005/round/field-load/programs.tsv,0,json,schema_known,true
+u-indirect-authority-20261005/round/field-load/programs.tsv,0,json,schema_source,named header
+u-indirect-authority-20261005/round/field-load/programs.tsv,0,json,outcomes.length,0
+u-indirect-authority-20261005/round/field-load/programs.tsv,0,json,small_rows.length,0
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,rows,0
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,columns.length,9
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,columns[0],id
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,columns[1],function
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,columns[2],program_type
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,columns[3],component
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,columns[4],type_btf_id
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,columns[5],type_version
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,columns[6],field
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,columns[7],offset
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,columns[8],size
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,malformed_rows,0
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,header_recognized,true
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,schema_known,true
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,schema_source,named header
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,outcomes.length,0
+u-indirect-authority-20261005/round/field-declarations.tsv,0,json,small_rows.length,0
+u-indirect-authority-20261005/round/whole-0.log,264,observation,text,indirect_candidates	__traceiter_x86_fpu_xstate_check_failed	263	533	type
+u-indirect-authority-20261005/round/whole-0.log,278,observation,text,indirect_candidates	__do_trace_x86_fpu_xstate_check_failed	277	965	static:__SCK__tp_func_x86_fpu_xstate_check_failed:type
+u-indirect-authority-20261005/round/whole-0.log,727,observation,text,indirect_candidates	hw_failure_emergency_action_func	726	271	type
+u-indirect-authority-20261005/round/whole-0.log,1564,observation,text,indirect_candidates	__traceiter_bpf_xdp_link_attach_failed	1563	533	type
+u-indirect-authority-20261005/round/whole-0.log,2010,observation,text,indirect_candidates	__traceiter_mm_vmscan_kswapd_reclaim_fail	2009	59	type
+u-indirect-authority-20261005/round/whole-0.log,2020,observation,text,indirect_candidates	__do_trace_mm_vmscan_kswapd_reclaim_fail	2019	49	static:__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail:type
+u-indirect-authority-20261005/round/whole-0.log,2046,observation,text,indirect_candidates	__traceiter_percpu_alloc_percpu_fail	2045	4	type
+u-indirect-authority-20261005/round/whole-0.log,2049,observation,text,indirect_candidates	__do_trace_percpu_alloc_percpu_fail	2048	2	static:__SCK__tp_func_percpu_alloc_percpu_fail:type
+u-indirect-authority-20261005/round/whole-0.log,2899,observation,text,indirect_candidates	tty_ldisc_failto	2898	2	struct.tty_ldisc_ops:2
+u-indirect-authority-20261005/round/whole-0.log,3578,observation,text,indirect_candidates	input_pass_values	3577	121	type
+u-indirect-authority-20261005/round/whole-0.log,3579,observation,text,indirect_candidates	input_pass_values	3578	121	type

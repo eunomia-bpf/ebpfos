@@ -1,0 +1,2 @@
+member,line_in_preview,record,key,value
+u-hook-authority-20261005/reject.log,6,observation,text,ValueError: slot entry requires RAW_TRACEPOINT import authority

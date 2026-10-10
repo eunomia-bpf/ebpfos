@@ -1,0 +1,1296 @@
+member,line_in_preview,record,key,value
+u-provider-cpp-20261005/affected-build/18340-entry.json,0,json,crng_fast_key_erasure.error,native_btf_function_count_0
+u-provider-cpp-20261005/affected-build/12342-entry.json,0,json,find_mergeable_anon_vma.arguments.length,1
+u-provider-cpp-20261005/affected-build/12342-entry.json,0,json,find_mergeable_anon_vma.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/12342-entry.json,0,json,find_mergeable_anon_vma.btf_func,35062
+u-provider-cpp-20261005/affected-build/12342-entry.json,0,json,find_mergeable_anon_vma.btf_proto,18366
+u-provider-cpp-20261005/affected-build/12342-entry.json,0,json,find_mergeable_anon_vma.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/12342-entry.json,0,json,find_mergeable_anon_vma.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/12342-entry.json,0,json,find_mergeable_anon_vma.result,ptr
+u-provider-cpp-20261005/affected-build/12342-entry.json,0,json,find_mergeable_anon_vma.source_calling_convention,0
+u-provider-cpp-20261005/affected-build/14152-entry.json,0,json,prepend_name.arguments.length,2
+u-provider-cpp-20261005/affected-build/14152-entry.json,0,json,prepend_name.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/14152-entry.json,0,json,prepend_name.arguments[1],ptr
+u-provider-cpp-20261005/affected-build/14152-entry.json,0,json,prepend_name.btf_func,41952
+u-provider-cpp-20261005/affected-build/14152-entry.json,0,json,prepend_name.btf_proto,20834
+u-provider-cpp-20261005/affected-build/14152-entry.json,0,json,prepend_name.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/14152-entry.json,0,json,prepend_name.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/14152-entry.json,0,json,prepend_name.result,i1
+u-provider-cpp-20261005/affected-build/14152-entry.json,0,json,prepend_name.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/12312-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: can_vma_merge_left: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/12312-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/12312/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/12312/entry-0.bc"
+u-provider-cpp-20261005/affected-build/12312-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/12312-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/10983-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: copy_from_kernel_nofault: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/10983-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/10983/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/10983/entry-0.bc"
+u-provider-cpp-20261005/affected-build/10983-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/10983-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/10983-entry.json,0,json,copy_from_kernel_nofault.arguments.length,3
+u-provider-cpp-20261005/affected-build/10983-entry.json,0,json,copy_from_kernel_nofault.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/10983-entry.json,0,json,copy_from_kernel_nofault.arguments[1],ptr
+u-provider-cpp-20261005/affected-build/10983-entry.json,0,json,copy_from_kernel_nofault.arguments[2],i64
+u-provider-cpp-20261005/affected-build/10983-entry.json,0,json,copy_from_kernel_nofault.btf_func,32276
+u-provider-cpp-20261005/affected-build/10983-entry.json,0,json,copy_from_kernel_nofault.btf_proto,17224
+u-provider-cpp-20261005/affected-build/10983-entry.json,0,json,copy_from_kernel_nofault.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/10983-entry.json,0,json,copy_from_kernel_nofault.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/10983-entry.json,0,json,copy_from_kernel_nofault.result,i64
+u-provider-cpp-20261005/affected-build/10983-entry.json,0,json,copy_from_kernel_nofault.source_calling_convention,0
+u-provider-cpp-20261005/affected-build/11640-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: pcpu_block_update_hint_alloc: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/11640-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/11640/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/11640/entry-0.bc"
+u-provider-cpp-20261005/affected-build/11640-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/11640-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/13380-entry.json,0,json,current_time.arguments.length,1
+u-provider-cpp-20261005/affected-build/13380-entry.json,0,json,current_time.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/13380-entry.json,0,json,current_time.btf_func,32903
+u-provider-cpp-20261005/affected-build/13380-entry.json,0,json,current_time.btf_proto,17449
+u-provider-cpp-20261005/affected-build/13380-entry.json,0,json,current_time.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/13380-entry.json,0,json,current_time.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/13380-entry.json,0,json,current_time.result,"{ i64, i64 }"
+u-provider-cpp-20261005/affected-build/13380-entry.json,0,json,current_time.source_calling_convention,0
+u-provider-cpp-20261005/affected-build/12312-entry.json,0,json,can_vma_merge_left.arguments.length,1
+u-provider-cpp-20261005/affected-build/12312-entry.json,0,json,can_vma_merge_left.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/12312-entry.json,0,json,can_vma_merge_left.btf_func,31638
+u-provider-cpp-20261005/affected-build/12312-entry.json,0,json,can_vma_merge_left.btf_proto,16930
+u-provider-cpp-20261005/affected-build/12312-entry.json,0,json,can_vma_merge_left.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/12312-entry.json,0,json,can_vma_merge_left.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/12312-entry.json,0,json,can_vma_merge_left.result,i1
+u-provider-cpp-20261005/affected-build/12312-entry.json,0,json,can_vma_merge_left.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/6343-entry.json,0,json,__remove_hrtimer.arguments.length,4
+u-provider-cpp-20261005/affected-build/6343-entry.json,0,json,__remove_hrtimer.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/6343-entry.json,0,json,__remove_hrtimer.arguments[1],ptr
+u-provider-cpp-20261005/affected-build/6343-entry.json,0,json,__remove_hrtimer.arguments[2],i1
+u-provider-cpp-20261005/affected-build/6343-entry.json,0,json,__remove_hrtimer.arguments[3],i1
+u-provider-cpp-20261005/affected-build/6343-entry.json,0,json,__remove_hrtimer.btf_func,25423
+u-provider-cpp-20261005/affected-build/6343-entry.json,0,json,__remove_hrtimer.btf_proto,14253
+u-provider-cpp-20261005/affected-build/6343-entry.json,0,json,__remove_hrtimer.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/6343-entry.json,0,json,__remove_hrtimer.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/6343-entry.json,0,json,__remove_hrtimer.result,void
+u-provider-cpp-20261005/affected-build/6343-entry.json,0,json,__remove_hrtimer.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/6345-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: hrtimer_update_next_event: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/6345-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/6345/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/6345/entry-0.bc"
+u-provider-cpp-20261005/affected-build/6345-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/6345-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/1364-entry.json,0,json,fpu_flush_thread.arguments.length,0
+u-provider-cpp-20261005/affected-build/1364-entry.json,0,json,fpu_flush_thread.btf_func,35362
+u-provider-cpp-20261005/affected-build/1364-entry.json,0,json,fpu_flush_thread.btf_proto,822
+u-provider-cpp-20261005/affected-build/1364-entry.json,0,json,fpu_flush_thread.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/1364-entry.json,0,json,fpu_flush_thread.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/1364-entry.json,0,json,fpu_flush_thread.result,void
+u-provider-cpp-20261005/affected-build/1364-entry.json,0,json,fpu_flush_thread.source_calling_convention,0
+u-provider-cpp-20261005/affected-build/13380-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: current_time: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/13380-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/13380/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/13380/entry-0.bc"
+u-provider-cpp-20261005/affected-build/13380-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/13380-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/14153-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: prepend: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/14153-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/14153/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/14153/entry-0.bc"
+u-provider-cpp-20261005/affected-build/14153-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/14153-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/12393-entry.json,0,json,prep_new_page.arguments.length,4
+u-provider-cpp-20261005/affected-build/12393-entry.json,0,json,prep_new_page.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/12393-entry.json,0,json,prep_new_page.arguments[1],i32
+u-provider-cpp-20261005/affected-build/12393-entry.json,0,json,prep_new_page.arguments[2],i32
+u-provider-cpp-20261005/affected-build/12393-entry.json,0,json,prep_new_page.arguments[3],i32
+u-provider-cpp-20261005/affected-build/12393-entry.json,0,json,prep_new_page.btf_func,41933
+u-provider-cpp-20261005/affected-build/12393-entry.json,0,json,prep_new_page.btf_proto,20822
+u-provider-cpp-20261005/affected-build/12393-entry.json,0,json,prep_new_page.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/12393-entry.json,0,json,prep_new_page.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/12393-entry.json,0,json,prep_new_page.result,void
+u-provider-cpp-20261005/affected-build/12393-entry.json,0,json,prep_new_page.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/13289-entry.json,0,json,__d_instantiate.arguments.length,2
+u-provider-cpp-20261005/affected-build/13289-entry.json,0,json,__d_instantiate.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/13289-entry.json,0,json,__d_instantiate.arguments[1],ptr
+u-provider-cpp-20261005/affected-build/13289-entry.json,0,json,__d_instantiate.btf_func,23971
+u-provider-cpp-20261005/affected-build/13289-entry.json,0,json,__d_instantiate.btf_proto,13613
+u-provider-cpp-20261005/affected-build/13289-entry.json,0,json,__d_instantiate.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/13289-entry.json,0,json,__d_instantiate.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/13289-entry.json,0,json,__d_instantiate.result,void
+u-provider-cpp-20261005/affected-build/13289-entry.json,0,json,__d_instantiate.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/4516-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: place_entity: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/4516-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/4516/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/4516/entry-0.bc"
+u-provider-cpp-20261005/affected-build/4516-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/4516-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/5887-entry.json,0,json,rcu_watching_snap_save.arguments.length,1
+u-provider-cpp-20261005/affected-build/5887-entry.json,0,json,rcu_watching_snap_save.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/5887-entry.json,0,json,rcu_watching_snap_save.btf_func,43169
+u-provider-cpp-20261005/affected-build/5887-entry.json,0,json,rcu_watching_snap_save.btf_proto,21220
+u-provider-cpp-20261005/affected-build/5887-entry.json,0,json,rcu_watching_snap_save.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/5887-entry.json,0,json,rcu_watching_snap_save.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/5887-entry.json,0,json,rcu_watching_snap_save.result,i32
+u-provider-cpp-20261005/affected-build/5887-entry.json,0,json,rcu_watching_snap_save.source_calling_convention,0
+u-provider-cpp-20261005/affected-build/6343-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __remove_hrtimer: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/6343-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/6343/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/6343/entry-0.bc"
+u-provider-cpp-20261005/affected-build/6343-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/6343-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/15385-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: chacha_block_generic: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/15385-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/15385/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/15385/entry-0.bc"
+u-provider-cpp-20261005/affected-build/15385-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/15385-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/12393-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: prep_new_page: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/12393-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/12393/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/12393/entry-0.bc"
+u-provider-cpp-20261005/affected-build/12393-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/12393-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/6345-entry.json,0,json,hrtimer_update_next_event.arguments.length,1
+u-provider-cpp-20261005/affected-build/6345-entry.json,0,json,hrtimer_update_next_event.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/6345-entry.json,0,json,hrtimer_update_next_event.btf_func,36545
+u-provider-cpp-20261005/affected-build/6345-entry.json,0,json,hrtimer_update_next_event.btf_proto,19041
+u-provider-cpp-20261005/affected-build/6345-entry.json,0,json,hrtimer_update_next_event.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/6345-entry.json,0,json,hrtimer_update_next_event.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/6345-entry.json,0,json,hrtimer_update_next_event.result,i64
+u-provider-cpp-20261005/affected-build/6345-entry.json,0,json,hrtimer_update_next_event.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/12313-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: can_vma_merge_right: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/12313-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/12313/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/12313/entry-0.bc"
+u-provider-cpp-20261005/affected-build/12313-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/12313-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,rows,24
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,columns.length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,columns[0],function
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,columns[1],first_failure_stage
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,columns[2],first_failure
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,columns[3],detail
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,malformed_rows,0
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,header_recognized,true
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,schema_known,true
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,schema_source,named header
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure_stage.lower,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure_stage.entry,23
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,"counts.first_failure.LLVM ERROR: Broken module found, compilation aborted!",1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: update_deadline: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: place_entity: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: rcu_watching_snap_save: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __remove_hrtimer: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: hrtimer_update_next_event: slot_result_not_u32_or_void,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: copy_from_kernel_nofault: slot_result_not_u32_or_void,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pcpu_alloc_area: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pcpu_free_area: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pcpu_chunk_refresh_hint: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pcpu_block_update_hint_alloc: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.native_btf_function_count_0,2
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: vma_set_page_prot: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: can_vma_merge_left: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: can_vma_merge_right: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: find_mergeable_anon_vma: slot_result_not_u32_or_void,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: prep_new_page: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __d_instantiate: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: current_time: slot_result_not_u32_or_void,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __vfs_getxattr: slot_result_not_u32_or_void,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: prepend_name: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: prepend: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: chacha_block_generic: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes.length,24
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[0].function,fpu_flush_thread
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[0].first_failure_stage,lower
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[0].first_failure,"LLVM ERROR: Broken module found, compilation aborted!"
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[1].function,update_deadline
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[1].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[1].first_failure,LLVM ERROR: scalar slot lowering: update_deadline: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[2].function,place_entity
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[2].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[2].first_failure,LLVM ERROR: scalar slot lowering: place_entity: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[3].function,rcu_watching_snap_save
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[3].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[3].first_failure,LLVM ERROR: scalar slot lowering: rcu_watching_snap_save: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[4].function,__remove_hrtimer
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[4].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[4].first_failure,LLVM ERROR: scalar slot lowering: __remove_hrtimer: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[5].function,hrtimer_update_next_event
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[5].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[5].first_failure,LLVM ERROR: scalar slot lowering: hrtimer_update_next_event: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[6].function,copy_from_kernel_nofault
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[6].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[6].first_failure,LLVM ERROR: scalar slot lowering: copy_from_kernel_nofault: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[7].function,pcpu_alloc_area
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[7].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[7].first_failure,LLVM ERROR: scalar slot lowering: pcpu_alloc_area: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[8].function,pcpu_free_area
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[8].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[8].first_failure,LLVM ERROR: scalar slot lowering: pcpu_free_area: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[9].function,pcpu_chunk_refresh_hint
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[9].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[9].first_failure,LLVM ERROR: scalar slot lowering: pcpu_chunk_refresh_hint: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[10].function,pcpu_block_update_hint_alloc
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[10].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[10].first_failure,LLVM ERROR: scalar slot lowering: pcpu_block_update_hint_alloc: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[11].function,pcpu_block_refresh_hint
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[11].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[11].first_failure,native_btf_function_count_0
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[12].function,vma_set_page_prot
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[12].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[12].first_failure,LLVM ERROR: scalar slot lowering: vma_set_page_prot: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[13].function,can_vma_merge_left
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[13].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[13].first_failure,LLVM ERROR: scalar slot lowering: can_vma_merge_left: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[14].function,can_vma_merge_right
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[14].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[14].first_failure,LLVM ERROR: scalar slot lowering: can_vma_merge_right: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[15].function,find_mergeable_anon_vma
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[15].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[15].first_failure,LLVM ERROR: scalar slot lowering: find_mergeable_anon_vma: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[16].function,prep_new_page
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[16].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[16].first_failure,LLVM ERROR: scalar slot lowering: prep_new_page: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[17].function,__d_instantiate
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[17].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[17].first_failure,LLVM ERROR: scalar slot lowering: __d_instantiate: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[18].function,current_time
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[18].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[18].first_failure,LLVM ERROR: scalar slot lowering: current_time: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[19].function,__vfs_getxattr
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[19].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[19].first_failure,LLVM ERROR: scalar slot lowering: __vfs_getxattr: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[20].function,prepend_name
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[20].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[20].first_failure,LLVM ERROR: scalar slot lowering: prepend_name: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[21].function,prepend
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[21].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[21].first_failure,LLVM ERROR: scalar slot lowering: prepend: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[22].function,chacha_block_generic
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[22].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[22].first_failure,LLVM ERROR: scalar slot lowering: chacha_block_generic: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[23].function,crng_fast_key_erasure
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[23].first_failure_stage,entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,outcomes[23].first_failure,native_btf_function_count_0
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows.length,24
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[0].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[0][0],fpu_flush_thread
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[0][1],lower
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[0][2],"LLVM ERROR: Broken module found, compilation aborted!"
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[0][3],"LLVM ERROR: Broken module found, compilation aborted!"
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[1].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[1][0],update_deadline
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[1][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[1][2],LLVM ERROR: scalar slot lowering: update_deadline: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[1][3],LLVM ERROR: scalar slot lowering: update_deadline: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[2].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[2][0],place_entity
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[2][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[2][2],LLVM ERROR: scalar slot lowering: place_entity: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[2][3],LLVM ERROR: scalar slot lowering: place_entity: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[3].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[3][0],rcu_watching_snap_save
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[3][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[3][2],LLVM ERROR: scalar slot lowering: rcu_watching_snap_save: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[3][3],LLVM ERROR: scalar slot lowering: rcu_watching_snap_save: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[4].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[4][0],__remove_hrtimer
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[4][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[4][2],LLVM ERROR: scalar slot lowering: __remove_hrtimer: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[4][3],LLVM ERROR: scalar slot lowering: __remove_hrtimer: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[5].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[5][0],hrtimer_update_next_event
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[5][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[5][2],LLVM ERROR: scalar slot lowering: hrtimer_update_next_event: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[5][3],LLVM ERROR: scalar slot lowering: hrtimer_update_next_event: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[6].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[6][0],copy_from_kernel_nofault
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[6][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[6][2],LLVM ERROR: scalar slot lowering: copy_from_kernel_nofault: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[6][3],LLVM ERROR: scalar slot lowering: copy_from_kernel_nofault: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[7].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[7][0],pcpu_alloc_area
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[7][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[7][2],LLVM ERROR: scalar slot lowering: pcpu_alloc_area: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[7][3],LLVM ERROR: scalar slot lowering: pcpu_alloc_area: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[8].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[8][0],pcpu_free_area
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[8][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[8][2],LLVM ERROR: scalar slot lowering: pcpu_free_area: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[8][3],LLVM ERROR: scalar slot lowering: pcpu_free_area: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[9].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[9][0],pcpu_chunk_refresh_hint
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[9][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[9][2],LLVM ERROR: scalar slot lowering: pcpu_chunk_refresh_hint: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[9][3],LLVM ERROR: scalar slot lowering: pcpu_chunk_refresh_hint: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[10].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[10][0],pcpu_block_update_hint_alloc
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[10][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[10][2],LLVM ERROR: scalar slot lowering: pcpu_block_update_hint_alloc: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[10][3],LLVM ERROR: scalar slot lowering: pcpu_block_update_hint_alloc: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[11].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[11][0],pcpu_block_refresh_hint
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[11][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[11][2],native_btf_function_count_0
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[11][3],native_btf_function_count_0
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[12].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[12][0],vma_set_page_prot
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[12][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[12][2],LLVM ERROR: scalar slot lowering: vma_set_page_prot: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[12][3],LLVM ERROR: scalar slot lowering: vma_set_page_prot: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[13].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[13][0],can_vma_merge_left
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[13][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[13][2],LLVM ERROR: scalar slot lowering: can_vma_merge_left: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[13][3],LLVM ERROR: scalar slot lowering: can_vma_merge_left: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[14].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[14][0],can_vma_merge_right
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[14][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[14][2],LLVM ERROR: scalar slot lowering: can_vma_merge_right: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[14][3],LLVM ERROR: scalar slot lowering: can_vma_merge_right: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[15].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[15][0],find_mergeable_anon_vma
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[15][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[15][2],LLVM ERROR: scalar slot lowering: find_mergeable_anon_vma: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[15][3],LLVM ERROR: scalar slot lowering: find_mergeable_anon_vma: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[16].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[16][0],prep_new_page
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[16][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[16][2],LLVM ERROR: scalar slot lowering: prep_new_page: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[16][3],LLVM ERROR: scalar slot lowering: prep_new_page: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[17].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[17][0],__d_instantiate
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[17][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[17][2],LLVM ERROR: scalar slot lowering: __d_instantiate: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[17][3],LLVM ERROR: scalar slot lowering: __d_instantiate: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[18].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[18][0],current_time
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[18][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[18][2],LLVM ERROR: scalar slot lowering: current_time: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[18][3],LLVM ERROR: scalar slot lowering: current_time: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[19].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[19][0],__vfs_getxattr
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[19][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[19][2],LLVM ERROR: scalar slot lowering: __vfs_getxattr: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[19][3],LLVM ERROR: scalar slot lowering: __vfs_getxattr: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[20].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[20][0],prepend_name
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[20][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[20][2],LLVM ERROR: scalar slot lowering: prepend_name: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[20][3],LLVM ERROR: scalar slot lowering: prepend_name: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[21].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[21][0],prepend
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[21][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[21][2],LLVM ERROR: scalar slot lowering: prepend: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[21][3],LLVM ERROR: scalar slot lowering: prepend: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[22].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[22][0],chacha_block_generic
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[22][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[22][2],LLVM ERROR: scalar slot lowering: chacha_block_generic: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[22][3],LLVM ERROR: scalar slot lowering: chacha_block_generic: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[23].length,4
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[23][0],crng_fast_key_erasure
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[23][1],entry
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[23][2],native_btf_function_count_0
+u-provider-cpp-20261005/affected-build/outcomes.tsv,0,json,small_rows[23][3],native_btf_function_count_0
+u-provider-cpp-20261005/affected-build/4483-entry.json,0,json,update_deadline.arguments.length,2
+u-provider-cpp-20261005/affected-build/4483-entry.json,0,json,update_deadline.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/4483-entry.json,0,json,update_deadline.arguments[1],ptr
+u-provider-cpp-20261005/affected-build/4483-entry.json,0,json,update_deadline.btf_func,48243
+u-provider-cpp-20261005/affected-build/4483-entry.json,0,json,update_deadline.btf_proto,22720
+u-provider-cpp-20261005/affected-build/4483-entry.json,0,json,update_deadline.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/4483-entry.json,0,json,update_deadline.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/4483-entry.json,0,json,update_deadline.result,i1
+u-provider-cpp-20261005/affected-build/4483-entry.json,0,json,update_deadline.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/14153-entry.json,0,json,prepend.arguments.length,3
+u-provider-cpp-20261005/affected-build/14153-entry.json,0,json,prepend.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/14153-entry.json,0,json,prepend.arguments[1],ptr
+u-provider-cpp-20261005/affected-build/14153-entry.json,0,json,prepend.arguments[2],i32
+u-provider-cpp-20261005/affected-build/14153-entry.json,0,json,prepend.btf_func,41950
+u-provider-cpp-20261005/affected-build/14153-entry.json,0,json,prepend.btf_proto,20833
+u-provider-cpp-20261005/affected-build/14153-entry.json,0,json,prepend.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/14153-entry.json,0,json,prepend.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/14153-entry.json,0,json,prepend.result,i1
+u-provider-cpp-20261005/affected-build/14153-entry.json,0,json,prepend.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/11623-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: pcpu_free_area: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/11623-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/11623/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/11623/entry-0.bc"
+u-provider-cpp-20261005/affected-build/11623-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/11623-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/4516-entry.json,0,json,place_entity.arguments.length,3
+u-provider-cpp-20261005/affected-build/4516-entry.json,0,json,place_entity.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/4516-entry.json,0,json,place_entity.arguments[1],ptr
+u-provider-cpp-20261005/affected-build/4516-entry.json,0,json,place_entity.arguments[2],i32
+u-provider-cpp-20261005/affected-build/4516-entry.json,0,json,place_entity.btf_func,41544
+u-provider-cpp-20261005/affected-build/4516-entry.json,0,json,place_entity.btf_proto,20675
+u-provider-cpp-20261005/affected-build/4516-entry.json,0,json,place_entity.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/4516-entry.json,0,json,place_entity.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/4516-entry.json,0,json,place_entity.result,void
+u-provider-cpp-20261005/affected-build/4516-entry.json,0,json,place_entity.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/5887-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: rcu_watching_snap_save: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/5887-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/5887/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/5887/entry-0.bc"
+u-provider-cpp-20261005/affected-build/5887-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/5887-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/11640-entry.json,0,json,pcpu_block_update_hint_alloc.arguments.length,3
+u-provider-cpp-20261005/affected-build/11640-entry.json,0,json,pcpu_block_update_hint_alloc.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/11640-entry.json,0,json,pcpu_block_update_hint_alloc.arguments[1],i32
+u-provider-cpp-20261005/affected-build/11640-entry.json,0,json,pcpu_block_update_hint_alloc.arguments[2],i32
+u-provider-cpp-20261005/affected-build/11640-entry.json,0,json,pcpu_block_update_hint_alloc.btf_func,40522
+u-provider-cpp-20261005/affected-build/11640-entry.json,0,json,pcpu_block_update_hint_alloc.btf_proto,20453
+u-provider-cpp-20261005/affected-build/11640-entry.json,0,json,pcpu_block_update_hint_alloc.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/11640-entry.json,0,json,pcpu_block_update_hint_alloc.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/11640-entry.json,0,json,pcpu_block_update_hint_alloc.result,void
+u-provider-cpp-20261005/affected-build/11640-entry.json,0,json,pcpu_block_update_hint_alloc.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,input,/workspaces/canonical/20261004-f696333e3/linked-ir.bc
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,btf,/workspaces/canonical/20261004-f696333e3/vmlinux
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,cohort,/workspaces/repository/.build/u-provider-cpp/affected.tsv
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,jobs,2
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,entry_plugin,/workspaces/repository/.build/m2-unified/compiler/route_entry.so
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,native_abi_plugin,/workspaces/repository/.build/m2-unified/compiler/route_native_abi.so
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,splitter,/workspaces/repository/.build/u-provider-cpp/split
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,native_addresses,/workspaces/canonical/20261004-f696333e3/native-addresses.tsv
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,native_btf_functions,/workspaces/repository/.build/r-f696-route/unified/native-btf-functions.txt
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,kop_ids,/workspaces/canonical/20261004-f696333e3/koperation-ids-complete.tsv
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,env.P_X86_TABLE,/workspaces/canonical/20261004-f696333e3/p-source-table.tsv
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,env.U_SECTION_FEATURES,/workspaces/canonical/20261004-f696333e3/feature-bits.tsv
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,env.EBPFOS_NATIVE_ADDRESSES,/workspaces/canonical/20261004-f696333e3/native-addresses.tsv
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,lowering.sections,/workspaces/repository/.build/m2-unified/compiler/sections.so
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,lowering.machine,/workspaces/repository/.build/m2-unified/compiler/machine.so
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,lowering.lifter,/workspaces/repository/.build/m2-unified/compiler/lifter.so
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,whole_steps.length,1
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,whole_steps[0].plugins.length,1
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,whole_steps[0].plugins[0],/workspaces/repository/.build/u-void-authority/indirect.so
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,whole_steps[0].passes,"ebpfos-indirect-candidates,verify"
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps.length,3
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[0].stage,lower
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[0].plugins.length,1
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[0].plugins[0],/workspaces/repository/.build/m2-unified/compiler/loops.so
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[0].passes,"p-loop-iterators,p-loop-steps,verify"
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[1].stage,link
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[1].plugins.length,1
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[1].plugins[0],/workspaces/repository/.build/u-void-authority/indirect.so
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[1].passes,"ebpfos-indirect-dispatch,verify"
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[1].args.length,1
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[1].args[0],-mtriple=bpf
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[2].stage,lower
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[2].plugins.length,1
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[2].plugins[0],/workspaces/repository/.build/m2-unified/compiler/abi.so
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[2].passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,ebpfos-lower-const-tables,internalize,globaldce,verify"
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[2].args.length,1
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,steps[2].args[0],"-internalize-public-api-list=ebpfos_function_entry,i_native_calls"
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,program_type,RAW_TRACEPOINT
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,entry_steps.length,1
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,entry_steps[0].plugins.length,1
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,entry_steps[0].plugins[0],/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,entry_steps[0].passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,entry_validation.plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,entry_validation.passes,"ebpfos-route-validate-slot,verify"
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,cut_authority,/workspaces/repository/.build/u-provider-cpp/cut-authority
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,provider_coverage,/workspaces/repository/results/u-audit-20261005/reload-input/coverage.tsv
+u-provider-cpp-20261005/affected-build/compiler-config.json,0,json,native_abi,/workspaces/repository/.build/u-provider-cpp/full-work/native-abi.bc
+u-provider-cpp-20261005/affected-build/12342-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: find_mergeable_anon_vma: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/12342-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/12342/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/12342/entry-0.bc"
+u-provider-cpp-20261005/affected-build/12342-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/12342-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/11641-entry.json,0,json,pcpu_block_refresh_hint.error,native_btf_function_count_0
+u-provider-cpp-20261005/affected-build/4483-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: update_deadline: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/4483-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/4483/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/4483/entry-0.bc"
+u-provider-cpp-20261005/affected-build/4483-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/4483-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/13289-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __d_instantiate: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/13289-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/13289/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/13289/entry-0.bc"
+u-provider-cpp-20261005/affected-build/13289-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/13289-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/11618-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: pcpu_alloc_area: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/11618-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/11618/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/11618/entry-0.bc"
+u-provider-cpp-20261005/affected-build/11618-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/11618-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/11627-entry.json,0,json,pcpu_chunk_refresh_hint.arguments.length,2
+u-provider-cpp-20261005/affected-build/11627-entry.json,0,json,pcpu_chunk_refresh_hint.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/11627-entry.json,0,json,pcpu_chunk_refresh_hint.arguments[1],i1
+u-provider-cpp-20261005/affected-build/11627-entry.json,0,json,pcpu_chunk_refresh_hint.btf_func,40527
+u-provider-cpp-20261005/affected-build/11627-entry.json,0,json,pcpu_chunk_refresh_hint.btf_proto,20456
+u-provider-cpp-20261005/affected-build/11627-entry.json,0,json,pcpu_chunk_refresh_hint.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/11627-entry.json,0,json,pcpu_chunk_refresh_hint.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/11627-entry.json,0,json,pcpu_chunk_refresh_hint.result,void
+u-provider-cpp-20261005/affected-build/11627-entry.json,0,json,pcpu_chunk_refresh_hint.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,__d_instantiate,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,__remove_hrtimer,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,__vfs_getxattr,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,can_vma_merge_left,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,can_vma_merge_right,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,chacha_block_generic,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,copy_from_kernel_nofault,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,crng_fast_key_erasure,native_btf_function_unavailable
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,current_time,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,find_mergeable_anon_vma,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,fpu_flush_thread,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,hrtimer_update_next_event,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,pcpu_alloc_area,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,pcpu_block_refresh_hint,native_btf_function_unavailable
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,pcpu_block_update_hint_alloc,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,pcpu_chunk_refresh_hint,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,pcpu_free_area,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,place_entity,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,prep_new_page,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,prepend,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,prepend_name,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,rcu_watching_snap_save,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,update_deadline,declared
+u-provider-cpp-20261005/affected-build/native-declarations.json,0,json,vma_set_page_prot,declared
+u-provider-cpp-20261005/affected-build/1364-1.log,3,observation,text,"LLVM ERROR: Broken module found, compilation aborted!"
+u-provider-cpp-20261005/affected-build/1364-1.log,6,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/machine.so -passes=u-machine-imports,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/1364/0.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/1364/1.bc"
+u-provider-cpp-20261005/affected-build/1364-1.log,6,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/machine.so
+u-provider-cpp-20261005/affected-build/1364-1.log,6,field,passes,"u-machine-imports,verify"
+u-provider-cpp-20261005/affected-build/12313-entry.json,0,json,can_vma_merge_right.arguments.length,2
+u-provider-cpp-20261005/affected-build/12313-entry.json,0,json,can_vma_merge_right.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/12313-entry.json,0,json,can_vma_merge_right.arguments[1],i1
+u-provider-cpp-20261005/affected-build/12313-entry.json,0,json,can_vma_merge_right.btf_func,31639
+u-provider-cpp-20261005/affected-build/12313-entry.json,0,json,can_vma_merge_right.btf_proto,16931
+u-provider-cpp-20261005/affected-build/12313-entry.json,0,json,can_vma_merge_right.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/12313-entry.json,0,json,can_vma_merge_right.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/12313-entry.json,0,json,can_vma_merge_right.result,i1
+u-provider-cpp-20261005/affected-build/12313-entry.json,0,json,can_vma_merge_right.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/summary.json,0,json,cohort,24
+u-provider-cpp-20261005/affected-build/summary.json,0,json,built,0
+u-provider-cpp-20261005/affected-build/summary.json,0,json,failures.lower,1
+u-provider-cpp-20261005/affected-build/summary.json,0,json,failures.entry,23
+u-provider-cpp-20261005/affected-build/summary.json,0,json,accepted,null
+u-provider-cpp-20261005/affected-build/summary.json,0,json,loaded,null
+u-provider-cpp-20261005/affected-build/summary.json,0,json,running,null
+u-provider-cpp-20261005/affected-build/summary.json,0,json,compiled_calls,null
+u-provider-cpp-20261005/affected-build/summary.json,0,json,fallbacks,null
+u-provider-cpp-20261005/affected-build/11623-entry.json,0,json,pcpu_free_area.arguments.length,2
+u-provider-cpp-20261005/affected-build/11623-entry.json,0,json,pcpu_free_area.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/11623-entry.json,0,json,pcpu_free_area.arguments[1],i32
+u-provider-cpp-20261005/affected-build/11623-entry.json,0,json,pcpu_free_area.btf_func,40541
+u-provider-cpp-20261005/affected-build/11623-entry.json,0,json,pcpu_free_area.btf_proto,20465
+u-provider-cpp-20261005/affected-build/11623-entry.json,0,json,pcpu_free_area.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/11623-entry.json,0,json,pcpu_free_area.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/11623-entry.json,0,json,pcpu_free_area.result,i32
+u-provider-cpp-20261005/affected-build/11623-entry.json,0,json,pcpu_free_area.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/13763-entry.json,0,json,__vfs_getxattr.arguments.length,5
+u-provider-cpp-20261005/affected-build/13763-entry.json,0,json,__vfs_getxattr.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/13763-entry.json,0,json,__vfs_getxattr.arguments[1],ptr
+u-provider-cpp-20261005/affected-build/13763-entry.json,0,json,__vfs_getxattr.arguments[2],ptr
+u-provider-cpp-20261005/affected-build/13763-entry.json,0,json,__vfs_getxattr.arguments[3],ptr
+u-provider-cpp-20261005/affected-build/13763-entry.json,0,json,__vfs_getxattr.arguments[4],i64
+u-provider-cpp-20261005/affected-build/13763-entry.json,0,json,__vfs_getxattr.btf_func,25981
+u-provider-cpp-20261005/affected-build/13763-entry.json,0,json,__vfs_getxattr.btf_proto,14644
+u-provider-cpp-20261005/affected-build/13763-entry.json,0,json,__vfs_getxattr.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/13763-entry.json,0,json,__vfs_getxattr.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/13763-entry.json,0,json,__vfs_getxattr.result,i64
+u-provider-cpp-20261005/affected-build/13763-entry.json,0,json,__vfs_getxattr.source_calling_convention,0
+u-provider-cpp-20261005/affected-build/15385-entry.json,0,json,chacha_block_generic.arguments.length,3
+u-provider-cpp-20261005/affected-build/15385-entry.json,0,json,chacha_block_generic.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/15385-entry.json,0,json,chacha_block_generic.arguments[1],ptr
+u-provider-cpp-20261005/affected-build/15385-entry.json,0,json,chacha_block_generic.arguments[2],i32
+u-provider-cpp-20261005/affected-build/15385-entry.json,0,json,chacha_block_generic.btf_func,31713
+u-provider-cpp-20261005/affected-build/15385-entry.json,0,json,chacha_block_generic.btf_proto,16973
+u-provider-cpp-20261005/affected-build/15385-entry.json,0,json,chacha_block_generic.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/15385-entry.json,0,json,chacha_block_generic.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/15385-entry.json,0,json,chacha_block_generic.result,void
+u-provider-cpp-20261005/affected-build/15385-entry.json,0,json,chacha_block_generic.source_calling_convention,0
+u-provider-cpp-20261005/affected-build/11618-entry.json,0,json,pcpu_alloc_area.arguments.length,4
+u-provider-cpp-20261005/affected-build/11618-entry.json,0,json,pcpu_alloc_area.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/11618-entry.json,0,json,pcpu_alloc_area.arguments[1],i32
+u-provider-cpp-20261005/affected-build/11618-entry.json,0,json,pcpu_alloc_area.arguments[2],i64
+u-provider-cpp-20261005/affected-build/11618-entry.json,0,json,pcpu_alloc_area.arguments[3],i32
+u-provider-cpp-20261005/affected-build/11618-entry.json,0,json,pcpu_alloc_area.btf_func,40514
+u-provider-cpp-20261005/affected-build/11618-entry.json,0,json,pcpu_alloc_area.btf_proto,20448
+u-provider-cpp-20261005/affected-build/11618-entry.json,0,json,pcpu_alloc_area.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/11618-entry.json,0,json,pcpu_alloc_area.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/11618-entry.json,0,json,pcpu_alloc_area.result,i32
+u-provider-cpp-20261005/affected-build/11618-entry.json,0,json,pcpu_alloc_area.source_calling_convention,8
+u-provider-cpp-20261005/affected-build/14152-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: prepend_name: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/14152-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/14152/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/14152/entry-0.bc"
+u-provider-cpp-20261005/affected-build/14152-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/14152-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/11627-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: pcpu_chunk_refresh_hint: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/11627-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/11627/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/11627/entry-0.bc"
+u-provider-cpp-20261005/affected-build/11627-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/11627-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,rows,24
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,columns.length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,columns[0],id
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,columns[1],function
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,columns[2],stage
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,columns[3],reason
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,columns[4],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,columns[5],object
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,malformed_rows,0
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,header_recognized,true
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,schema_known,true
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,schema_source,named header
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.stage.lower,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.stage.entry,23
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,"counts.reason.LLVM ERROR: Broken module found, compilation aborted!",1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: update_deadline: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: place_entity: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: rcu_watching_snap_save: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __remove_hrtimer: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: hrtimer_update_next_event: slot_result_not_u32_or_void,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: copy_from_kernel_nofault: slot_result_not_u32_or_void,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: pcpu_alloc_area: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: pcpu_free_area: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: pcpu_chunk_refresh_hint: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: pcpu_block_update_hint_alloc: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.native_btf_function_count_0,2
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: vma_set_page_prot: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: can_vma_merge_left: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: can_vma_merge_right: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: find_mergeable_anon_vma: slot_result_not_u32_or_void,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: prep_new_page: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __d_instantiate: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: current_time: slot_result_not_u32_or_void,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __vfs_getxattr: slot_result_not_u32_or_void,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: prepend_name: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: prepend: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: chacha_block_generic: slot_argument_not_scalar,1
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes.length,24
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[0].id,1364
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[0].function,fpu_flush_thread
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[0].stage,lower
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[0].reason,"LLVM ERROR: Broken module found, compilation aborted!"
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[0].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[1].id,4483
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[1].function,update_deadline
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[1].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[1].reason,LLVM ERROR: scalar slot lowering: update_deadline: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[1].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[2].id,4516
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[2].function,place_entity
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[2].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[2].reason,LLVM ERROR: scalar slot lowering: place_entity: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[2].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[3].id,5887
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[3].function,rcu_watching_snap_save
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[3].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[3].reason,LLVM ERROR: scalar slot lowering: rcu_watching_snap_save: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[3].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[4].id,6343
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[4].function,__remove_hrtimer
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[4].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[4].reason,LLVM ERROR: scalar slot lowering: __remove_hrtimer: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[4].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[5].id,6345
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[5].function,hrtimer_update_next_event
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[5].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[5].reason,LLVM ERROR: scalar slot lowering: hrtimer_update_next_event: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[5].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[6].id,10983
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[6].function,copy_from_kernel_nofault
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[6].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[6].reason,LLVM ERROR: scalar slot lowering: copy_from_kernel_nofault: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[6].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[7].id,11618
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[7].function,pcpu_alloc_area
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[7].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[7].reason,LLVM ERROR: scalar slot lowering: pcpu_alloc_area: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[7].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[8].id,11623
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[8].function,pcpu_free_area
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[8].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[8].reason,LLVM ERROR: scalar slot lowering: pcpu_free_area: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[8].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[9].id,11627
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[9].function,pcpu_chunk_refresh_hint
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[9].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[9].reason,LLVM ERROR: scalar slot lowering: pcpu_chunk_refresh_hint: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[9].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[10].id,11640
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[10].function,pcpu_block_update_hint_alloc
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[10].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[10].reason,LLVM ERROR: scalar slot lowering: pcpu_block_update_hint_alloc: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[10].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[11].id,11641
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[11].function,pcpu_block_refresh_hint
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[11].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[11].reason,native_btf_function_count_0
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[11].entry,
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[12].id,12015
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[12].function,vma_set_page_prot
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[12].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[12].reason,LLVM ERROR: scalar slot lowering: vma_set_page_prot: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[12].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[13].id,12312
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[13].function,can_vma_merge_left
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[13].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[13].reason,LLVM ERROR: scalar slot lowering: can_vma_merge_left: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[13].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[14].id,12313
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[14].function,can_vma_merge_right
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[14].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[14].reason,LLVM ERROR: scalar slot lowering: can_vma_merge_right: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[14].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[15].id,12342
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[15].function,find_mergeable_anon_vma
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[15].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[15].reason,LLVM ERROR: scalar slot lowering: find_mergeable_anon_vma: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[15].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[16].id,12393
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[16].function,prep_new_page
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[16].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[16].reason,LLVM ERROR: scalar slot lowering: prep_new_page: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[16].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[17].id,13289
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[17].function,__d_instantiate
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[17].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[17].reason,LLVM ERROR: scalar slot lowering: __d_instantiate: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[17].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[18].id,13380
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[18].function,current_time
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[18].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[18].reason,LLVM ERROR: scalar slot lowering: current_time: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[18].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[19].id,13763
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[19].function,__vfs_getxattr
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[19].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[19].reason,LLVM ERROR: scalar slot lowering: __vfs_getxattr: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[19].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[20].id,14152
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[20].function,prepend_name
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[20].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[20].reason,LLVM ERROR: scalar slot lowering: prepend_name: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[20].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[21].id,14153
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[21].function,prepend
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[21].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[21].reason,LLVM ERROR: scalar slot lowering: prepend: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[21].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[22].id,15385
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[22].function,chacha_block_generic
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[22].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[22].reason,LLVM ERROR: scalar slot lowering: chacha_block_generic: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[22].entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[23].id,18340
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[23].function,crng_fast_key_erasure
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[23].stage,entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[23].reason,native_btf_function_count_0
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,outcomes[23].entry,
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows.length,24
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[0].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[0][0],1364
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[0][1],fpu_flush_thread
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[0][2],lower
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[0][3],"LLVM ERROR: Broken module found, compilation aborted!"
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[0][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[0][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[1].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[1][0],4483
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[1][1],update_deadline
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[1][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[1][3],LLVM ERROR: scalar slot lowering: update_deadline: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[1][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[1][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[2].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[2][0],4516
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[2][1],place_entity
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[2][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[2][3],LLVM ERROR: scalar slot lowering: place_entity: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[2][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[2][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[3].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[3][0],5887
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[3][1],rcu_watching_snap_save
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[3][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[3][3],LLVM ERROR: scalar slot lowering: rcu_watching_snap_save: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[3][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[3][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[4].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[4][0],6343
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[4][1],__remove_hrtimer
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[4][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[4][3],LLVM ERROR: scalar slot lowering: __remove_hrtimer: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[4][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[4][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[5].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[5][0],6345
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[5][1],hrtimer_update_next_event
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[5][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[5][3],LLVM ERROR: scalar slot lowering: hrtimer_update_next_event: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[5][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[5][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[6].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[6][0],10983
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[6][1],copy_from_kernel_nofault
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[6][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[6][3],LLVM ERROR: scalar slot lowering: copy_from_kernel_nofault: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[6][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[6][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[7].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[7][0],11618
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[7][1],pcpu_alloc_area
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[7][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[7][3],LLVM ERROR: scalar slot lowering: pcpu_alloc_area: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[7][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[7][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[8].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[8][0],11623
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[8][1],pcpu_free_area
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[8][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[8][3],LLVM ERROR: scalar slot lowering: pcpu_free_area: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[8][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[8][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[9].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[9][0],11627
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[9][1],pcpu_chunk_refresh_hint
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[9][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[9][3],LLVM ERROR: scalar slot lowering: pcpu_chunk_refresh_hint: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[9][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[9][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[10].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[10][0],11640
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[10][1],pcpu_block_update_hint_alloc
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[10][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[10][3],LLVM ERROR: scalar slot lowering: pcpu_block_update_hint_alloc: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[10][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[10][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[11].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[11][0],11641
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[11][1],pcpu_block_refresh_hint
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[11][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[11][3],native_btf_function_count_0
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[11][4],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[11][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[12].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[12][0],12015
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[12][1],vma_set_page_prot
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[12][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[12][3],LLVM ERROR: scalar slot lowering: vma_set_page_prot: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[12][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[12][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[13].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[13][0],12312
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[13][1],can_vma_merge_left
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[13][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[13][3],LLVM ERROR: scalar slot lowering: can_vma_merge_left: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[13][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[13][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[14].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[14][0],12313
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[14][1],can_vma_merge_right
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[14][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[14][3],LLVM ERROR: scalar slot lowering: can_vma_merge_right: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[14][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[14][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[15].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[15][0],12342
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[15][1],find_mergeable_anon_vma
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[15][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[15][3],LLVM ERROR: scalar slot lowering: find_mergeable_anon_vma: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[15][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[15][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[16].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[16][0],12393
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[16][1],prep_new_page
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[16][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[16][3],LLVM ERROR: scalar slot lowering: prep_new_page: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[16][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[16][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[17].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[17][0],13289
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[17][1],__d_instantiate
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[17][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[17][3],LLVM ERROR: scalar slot lowering: __d_instantiate: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[17][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[17][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[18].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[18][0],13380
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[18][1],current_time
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[18][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[18][3],LLVM ERROR: scalar slot lowering: current_time: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[18][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[18][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[19].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[19][0],13763
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[19][1],__vfs_getxattr
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[19][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[19][3],LLVM ERROR: scalar slot lowering: __vfs_getxattr: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[19][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[19][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[20].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[20][0],14152
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[20][1],prepend_name
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[20][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[20][3],LLVM ERROR: scalar slot lowering: prepend_name: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[20][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[20][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[21].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[21][0],14153
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[21][1],prepend
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[21][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[21][3],LLVM ERROR: scalar slot lowering: prepend: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[21][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[21][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[22].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[22][0],15385
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[22][1],chacha_block_generic
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[22][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[22][3],LLVM ERROR: scalar slot lowering: chacha_block_generic: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[22][4],ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[22][5],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[23].length,6
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[23][0],18340
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[23][1],crng_fast_key_erasure
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[23][2],entry
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[23][3],native_btf_function_count_0
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[23][4],
+u-provider-cpp-20261005/affected-build/build.tsv,0,json,small_rows[23][5],
+u-provider-cpp-20261005/affected-build/13763-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __vfs_getxattr: slot_result_not_u32_or_void
+u-provider-cpp-20261005/affected-build/13763-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/13763/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/13763/entry-0.bc"
+u-provider-cpp-20261005/affected-build/13763-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/13763-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/affected-build/12015-entry.json,0,json,vma_set_page_prot.arguments.length,1
+u-provider-cpp-20261005/affected-build/12015-entry.json,0,json,vma_set_page_prot.arguments[0],ptr
+u-provider-cpp-20261005/affected-build/12015-entry.json,0,json,vma_set_page_prot.btf_func,48863
+u-provider-cpp-20261005/affected-build/12015-entry.json,0,json,vma_set_page_prot.btf_proto,15966
+u-provider-cpp-20261005/affected-build/12015-entry.json,0,json,vma_set_page_prot.entry,ebpfos_function_entry
+u-provider-cpp-20261005/affected-build/12015-entry.json,0,json,vma_set_page_prot.entry_calling_convention,0
+u-provider-cpp-20261005/affected-build/12015-entry.json,0,json,vma_set_page_prot.result,void
+u-provider-cpp-20261005/affected-build/12015-entry.json,0,json,vma_set_page_prot.source_calling_convention,0
+u-provider-cpp-20261005/affected-build/12015-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: vma_set_page_prot: slot_argument_not_scalar
+u-provider-cpp-20261005/affected-build/12015-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/m2-unified/compiler/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/u-provider-cpp/full-work/functions/12015/entry.bc -o /workspaces/repository/.build/u-provider-cpp/full-work/functions/12015/entry-0.bc"
+u-provider-cpp-20261005/affected-build/12015-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/m2-unified/compiler/route_slot.so
+u-provider-cpp-20261005/affected-build/12015-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+u-provider-cpp-20261005/provider-targets.tsv,0,json,rows,111
+u-provider-cpp-20261005/provider-targets.tsv,0,json,columns.length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,columns[0],id
+u-provider-cpp-20261005/provider-targets.tsv,0,json,columns[1],callee
+u-provider-cpp-20261005/provider-targets.tsv,0,json,malformed_rows,0
+u-provider-cpp-20261005/provider-targets.tsv,0,json,header_recognized,true
+u-provider-cpp-20261005/provider-targets.tsv,0,json,schema_known,true
+u-provider-cpp-20261005/provider-targets.tsv,0,json,schema_source,named header
+u-provider-cpp-20261005/provider-targets.tsv,0,json,outcomes.length,0
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows.length,111
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[0].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[0][0],754
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[0][1],__sigqueue_free
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[1].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[1][0],754
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[1][1],_raw_read_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[2].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[2][0],754
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[2][1],dequeue_signal
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[3].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[3][0],2723
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[3][1],vfree
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[4].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[4][0],2732
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[4][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[5].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[5][0],2764
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[5][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[6].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[6][0],2764
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[6][1],pid_vnr
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[7].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[7][0],2764
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[7][1],put_pid
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[8].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[8][0],2923
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[8][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[9].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[9][0],2934
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[9][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[10].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[10][0],2945
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[10][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[11].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[11][0],2945
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[11][1],pid_child_should_wake
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[12].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[12][0],2946
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[12][1],put_pid
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[13].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[13][0],3164
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[13][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[14].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[14][0],3261
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[14][1],do_sigaltstack
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[15].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[15][0],3560
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[15][1],put_pid
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[16].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[16][0],3562
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[16][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[17].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[17][0],3562
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[17][1],kmem_cache_alloc_noprof
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[18].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[18][0],3562
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[18][1],slab_alloc_node
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[19].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[19][0],3986
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[19][1],free_uid
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[20].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[20][0],3996
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[20][1],__kmalloc_cache_noprof
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[21].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[21][0],4302
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[21][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[22].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[22][0],4328
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[22][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[23].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[23][0],4328
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[23][1],wq_worker_running
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[24].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[24][0],4473
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[24][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[25].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[25][0],4684
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[25][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[26].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[26][0],4705
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[26][1],__hrtimer_setup
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[27].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[27][0],4759
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[27][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[28].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[28][0],4781
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[28][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[29].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[29][0],4804
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[29][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[30].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[30][0],5919
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[30][1],rcu_segcblist_extract_done_cbs
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[31].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[31][0],6343
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[31][1],hrtimer_update_next_event
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[32].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[32][0],6388
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[32][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[33].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[33][0],6450
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[33][1],notifier_call_chain
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[34].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[34][0],6450
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[34][1],set_normalized_timespec64
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[35].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[35][0],6661
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[35][1],free_percpu
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[36].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[36][0],10527
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[36][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[37].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[37][0],10530
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[37][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[38].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[38][0],10713
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[38][1],delayed_uprobe_remove
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[39].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[39][0],11109
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[39][1],workingset_activation
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[40].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[40][0],11328
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[40][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[41].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[41][0],11403
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[41][1],slab_alloc_node
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[42].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[42][0],11774
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[42][1],vma_interval_tree_augment_rotate
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[43].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[43][0],11952
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[43][1],__vma_start_write
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[44].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[44][0],11956
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[44][1],_raw_spin_trylock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[45].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[45][0],11956
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[45][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[46].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[46][0],11956
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[46][1],vm_normal_page
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[47].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[47][0],12015
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[47][1],vma_wants_writenotify
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[48].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[48][0],12039
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[48][1],vm_area_free
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[49].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[49][0],12065
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[49][1],release_pages
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[50].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[50][0],12311
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[50][1],can_vma_merge_left
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[51].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[51][0],12311
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[51][1],is_mergeable_anon_vma
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[52].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[52][0],12323
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[52][1],__vma_start_write
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[53].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[53][0],12350
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[53][1],__kmalloc_cache_noprof
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[54].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[54][0],12350
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[54][1],vm_stat_account
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[55].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[55][0],12583
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[55][1],vfree
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[56].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[56][0],12583
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[56][1],vfree_atomic
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[57].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[57][0],12616
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[57][1],__kmem_cache_free_bulk
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[58].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[58][0],12758
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[58][1],putname
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[59].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[59][0],12759
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[59][1],putname
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[60].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[60][0],12785
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[60][1],rw_verify_area
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[61].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[61][0],12824
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[61][1],__file_ref_put
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[62].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[62][0],12847
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[62][1],__file_ref_put
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[63].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[63][0],12949
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[63][1],generic_fillattr
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[64].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[64][0],13037
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[64][1],alloc_file_clone
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[65].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[65][0],13037
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[65][1],iput
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[66].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[66][0],13067
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[66][1],dput
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[67].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[67][0],13070
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[67][1],__legitimize_mnt
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[68].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[68][0],13076
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[68][1],__lookup_slow
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[69].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[69][0],13077
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[69][1],__traverse_mounts
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[70].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[70][0],13077
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[70][1],dput
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[71].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[71][0],13083
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[71][1],dput
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[72].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[72][0],13099
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[72][1],dput
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[73].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[73][0],13156
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[73][1],dput
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[74].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[74][0],13170
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[74][1],dput
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[75].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[75][0],13215
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[75][1],put_pid
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[76].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[76][0],13314
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[76][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[77].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[77][0],13380
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[77][1],timestamp_truncate
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[78].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[78][0],13388
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[78][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[79].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[79][0],13388
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[79][1],kmem_cache_alloc_lru_noprof
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[80].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[80][0],13560
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[80][1],vfs_create_mount
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[81].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[81][0],13560
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[81][1],vfs_get_tree
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[82].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[82][0],13649
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[82][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[83].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[83][0],13649
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[83][1],slab_alloc_node
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[84].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[84][0],13652
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[84][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[85].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[85][0],13652
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[85][1],count_mounts
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[86].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[86][0],13652
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[86][1],maybe_free_mountpoint
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[87].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[87][0],13656
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[87][1],__kmalloc_cache_noprof
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[88].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[88][0],13656
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[88][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[89].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[89][0],13656
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[89][1],do_new_mount
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[90].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[90][0],13671
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[90][1],slab_alloc_node
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[91].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[91][0],14166
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[91][1],dput
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[92].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[92][0],14216
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[92][1],slab_alloc_node
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[93].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[93][0],14379
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[93][1],slab_alloc_node
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[94].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[94][0],14451
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[94][1],put_pid
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[95].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[95][0],14483
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[95][1],d_splice_alias_ops
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[96].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[96][0],14483
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[96][1],iput
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[97].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[97][0],14536
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[97][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[98].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[98][0],14536
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[98][1],iput
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[99].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[99][0],14540
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[99][1],get_pid_task
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[100].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[100][0],15012
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[100][1],xattr_resolve_name
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[101].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[101][0],17720
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[101][1],tty_kref_put
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[102].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[102][0],17759
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[102][1],_raw_read_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[103].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[103][0],17759
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[103][1],put_pid
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[104].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[104][0],17759
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[104][1],tty_kref_put
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[105].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[105][0],18083
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[105][1],__uart_start
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[106].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[106][0],18331
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[106][1],blake2s_update
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[107].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[107][0],18350
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[107][1],blake2s_update
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[108].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[108][0],18362
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[108][1],_raw_spin_unlock
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[109].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[109][0],18362
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[109][1],chacha_block_generic
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[110].length,2
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[110][0],18362
+u-provider-cpp-20261005/provider-targets.tsv,0,json,small_rows[110][1],crng_fast_key_erasure
+u-provider-cpp-20261005/mini/whole-0.log,264,observation,text,indirect_candidates	__traceiter_x86_fpu_xstate_check_failed	263	388	type
+u-provider-cpp-20261005/mini/whole-0.log,278,observation,text,indirect_candidates	__do_trace_x86_fpu_xstate_check_failed	277	740	static:__SCK__tp_func_x86_fpu_xstate_check_failed:type
+u-provider-cpp-20261005/mini/whole-0.log,727,observation,text,indirect_candidates	hw_failure_emergency_action_func	726	161	type
+u-provider-cpp-20261005/mini/whole-0.log,1564,observation,text,indirect_candidates	__traceiter_bpf_xdp_link_attach_failed	1563	388	type
+u-provider-cpp-20261005/mini/whole-0.log,2010,observation,text,indirect_candidates	__traceiter_mm_vmscan_kswapd_reclaim_fail	2009	35	type
+u-provider-cpp-20261005/mini/whole-0.log,2020,observation,text,indirect_candidates	__do_trace_mm_vmscan_kswapd_reclaim_fail	2019	27	static:__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail:type
+u-provider-cpp-20261005/mini/whole-0.log,2046,observation,text,indirect_candidates	__traceiter_percpu_alloc_percpu_fail	2045	4	type
+u-provider-cpp-20261005/mini/whole-0.log,2049,observation,text,indirect_candidates	__do_trace_percpu_alloc_percpu_fail	2048	2	static:__SCK__tp_func_percpu_alloc_percpu_fail:type
+u-provider-cpp-20261005/mini/whole-0.log,2899,observation,text,indirect_candidates	tty_ldisc_failto	2898	2	struct.tty_ldisc_ops:2
+u-provider-cpp-20261005/mini/whole-0.log,3578,observation,text,indirect_candidates	input_pass_values	3577	74	type
+u-provider-cpp-20261005/mini/whole-0.log,3579,observation,text,indirect_candidates	input_pass_values	3578	74	type
+u-provider-cpp-20261005/full-extract/whole-0.log,264,observation,text,indirect_candidates	__traceiter_x86_fpu_xstate_check_failed	263	388	type
+u-provider-cpp-20261005/full-extract/whole-0.log,278,observation,text,indirect_candidates	__do_trace_x86_fpu_xstate_check_failed	277	740	static:__SCK__tp_func_x86_fpu_xstate_check_failed:type
+u-provider-cpp-20261005/full-extract/whole-0.log,727,observation,text,indirect_candidates	hw_failure_emergency_action_func	726	161	type
+u-provider-cpp-20261005/full-extract/whole-0.log,1564,observation,text,indirect_candidates	__traceiter_bpf_xdp_link_attach_failed	1563	388	type
+u-provider-cpp-20261005/full-extract/whole-0.log,2010,observation,text,indirect_candidates	__traceiter_mm_vmscan_kswapd_reclaim_fail	2009	35	type
+u-provider-cpp-20261005/full-extract/whole-0.log,2020,observation,text,indirect_candidates	__do_trace_mm_vmscan_kswapd_reclaim_fail	2019	27	static:__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail:type
+u-provider-cpp-20261005/full-extract/whole-0.log,2046,observation,text,indirect_candidates	__traceiter_percpu_alloc_percpu_fail	2045	4	type
+u-provider-cpp-20261005/full-extract/whole-0.log,2049,observation,text,indirect_candidates	__do_trace_percpu_alloc_percpu_fail	2048	2	static:__SCK__tp_func_percpu_alloc_percpu_fail:type
+u-provider-cpp-20261005/full-extract/whole-0.log,2899,observation,text,indirect_candidates	tty_ldisc_failto	2898	2	struct.tty_ldisc_ops:2
+u-provider-cpp-20261005/full-extract/whole-0.log,3578,observation,text,indirect_candidates	input_pass_values	3577	74	type
+u-provider-cpp-20261005/full-extract/whole-0.log,3579,observation,text,indirect_candidates	input_pass_values	3578	74	type

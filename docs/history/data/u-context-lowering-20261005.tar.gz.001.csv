@@ -1,0 +1,81 @@
+member,line_in_preview,record,key,value
+u-context-lowering-20261005/u_context_report.tsv,0,json,rows,2
+u-context-lowering-20261005/u_context_report.tsv,0,json,columns.length,3
+u-context-lowering-20261005/u_context_report.tsv,0,json,columns[0],column_1
+u-context-lowering-20261005/u_context_report.tsv,0,json,columns[1],column_2
+u-context-lowering-20261005/u_context_report.tsv,0,json,columns[2],column_3
+u-context-lowering-20261005/u_context_report.tsv,0,json,malformed_rows,0
+u-context-lowering-20261005/u_context_report.tsv,0,json,header_recognized,false
+u-context-lowering-20261005/u_context_report.tsv,0,json,schema_known,false
+u-context-lowering-20261005/u_context_report.tsv,0,json,schema_source,unknown
+u-context-lowering-20261005/u_context_report.tsv,0,json,outcomes.length,0
+u-context-lowering-20261005/u_context_report.tsv,0,json,small_rows.length,2
+u-context-lowering-20261005/u_context_report.tsv,0,json,small_rows[0].length,3
+u-context-lowering-20261005/u_context_report.tsv,0,json,small_rows[0][0],acquire
+u-context-lowering-20261005/u_context_report.tsv,0,json,small_rows[0][1],release
+u-context-lowering-20261005/u_context_report.tsv,0,json,small_rows[0][2],pointer_type
+u-context-lowering-20261005/u_context_report.tsv,0,json,small_rows[1].length,3
+u-context-lowering-20261005/u_context_report.tsv,0,json,small_rows[1][0],test_lock
+u-context-lowering-20261005/u_context_report.tsv,0,json,small_rows[1][1],test_unlock
+u-context-lowering-20261005/u_context_report.tsv,0,json,small_rows[1][2],struct raw_spinlock
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,rows,2
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,columns.length,3
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,columns[0],column_1
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,columns[1],column_2
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,columns[2],column_3
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,malformed_rows,0
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,header_recognized,false
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,schema_known,false
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,schema_source,unknown
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,outcomes.length,0
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,small_rows.length,2
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,small_rows[0].length,3
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,small_rows[0][0],acquire
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,small_rows[0][1],release
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,small_rows[0][2],pointer_type
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,small_rows[1].length,3
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,small_rows[1][0],_raw_spin_lock
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,small_rows[1][1],_raw_spin_unlock
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,small_rows[1][2],struct raw_spinlock
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,rows,2
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,columns.length,4
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,columns[0],id
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,columns[1],callee
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,columns[2],binding
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,columns[3],native_address
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,malformed_rows,0
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,header_recognized,true
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,schema_known,true
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,schema_source,named header
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,outcomes.length,0
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,small_rows.length,2
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,small_rows[0].length,4
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,small_rows[0][0],1
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,small_rows[0][1],_raw_spin_lock
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,small_rows[0][2],native_candidate
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,small_rows[0][3],1
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,small_rows[1].length,4
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,small_rows[1][0],1
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,small_rows[1][1],_raw_spin_unlock
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,small_rows[1][2],native_candidate
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,small_rows[1][3],2
+u-context-lowering-20261005/versions.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+u-context-lowering-20261005/versions.txt,2,observation,text,v1.31
+u-context-lowering-20261005/commands.txt,1,observation,text,clang -g -O1 -emit-llvm -c u_context_ir.c -o u_context_ir.bc
+u-context-lowering-20261005/commands.txt,2,observation,text,"U_CONTEXT_PAIRS=u_context_report.tsv opt -load-pass-plugin=context_pairs.so -passes=u-context-pairs,verify u_context_ir.bc -o u_context_lowered.bc"
+u-context-lowering-20261005/commands.txt,2,field,U_CONTEXT_PAIRS,u_context_report.tsv
+u-context-lowering-20261005/commands.txt,2,field,load-pass-plugin,context_pairs.so
+u-context-lowering-20261005/commands.txt,2,field,passes,"u-context-pairs,verify"
+u-context-lowering-20261005/commands.txt,3,observation,text,llc -mtriple=bpf -mcpu=v3 -filetype=obj u_context_lowered.bc -o u_context_lowered.o
+u-context-lowering-20261005/commands.txt,3,field,mtriple,bpf
+u-context-lowering-20261005/commands.txt,3,field,mcpu,v3
+u-context-lowering-20261005/commands.txt,3,field,filetype,obj
+u-context-lowering-20261005/commands.txt,4,observation,text,clang -g -O0 -c u_real_effect_fixture.c -o u_real_effect_fixture.o
+u-context-lowering-20261005/commands.txt,5,observation,text,pahole -J --btf_gen_optimized u_real_effect_fixture.o
+u-context-lowering-20261005/commands.txt,6,observation,text,cut-authority --context-pairs u_real_effect_fixture.o u_real_effect_bindings.tsv u_real_defs.inc u_real_ids.inc u_real_pairs.tsv
+u-context-lowering-20261005/commands.txt,7,observation,text,make -C kernel O=.build/u-effect-active/kernel-build LLVM=1 EBPFOS_CUT_TRACING_IMPORTS_INCLUDE=/tmp/u_current_ids.inc EBPFOS_CONTEXT_DEFS_INCLUDE=/tmp/u_real_defs.inc EBPFOS_CONTEXT_IDS_INCLUDE=/tmp/u_real_ids.inc kernel/ebpfos/imports-generated.o
+u-context-lowering-20261005/commands.txt,7,field,O,.build/u-effect-active/kernel-build
+u-context-lowering-20261005/commands.txt,7,field,LLVM,1
+u-context-lowering-20261005/commands.txt,7,field,EBPFOS_CUT_TRACING_IMPORTS_INCLUDE,/tmp/u_current_ids.inc
+u-context-lowering-20261005/commands.txt,7,field,EBPFOS_CONTEXT_DEFS_INCLUDE,/tmp/u_real_defs.inc
+u-context-lowering-20261005/commands.txt,7,field,EBPFOS_CONTEXT_IDS_INCLUDE,/tmp/u_real_ids.inc

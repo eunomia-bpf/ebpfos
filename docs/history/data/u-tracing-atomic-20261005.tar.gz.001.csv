@@ -1,0 +1,74 @@
+member,line_in_preview,record,key,value
+u-tracing-atomic-20261005/kernel-build.log,48,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#13)
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,rows,1
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,columns.length,3
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,columns[0],column_1
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,columns[1],column_2
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,columns[2],column_3
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,malformed_rows,0
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,header_recognized,false
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,schema_known,false
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,schema_source,unknown
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,outcomes.length,0
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,small_rows.length,1
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,small_rows[0].length,3
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,small_rows[0][0],45129
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,small_rows[0][1],44
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,small_rows[0][2],4
+u-tracing-atomic-20261005/guest/after.log,199,repeated_observation,occurrences,2
+u-tracing-atomic-20261005/guest/after.log,199,repeated_observation,last_source_line,257
+u-tracing-atomic-20261005/guest/after.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #13 SMP PREEMPT Mon Oct  5 07:45:44 UTC 2026"
+u-tracing-atomic-20261005/guest/after.log,169,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+u-tracing-atomic-20261005/guest/after.log,171,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+u-tracing-atomic-20261005/guest/after.log,197,observation,text,libbpf: prog 'tracing_atomic_probe': BPF program load failed: -EACCES
+u-tracing-atomic-20261005/guest/after.log,198,observation,text,libbpf: prog 'tracing_atomic_probe': failed to load: -EACCES
+u-tracing-atomic-20261005/guest/after.log,199,observation,text,libbpf: failed to load object '/tracing_atomic_probe.bpf.o'
+u-tracing-atomic-20261005/guest/after.log,200,observation,text,KFUNC_LOAD flags=0 result=-13
+u-tracing-atomic-20261005/guest/after.log,200,field,flags,0
+u-tracing-atomic-20261005/guest/after.log,200,field,result,-13
+u-tracing-atomic-20261005/guest/after.log,252,observation,text,calling kernel function bpf_ebpfos_effect_atomic_and8 is not allowed
+u-tracing-atomic-20261005/guest/after.log,253,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-tracing-atomic-20261005/guest/after.log,255,observation,text,libbpf: prog 'tracing_atomic_probe': BPF program load failed: -EINVAL
+u-tracing-atomic-20261005/guest/after.log,256,observation,text,libbpf: prog 'tracing_atomic_probe': failed to load: -EINVAL
+u-tracing-atomic-20261005/guest/after.log,258,observation,text,KFUNC_LOAD flags=1024 result=-22
+u-tracing-atomic-20261005/guest/after.log,258,field,flags,1024
+u-tracing-atomic-20261005/guest/after.log,258,field,result,-22
+u-tracing-atomic-20261005/guest/after.log,323,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-tracing-atomic-20261005/guest/after-final.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #13 SMP PREEMPT Mon Oct  5 07:45:44 UTC 2026"
+u-tracing-atomic-20261005/guest/after-final.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+u-tracing-atomic-20261005/guest/after-final.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+u-tracing-atomic-20261005/guest/after-final.log,198,observation,text,libbpf: prog 'tracing_atomic_probe': BPF program load failed: -EACCES
+u-tracing-atomic-20261005/guest/after-final.log,199,observation,text,libbpf: prog 'tracing_atomic_probe': failed to load: -EACCES
+u-tracing-atomic-20261005/guest/after-final.log,200,observation,text,libbpf: failed to load object '/tracing_atomic_probe.bpf.o'
+u-tracing-atomic-20261005/guest/after-final.log,201,observation,text,KFUNC_LOAD flags=0 result=-13
+u-tracing-atomic-20261005/guest/after-final.log,201,field,flags,0
+u-tracing-atomic-20261005/guest/after-final.log,201,field,result,-13
+u-tracing-atomic-20261005/guest/after-final.log,253,observation,text,calling kernel function bpf_ebpfos_effect_atomic_and8 is not allowed
+u-tracing-atomic-20261005/guest/after-final.log,254,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-tracing-atomic-20261005/guest/after-final.log,256,observation,text,KFUNC_LOAD flags=1024 result=0
+u-tracing-atomic-20261005/guest/after-final.log,256,field,flags,1024
+u-tracing-atomic-20261005/guest/after-final.log,256,field,result,0
+u-tracing-atomic-20261005/guest/baseline.log,198,repeated_observation,occurrences,2
+u-tracing-atomic-20261005/guest/baseline.log,198,repeated_observation,last_source_line,256
+u-tracing-atomic-20261005/guest/baseline.log,199,repeated_observation,occurrences,2
+u-tracing-atomic-20261005/guest/baseline.log,199,repeated_observation,last_source_line,257
+u-tracing-atomic-20261005/guest/baseline.log,200,repeated_observation,occurrences,2
+u-tracing-atomic-20261005/guest/baseline.log,200,repeated_observation,last_source_line,258
+u-tracing-atomic-20261005/guest/baseline.log,253,repeated_observation,occurrences,2
+u-tracing-atomic-20261005/guest/baseline.log,253,repeated_observation,last_source_line,311
+u-tracing-atomic-20261005/guest/baseline.log,254,repeated_observation,occurrences,2
+u-tracing-atomic-20261005/guest/baseline.log,254,repeated_observation,last_source_line,312
+u-tracing-atomic-20261005/guest/baseline.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT Mon Oct  5 07:30:17 UTC 2026"
+u-tracing-atomic-20261005/guest/baseline.log,171,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+u-tracing-atomic-20261005/guest/baseline.log,173,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+u-tracing-atomic-20261005/guest/baseline.log,198,observation,text,libbpf: prog 'tracing_atomic_probe': BPF program load failed: -EACCES
+u-tracing-atomic-20261005/guest/baseline.log,199,observation,text,libbpf: prog 'tracing_atomic_probe': failed to load: -EACCES
+u-tracing-atomic-20261005/guest/baseline.log,200,observation,text,libbpf: failed to load object '/tracing_atomic_probe.bpf.o'
+u-tracing-atomic-20261005/guest/baseline.log,201,observation,text,KFUNC_LOAD flags=0 result=-13
+u-tracing-atomic-20261005/guest/baseline.log,201,field,flags,0
+u-tracing-atomic-20261005/guest/baseline.log,201,field,result,-13
+u-tracing-atomic-20261005/guest/baseline.log,253,observation,text,calling kernel function bpf_ebpfos_effect_atomic_and8 is not allowed
+u-tracing-atomic-20261005/guest/baseline.log,254,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-tracing-atomic-20261005/guest/baseline.log,259,observation,text,KFUNC_LOAD flags=1024 result=-13
+u-tracing-atomic-20261005/guest/baseline.log,259,field,flags,1024
+u-tracing-atomic-20261005/guest/baseline.log,259,field,result,-13
