@@ -1,5 +1,11 @@
 # Repeating a shuffled trace during warmup changed measured costs
 
+A randomly generated caller order can become a replay workload when the same
+trace is repeated during warmup. Comparing only call counts, final values or
+loaded code sizes then misses a measured cost difference caused by changing
+the immediate preceding orders. The control distinguishes that observation
+from an unproved CPU explanation. [Full analysis](../../experiments/proto/loop-shuffled-callers/README.md).
+
 ## What happened
 
 The 2026-10-10 [prototype analysis](../../experiments/proto/loop-shuffled-callers/README.md),
@@ -12,6 +18,7 @@ The 2026-10-10 [prototype analysis](../../experiments/proto/loop-shuffled-caller
 record one-vCPU/4-GiB KVM on unchanged canonical Linux 7.1.8 #10, stock
 verifier/JIT. Clang/LLVM 18.1.3 O2 compiled matching native x86/BPF v3 C.
 Raw: `results/proto-loop-shuffled-callers-20261010/`.
+Publication: [be35ac51](https://github.com/eunomia-bpf/ebpfos/commit/be35ac516a87dd4088abd07da1ceb0dd658f445c).
 
 Eight distinct recurrences inline eight updates or call a common helper;
 every update writes a volatile field. Two programs loaded once, then processed
@@ -43,7 +50,7 @@ change is −4.977 (−6.438 to −2.820); other fresh/replayed penalty middle
 halves include zero. A single histogram did not specify the relative cost
 of these placements either.
 
-## Causes and limits
+## Root cause
 
 A pseudorandom sequence used repeatedly is a replay workload, regardless of
 how it was generated. The paired control changes immediate warmup history
@@ -54,6 +61,11 @@ Native entries use jump tables, BPF entries use branches; shared native
 recurrences preserve registers and make calls while inline bodies are leaves.
 The same loaded addresses are used across histories, but preceding variants,
 layout/register choices and table-copy/counter glue remain relevant.
+
+Inference: a shuffled origin was used as a proxy for unpredictable execution
+without accounting for the immediately repeated trace. The paired measurement
+establishes a warmup-history effect in this run, not which hardware state
+caused it. [Identical-record paired control](../../experiments/proto/loop-shuffled-callers/README.md).
 
 “Fresh” does not mean predictor reset or globally unseen input. Earlier
 variants may have run the same timed permutation; four different warmups
@@ -72,7 +84,7 @@ was unobserved; host contention, frequency and scheduling were uncontrolled.
 Quartiles are descriptions of this run, not confidence intervals. Final
 aggregate matching does not prove all dynamic stores or concurrent behavior.
 
-## Options and rule location
+## Options and trade-offs
 
 Record the warmup sequence as part of a performance workload, and compare
 replayed and other preceding orders on the same timed records. Replaying a
@@ -80,10 +92,36 @@ shuffled sequence is a valid warmed-path control; it cannot alone represent
 unpredictable call targets. More CPU counters or a native branch-tree control
 would cost further measurement effort and help distinguish causes. No
 universal call price, Linux-function speed, WK gain or placement policy follows.
+
+Keeping only replayed warmups is inexpensive and useful for warmed paths,
+but narrows the workload represented. Identical timed records after different
+warmups add trials/data without changing either program or stock admission.
+Resetting predictors/caches would test a different execution condition and
+require further controls; compiling a native branch-tree variant could
+separate dispatch shape from the observed native jump table, at additional
+build/measurement effort. None authorizes reordering Linux's volatile stores.
+Under [Design P4/P6](../design.md), semantic fidelity is a prerequisite to
+choosing placement from measured costs; text savings alone are insufficient.
+[Code shapes and observation limits](../../experiments/proto/loop-shuffled-callers/README.md).
+
+## Decision and rule location
+
+The prototype's saved permutations, matched pairs and unfiltered samples
+retain the actual workload. No compiler placement rule was selected.
 [Design P2–P4/P6/P9](../design.md) owns compiler semantics/performance;
 [AGENTS.md](../../AGENTS.md) owns stock verification and honest execution
 scope. No product or kernel code changed; this is a separate warmup-history
 trap, rather than a new compiler rule.
+
+## Notice it early
+
+Save the complete timed and warmup records and state how many immediate
+replays precede timing. Compare identical timed sequences across histories,
+including zero work: a difference there cannot be the price of a group helper
+that never ran. Inspect paired distributions and native/JIT dispatch shape,
+keeping common-baseline cancellation distinct from separate noisy windows.
+These checks reflect the retained zero-count control, not a new CPU model.
+[Pairs and permutations](../../experiments/proto/loop-shuffled-callers/README.md).
 
 ## Related lessons
 

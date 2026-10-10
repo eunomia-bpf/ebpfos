@@ -24,6 +24,16 @@ On October 4 [992db379](https://github.com/eunomia-bpf/ebpfos/commit/992db379) r
 
 ## Root cause
 
+The October 10 [be35ac51 warmup control](https://github.com/eunomia-bpf/ebpfos/commit/be35ac516a87dd4088abd07da1ceb0dd658f445c)
+times identical shuffled records after replayed versus four different warmups.
+At zero work, fresh-minus-replayed BPF costs are +34.027/+35.609 cycles/record,
+despite no group helper calls. At 112 steps, the paired change in sharing
+penalty is −20.297 cycles/record (middle half −24.664 to −12.699), with the
+same loaded text. All 4,848 aggregate batches match. The distinct
+[warmup-history lesson](px2-shuffled-caller-warmup.md) keeps the earlier-variant,
+unobserved clocksource and uncontrolled host limits; no predictor/cache cause,
+universal call price or Linux-function speed follows. [Analysis and paired CSVs](../../experiments/proto/loop-shuffled-callers/README.md).
+
 The 2026-10-10 [acb59780](https://github.com/eunomia-bpf/ebpfos/commit/acb59780)
 [eight-caller sharing control](px2-eight-caller-sharing-cycles.md) reduces JIT
 text 3,778→2,741 bytes while mixed BPF shared-minus-inline timing is +4.430
