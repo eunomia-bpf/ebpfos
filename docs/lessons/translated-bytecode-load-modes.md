@@ -56,6 +56,18 @@ normalization observation: signed `BPF_PROBE_MEMSX` opcodes survived the
 public dump in the same image. Its real guard-page faults still returned
 zero. Do not extend the unsigned-mode conversion to every internal load mode.
 
+The [syscall-register control](../../experiments/proto/syscall-task-registers/README.md)
+provides a further live-image comparison. Its first KVM run executes 192
+matching syscall entries. The second, load-only run exports two readers:
+the ordinary helper-returned `ptr_pt_regs` reader is 799 JIT bytes and has
+13 address-range checks before its fields; the trusted BTF-entry reader is
+260 bytes and has none. Both public dumps still report 19 normal loads and
+zero probe-mode loads. This directly shows why the public mode count cannot
+settle the native code difference. Raw inspection:
+`results/px3-syscall-task-registers-20261010-02/`; combined
+[CSV](../../experiments/proto/syscall-task-registers/measurements.csv).
+No faulting register frame or isolated latency is measured.
+
 ## Related lessons
 
 [RCU pointer qualifiers](rcu-pointer-qualifier-after-unlock.md), [fault semantics](fault-semantics.md), [placed fault fixups](jit-fault-fixup-placement.md), [typed helper versus instruction emission](typed-helper-versus-instruction-emission.md).
