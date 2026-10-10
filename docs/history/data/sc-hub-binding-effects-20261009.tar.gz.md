@@ -1,48 +1,21 @@
-# sc-hub-binding-effects-20261009.tar.gz
+# Hub binding effects: historical evidence
 
-Recorded 2026-10-10 from `results/sc-hub-binding-effects-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC; stored allocation 26,501,120 bytes.
+Raw: `results/sc-hub-binding-effects-20261009.tar.gz`. Original key data: [sc-hub-binding-effects-20261009.tar.gz.001.csv](sc-hub-binding-effects-20261009.tar.gz.001.csv), [sc-hub-binding-effects-20261009.tar.gz.002.csv](sc-hub-binding-effects-20261009.tar.gz.002.csv), [sc-hub-binding-effects-20261009.tar.gz.003.csv](sc-hub-binding-effects-20261009.tar.gz.003.csv), [sc-hub-binding-effects-20261009.tar.gz.004.csv](sc-hub-binding-effects-20261009.tar.gz.004.csv), [sc-hub-binding-effects-20261009.tar.gz.005.csv](sc-hub-binding-effects-20261009.tar.gz.005.csv), [sc-hub-binding-effects-20261009.tar.gz.006.csv](sc-hub-binding-effects-20261009.tar.gz.006.csv), [sc-hub-binding-effects-20261009.tar.gz.007.csv](sc-hub-binding-effects-20261009.tar.gz.007.csv), [sc-hub-binding-effects-20261009.tar.gz.008.csv](sc-hub-binding-effects-20261009.tar.gz.008.csv), [sc-hub-binding-effects-20261009.tar.gz.009.csv](sc-hub-binding-effects-20261009.tar.gz.009.csv), [sc-hub-binding-effects-20261009.tar.gz.010.csv](sc-hub-binding-effects-20261009.tar.gz.010.csv), [sc-hub-binding-effects-20261009.tar.gz.011.csv](sc-hub-binding-effects-20261009.tar.gz.011.csv), [sc-hub-binding-effects-20261009.tar.gz.012.csv](sc-hub-binding-effects-20261009.tar.gz.012.csv), [sc-hub-binding-effects-20261009.tar.gz.013.csv](sc-hub-binding-effects-20261009.tar.gz.013.csv). Recovered saved source/table meanings, commands, failures, summaries and prior narrative; complete in-memory discovery parses with selected scalar/collection aggregates: [sc-hub-binding-effects-20261009.tar.gz.inspection.001.csv](sc-hub-binding-effects-20261009.tar.gz.inspection.001.csv), [sc-hub-binding-effects-20261009.tar.gz.inspection.002.csv](sc-hub-binding-effects-20261009.tar.gz.inspection.002.csv), [sc-hub-binding-effects-20261009.tar.gz.discovery.001.csv](sc-hub-binding-effects-20261009.tar.gz.discovery.001.csv).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc hub binding effects 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Retain all complete duplicate native-record producers; separate field and prototype identity | None attributed; field/static bindings remain open | Saved previous host control fails and candidate passes; compiler suites and LLVM verification pass. No new native/BPF KVM pair |
 
-Recorded command/input/tool observations:
+## Current result and open problems
 
-- `sc-hub-binding-effects-20261009/baseline-mixed-dependencies-failure-run.log.gz`: 0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/results/sc-hub-binding-effects-20261009/baseline.so -load-pass-plugin=/workspaces/repository/results/sc-hub-binding-effects-20261009/kop-bindings.so -load-pass-plugin=/workspaces/repository/results/sc-hub-binding-effects-20261009/asm-files.so -passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,ebpfos-static-call-lower,ebpfos-indirect-lower,ebpfos-indirect-discovery,verify -disable-output /workspaces/canonical/20261006-2d3e88d9f/linked-ir.b
-- `sc-hub-binding-effects-20261009/candidate-mixed-dependencies-failure-run.log.gz`: 0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/results/sc-hub-binding-effects-20261009/candidate.so -load-pass-plugin=/workspaces/repository/results/sc-hub-binding-effects-20261009/kop-bindings.so -load-pass-plugin=/workspaces/repository/results/sc-hub-binding-effects-20261009/asm-files.so -passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,ebpfos-static-call-lower,ebpfos-indirect-lower,ebpfos-indirect-discovery,verify -disable-output /workspaces/canonical/20261006-2d3e88d9f/linked-ir
-- `sc-hub-binding-effects-20261009/candidate-static_calls-controls/__SCK__open-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-hub-binding-effects-20261009/candidate.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-hub-binding-effects-20261009/candidate-static_calls-controls/lowered.bc -disable-output
+Saved additions retain field targets, writers, uncertainty and runtime/update identities; changed value-flow prototypes stay open. The summary reports added opaque effects and producer targets, rather than binding closure or admission. Its historical WK `151459` review attributes no SC gain; that snapshot is not today's completed WK headline. The full saved discovery JSONs are parsed here; large graph/name/witness collections retain lengths and field distributions, not complete ordered graphs. Sums across fields may overlap and are not distinct-function coverage.
 
-Observed results (source statements, including failed attempts):
+LLVM 18.1.3 and the saved compiler/input identities remain in the extract. Both initial baseline/candidate attempts abort in `InlineBindings::bind` before SC lowering when newly compiled headers mix with old assembly/KOperation plugins; rebuilding those dependencies from the same frozen tree succeeds. This failure establishes no verifier rejection. A separate first diagnostic mistook byte offset for BTF member index: its native field labels are invalid; the corrected diagnostic matches member bit offset to byte offset times eight. Product analysis was unchanged.
 
-- `sc-hub-binding-effects-20261009/baseline-assembly.json`: failure_clusters.REP MOVSB exception recovery requires its image descriptor=1
-- `sc-hub-binding-effects-20261009/baseline-assembly.json`: failure_clusters.call requires a linked scalar C register ABI=1
-- `sc-hub-binding-effects-20261009/baseline-assembly.json`: failure_clusters.exception recovery required at offset 13: type/data 3, fixup section .text offset 192=4
-- `sc-hub-binding-effects-20261009.tar.gz:artifact-counts`: member_bytes=374632352
-- `sc-hub-binding-effects-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=7
-- `sc-hub-binding-effects-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=43
+Recovered ownership directives and decimal expected IDs match historical `e3a8a9736` and `1f8543dc9`; zero-only directives differ from owned pointer/count declarations. IDs belong to the historical fixture image. The explicit recipe tables retain their distinct headers, saved C++ writer and image-ID consumer. Catalog proof/hash labels establish no new proof or current-image identity; the removed migration route is not restored.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Archive audit and commit metadata are separate records, not workload oracles. This maintenance ran no compiler, verifier, KVM, full image round or fixture and copied no canonical assets. Boot/BusyBox, concurrency equivalence and Linux admission remain unestablished by this record.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+## Retention
 
-Inspection listed 1,837 regular files and read 286 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- sc-hub-binding-effects-20261009/baseline-compiler/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- sc-hub-binding-effects-20261009/candidate-discovery.json: 150604624 bytes of text not read
-- sc-hub-binding-effects-20261009/compiler/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- sc-hub-binding-effects-20261009/compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-hub-binding-effects-20261009.tar.gz.001.csv](sc-hub-binding-effects-20261009.tar.gz.001.csv), [sc-hub-binding-effects-20261009.tar.gz.002.csv](sc-hub-binding-effects-20261009.tar.gz.002.csv), [sc-hub-binding-effects-20261009.tar.gz.003.csv](sc-hub-binding-effects-20261009.tar.gz.003.csv), [sc-hub-binding-effects-20261009.tar.gz.004.csv](sc-hub-binding-effects-20261009.tar.gz.004.csv), [sc-hub-binding-effects-20261009.tar.gz.005.csv](sc-hub-binding-effects-20261009.tar.gz.005.csv), [sc-hub-binding-effects-20261009.tar.gz.006.csv](sc-hub-binding-effects-20261009.tar.gz.006.csv), [sc-hub-binding-effects-20261009.tar.gz.007.csv](sc-hub-binding-effects-20261009.tar.gz.007.csv), [sc-hub-binding-effects-20261009.tar.gz.008.csv](sc-hub-binding-effects-20261009.tar.gz.008.csv), [sc-hub-binding-effects-20261009.tar.gz.009.csv](sc-hub-binding-effects-20261009.tar.gz.009.csv), [sc-hub-binding-effects-20261009.tar.gz.010.csv](sc-hub-binding-effects-20261009.tar.gz.010.csv), [sc-hub-binding-effects-20261009.tar.gz.011.csv](sc-hub-binding-effects-20261009.tar.gz.011.csv), [sc-hub-binding-effects-20261009.tar.gz.012.csv](sc-hub-binding-effects-20261009.tar.gz.012.csv), [sc-hub-binding-effects-20261009.tar.gz.013.csv](sc-hub-binding-effects-20261009.tar.gz.013.csv).
+The unnamed-table and skipped candidate-discovery holds are resolved. Raw remains until this analysis and every linked CSV are pushed and indexed; retirement also checks actual age and current consumers. Earlier positional and diagnostic observations remain preserved.
