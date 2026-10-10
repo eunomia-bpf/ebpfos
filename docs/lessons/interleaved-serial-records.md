@@ -126,6 +126,15 @@ its full checksum passing. The README and 971-row CSV retain all final
 cases, exact notice and recovery; the earlier run's separate printk-buffer
 loss is also explicit. Recovery reran no guest and adds no broader filter.
 
+The [bit-index page-boundary control](../../experiments/proto/bit-index-page-boundary/README.md)
+completed 576 cases / 288 hard timers and exited zero before the exact
+`[    1.290714] reboot: Power down` insertion corrupted the decoded archive.
+Raw `results/px3-bit-index-page-boundary-20261010-01/` retains unchanged
+console, original corrupt archive and `EOFError`, plus a separate recovered
+archive whose full gzip checksum passes. The README and 583-row CSV retain
+all cases, the exact notice and recovery metadata. Recovery reran no guest
+and adds no broader filtering rule.
+
 ## Related lessons
 
 [Guest output attribution](guest-output-attribution.md), [report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).

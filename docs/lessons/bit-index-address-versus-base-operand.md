@@ -1,0 +1,77 @@
+# A memory bit index selects the checked address
+
+A valid base word does not bound a memory bit-string instruction's access.
+Its register index can select a preceding word or an unmapped following
+word, while the register-operand form wraps within the register.
+
+## What happened
+
+The [native bit-index control](../../experiments/proto/bit-index-page-boundary/README.md)
+ran 576 cases in a four-vCPU KVM guest: register BTQ, memory BTQ and unlocked
+memory BTSQ, with six register indices in task and actual hard-timer
+contexts. The base word occupied the last eight bytes of a mapped page,
+followed by an inspected unmapped guard; the preceding word had opposite
+bits 0/63. All cases, guards and context checks passed; guest exit was zero.
+
+Negative indices -64/-1 selected the preceding memory word, while register
+BT used base-input bits 0/63. All 64 negative BTS cases left the named base
+word unchanged; 32 visibly changed the preceding word and 32 started with
+the selected bit already set. All 128 memory cases at indices 64/127 faulted
+on the next word. The observer recorded base+8: 64 supervisor non-present
+read faults (code 0), 64 write faults (code 2). Register BT never faulted.
+
+Raw `results/px3-bit-index-page-boundary-20261010-01/` retains the module,
+disassembly, logs and exact archive recovery. The neighboring
+[583-row CSV](../../experiments/proto/bit-index-page-boundary/measurements.csv)
+retains every case and the original decoder error. The README analyzes it.
+This is native instruction evidence; no compiled component or BPF admission
+ran. Page lifetime, fault recovery and CPU-local context remained intact.
+
+## Root cause
+
+The [Intel BT/BTS reference](https://cdrdv2-public.intel.com/812383/253666-sdm-vol-2a.pdf#page=240)
+distinguishes a register's modulo indexing from a memory bit string.
+Image-revision [bitops.h](https://github.com/eunomia-bpf/ebpfos-linux/blob/b809cfaaf37b/arch/x86/include/asm/bitops.h)
+uses indexed memory forms. The signed memory indices tested here extend the
+actual address beyond the C assembly operand's named eight bytes. A memory
+clobber protects compiler ordering around the fixture but grants no pointer,
+allocation bounds or field-write authority.
+
+The native exception table redirects a fault to a continuation which sets
+status=1 and result=2. That sentinel is a software convention, not a measured
+architectural CF after failure. Successful execution separately returns the
+selected old bit. IRQ-disabled hard-timer context did not disable synchronous
+page faults; page-fault-disable state stayed zero.
+
+## Options and trade-offs
+
+Masking every index to six bits is cheap but changes memory accesses, faults
+and which field BTS writes. Selecting the real indexed word before applying
+a checked load/update preserves the address obligation; exception recovery
+must also retain the operation's status and continuation. Stronger locked
+updates would change the source operation and were not tested. Existing
+compiler bit-string handling is not audited or repaired by this prototype.
+The measured native costs include clocks and a fault observer; they establish
+no compiled performance or concurrency result.
+
+## Decision and rule location
+
+[Design P4, Verification and field write authority](../design.md) own faithful
+address selection and bounds/authority at that address. This lesson records a
+native boundary control and adds no kernel extension, verifier rule, runtime
+admission check or product implementation.
+
+## Notice it early
+
+Place a valid base operand next to both distinguishable mapped storage and a
+real unmapped guard. Compare memory and register forms with the same register
+index. Record CF only on success, fault status separately, actual fault address
+and both mapped words after recovery. Negative instruction indices here do
+not establish legal inputs to a Linux bitmap API. No immediate-index encoding,
+MMIO, concurrent writer, LOCK atomicity, NMI or page reclamation was tested.
+
+## Related lessons
+
+[Unlocked old-bit result](unlocked-bit-carry-contract.md),
+[operand versus full call effects](operand-footprint-not-call-effects.md),
+[hard-interrupt load recovery](hard-interrupt-load-fixup.md).
