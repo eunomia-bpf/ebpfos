@@ -225,6 +225,7 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 - [A compiled exception path lacked the guest’s unwind support](lessons/bpf-exception-unwinder-support.md) — Noreturn terminal emission and configured bpf_throw support failed independently.
 - [Privileged admission tolerated uninitialized stack reads](lessons/privileged-stack-reads.md) — A privilege-dependent load verdict did not establish defined source behavior.
 - [A callable prototype did not establish its execution context](lessons/execution-context.md) — Sleeping, IRQ, RCU and per-CPU contracts had to come from real callers.
+- [A legacy replacement fixture failed in both control and candidate](lessons/legacy-replacement-fixture-shared-failure.md) — A same-image control failed too; unavailable debug exit explains the later timeout, not replacement EIO.
 - [Reference guards and context state](lessons/reference-guard-versus-context-state.md) — Release balance, entry lifetime and preemption state require separate evidence.
 - [Address arithmetic equality did not create pointer authority](lessons/pointer-roundtrip-origin.md) — Round-trip and tag rules needed a complete original pointer graph.
 - [A copied object's address was not the original Linux address](lessons/address-representation-substitution.md) — Map and arena address substitutions changed physical-address calculations and object identity.
@@ -577,6 +578,7 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Infrastructure
 
+- [Whole-image cleanup lacked publication of its analysis and CSV](lessons/raw-retention-before-data-publication.md) — Required explicit-path data publication now precedes raw deletion; publication failure retains the payloads.
 - [Success markers hid a failed QEMU process](lessons/qemu-exit-ignored-after-success-markers.md) — A guest can print passing stage markers before the VM process fails.
 - [Some compiler result tables have no header row](lessons/headerless-result-tables.md) — Positional retention repaired dropped first records while marking information that duplicate inferred keys could not recover.
 - [An interrupted replay left its request outside the pending queue](lessons/interrupted-replay-request.md) — The running marker stranded a failed request, requiring explicit incomplete evidence and a separate fresh timing trial.
@@ -751,6 +753,7 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 - [A PTY put the VM launcher into a stopped process group](lessons/pty-background-guest-launch.md) — The timeout expired without guest execution because QEMU inherited a controlling terminal.
 - [A nested timeout left two completed QEMU guests alive](lessons/nested-timeout-process-group-cleanup.md) — Nested timeout groups require cleanup of the actual owned guest.
 - [A queued experiment worker vanished without an exit record](lessons/unrecorded-orchestrator-termination.md) — Durable phase outcomes enabled bounded resume without inventing a stopping cause.
+- [A control attempt failed before constructing its guest image](lessons/undiagnosed-initramfs-preparation-failure.md) — A pre-guest initramfs failure remains undiagnosed and cannot become a verifier verdict.
 - [The guest root did not provide a writable mountpoint parent](lessons/guest-mountpoint-parent.md) — The portal preflight failed before either controller when it tried to create a directory under /mnt.
 - [A raw BTF fixture did not tell libbpf its pointer width](lessons/raw-btf-pointer-width-inference.md) — A custom integer name left architecture inference unknown despite a 64-bit host.
 - [An L1 image from another configuration had different source layouts](lessons/configured-btf-layout-cohort.md) — Reusing a NET-enabled build for NET-disabled canonical IR produced missing field descriptions.
