@@ -2,7 +2,7 @@
 
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
-The [split globals and effect history review](history/2026-10-10-lessons-fragments-and-effects-followup.md) extends fixed source coverage through `4a8490921`: three completed lessons and two related updates. Six publication omissions are restored by hand; four later owner publications are included only for indexing. Its adjacent CSV and compressed checks retain source and publication boundaries. The [preceding decoded bytes and retry effects review](history/2026-10-10-lessons-decoded-and-retried-followup.md) keeps its `e5511de6` scope.
+The [continuation and rollback review](history/2026-10-10-lessons-reentry-and-rollback-followup.md) extends fixed source coverage through `fcf7e2104`: seven completed lessons, three related updates and two separately documented traps, with duplicate CMPXCHG evidence consolidated. Seven publication omissions are restored by hand; two later producer publications are included only for indexing. Its adjacent CSV and compressed checks retain source and publication boundaries. The [preceding split-global and effect-history review](history/2026-10-10-lessons-fragments-and-effects-followup.md) keeps its `4a8490921` scope.
 
 The [linked-entry, notifier and instruction-state review](history/2026-10-10-lessons-linked-and-notifier-followup.md) retains fixed source coverage through `c808525f`: two new traps, thirteen completed records and one related update. Seven publication omissions were restored by hand, with four later owner publications included only for indexing. Its adjacent CSV and compressed checks retain source and publication boundaries.
 
@@ -95,11 +95,13 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [GlobalOpt fragments can overstate BTF variable storage](lessons/globalopt-fragments-overstate-btf-var.md) — Split globals kept the original record type, causing optional BTF fallback instead of independent global checking.
 - [NEG and complement/addition produce different carry flags](lessons/negation-expansion-complements-carry-flags.md) — Equal negated integers hid opposite CF/AF and different following ADC results in every measured pair.
 - [Failed register CMPXCHG retains separate destination upper bits](lessons/cmpxchg-register-failure-retains-destination-upper-bits.md) — A same-value assignment in pseudocode did not predict a physical narrow destination write on the measured AMD register form.
+- [Aliased XADD outputs need the sum write last](lessons/xadd-sum-write-wins-over-old-value-output.md) — An executed native expansion preserved addition flags but restored the old value over the sum when the operand fields aliased.
 - [BTF union members start at zero](lessons/btf-union-members-start-at-zero.md) — A nested struct retains the callback offset after libbpf rejects a nonzero union member.
 - [A negative control used a proven-dead select arm](lessons/negative-control-used-a-proven-dead-arm.md) — An independent input keeps the oversized length feasible; the proven-small path is checked separately.
 - [A control used an unavailable ElementType constructor](lessons/llvm-elementtype-attribute-construction.md) — The LLVM 18 typed-attribute API repaired a failed host control without removing its assembly operand contract.
 - [LLVM debug arrays need an iterator copy into SmallVector](lessons/llvm-debug-arrays-need-iterator-copy.md) — The retained-node wrapper rejected a direct constructor; copying its iterator range kept existing parameter facts.
 - [Named-metadata iteration yields pointer values](lessons/named-metadata-iterator-yields-pointer-values.md) — Binding a mutable reference to a temporary node pointer failed compilation, separately from counting debug intrinsics as dispatch calls.
+- [Debug intrinsics inflated callable-target counts](lessons/debug-intrinsics-are-callbase.md) — A host dispatcher assertion counted debug intrinsics as targets until its intended callable population was made explicit.
 - [Dispatcher publication depended on host allocation order](lessons/dispatcher-publication-order-used-host-addresses.md) — Sorting generated function entries by name kept report allocations from changing dispatcher-array and metadata order.
 - [Linked instruction bytes did not retain the assembly object's relocations](lessons/linked-instructions-lost-relocation-context.md) — Restoring retained source objects recovered local literal and recovery-label context that exact linked instruction extents lacked.
 - [Assembly rebinding compared against a rebuilt image](lessons/assembly-rebind-used-rebuilt-image.md) — Streaming the original archived ELF repaired a comparison that had selected a newer neighboring vmlinux file.
@@ -577,6 +579,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Components and switching
 
+- [Local rollback cannot retract consumed pipe output](lessons/px1-rollback-consumed-pipe.md) — Restored request fields and successful retries still repeated bytes already observed by another process.
+- [Draining a shared pipe is not one producer's inverse](lessons/px1-rollback-shared-pipe-drain.md) — Full and count-limited drains lost another producer's completed output despite correct restored fields or remaining lengths.
 - [Primary page permissions did not cover direct-map aliases](lessons/primary-page-permissions-versus-direct-map-aliases.md) — Alternate views need the same backing and permissions; August checks cover selected aliases, not every possible mapping.
 - [Component identity was mistaken for entry-method identity](lessons/component-identity-collapsed-entry-methods.md) — Historical set/edge reader permits distinct methods in one component; duplicate methods still refuse; compiled typed-entry linking remains open.
 - [Checking a call table once depended on unchanged bindings](lessons/cached-call-target-checks-versus-immutable-bindings.md) — Reverted private-executor cache tested renewed admission, while unchanged-epoch binding lifetime and the withdrawal diagnostic were unestablished.
@@ -795,6 +799,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [Native continuation cost depends on work and loop organization](lessons/px2-native-continuation-size-and-cost.md) — Direct-call steps amortized state work differently across workloads, and fewer entries did not always reduce cycles.
 - [Unmapped user pages were counted as physically reclaimed](lessons/unmapped-user-pages-versus-physical-reclamation.md) — August retirement counted poisoning and failed old-address probes; it did not measure final physical-page release.
 - [Shared range checking changed the provider oracle’s diagnostic](lessons/shared-verifier-check-renamed-provider-diagnostic.md) — The provider negative fixture checked both errno and rejection text; the shared range check emitted the other program mode’s label.
 - [Counting GEP instructions missed inbounds constant expressions](lessons/px2-inbounds-count-omitted-constant-expressions.md) — A correct assigned-instruction count was wrongly extended to absence of constant operands and debug uses.
@@ -1049,6 +1054,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [A sequential tar reader stopped at concatenated gzip members](lessons/concatenated-gzip-tar-stream-reader.md) — Separate gzip decoding and sequential tar interpretation recovered complete cached verdicts after the first audit reader failed.
+- [A history-buffer bound must precede its indexed read](lessons/px1-reader-history-buffer-bound.md) — A fortified host diagnostic rejected unchecked remaining-length arithmetic before any guest ran.
 - [An IRQ stub used a header-local trap marker after it was undefined](lessons/irq-entry-header-local-trap-marker.md) — A post-include IRQ macro used an undefined private marker; the same literal repaired source scope, without a retained build or IRQ result.
 - [Claiming an I/O resource did not reserve boot RAM](lessons/io-resource-claim-versus-boot-ram-reservation.md) — Early allocator reservation and later staging ownership are separate; old memmap control already excluded the RAM.
 - [Build-wiring text extraction omitted repeated Make declarations](lessons/make-target-text-extraction.md) — Historical parser repaired for adjacent declarations; active commands and execution were not established.
