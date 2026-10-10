@@ -1,47 +1,15 @@
-# px3-xsaveopt-header-edits-20261010-01
+# Saved-header edits do not replace optimized-save restore history
 
-Recorded 2026-10-10 from `results/px3-xsaveopt-header-edits-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xsaveopt-header-edits-20261010-01/`. [Measurements](px3-xsaveopt-header-edits-20261010-01.measurements.csv) preserve native XSAVE/XSAVEOPT observations after standard or compacted restore, saved vector-word overwrites, current format/presence-header edits, masks, fillers, repeats and terminal success. Four-vCPU/512-MiB QEMU KVM uses native Linux 7.1.8-b809cfaaf37b-dirty #63 with GCC 13.3/ld 2.42, AMD EPYC 7R12, XCR0 7 and enabled span 832. There is no BPF admission or JIT experiment.
 
-The existing committed document records experiment context and inputs:
+A CPU-1 thread owns the FPU and disables preemption and interrupts around assembly. It restores a valid patterned seed, overwrites saved vector words with scalar stores and optionally changes XCOMP_BV or clears XSTATE_BV. It then saves fresh ordinary reference state and optimized state back to the seed, restoring valid original state before ordinary C resumes. No altered seed is restored afterward and no vector-register write intervenes.
 
-From [docs/lessons/xsaveopt-destination-depends-on-restore-history.md](../../../docs/lessons/xsaveopt-destination-depends-on-restore-history.md):
+[Audit groups](px3-xsaveopt-header-edits-20261010-01.audit-groups.csv) show that changing the current format field does not reverse the payload behavior established by the last restore: standard-history selected slots retain filler, while compacted-history selected slots refresh. Clearing presence bits can make XSAVEOPT set them again without refreshing the standard-history payload. Optimized saves retain the current XCOMP_BV. Thus a present bit alone cannot establish that saved payload contains the current register value. Changed-byte maps describe visible differences, including a single presence-header-byte change; equal bytes do not reveal physical writes.
 
-> The saved-header control
-> and its analysis/CSV
-> cite `results/px3-xsaveopt-header-edits-20261010-01/`: one four-vCPU AMD/KVM
-> guest, 288 pairs / 576 studied saves, zero state/register/flag/context failures.
-> Every case records the valid seed header before overwriting saved vector
-> slots and editing memory metadata. No vector write or restore follows those
-> edits before the studied saves; altered images are never restored again.
+[Read-only audit](px3-xsaveopt-header-edits-20261010-01.audit.csv) matches extracted scalar fields and change maps to compressed guest records and reconstructed baseline/reference/optimized samples. It retains prepared/restored/caller register checks, context/flag checks, terminal success and whole-window timing. No guest rerun or raw rewrite occurred. The current [producer assessment](../../../experiments/proto/xsaveopt-header-edits/analysis.md) records the source control; publication remains required before releasing its completion hold.
 
-Recorded command/input/tool observations:
+Current assessment: this refines the existing [restore-history lesson](../../lessons/xsaveopt-destination-depends-on-restore-history.md). Saved memory metadata cannot substitute for processor history or establish refreshed payload. Enabled AVX has identical standard/compacted offsets here; altered images were not restored. There is no arbitrary format-conversion, fault/interrupt FPU-ownership, larger-layout, compiled-lowering, boot or WK conclusion. Elapsed windows include setup, copies and both saves, so no isolated opcode price follows.
 
-- `px3-xsaveopt-header-edits-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-xsaveopt-header-edits-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px3-xsaveopt-header-edits-20261010-01/audit.json.gz`: failures=0
-- `px3-xsaveopt-header-edits-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.978383] PX3_SAVE_EDIT_RESULT cases=288 save_instructions=576 failures=0
-- `px3-xsaveopt-header-edits-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-xsaveopt-header-edits-20261010-01/guest-logs.tar.gz:cpu.log`: bugs		: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass retbleed smt_rsb ibpb_no_ret spectre_v2_user
-- `px3-xsaveopt-header-edits-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.629358] busybox (71) used greatest stack depth: 13808 bytes left
-- `px3-xsaveopt-header-edits-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.980024] busybox (74) used greatest stack depth: 13800 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 16 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xsaveopt-header-edits-20261010-01.001.csv](px3-xsaveopt-header-edits-20261010-01.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
