@@ -323,3 +323,11 @@ u-packet-core-replay-20261010/summary.json,0,json,representative_differential,Ex
 u-packet-core-replay-20261010/summary.json,0,json,opcode_rows_from_wk.total,106
 u-packet-core-replay-20261010/summary.json,0,json,opcode_rows_from_wk.RETURNADDR_opcode_22,104
 u-packet-core-replay-20261010/summary.json,0,json,opcode_rows_from_wk.other_rows_with_call_ABI_diagnostic,2
+u-packet-core-replay-20261010.tar.gz:artifact-counts,0,json,regular_files,26
+u-packet-core-replay-20261010.tar.gz:artifact-counts,0,json,member_bytes,57369
+u-packet-core-replay-20261010.tar.gz:artifact-counts,0,json,extensions..log,18
+u-packet-core-replay-20261010.tar.gz:artifact-counts,0,json,extensions..json,5
+u-packet-core-replay-20261010.tar.gz:artifact-counts,0,json,extensions..disassembly,1
+u-packet-core-replay-20261010.tar.gz:artifact-counts,0,json,extensions..o,1
+u-packet-core-replay-20261010.tar.gz:artifact-counts,0,json,extensions..symbols,1
+u-packet-core-replay-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

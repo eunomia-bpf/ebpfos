@@ -17,18 +17,26 @@ Observed results (source statements, including failed attempts):
 - `v-packed-tables-20261010/differential-multi/bpf-kvm.log`: ADMITTED btf=13 functions=4 globals=5 instructions=746
 - `v-packed-tables-20261010/differential-multi/stock-verifier.log`: processed 21013 insns (limit 1000000) max_states_per_insn 14 total_states 2102 peak_states 706 mark_read 0
 - `v-packed-tables-20261010/differential/bpf-kvm.log`: ADMITTED btf=13 functions=4 globals=4 instructions=390
-- `v-packed-tables-20261010/summary.json`: host.mutable_weak_volatile_atomic_and_mismatched_objects_excluded=true
-- `v-packed-tables-20261010/decimal-units/functions-0.tsv`: rows=2
-- `v-packed-tables-20261010/differential-multi-run.log`: {"entry": "integer_lookup_multi", "paired_cases": 4096, "differences": 0, "distinct_results": 3840}
+- `v-packed-tables-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=8
+- `v-packed-tables-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=27
+- `v-packed-tables-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=4
 
-The extract contains 1,308 observation/field/table rows from 13 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 214 regular files and read 104 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 214 regular files and read 105 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [v-packed-tables-20261010.tar.gz.001.csv](v-packed-tables-20261010.tar.gz.001.csv).

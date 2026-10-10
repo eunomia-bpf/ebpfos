@@ -53,3 +53,14 @@ v-type-current-20261010/summary.json,0,json,unchanged_candidate,find_event_field
 v-type-current-20261010/summary.json,0,json,native_differential_executed,false
 v-type-current-20261010/summary.json,0,json,kvm_executed,false
 v-type-current-20261010/summary.json,0,json,wk_admissions_claimed,0
+v-packed-read-checkpoint-20261010.tar.gz:artifact-counts,0,json,regular_files,38
+v-packed-read-checkpoint-20261010.tar.gz:artifact-counts,0,json,member_bytes,11759945
+v-packed-read-checkpoint-20261010.tar.gz:artifact-counts,0,json,extensions..bc,12
+v-packed-read-checkpoint-20261010.tar.gz:artifact-counts,0,json,extensions..ll,8
+v-packed-read-checkpoint-20261010.tar.gz:artifact-counts,0,json,extensions..log,8
+v-packed-read-checkpoint-20261010.tar.gz:artifact-counts,0,json,extensions..so,4
+v-packed-read-checkpoint-20261010.tar.gz:artifact-counts,0,json,extensions..h,2
+v-packed-read-checkpoint-20261010.tar.gz:artifact-counts,0,json,extensions..patch,1
+v-packed-read-checkpoint-20261010.tar.gz:artifact-counts,0,json,extensions..gz,1
+v-packed-read-checkpoint-20261010.tar.gz:artifact-counts,0,json,extensions..json,2
+v-packed-read-checkpoint-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,4

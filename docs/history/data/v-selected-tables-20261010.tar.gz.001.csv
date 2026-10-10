@@ -693,3 +693,22 @@ v-selected-tables-20261010/wk-affected.json,0,json,verification,verifier_failure
 v-selected-tables-20261010/wk-affected.json,0,json,verifier_class,offset_bounds
 v-selected-tables-20261010/wk-affected.json,0,json,verifier_instruction,9
 v-selected-tables-20261010/wk-affected.json,0,json,verifier_message,"R2 unbounded memory access, make sure to bounds check any such access"
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,regular_files,123
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,member_bytes,41114555
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions..so,10
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions..txt,2
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,2
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions..py,2
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions..patch,3
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions..gz,2
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions..json,10
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions..log,52
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],3
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions..bc,22
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions..o,8
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions..ll,3
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions..md,3
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,extensions..c,1
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,10
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2
+v-selected-tables-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,6

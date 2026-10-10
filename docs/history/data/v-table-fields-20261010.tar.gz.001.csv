@@ -8,6 +8,7 @@ v-table-fields-20261010/primary-units/functions-0.tsv,0,json,columns[3],indirect
 v-table-fields-20261010/primary-units/functions-0.tsv,0,json,columns[4],assembly
 v-table-fields-20261010/primary-units/functions-0.tsv,0,json,malformed_rows,0
 v-table-fields-20261010/primary-units/functions-0.tsv,0,json,header_recognized,true
+v-table-fields-20261010/primary-units/functions-0.tsv,0,json,preface.length,0
 v-table-fields-20261010/primary-units/functions-0.tsv,0,json,schema_known,true
 v-table-fields-20261010/primary-units/functions-0.tsv,0,json,schema_source,named header
 v-table-fields-20261010/primary-units/functions-0.tsv,0,json,outcomes.length,0
@@ -1139,3 +1140,20 @@ v-table-fields-20261010/core-comparison.json,0,json,[3].byte_mask,true
 v-table-fields-20261010/core-comparison.json,0,json,[3].compiled,true
 v-table-fields-20261010/core-comparison.json,0,json,[3].instruction_count_kind,8-byte BPF slots
 v-table-fields-20261010/candidate-inat_get_last_prefix_id/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,regular_files,171
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,member_bytes,31447039
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,extensions..bc,41
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,1
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,extensions..log,66
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,extensions..json,11
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,extensions..py,3
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,extensions..asm,4
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,extensions..o,7
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,extensions..ll,3
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],8
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,extensions..c,2
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,extensions..gz,1
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,extensions..so,23
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,extensions..patch,1
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,7
+v-table-fields-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,23

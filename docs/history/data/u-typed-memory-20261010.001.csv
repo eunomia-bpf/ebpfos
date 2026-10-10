@@ -69,3 +69,6 @@ u-typed-memory-20261010/summary.json,0,json,real_source_control_units_admitted,4
 u-typed-memory-20261010/summary.json,0,json,real_source_scope,"Independent globals for device/task reads; per-CPU and list bodies inlined into diagnostic entries, setter specialized to a valid NULL input. Not a generic whole-image admission result."
 u-typed-memory-20261010/summary.json,0,json,pointer_write_model_status,"Unsafe: field hook admits scalar pointer-slot corruption, and cannot prove walked destination lifetime or identify the current writer subprogram."
 u-typed-memory-20261010/summary.json,0,json,source_table_scope,"Source access metadata; per-CPU slot authority matches original symbol, record extent, named field, offset, width and pointer-slot storage, without typing its pointee or stored value."
+u-typed-memory-20261010:artifact-counts,0,json,regular_files,1
+u-typed-memory-20261010:artifact-counts,0,json,member_bytes,5074
+u-typed-memory-20261010:artifact-counts,0,json,extensions..json,1

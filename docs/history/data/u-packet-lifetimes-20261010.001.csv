@@ -22,3 +22,6 @@ u-packet-lifetimes-20261010/summary.json,0,json,bpf_image,/workspaces/repository
 u-packet-lifetimes-20261010/summary.json,0,json,bpf_image_sha256,75fbd5d403be282215979348837e673c047eae4cf8a7dd75704af9770156ae5d
 u-packet-lifetimes-20261010/summary.json,0,json,host_suite,Existing scalar ABI tests plus sequential/nested lifetime stress pass
 u-packet-lifetimes-20261010/summary.json,0,json,canonical_assets_copied,false
+u-packet-lifetimes-20261010:artifact-counts,0,json,regular_files,1
+u-packet-lifetimes-20261010:artifact-counts,0,json,member_bytes,1352
+u-packet-lifetimes-20261010:artifact-counts,0,json,extensions..json,1

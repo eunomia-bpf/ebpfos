@@ -223,3 +223,7 @@ u-packet-state-replay-20261010/summary.json,0,json,compilation_gain,0
 u-packet-state-replay-20261010/summary.json,0,json,admission_delta,null
 u-packet-state-replay-20261010/summary.json,0,json,source_body_execution,false
 u-packet-state-replay-20261010/summary.json,0,json,scope,"One affected core function, frozen WK recipe; no whole-image batch or KVM load. Packet follow-up checks ended."
+u-packet-state-replay-20261010.tar.gz:artifact-counts,0,json,regular_files,12
+u-packet-state-replay-20261010.tar.gz:artifact-counts,0,json,member_bytes,43725
+u-packet-state-replay-20261010.tar.gz:artifact-counts,0,json,extensions..log,9
+u-packet-state-replay-20261010.tar.gz:artifact-counts,0,json,extensions..json,3

@@ -2777,3 +2777,17 @@ u-typed-memory-20261010/wrong-config-build.log.gz,46633,observation,text,"500 | 
 u-typed-memory-20261010/wrong-config-build.log.gz,65751,observation,text,500 | sta   t14 | i#c  d_e_failnwea y_s__citnxl_ibntef _calcaqsusi_r#e#s_(n.a.m.e)# #___ta tctlraisbsu_t#e#___n(a(mbet##_confst_rductor(_etype c*l) \
 u-typed-memory-20261010/wrong-config-build.log.gz,492973,observation,text,"500 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_,t  _cunllaoscsk, __#_#V_An_aAmReG#S#___c)o       n        s\t"
 u-typed-memory-20261010/wrong-config-build.log.gz,645199,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#27)
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,regular_files,162
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,member_bytes,7784427
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,extensions..log,72
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,extensions..json,7
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,extensions..verifier,35
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,extensions..jit,13
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,extensions..gz,5
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,extensions..diff,5
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,extensions..txt,5
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,extensions..patch,3
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,extensions..fields,8
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,extensions..o,8
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+u-typed-memory-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,8

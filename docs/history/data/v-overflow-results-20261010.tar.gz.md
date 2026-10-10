@@ -22,18 +22,26 @@ Observed results (source statements, including failed attempts):
 - `v-overflow-results-20261010/adjust-baseline-codegen.log`: error: kernel-src/kernel/bpf/verifier.c:14767:6: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): A call to built-in function '__multi3' is not supported.
 - `v-overflow-results-20261010/abi-regression.log`: run("opt", "-load-pass-plugin=" + str(args.abi_plugin.resolve()),
 - `v-overflow-results-20261010/abi-regression.log`: raise RuntimeError(result.stdout + result.stderr)
-- `v-overflow-results-20261010/wk-regression-rows.json`: [8].subprogram_verdicts[0].subprogram=1
-- `v-overflow-results-20261010/wk-regression-rows.json`: [8].subprogram_verdicts[0].verdict=rejected
-- `v-overflow-results-20261010/wk-regression-rows.json`: [8].verdict_cache_key=c885d5de3f87698315d0f52a6a76533e645f6f6536c172ca70c1910f5dab0213
+- `v-overflow-results-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=6
+- `v-overflow-results-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=6
+- `v-overflow-results-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=2
 
-The extract contains 1,383 observation/field/table rows from 12 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 138 regular files and read 74 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 138 regular files and read 75 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [v-overflow-results-20261010.tar.gz.001.csv](v-overflow-results-20261010.tar.gz.001.csv).

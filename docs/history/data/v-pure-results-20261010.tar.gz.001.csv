@@ -138,6 +138,7 @@ v-pure-results-20261010/baseline-exact-units/functions-0.tsv,0,json,columns[3],i
 v-pure-results-20261010/baseline-exact-units/functions-0.tsv,0,json,columns[4],assembly
 v-pure-results-20261010/baseline-exact-units/functions-0.tsv,0,json,malformed_rows,0
 v-pure-results-20261010/baseline-exact-units/functions-0.tsv,0,json,header_recognized,true
+v-pure-results-20261010/baseline-exact-units/functions-0.tsv,0,json,preface.length,0
 v-pure-results-20261010/baseline-exact-units/functions-0.tsv,0,json,schema_known,true
 v-pure-results-20261010/baseline-exact-units/functions-0.tsv,0,json,schema_source,named header
 v-pure-results-20261010/baseline-exact-units/functions-0.tsv,0,json,outcomes.length,0
@@ -2123,6 +2124,7 @@ v-pure-results-20261010/candidate-units/functions-0.tsv,0,json,columns[3],indire
 v-pure-results-20261010/candidate-units/functions-0.tsv,0,json,columns[4],assembly
 v-pure-results-20261010/candidate-units/functions-0.tsv,0,json,malformed_rows,0
 v-pure-results-20261010/candidate-units/functions-0.tsv,0,json,header_recognized,true
+v-pure-results-20261010/candidate-units/functions-0.tsv,0,json,preface.length,0
 v-pure-results-20261010/candidate-units/functions-0.tsv,0,json,schema_known,true
 v-pure-results-20261010/candidate-units/functions-0.tsv,0,json,schema_source,named header
 v-pure-results-20261010/candidate-units/functions-0.tsv,0,json,outcomes.length,0
@@ -2906,3 +2908,21 @@ v-pure-results-20261010/candidate-adjust_scalar_min_max_vals/codegen.log,11,obse
 v-pure-results-20261010/candidate-adjust_scalar_min_max_vals/codegen.log,13,observation,text,"error: kernel-src/kernel/bpf/verifier.c:14770:6: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): A call to built-in function '__multi3' is not supported."
 v-pure-results-20261010/candidate-adjust_scalar_min_max_vals/codegen.log,15,observation,text,"error: kernel-src/kernel/bpf/verifier.c:14770:6: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): only small returns supported"
 v-pure-results-20261010/candidate-adjust_scalar_min_max_vals/types.log,2,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":6,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":10,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,regular_files,180
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,member_bytes,48610378
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions..bc,59
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions..log,63
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions..json,9
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions..patch,1
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions..py,3
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,2
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions..txt,2
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions..o,4
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],6
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions..gz,1
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions..so,24
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions..h,1
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions..md,4
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,extensions..c,1
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,4
+v-pure-results-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,24

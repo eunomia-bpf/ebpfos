@@ -387,3 +387,8 @@ u-percpu-retirement-20261010/missing-argument-tests.json,0,json,[0].argv[15],.bu
 u-percpu-retirement-20261010/missing-argument-tests.json,0,json,[0].build_rc,0
 u-percpu-retirement-20261010/missing-argument-tests.json,0,json,[0].elapsed_s,4.810941679403186
 u-percpu-retirement-20261010/missing-argument-tests.json,0,json,[0].run_rc,2
+u-percpu-retirement-20261010.tar.gz:artifact-counts,0,json,regular_files,30
+u-percpu-retirement-20261010.tar.gz:artifact-counts,0,json,member_bytes,29761
+u-percpu-retirement-20261010.tar.gz:artifact-counts,0,json,extensions..log,21
+u-percpu-retirement-20261010.tar.gz:artifact-counts,0,json,extensions..json,8
+u-percpu-retirement-20261010.tar.gz:artifact-counts,0,json,extensions..patch,1

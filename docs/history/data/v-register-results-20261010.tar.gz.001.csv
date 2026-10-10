@@ -282,6 +282,7 @@ v-register-results-20261010/printk-units/functions-0.tsv,0,json,columns[3],indir
 v-register-results-20261010/printk-units/functions-0.tsv,0,json,columns[4],assembly
 v-register-results-20261010/printk-units/functions-0.tsv,0,json,malformed_rows,0
 v-register-results-20261010/printk-units/functions-0.tsv,0,json,header_recognized,true
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,preface.length,0
 v-register-results-20261010/printk-units/functions-0.tsv,0,json,schema_known,true
 v-register-results-20261010/printk-units/functions-0.tsv,0,json,schema_source,named header
 v-register-results-20261010/printk-units/functions-0.tsv,0,json,outcomes.length,0
@@ -1010,6 +1011,7 @@ v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,columns
 v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,columns[4],assembly
 v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,malformed_rows,0
 v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,header_recognized,true
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,preface.length,0
 v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,schema_known,true
 v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,schema_source,named header
 v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,outcomes.length,0
@@ -1040,3 +1042,20 @@ v-register-results-20261010/regressions/rcu_normal_store/types.log,2,observation
 v-register-results-20261010/regressions/rcu_normal_store/types.log,6,observation,text,pointer_result_abi _parse_integer_fixup_radix
 v-register-results-20261010/regressions/rcu_expedited_store/types.log,2,observation,text,"{""call_parameters"":12,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":2,""user_address_copies"":0}"
 v-register-results-20261010/regressions/rcu_expedited_store/types.log,6,observation,text,pointer_result_abi _parse_integer_fixup_radix
+v-register-results-20261010.tar.gz:artifact-counts,0,json,regular_files,170
+v-register-results-20261010.tar.gz:artifact-counts,0,json,member_bytes,92196981
+v-register-results-20261010.tar.gz:artifact-counts,0,json,extensions..json,8
+v-register-results-20261010.tar.gz:artifact-counts,0,json,extensions..bc,49
+v-register-results-20261010.tar.gz:artifact-counts,0,json,extensions..log,64
+v-register-results-20261010.tar.gz:artifact-counts,0,json,extensions..o,8
+v-register-results-20261010.tar.gz:artifact-counts,0,json,extensions..py,1
+v-register-results-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],6
+v-register-results-20261010.tar.gz:artifact-counts,0,json,extensions..ll,2
+v-register-results-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,2
+v-register-results-20261010.tar.gz:artifact-counts,0,json,extensions..c,1
+v-register-results-20261010.tar.gz:artifact-counts,0,json,extensions..so,26
+v-register-results-20261010.tar.gz:artifact-counts,0,json,extensions..gz,1
+v-register-results-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,1
+v-register-results-20261010.tar.gz:artifact-counts,0,json,extensions..patch,1
+v-register-results-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,8
+v-register-results-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,26

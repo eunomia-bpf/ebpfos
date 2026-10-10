@@ -26,18 +26,26 @@ Observed results (source statements, including failed attempts):
 - `v-finite-loads-20261010/baseline-run.log`: RuntimeError: bpf KVM did not complete; see raw serial
 - `v-finite-loads-20261010/differential-baseline/bpf-kvm.log`: libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
 - `v-finite-loads-20261010/differential-baseline/bpf-kvm.log`: libbpf: prog '__v_scalar_driver': failed to load: -EACCES
-- `v-finite-loads-20261010/wk-affected.json`: [2].subprogram_verdicts[0].raw_function=__wk_btf_63616368656d6f64653270726f7476616c
-- `v-finite-loads-20261010/wk-affected.json`: [2].subprogram_verdicts[0].subprogram=1
-- `v-finite-loads-20261010/wk-affected.json`: [2].subprogram_verdicts[0].verdict=rejected
+- `v-finite-loads-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=16
+- `v-finite-loads-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=7
+- `v-finite-loads-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=12
 
-The extract contains 1,599 observation/field/table rows from 18 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 263 regular files and read 151 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 263 regular files and read 152 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [v-finite-loads-20261010.tar.gz.001.csv](v-finite-loads-20261010.tar.gz.001.csv).

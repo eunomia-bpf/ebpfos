@@ -1482,3 +1482,22 @@ v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].verification,veri
 v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].verifier_class,offset_bounds
 v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].verifier_instruction,104
 v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,regular_files,138
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,member_bytes,25720279
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions..so,6
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions..log,62
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions..bc,29
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions..o,8
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions..gz,1
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions..json,12
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions..ll,1
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],8
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions..patch,1
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions..py,3
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions..md,3
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions..c,2
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,1
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,extensions..h,1
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,6
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,6
+v-overflow-results-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,2

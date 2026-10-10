@@ -1082,3 +1082,19 @@ v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-sta
 v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/overlay/tools/componentizer/idioms/address_value_arguments.h,95410225683f628e626c9ebcbdbf1ab59bdc592d593055c67992fefa4a0eaec1
 v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/overlay/tools/componentizer/idioms/checked_pointer_reads.h,4762d4e652c450b962d86fb4c98016e72f3c95331032cff002c524f52a1c453c
 v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/overlay/tools/componentizer/idioms/test_frozen_pointer_reads.py,fc1c3b082e1a320e3284c8e5a30fc898d170651551a9ec99ec3f3adf408312e4
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,regular_files,157
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,member_bytes,28270880
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,extensions..py,2
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,extensions..so,24
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,extensions..gz,2
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,extensions..diff,1
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,extensions..h,2
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],5
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,extensions..json,10
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,extensions..bc,39
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,extensions..ll,4
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,extensions..c,2
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,extensions..log,58
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,extensions..o,8
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,24
+v-frozen-pointer-reads-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,8
