@@ -21,3 +21,5 @@ Compact line records permit streaming with modest effort. A whole-document forma
 ## Notice it early
 
 Round-trip output through the actual downstream parser on a small complete fixture. Check record boundaries as well as JSON syntax.
+
+The 2026-10-10 [addressable-effects record](../history/data/sc-addressable-effects-20261010.md) exposed the converse reader defect: compact `before.jsonl` call-effect records were selected as text but never parsed as structured data. The reporting reader now parses actual line records and retains their fields under original `source_lines` coordinates. A saved whole JSON object is still read as a whole object; its filename alone does not establish a line-record contract. Malformed records retain an explicit extraction limit. The saved C++ `probe.cpp` writer establishes function, instruction, callee, read/write effects, memory categories and attribute flags. These are scoped source-analysis results, not guest execution or a closed callback target set. No canonical input was copied or compiler rerun performed.

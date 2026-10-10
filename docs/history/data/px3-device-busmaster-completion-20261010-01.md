@@ -4,16 +4,7 @@ Recorded 2026-10-10 from `results/px3-device-busmaster-completion-20261010-01`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/proto/device-busmaster-completion/README.md](../../../experiments/proto/device-busmaster-completion/README.md):
-
-> Raw: `results/px3-device-busmaster-completion-20261010-01/`, retaining
-> compressed console, complete original kernel/CPU log archive, module,
-> disassembly, build log, headers, config and commands. Original archive passes
-> its full gzip checksum; no extraction error, recovery or guest rerun occurred.
-> No host compiler warnings, guest BUG/WARNING or clock-watchdog notices were
-> found. Adjacent measurements.csv commits
-> **84 rows / 12,241 bytes**: all 80 cases, device, result, CPU and exit.
-> All raw remains retained.
+Experiment context and CSV data: [experiments/proto/device-busmaster-completion/README.md](../../../experiments/proto/device-busmaster-completion/README.md).
 
 Recorded command/input/tool observations:
 
@@ -22,14 +13,14 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `px3-device-busmaster-completion-20261010-01/probe-disassembly.log.gz`: bbf: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-device-busmaster-completion-20261010-01/build.log.gz`: bbf: R_X86_64_PLT32	__stack_chk_fail-0x4
 - `px3-device-busmaster-completion-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
 - `px3-device-busmaster-completion-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.518078] busybox (74) used greatest stack depth: 13808 bytes left
 - `px3-device-busmaster-completion-20261010-01/guest-logs.tar.gz:kernel.log`: [   25.054355] PX3_DMABME_RESULT trials=80 words=5120 joins=240 failures=0 config_errors=0 slow_waits=0 error=0
 - `px3-device-busmaster-completion-20261010-01/guest-logs.tar.gz:kernel.log`: [   25.054768] busybox (77) used greatest stack depth: 13216 bytes left
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+The native KVM control submits DMA commands to QEMU’s EDU PCI device while keeping bus mastering enabled, clearing it before or after submission, restoring it while active, or clearing it after completion. The [CSV](px3-device-busmaster-completion-20261010-01.001.csv) retains per-case command, permission, destination and timing observations. A command can clear RUN and raise its completion cause while the destination stays poisoned when permission remains clear. Restoring permission after completion does not write the destination; a fresh submission with permission enabled supplies the data control. All buffers remain allocated throughout. These device-specific observations still distinguish permission from command completion; they establish no cancellation or buffer-reclamation guarantee, and no compiled eBPF ran.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
@@ -44,5 +35,7 @@ Key-data format revision: 2.
 Reader inspection version: 9.
 
 Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [px3-device-busmaster-completion-20261010-01.001.csv](px3-device-busmaster-completion-20261010-01.001.csv).

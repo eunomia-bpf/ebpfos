@@ -540,9 +540,16 @@ def analyze(names, refresh=False):
             if "[preview omits middle]" in content and base.endswith((".json", ".jsonl", ".csv", ".tsv")):
                 limitations.append(f"{member}: structured text exceeds the preview; full table extraction pending")
                 values.append([member, 0, "limitation", "table", "truncated preview; not a complete table"])
-            elif kind not in {"log_key_lines", "log_key_counts"} and (base.endswith(".json") or kind in {"table_summary", "artifact_summary"}):
+            elif kind not in {"log_key_lines", "log_key_counts"} and (base.endswith((".json", ".jsonl")) or kind in {"table_summary", "artifact_summary"}):
                 try:
-                    parsed = json.loads(content)
+                    if base.endswith(".jsonl"):
+                        try:
+                            parsed = json.loads(content)
+                        except json.JSONDecodeError:
+                            parsed = {"source_lines": {str(number): json.loads(line)
+                                      for number, line in enumerate(content.splitlines(), 1) if line.strip()}}
+                    else:
+                        parsed = json.loads(content)
                 except json.JSONDecodeError:
                     limitations.append(f"{member}: JSON parsing failed; preserved diagnostic lines only")
                 else:
@@ -734,6 +741,10 @@ def analyze(names, refresh=False):
             for document, paragraph in contexts:
                 # Context is a historical statement, not newly asserted truth.
                 paragraph = paragraph.strip()
+                if (re.search(r"\b[0-9][0-9,]*\s+rows?\b", paragraph, re.I)
+                        or re.search(r"\.csv[^\n]*\b[0-9][0-9,]*\s+bytes?\b", paragraph, re.I)):
+                    lines += [f"Experiment context and CSV data: [{document}](../../../{document}).", ""]
+                    continue
                 if len(paragraph) > 1600:
                     paragraph = paragraph[:1600] + " [context excerpt ends]"
                 paragraph = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", paragraph)
