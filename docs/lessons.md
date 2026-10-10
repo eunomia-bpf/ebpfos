@@ -110,6 +110,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Globalizing maps did not repair section relocations](lessons/map-section-relocations.md) — Two-map controls caught a relocation still naming the wrong storage object.
 - [ENUM64 encoding for map_extra failed before verifier admission](lessons/libbpf-enum64-map-definition.md) — Verify the consumer's actual map encoding before attributing a failure to stock instruction checks.
 - [A socket-filter feature probe failed on a networking-disabled guest](lessons/feature-probe-configuration-mismatch.md) — An available syscall probe exposed the real source rejection without an admission gain.
+- [A newer component flag invalidated every load on the older image](lessons/unsupported-component-load-flag.md) — Load modes must match the actual image and the stated experiment.
 - [Dead-code elimination deleted the program license](lessons/license-load-metadata.md) — Compiler-owned load metadata needed retention through unit merging and GlobalDCE.
 - [Kernel IR wrappers need matching LLVM module flags](lessons/px2-wrapper-module-flags.md) — The diagnostic wrapper module declared a different wchar ABI from the canonical kernel IR.
 - [Fault recovery does not supply a result value by itself](lessons/unmapped-load-register-retention.md) — The native fixup skipped an instruction and preserved the destination’s earlier value; explicit initialization produced zero.
@@ -207,6 +208,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [A numeric counter or free call did not prove lifetime](lessons/allocation-reference-protocols.md) — Owning producers, aliases and cleanup paths had to compile together.
 - [Global helpers lost caller-held preemption and RCU state](lessons/global-scope-effects.md) — Independent prototype checks could not transfer scope effects across the call.
 - [Source inventories did not establish exclusive ownership](lessons/source-census-authority.md) — Missing pointer members, interior aliases and ambiguous views limited discovery claims.
+- [Pointer canonicalization erased an explicit first-field path](lessons/zero-offset-member-path.md) — Equal byte addresses can retain different source member paths.
 - [An arena reservation was not a trapping guard page](lessons/reserved-arena-guard.md) — Allocation exclusion did not detect invalid accesses.
 - [Hard interrupts can arrive during softirq processing](lessons/hardirq-nests-over-softirq.md) — The recorded failed assumption treated interrupt context bits as mutually exclusive.
 - [Machine instruction results need different verifier contracts](lessons/koperation-scalar-and-irq-token.md) — integer machine results, pointer capabilities and saved IRQ-state tokens cannot share one abstract contract.
@@ -460,6 +462,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Crossing failure causes with idiom sets hid the largest cluster](lessons/failure-cause-clustering.md) — Candidate labels fragmented one compiler cause into many rows.
 - [A resolved name was counted before its targets were followed](lessons/barrier-dependency-closure.md) — Static-call graph correction reduced an apparent 4,998 removals to 53.
 - [A -524 test-run return was not execution](lessons/test-run-not-execution.md) — Stock admission and unsupported syscall test-run needed separate results.
+- [Admitted objects were offered to a guest without composition devices](lessons/composition-prerequisites.md) — An admission image may lack the runtime needed to invoke its objects.
 - [Synthetic probes were counted as source admission](lessons/source-less-admissions.md) — Specialized or empty entries did not establish the original function body.
 - [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — Substituted pointer values and missing calls invalidated the successor’s claimed verifier progress.
 - [Different cohorts and recipes were compared as one compiler delta](lessons/measurement-identity-drift.md) — Changing inputs, source selection or execution windows invalidated causal gains.
