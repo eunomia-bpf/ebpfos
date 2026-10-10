@@ -1,0 +1,27 @@
+# Privileged admission tolerated uninitialized stack reads
+
+Passing stock admission under privilege can permit behaviors that another load context would reject. Uninitialized stack bytes remain a source/compiler correctness question.
+
+## What happened
+
+[574e3516](https://github.com/eunomia-bpf/ebpfos/commit/574e3516) records the CAP_PERFMON uninitialized-stack observation preserved in the original index. The [V round archive](../history/2026-10-10-v-verifier-rounds.md) retains actual load contexts and failures. This lesson is scoped to that kernel/privilege configuration; it is not a claim that all programs or kernels admit such reads.
+
+## Root cause
+
+Inference: admission was at risk of being treated as a stronger initialization guarantee than the privileged stock path supplied. Native comparison cannot make undefined source inputs a general proof.
+
+## Options and trade-offs
+
+Loading with the actual required privileges is honest but must report them. Reducing privileges can reveal additional safety restrictions without changing the verifier, at possible feature cost. Initializing genuine compiler-owned scratch avoids accidental garbage reads; blindly zeroing original source storage can change defined Linux behavior. Both need contextual source analysis, stock controls and performance measurement; P3/P4 forbids invented claims.
+
+## Decision and rule location
+
+[AGENTS.md Safety invariant and Execution evidence](../../AGENTS.md) require real verifier identities and raw failures. [Design P4](../design.md) separately requires faithful lowering.
+
+## Notice it early
+
+Record loader capabilities and audit scratch initialization. Do not infer source equivalence from privileged load success.
+
+## Related lessons
+
+[source less admissions](source-less-admissions.md), [shared state extraction](shared-state-extraction.md), [global verification attribution](global-verification-attribution.md).

@@ -26,6 +26,14 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Native call ABIs exceeded BPF registers and return forms](lessons/bpf-call-abi.md) — Wide arguments and aggregate returns needed generic compiler lowering.
 - [Unlifted x86 constraints reached LLVM BPF](lessons/assembly-backend-residue.md) — Register and condition-code errors were lifting failures, not verifier rejections.
 - [LLVM 18 BPF did not emit a plain fence](lessons/llvm-fence.md) — A memory-ordering operation cannot be discarded to get code generation.
+- [Making shared globals private let O2 erase their behavior](lessons/shared-state-extraction.md) — Extraction changed visibility before verification ever saw the source accesses.
+- [Exception-table types had different recovery semantics](lessons/exception-table-types.md) — User-copy, padded-word and MSR fixups could not share one generic recovery rule.
+- [LLVM MC silently ignored explicit .reloc](lessons/explicit-relocations.md) — Bare instruction encoding omitted source relocation meaning.
+- [Non-text section sequences looked like executable instructions](lessons/nontext-sections.md) — Section data and push/pop directives needed interpretation before MC binding.
+- [MC expressions outlived their parser context](lessons/mc-parser-lifetime.md) — Release-mode comparisons missed a real compiler use-after-free.
+- [Instruction values alone did not preserve machine effects](lessons/machine-flags-and-atomicity.md) — Flags, widths, addresses, DF and LOCK semantics needed explicit lifting.
+- [Feature selection and the native oracle had to match the guest](lessons/configured-machine-features.md) — Configured alternatives and unsupported AVX instructions limited conclusions.
+- [Lifting vector code exposed BPF stack limits](lessons/assembly-stack-and-vectors.md) — Emitted IR was progress, but large private frames still failed stock-scale compilation.
 
 ## Verification model
 
@@ -38,6 +46,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Repeated narrow contracts signaled a memory-model gap](lessons/typed-memory-model.md) — Per-pattern field and pointer rules could not replace one coherent typed-object contract.
 - [Arena acceptance did not prove object memory safety](lessons/arena-confinement.md) — Confinement and successful casts left type, lifetime and fault semantics unresolved.
 - [An arena free call returned without freeing the intended page](lessons/arena-free-representation.md) — Address-space conversion changed the value consumed by the allocator.
+- [Pointer-return functions could not be BTF-global](lessons/pointer-return-globals.md) — Static caller-context checks remained necessary for real pointer returns.
+- [Admitted faulting reads could return zero](lessons/fault-semantics.md) — JIT exception recovery differed from native Linux fault behavior.
+- [Privileged admission tolerated uninitialized stack reads](lessons/privileged-stack-reads.md) — A privilege-dependent load verdict did not establish defined source behavior.
 
 ## Components and switching
 
@@ -47,3 +58,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Tracing and ops-table hooks were not a general replacement runtime](lessons/substitution-hooks.md) — ftrace, fentry, freplace and struct_ops had distinct context and lifetime limits.
 - [Redirecting methods did not transfer a live object](lessons/live-object-ownership.md) — Bounded live-file results and hook demos needed honest ownership limits.
 - [Per-call staging changed shared-object semantics](lessons/copy-in-staging.md) — Copy-in and delayed writeback obscured aliasing, partial effects and concurrent visibility.
+
+## Measurement
+
+- [A successful callee was mistaken for the named root](lessons/global-verification-attribution.md) — Own-body admission needs the stock verifier’s success for that function.
+- [Crossing failure causes with idiom sets hid the largest cluster](lessons/failure-cause-clustering.md) — Candidate labels fragmented one compiler cause into many rows.
+- [A resolved name was counted before its targets were followed](lessons/barrier-dependency-closure.md) — Static-call graph correction reduced an apparent 4,998 removals to 53.
