@@ -1,0 +1,7 @@
+entry,expect_calls,probability_values
+tree_inline_entry,0,
+guard_inline_entry,0,
+hint_inline_entry,1,8.906250e-01
+tree_shared_entry,0,
+guard_shared_entry,0,
+hint_shared_entry,1,8.906250e-01
