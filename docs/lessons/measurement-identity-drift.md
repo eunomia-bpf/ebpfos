@@ -14,6 +14,8 @@ The [July 2 SWE-agent reproduction](https://github.com/eunomia-bpf/ebpfos/blob/d
 
 The earlier [June 15 W1 evidence review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-15-w1-branch-probe-review-fix.md) found trace-line totals mixed across runs and a paper table without its raw run ID. It aligned the actual trace counts, candidate rates, preprocessing hashes and normalized release hashes with `results/workloads/runs/20260615T-parent-key-poc/` and that run’s phase1 artifacts. The same repair separated artifact_environment=kvm from metric_basis_environment=host for the branch-probe hit-rate row: copying a host metric into guest-produced JSON did not make it a guest measurement. This is an observed reporting/cohort mismatch, not a reason for a product identity gate.
 
+The 2026-10-05 [dc7d refresh](../history/m2-busybox-unified-rounds.md) exposed drift inside one nominal run: its first image link used `scalar_declarations10`, but the retained-IR replay used a concurrently changed shared LLVM plugin adding 58 narrowed definitions. The unpublished `native-unfrozen/` attempt preserves both logs. One private plugin built from committed `0cb378f0` then supplied both links, each reporting ten scalar declarations, with the affected cached full-LTO object invalidated. Raw: `results/m2-repin-dc7d-20261005.tar.gz`. Freezing the actual small producer prevented this observed image/IR mismatch; the repair itself changed compiled/admitted/running counts by zero. It did not require copying canonical IR or adding a product identity gate.
+
 ## Root cause
 
 Inference: shared names and totals concealed changed experiment inputs. More observed calls can come from a different measurement window, not improved code.
