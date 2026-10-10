@@ -6,7 +6,8 @@ that contract follows from the actual source calls.
 
 ## What happened
 
-The [one-visit pointer prototype](../../experiments/proto/bpf-record-pointer-nonnull/README.md)
+On 2026-10-10, [b3793d4e](https://github.com/eunomia-bpf/ebpfos/commit/b3793d4e3100c684b67973c164c2efd0484b070c)
+published the [one-visit pointer prototype](../../experiments/proto/bpf-record-pointer-nonnull/README.md). It
 removed the caller loop that exhausted work in the bound-40 predecessor.
 Canonical stock Linux 7.1.8 #10 in one-vCPU KVM reached independent global
 verification and rejected the first record read with `R3 invalid mem access
@@ -18,7 +19,7 @@ programs matched 64 zero/one-visit cases combined, and all three native forms ma
 `results/proto-bpf-record-pointer-nonnull-20261010/`; the report and adjacent CSV
 retain complete failure messages, BTF tags, code and execution extracts.
 
-## Cause and limits
+## Root cause
 
 The caller supplies a valid map-value address, but independent global checking
 starts from its own BTF contract: generic 24-byte memory which may be null.
@@ -29,7 +30,7 @@ pair isolates metadata rather than a runtime null branch. Const/volatile
 qualifiers alone supplied no nonnull promise. No field ownership or native
 object lifetime contract was tested.
 
-## Trade-offs and notice it early
+## Options and trade-offs
 
 A source-justified nonnull contract permits this read under stock rules without
 runtime cost in emitted instructions. It cannot be applied indiscriminately to
@@ -39,10 +40,26 @@ so it is not an identical physical-interface control. Do not confuse its
 success with global pointer-contract transport. The failed and admitted work
 counts are not two completed proofs, and no cycles or WK gains are measured.
 
-## Rule location and related lessons
+## Decision and rule location
 
 [Design compilation and verification](../design.md) and [AGENTS.md](../../AGENTS.md)
 own source equality and unchanged stock semantics.
+The fixture uses the existing stock `arg:nonnull` declaration tag only for
+calls that actually supply its map-value address. It adds no general Linux
+annotation rule, pointer-field authority or product binding. Retaining a
+runtime null branch is another possible source implementation, but inventing
+one to bypass static proof would not meet Design P3; no such variant was run.
+
+## Notice it early
+
+Remove caller-loop complexity to reach the independently checked callee, then
+inspect its actual BTF argument contract and first memory diagnostic. Keep the
+untagged and tagged executable bytes/relocations separate from BTF changes.
+Verify every source call satisfies a proposed contract before transporting it;
+a known nonnull caller does not silently change a global callee's interface.
+
+## Related lessons
+
 [Caller work failed first at bound 40](px2-global-record-pointer-caller-exhausts-work.md),
 [global scalar bounds](px2-global-loop-caller-bounds.md),
 [static specialization and BTF](px2-static-record-specialization-retains-pointer-btf.md).

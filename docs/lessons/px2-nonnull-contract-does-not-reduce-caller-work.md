@@ -5,7 +5,8 @@ caller loop that must verify before that callee.
 
 ## What happened
 
-The [bound-40 nonnull prototype](../../experiments/proto/bpf-loop-record-nonnull-work/README.md)
+On 2026-10-10, [6472662c](https://github.com/eunomia-bpf/ebpfos/commit/6472662cca6342c539cab480cf9b8a6ae9054bdd)
+published the [bound-40 nonnull prototype](../../experiments/proto/bpf-loop-record-nonnull-work/README.md). It
 compared ordinary global, nonnull global and static record dispatch. Canonical
 stock Linux 7.1.8 #10 in one-vCPU KVM rejected both globals at caller slot 28
 with 1,000,001 processed instructions, 38,628 total/215 peak states and maximum
@@ -16,7 +17,7 @@ BPF cases; all three native forms match 1,968. Compressed raw:
 `results/proto-bpf-loop-record-nonnull-work-20261010/`; the analysis and adjacent
 CSV retain verdicts, failure states, controls, code/BTF and execution extracts.
 
-## Cause and limits
+## Root cause
 
 The one-visit prototype reached a nullable-memory rejection in the callee and
 admitted with stock `arg:nonnull`. Restoring forty permitted visits instead
@@ -27,7 +28,7 @@ parameter, so the static control has no one-visit constant specialization.
 The measured absence of a tag benefit is limited to this caller and bounds;
 a particular pruning cause is not established by the retained trace.
 
-## Trade-offs and notice it early
+## Options and trade-offs
 
 Expressing a source-justified nonnull contract adds no instructions here and
 supports a later global read, but changes no verifier budget and supplies no
@@ -39,10 +40,23 @@ measured cycle benefit or general Linux/WK admission gain. Identify the first
 failing phase before treating a callee contract as the remaining problem;
 failed prefixes and completed verification are different work measurements.
 
-## Rule location and related lessons
+## Decision and rule location
 
 [Design compilation and verification](../design.md) and [AGENTS.md](../../AGENTS.md)
 own unchanged stock checking and faithful source lowering.
+The prototype retains the rejected global forms and admits only the measured
+static program. No larger budget, invented loop summary or WK compiler rule is
+selected. The prior isolated callee contract remains useful on its own scope.
+
+## Notice it early
+
+Locate the terminal caller instruction and check whether independent callee
+validation was reached. Compare matched bytes and actual BTF tags before
+attributing work changes to metadata. Keep capped failed prefixes distinct
+from completed verification and retain the earlier source-valid small control.
+
+## Related lessons
+
 [Isolated nonnull record admission](px2-global-record-pointer-needs-nonnull-contract.md),
 [caller work failed first](px2-global-record-pointer-caller-exhausts-work.md),
 [static specialization and BTF](px2-static-record-specialization-retains-pointer-btf.md).

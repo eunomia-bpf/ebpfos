@@ -5,7 +5,8 @@ this optimized private call.
 
 ## What happened
 
-In the [one-visit pointer prototype](../../experiments/proto/bpf-record-pointer-nonnull/README.md),
+On 2026-10-10, [b3793d4e](https://github.com/eunomia-bpf/ebpfos/commit/b3793d4e3100c684b67973c164c2efd0484b070c)
+published the [one-visit pointer prototype](../../experiments/proto/bpf-record-pointer-nonnull/README.md).
 LLVM 18.1.3 specialized `static_record` for the caller's constant record-zero
 address. Optimized IR has `static_record()` with zero physical parameters,
 and BPF reads that record through its own global-data relocation. The emitted
@@ -16,7 +17,7 @@ Canonical stock Linux 7.1.8 #10 in one-vCPU KVM admitted the static program at
 3,936 processed instructions; its 32 bounded execution cases match the oracle.
 Raw: `results/proto-bpf-record-pointer-nonnull-20261010/`, compressed.
 
-## Cause and limits
+## Root cause
 
 The source/debug signature survived constant-argument specialization of the
 private IR function. The caller has 13 slots and callee 29, versus 15/28 in
@@ -25,13 +26,38 @@ same physical pointer interface merely because BTF names the same pointee.
 This fixture performs no BTF correction or global promotion of the static body.
 No failure caused by this retained prototype is claimed.
 
-## Notice it early and rule location
+## Options and trade-offs
+
+Private constant-argument specialization removes a physical argument and
+moves the source address calculation into the callee, with smaller caller
+code in this fixture. It preserves the selected source reads but changes the
+physical-interface comparison. Retaining an unspecialized call costs those
+optimization opportunities and provides a cleaner pointer-interface control;
+the later bound-40 report does retain physical pointer parameters. Rebuilding
+debug descriptions to match every optimization requires metadata effort and
+does not itself prove call compatibility. Promoting the retained static BTF
+to a global boundary without checking physical calls would lose the required
+argument relation. No such promotion, runtime speed gain or verifier change
+was measured. [Design Compilation/Verification](../design.md) owns that relation.
+
+## Decision and rule location
+
+The experiment records source/debug and physical IR signatures separately and
+does not repair the static metadata or claim identical global interfaces.
+Its signature CSV and code/BTF extracts above own this fact. Product linking
+remains subject to [Design's typed calls](../design.md); static success here is
+bounded fixture evidence.
+
+## Notice it early
 
 Inspect optimized definitions, call operands, executable relocations and BTF
 separately before claiming equivalent callable interfaces. Constant-input
 specialization can change the interface and move address calculation, even
 with noinline source attributes. Source equality and compiler/linker type
 obligations remain in [design](../design.md) and [AGENTS.md](../../AGENTS.md).
-Related: [constant scalar specialization](px2-global-loop-caller-bounds.md),
+
+## Related lessons
+
+[Constant scalar specialization](px2-global-loop-caller-bounds.md),
 [unused pointers still impose global checks](unused-pointer-prototype-checks.md),
 [physical void results](physical-void-result-btf.md).
