@@ -8,9 +8,13 @@ The 2026-10-02 [char large-read record](../history/toolchain-before-end-state/re
 
 An earlier instance occurred on 2026-08-31: [f7e2b863](https://github.com/eunomia-bpf/ebpfos/commit/f7e2b863) limited iput retries to fit the then-request budget, leaving paths through atomic_dec_and_test, iput_final and eviction unfinished. The [September verifier model](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/verifier-model.md) explicitly identifies the semantic loss. This was not merely short I/O: a cap could leave an inode reference outstanding. Current faithful continuation must retain that cleanup obligation; the retired cap is no fix for stock rejection.
 
+The first recorded char mismatch preceded the large-read control: [05bc16f3](https://github.com/eunomia-bpf/ebpfos/commit/05bc16f3), October 1, raised the source provider from four pages/16,384 bytes to sixteen/65,536 after readv of 24,576 diverged. [a4f0b074](https://github.com/eunomia-bpf/ebpfos/commit/a4f0b074) then found the generated wrapper still had the old cap and repaired that second producer. The [whole contemporary differential status](https://github.com/eunomia-bpf/ebpfos/blob/a4f0b074/tools/difftest/STATUS.md) retains source-provider controls at `results/m3-char-difftest-{fix2,seed99}/difftest/console.log` and the generated-package failure plus retries at `results/omp-char-generated-20261001T192509Z/`. Both generated retries matched at seeds 7/300 and 99/500. Raising those caps did not repair the separate four-quantum clear_user lowering diagnosed October 2, or the later 131,072-byte wrapper boundary.
+
 ## Root cause
 
 The source lowering and wrapper had incompatible caps. Inference: boundedness was achieved by changing externally visible progress rather than implementing the original operation in resumable steps.
+
+The October 1 recurrence came from duplicated producers: repairing the diagnostic source-provider wrapper left the package generator's wrapper unchanged. The October 2 failure was then an additional cap inside source lowering. All three layers needed review; matching a small request did not exercise them. [October 1 repair](https://github.com/eunomia-bpf/ebpfos/commit/a4f0b074), [October 2 control](../history/toolchain-before-end-state/retired-takeover/experiments/modules/char/large-read-summary.md).
 
 ## Options and trade-offs
 
@@ -23,6 +27,8 @@ Increasing a source quantum fixes a finite tested range but is not general termi
 ## Notice it early
 
 Test just below, at and above every generated quantum. Compare return length, transferred bytes and faults after partial progress.
+
+Run the same above-cap request through the actual generated output as well as the standalone provider. Trace every source and wrapper progress limit; one repaired producer is not evidence that the product path consumed the repair. [Generated-wrapper repair](https://github.com/eunomia-bpf/ebpfos/commit/a4f0b074).
 
 ## Related lessons
 
