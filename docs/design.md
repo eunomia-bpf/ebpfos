@@ -132,7 +132,13 @@ fields in its write-authority set, which L1 checks. The rule only adds
 checks, is generic and upstreamable, and changes no verifier budget. Object
 lifetime beyond what the verifier models follows the Linux source's own
 locking, RCU and reference-count discipline, which compilation preserves
-(see "What is proven, and how").
+(see "What is proven, and how"). Destination validity is checked too: each
+pointer field carries a nullability fact inferred from every writer in the
+image, NULL stores into non-null fields are rejected, and a pointer loaded
+from a nullable field is a write destination only after a source NULL check.
+Where a fact cannot be inferred, a type- or field-level safety-proof
+annotation, kept in one separate file and checked at every store, may state
+it; annotations add obligations, never assumptions.
 
 ### Execution
 

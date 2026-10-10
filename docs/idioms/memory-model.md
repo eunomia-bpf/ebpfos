@@ -3,8 +3,8 @@
 Option **(b)** is approved (operator, 2026-10-10): generic typed pointer stores,
 L1 per-function field authority, unchanged budgets and Linux addresses/layouts.
 The real LRU writer now admits and matches native Linux, but a load-only
-**NULL destination also admits**. The candidate rollout is stopped; the question
-returns to the operator. The temporary kernel patch is removed; no product
+**NULL destination also admits**. The rule is being extended with destination
+nullability (below) and the control re-run; work continues without waiting. The temporary kernel patch is removed; no product
 kernel rule, compiler rollout or WK admission increase is claimed.
 
 ## Requirement and approved boundary
@@ -99,7 +99,12 @@ still reject, but they did not cover this edge.
 **Chosen (coordinator, 2026-10-10; operator: do not stop to wait):** extend the
 generic model to retain and check nullable destination facts (field nullability
 from all writers in the image, construction phase for exclusively owned objects),
-rather than scoping destination validity to Linux source invariants. The approved ordinary-lifetime
+rather than scoping destination validity to Linux source invariants. Operator
+(2026-10-10): keep safety as strong as possible; where the compiler cannot
+infer a fact, a small safety-proof annotation may state it. Annotations are
+type- or field-level (never per function), kept in one separate file with a
+justification each, and checked: every store must satisfy them, so they add
+proof obligations and never act as unchecked assumptions. The approved ordinary-lifetime
 assumption alone is not evidence that arbitrary admitted bytecode can safely
 write through an ordinary walked pointer. No alternate representation,
 read-trust waiver or narrow binding is adopted. [Follow-up CSV and exact
