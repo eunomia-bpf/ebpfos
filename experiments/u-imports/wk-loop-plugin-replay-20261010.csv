@@ -1,0 +1,3 @@
+run,saved_loop_plugin,plugin_sha256,host_opt_returncode,host_opt_message,tk_xtime_add_WK_verdict,scope
+wk-20261010T073245Z,results/wk-20261010T073245Z/compiler/loop-counts.so.gz,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,0,SUBTRACTION_LOOPS guarded_nonzero loops=1,admitted; closure_complete,stock named-body verdict from WK; registration check is host diagnostic only
+wk-20261010T103220Z,results/wk-20261010T103220Z/compiler/loop-counts.so.gz,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb,1,opt-18: unknown function pass 'ebpfos-subtraction-loops',rejected; infinite loop detected at insn 35,stock named-body verdict from WK; registration check is host diagnostic only

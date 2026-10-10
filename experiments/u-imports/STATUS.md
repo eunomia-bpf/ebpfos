@@ -1,6 +1,6 @@
 # U — effect compiler rules, 2026-10-10
 
-[WK](../wk-whole-kernel/STATUS.md) is the sole whole-image run. Last completed
+[WK](../wk-whole-kernel/STATUS.md) is the sole whole-image run. Last completed default-compiler run:
 `073245Z`: **13,885 compiled / 2,856 own-body admitted / 2,650 closure-complete**
 of 20,965. Compared with `035509Z`: +10 compiled, +16 admitted (17 gained,
 1 lost), +11 closed. No exclusive U attribution; all-eBPF boot/BusyBox untested.
@@ -10,6 +10,13 @@ of 20,965. Compared with `035509Z`: +10 compiled, +16 admitted (17 gained,
 differential satisfies acceptance for that body. SHA compilation is restored
 (2,800 instructions), but its named body is unmeasured after the entry limit.
 All eight tracked bodies compile; packet callers remain blocked by bindings.
+
+Later WK timing comparison `103220Z` deliberately replays the prior loop plugin:
++5 admissions overall, -1 closure (`tk_xtime_add` rejects infinite loop).
+The [artifact check/CSV](subtraction-loops-20261010.md) confirms the replacement
+lacks the subtraction pass; the admitted-run artifact and current source retain
+it. This replay loss does not require changing the current rule. No independent
+batch or new KVM run was launched.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
