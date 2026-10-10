@@ -1,0 +1,98 @@
+member,line_in_preview,record,key,value
+sc-core-load-producers-20261009/PRIORITY.md,44,observation,text,"contains `summary.json`, `comparison.json` and `lost-scopes.json`."
+sc-core-load-producers-20261009/STATUS.md,3,observation,text,| Rule | Functions newly admitted | Differential test |
+sc-core-load-producers-20261009/STATUS.md,15,observation,text,Compiler controls and LLVM verification pass; the earlier compiler fails the
+sc-core-load-producers-20261009/STATUS.md,24,observation,text,"Raw: `results/sc-hub-key-uses-20261009.tar.gz`: `summary.json`, matched"
+sc-core-load-producers-20261009/STATUS.md,31,observation,text,chain. All four functions remain unchanged and pass LLVM verification.
+sc-core-load-producers-20261009/STATUS.md,34,observation,text,"`results/sc-core-load-producers-20261009.tar.gz` (`summary.json`,"
+sc-core-load-producers-20261009/STATUS.md,35,observation,text,"`verified-producers.jsonl`, C++ query, frozen dependencies and logs)."
+sc-core-load-producers-20261009/manifest.json,0,json,verified-query.log,3d150919dd0f06252d537b5ff9f2a172dca48b894bcb268348d836e0cb5b354a
+sc-core-load-producers-20261009/manifest.json,0,json,dependencies.d,c2a428742147d2c7a9686b6071b693f920e3549cdfacecfe2750a197375a1243
+sc-core-load-producers-20261009/manifest.json,0,json,verified-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-core-load-producers-20261009/manifest.json,0,json,single-block-query,273f752b71c1f10a3ddb60464962e34b08bec073b1d393464c8d161f91b23cb1
+sc-core-load-producers-20261009/manifest.json,0,json,single-block-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-core-load-producers-20261009/manifest.json,0,json,verified-producers,35d5e9fad84ae50d28fa8d9bda3d32e2452f2fb979cda594cb4b8777e221ac43
+sc-core-load-producers-20261009/manifest.json,0,json,dependencies.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-core-load-producers-20261009/manifest.json,0,json,single-block-query.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-core-load-producers-20261009/manifest.json,0,json,single-block.cpp,4016866efb1296d6821016e59fafb437be78a2514e9a2e7dbea21cd3914c1b42
+sc-core-load-producers-20261009/manifest.json,0,json,verified-producers.jsonl,340d69f7607be151988e75001c60b6de219ef1291ea5c4cf56362de582296aa6
+sc-core-load-producers-20261009/manifest.json,0,json,single-block.jsonl,d029bf8f7e5bd344b9c92cf870d84c0a29e3220d6e604fbd0f256d88ff947fc0
+sc-core-load-producers-20261009/manifest.json,0,json,STATUS.md,03a49401620cc21555b67b3e9d156c1366418788499cd6ddee96241a833910ee
+sc-core-load-producers-20261009/manifest.json,0,json,summary.json,7f97d36eaed37272e390e51e30c4d73e1cace22b92bc2bb2f7136711064d0877
+sc-core-load-producers-20261009/manifest.json,0,json,PRIORITY.md,45bac912ec5d3f3be716be0f2215bb1da397ef2c94c653aab55ac2118dd5df02
+sc-core-load-producers-20261009/manifest.json,0,json,producers.cpp,5cac0dc5d65cce8e8be6b1b269833da731fe278a7b4288013daba9b97389e6e7
+sc-core-load-producers-20261009/manifest.json,0,json,source/btf_image.h,deb67685885950531d373841bb629559adc7d636846f6b9fdf2ddeb63de9080e
+sc-core-load-producers-20261009/manifest.json,0,json,source/btf_storage_types.h,03813e1b3ad0273cac6e9190766349f1296a4c3c101d3c1664e57b54614e2994
+sc-core-load-producers-20261009/manifest.json,0,json,source/btf_image_types.h,536208eb6406781aa33825ed95cd305ea14d5380d7f2847804145e95d8a4e939
+sc-core-load-producers-20261009/manifest.json,0,json,source/debug_linkage.h,8bae43e57f15bdae0917e77f7d4ef2105c0cf3421e30cf40c37826291f8de722
+sc-core-load-producers-20261009/manifest.json,0,json,source/component_link/promoted_pointer_debug.h,4d6e2352aba529fc2ac1beb47b2261be56fbdc1fd3ff1f27ed88e045e5e33180
+sc-core-load-producers-20261009/manifest.json,0,json,source/component_link/parameter_debug.h,6fdd414b853765935c4f6b0b2a27c9760d5a408b2e9daf5a1098e51595cf8a76
+sc-core-load-producers-20261009/manifest.json,0,json,source/component_link/unit_types.h,0683a0df8ba09d814d9008e5e9b3f6dd4261fe633270a28ba1478ea83e2490db
+sc-core-load-producers-20261009/manifest.json,0,json,source/idioms/x86_local_effects.h,7b4f55576c94814650daa33af7b0409534f0dfea70039286fa8197fc3466ec54
+sc-core-load-producers-20261009/manifest.json,0,json,source/idioms/percpu_current_offset.h,c6bfba69efb68a1337cb0bdd2fa38951d3e28071109970338d44c64f87e36f16
+sc-core-load-producers-20261009/manifest.json,0,json,source/idioms/wide_divide.h,3fdf96b802f4ea347ca2245c4b07489775a1d0572f16935569da6065708bc99c
+sc-core-load-producers-20261009/manifest.json,0,json,source/idioms/percpu_effects.h,2a3ae52b55682ac766711aff9751219f73cbef8de3b08bf42cd0451c048a23f5
+sc-core-load-producers-20261009/manifest.json,0,json,source/idioms/percpu_address.h,94779fc7da558807ef2134b3a197251bb960041e1a86cf51b67e83d9f2844f9f
+sc-core-load-producers-20261009/manifest.json,0,json,source/idioms/x86_locked_effects.h,81728e7671742b0ccc66fd9f43104bd45cc1918a782a1efb2db8ed63053bcb4f
+sc-core-load-producers-20261009/manifest.json,0,json,source/indirect_calls/asm_control_effects.h,d9c38705d91734364a8e246614cd195cb1dfa4df33afe88e7b9ab5d02c7c7070
+sc-core-load-producers-20261009/manifest.json,0,json,source/indirect_calls/specialize.h,2b35c74fd3af3ce914ddc4a43893e093bb8834673280d4742a0d11d4ca0ae87a
+sc-core-load-producers-20261009/manifest.json,0,json,source/indirect_calls/asm_body_calls.h,a6c48b5cec05bb79d6e48fd7a2f27bc40f288903e4d984422d3d843cef7aafca
+sc-core-load-producers-20261009/manifest.json,0,json,source/indirect_calls/lower.h,c86e0b725191f3468bd0692c61956b67302e2943aec3346665e5e37db4932275
+sc-core-load-producers-20261009/manifest.json,0,json,source/indirect_calls/asm_memory_effects.h,7553c10df888b8bcfeb9faed3d37866dd959c142ea0b74c78eb245d8be8a1bcb
+sc-core-load-producers-20261009/manifest.json,0,json,source/static_calls/indirect_calls.h,084a9feaa98ed937664872a6f116b66c9ab9718a978fa1732104823053ac631e
+sc-core-load-producers-20261009/manifest.json,0,json,source/static_calls/pass.cpp,56145f27981f741da52d1572c5ddd4d6f06df10544cbd7a12e83145f20330446
+sc-core-load-producers-20261009/manifest.json,0,json,source/static_calls/binding.h,c05aff3e76d84321a13f2bf0af0d8307fad7347af1533d8d4c0d638ef87bce10
+sc-core-load-producers-20261009/manifest.json,0,json,source/plan/asm_vector_state.h,34b83c3d49e4f5c8420ad94ae8c920354b88f22373890e7009a18470875dbcd0
+sc-core-load-producers-20261009/manifest.json,0,json,source/plan/asm_sections.h,7e1beb51c5e5b2a103c0c8445cf057691d9692c8315255e08f900f05f3e2b1bd
+sc-core-load-producers-20261009/manifest.json,0,json,source/plan/koperation_binding.h,4f62bb8e6cd043900f92d50be54b96818901a265952f54bab4694854e727c9fe
+sc-core-load-producers-20261009/manifest.json,0,json,source/plan/mc_instruction_stream.h,698976531082a08cf5fabf24f1ad30a1d4a024af7e26a7cc92097ff24aa7a1b2
+sc-core-load-producers-20261009/manifest.json,0,json,source/plan/asm_object.h,8c0fed5ad4c21161848c3c3eae9da34d467a84af8f69c6a4094985bd65384dfa
+sc-core-load-producers-20261009/manifest.json,0,json,source/plan/koperation_result.h,971726a9d7dede6352b45b07f8986cc31cd9be7dac2cdedb7fa560855dcc1346
+sc-core-load-producers-20261009/manifest.json,0,json,source/plan/asm_lifter.h,69553be1990b795f558b309edc07ec73991c4ac5568398dbd7aecbbd198f6eb0
+sc-core-load-producers-20261009/manifest.json,0,json,source/plan/koperation_emitter.h,f452cf72457a3a2843a710aad1eaad6148ee79b42f4c958c576c7914a2bda50c
+sc-core-load-producers-20261009/manifest.json,0,json,source/plan/asm_function_lifter.h,3715b7fdfbe4f9e7f49e7ba9c9f9ffb168cb9e3c89d67928899801d9edd6f466
+sc-core-load-producers-20261009/manifest.json,0,json,source/plan/asm_inline_constraints.h,cb7cbcc920c9daede142e2687f555ab96ccb657317cdd5e345d40294f2dadd15
+sc-core-load-producers-20261009/manifest.json,0,json,source/plan/asm_immediate_constraints.h,b30d8e459d905a7d05a33889b56fafe93c866af9f5ddcf89726211f4a53ca02f
+sc-core-load-producers-20261009/manifest.json,0,json,source/plan/asm_private_frames.h,5f2e437883cc0cc5f590414e30531b6d27b56e30ae3302dd08f0e64f2fbd9f2c
+sc-core-load-producers-20261009/manifest.json,0,json,source/plan/asm_object_assembler.h,83f4a20de90ffef08768655a66f297a606a2aaa8c8d7c8dabd6743f37d9b6058
+sc-core-load-producers-20261009/single-block.jsonl,0,limitation,unread_bytes,2245141
+sc-core-load-producers-20261009/summary.json,0,json,purpose,"Focused source pointer-load check; no compiler rule installed, no whole-image run."
+sc-core-load-producers-20261009/summary.json,0,json,compiler,Ubuntu clang version 18.1.3 (1ubuntu1)
+sc-core-load-producers-20261009/summary.json,0,json,LLVM,18.1.3
+sc-core-load-producers-20261009/summary.json,0,json,canonical_IR,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-core-load-producers-20261009/summary.json,0,json,canonical_IR_sha256,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+sc-core-load-producers-20261009/summary.json,0,json,canonical_BTF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-core-load-producers-20261009/summary.json,0,json,canonical_BTF_sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+sc-core-load-producers-20261009/summary.json,0,json,SC_source_commit,3c8d89c24f649e18cf5ff523fe944d76e5985a33
+sc-core-load-producers-20261009/summary.json,0,json,loads_by_function.__dequeue_entity,18
+sc-core-load-producers-20261009/summary.json,0,json,loads_by_function.get_page_from_freelist,27
+sc-core-load-producers-20261009/summary.json,0,json,loads_by_function.update_static_calls,30
+sc-core-load-producers-20261009/summary.json,0,json,loads_by_function.ktime_get_with_offset,4
+sc-core-load-producers-20261009/summary.json,0,json,pointer_loads,79
+sc-core-load-producers-20261009/summary.json,0,json,native_fields,28
+sc-core-load-producers-20261009/summary.json,0,json,single_block_forwardable,0
+sc-core-load-producers-20261009/summary.json,0,json,single_predecessor_chain_forwardable,0
+sc-core-load-producers-20261009/summary.json,0,json,instruction_scan_limit,512
+sc-core-load-producers-20261009/summary.json,0,json,selected_function_IR_unchanged,true
+sc-core-load-producers-20261009/summary.json,0,json,selected_function_LLVM_verify,true
+sc-core-load-producers-20261009/summary.json,0,json,all_load_field_and_producer_rows_preserved,true
+sc-core-load-producers-20261009/summary.json,0,json,field_pointer_store_summary_complete,false
+sc-core-load-producers-20261009/summary.json,0,json,limitations,"Indexed pointer IR stores and native initializers are not a complete writer summary: copies, atomics, opaque writes and public inputs remain unresolved. No containing-object domain was inferred from node-type matches."
+sc-core-load-producers-20261009/summary.json,0,json,functions_newly_admitted,0
+sc-core-load-producers-20261009/summary.json,0,json,differential,not executed
+sc-core-load-producers-20261009/summary.json,0,json,WK_baseline,wk-20261009T181325Z
+sc-core-load-producers-20261009/summary.json,0,json,WK_own_body,2809
+sc-core-load-producers-20261009/summary.json,0,json,WK_closure_complete,2584
+sc-core-load-producers-20261009/summary.json,0,json,largest_compiled_hubs.__ebpfos_bound_apic_call_read,8923
+sc-core-load-producers-20261009/summary.json,0,json,largest_compiled_hubs.ktime_get_with_offset,8918
+sc-core-load-producers-20261009/summary.json,0,json,WK_SC_owned_regressions,0
+sc-core-load-producers-20261009/summary.json,0,json,previous_rule_acceptance,pending next full WK run
+sc-core-load-producers-20261009/summary.json,0,json,commands.length,2
+sc-core-load-producers-20261009/summary.json,0,json,commands[0],clang++ -O2 -I kernel/tools/lib results/sc-core-load-producers-20261009/producers.cpp -o results/sc-core-load-producers-20261009/verified-producers $(llvm-config --cxxflags --ldflags --libs core analysis passes transformutils mc mcparser x86) -l:libbpf.so.1 -lelf -lz
+sc-core-load-producers-20261009/summary.json,0,json,commands[1],verified-producers CANONICAL_IR CANONICAL_BTF get_page_from_freelist __dequeue_entity ktime_get_with_offset update_static_calls
+sc-core-load-producers-20261009/summary.json,0,json,exit_codes.single_block_build,0
+sc-core-load-producers-20261009/summary.json,0,json,exit_codes.single_block_query,0
+sc-core-load-producers-20261009/summary.json,0,json,exit_codes.verified_build,0
+sc-core-load-producers-20261009/summary.json,0,json,exit_codes.verified_query,0
+sc-core-load-producers-20261009/verified-producers.jsonl,0,limitation,unread_bytes,2246233
+sc-core-load-producers-20261009/verified-query.log,1,observation,text,Selected functions are unchanged and pass LLVM verification.

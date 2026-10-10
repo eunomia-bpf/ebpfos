@@ -1,0 +1,11 @@
+member,line_in_preview,record,key,value
+sc-code-transport-fields-20261009-commit.json,0,json,commit,ba3e7697407c70fd90e6e8d6b60cffdbf3b1185e
+sc-code-transport-fields-20261009-commit.json,0,json,pushed,true
+sc-code-transport-fields-20261009-commit.json,0,json,owned_paths_match_verified_archive.tools/componentizer/static_calls/indirect_calls.h,true
+sc-code-transport-fields-20261009-commit.json,0,json,owned_paths_match_verified_archive.tools/componentizer/static_calls/test_object_types.cpp,true
+sc-code-transport-fields-20261009-commit.json,0,json,owned_paths_match_verified_archive.tools/componentizer/indirect_calls/README.md,true
+sc-code-transport-fields-20261009-commit.json,0,json,owned_paths_match_verified_archive.experiments/sc-static-calls/STATUS.md,true
+sc-code-transport-fields-20261009-commit.json,0,json,owned_paths_match_verified_archive.experiments/sc-static-calls/PRIORITY.md,true
+sc-code-transport-fields-20261009-commit.json,0,json,archive,/workspaces/repository/results/sc-code-transport-fields-20261009.tar.gz
+sc-code-transport-fields-20261009-commit.json,0,json,archive_sha256,c0691085c7eaa41f316a32ca7b54bc1408e24656a5d9ea01f6ee772b65696f5f
+sc-code-transport-fields-20261009-commit.json,0,json,expanded_outputs_removed_after_push,true

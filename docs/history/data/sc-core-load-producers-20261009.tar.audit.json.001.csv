@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+sc-core-load-producers-20261009.tar.audit.json,0,json,archive,results/sc-core-load-producers-20261009.tar.gz
+sc-core-load-producers-20261009.tar.audit.json,0,json,bytes,1275917
+sc-core-load-producers-20261009.tar.audit.json,0,json,sha256,e79b028c29581554ef2a0e126a642165d4d5793df02121bcdeca3214d153a4c8
+sc-core-load-producers-20261009.tar.audit.json,0,json,checked_files,49
+sc-core-load-producers-20261009.tar.audit.json,0,json,all_member_hashes_match,true
+sc-core-load-producers-20261009.tar.audit.json,0,json,gzip_footer_checked,true

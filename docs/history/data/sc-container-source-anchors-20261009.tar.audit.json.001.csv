@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+sc-container-source-anchors-20261009.tar.audit.json,0,json,archive,results/sc-container-source-anchors-20261009.tar.gz
+sc-container-source-anchors-20261009.tar.audit.json,0,json,sha256,94e7c079657f3de8d666f1201b5990f6f40da0f5709c95a31cce9de0525a402d
+sc-container-source-anchors-20261009.tar.audit.json,0,json,bytes,3791666
+sc-container-source-anchors-20261009.tar.audit.json,0,json,audited_files,479
+sc-container-source-anchors-20261009.tar.audit.json,0,json,canonical_assets_copied,false
+sc-container-source-anchors-20261009.tar.audit.json,0,json,expanded_directory_removed_after_audit,true

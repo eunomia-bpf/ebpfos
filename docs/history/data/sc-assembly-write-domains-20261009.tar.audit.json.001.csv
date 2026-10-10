@@ -1,0 +1,9 @@
+member,line_in_preview,record,key,value
+sc-assembly-write-domains-20261009.tar.audit.json,0,json,archive,results/sc-assembly-write-domains-20261009.tar.gz
+sc-assembly-write-domains-20261009.tar.audit.json,0,json,bytes,22036739
+sc-assembly-write-domains-20261009.tar.audit.json,0,json,files_read,641
+sc-assembly-write-domains-20261009.tar.audit.json,0,json,member_bytes_read,340770994
+sc-assembly-write-domains-20261009.tar.audit.json,0,json,gzip_bytes_read,341964800
+sc-assembly-write-domains-20261009.tar.audit.json,0,json,full_gzip_crc_read,true
+sc-assembly-write-domains-20261009.tar.audit.json,0,json,sha256,ced69cebc0a9a38b52017f30251cfa723325a5c2637f6a739ad3a7cdfc7e17ad
+sc-assembly-write-domains-20261009.tar.audit.json,0,json,elapsed_seconds,4.487420943565667

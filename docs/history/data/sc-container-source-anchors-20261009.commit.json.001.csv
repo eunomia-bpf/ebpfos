@@ -1,0 +1,11 @@
+member,line_in_preview,record,key,value
+sc-container-source-anchors-20261009.commit.json,0,json,commit,237d8e0ee78742881dd6ae2e70b2cf5eb1a15781
+sc-container-source-anchors-20261009.commit.json,0,json,pushed,origin/main
+sc-container-source-anchors-20261009.commit.json,0,json,paths.length,5
+sc-container-source-anchors-20261009.commit.json,0,json,paths[0],tools/componentizer/static_calls/pass.cpp
+sc-container-source-anchors-20261009.commit.json,0,json,paths[1],tools/componentizer/static_calls/indirect_calls.h
+sc-container-source-anchors-20261009.commit.json,0,json,paths[2],tools/componentizer/static_calls/test_object_types.cpp
+sc-container-source-anchors-20261009.commit.json,0,json,paths[3],experiments/sc-static-calls/STATUS.md
+sc-container-source-anchors-20261009.commit.json,0,json,paths[4],experiments/sc-static-calls/PRIORITY.md
+sc-container-source-anchors-20261009.commit.json,0,json,WK_acceptance,pending
+sc-container-source-anchors-20261009.commit.json,0,json,differential_test,not executed

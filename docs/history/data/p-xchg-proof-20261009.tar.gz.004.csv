@@ -1,0 +1,98 @@
+member,line_in_preview,record,key,value
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,kernel_build,/workspaces/repository/.build/u-endstate-kernel
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,git,ab5318e97fa4bee16a4e93f6c7cb193658e97f2e
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,kernel_checkout_git,b2d4ace48f2330cd551d4a8b68bbeb1b8bcb9f7d
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,measurement_protocol.verifier_log_level,2
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages.length,4
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[0].length,3
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[0][0],idioms
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[0][1].length,3
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[0][1][0],sections
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[0][1][1],clamp
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[0][1][2],fences
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[1].length,3
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[1][0],assembly
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[1][1].length,2
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[1][1][1],assembly
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2].length,3
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][0],optimize
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][1].length,12
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][1][0],memory
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][1][1],bounds
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][1][2],cttz
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][1][3],returns
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][1][4],induction
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][1][5],loop-counts
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][1][6],offsets
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][1][7],scaled
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][1][8],rounded
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][1][9],identities
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][1][10],roundtrips
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][1][11],tables
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3].length,3
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][0],types
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][1].length,6
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][1][0],types
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][1][1],abi
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][1][2],arg-packets
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][1][3],subprograms
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][1][4],fences
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][1][5],wide-integers
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"

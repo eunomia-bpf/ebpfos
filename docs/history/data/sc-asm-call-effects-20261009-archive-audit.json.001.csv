@@ -1,0 +1,11 @@
+member,line_in_preview,record,key,value
+sc-asm-call-effects-20261009-archive-audit.json,0,json,archive,results/sc-asm-call-effects-20261009.tar.gz
+sc-asm-call-effects-20261009-archive-audit.json,0,json,bytes,27555677
+sc-asm-call-effects-20261009-archive-audit.json,0,json,sha256,6b33185982b81863d07ea57d08b243b945ac6b1e3ea71336131423a27c96c16d
+sc-asm-call-effects-20261009-archive-audit.json,0,json,regular_files,694
+sc-asm-call-effects-20261009-archive-audit.json,0,json,member_bytes,450562923
+sc-asm-call-effects-20261009-archive-audit.json,0,json,gzip_bytes,451133440
+sc-asm-call-effects-20261009-archive-audit.json,0,json,all_members_read,true
+sc-asm-call-effects-20261009-archive-audit.json,0,json,all_raw_files_match,true
+sc-asm-call-effects-20261009-archive-audit.json,0,json,gzip_crc_checked,true
+sc-asm-call-effects-20261009-archive-audit.json,0,json,owned_paths_match,true

@@ -1,0 +1,5 @@
+member,line_in_preview,record,key,value
+sc-ambiguous-storage-effects-20261009-commit.json,0,json,commit,8b28f002bdd0e831ac4ebfba5f65857701af2d9f
+sc-ambiguous-storage-effects-20261009-commit.json,0,json,pushed,true
+sc-ambiguous-storage-effects-20261009-commit.json,0,json,archive,results/sc-ambiguous-storage-effects-20261009.tar.gz
+sc-ambiguous-storage-effects-20261009-commit.json,0,json,owned_paths_match_commit,true

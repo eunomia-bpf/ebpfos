@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+sc-bitfield-code-transport-20261009-commit.json,0,json,commit,b0232b932d7d1bc444f3173ce126214e02865ed7
+sc-bitfield-code-transport-20261009-commit.json,0,json,checks.experiments/sc-static-calls/STATUS.md,true
+sc-bitfield-code-transport-20261009-commit.json,0,json,checks.pushed_ancestor,true
+sc-bitfield-code-transport-20261009-commit.json,0,json,checks.archive_unchanged,true
+sc-bitfield-code-transport-20261009-commit.json,0,json,archive,/workspaces/repository/results/sc-bitfield-code-transport-20261009.tar.gz
+sc-bitfield-code-transport-20261009-commit.json,0,json,sha256,c34e614953ed33a442066cd9dfa2fa50104d47001b68786fc84cb35cbcfc52da
+sc-bitfield-code-transport-20261009-commit.json,0,json,expanded_raw_removed,true
