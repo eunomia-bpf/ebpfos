@@ -18,4 +18,4 @@ Unknown kernel addresses, actual exception recovery, read-only source behavior a
 
 ## Retention
 
-Raw remains until this analysis and its CSV are pushed and actual file/member timestamps are older than a day. [INDEX](INDEX.md) records retention. Historical raw paths identify the original saved controls.
+Raw removed after this analysis and its CSV were pushed (commit `4f3e53d6`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

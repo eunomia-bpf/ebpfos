@@ -3783,3 +3783,5 @@ p-fault-bounds-20261009/summary.json,98,complete_saved_load_record,text,"      "
 p-fault-bounds-20261009/summary.json,99,complete_saved_load_record,text,    }
 p-fault-bounds-20261009/summary.json,100,complete_saved_load_record,text,  ]
 p-fault-bounds-20261009/summary.json,101,complete_saved_load_record,text,}
+p-fault-bounds-20261009.tar.gz,0,retention,freed_allocated_bytes,704512
+p-fault-bounds-20261009.tar.gz,0,retention,deleted_after_pushed_commit,4f3e53d60f69db621f936367a47ee4ecf0087064
