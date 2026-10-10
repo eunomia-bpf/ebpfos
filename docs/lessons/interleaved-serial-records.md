@@ -59,6 +59,17 @@ produced a separate archive whose full gzip checksum passed. Its README and
 notice. Extraction now checks the actual gzip payload before reading members;
 this catches the observed corruption and makes no execution claim by itself.
 
+The [three-writer completion control](../../experiments/proto/multi-cpu-completion-order/README.md)
+encountered the same transport problem after 90,000 completed trials and a
+zero guest exit. The exact `[    7.924673] reboot: Power down` insertion
+caused base64 decoding to fail before saving an original decoded archive.
+Removing only that insertion recovered a separate archive whose full gzip
+checksum passed. Raw `results/px3-multi-cpu-completion-order-20261010-01/`
+retains the unchanged console, recovered logs and original error/recovery
+metadata; its README and 74-row CSV retain the exact transport notice,
+independent clock-watchdog notice and complete measurements. No guest rerun
+occurred. This recurrence adds no broad filtering rule.
+
 ## Related lessons
 
 [Guest output attribution](guest-output-attribution.md), [report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).
