@@ -1,0 +1,976 @@
+member,line_in_preview,record,key,value
+v-current-u-feature-audit-20261003/failures.tsv,0,json,rows,140
+v-current-u-feature-audit-20261003/failures.tsv,0,json,columns.length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,columns[0],id
+v-current-u-feature-audit-20261003/failures.tsv,0,json,columns[1],function
+v-current-u-feature-audit-20261003/failures.tsv,0,json,columns[2],class
+v-current-u-feature-audit-20261003/failures.tsv,0,json,columns[3],raw_error
+v-current-u-feature-audit-20261003/failures.tsv,0,json,malformed_rows,0
+v-current-u-feature-audit-20261003/failures.tsv,0,json,header_recognized,true
+v-current-u-feature-audit-20261003/failures.tsv,0,json,schema_known,true
+v-current-u-feature-audit-20261003/failures.tsv,0,json,schema_source,named header
+v-current-u-feature-audit-20261003/failures.tsv,0,json,outcomes.length,0
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows.length,140
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[0].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[0][0],129
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[0][1],vdso_fault
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[0][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[0][3],phys_base
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[1].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[1][0],747
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[1][1],set_personality_64bit
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[1][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[1][3],kernel function bpf_ebpfos_effect_atomic_and8 args#0 pointer type UNKNOWN  is not supported
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[2].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[2][0],1359
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[2][1],fpu__drop
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[2][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[2][3],__SCT__tp_func_x86_fpu_regs_deactivated
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[3].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[3][0],1363
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[3][1],fpregs_mark_activate
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[3][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[3][3],__SCT__tp_func_x86_fpu_regs_activated
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[4].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[4][0],2722
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[4][1],try_release_thread_stack_to_cache
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[4][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[4][3],R1 cannot write into rdonly_mem
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[5].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[5][0],3003
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[5][1],irq_enter_rcu
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[5][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[5][3],R0 cannot write into rdonly_mem
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[6].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[6][0],3125
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[6][1],ptrace_may_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[6][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[6][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[7].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[7][0],3162
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[7][1],recalc_sigpending
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[7][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[7][3],kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[8].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[8][0],3163
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[8][1],recalc_sigpending_tsk
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[8][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[8][3],R2 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[9].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[9][0],3297
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[9][1],__x64_sys_getppid
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[9][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[9][3],"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[10].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[10][0],3318
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[10][1],do_prlimit
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[10][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[10][3],__ebpfos_packed___SCT__tp_func_cap_capable
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[11].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[11][0],3545
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[11][1],get_task_pid
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[11][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[11][3],R1 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[12].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[12][0],3551
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[12][1],__task_pid_nr_ns
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[12][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[12][3],R1 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[13].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[13][0],3570
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[13][1],find_task_by_pid_ns
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[13][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[13][3],R0 bitwise operator &= on pointer prohibited
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[14].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[14][0],4303
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[14][1],update_rq_clock
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[14][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[14][3],kernel func bpf_ebpfos_effect_tsc is sleepable within non-preemptible region
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[15].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[15][0],4307
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[15][1],set_task_cpu
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[15][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[15][3],__traceiter_sched_migrate_task
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[16].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[16][0],4315
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[16][1],__resched_curr
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[16][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[16][3],__traceiter_sched_wake_idle_without_ipi
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[17].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[17][0],4345
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[17][1],kick_process
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[17][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[17][3],native_smp_send_reschedule
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[18].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[18][0],4383
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[18][1],call_function_single_prep_ipi
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[18][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[18][3],__SCT__tp_func_sched_wake_idle_without_ipi
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[19].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[19][0],4482
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[19][1],update_se
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[19][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[19][3],__SCT__tp_func_sched_stat_runtime
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[20].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[20][0],4486
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[20][1],__dequeue_entity
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[20][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[20][3],invalid read from stack R6 off=64 size=8
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[21].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[21][0],4487
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[21][1],__enqueue_entity
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[21][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[21][3],R6 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[22].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[22][0],4490
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[22][1],attach_entity_load_avg
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[22][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[22][3],__SCT__tp_func_pelt_cfs_tp
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[23].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[23][0],4491
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[23][1],set_task_max_allowed_capacity
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[23][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[23][3],R2 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[24].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[24][0],4501
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[24][1],cpu_util
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[24][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[24][3],R6 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[25].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[25][0],4504
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[25][1],update_group_capacity
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[25][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[25][3],__SCT__tp_func_sched_cpu_capacity_tp
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[26].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[26][0],4607
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[26][1],update_rt_rq_load_avg
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[26][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[26][3],__SCT__tp_func_pelt_rt_tp
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[27].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[27][0],4625
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[27][1],__update_load_avg_blocked_se
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[27][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[27][3],__SCT__tp_func_pelt_se_tp
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[28].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[28][0],4627
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[28][1],__update_load_avg_se
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[28][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[28][3],__SCT__tp_func_pelt_se_tp
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[29].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[29][0],4628
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[29][1],__update_load_avg_cfs_rq
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[29][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[29][3],__SCT__tp_func_pelt_cfs_tp
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[30].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[30][0],4630
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[30][1],update_dl_rq_load_avg
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[30][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[30][3],__SCT__tp_func_pelt_dl_tp
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[31].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[31][0],4632
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[31][1],update_other_load_avgs
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[31][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[31][3],__SCT__tp_func_pelt_rt_tp
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[32].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[32][0],4681
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[32][1],account_system_time
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[32][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[32][3],only read is supported
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[33].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[33][0],4685
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[33][1],account_process_tick
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[33][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[33][3],only read is supported
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[34].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[34][0],4748
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[34][1],set_next_task_idle
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[34][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[34][3],BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[35].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[35][0],4957
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[35][1],mutex_trylock
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[35][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[35][3],R3 bitwise operator |= on pointer prohibited
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[36].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[36][0],5009
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[36][1],down_read_trylock
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[36][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[36][3],infinite loop detected at insn 23
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[37].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[37][0],5047
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[37][1],_raw_spin_lock
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[37][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[37][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[38].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[38][0],5056
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[38][1],_raw_read_lock
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[38][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[38][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[39].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[39][0],5059
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[39][1],queued_spin_lock_slowpath
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[39][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[39][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[40].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[40][0],5479
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[40][1],irq_can_handle_pm
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[40][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[40][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[41].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[41][0],5716
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[41][1],finish_rcuwait
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[41][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[41][3],__SCT__tp_func_sched_set_state_tp
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[42].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[42][0],5815
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[42][1],rcu_start_this_gp
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[42][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[42][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[43].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[43][0],5823
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[43][1],rcu_accelerate_cbs
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[43][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[43][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[44].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[44][0],5824
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[44][1],__note_gp_changes
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[44][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[44][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[45].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[45][0],5825
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[45][1],rcu_advance_cbs
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[45][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[45][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[46].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[46][0],6303
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[46][1],detach_if_pending
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[46][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[46][3],__SCT__tp_func_timer_cancel
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[47].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[47][0],6310
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[47][1],enqueue_timer
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[47][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[47][3],__SCT__tp_func_timer_start
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[48].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[48][0],6311
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[48][1],internal_add_timer
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[48][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[48][3],__SCT__tp_func_timer_start
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[49].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[49][0],6336
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[49][1],call_timer_fn
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[49][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[49][3],__traceiter_timer_expire_entry
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[50].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[50][0],6341
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[50][1],hrtimer_active
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[50][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[50][3],infinite loop detected at insn 61
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[51].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[51][0],6343
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[51][1],__remove_hrtimer
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[51][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[51][3],R3 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[52].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[52][0],6345
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[52][1],hrtimer_update_next_event
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[52][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[52][3],invalid variable-offset read from stack R2 var_off=(0x8; 0x1c0) off=120 size=8
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[53].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[53][0],6355
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[53][1],hrtimer_reprogram
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[53][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[53][3],only read is supported
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[54].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[54][0],6363
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[54][1],hrtimer_setup
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[54][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[54][3],__SCT__tp_func_hrtimer_setup
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[55].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[55][0],6439
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[55][1],ktime_expiry_to_cycles
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[55][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[55][3],infinite loop detected at insn 37
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[56].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[56][0],6452
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[56][1],ktime_get_coarse_real_ts64_mg
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[56][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[56][3],infinite loop detected at insn 14
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[57].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[57][0],6624
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[57][1],update_vsyscall
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[57][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[57][3],R2 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[58].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[58][0],10617
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[58][1],uprobe_munmap
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[58][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[58][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[59].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[59][0],10640
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[59][1],uprobe_deny_signal
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[59][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[59][3],only read is supported
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[60].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[60][0],10767
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[60][1],splice_folio_into_pipe
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[60][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[60][3],page_cache_pipe_buf_confirm
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[61].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[61][0],11018
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[61][1],lru_activate
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[61][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[61][3],__SCT__tp_func_mm_lru_activate
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[62].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[62][0],11021
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[62][1],lru_add
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[62][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[62][3],__SCT__tp_func_mm_lru_insertion
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[63].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[63][0],11360
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[63][1],mod_node_page_state
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[63][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[63][3],R1 min value is outside of the allowed memory range
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[64].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[64][0],11365
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[64][1],__mod_zone_page_state
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[64][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[64][3],"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[65].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[65][0],11524
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[65][1],pcpu_find_block_fit
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[65][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[65][3],math between map_value pointer and register with unbounded min value is not allowed
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[66].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[66][0],11525
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[66][1],pcpu_alloc_area
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[66][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[66][3],math between map_value pointer and 2305843009213693824 is not allowed
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[67].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[67][0],11526
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[67][1],pcpu_chunk_relocate
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[67][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[67][3],R2 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[68].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[68][0],11530
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[68][1],pcpu_free_area
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[68][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[68][3],"R6 min value is negative, either use unsigned index or do a if (index >=0) check."
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[69].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[69][0],11534
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[69][1],pcpu_chunk_refresh_hint
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[69][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[69][3],math between map_value pointer and register with unbounded min value is not allowed
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[70].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[70][0],11535
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[70][1],pcpu_next_md_free_region
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[70][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[70][3],math between map_value pointer and register with unbounded min value is not allowed
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[71].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[71][0],11547
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[71][1],pcpu_block_update_hint_alloc
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[71][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[71][3],R9 min value is outside of the allowed memory range
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[72].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[72][0],11548
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[72][1],pcpu_block_refresh_hint
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[72][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[72][3],R6 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[73].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[73][0],11549
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[73][1],pcpu_next_fit_region
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[73][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[73][3],math between map_value pointer and register with unbounded min value is not allowed
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[74].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[74][0],11675
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[74][1],vma_interval_tree_insert
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[74][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[74][3],R4 min value is outside of the allowed memory range
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[75].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[75][0],11677
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[75][1],vma_interval_tree_remove
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[75][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[75][3],R5 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[76].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[76][0],11681
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[76][1],vma_interval_tree_insert_after
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[76][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[76][3],R2 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[77].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[77][0],11682
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[77][1],anon_vma_interval_tree_insert
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[77][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[77][3],R4 min value is outside of the allowed memory range
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[78].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[78][0],11684
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[78][1],anon_vma_interval_tree_remove
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[78][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[78][3],R5 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[79].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[79][0],11694
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[79][1],list_lru_del
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[79][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[79][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[80].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[80][0],11698
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[80][1],list_lru_add
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[80][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[80][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[81].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[81][0],11805
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[81][1],pmd_install
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[81][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[81][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[82].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[82][0],11931
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[82][1],vm_unmapped_area
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[82][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[82][3],__SCT__tp_func_vm_unmapped_area
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[83].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[83][0],11974
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[83][1],__tlb_gather_mmu
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[83][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[83][3],R2 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[84].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[84][0],12084
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[84][1],folio_add_new_anon_rmap
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[84][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[84][3],R0 bitwise operator &= on pointer prohibited
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[85].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[85][0],12125
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[85][1],memalloc_apply_gfp_scope
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[85][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[85][3],only read is supported
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[86].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[86][0],12145
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[86][1],insert_vmap_area
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[86][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[86][3],R2 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[87].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[87][0],12158
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[87][1],insert_vmap_area_augment
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[87][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[87][3],R2 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[88].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[88][0],12162
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[88][1],find_vmap_area
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[88][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[88][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[89].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[89][0],12225
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[89][1],__remove_shared_vm_struct
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[89][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[89][3],R2 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[90].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[90][0],12226
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[90][1],__vma_link_file
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[90][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[90][3],R2 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[91].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[91][0],12249
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[91][1],find_mergeable_anon_vma
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[91][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[91][3],R0 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[92].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[92][0],12260
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[92][1],unmapped_area_topdown
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[92][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[92][3],R2 32-bit pointer arithmetic prohibited
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[93].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[93][0],12292
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[93][1],__get_pfnblock_flags_mask
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[93][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[93][3],R2 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[94].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[94][0],12300
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[94][1],prep_new_page
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[94][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[94][3],R1 pointer arithmetic with <<= operator prohibited
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[95].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[95][0],12800
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[95][1],mount_capable
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[95][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[95][3],__ebpfos_packed___SCT__tp_func_cap_capable
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[96].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[96][0],12841
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[96][1],generic_fillattr
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[96][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[96][3],__SCT__tp_func_fill_mg_cmtime
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[97].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[97][0],12884
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[97][1],finalize_exec
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[97][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[97][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[98].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[98][0],12891
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[98][1],set_dumpable
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[98][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[98][3],infinite loop detected at insn 29
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[99].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[99][0],12978
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[99][1],__legitimize_path
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[99][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[99][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[100].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[100][0],12979
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[100][1],legitimize_root
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[100][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[100][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[101].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[101][0],12992
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[101][1],set_root.14172
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[101][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[101][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[102].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[102][0],12993
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[102][1],path_get
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[102][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[102][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[103].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[103][0],13166
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[103][1],lock_for_kill
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[103][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[103][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[104].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[104][0],13169
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[104][1],d_lru_del
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[104][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[104][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[105].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[105][0],13179
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[105][1],select_collect
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[105][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[105][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[106].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[106][0],13180
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[106][1],d_walk
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[106][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[106][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[107].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[107][0],13182
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[107][1],to_shrink_list
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[107][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[107][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[108].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[108][0],13191
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[108][1],d_lru_add
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[108][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[108][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[109].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[109][0],13196
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[109][1],__d_instantiate
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[109][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[109][3],R0 cannot write into rdonly_mem
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[110].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[110][0],13203
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[110][1],__d_lookup_unhash
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[110][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[110][3],R7 pointer arithmetic with >>= operator prohibited
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[111].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[111][0],13212
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[111][1],d_find_any_alias
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[111][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[111][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[112].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[112][0],13248
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[112][1],d_set_mounted
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[112][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[112][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[113].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[113][0],13288
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[113][1],inode_set_ctime_current
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[113][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[113][3],__SCT__tp_func_inode_set_ctime_to_ts
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[114].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[114][0],13290
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[114][1],inode_set_ctime_to_ts
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[114][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[114][3],__SCT__tp_func_inode_set_ctime_to_ts
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[115].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[115][0],13297
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[115][1],inode_init_always_gfp
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[115][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[115][3],no_open
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[116].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[116][0],13341
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[116][1],igrab
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[116][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[116][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[117].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[117][0],13345
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[117][1],get_next_ino
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[117][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[117][3],R0 cannot write into rdonly_mem
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[118].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[118][0],13407
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[118][1],fd_install
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[118][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[118][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[119].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[119][0],13409
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[119][1],__put_unused_fd
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[119][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[119][3],R2 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[120].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[120][0],13426
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[120][1],file_close_fd_locked
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[120][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[120][3],R1 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[121].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[121][0],13435
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[121][1],file_close_fd
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[121][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[121][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[122].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[122][0],13456
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[122][1],get_fs_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[122][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[122][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[123].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[123][0],13470
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[123][1],setup_mnt
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[123][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[123][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[124].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[124][0],13473
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[124][1],__lookup_mnt
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[124][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[124][3],R1 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[125].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[125][0],13477
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[125][1],mnt_add_to_ns
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[125][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[125][3],R3 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[126].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[126][0],13505
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[126][1],mnt_put_write_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[126][2],verifier_pointer_type
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[126][3],"R1 type=map_value expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[127].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[127][0],13962
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[127][1],inode_io_list_del
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[127][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[127][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[128].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[128][0],14059
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[128][1],prepend_name
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[128][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[128][3],R1 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[129].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[129][0],14062
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[129][1],prepend_path
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[129][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[129][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[130].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[130][0],14139
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[130][1],lookup_constant
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[130][2],verifier_invalid_access
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[130][3],R1 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[131].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[131][0],14379
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[131][1],task_dump_owner
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[131][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[131][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[132].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[132][0],14380
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[132][1],proc_pid_evict_inode
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[132][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[132][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[133].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[133][0],14383
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[133][1],has_pid_permissions
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[133][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[133][3],__ebpfos_packed___SCT__tp_func_cap_capable
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[134].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[134][0],14391
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[134][1],pid_revalidate
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[134][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[134][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[135].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[135][0],14656
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[135][1],kernfs_refresh_inode
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[135][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[135][3],__SCT__tp_func_inode_set_ctime_to_ts
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[136].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[136][0],14908
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[136][1],cap_capable
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[136][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[136][3],__ebpfos_packed___SCT__tp_func_cap_capable
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[137].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[137][0],14930
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[137][1],cap_mmap_addr
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[137][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[137][3],__ebpfos_packed___SCT__tp_func_cap_capable
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[138].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[138][0],17446
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[138][1],tty_update_time
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[138][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[138][3],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[139].length,4
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[139][0],18232
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[139][1],memory_open
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[139][2],unresolved_external_btf
+v-current-u-feature-audit-20261003/failures.tsv,0,json,small_rows[139][3],null_lseek
+v-current-u-feature-audit-20261003/counts.tsv,0,json,rows,63
+v-current-u-feature-audit-20261003/counts.tsv,0,json,columns.length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,columns[0],column_1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,columns[1],column_2
+v-current-u-feature-audit-20261003/counts.tsv,0,json,columns[2],column_3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,malformed_rows,0
+v-current-u-feature-audit-20261003/counts.tsv,0,json,header_recognized,false
+v-current-u-feature-audit-20261003/counts.tsv,0,json,schema_known,false
+v-current-u-feature-audit-20261003/counts.tsv,0,json,schema_source,unknown
+v-current-u-feature-audit-20261003/counts.tsv,0,json,outcomes.length,0
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows.length,63
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[0].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[0][0],class
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[0][1],raw_error
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[0][2],functions
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[1].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[1][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[1][1],__SCT__tp_func_contention_begin
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[1][2],38
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[2].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[2][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[2][1],__SCT__tp_func_fill_mg_cmtime
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[2][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[3].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[3][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[3][1],__SCT__tp_func_hrtimer_setup
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[3][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[4].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[4][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[4][1],__SCT__tp_func_inode_set_ctime_to_ts
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[4][2],3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[5].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[5][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[5][1],__SCT__tp_func_mm_lru_activate
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[5][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[6].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[6][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[6][1],__SCT__tp_func_mm_lru_insertion
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[6][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[7].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[7][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[7][1],__SCT__tp_func_pelt_cfs_tp
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[7][2],2
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[8].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[8][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[8][1],__SCT__tp_func_pelt_dl_tp
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[8][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[9].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[9][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[9][1],__SCT__tp_func_pelt_rt_tp
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[9][2],2
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[10].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[10][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[10][1],__SCT__tp_func_pelt_se_tp
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[10][2],2
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[11].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[11][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[11][1],__SCT__tp_func_sched_cpu_capacity_tp
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[11][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[12].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[12][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[12][1],__SCT__tp_func_sched_set_state_tp
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[12][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[13].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[13][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[13][1],__SCT__tp_func_sched_stat_runtime
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[13][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[14].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[14][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[14][1],__SCT__tp_func_sched_wake_idle_without_ipi
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[14][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[15].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[15][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[15][1],__SCT__tp_func_timer_cancel
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[15][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[16].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[16][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[16][1],__SCT__tp_func_timer_start
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[16][2],2
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[17].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[17][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[17][1],__SCT__tp_func_vm_unmapped_area
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[17][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[18].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[18][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[18][1],__SCT__tp_func_x86_fpu_regs_activated
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[18][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[19].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[19][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[19][1],__SCT__tp_func_x86_fpu_regs_deactivated
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[19][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[20].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[20][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[20][1],__ebpfos_packed___SCT__tp_func_cap_capable
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[20][2],5
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[21].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[21][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[21][1],__traceiter_sched_migrate_task
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[21][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[22].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[22][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[22][1],__traceiter_sched_wake_idle_without_ipi
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[22][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[23].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[23][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[23][1],__traceiter_timer_expire_entry
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[23][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[24].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[24][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[24][1],native_smp_send_reschedule
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[24][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[25].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[25][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[25][1],no_open
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[25][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[26].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[26][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[26][1],null_lseek
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[26][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[27].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[27][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[27][1],page_cache_pipe_buf_confirm
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[27][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[28].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[28][0],unresolved_external_btf
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[28][1],phys_base
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[28][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[29].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[29][0],verifier_invalid_access
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[29][1],R0 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[29][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[30].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[30][0],verifier_invalid_access
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[30][1],R1 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[30][2],6
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[31].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[31][0],verifier_invalid_access
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[31][1],R1 min value is outside of the allowed memory range
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[31][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[32].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[32][0],verifier_invalid_access
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[32][1],R2 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[32][2],12
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[33].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[33][0],verifier_invalid_access
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[33][1],R3 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[33][2],2
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[34].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[34][0],verifier_invalid_access
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[34][1],R4 min value is outside of the allowed memory range
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[34][2],2
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[35].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[35][0],verifier_invalid_access
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[35][1],R5 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[35][2],2
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[36].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[36][0],verifier_invalid_access
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[36][1],R6 invalid mem access 'scalar'
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[36][2],3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[37].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[37][0],verifier_invalid_access
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[37][1],R9 min value is outside of the allowed memory range
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[37][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[38].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[38][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[38][1],BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[38][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[39].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[39][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[39][1],R0 bitwise operator &= on pointer prohibited
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[39][2],2
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[40].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[40][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[40][1],R0 cannot write into rdonly_mem
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[40][2],3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[41].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[41][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[41][1],R1 cannot write into rdonly_mem
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[41][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[42].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[42][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[42][1],"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[42][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[43].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[43][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[43][1],R1 pointer arithmetic with <<= operator prohibited
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[43][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[44].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[44][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[44][1],"R1 type=map_value expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[44][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[45].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[45][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[45][1],"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[45][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[46].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[46][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[46][1],R2 32-bit pointer arithmetic prohibited
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[46][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[47].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[47][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[47][1],R3 bitwise operator |= on pointer prohibited
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[47][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[48].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[48][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[48][1],"R6 min value is negative, either use unsigned index or do a if (index >=0) check."
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[48][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[49].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[49][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[49][1],R7 pointer arithmetic with >>= operator prohibited
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[49][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[50].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[50][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[50][1],infinite loop detected at insn 14
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[50][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[51].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[51][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[51][1],infinite loop detected at insn 23
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[51][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[52].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[52][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[52][1],infinite loop detected at insn 29
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[52][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[53].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[53][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[53][1],infinite loop detected at insn 37
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[53][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[54].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[54][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[54][1],infinite loop detected at insn 61
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[54][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[55].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[55][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[55][1],invalid read from stack R6 off=64 size=8
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[55][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[56].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[56][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[56][1],invalid variable-offset read from stack R2 var_off=(0x8; 0x1c0) off=120 size=8
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[56][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[57].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[57][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[57][1],kernel func bpf_ebpfos_effect_tsc is sleepable within non-preemptible region
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[57][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[58].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[58][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[58][1],kernel function bpf_ebpfos_effect_atomic_and8 args#0 pointer type UNKNOWN  is not supported
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[58][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[59].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[59][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[59][1],kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[59][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[60].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[60][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[60][1],math between map_value pointer and 2305843009213693824 is not allowed
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[60][2],1
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[61].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[61][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[61][1],math between map_value pointer and register with unbounded min value is not allowed
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[61][2],4
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[62].length,3
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[62][0],verifier_pointer_type
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[62][1],only read is supported
+v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[62][2],5
