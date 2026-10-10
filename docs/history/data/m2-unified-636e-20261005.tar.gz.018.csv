@@ -1,4 +1,19 @@
 member,line_in_preview,record,key,value
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[506][2],<inline asm>:1:2: error: invalid register/token name
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[506][3],<inline asm>:1:2: error: invalid register/token name
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[506][4],0
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[507].length,5
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[507][0],irq_fpu_usable
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[507][1],
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[507][2],
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[507][3],
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[507][4],1
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[508].length,5
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[508][0],is_mergeable_anon_vma
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[508][1],
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[508][2],
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[508][3],
+m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[508][4],1
 m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[509].length,5
 m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[509][0],is_valid_gup_args
 m2-unified-636e-20261005/report/end-to-end.tsv,0,json,small_rows[509][1],load
@@ -10506,18 +10521,3 @@ m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[728][3],verifier
 m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[728][4],calling kernel function kmem_cache_alloc_noprof is not allowed
 m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[729].length,5
 m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[729][0],vm_area_dup
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[729][1],0
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[729][2],native_kfunc_permission
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[729][3],verifier
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[729][4],calling kernel function kmem_cache_alloc_noprof is not allowed
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[730].length,5
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[730][0],vm_area_free
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[730][1],0
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[730][2],native_kfunc_permission
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[730][3],verifier
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[730][4],calling kernel function kref_put is not allowed
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[731].length,5
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[731][0],vm_normal_page
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[731][1],0
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[731][2],other_verifier_or_interleaved
-m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[731][3],verifier

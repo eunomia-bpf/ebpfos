@@ -1,4 +1,17 @@
 member,line_in_preview,record,key,value
+p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[374][3],access beyond struct spinlock at off 0 size 168
+p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[374][4],1
+p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[375].length,5
+p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[375][0],file_tty_write
+p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[375][1],entry
+p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[375][2],native_btf_function_count_0
+p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[375][3],native_btf_function_count_0
+p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[375][4],0
+p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[376].length,5
+p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[376][0],filemap_get_entry
+p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[376][1],entry
+p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[376][2],LLVM ERROR: publish_entry_nonstruct_pointer_result
+p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[376][3],LLVM ERROR: publish_entry_nonstruct_pointer_result
 p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[376][4],0
 p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[377].length,5
 p-loop-large-20261005/composed/composed-outcomes.tsv,0,json,small_rows[377][0],filemap_map_pages
@@ -10508,19 +10521,3 @@ p-loop-large-20261005/composed/build.tsv,0,json,small_rows[210][2],built
 p-loop-large-20261005/composed/build.tsv,0,json,small_rows[210][3],
 p-loop-large-20261005/composed/build.tsv,0,json,small_rows[210][4],ebpfos_program
 p-loop-large-20261005/composed/build.tsv,0,json,small_rows[210][5],/workspaces/repository/.build/p-loop-large/5ed-full/objects/15069.o
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211].length,6
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211][0],15057
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211][1],cap_capable
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211][2],built
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211][3],
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211][4],ebpfos_program
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211][5],/workspaces/repository/.build/p-loop-large/5ed-full/objects/15057.o
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212].length,6
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212][0],15079
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212][1],cap_mmap_addr
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212][2],built
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212][3],
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212][4],ebpfos_program
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212][5],/workspaces/repository/.build/p-loop-large/5ed-full/objects/15079.o
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[213].length,6
-p-loop-large-20261005/composed/build.tsv,0,json,small_rows[213][0],15077

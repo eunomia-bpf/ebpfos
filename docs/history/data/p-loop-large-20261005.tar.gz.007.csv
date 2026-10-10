@@ -1,4 +1,17 @@
 member,line_in_preview,record,key,value
+p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[602][3],verifier
+p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[602][4],kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
+p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[603].length,5
+p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[603][0],simple_lookup
+p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[603][1],0
+p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[603][2],native_kfunc_permission
+p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[603][3],verifier
+p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[603][4],calling kernel function _raw_spin_lock is not allowed
+p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[604].length,5
+p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[604][0],simple_setattr
+p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[604][1],0
+p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[604][2],native_kfunc_permission
+p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[604][3],verifier
 p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[604][4],calling kernel function setattr_prepare is not allowed
 p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[605].length,5
 p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[605][0],special_mapping_close
@@ -10719,18 +10732,3 @@ p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[700][2],built
 p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[700][3],
 p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[700][4],ebpfos_program
 p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[700][5],/workspaces/repository/.build/r-5ed-route/unified/objects/14601.o
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[701].length,6
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[701][0],14592
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[701][1],proc_pid_make_base_inode
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[701][2],entry
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[701][3],native_argument_count
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[701][4],
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[701][5],
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[702].length,6
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[702][0],14530
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[702][1],proc_pid_make_inode
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[702][2],codegen
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[702][3],"error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported"
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[702][4],ebpfos_program
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[702][5],
-p-loop-large-20261005/baseline-5ed/build.tsv,0,json,small_rows[703].length,6

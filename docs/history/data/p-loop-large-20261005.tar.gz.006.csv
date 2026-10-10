@@ -1,4 +1,19 @@
 member,line_in_preview,record,key,value
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[296][1],do_brk_flags
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[296][2],built
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[296][3],
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[296][4],ebpfos_program
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[296][5],/workspaces/repository/.build/p-loop-large/5ed-full/objects/12407.o
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297].length,6
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297][0],13585
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297][1],do_close_on_exec
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297][2],built
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297][3],
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297][4],ebpfos_program
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297][5],/workspaces/repository/.build/p-loop-large/5ed-full/objects/13585.o
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[298].length,6
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[298][0],4095
+p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[298][1],do_dec_rlimit_put_ucounts
 p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[298][2],built
 p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[298][3],
 p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[298][4],ebpfos_program
@@ -10273,16 +10288,3 @@ p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[602].length
 p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[602][0],signal_wake_up_state
 p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[602][1],0
 p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[602][2],unknown_effect_pointer
-p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[602][3],verifier
-p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[602][4],kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
-p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[603].length,5
-p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[603][0],simple_lookup
-p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[603][1],0
-p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[603][2],native_kfunc_permission
-p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[603][3],verifier
-p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[603][4],calling kernel function _raw_spin_lock is not allowed
-p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[604].length,5
-p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[604][0],simple_setattr
-p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[604][1],0
-p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[604][2],native_kfunc_permission
-p-loop-large-20261005/baseline-5ed/stock-loads.tsv,0,json,small_rows[604][3],verifier

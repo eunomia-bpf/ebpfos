@@ -1,4 +1,19 @@
 member,line_in_preview,record,key,value
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[729][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[729][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[729][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[729][4],calling kernel function kmem_cache_alloc_noprof is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[730].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[730][0],vm_area_free
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[730][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[730][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[730][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[730][4],calling kernel function kref_put is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[731].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[731][0],vm_normal_page
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[731][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[731][2],other_verifier_or_interleaved
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[731][3],verifier
 m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[731][4],"invalid kptr access, R1 type=scalar expected=ptr_page or untrusted_ptr_page"
 m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[732].length,5
 m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[732][0],vm_stat_account
@@ -199,3 +214,18 @@ m2-unified-636e-20261005/whole-0.log,2090,observation,text,indirect_candidates	_
 m2-unified-636e-20261005/whole-0.log,2940,observation,text,indirect_candidates	tty_ldisc_failto	2939	2	struct.tty_ldisc_ops:2
 m2-unified-636e-20261005/whole-0.log,3619,observation,text,indirect_candidates	input_pass_values	3618	74	type
 m2-unified-636e-20261005/whole-0.log,3620,observation,text,indirect_candidates	input_pass_values	3619	74	type
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,regular_files,33045
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,member_bytes,44411789
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,extensions..log,15589
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,extensions..stdout,15606
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,extensions..json,1762
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,extensions..gz,40
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,17
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,2
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,extensions..txt,2
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,extensions..h,11
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,extensions..pyc,2
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,extensions..py,10
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,extensions..md,1
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,extensions..c,2
+m2-unified-636e-20261005.tar.gz:artifact-counts,0,json,extensions..sh,1

@@ -1,4 +1,42 @@
 member,line_in_preview,record,key,value
+p-loop-large-20261005/5ed-cohort/10892-program-entry.json,0,json,next_uptodate_folio.program_type,26
+p-loop-large-20261005/5ed-cohort/10892-program-entry.json,0,json,next_uptodate_folio.role,40021
+p-loop-large-20261005/5ed-cohort/10892-program-entry.json,0,json,next_uptodate_folio.source,next_uptodate_folio
+p-loop-large-20261005/5ed-cohort/10892-program-entry.json,0,json,next_uptodate_folio.typed_entry,ebpfos_typed_body
+p-loop-large-20261005/5ed-cohort/2723-entry.json,0,json,try_release_thread_stack_to_cache.arguments.length,1
+p-loop-large-20261005/5ed-cohort/2723-entry.json,0,json,try_release_thread_stack_to_cache.arguments[0],ptr
+p-loop-large-20261005/5ed-cohort/2723-entry.json,0,json,try_release_thread_stack_to_cache.btf_func,47806
+p-loop-large-20261005/5ed-cohort/2723-entry.json,0,json,try_release_thread_stack_to_cache.btf_proto,22581
+p-loop-large-20261005/5ed-cohort/2723-entry.json,0,json,try_release_thread_stack_to_cache.entry,ebpfos_function_entry
+p-loop-large-20261005/5ed-cohort/2723-entry.json,0,json,try_release_thread_stack_to_cache.entry_calling_convention,0
+p-loop-large-20261005/5ed-cohort/2723-entry.json,0,json,try_release_thread_stack_to_cache.result,i1
+p-loop-large-20261005/5ed-cohort/2723-entry.json,0,json,try_release_thread_stack_to_cache.source_calling_convention,8
+p-loop-large-20261005/5ed-cohort/2750-codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>
+p-loop-large-20261005/5ed-cohort/2750-codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/p-loop-large/5ed-full/functions/2750/10.bc -o /workspaces/repository/.build/p-loop-large/5ed-full/objects/2750.o
+p-loop-large-20261005/5ed-cohort/2750-codegen.log,4,field,mtriple,bpf
+p-loop-large-20261005/5ed-cohort/2750-codegen.log,4,field,mcpu,v3
+p-loop-large-20261005/5ed-cohort/2750-codegen.log,4,field,filetype,obj
+p-loop-large-20261005/5ed-cohort/2750-codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/p-loop-large/5ed-full/functions/2750/10.bc'.
+p-loop-large-20261005/5ed-cohort/2750-codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@copy_mm'
+p-loop-large-20261005/5ed-cohort/3259-entry.json,0,json,do_sigaction.arguments.length,3
+p-loop-large-20261005/5ed-cohort/3259-entry.json,0,json,do_sigaction.arguments[0],i32
+p-loop-large-20261005/5ed-cohort/3259-entry.json,0,json,do_sigaction.arguments[1],ptr
+p-loop-large-20261005/5ed-cohort/3259-entry.json,0,json,do_sigaction.arguments[2],ptr
+p-loop-large-20261005/5ed-cohort/3259-entry.json,0,json,do_sigaction.btf_func,33904
+p-loop-large-20261005/5ed-cohort/3259-entry.json,0,json,do_sigaction.btf_proto,17911
+p-loop-large-20261005/5ed-cohort/3259-entry.json,0,json,do_sigaction.entry,ebpfos_function_entry
+p-loop-large-20261005/5ed-cohort/3259-entry.json,0,json,do_sigaction.entry_calling_convention,0
+p-loop-large-20261005/5ed-cohort/3259-entry.json,0,json,do_sigaction.result,i32
+p-loop-large-20261005/5ed-cohort/3259-entry.json,0,json,do_sigaction.source_calling_convention,0
+p-loop-large-20261005/5ed-cohort/12468-program-entry.json,0,json,free_pages.argument_words,2
+p-loop-large-20261005/5ed-cohort/12468-program-entry.json,0,json,free_pages.attach_btf_id,35575
+p-loop-large-20261005/5ed-cohort/12468-program-entry.json,0,json,free_pages.entry,ebpfos_program
+p-loop-large-20261005/5ed-cohort/12468-program-entry.json,0,json,free_pages.entry_mode,typed-export
+p-loop-large-20261005/5ed-cohort/12468-program-entry.json,0,json,free_pages.expected_attach_type,24
+p-loop-large-20261005/5ed-cohort/12468-program-entry.json,0,json,free_pages.program_type,26
+p-loop-large-20261005/5ed-cohort/12468-program-entry.json,0,json,free_pages.role,35575
+p-loop-large-20261005/5ed-cohort/12468-program-entry.json,0,json,free_pages.source,free_pages
+p-loop-large-20261005/5ed-cohort/12468-program-entry.json,0,json,free_pages.typed_entry,ebpfos_function_entry
 p-loop-large-20261005/5ed-cohort/4805-entry.json,0,json,autoremove_wake_function.arguments.length,4
 p-loop-large-20261005/5ed-cohort/4805-entry.json,0,json,autoremove_wake_function.arguments[0],ptr
 p-loop-large-20261005/5ed-cohort/4805-entry.json,0,json,autoremove_wake_function.arguments[1],i32
@@ -10091,41 +10129,3 @@ p-loop-large-20261005/5ed-cohort/11459-entry-0.log,4,field,load-pass-plugin,/wor
 p-loop-large-20261005/5ed-cohort/11459-entry-0.log,4,field,passes,"ebpfos-route-publish-entry,verify"
 p-loop-large-20261005/5ed-cohort/13136-entry.json,0,json,__traverse_mounts.arguments.length,5
 p-loop-large-20261005/5ed-cohort/13136-entry.json,0,json,__traverse_mounts.arguments[0],ptr
-p-loop-large-20261005/5ed-cohort/13136-entry.json,0,json,__traverse_mounts.arguments[1],i32
-p-loop-large-20261005/5ed-cohort/13136-entry.json,0,json,__traverse_mounts.arguments[2],ptr
-p-loop-large-20261005/5ed-cohort/13136-entry.json,0,json,__traverse_mounts.arguments[3],ptr
-p-loop-large-20261005/5ed-cohort/13136-entry.json,0,json,__traverse_mounts.arguments[4],i32
-p-loop-large-20261005/5ed-cohort/13136-entry.json,0,json,__traverse_mounts.btf_func,25984
-p-loop-large-20261005/5ed-cohort/13136-entry.json,0,json,__traverse_mounts.btf_proto,14637
-p-loop-large-20261005/5ed-cohort/13136-entry.json,0,json,__traverse_mounts.entry,ebpfos_function_entry
-p-loop-large-20261005/5ed-cohort/13136-entry.json,0,json,__traverse_mounts.entry_calling_convention,0
-p-loop-large-20261005/5ed-cohort/13136-entry.json,0,json,__traverse_mounts.result,i32
-p-loop-large-20261005/5ed-cohort/13136-entry.json,0,json,__traverse_mounts.source_calling_convention,8
-p-loop-large-20261005/5ed-cohort/13353-codegen.log,1,observation,text,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
-p-loop-large-20261005/5ed-cohort/13353-codegen.log,6,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-loop-large-20261005/5ed-cohort/12672-entry.json,0,json,kmem_cache_return_sheaf.arguments.length,3
-p-loop-large-20261005/5ed-cohort/12672-entry.json,0,json,kmem_cache_return_sheaf.arguments[0],ptr
-p-loop-large-20261005/5ed-cohort/12672-entry.json,0,json,kmem_cache_return_sheaf.arguments[1],i32
-p-loop-large-20261005/5ed-cohort/12672-entry.json,0,json,kmem_cache_return_sheaf.arguments[2],ptr
-p-loop-large-20261005/5ed-cohort/12672-entry.json,0,json,kmem_cache_return_sheaf.btf_func,38437
-p-loop-large-20261005/5ed-cohort/12672-entry.json,0,json,kmem_cache_return_sheaf.btf_proto,19736
-p-loop-large-20261005/5ed-cohort/12672-entry.json,0,json,kmem_cache_return_sheaf.entry,ebpfos_function_entry
-p-loop-large-20261005/5ed-cohort/12672-entry.json,0,json,kmem_cache_return_sheaf.entry_calling_convention,0
-p-loop-large-20261005/5ed-cohort/12672-entry.json,0,json,kmem_cache_return_sheaf.result,void
-p-loop-large-20261005/5ed-cohort/12672-entry.json,0,json,kmem_cache_return_sheaf.source_calling_convention,0
-p-loop-large-20261005/5ed-cohort/13881-codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{cx}' at line 5089020
-p-loop-large-20261005/5ed-cohort/13881-codegen.log,2,observation,text,LLVM ERROR: Named registers not implemented for this target
-p-loop-large-20261005/5ed-cohort/13881-codegen.log,5,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/p-loop-large/5ed-full/functions/13881/10.bc -o /workspaces/repository/.build/p-loop-large/5ed-full/objects/13881.o
-p-loop-large-20261005/5ed-cohort/13881-codegen.log,5,field,mtriple,bpf
-p-loop-large-20261005/5ed-cohort/13881-codegen.log,5,field,mcpu,v3
-p-loop-large-20261005/5ed-cohort/13881-codegen.log,5,field,filetype,obj
-p-loop-large-20261005/5ed-cohort/13881-codegen.log,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/p-loop-large/5ed-full/functions/13881/10.bc'.
-p-loop-large-20261005/5ed-cohort/13881-codegen.log,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@simple_read_from_buffer'
-p-loop-large-20261005/5ed-cohort/5843-program-entry.json,0,json,rcu_qs.argument_words,0
-p-loop-large-20261005/5ed-cohort/5843-program-entry.json,0,json,rcu_qs.attach_btf_id,43207
-p-loop-large-20261005/5ed-cohort/5843-program-entry.json,0,json,rcu_qs.entry,ebpfos_program
-p-loop-large-20261005/5ed-cohort/5843-program-entry.json,0,json,rcu_qs.entry_mode,typed-export
-p-loop-large-20261005/5ed-cohort/5843-program-entry.json,0,json,rcu_qs.expected_attach_type,24
-p-loop-large-20261005/5ed-cohort/5843-program-entry.json,0,json,rcu_qs.program_type,26
-p-loop-large-20261005/5ed-cohort/5843-program-entry.json,0,json,rcu_qs.role,43207
-p-loop-large-20261005/5ed-cohort/5843-program-entry.json,0,json,rcu_qs.source,rcu_qs

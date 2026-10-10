@@ -1,4 +1,18 @@
 member,line_in_preview,record,key,value
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[116][2],bounds_or_loop
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[116][3],verifier
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[116][4],infinite loop detected at insn 25
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[117].length,5
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[117][0],apic_ack_edge
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[117][1],0
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[117][2],native_kfunc_permission
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[117][3],verifier
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[117][4],calling kernel function __vector_schedule_cleanup is not allowed
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[118].length,5
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[118][0],arch_align_stack
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[118][1],0
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[118][2],libbpf_load_or_diagnostic
+p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[118][3],libbpf_load
 p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[118][4],libbpf: extern (var ksym) 'randomize_va_space': not found in kernel BTF
 p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[119].length,5
 p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[119][0],arch_cpu_idle_exit
@@ -10802,18 +10816,3 @@ p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[295][4],
 p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[295][5],
 p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[296].length,6
 p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[296][0],12407
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[296][1],do_brk_flags
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[296][2],built
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[296][3],
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[296][4],ebpfos_program
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[296][5],/workspaces/repository/.build/p-loop-large/5ed-full/objects/12407.o
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297].length,6
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297][0],13585
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297][1],do_close_on_exec
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297][2],built
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297][3],
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297][4],ebpfos_program
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[297][5],/workspaces/repository/.build/p-loop-large/5ed-full/objects/13585.o
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[298].length,6
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[298][0],4095
-p-loop-large-20261005/5ed-stock/build.tsv,0,json,small_rows[298][1],do_dec_rlimit_put_ucounts

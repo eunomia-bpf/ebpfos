@@ -1,4 +1,20 @@
 member,line_in_preview,record,key,value
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211].length,6
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211][0],15057
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211][1],cap_capable
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211][2],built
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211][3],
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211][4],ebpfos_program
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[211][5],/workspaces/repository/.build/p-loop-large/5ed-full/objects/15057.o
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212].length,6
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212][0],15079
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212][1],cap_mmap_addr
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212][2],built
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212][3],
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212][4],ebpfos_program
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[212][5],/workspaces/repository/.build/p-loop-large/5ed-full/objects/15079.o
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[213].length,6
+p-loop-large-20261005/composed/build.tsv,0,json,small_rows[213][0],15077
 p-loop-large-20261005/composed/build.tsv,0,json,small_rows[213][1],cap_task_prctl
 p-loop-large-20261005/composed/build.tsv,0,json,small_rows[213][2],built
 p-loop-large-20261005/composed/build.tsv,0,json,small_rows[213][3],
@@ -10399,17 +10415,3 @@ p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[115][4],access
 p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[116].length,5
 p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[116][0],anon_vma_interval_tree_remove
 p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[116][1],0
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[116][2],bounds_or_loop
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[116][3],verifier
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[116][4],infinite loop detected at insn 25
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[117].length,5
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[117][0],apic_ack_edge
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[117][1],0
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[117][2],native_kfunc_permission
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[117][3],verifier
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[117][4],calling kernel function __vector_schedule_cleanup is not allowed
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[118].length,5
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[118][0],arch_align_stack
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[118][1],0
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[118][2],libbpf_load_or_diagnostic
-p-loop-large-20261005/5ed-stock/stock-loads.tsv,0,json,small_rows[118][3],libbpf_load

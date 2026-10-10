@@ -1,4 +1,33 @@
 member,line_in_preview,record,key,value
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[694][5],/workspaces/repository/.build/p-x86-active/instruction/round/baseline-objects/14514.o
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[695].length,6
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[695][0],14516
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[695][1],proc_evict_inode
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[695][2],built
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[695][3],
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[695][4],ebpfos_program
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[695][5],/workspaces/repository/.build/p-x86-active/instruction/round/baseline-objects/14516.o
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[696].length,6
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[696][0],14554
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[696][1],proc_exe_link
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[696][2],built
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[696][3],
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[696][4],ebpfos_program
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[696][5],/workspaces/repository/.build/p-x86-active/instruction/round/baseline-objects/14554.o
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[697].length,6
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[697][0],14515
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[697][1],proc_free_inode
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[697][2],built
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[697][3],
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[697][4],ebpfos_program
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[697][5],/workspaces/repository/.build/p-x86-active/instruction/round/baseline-objects/14515.o
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[698].length,6
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[698][0],14500
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[698][1],proc_invalidate_siblings_dcache
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[698][2],built
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[698][3],
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[698][4],ebpfos_program
+p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[698][5],/workspaces/repository/.build/p-x86-active/instruction/round/baseline-objects/14500.o
 p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[699].length,6
 p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[699][0],14537
 p-instruction-20261005/current-stock/build.tsv,0,json,small_rows[699][1],proc_pid_evict_inode
@@ -9480,31 +9509,3 @@ p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[116][2],n
 p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[116][3],verifier
 p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[116][4],calling kernel function kmem_cache_alloc_noprof is not allowed
 p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[117].length,5
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[117][0],alloc_pipe_info
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[117][1],0
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[117][2],scalar_dereference
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[117][3],verifier
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[117][4],R6 invalid mem access 'scalar'
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[118].length,5
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[118][0],alloc_vfsmnt
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[118][1],0
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[118][2],libbpf_load_or_diagnostic
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[118][3],libbpf_load
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[118][4],libbpf: extern (var ksym) '__end_rodata': not found in kernel BTF
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[119].length,5
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[119][0],anon_pipe_buf_release
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[119][1],0
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[119][2],native_kfunc_permission
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[119][3],verifier
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[119][4],calling kernel function anon_pipe_put_page is not allowed
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[120].length,5
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[120][0],anon_pipe_put_page
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[120][1],0
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[120][2],pointer_integer_operation
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[120][3],verifier
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[120][4],R4 bitwise operator &= on pointer prohibited
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[121].length,5
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[121][0],anon_vma_clone
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[121][1],0
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[121][2],native_kfunc_permission
-p-instruction-20261005/current-stock/stock-loads.tsv,0,json,small_rows[121][3],verifier

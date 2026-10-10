@@ -62,3 +62,6 @@ m3-disk-cleanup-20261005.json,0,json,kept[0],m3-cpp-port
 m3-disk-cleanup-20261005.json,0,json,kept[1],m3-discovery-inputs
 m3-disk-cleanup-20261005.json,0,json,archived.length,1
 m3-disk-cleanup-20261005.json,0,json,archived[0],results/m3-char-difftest-20261005T125440Z.tar.gz
+m3-disk-cleanup-20261005.json:artifact-counts,0,json,regular_files,1
+m3-disk-cleanup-20261005.json:artifact-counts,0,json,member_bytes,2585
+m3-disk-cleanup-20261005.json:artifact-counts,0,json,extensions..json,1

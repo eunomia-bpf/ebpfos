@@ -9121,3 +9121,8 @@ m3-census-4bce-20261005/summary.json,0,json,count_delta.busybox_in_multiple_comp
 m3-census-4bce-20261005/summary.json,0,json,count_delta.busybox_in_one_or_more_components,-13
 m3-census-4bce-20261005/summary.json,0,json,count_delta.cross_component_import_edges,1
 m3-census-4bce-20261005/summary.json,0,json,note,Static census; deltas can reflect a changed image/cohort. No composed running gain measured.
+m3-census-4bce-20261005.tar.gz:artifact-counts,0,json,regular_files,15
+m3-census-4bce-20261005.tar.gz:artifact-counts,0,json,member_bytes,126958
+m3-census-4bce-20261005.tar.gz:artifact-counts,0,json,extensions..json,4
+m3-census-4bce-20261005.tar.gz:artifact-counts,0,json,extensions..log,10
+m3-census-4bce-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,1

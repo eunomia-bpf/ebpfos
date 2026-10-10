@@ -1,4 +1,21 @@
 member,line_in_preview,record,key,value
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[1].function,__d_alloc
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[1].remaining_asm.length,1
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[1].remaining_asm[0],"acpi_power_off	  tail call void asm sideeffect ""cli"", ""~{memory},~{dirflag},~{fpsr},~{flags}""() #4, !dbg !96141, !srcloc !96148"
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[2].function,__d_lookup
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[2].remaining_asm.length,3
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[2].remaining_asm[0],"__d_lookup	  %6 = tail call i64 asm ""shrl $$12,${0:k}\0A1:\0A.pushsection runtime_shift_d_hash_shift,\22a\22\0A\09.long 1b - 1 - .\0A.popsection"", ""=r,0,~{dirflag},~{fpsr},~{flags}""(i64 %4) #3, !dbg !17249, !srcloc !17250"
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[2].remaining_asm[1],"__d_lookup	  tail call void asm sideeffect """", ""~{memory},~{dirflag},~{fpsr},~{flags}""() #4, !dbg !17272, !srcloc !17273"
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[2].remaining_asm[2],"__d_lookup	  tail call void asm sideeffect """", ""~{memory},~{dirflag},~{fpsr},~{flags}""() #4, !dbg !17379, !srcloc !17385"
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[3].function,__d_lookup_rcu
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[3].remaining_asm.length,2
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[3].remaining_asm[0],"__d_lookup_rcu	  %9 = tail call i64 asm ""shrl $$12,${0:k}\0A1:\0A.pushsection runtime_shift_d_hash_shift,\22a\22\0A\09.long 1b - 1 - .\0A.popsection"", ""=r,0,~{dirflag},~{fpsr},~{flags}""(i64 %5) #2, !dbg !9700, !srcloc !9701"
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[3].remaining_asm[1],"__d_lookup_rcu	  tail call void asm sideeffect """", ""~{memory},~{dirflag},~{fpsr},~{flags}""() #4, !dbg !9738, !srcloc !9739"
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[4].function,__d_rehash
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[4].remaining_asm.length,0
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[5].function,__flush_smp_call_function_queue
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[5].remaining_asm.length,2
+p-instruction-20261005/current-diagnostic-residue.json,0,json,[5].remaining_asm[0],"ignore_task_cpu	  tail call void asm sideeffect ""movl $1, %gs:$0"", ""=*m,ri,~{dirflag},~{fpsr},~{flags}""(ptr elementtype(i32) %13, i32 -1) #5, !dbg !159733, !srcloc !159734"
 p-instruction-20261005/current-diagnostic-residue.json,0,json,[5].remaining_asm[1],"ignore_task_cpu	  tail call void asm sideeffect ""movl $1, %gs:$0"", ""=*m,ri,~{dirflag},~{fpsr},~{flags}""(ptr elementtype(i32) %19, i32 %16) #5, !dbg !159740, !srcloc !159741"
 p-instruction-20261005/current-diagnostic-residue.json,0,json,[6].function,__handle_irq_event_percpu
 p-instruction-20261005/current-diagnostic-residue.json,0,json,[6].remaining_asm.length,6
@@ -8554,33 +8571,3 @@ p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[245].stage,buil
 p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[245].reason,
 p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[245].entry,ebpfos_program
 p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[246].id,1293
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[246].function,copy_thread
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[246].stage,codegen
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[246].reason,"error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537"
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[246].entry,ebpfos_program
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[247].id,13066
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[247].function,count
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[247].stage,entry
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[247].reason,native_argument_count
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[247].entry,
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[248].id,13705
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[248].function,count_mounts
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[248].stage,built
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[248].reason,
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[248].entry,ebpfos_program
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[249].id,13019
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[249].function,cp_new_stat
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[249].stage,codegen
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[249].reason,error: couldn't allocate output register for constraint '{cx}' at line 5089020
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[249].entry,ebpfos_program
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[250].id,4502
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[250].function,cpu_util
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[250].stage,entry
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[250].reason,native_btf_function_count_0
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[250].entry,
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[251].id,4537
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[251].function,cputime_adjust
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[251].stage,built
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[251].reason,
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[251].entry,ebpfos_program
-p-instruction-20261005/current-overlay/build.tsv,0,json,outcomes[252].id,14448

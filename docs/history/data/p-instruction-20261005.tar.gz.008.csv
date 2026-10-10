@@ -1,4 +1,27 @@
 member,line_in_preview,record,key,value
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[541].function,kobj_lookup
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[541].first_failure_stage,load
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[541].first_failure,other_verifier_or_interleaved
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[541].compiler_emitted,1
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[542].function,kstrdup
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[542].first_failure_stage,entry
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[542].first_failure,LLVM ERROR: publish_entry_nonstruct_pointer_result
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[542].compiler_emitted,0
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[543].function,ksys_dup3
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[543].first_failure_stage,load
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[543].first_failure,scalar_dereference
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[543].compiler_emitted,1
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[544].function,ksys_mmap_pgoff
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[544].first_failure_stage,codegen
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[544].first_failure,"error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x61db180b5970: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments"
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[544].compiler_emitted,0
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[545].function,ksys_read
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[545].first_failure_stage,load
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[545].first_failure,unsupported_call_abi
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[545].compiler_emitted,1
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[546].function,ksys_write
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[546].first_failure_stage,load
+p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[546].first_failure,unsupported_call_abi
 p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[546].compiler_emitted,1
 p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[547].function,ktime_expiry_to_cycles
 p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[547].first_failure_stage,load
@@ -8501,20 +8524,3 @@ p-instruction-20261005/current-config.json,0,json,runtime_btf,/workspaces/reposi
 p-instruction-20261005/current-diagnostic-residue.json,0,json,.length,65
 p-instruction-20261005/current-diagnostic-residue.json,0,json,[0].function,___d_drop
 p-instruction-20261005/current-diagnostic-residue.json,0,json,[0].remaining_asm.length,0
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[1].function,__d_alloc
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[1].remaining_asm.length,1
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[1].remaining_asm[0],"acpi_power_off	  tail call void asm sideeffect ""cli"", ""~{memory},~{dirflag},~{fpsr},~{flags}""() #4, !dbg !96141, !srcloc !96148"
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[2].function,__d_lookup
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[2].remaining_asm.length,3
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[2].remaining_asm[0],"__d_lookup	  %6 = tail call i64 asm ""shrl $$12,${0:k}\0A1:\0A.pushsection runtime_shift_d_hash_shift,\22a\22\0A\09.long 1b - 1 - .\0A.popsection"", ""=r,0,~{dirflag},~{fpsr},~{flags}""(i64 %4) #3, !dbg !17249, !srcloc !17250"
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[2].remaining_asm[1],"__d_lookup	  tail call void asm sideeffect """", ""~{memory},~{dirflag},~{fpsr},~{flags}""() #4, !dbg !17272, !srcloc !17273"
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[2].remaining_asm[2],"__d_lookup	  tail call void asm sideeffect """", ""~{memory},~{dirflag},~{fpsr},~{flags}""() #4, !dbg !17379, !srcloc !17385"
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[3].function,__d_lookup_rcu
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[3].remaining_asm.length,2
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[3].remaining_asm[0],"__d_lookup_rcu	  %9 = tail call i64 asm ""shrl $$12,${0:k}\0A1:\0A.pushsection runtime_shift_d_hash_shift,\22a\22\0A\09.long 1b - 1 - .\0A.popsection"", ""=r,0,~{dirflag},~{fpsr},~{flags}""(i64 %5) #2, !dbg !9700, !srcloc !9701"
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[3].remaining_asm[1],"__d_lookup_rcu	  tail call void asm sideeffect """", ""~{memory},~{dirflag},~{fpsr},~{flags}""() #4, !dbg !9738, !srcloc !9739"
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[4].function,__d_rehash
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[4].remaining_asm.length,0
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[5].function,__flush_smp_call_function_queue
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[5].remaining_asm.length,2
-p-instruction-20261005/current-diagnostic-residue.json,0,json,[5].remaining_asm[0],"ignore_task_cpu	  tail call void asm sideeffect ""movl $1, %gs:$0"", ""=*m,ri,~{dirflag},~{fpsr},~{flags}""(ptr elementtype(i32) %13, i32 -1) #5, !dbg !159733, !srcloc !159734"

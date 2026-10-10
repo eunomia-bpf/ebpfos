@@ -28,28 +28,31 @@ No explicit invocation was recovered from the selected text; the existing analys
 Observed results (source statements, including failed attempts):
 
 - `m3-field-bounds-20261005/test-before.log`: AssertionError: {'head': 'head', 'padding': 'head', 'tail': 'tail', 'one_past': 'tail', 'empty_member': 'empty', 'flex_base': 'data', 'flex_interior': 'data'}
-- `m3-field-bounds-20261005/summary-delta.json`: member_functions_per_component.before.struct:trace_event_raw_percpu_alloc_percpu_fail=2
+- `m3-field-bounds-20261005/manifest.json.gz`: callback_registrations[1].status=btf_type_mismatch
 - `m3-field-bounds-20261005/component-delta.json`: changed_components[22].fields.field_accesses.before.role_count.readers[0]=ebpfos_executor_root_bundle_release
 - `m3-field-bounds-20261005/component-delta.json`: changed_components[22].fields.field_accesses.before.role_count.readers[1]=ebpfos_executor_root_commit
 - `m3-field-bounds-20261005/component-delta.json`: changed_components[22].fields.field_accesses.before.role_count.readers[2]=ebpfos_executor_root_publish_ioctl
-- `m3-field-bounds-20261005/field-ownership.tsv`: outcomes[8920].reason=no_observed_writer
-- `m3-field-bounds-20261005/field-ownership.tsv`: outcomes[8921].status=single_source_candidate
 - `m3-field-bounds-20261005/field-ownership.tsv`: outcomes[8921].reason=exact_writers_single_source
+- `m3-field-bounds-20261005.tar.gz:artifact-counts`: regular_files=28
+- `m3-field-bounds-20261005.tar.gz:artifact-counts`: member_bytes=11801636
 
-The extract contains 72,459 observation/field/table rows from 10 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 244,184 observation/field/table rows from 12 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 28 regular files and read 28 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 28 regular files and read 29 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - m3-field-bounds-20261005/declarations-after.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- m3-field-bounds-20261005/manifest.json.gz: decompressed text exceeds 32000000 bytes bytes of text not read
 - m3-field-bounds-20261005/declarations-before.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
-CSV extracts: [m3-field-bounds-20261005.tar.gz.001.csv](m3-field-bounds-20261005.tar.gz.001.csv), [m3-field-bounds-20261005.tar.gz.002.csv](m3-field-bounds-20261005.tar.gz.002.csv), [m3-field-bounds-20261005.tar.gz.003.csv](m3-field-bounds-20261005.tar.gz.003.csv), [m3-field-bounds-20261005.tar.gz.004.csv](m3-field-bounds-20261005.tar.gz.004.csv), [m3-field-bounds-20261005.tar.gz.005.csv](m3-field-bounds-20261005.tar.gz.005.csv), [m3-field-bounds-20261005.tar.gz.006.csv](m3-field-bounds-20261005.tar.gz.006.csv), [m3-field-bounds-20261005.tar.gz.007.csv](m3-field-bounds-20261005.tar.gz.007.csv), [m3-field-bounds-20261005.tar.gz.008.csv](m3-field-bounds-20261005.tar.gz.008.csv), [m3-field-bounds-20261005.tar.gz.009.csv](m3-field-bounds-20261005.tar.gz.009.csv), [m3-field-bounds-20261005.tar.gz.010.csv](m3-field-bounds-20261005.tar.gz.010.csv).
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [m3-field-bounds-20261005.tar.gz.001.csv](m3-field-bounds-20261005.tar.gz.001.csv), [m3-field-bounds-20261005.tar.gz.002.csv](m3-field-bounds-20261005.tar.gz.002.csv), [m3-field-bounds-20261005.tar.gz.003.csv](m3-field-bounds-20261005.tar.gz.003.csv), [m3-field-bounds-20261005.tar.gz.004.csv](m3-field-bounds-20261005.tar.gz.004.csv), [m3-field-bounds-20261005.tar.gz.005.csv](m3-field-bounds-20261005.tar.gz.005.csv), [m3-field-bounds-20261005.tar.gz.006.csv](m3-field-bounds-20261005.tar.gz.006.csv), [m3-field-bounds-20261005.tar.gz.007.csv](m3-field-bounds-20261005.tar.gz.007.csv), [m3-field-bounds-20261005.tar.gz.008.csv](m3-field-bounds-20261005.tar.gz.008.csv), [m3-field-bounds-20261005.tar.gz.009.csv](m3-field-bounds-20261005.tar.gz.009.csv), [m3-field-bounds-20261005.tar.gz.010.csv](m3-field-bounds-20261005.tar.gz.010.csv), [m3-field-bounds-20261005.tar.gz.011.csv](m3-field-bounds-20261005.tar.gz.011.csv), [m3-field-bounds-20261005.tar.gz.012.csv](m3-field-bounds-20261005.tar.gz.012.csv), [m3-field-bounds-20261005.tar.gz.013.csv](m3-field-bounds-20261005.tar.gz.013.csv), [m3-field-bounds-20261005.tar.gz.014.csv](m3-field-bounds-20261005.tar.gz.014.csv), [m3-field-bounds-20261005.tar.gz.015.csv](m3-field-bounds-20261005.tar.gz.015.csv), [m3-field-bounds-20261005.tar.gz.016.csv](m3-field-bounds-20261005.tar.gz.016.csv), [m3-field-bounds-20261005.tar.gz.017.csv](m3-field-bounds-20261005.tar.gz.017.csv), [m3-field-bounds-20261005.tar.gz.018.csv](m3-field-bounds-20261005.tar.gz.018.csv), [m3-field-bounds-20261005.tar.gz.019.csv](m3-field-bounds-20261005.tar.gz.019.csv), [m3-field-bounds-20261005.tar.gz.020.csv](m3-field-bounds-20261005.tar.gz.020.csv), [m3-field-bounds-20261005.tar.gz.021.csv](m3-field-bounds-20261005.tar.gz.021.csv), [m3-field-bounds-20261005.tar.gz.022.csv](m3-field-bounds-20261005.tar.gz.022.csv), [m3-field-bounds-20261005.tar.gz.023.csv](m3-field-bounds-20261005.tar.gz.023.csv), [m3-field-bounds-20261005.tar.gz.024.csv](m3-field-bounds-20261005.tar.gz.024.csv), [m3-field-bounds-20261005.tar.gz.025.csv](m3-field-bounds-20261005.tar.gz.025.csv), [m3-field-bounds-20261005.tar.gz.026.csv](m3-field-bounds-20261005.tar.gz.026.csv), [m3-field-bounds-20261005.tar.gz.027.csv](m3-field-bounds-20261005.tar.gz.027.csv), [m3-field-bounds-20261005.tar.gz.028.csv](m3-field-bounds-20261005.tar.gz.028.csv), [m3-field-bounds-20261005.tar.gz.029.csv](m3-field-bounds-20261005.tar.gz.029.csv), [m3-field-bounds-20261005.tar.gz.030.csv](m3-field-bounds-20261005.tar.gz.030.csv), [m3-field-bounds-20261005.tar.gz.031.csv](m3-field-bounds-20261005.tar.gz.031.csv), [m3-field-bounds-20261005.tar.gz.032.csv](m3-field-bounds-20261005.tar.gz.032.csv).

@@ -1,4 +1,31 @@
 member,line_in_preview,record,key,value
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[959].id,11948
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[959].function,vm_area_free
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[959].stage,built
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[959].reason,
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[959].entry,ebpfos_program
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[960].id,12101
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[960].function,vm_brk_flags
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[960].stage,codegen
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[960].reason,"error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5bb7da0c3960: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments"
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[960].entry,ebpfos_program
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[961].id,11463
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[961].function,vm_mmap_pgoff
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[961].stage,codegen
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[961].reason,"error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x6379431b4990: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments"
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[961].entry,ebpfos_program
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[962].id,11955
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[962].function,vm_normal_page
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[962].stage,built
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[962].reason,
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[962].entry,ebpfos_program
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[963].id,12106
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[963].function,vm_stat_account
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[963].stage,built
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[963].reason,
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[963].entry,ebpfos_program
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[964].id,12088
+p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[964].function,vm_unmapped_area
 p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[964].stage,built
 p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[964].reason,
 p-instruction-20261005/current-composed/build.tsv,0,json,outcomes[964].entry,ebpfos_program
@@ -9367,26 +9394,3 @@ p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[54
 p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[540].first_failure_stage,load
 p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[540].first_failure,typed_container_offset
 p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[540].compiler_emitted,1
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[541].function,kobj_lookup
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[541].first_failure_stage,load
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[541].first_failure,other_verifier_or_interleaved
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[541].compiler_emitted,1
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[542].function,kstrdup
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[542].first_failure_stage,entry
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[542].first_failure,LLVM ERROR: publish_entry_nonstruct_pointer_result
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[542].compiler_emitted,0
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[543].function,ksys_dup3
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[543].first_failure_stage,load
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[543].first_failure,scalar_dereference
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[543].compiler_emitted,1
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[544].function,ksys_mmap_pgoff
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[544].first_failure_stage,codegen
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[544].first_failure,"error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x61db180b5970: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments"
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[544].compiler_emitted,0
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[545].function,ksys_read
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[545].first_failure_stage,load
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[545].first_failure,unsupported_call_abi
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[545].compiler_emitted,1
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[546].function,ksys_write
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[546].first_failure_stage,load
-p-instruction-20261005/current-composed/composed-outcomes.tsv,0,json,outcomes[546].first_failure,unsupported_call_abi
