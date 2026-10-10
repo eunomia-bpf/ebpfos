@@ -41,3 +41,5 @@ Pair known and unknown join arms, pointer and sentinel alternatives, an extra se
 ## Related lessons
 
 [loaded pointer is scalar](loaded-pointer-is-scalar.md), [loop scalar range](loop-scalar-range.md), [allocation reference protocols](allocation-reference-protocols.md).
+
+The [October 8 cache-MC record](../history/data/p-cache-mc-20261008.tar.gz.md) retains a related C++ host failure: `host-controls-final.log` lowers displaced CLFLUSH through ptrtoint/add/inttoptr while the existing control requires `getelementptr i8`. Its later `host-controls-typed.log` passes; the recovered CSVs keep both actual attempts. This host representation check establishes no stock rejection for that intermediate form. The saved matching-image cache family observes registers, arithmetic flags and readable memory bytes; canonical admission and cache persistence/ordering remain separate and unmeasured here.
