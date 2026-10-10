@@ -207,9 +207,9 @@ def inspect(names):
                         first = next(reader, [])
                         has_header = named_header(first)
                         header = first if has_header else [f"column_{i+1}" for i in range(len(first))]
-                        schema_known = has_header
+                        schema_known = has_header or not first
                         variable_width = False
-                        schema_source = "named header" if has_header else "unknown"
+                        schema_source = "named header" if has_header else "empty table" if not first else "unknown"
                         if not has_header and len(first) == 7 and first[0] in {"module_asm", "asm", "intrinsic"}:
                             header = ["kind", "asm_or_intrinsic_b64", "constraints_b64", "signature_b64", "function", "side_effect", "call_kind"]
                             schema_known = True
@@ -267,14 +267,34 @@ def inspect(names):
                                "numeric": numeric, "small_rows": small_rows if count <= 1000 else []}
                     observations.append((member_name, "table_summary", json.dumps(summary)))
                     return
-                if size > 2_000_000 and not compressed:
+                if base.endswith((".log", ".txt")):
+                    selected = []
+                    with source() as raw_stream:
+                        stream = gzip.GzipFile(fileobj=raw_stream) if compressed else raw_stream
+                        try:
+                            for number, raw_line in enumerate(stream, 1):
+                                if b"\0" in raw_line:
+                                    continue
+                                line = ANSI.sub("", raw_line.decode("utf-8", errors="replace")).strip()
+                                if key_log_line(member_name, line):
+                                    if len(line.encode()) > 16000:
+                                        observations.append((member_name, "large_text_not_read", "oversized single log line"))
+                                    else:
+                                        selected.append([number, line])
+                        finally:
+                            if compressed:
+                                stream.close()
+                    observations.append((member_name, "log_key_lines", json.dumps(selected)))
+                    return
+                text_limit = 32_000_000 if base.endswith(".json") else 2_000_000
+                if size > text_limit and not compressed:
                     observations.append((member_name, "large_text_not_read", str(size)))
                     return
                 if compressed:
                     with gzip.GzipFile(fileobj=source()) as decoded:
-                        data = decoded.read(2_000_001)
-                    if len(data) > 2_000_000:
-                        observations.append((member_name, "large_text_not_read", "decompressed text exceeds 2000000 bytes"))
+                        data = decoded.read(text_limit + 1)
+                    if len(data) > text_limit:
+                        observations.append((member_name, "large_text_not_read", f"decompressed text exceeds {text_limit} bytes"))
                         return
                 else:
                     with source() as stream:
@@ -305,7 +325,7 @@ def inspect(names):
                 newest = path.stat().st_mtime
                 read_member(name, path.stat().st_size, lambda: path.open("rb"))
         output = Path("/tmp") / ("ebpfos-da-" + name.replace("/", "_") + ".json")
-        output.write_text(json.dumps({"run": name, "inspection_version": 5, "members": members, "observations": observations,
+        output.write_text(json.dumps({"run": name, "inspection_version": 6, "members": members, "observations": observations,
                                       "newest_member_mtime": newest, "raw_mtime": path.lstat().st_mtime}, indent=2))
         print(name, len(members), "members;", len(observations), "text observations;", output, flush=True)
 
@@ -375,7 +395,7 @@ def analyze(names):
             if "[preview omits middle]" in content and base.endswith((".json", ".jsonl", ".csv", ".tsv")):
                 limitations.append(f"{member}: structured text exceeds the preview; full table extraction pending")
                 values.append([member, 0, "limitation", "table", "truncated preview; not a complete table"])
-            elif base.endswith(".json") or kind == "table_summary":
+            elif kind != "log_key_lines" and (base.endswith(".json") or kind == "table_summary"):
                 try:
                     parsed = json.loads(content)
                 except json.JSONDecodeError:
@@ -431,8 +451,12 @@ def analyze(names):
                         structured.append(member)
                         outcome_count += int(any(re.search(r"status|verdict|pass|fail|admit|result", h, re.I) for h in header))
                         continue
-            content = ANSI.sub("", content).replace("\r", "\n")
-            for no, line in enumerate(content.splitlines(), 1):
+            if kind == "log_key_lines":
+                log_lines = json.loads(content)
+            else:
+                content = ANSI.sub("", content).replace("\r", "\n")
+                log_lines = enumerate(content.splitlines(), 1)
+            for no, line in log_lines:
                 line = line.strip()
                 if not line or line == "[preview omits middle]":
                     continue
@@ -548,7 +572,9 @@ def analyze(names):
                       "Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. "
                       "The observations do not enlarge the original experiment's claim or establish whole-kernel boot, "
                       "universal interleavings or a proof of semantic equivalence.", ""]
-        coordinate = ("Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. "
+        coordinate = ("Logs were streamed in full and selected key lines retain their source line numbers. "
+                      if data.get("inspection_version", 1) >= 6 else
+                      "Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. "
                       if data.get("inspection_version", 1) >= 2 else
                       "Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. ")
         lines += [f"Inspection listed {len(data['members']):,} regular files and read "

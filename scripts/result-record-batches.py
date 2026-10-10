@@ -72,7 +72,7 @@ def inspect_one(row):
     else:
         if preview.exists():
             try:
-                if json.loads(preview.read_text()).get("inspection_version", 1) >= 5:
+                if json.loads(preview.read_text()).get("inspection_version", 1) >= 6:
                     return
             except json.JSONDecodeError:
                 pass
@@ -114,6 +114,9 @@ def record(batch_size, jobs):
         for row in batch:
             preview_path(row["run"]).unlink(missing_ok=True)
         print("Recorded", start + len(batch), "/", len(pending), flush=True)
+        if Path("/tmp/ebpfos-da-stop-after-batch").exists():
+            print("Stopped after pushed batch for reader update", flush=True)
+            return
 
 
 def cleanup():
