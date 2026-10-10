@@ -9,7 +9,7 @@ Original experiment context: [m2-closure-measurement-rounds.md](../../../docs/hi
 
 No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
 
-Historical source/section replay for inlined `rb_first_postorder`, not a new guest execution. The saved body and section tables have unnamed columns; their schema is explicitly unresolved and the raw is retained.
+Historical source/section replay for inlined `rb_first_postorder`, not a new guest execution. The saved body and section tables have explicit headers. Their archived C++ writers establish the column meanings; the earlier reader misclassified those headers.
 
 ## Observations
 
@@ -17,9 +17,6 @@ Historical source/section replay for inlined `rb_first_postorder`, not a new gue
 |---|---|---|
 | `m2-tree-first-inline-replay-20261007/final-closure.tsv` | `counts.kind.definition` | 2 |
 | `m2-tree-first-inline-replay-20261007/final-closure.tsv` | `counts.kind.direct` | 1 |
-| `m2-tree-first-inline-replay-20261007/final-closure.tsv` | `rows` | 3 |
-| `m2-tree-first-inline-replay-20261007/inlined-bodies.tsv` | `rows` | 4 |
-| `m2-tree-first-inline-replay-20261007/section-comparison.tsv` | `rows` | 26 |
 | `m2-tree-first-inline-replay-20261007/initial-failure/build-driver.log` | `diagnostic` | /workspaces/repository/experiments/v-verifier/tree_closure_driver.c:3:10: fatal error: 'types.h' file not found |
 
 
@@ -27,9 +24,14 @@ Historical source/section replay for inlined `rb_first_postorder`, not a new gue
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Inspection streamed 62 regular members; 33 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. No structured/text member exceeds the original inspection bound. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+
+## Table recovery
+
+[Named table extract](m2-tree-first-inline-replay-20261007.tar.gz.tables.csv) preserves every saved body/section cell and the archived writer's header coordinates. The [existing extract](m2-tree-first-inline-replay-20261007.tar.gz.key.csv) keeps earlier positional cells and interpretations under `prior_reader_*`; their counts included the header and are superseded by the named extract.
+
+`instructions` counts surviving non-debug IR instructions attributed through inlining debug scopes; nested attributions may overlap. Section `identical` compares the writer's selected ELF header fields and section data. Both replay tables record unequal required `.BTF` and `.BTF.ext`, even though required executable sections, symbols and relocations compare equal. This is a failed complete required-section comparison, not a byte-identical rebuilt object, fresh admission or guest execution.
 
 ## Retention
 
-Raw retained: 2 extraction limitations. m2-tree-first-inline-replay-20261007/inlined-bodies.tsv: column meanings unknown; row count includes the first positional record. m2-tree-first-inline-replay-20261007/section-comparison.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+The schema hold is resolved. Raw can be retired after this analysis and all linked CSVs are pushed. Historical paths identify the original run; no replay was run here.
