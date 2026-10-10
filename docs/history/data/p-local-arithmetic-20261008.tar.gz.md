@@ -23,7 +23,7 @@ The original scoped compiler report records 120 selected, 21 lifted, 52 unavaila
 | `p-local-arithmetic-20261008/cli-report.json` | `failure_clusters.exception recovery required at offset 20: type/data 3, fixup section .text offset 192` | 4 |
 
 
-[Key extract](p-local-arithmetic-20261008.tar.gz.key.csv): 10,081 rows, 901,032 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](p-local-arithmetic-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

@@ -25,7 +25,7 @@ This is the original diagnostic/reporting output named by the archive. Its selec
 | `p-inline-lfence-20261008/kernel-build.log` | `diagnostic` | In file included from /workspaces/repository/kernel/include/linux/sched.h  CC      kernel/panic.o |
 
 
-[Key extract](p-inline-lfence-20261008.tar.gz.key.csv): 11,478 rows, 901,120 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](p-inline-lfence-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

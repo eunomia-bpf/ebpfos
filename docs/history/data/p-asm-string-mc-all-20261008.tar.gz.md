@@ -20,7 +20,7 @@ This is the original diagnostic/reporting output named by the archive. Its selec
 | `p-asm-string-mc-all-20261008/batch.log` | `diagnostic` | batch: /usr/lib/llvm-18/include/llvm/Support/Casting.h:662: decltype(auto) llvm::dyn_cast(From *) \[To = llvm::CallInst, From = llvm::Value]: Assertion `detail::isPresent(Val) && "dyn_cast on a non-existent value"' faile |
 
 
-[Key extract](p-asm-string-mc-all-20261008.tar.gz.key.csv): 9 rows, 2,197 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](p-asm-string-mc-all-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
