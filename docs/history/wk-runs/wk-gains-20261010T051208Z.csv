@@ -25,3 +25,5 @@ blocking callee (overlapping sets),__bpf_trace_sys_enter,2,functions,checkpoint-
 blocking callee (overlapping sets),__bpf_trace_sys_exit,2,functions,checkpoint-summary.json.gz
 not ready at selection,bpf_ebpfos_x86_rdseed64,unmeasured,verdict,selection.json.gz
 not ready at selection,show_stat,unmeasured,verdict,selection.json.gz
+after pushed analysis/CSV,generated_load_objects_removed,2,objects,cleanup.json.gz
+after pushed analysis/CSV,compressed_object_bytes_removed,205189,bytes,cleanup.json.gz
