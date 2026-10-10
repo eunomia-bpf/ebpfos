@@ -9,7 +9,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Separate function extractions duplicated shared source state](lessons/separate-extractions-duplicate-state.md) — Independently extracted per-CPU functions carried duplicate definitions before the host control could link.
 - [An unlocked bit update needed its original carry result](lessons/unlocked-bit-carry-contract.md) — Neither void unlocked operations nor result-bearing locked operations preserved the source contract.
 - [A bounded stack index became a prohibited pointer OR](lessons/bpf-stack-index-or-selection.md) — Backend address selection made the no-atomic control fail before it could test the barrier.
-- [Checked multiplication acquired a wide libcall after IR lowering](lessons/backend-overflow-libcalls.md) — Backend expansion of a narrow overflow intrinsic needed faithful two-result lowering before code generation. LLVM BPF expanded scalar overflow intrinsics after the pass for explicit wide operations had run.
+- [Checked multiplication acquired a wide libcall after IR lowering](lessons/backend-overflow-libcalls.md) — Backend expansion after explicit wide-IR lowering needed faithful handling of a narrow intrinsic's product and overflow result.
 - [Selected constant-table pointers escaped the read lowering](lessons/selected-constant-table-addresses.md) — A pointer-select table form still lost stock-verifier bounds after the arithmetic control was isolated.
 - [Operator precedence made a register guard reject every normal opcode](lessons/generated-guard-precedence.md) — A generated predicate can look like a list of valid opcode cases while its final condition applies to only the last case.
 - [Component boundaries were mistaken for loaded BPF subprogram boundaries](lessons/loaded-subprogram-partition.md) — The stock verifier sees subprograms formed by actual pseudo-call targets after relocation, not the project’s component layout.
@@ -105,6 +105,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [Private BPF stacks depended on the real entry's recursion guard](lessons/private-stack-entry-guard.md) — Per-program per-CPU storage needed the measured entry's guard to avoid nested aliasing.
+- [Caller bounds did not constrain an independently verified global loop](lessons/px2-global-loop-caller-bounds.md) — Masked caller inputs did not bound the stock global callee's independently checked scalar.
 - [A value-preserving stack atomic lost its verifier range](lessons/stack-atomic-range-loss.md) — Atomic OR-by-zero kept executed values but erased bounds needed by a later indexed access.
 - [The launch closure exceeded the stock BPF call depth](lessons/stock-call-depth-versus-generated-depth.md) — A source call graph that compiles is not necessarily callable under the stock BPF frame limit.
 - [A basename or broad parent rule selected the wrong sibling](lessons/path-selection-key-scope.md) — A component name alone does not identify a path within multiple directories.
@@ -155,6 +157,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
+- [Automatic futex restart re-read an unmapped or reused word](lessons/px1-futex-restart-mapping-state.md) — A retained queued key did not preserve restart behavior after its original mapping changed.
 - [Unmapping a private futex word did not remove its queued waiter](lessons/px1-futex-unmap-registration.md) — An old address-keyed registration survived unmap and consumed a replacement object's first wake.
 - [Stack barrier storage survived actual hard-interrupt re-entry](lessons/stack-barrier-nested-entry.md) — Per-call storage preserved tested nested state while an aliased shared-word control exposed corruption.
 - [Reusing an address let an old waker reach a new object's waiter](lessons/px1-futex-address-reuse.md) — An empty retired wait queue did not drain an actor holding the same private futex address.
@@ -342,6 +345,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Bare tracepoints generated names with a `_tp` suffix](lessons/bare-tracepoint-name-suffix.md) — The declared hook's generated call name differed from the module's initial invocation.
 - [A host control exited before receiving its required IR input](lessons/test-runner-required-input.md) — A missing runtime argument stopped the diagnostic before it checked the compiler property.
 - [Kernel notices interrupted structured guest records](lessons/interleaved-serial-records.md) — Exact parsing reconstruction retained all cases while compressed raw console output and clock warnings stayed unchanged.
 - [A native compiler crashed while building the workload environment](lessons/compiler-crash-before-workload.md) — An internal compiler error during environment setup prevents the workload and its oracle from executing.
