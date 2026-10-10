@@ -1030,6 +1030,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [An IRQ stub used a header-local trap marker after it was undefined](lessons/irq-entry-header-local-trap-marker.md) — A post-include IRQ macro used an undefined private marker; the same literal repaired source scope, without a retained build or IRQ result.
 - [Claiming an I/O resource did not reserve boot RAM](lessons/io-resource-claim-versus-boot-ram-reservation.md) — Early allocator reservation and later staging ownership are separate; old memmap control already excluded the RAM.
 - [Build-wiring text extraction omitted repeated Make declarations](lessons/make-target-text-extraction.md) — Historical parser repaired for adjacent declarations; active commands and execution were not established.
 - [A final index check crossed the review's publication snapshot](lessons/index-check-crossed-publication-snapshot.md) — Later pending entries enlarged a fixed review's link scope; explicit publication membership preserved both the evidence boundary and concurrent lines.
