@@ -1,0 +1,9 @@
+source,entry,rc,errno,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+results.json.gz:verification,cursor1,0,22,68460,1000000,53,2842,290,0
+results.json.gz:verification,packed1,-7,7,1000001,1000000,42,26937,576,0
+results.json.gz:verification,cursor4,0,22,62246,1000000,31,3203,264,0
+results.json.gz:verification,packed4,-7,7,1000001,1000000,42,28662,589,0
+results.json.gz:verification,cursor16,0,22,112768,1000000,35,4675,374,0
+results.json.gz:verification,packed16,-7,7,1000001,1000000,47,31492,524,0
+results.json.gz:verification,cursor40,-7,7,1000001,1000000,54,32390,494,0
+results.json.gz:verification,packed40,-7,7,1000001,1000000,45,30661,535,0

@@ -47,3 +47,5 @@ safety, independent pointer authority, a compiler rule or WK gain.
 
 Related: [scalar end](px2-scalar-end-restores-private-sixteen-visit-admission.md),
 [cursor returns](px2-returned-cursor-shrinks-code-but-loses-sixteen-visit-admission.md).
+
+The subsequent [packed-progress run](../history/data/proto-bpf-private-continuation-packed-progress-20261010.md) carries index as well as cursor by packing both into a 64-bit return. Its [stock verdicts](../history/data/proto-bpf-private-continuation-packed-progress-20261010.admission.csv) lose admission at every smaller tested step while cursor-only controls reproduce admission; both large forms still exhaust work. Native final comparisons pass, but packed BPF never executes. Removing another private volatile read and combining progress into one word therefore supplies no monotonic verifier improvement. Return width, argument/value flow and emitted code change together; the observed rejection does not identify an isolated mechanism or justify the source-effect transformation.
