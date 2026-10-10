@@ -6,18 +6,28 @@ A compiler snapshot must preserve both its committed dependencies and their rela
 
 The whole [2026-10-06 snapshot report at e4ce6417](https://github.com/eunomia-bpf/ebpfos/blob/e4ce6417/experiments/p-planner/SNAPSHOT-HEADERS.md) records cold preparation missing `asm_string_store.h`; the inventory snapshot also missed `koperation_result.h`. Full preparation then failed because flattened `subprograms.h` could not resolve `../debug_linkage.h`. The repair copied committed headers with their directory layout, compiled C++ sources separately and supplied native metadata overrides their own frozen revision's headers. Cold and reused-directory controls included deliberately invalid flattened headers and an older revision removing an optional header. Eighteen plugins and two metadata tools then prepared successfully. Raw: `results/p-frontier-20261006.tar.gz`. Its 90,009 native comparisons were host diagnostics; no new KVM or admission gain was claimed.
 
+Earlier on October 6, [6e04ccb0](https://github.com/eunomia-bpf/ebpfos/commit/6e04ccb0873a6d6cce7035f410865dd5d9a642b5) repaired the same dependency omission in M2's frozen `080f2d11` preparation. It had stopped before cohort compilation because `component_link/parameter_debug.h` and `btf_storage_types.h` were absent. The [contemporary round record](https://github.com/eunomia-bpf/ebpfos/blob/6e04ccb0873a6d6cce7035f410865dd5d9a642b5/docs/history/m2-busybox-unified-rounds.md) retains both initial compiler failures and exact commands under `results/m2-unified-a402-20261006/` (later retained as `.tar.gz`). Conditional copies from the selected Git revision supplied the paths consumed by the flattened translation units, including both relative locations for `parameter_debug.h`; full tool preparation then succeeded. Older recipes predating the headers remained supported. Source pin 1,017/a402 and native metadata `498d8caf` stayed frozen; successful preparation supplied no function-level emission, admission or execution gain.
+
 ## Root cause
 
 The report identifies incomplete dependency capture and a changed include-path meaning. Inference: warm-build residue made snapshot validity depend on earlier work rather than the selected compiler revision.
+
+The M2 repair confirms that pinning the translation units alone missed their compiler includes. Its conditional copies are revision-aware dependency handling; the observed failure precedes compilation of Linux functions. [Actual preparation patch](https://github.com/eunomia-bpf/ebpfos/commit/6e04ccb0873a6d6cce7035f410865dd5d9a642b5).
 
 ## Options and trade-offs
 
 Building from the live tree avoids snapshot maintenance but can mix concurrent revisions. Flat copying is cheap and breaks relative includes or precedence. Preserving small committed compiler inputs and their layout costs preparation effort while keeping real source semantics and stock-verifier inputs stable. Clean or poisoned-directory controls catch this observed bug; copying canonical IR, BTF or images is unnecessary and prohibited by disk policy. This is infrastructure repair with no product runtime or performance claim.
 
+For the M2 recipe, requiring later headers unconditionally would break older frozen revisions. Copying a header when it exists in the selected revision costs a small Git lookup and retains the original include contract. Resolving it through the live checkout is simpler but mixes implementations. These are orchestration choices: the [repair](https://github.com/eunomia-bpf/ebpfos/commit/6e04ccb0873a6d6cce7035f410865dd5d9a642b5) copied committed files and did not parse or rewrite source or IR. Successful preparation still needs separate source emission, unchanged stock verification and execution measurements.
+
 ## Decision and rule location
 
 [AGENTS.md](../../AGENTS.md) owns explicit-path concurrent work and honest identities; [implementation disk policy](../implementation.md) forbids canonical copies. [Design Compilation](../design.md) assigns product compilation to C++ LLVM/libbpf. Snapshot dependencies belong in the orchestration, not duplicated repository rules.
 
+M2's [recorded decision](https://github.com/eunomia-bpf/ebpfos/blob/6e04ccb0873a6d6cce7035f410865dd5d9a642b5/docs/history/m2-busybox-unified-rounds.md) preserved the original recipe and recorded preparation separately from function outcomes. That distinction fits current [Design Measurement](../design.md); the retired unified native route receives no end-state admission credit.
+
 ## Notice it early
 
 Prepare once in an empty directory and once after switching frozen revisions. Check which physical headers are consumed, including relative includes and obsolete files in the build root, before running a cohort.
+
+Retain the first missing-header diagnostic and the selected revision's include paths. Check a recipe predating optional headers as well as the current cold preparation, as required by the two revisions supported in the [M2 repair](https://github.com/eunomia-bpf/ebpfos/commit/6e04ccb0873a6d6cce7035f410865dd5d9a642b5).
