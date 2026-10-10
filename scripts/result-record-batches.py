@@ -119,6 +119,26 @@ def record(batch_size, jobs):
             return
 
 
+def refresh(batch_size, jobs):
+    pending = [row for row in records.read_inventory()
+               if row["analysis"] and "further review" in row["raw_status"]
+               and row["lane"] != "WK" and not row["run"].startswith(".wk")
+               and "M2 reviewed" not in row["raw_status"]
+               and not row["raw_status"].startswith(("deleted", "missing"))
+               and (ROOT / "results" / row["run"]).exists()
+               and not (ROOT / "results" / row["run"]).is_symlink()]
+    for start in range(0, len(pending), batch_size):
+        batch = pending[start:start+batch_size]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+            list(pool.map(inspect_one, batch))
+        records.analyze([row["run"] for row in batch], refresh=True)
+        paths = Path("/tmp/ebpfos-da-created-paths.txt").read_text().splitlines()
+        publish(paths + inventory_paths(), f"docs(data): reread {len(batch)} retained runs after reader correction")
+        for row in batch:
+            preview_path(row["run"]).unlink(missing_ok=True)
+        print("Refreshed", start + len(batch), "/", len(pending), flush=True)
+
+
 def cleanup():
     rows = records.read_inventory()
     published = git(["rev-parse", "origin/main"])
@@ -175,11 +195,13 @@ def cleanup():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["record", "cleanup"])
+    parser.add_argument("command", choices=["record", "refresh", "cleanup"])
     parser.add_argument("--batch-size", type=int, default=40)
     parser.add_argument("--jobs", type=int, default=2)
     args = parser.parse_args()
     if args.command == "record":
         record(args.batch_size, args.jobs)
+    elif args.command == "refresh":
+        refresh(args.batch_size, args.jobs)
     else:
         cleanup()

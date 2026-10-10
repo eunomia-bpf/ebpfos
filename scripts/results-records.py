@@ -354,7 +354,7 @@ def key_log_line(member, line):
                 re.match(r"(?:case|function|name|status|verdict|count|total|rows|calls|iterations|median|p99|elapsed|duration)=", line))
 
 
-def analyze(names):
+def analyze(names, refresh=False):
     """Record observed fields, tables and limitations; never infer PASS from exit.
 
     Reports with unread large text, truncated tables or no outcome remain
@@ -366,8 +366,12 @@ def analyze(names):
     created = []
     for name in names:
         row = byname[name]
-        if row["analysis"]:
+        if row["analysis"] and not refresh:
             continue
+        old_extracts = [p for p in row["extract"].split(";") if p] if refresh else []
+        supplements = [p for p in old_extracts if p.endswith((".header-audit.csv", ".exceptions.csv"))]
+        if refresh:
+            row["raw_status"] = row["raw_status"].replace(" (further review retained)", "")
         preview = Path("/tmp") / ("ebpfos-da-" + name + ".json")
         data = json.loads(preview.read_text())
         if data.get("newest_member_mtime"):
@@ -592,6 +596,12 @@ def analyze(names):
             if len(unique) > 8:
                 lines += [f"{len(unique):,} limitations in total; large-text/table limitations are recorded in the CSV. "
                           "The displayed list is abbreviated.", ""]
+        if refresh:
+            lines += ["This review streamed the retained raw again after the reader correction. "
+                      "It replaces the earlier bounded extract; the earlier report remains in Git history. "
+                      "Any adjacent header-audit CSV records the correction to that earlier extract, "
+                      "not a loss of the raw reread performed here.", ""]
+        extract_paths.extend(supplements)
         lines += ["CSV extracts: " + ", ".join(f"[{Path(p).name}]({Path(p).name})" for p in extract_paths) + ".", ""]
         report = DATA / (name + ".md")
         report.write_text("\n".join(line.rstrip() for line in lines))
@@ -600,6 +610,10 @@ def analyze(names):
         row["extract"] = ";".join(extract_paths)
         if limitations or not outcome_count:
             row["raw_status"] += " (further review retained)"
+        for old_path in old_extracts:
+            if old_path not in extract_paths:
+                (ROOT / old_path).unlink(missing_ok=True)
+                created.append(old_path)
         print(name, "recorded", len(values), "CSV rows;", len(limitations), "limitations", flush=True)
     changed = {row["run"]: row for row in rows if row["run"] in names}
     latest = read_inventory()
