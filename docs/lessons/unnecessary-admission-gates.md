@@ -1,0 +1,27 @@
+# Checks without a safety property obstructed delivery
+
+An admission or release check can consume large effort and block experiments without protecting memory safety, lifetime, context or an observed correctness defect.
+
+## What happened
+
+[0f6b7313](https://github.com/eunomia-bpf/ebpfos/commit/0f6b7313), 2026-07-25, removed retired C1–C8 claim/release gates still failing every run. On 2026-10-01 [648f44a1](https://github.com/eunomia-bpf/ebpfos/commit/648f44a1) removed unnecessary signed admission, measurement digests and restrictions. [Abandoned paths](../history/2026-10-01-abandoned-paths.md) and the [L1 restriction audit](../history/runtime-before-end-state/RESTRICTIONS.md) distinguish typed bounds/epoch protections from removed policy metadata. Those historical keep rows are not automatically today’s design.
+
+## Root cause
+
+Inference: procedural completeness and self-declared identity became substitutes for the actual safety invariant. Repetition across two architectures shows this was a process trap as well as implementation overhead.
+
+## Options and trade-offs
+
+Extra signatures and provenance gates can protect a defined adversarial property, but here the audit found no such property for removed fields. Deleting redundant checks reduces build/load effort. Retaining typed bounds, lifetime, coherent epochs and checks catching actual wrong layouts or IDs preserves real safety. This fits AGENTS.md and P3/P5; fewer gates alone proves no runtime speedup.
+
+## Decision and rule location
+
+[AGENTS.md Execution evidence](../../AGENTS.md) forbids checks without a real safety property or observed bug. [Design Safety](../design.md) specifies the properties to protect.
+
+## Notice it early
+
+For every check, name the bad execution it excludes and evidence that it is not already excluded. Archive retired claim systems instead of retaining active failing defaults.
+
+## Related lessons
+
+[descriptor id drift](descriptor-id-drift.md), [stale pointee layouts](stale-pointee-layouts.md), [transitional removal](transitional-removal.md).
