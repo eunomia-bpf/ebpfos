@@ -1,0 +1,7 @@
+style,dispatch,comparison,eq_rc,ge_rc,translated_slots_delta,jit_bytes_delta,entry_jit_bytes_delta,processed_delta,max_states_per_insn_delta,total_states_delta,peak_states_delta
+inline,tree,eq_minus_ge,0,0,-6,-28,-28,-18,0,-1,0
+inline,guard,eq_minus_ge,0,0,-6,-28,-28,-18,0,-1,0
+inline,hint,eq_minus_ge,0,0,-6,-28,-28,-30,0,-3,3
+shared,tree,eq_minus_ge,0,0,-6,-28,-28,-18,0,-1,0
+shared,guard,eq_minus_ge,0,0,-6,-28,-28,-18,0,-1,0
+shared,hint,eq_minus_ge,0,0,-6,-28,-28,-30,0,-4,2
