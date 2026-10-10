@@ -46,9 +46,12 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [Mixed plugins can select an older inline helper](lessons/mixed-plugin-inline-helper-interposition.md) — Weak helper interposition hid a scoped header change; an ABI-only terminal kept held memory analyses unchanged.
+- [A debug typedef's width comes from its underlying type](lessons/debug-typedef-width-follows-base.md) — Resolve permitted aliases before checking an exact integer field; retain const, annotation and representation exclusions.
 - [A struct's DWARF children omitted its referenced container types](lessons/dwarf-child-tree-omitted-referenced-types.md) — The slab reader needed cross-root type references; its byte decoder shared that reader and supplied no independent parser control.
 - [CPU state effects were counted as source-storage writes](lessons/cpu-state-effects-versus-source-storage-writes.md) — Decoded operand direction removed two false writer summaries while preserving machine operations and unresolved effects.
 - [A materializer method hid the function-body helper](lessons/materializer-method-hid-body-helper.md) — C++ member lookup selected the wrong interface and blocked the reader build before extraction measurements.
+- [An entry-name substring replacement changed an integer type](lessons/px2-entry-renaming-changed-integer-type.md) — A fixture rename corrupted uint32_t and failed the host build before any guest execution.
 - [An optional inlining budget rejected callees left unchanged](lessons/inlining-budget-rejected-unmodified-callees.md) — Producer retained over-budget bodies while consumers rejected their records; source-derived preparation mismatch, with no executed control.
 - [A REP word count did not establish a safe byte footprint](lessons/rep-word-count-versus-byte-footprint.md) — Local nonoverflowing word-to-byte proof preserves machine progress while leaving the real aggregate-return barrier unresolved.
 - [A native anonymous record projection lost its containing field](lessons/native-anonymous-record-projection.md) — A unique actual zero-offset storage graph recovers field dependencies without closing unresolved callback targets.
@@ -277,6 +280,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 ## Verification model
 
 - [A descriptor operand did not bound later CPU table reads](lessons/descriptor-operand-versus-later-cpu-reads.md) — Descriptor loads retain opaque reads through their published table address despite a bounded immediate operand.
+- [An interrupted SMAP access window does not become the callback's state](lessons/smap-access-window-versus-interrupt-frame.md) — Native interrupt entry cleared live AC while retaining and restoring the caller's saved access flag.
 - [CMPXCHG16B faults differ from failed comparisons](lessons/cmpxchg16b-alignment-versus-comparison.md) — A mapped word-aligned operand can fault on stronger instruction alignment and preserve different expected-register outputs.
 - [A compare/exchange mismatch still needs write permission](lessons/compare-mismatch-still-needs-write-permission.md) — Read-only mismatches fault and retain different register results despite unchanged final memory bytes.
 - [Two visits per iteration admitted a branch walk at greater code and stack cost](lessons/px2-paired-branch-visits-trade-proof-work-for-text.md) — Grouping preserved the bounded fixture's visits and admitted its next bound while increasing code, frames and some verifier work.
@@ -681,6 +685,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A runtime bound reversed a dispatch hint's verifier-work saving](lessons/px2-runtime-bound-reversed-dispatch-proof-work.md) — A bounded runtime length changed stock exploration enough to reverse the hint's prior saving despite equal JIT widths.
 - [An extra loop bound reduced processed work while increasing state counts](lessons/px2-loop-exit-proof-work-versus-states.md) — An explicit early exit enlarged code and retained states while reducing unhinted processed work in the bounded fixture.
 - [Odd first visits saved stack while increasing verification work](lessons/px2-odd-first-visit-saves-stack-increases-work.md) — Moving the odd visit reduced text and spills while increasing processed instructions in all three bounded comparisons.
+- [Widening the paired-loop command ordinal kept its frame and state totals](lessons/px2-wide-paired-ordinal-keeps-frame-and-states.md) — Wider arithmetic saved six processed instructions but kept spills and increased JIT and native text.
 - [The exit predicate changed LLVM's loop simplification](lessons/px2-loop-equality-removes-constant-bound.md) — Equality removed the fixture's extra constant-bound comparison without implying a generic Linux rewrite or runtime gain.
 - [An empty length preserved the compact equality loop and its entry check](lessons/px2-empty-loop-exit-code-shapes.md) — Both fixture forms guarded the empty case while source, ELF, loaded-bytecode and JIT shapes remained distinct measurements.
 - [An explicit zero precheck shrank only the inequality loop](lessons/px2-explicit-zero-loop-precheck.md) — The fixture precheck narrowed the code and proof-work gap while equality and inequality retained different induction variables.
