@@ -1,5 +1,16 @@
 # An empty length preserved the compact equality loop and its entry check
 
+An early exit that becomes a compact countdown for positive lengths must
+still skip the first body when the length is zero. Source predicates alone
+do not establish the resulting machine code or verifier cost: this control
+retained the empty-entry check in both forms, while their ELF, admitted BPF
+and JIT shapes differed. The evidence below supports this bounded loop,
+not an unrestricted rewrite of Linux loops.
+
+## What happened
+
+On 2026-10-10, [761a4b9b](https://github.com/eunomia-bpf/ebpfos/commit/761a4b9b)
+published the experiment and its extracts.
 The [PX2 empty-loop prototype](../../experiments/proto/bpf-loop-empty-exit/README.md)
 compared a constant-bounded 256-iteration loop with `if (i >= records) break`
 against the same loop with `if (i == records) break`. Each captures
@@ -50,6 +61,8 @@ total states but two/three more peak states. None reaches the unchanged
 1,000,000 processed-instruction limit. These counters do not measure
 verifier wall time, memory consumption or execution cost.
 
+## Root cause
+
 The compact equality form survives an empty length by guarding its first
 body. The inequality form also loses its constant bound here, unlike the
 [preceding 1–256-length prototype](px2-loop-equality-removes-constant-bound.md).
@@ -59,9 +72,49 @@ loop source and scalar ranges matter, and source, ELF, loaded bytecode and
 JIT counts are distinct measurements. There is no product lowering rule or
 WK admission gain from this toy control.
 
+## Options and trade-offs
+
+- Keep the inequality and constant source bound. This directly preserves
+  the written control flow with little compiler effort; the optimizer may
+  still remove the bound, so source structure cannot predict stock proof
+  work or execution cost. Both forms admitted in this fixture.
+- Use equality only with the captured, unchanged length and unit-stride
+  index conditions demonstrated here. It preserves these Linux-style loop
+  effects, saves six loaded slots and 28 JIT bytes per pair, and reduces
+  processed instructions. It requires proving those conditions for a real
+  source idiom; the hinted peak-state increase prevents claiming that all
+  verifier costs improve. No execution-speed measurement was made.
+- Test an explicit zero precheck before choosing a nonempty loop form.
+  This was the report's next proposed control, not an executed result in
+  this publication. It makes the entry obligation clear but adds another
+  source variant and cannot by itself justify a product transformation.
+
+All three preserve the stock verifier and fit the source-derived compiler
+in [design P3/P4/P6](../design.md). Only the first two were compared here.
+
+## Decision and rule location
+
+Retain the entry check and report each compilation stage separately.
+No product lowering rule, budget change or WK admission gain followed.
 The prototype analysis cites raw `results/proto-bpf-loop-empty-exit-20261010/`,
 retaining compressed compiler output/IR, KVM output, verifier logs and
 public bytecode/JIT dumps. Its adjacent 16 CSVs total 510,106 bytes and
 retain every verdict, comparison, bounded match and input order. Sources
 match executed snapshots. [AGENTS.md](../../AGENTS.md) and
 [design P3/P4/P6](../design.md) own the current requirements.
+
+## Notice it early
+
+Include zero and the upper endpoint in the same input matrix; capture the
+length once and check whether the body can alter it or skip an exit value.
+Inspect optimized IR, ELF, public loaded BPF and per-function JIT output
+before attributing a saved branch. Compare processed, total and peak states
+separately. Preserve the previous range and arithmetic if the next control
+is intended to isolate zero rather than several source changes.
+
+## Related lessons
+
+- [Equality exit with lengths 1–256](px2-loop-equality-removes-constant-bound.md).
+- [Processed work versus retained verifier states](px2-loop-exit-proof-work-versus-states.md).
+- [Operand-free disassembly lines](px2-disassembly-operandless-lines.md).
+- [Performance attribution](performance-attribution.md).
