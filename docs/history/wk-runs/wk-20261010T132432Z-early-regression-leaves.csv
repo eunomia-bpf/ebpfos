@@ -291,3 +291,12 @@ independent function readback,trace_find_mark,root_body_hash,c0fcc44ee8e1227d35c
 independent function readback,trace_find_mark,subprograms,1,
 independent function readback,trace_find_mark,verdict_cache_key,49b430e0af9afac444352d4902c76ef973a805de5d51921c8089e688480e4a07,
 independent function readback,trace_find_mark,verifier_bytes,68552,
+post-publication cleanup,,borrowed_load_object_links,4,after analysis and CSV pushed in f92017066; parent untouched
+post-publication cleanup,,private_build_ordinary_files,0,after analysis and CSV pushed in f92017066; parent untouched
+post-publication cleanup,,frozen_binary_links,2,after analysis and CSV pushed in f92017066; parent untouched
+post-publication cleanup,,private_scripts_logs,6,after analysis and CSV pushed in f92017066; parent untouched
+post-publication cleanup,,private_script_log_bytes,21625,after analysis and CSV pushed in f92017066; parent untouched
+post-publication cleanup,,analysis_csv_pushed,f92017066,compressed original raw evidence retained
+post-publication cleanup,,parent_payloads_untouched,True,compressed original raw evidence retained
+post-publication cleanup,,compressed_recipes_tables_audits_kvm_retained,True,compressed original raw evidence retained
+post-publication cleanup,,private_build_remaining_files,0,compressed original raw evidence retained
