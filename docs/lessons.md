@@ -169,6 +169,10 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Verification model
 
+- [Explicit page-fault disabling is a count, not an interrupt-context flag](lessons/pagefault-disable-inheritance.md) — Native and compiled read controls preserved inherited nesting while distinguishing atomic context and fault-handler state.
+- [A failed native nofault copy did not retain its initialized destination](lessons/nofault-copy-error-destination.md) — The actual error path invalidated an oracle borrowed from a hand-written MOV.
+- [A matching nofault status can hide erased destination writes](lessons/kernel-nofault-copy-prefix.md) — A bulk probe helper cleared completed native copy prefixes despite matching EFAULT results.
+
 - [Narrowing an equality loop's source bound did not narrow its comparison](lessons/px2-paired-byte-bound.md) — A representable source-bound cast left optimized widths, emitted bytes and proof work unchanged.
 - [Less total proof work did not mean fewer states per instruction](lessons/px2-loop-quartets.md) — Quartet grouping reduced processed work while adding remainder code and changing local state counts differently across callers.
 
