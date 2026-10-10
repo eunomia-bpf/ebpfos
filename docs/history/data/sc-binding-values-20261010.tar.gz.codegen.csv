@@ -1,0 +1,3 @@
+source,entry,instructions,calls,callx
+sc-binding-values-20261010/codegen-counts.json,__ebpfos_bound_sample,2,1,0
+sc-binding-values-20261010/codegen-counts.json,__ebpfos_bound_same,2,1,0

@@ -1,0 +1,4 @@
+source,binding,closed,constant_uses,direct_uses,entry,other_instruction_uses,prototype,remaining_trampoline_uses
+sc-binding-values-20261010/reference-query-final.json,__SCK__tp_func_mm_page_alloc,False,1,0,__ebpfos_bound_tp_func_mm_page_alloc,0,14516,0
+sc-binding-values-20261010/reference-query-final.json,__SCK__tp_func_sched_switch,False,1,0,__ebpfos_bound_tp_func_sched_switch,0,14590,0
+sc-binding-values-20261010/reference-query-final.json,__SCK__apic_call_read,False,0,9,__ebpfos_bound_apic_call_read,1,4182,0

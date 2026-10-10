@@ -1,0 +1,2 @@
+source,static_controls,indirect_controls,BPF_codegen,canonical_selected_bodies,target_sets_closed_claimed,KVM_executed,WK_acceptance,read_only_failure,rebind_failure,first_canonical_query
+sc-binding-values-20261010/checks.json,pass,pass,pass,8,0,False,pending,metadata kind interning; fixed,deleteBody removed metadata; fixed,exit 2: apic_update_callback absent; corrected to original functions apic_install_driver/update_static_calls
