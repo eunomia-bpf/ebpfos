@@ -300,7 +300,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-22:** [Image-wide roles were checked against a different request’s bound](../lessons/resource-bound-scope.md) — Fixed in the recorded scope.
 - **09-22:** [New test definitions appeared after the test runner started](../lessons/tests-after-runner-entry.md) — Fixed in the recorded scope.
 - **09-22:** [A failed state read was replaced with plausible zeros](../lessons/unreadable-state-zero-fill.md) — Fabricated-state fallback rejected; real read failure retained.
-- **09-22:** [Component boundaries were mistaken for loaded BPF subprogram boundaries](../lessons/loaded-subprogram-partition.md) — Loaded-call partitions and unresolved-marker handling corrected; component labels supplied no verifier boundaries.
+- **09-22:** [Component boundaries were mistaken for loaded BPF subprogram boundaries](../lessons/loaded-subprogram-partition.md) — Omitted adapter and subsequent false main-body split repaired; final loaded partition corrected; general faithful call structure remains **open**.
 - **09-22:** [Kernel notices interrupted structured guest records](../lessons/interleaved-serial-records.md) — Historical PS/2 token interference reduced by console suppression; original raw recovery and general atomic-record guarantee remain historically **open**.
 - **09-23:** [Recorded arena aliases were absent from the page tables](../lessons/arena-aliases-missing-page-tables.md) — Fixed in the recorded scope.
 - **09-23:** [Matching roles did not identify the publisher owning live FDs](../lessons/role-identity-not-publisher-ownership.md) — Recorded descriptor-owner lookup repaired; matching roles were insufficient.
