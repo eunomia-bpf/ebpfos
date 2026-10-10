@@ -33,3 +33,13 @@ readback/build_log_footer_complete,true,image-readback.json.gz
 readback/queued_same_completed_image,true,image-readback.json.gz
 readback/resumed_host_attempt_seconds,181.22783487383276,image-readback.json.gz
 readback/clock_excludes_prior_interrupted_attempt,true,image-readback.json.gz
+cleanup/published_readback_commit,"""a17aa0faf5368c42412c41d22afbca45033b4098""",cleanup.json.gz
+cleanup/source_files_removed,93671,cleanup.json.gz
+cleanup/source_bytes_removed,1586495047,cleanup.json.gz
+cleanup/image_intermediate_files_removed,4248,cleanup.json.gz
+cleanup/image_intermediate_bytes_removed,589168342,cleanup.json.gz
+cleanup/retained_files,"[""image/.config"", ""image/arch/x86/boot/bzImage"", ""image/vmlinux""]",cleanup.json.gz
+cleanup/actual_image_config_btf_unchanged,true,cleanup.json.gz
+cleanup/raw_logs_and_interruption_retained,true,cleanup.json.gz
+cleanup/canonical_assets_copied,false,cleanup.json.gz
+cleanup/parent_active_inputs_removed,false,cleanup.json.gz
