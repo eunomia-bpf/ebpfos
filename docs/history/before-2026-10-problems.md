@@ -301,6 +301,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-08:** [Instruction values alone did not preserve machine effects](../lessons/machine-flags-and-atomicity.md) — Scoped source-operation controls passed; complete flags, memory and SMP semantics remain open.
 - **09-08:** [A feature probe depended on an unavailable program type](../lessons/feature-probe-configuration-mismatch.md) — Configured diagnostic dependency recorded; separate-image execution supplies no canonical closure credit.
 - **09-08:** [Testing rules with no expected admission gain](../lessons/zero-gain-probes.md) — Zero actual image applicability recorded; representative source admission remains open.
+- **09-08:** [A numeric counter or free call did not prove lifetime](../lessons/allocation-reference-protocols.md) — Census clarified; actual producer/alias/release protocols remain **open**.
+- **09-08:** [Assembly spelling is not an instruction semantics](../lessons/exact-text-assembly.md) — Missing historical GS operand form repaired; generic faithful instruction/operand coverage remains open.
 - **09-09:** [Freelist storage overwrote a constructed slab payload](../lessons/slab-constructor-freelist-storage.md) — Historical payload repair recorded; complete compiled allocator bootstrap remains **open**.
 - **09-09:** [Flat allocator pools placed objects across slab page boundaries](../lessons/slab-slot-geometry-versus-flat-pool.md) — Frozen geometry repaired; complete compiled allocator/bootstrap remains open.
 - **09-09:** [A struct-only storage analysis missed pointer-array slots](../lessons/nested-pointer-array-analysis-gap.md) — Nested slot traversal repaired; exported dynamic table authority remained open.
@@ -308,7 +310,6 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-09:** [A shadowed local variable stopped slab image generation](../lessons/generator-variable-shadowing.md) — Historical local defect repaired; exact failed variable remains undocumented.
 - **09-16:** [A sentinel-loop countdown overwrote the lookup result](../lessons/sentinel-loop-result-clobber.md) — Fixed in the recorded scope.
 - **09-17:** [A copied object's address was not the original Linux address](../lessons/address-representation-substitution.md) — Copy/alias route retired; source addresses and object identity remain **open**.
-- **09-18:** [A numeric counter or free call did not prove lifetime](../lessons/allocation-reference-protocols.md) — Census clarified; actual producer/alias/release protocols remain **open**.
 - **09-18:** [A scalar lookup in tuple keys produced a false negative](../lessons/diagnostic-set-key-shape.md) — Fixed in the recorded scope.
 - **09-18:** [Changing the loop API did not establish the length bound](../lessons/loop-api-without-length-bound.md) — Iterator proposal withheld; faithful dynamic-copy admission remains **open**.
 - **09-19:** [Arena acceptance did not prove object memory safety](../lessons/arena-confinement.md) — Arena route retired; real object bounds, type and lifetime remain **open**.
