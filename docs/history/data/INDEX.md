@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T12:52:14.172959+00:00. 2861 entries.
+Inventory updated 2026-10-10T12:52:24.713827+00:00. 2861 entries.
 
-Recorded retained storage: 27,874,832,384 allocated bytes (25.960 GiB). Raw storage freed and recorded in this inventory: 56,472,059,904 allocated bytes (52.594 GiB).
+Recorded retained storage: 27,874,676,736 allocated bytes (25.960 GiB). Raw storage freed and recorded in this inventory: 56,472,215,552 allocated bytes (52.594 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -2480,8 +2480,8 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | proto-typed-memory-gap-rebuilt-20261010 | 40,960 | 2026-10-10 | PROTO: proto-typed-memory-gap-rebuilt-20261010 | [proto-typed-memory-gap-rebuilt-20261010.md](../../../docs/history/data/proto-typed-memory-gap-rebuilt-20261010.md) | [proto-typed-memory-gap-rebuilt-20261010.001.csv](../../../docs/history/data/proto-typed-memory-gap-rebuilt-20261010.001.csv) | retained directory |
 | proto-typed-memory-gap-sysfs-20261010 | 40,960 | 2026-10-10 | PROTO: proto-typed-memory-gap-sysfs-20261010 | [proto-typed-memory-gap-sysfs-20261010.md](../../../docs/history/data/proto-typed-memory-gap-sysfs-20261010.md) | [proto-typed-memory-gap-sysfs-20261010.001.csv](../../../docs/history/data/proto-typed-memory-gap-sysfs-20261010.001.csv) | retained directory |
 | px1-btf-migration-20261010a.tar.gz | 12,288 | 2026-10-10 | PX1: px1-btf-migration-20261010a | [px1-btf-migration-20261010a.tar.gz.md](../../../docs/history/data/px1-btf-migration-20261010a.tar.gz.md) | [px1-btf-migration-20261010a.tar.gz.001.csv](../../../docs/history/data/px1-btf-migration-20261010a.tar.gz.001.csv) | retained archive |
-| px1-deferred-release-work-20261010a | 12,288 | 2026-10-10 | PX1: px1-deferred-release-work-20261010a |  |  | retained directory |
-| px1-deferred-release-work-20261010b | 40,960 | 2026-10-10 | PX1: px1-deferred-release-work-20261010b |  |  | retained directory |
+| px1-deferred-release-work-20261010a | 12,288 | 2026-10-10 | PX1: px1-deferred-release-work-20261010a | [px1-deferred-release-work-20261010a.md](../../../docs/history/data/px1-deferred-release-work-20261010a.md) | [px1-deferred-release-work-20261010a.001.csv](../../../docs/history/data/px1-deferred-release-work-20261010a.001.csv) | retained directory |
+| px1-deferred-release-work-20261010b | 40,960 | 2026-10-10 | PX1: px1-deferred-release-work-20261010b | [px1-deferred-release-work-20261010b.md](../../../docs/history/data/px1-deferred-release-work-20261010b.md) | [px1-deferred-release-work-20261010b.001.csv](../../../docs/history/data/px1-deferred-release-work-20261010b.001.csv), [px1-deferred-release-work-20261010b.002.csv](../../../docs/history/data/px1-deferred-release-work-20261010b.002.csv) | retained directory |
 | px1-delayed-work-disable-20261010a | 53,248 | 2026-10-10 | PX1: px1-delayed-work-disable-20261010a | [px1-delayed-work-disable-20261010a.md](../../../docs/history/data/px1-delayed-work-disable-20261010a.md) | [px1-delayed-work-disable-20261010a.001.csv](../../../docs/history/data/px1-delayed-work-disable-20261010a.001.csv) | retained directory |
 | px1-delayed-work-modify-20261010a | 57,344 | 2026-10-10 | PX1: px1-delayed-work-modify-20261010a | [px1-delayed-work-modify-20261010a.md](../../../docs/history/data/px1-delayed-work-modify-20261010a.md) | [px1-delayed-work-modify-20261010a.001.csv](../../../docs/history/data/px1-delayed-work-modify-20261010a.001.csv) | retained directory |
 | px1-delayed-work-retirement-20261010a | 49,152 | 2026-10-10 | PX1: px1-delayed-work-retirement-20261010a | [px1-delayed-work-retirement-20261010a.md](../../../docs/history/data/px1-delayed-work-retirement-20261010a.md) | [px1-delayed-work-retirement-20261010a.001.csv](../../../docs/history/data/px1-delayed-work-retirement-20261010a.001.csv) | retained directory |
