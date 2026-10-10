@@ -1519,6 +1519,88 @@ struct IndirectAnalysis {
     auto bytes=a.m.getDataLayout().getTypeStoreSize(valueType);
     return !bytes.isScalable() && nonCodeSpan(address,bytes.getFixedValue(),0,use);
   }
+  bool boundedLocalWriter(CallBase *call,unsigned index,uint64_t extent,int64_t actualOffset) {
+    // Derive this private argument's complete address uses from its body.
+    // A nocapture attribute alone says nothing about written code values or
+    // access bounds. Unknown callees and pointer/value escapes stay open.
+    auto *callee=function(call->getCalledOperand());
+    if(!callee || !callee->hasLocalLinkage() || callee->isDeclaration() ||
+       call->hasOperandBundles() || call->getFunctionType()!=callee->getFunctionType() ||
+       call->getCallingConv()!=callee->getCallingConv() || index>=callee->arg_size() ||
+       actualOffset<0 || uint64_t(actualOffset)>extent)return false;
+    auto *argument=callee->getArg(index);
+    if(!argument->getType()->isPointerTy() || argument->getType()->getPointerAddressSpace() ||
+       erasedCodeObjects.count(argument) || mayHaveErasedStorageOrigin(argument))return false;
+    for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated})
+      if(call->paramHasAttr(index,kind) || callee->hasParamAttribute(index,kind))return false;
+    uint64_t available=extent-uint64_t(actualOffset);
+    std::map<Value *,int64_t> offsets{{argument,0}};
+    std::set<Value *> pending{argument},seen;
+    std::set<LoadInst *> loads;SmallVector<StoreInst *,8> stores;
+    while(!pending.empty()) {
+      auto *pointer=*pending.begin();pending.erase(pending.begin());
+      if(!seen.insert(pointer).second)continue;
+      if(seen.size()>512)return false;
+      for(auto *user:pointer->users()) {
+        if(auto *gep=dyn_cast<GEPOperator>(user)) {
+          APInt delta(64,0);int64_t offset;
+          if(gep->getPointerOperand()!=pointer || gep->getPointerAddressSpace() ||
+             a.m.getDataLayout().getIndexTypeSizeInBits(gep->getType())!=64 ||
+             !gep->accumulateConstantOffset(a.m.getDataLayout(),delta) ||
+             __builtin_add_overflow(offsets.at(pointer),delta.getSExtValue(),&offset))return false;
+          auto [it,inserted]=offsets.emplace(gep,offset);
+          if(!inserted && it->second!=offset)return false;
+          pending.insert(gep);continue;
+        }
+        Instruction *access=nullptr;Type *type=nullptr;
+        if(auto *load=dyn_cast<LoadInst>(user)) {
+          if(load->getPointerOperand()!=pointer)return false;
+          loads.insert(load);access=load;type=load->getType();
+        } else if(auto *store=dyn_cast<StoreInst>(user)) {
+          if(store->getPointerOperand()!=pointer || store->getValueOperand()==pointer)return false;
+          stores.push_back(store);access=store;type=store->getValueOperand()->getType();
+        } else if(auto *intrinsic=dyn_cast<IntrinsicInst>(user)) {
+          if(isa<DbgInfoIntrinsic>(intrinsic) || intrinsic->getIntrinsicID()==Intrinsic::lifetime_start ||
+             intrinsic->getIntrinsicID()==Intrinsic::lifetime_end)continue;
+          return false;
+        } else return false;
+        // Only scalar packet computation is supported here. Copies, atomics,
+        // calls, address arithmetic and pointer transport need their own
+        // source effects, rather than this local-object exclusion.
+        if(!type->isIntegerTy() || type->getIntegerBitWidth()>64)return false;
+        auto width=a.m.getDataLayout().getTypeStoreSize(type);
+        auto offset=offsets.at(pointer);
+        if(width.isScalable() || offset<0 || uint64_t(offset)>available ||
+           width.getFixedValue()>available-uint64_t(offset) || residence(pointer,access).first)return false;
+        if(unsigned native=a.objectType(argument);native &&
+           !dataSpan(native,offset,width.getFixedValue()))return false;
+        for(auto *views:{&a.sourceViews,&a.effectSourceViews})for(auto &view:(*views)[argument]) {
+          if(!spanViewApplies(view,access))continue;
+          int64_t delta;
+          if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+             !dataSpan(view.record,delta,width.getFixedValue()))return false;
+        }
+      }
+    }
+    // A scalar type alone does not exclude a function address transported as
+    // bits. Writes must depend only on this object's scalar reads/constants.
+    std::set<Value *> values;
+    std::function<bool(Value *)> scalar=[&](Value *value) {
+      if(!value->getType()->isIntegerTy() || value->getType()->getIntegerBitWidth()>64)return false;
+      if(isa<ConstantInt>(value))return true;
+      if(!values.insert(value).second)return true;
+      if(values.size()>512)return false;
+      if(auto *load=dyn_cast<LoadInst>(value))return loads.count(load)!=0;
+      auto *instruction=dyn_cast<Instruction>(value);if(!instruction)return false;
+      if(!isa<BinaryOperator>(instruction) && !isa<ICmpInst>(instruction) &&
+         !isa<SelectInst>(instruction) && !isa<PHINode>(instruction) &&
+         !isa<FreezeInst>(instruction) && !isa<CastInst>(instruction))return false;
+      for(auto &operand:instruction->operands())if(!scalar(operand))return false;
+      return true;
+    };
+    for(auto *store:stores)if(!scalar(store->getValueOperand()))return false;
+    return true;
+  }
   bool localDataStorage(AllocaInst *local,uint64_t &extent) {
     // A fixed, nonescaping stack object cannot alias another object's code
     // slots. Check every actual use, including native field views, before
@@ -1605,8 +1687,11 @@ struct IndirectAnalysis {
              call->getCalledOperand()==pointer)known=false;
           for(unsigned index=0;index<call->arg_size();++index)if(call->getArgOperand(index)==pointer) {
             observed=true;
-            known &= call->doesNotCapture(index) &&
-              (call->onlyReadsMemory() || call->onlyReadsMemory(index)) && span(pointer,0,call);
+            bool readonly=call->doesNotCapture(index) &&
+              (call->onlyReadsMemory() || call->onlyReadsMemory(index));
+            bool writer=!observers.count(pointer) &&
+              boundedLocalWriter(call,index,extent,offsets.at(pointer));
+            known &= (readonly || writer) && span(pointer,0,call);
             if(auto *callee=function(call->getCalledOperand());callee && index<callee->arg_size()) {
               auto *formal=callee->getArg(index);
               if(unsigned native=a.objectType(formal))known &= !containsCodeStorage(native);

@@ -10,6 +10,18 @@ The public APIC key's visible IR users still did not prove exclusive access. Oth
 
 ## Root cause
 
+The [private writing-helper continuation](../../experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md)
+finds the same loss of local-object confinement at a direct private call.
+Among 604 scoped stores, 320 scratch writes and four helper writes can be
+excluded after checking the helper's complete address uses, actual remaining
+extent and scalar dependencies. A private name or `nocapture` attribute alone
+does not supply those facts. Fifteen compiler controls retain captures,
+unknown calls, implicit copies, callback transport and overrun refusals;
+the native source bodies are unchanged. Raw
+`results/sc-lifted-source-20261010.tar.gz` retains before/after queries and
+failed/corrected builds. This supplies an effect classification only;
+WK admission and KVM differential testing remain pending.
+
 The analysis treated a merged address as an escaping local object without distinguishing read-only observation of its local alternative. The correction carries a fixed local offset through approved uses while marking merged addresses as observers. It does not attach a local storage fact to any foreign alternative. This explains the recorded row delta; concluding exclusive object ownership from it would remain inference. [Analysis](../../tools/componentizer/static_calls/indirect_calls.h).
 
 ## Options and trade-offs

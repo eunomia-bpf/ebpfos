@@ -5,6 +5,66 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/IR/Verifier.h"
 #include <cassert>
+static void checkLocalWriters(const char *btfPath) {
+  // Existing compiler controls, not source closure fixtures. The positive
+  // case has a fixed private packet; each negative changes one real use.
+  for(StringRef mode:{"writer","overrun","read-overrun","capture","return-address",
+      "code-bits","pointer-store","variable-index","opaque","public","observer","integer-input",
+      "offset-writer","offset-overrun","byval"}) {
+    LLVMContext context;Module module("local_writer_control",context);
+    module.setDataLayout("e-m:e-p:64:64-i64:64-n8:16:32:64-S128");
+    IRBuilder<> builder(context);auto *pointer=builder.getPtrTy();
+    auto *signature=FunctionType::get(mode=="return-address" ? pointer : builder.getVoidTy(),
+      {pointer,builder.getInt64Ty()},false);
+    auto *helper=Function::Create(signature,mode=="public" ? GlobalValue::ExternalLinkage :
+      GlobalValue::PrivateLinkage,"packet_writer",module);
+    auto *packet=helper->getArg(0);
+    builder.SetInsertPoint(BasicBlock::Create(context,"entry",helper));
+    auto *source=builder.CreateGEP(builder.getInt8Ty(),packet,
+      builder.getInt64(mode=="read-overrun" ? 40 : mode=="offset-writer" ? 32 : 36));
+    auto *word=builder.CreateLoad(builder.getInt32Ty(),source);
+    Value *value=builder.CreateAdd(word,builder.getInt32(1));
+    if(mode=="integer-input")value=builder.CreateTrunc(helper->getArg(1),builder.getInt32Ty());
+    if(mode=="code-bits")value=ConstantExpr::getPtrToInt(helper,builder.getInt64Ty());
+    if(mode=="pointer-store")value=helper;
+    Value *destination=packet;
+    if(mode=="overrun")destination=builder.CreateGEP(builder.getInt8Ty(),packet,builder.getInt64(40));
+    if(mode=="variable-index")destination=builder.CreateGEP(builder.getInt8Ty(),packet,helper->getArg(1));
+    builder.CreateStore(value,destination);
+    if(mode=="capture") {
+      auto *saved=new GlobalVariable(module,pointer,false,GlobalValue::ExternalLinkage,
+        ConstantPointerNull::get(pointer),"saved");
+      builder.CreateStore(packet,saved);
+    }
+    if(mode=="opaque")builder.CreateCall(module.getOrInsertFunction("unknown_writer",
+      FunctionType::get(builder.getVoidTy(),{pointer},false)),{packet});
+    if(mode=="return-address")builder.CreateRet(packet);else builder.CreateRetVoid();
+    auto *caller=Function::Create(FunctionType::get(builder.getVoidTy(),{builder.getInt1Ty()},false),
+      GlobalValue::ExternalLinkage,"local_owner",module);
+    builder.SetInsertPoint(BasicBlock::Create(context,"entry",caller));
+    auto *local=builder.CreateAlloca(ArrayType::get(builder.getInt32Ty(),10));
+    auto *initial=builder.CreateStore(builder.getInt32(0),local);
+    Value *actual=local;
+    if(mode=="offset-writer" || mode=="offset-overrun")
+      actual=builder.CreateGEP(builder.getInt8Ty(),local,builder.getInt64(4));
+    if(mode=="observer") {
+      auto *foreign=new GlobalVariable(module,ArrayType::get(builder.getInt32Ty(),10),false,
+        GlobalValue::ExternalLinkage,ConstantAggregateZero::get(ArrayType::get(builder.getInt32Ty(),10)),"foreign");
+      actual=builder.CreateSelect(caller->getArg(0),local,foreign);
+    }
+    auto *call=builder.CreateCall(helper,{actual,builder.getInt64(0)});
+    if(mode=="byval") {
+      auto attribute=Attribute::getWithByValType(context,ArrayType::get(builder.getInt32Ty(),10));
+      helper->addParamAttr(0,attribute);call->addParamAttr(0,attribute);
+    }
+    builder.CreateRetVoid();
+    Analysis analysis(module,btfPath,false);IndirectAnalysis effects(analysis);
+    uint64_t extent=0;bool data=effects.localDataStorage(local,extent);
+    assert(extent==40 && data==(mode=="writer" || mode=="offset-writer"));
+    assert(effects.privateDataAccess(local,initial->getValueOperand()->getType())==data);
+    assert(!verifyModule(module,&errs()));
+  }
+}
 int main(int argc,char **argv) {
   if(argc<4)return 2;
   LLVMContext context;SMDiagnostic diagnostic;
@@ -58,6 +118,7 @@ int main(int argc,char **argv) {
     assert(values.unknown.empty());
   }
   assert(!verifyModule(*module,&errs()));
+  checkLocalWriters(argv[2]);
   // Compatible fields share the encoding and dispatch. A raw address observer
   // on either input or an incompatible contract blocks the complete channel.
   setenv("EBPFOS_STATIC_CALL_BTF",argv[2],1);ModuleAnalysisManager manager;
@@ -104,5 +165,6 @@ int main(int argc,char **argv) {
   outs()<<json::Value(json::Object{{"mode",argv[3]},{"fields",2},{"targets",int64_t(values.targets.size())},
     {"prototype_refused",bool(values.unknown.count("btf_prototype_mismatch"))},
     {"unknown_input_refused",true},{"overrun_refused",true},{"nominal_authority_unchanged",true},
-    {"dispatch_lowered",!refused},{"raw_observer_refused",observer && refused}})<<'\n';
+    {"dispatch_lowered",!refused},{"raw_observer_refused",observer && refused},
+    {"bounded_private_writer_variants",15}})<<'\n';
 }

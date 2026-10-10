@@ -18,6 +18,14 @@ Unknown parameters, encoded addresses and incomplete registration effects
 also remain open. No set becomes closed merely because its observed members
 are finite. These obligations apply to tracepoint probe storage as well.
 
+A fixed local data object can be passed to a private writing helper when its
+complete address uses stay within the actual remaining object extent and its
+stored scalar values derive only from that object's scalar reads or constants.
+Constant offsets, native views and callback overlays are checked together.
+Captures, unknown calls, variable offsets, pointer transport and implicit
+argument copies remain unsupported. This classifies source effects; it adds
+no pointer authority or bounds to generated code.
+
 PKRU read/write instructions have register effects, not callback-memory writes
 ([Intel 2B](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2b-manual.pdf),
 [Intel 2D](https://cdrdv2-public.intel.com/789589/334569-sdm-vol-2d.pdf)).

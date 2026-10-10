@@ -24,6 +24,13 @@ the reproduced `csv-whitespace.log` and the comparison in `csv-publication.json`
 
 ## Root cause
 
+The SC [private writing-helper extract](../../experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md)
+repeated the default `csv.writer` terminator. The staged whitespace check
+stopped the commit; an explicit LF terminator preserved all 624 parsed
+records. `results/sc-lifted-source-20261010.tar.gz` retains the original CSV,
+Git diagnostic and `csv-publication-check.json`. Compiler verdicts and the
+324 source-effect changes are unchanged.
+
 Setting `lineterminator='\n'` explicitly produced LF records, reduced the
 extract from 3,261 to 3,224 bytes and preserved every parsed field value.
 Opening with `newline=''` controls stream translation; it does not select
