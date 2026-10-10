@@ -108,6 +108,8 @@ public:
               prototype->getCC(), MDTuple::get(unit.getContext(), types));
         }
       }
+      if (!original && ebpfos::integerResultBytes(*f))
+        original = MDNode::get(unit.getContext(), {prototype});
       // A real image body returning address bits keeps its logical result on
       // the declaration. An unavailable extern's pointer spelling is not a
       // compiled scalar-result contract.

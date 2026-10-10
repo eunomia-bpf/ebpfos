@@ -5,6 +5,7 @@
 #include "component_link/overflow_results.h"
 #include "idioms/byval_arguments.h"
 #include "idioms/finite_global_loads.h"
+#include "idioms/integer_result_abi.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallBitVector.h"
 #include "llvm/IR/DIBuilder.h"
@@ -53,6 +54,9 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
       if (Triple(module.getTargetTriple()).isBPF())
         changed |= component_link::normalizeFragmentParameters(function);
       changed |= component_link::normalizePointerResultABI(function);
+    }
+    changed |= ebpfos::lowerIntegerResultABI(module) != 0;
+    for (Function &function : module) {
       DISubprogram *scope = function.getSubprogram();
       if (function.isDeclaration() || !scope || !scope->getType()) continue;
       // Internalization changes the callable interface. BTF must describe

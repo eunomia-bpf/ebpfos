@@ -94,6 +94,8 @@ inline bool sameUnitSourceTypes(const llvm::Function &left, const llvm::Function
   // same-object cursor offset, or offsets relative to different inputs.
   if (left.getFnAttribute("ebpfos.cursor.result") != right.getFnAttribute("ebpfos.cursor.result"))
     return false;
+  if (left.getFnAttribute("ebpfos.integer.result") != right.getFnAttribute("ebpfos.integer.result"))
+    return false;
   auto *a = left.getSubprogram(), *b = right.getSubprogram();
   auto sourcePrototype = [](const llvm::Function &function) {
     auto *original = function.getMetadata("ebpfos.source.value-abi");

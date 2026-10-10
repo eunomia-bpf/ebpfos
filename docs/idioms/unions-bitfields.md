@@ -31,6 +31,17 @@ must stay within the word without overlap; pointer/float alternatives and
 annotations remain excluded. [Register control/CSV](../../experiments/v-verifier/REGISTER-RECORDS-20261010.md)
 records separate native/eBPF KVM comparisons; Linux admission awaits WK.
 
+An existing multiword integer aggregate result can use a compiler-owned
+caller temporary. The compiler preserves its physical words, writes them
+through an extra output parameter and reloads them at the call. Its BTF
+prototype describes the exact byte extent with stock `arg:nonnull`; linking
+retains both the source record and physical storage layout. Complete integer
+records, arrays, unions and bitfields must match the actual allocation size
+(at most 256 bytes). Pointer/float payloads, escaping or exceptional calls,
+musttail calls and incomplete descriptions keep their original ABI. This
+storage supplies no authority over a kernel object. See the
+[integer-result rule/CSV](../../experiments/v-verifier/INTEGER-RESULT-ABI-20261010.md).
+
 Bitfields retain source storage-unit loads, endian offsets, masks, shifts,
 signedness and extensions. BTF and LLVM bitfield layouts must agree.
 Preserve volatile widths and tearing; do not split atomic/packed loads.

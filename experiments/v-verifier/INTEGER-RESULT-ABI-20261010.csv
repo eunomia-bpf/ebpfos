@@ -1,0 +1,108 @@
+kind,function,metric,before,after,status,raw
+wk,whole image,own-body admitted,2856,2866,completed; no per-rule attribution,results/wk-20261010T110731Z/per-function.jsonl.gz
+wk,whole image,admission losses,,0,completed,results/wk-20261010T110731Z/function-delta.json.gz
+wk,integer-result rule,containing-run admitted delta,,,pending next WK run,experiments/wk-whole-kernel/STATUS.md
+cluster,argument ABI,largest eligible ABI cluster,,79,WK baseline; pointer/type-size work held,experiments/wk-whole-kernel/STATUS.md
+cluster,aggregate returns,first diagnostic members,,37,WK baseline,results/wk-20261010T110731Z/per-function.jsonl.gz
+cluster,core time + tnum,integer-result candidates,,25,"expected applicability, not measured gain",results/wk-20261010T110731Z/per-function.jsonl.gz
+wk-baseline,find_microcode_in_initrd,aggregate-return compilation,False,,outside selected candidate cohort,results/wk-20261010T110731Z/per-function.jsonl.gz#1742
+wk-baseline,timespec64_add_safe,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#6201
+wk-baseline,ns_to_timespec64,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#6209
+wk-baseline,ns_to_kernel_old_timeval,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#6210
+wk-baseline,tnum_const,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9025
+wk-baseline,tnum_range,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9026
+wk-baseline,tnum_lshift,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9027
+wk-baseline,tnum_rshift,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9028
+wk-baseline,tnum_arshift,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9029
+wk-baseline,tnum_add,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9030
+wk-baseline,tnum_sub,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9031
+wk-baseline,tnum_neg,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9032
+wk-baseline,tnum_and,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9033
+wk-baseline,tnum_or,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9034
+wk-baseline,tnum_xor,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9035
+wk-baseline,tnum_mul,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9036
+wk-baseline,tnum_union,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9037
+wk-baseline,tnum_intersect,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9039
+wk-baseline,tnum_cast,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9040
+wk-baseline,tnum_subreg,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9044
+wk-baseline,tnum_clear_subreg,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9045
+wk-baseline,tnum_with_subreg,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9046
+wk-baseline,tnum_const_subreg,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9047
+wk-baseline,tnum_bswap16,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9048
+wk-baseline,tnum_bswap32,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9049
+wk-baseline,tnum_bswap64,aggregate-return compilation,False,,integer candidate,results/wk-20261010T110731Z/per-function.jsonl.gz#9050
+wk-baseline,fill_from_stack,aggregate-return compilation,False,,outside selected candidate cohort,results/wk-20261010T110731Z/per-function.jsonl.gz#9096
+wk-baseline,__arg_track_join,aggregate-return compilation,False,,outside selected candidate cohort,results/wk-20261010T110731Z/per-function.jsonl.gz#9097
+wk-baseline,arg_merge_offsets,aggregate-return compilation,False,,outside selected candidate cohort,results/wk-20261010T110731Z/per-function.jsonl.gz#9106
+wk-baseline,ebpfos_component_no_lease,aggregate-return compilation,False,,outside selected candidate cohort,results/wk-20261010T110731Z/per-function.jsonl.gz#10104
+wk-baseline,build_open_how,aggregate-return compilation,False,,outside selected candidate cohort,results/wk-20261010T110731Z/per-function.jsonl.gz#12830
+wk-baseline,timestamp_truncate,aggregate-return compilation,False,,outside selected candidate cohort,results/wk-20261010T110731Z/per-function.jsonl.gz#13455
+wk-baseline,inode_set_ctime_to_ts,aggregate-return compilation,False,,outside selected candidate cohort,results/wk-20261010T110731Z/per-function.jsonl.gz#13456
+wk-baseline,ZSTD_dParam_getBounds,aggregate-return compilation,False,,outside selected candidate cohort,results/wk-20261010T110731Z/per-function.jsonl.gz#15681
+wk-baseline,rtc_ktime_to_tm,aggregate-return compilation,False,,outside selected candidate cohort,results/wk-20261010T110731Z/per-function.jsonl.gz#19644
+wk-baseline,find_cpio_data,aggregate-return compilation,False,,outside selected candidate cohort,results/wk-20261010T110731Z/per-function.jsonl.gz#20480
+wk-baseline,format_decode,aggregate-return compilation,False,,outside selected candidate cohort,results/wk-20261010T110731Z/per-function.jsonl.gz#20789
+wk-completed,amd_pmu_addr_offset,own-body admitted,False,True,no exclusive attribution,results/wk-20261010T110731Z/per-function.jsonl.gz#269
+wk-completed,open_softirq,own-body admitted,False,True,no exclusive attribution,results/wk-20261010T110731Z/per-function.jsonl.gz#3014
+wk-completed,inat_get_avx_attribute,own-body admitted,False,True,no exclusive attribution,results/wk-20261010T110731Z/per-function.jsonl.gz#20924
+wk-completed,init_scattered_cpuid_features,own-body admitted,False,True,restored regression,results/wk-20261010T110731Z/per-function.jsonl.gz#1473
+scoped-linux,ns_to_timespec64,compiled,False,True,baseline aggregate-return error,results/v-integer-results-20261010/6209-before-llc.log
+scoped-linux,ns_to_timespec64,named global safe,False,True,canonical stock KVM; never executed,results/v-integer-results-20261010/stock/6209-current.verifier
+scoped-linux,ns_to_timespec64,rc,,0,canonical stock KVM,results/v-integer-results-20261010/stock/6209-current.json
+scoped-linux,ns_to_timespec64,load_instructions,,30,canonical stock KVM,results/v-integer-results-20261010/stock/6209-current.json
+scoped-linux,ns_to_timespec64,global_functions,,2,canonical stock KVM,results/v-integer-results-20261010/stock/6209-current.json
+scoped-linux,ns_to_timespec64,processed instructions,,30,canonical stock KVM,results/v-integer-results-20261010/stock/6209-current.verifier
+scoped-linux,tnum_const,compiled,False,True,baseline aggregate-return error,results/v-integer-results-20261010/9025-before-llc.log
+scoped-linux,tnum_const,named global safe,False,True,canonical stock KVM; never executed,results/v-integer-results-20261010/stock/9025-current.verifier
+scoped-linux,tnum_const,rc,,0,canonical stock KVM,results/v-integer-results-20261010/stock/9025-current.json
+scoped-linux,tnum_const,load_instructions,,12,canonical stock KVM,results/v-integer-results-20261010/stock/9025-current.json
+scoped-linux,tnum_const,global_functions,,2,canonical stock KVM,results/v-integer-results-20261010/stock/9025-current.json
+scoped-linux,tnum_const,processed instructions,,10,canonical stock KVM,results/v-integer-results-20261010/stock/9025-current.verifier
+differential,buffer-control,paired_cases,,64,native Linux and BPF guests run separately,results/v-integer-results-20261010/buffer-control/comparison.json
+differential,buffer-control,differences,,0,native Linux and BPF guests run separately,results/v-integer-results-20261010/buffer-control/comparison.json
+identity,buffer-control,image_sha256,,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,executed kernel identity,results/v-integer-results-20261010/buffer-control/comparison.json
+identity,buffer-control,native_image_sha256,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,executed kernel identity,results/v-integer-results-20261010/buffer-control/comparison.json
+differential,buffer-control,distinct returns,,64,six observed words compared,results/v-integer-results-20261010/buffer-control/comparison.json
+differential,buffer-control,processed instructions,,18,stock verification,results/v-integer-results-20261010/buffer-control/stock-verifier.log
+named-global,buffer-control,__wk_btf_6275666665725f726573756c74,,True,independent prototype verification,results/v-integer-results-20261010/buffer-control/stock-verifier.log
+differential,generic-final,paired_cases,,4096,native Linux and BPF guests run separately,results/v-integer-results-20261010/generic-final/comparison.json
+differential,generic-final,differences,,0,native Linux and BPF guests run separately,results/v-integer-results-20261010/generic-final/comparison.json
+identity,generic-final,image_sha256,,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,executed kernel identity,results/v-integer-results-20261010/generic-final/comparison.json
+identity,generic-final,native_image_sha256,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,executed kernel identity,results/v-integer-results-20261010/generic-final/comparison.json
+differential,generic-final,distinct returns,,4009,six observed words compared,results/v-integer-results-20261010/generic-final/comparison.json
+differential,generic-final,processed instructions,,80,stock verification,results/v-integer-results-20261010/generic-final/stock-verifier.log
+named-global,generic-final,__wk_btf_696e74656765725f636f6e666967757265,,True,independent prototype verification,results/v-integer-results-20261010/generic-final/stock-verifier.log
+named-global,generic-final,__wk_btf_696e74656765725f73656564,,True,independent prototype verification,results/v-integer-results-20261010/generic-final/stock-verifier.log
+named-global,generic-final,__wk_btf_696e74656765725f636f6d62696e65,,True,independent prototype verification,results/v-integer-results-20261010/generic-final/stock-verifier.log
+named-global,generic-final,__wk_btf_696e74656765725f6f627365727665,,True,independent prototype verification,results/v-integer-results-20261010/generic-final/stock-verifier.log
+host,integer-result ABI,host_pairs,,1031,host diagnostic,results/v-integer-results-20261010/host/summary.json
+host,integer-result ABI,differences,,0,host diagnostic,results/v-integer-results-20261010/host/summary.json
+host,integer-result ABI,exclusions,,"[""escape"", ""pointer"", ""floating"", ""tail_target"", ""tail_caller"", ""wrong_member_width"", ""wrong_result_extent"", ""no_debug""]",host diagnostic,results/v-integer-results-20261010/host/summary.json
+host,integer-result ABI,matching_link,,1,host diagnostic,results/v-integer-results-20261010/host/summary.json
+host,integer-result ABI,incompatible_links_rejected,,2,host diagnostic,results/v-integer-results-20261010/host/summary.json
+host,integer-result ABI,idempotent,,True,host diagnostic,results/v-integer-results-20261010/host/summary.json
+host,integer-result ABI,native_return_abi_unchanged,,True,host diagnostic,results/v-integer-results-20261010/host/summary.json
+host,existing value-debug tests,fragment_source_fields,,True,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,fragment_exclusions,,7,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,fragment_body_unchanged,,True,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,fragment_linker_layout_check,,True,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,integer_wrapper_register_types,,True,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,nested_wrapper,,True,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,complete_integer_record_register_types,,True,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,record_exclusions,,5,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,return_and_argument_descriptions,,True,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,body_unchanged,,True,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,pointer_float_exclusions_and_integer_padding_bitfields,,True,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,idempotent,,True,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,source_layout_preserved_through_argument_packing,,True,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,typed_linker_refuses_erased_record_mismatch,,True,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+host,existing value-debug tests,stock_admission_claim,,False,host diagnostic,results/v-integer-results-20261010/value-debug-regression/summary.json
+retained-failure,setup or diagnostic,DINodeArray constructor,,1,failed attempt retained,results/v-integer-results-20261010/build-abi.log
+retained-failure,setup or diagnostic,aggregate result blocked fragment parameters,,1,failed attempt retained,results/v-integer-results-20261010/generic/bpf-object.log
+retained-failure,setup or diagnostic,malformed textual debug removal,,1,failed attempt retained,results/v-integer-results-20261010/host-first/no_debug.log
+retained-failure,setup or diagnostic,LLVM-extract discarded callee descriptions,,1,failed attempt retained,results/v-integer-results-20261010/host-second/matching-link.log
+identity,WK baseline,compressed table SHA256,,7a6b21d3740d60853f3b1953eb8a130d2cd9eb2449ba54464f56e36072941da5,read-only source,results/wk-20261010T110731Z/per-function.jsonl.gz
+archive,integer-result ABI,archive bytes,,47304851,full member audit,results/v-integer-results-20261010.tar.gz
+archive,integer-result ABI,archive SHA256,,c1a575ab5254446a19d3e1e9b5a30842e74b3394dc0e896839f7167584323b01,full member audit,results/v-integer-results-20261010.tar.gz
+archive,integer-result ABI,manifest entries,,727,full member audit,results/v-integer-results-20261010.tar.gz
+archive,integer-result ABI,all payloads audited,,True,full member audit,results/v-integer-results-20261010.tar.gz

@@ -8,6 +8,22 @@ On 2026-10-06, 7895b485 located native parameter facts lost after result/status 
 
 ## Root cause
 
+The October 10 [integer-result rule/CSV](../../experiments/v-verifier/INTEGER-RESULT-ABI-20261010.md)
+exposed the same coupling in split-record parameter recovery. The first
+`integer_combine` control retained an unsupported six-input aggregate ABI
+because the parameter matcher accepted only scalar results. An independently
+validated, exact integer aggregate result now permits that parameter mapping;
+the result itself lowers separately to caller-owned storage. The final
+4,096 native/eBPF KVM pairs match both returned words and state effects.
+The production extractor also preserves the aggregate callee description
+before separate unit lowering. The host LLVM-extract diagnostic discarded
+it and rejected a compatible link; the production-extractor control links
+compatible units and rejects two incompatible layouts. Raw failures and
+final evidence are retained in `results/v-integer-results-20261010.tar.gz`.
+When arguments are also split, extraction must project their physical
+prototype before installing the result's preserved source signature; the
+final separate-unit control covers both changes together.
+
 The whole definition-parameter report identifies a return-only change invalidating whole-signature matching. Inference: one failed aggregate comparison discarded independently valid argument evidence. [Whole definition-parameter report](https://github.com/eunomia-bpf/ebpfos/blob/f630da71/experiments/v-verifier/BTF-DEFINITION-PARAMETERS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/7895b485).
 
 ## Options and trade-offs

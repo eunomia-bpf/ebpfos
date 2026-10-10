@@ -1,0 +1,235 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include <optional>
+#include "../debug_linkage.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/TargetParser/Triple.h"
+
+namespace ebpfos {
+// This storage belongs to the compiler's call, not a kernel object. Preserve
+// the complete physical register aggregate and the logical source signature.
+// Only integer payloads are supported: transporting a pointer as bytes would
+// need the separate memory model. Indirect and exceptional calls stay intact.
+inline bool integerResultSource(llvm::DIType *type,
+                                llvm::SmallPtrSetImpl<llvm::DIType *> &active) {
+  using namespace llvm;
+  if (!type || !active.insert(type).second) return false;
+  bool supported = false;
+  if (auto *alias = dyn_cast<DIDerivedType>(type)) {
+    auto tag = alias->getTag();
+    supported = alias->getAnnotations().empty() &&
+        (tag == dwarf::DW_TAG_typedef || tag == dwarf::DW_TAG_const_type ||
+         tag == dwarf::DW_TAG_volatile_type || tag == dwarf::DW_TAG_restrict_type) &&
+        integerResultSource(alias->getBaseType(), active);
+  } else if (auto *basic = dyn_cast<DIBasicType>(type)) {
+    auto encoding = basic->getEncoding();
+    supported = basic->getSizeInBits() && basic->getSizeInBits() <= 64 &&
+        (encoding == dwarf::DW_ATE_boolean || encoding == dwarf::DW_ATE_signed ||
+         encoding == dwarf::DW_ATE_unsigned || encoding == dwarf::DW_ATE_signed_char ||
+         encoding == dwarf::DW_ATE_unsigned_char);
+  } else if (auto *record = dyn_cast<DICompositeType>(type)) {
+    auto tag = record->getTag();
+    if (!record->isForwardDecl() && record->getAnnotations().empty() &&
+        !record->isTypePassByReference() && record->getSizeInBits() &&
+        record->getSizeInBits() <= 2048) {
+      if (tag == dwarf::DW_TAG_enumeration_type) supported = true;
+      else if (tag == dwarf::DW_TAG_array_type)
+        supported = integerResultSource(record->getBaseType(), active);
+      else if (tag == dwarf::DW_TAG_structure_type || tag == dwarf::DW_TAG_union_type ||
+               tag == dwarf::DW_TAG_class_type) {
+        supported = !record->getElements().empty();
+        SmallVector<std::pair<uint64_t, uint64_t>, 8> spans;
+        for (DINode *node : record->getElements()) {
+          auto *member = dyn_cast<DIDerivedType>(node);
+          if (!member || member->getTag() != dwarf::DW_TAG_member || member->isStaticMember() ||
+              !member->getAnnotations().empty() || !integerResultSource(member->getBaseType(), active)) {
+            supported = false; break;
+          }
+          uint64_t offset = member->getOffsetInBits(), bits = member->getSizeInBits();
+          if (!bits || offset > record->getSizeInBits() || bits > record->getSizeInBits() - offset) {
+            supported = false; break;
+          }
+          DIType *base = member->getBaseType();
+          while (auto *alias = dyn_cast<DIDerivedType>(base)) base = alias->getBaseType();
+          if (!base || (member->isBitField() ? bits > base->getSizeInBits() : bits != base->getSizeInBits())) {
+            supported = false; break;
+          }
+          if (tag != dwarf::DW_TAG_union_type)
+            for (auto [first, last] : spans)
+              if (offset < last && first < offset + bits) supported = false;
+          spans.emplace_back(offset, offset + bits);
+        }
+      }
+    }
+  }
+  active.erase(type);
+  return supported;
+}
+inline bool integerResultStorage(llvm::Type *type) {
+  using namespace llvm;
+  if (auto *integer = dyn_cast<IntegerType>(type)) return integer->getBitWidth() <= 64;
+  if (auto *array = dyn_cast<ArrayType>(type))
+    return array->getNumElements() && integerResultStorage(array->getElementType());
+  auto *record = dyn_cast<StructType>(type);
+  return record && !record->isOpaque() && record->getNumElements() &&
+      llvm::all_of(record->elements(), integerResultStorage);
+}
+inline void integerResultLayout(llvm::Type *type, llvm::raw_ostream &out) {
+  using namespace llvm;
+  if (auto *integer = dyn_cast<IntegerType>(type)) out << 'i' << integer->getBitWidth();
+  else if (auto *array = dyn_cast<ArrayType>(type)) {
+    out << '[' << array->getNumElements() << ':';
+    integerResultLayout(array->getElementType(), out); out << ']';
+  } else {
+    auto *record = cast<StructType>(type);
+    out << (record->isPacked() ? "p{" : "{");
+    for (Type *field : record->elements()) { integerResultLayout(field, out); out << ';'; }
+    out << '}';
+  }
+}
+inline std::optional<uint64_t> integerResultBytes(llvm::Function &function) {
+  using namespace llvm;
+  Type *result = function.getReturnType();
+  auto *scope = function.getSubprogram();
+  if (!result->isAggregateType() || !result->isSized() || !integerResultStorage(result) ||
+      !scope || !scope->getType() || !scope->getType()->getTypeArray().size()) return std::nullopt;
+  auto size = function.getParent()->getDataLayout().getTypeAllocSize(result);
+  if (size.isScalable() || !size.getFixedValue() || size.getFixedValue() > 256) return std::nullopt;
+  auto *source = dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[0]);
+  SmallPtrSet<DIType *, 16> active;
+  if (!integerResultSource(source, active)) return std::nullopt;
+  while (auto *alias = dyn_cast<DIDerivedType>(source)) source = alias->getBaseType();
+  return source->getSizeInBits() == size.getFixedValue() * 8 ?
+      std::optional<uint64_t>(size.getFixedValue()) : std::nullopt;
+}
+inline unsigned lowerIntegerResultABI(llvm::Module &module) {
+  using namespace llvm;
+  if (!Triple(module.getTargetTriple()).isBPF()) return 0;
+  const auto &layout = module.getDataLayout();
+  if (layout.getPointerSizeInBits(0) != 64 || layout.isNonIntegralAddressSpace(0)) return 0;
+  SmallVector<Function *, 16> functions;
+  for (Function &function : module) functions.push_back(&function);
+  unsigned changed = 0;
+  for (Function *old : functions) {
+    Type *result = old->getReturnType();
+    auto *scope = old->getSubprogram();
+    auto size = integerResultBytes(*old);
+    if (!size ||
+        old->isVarArg() || old->isInterposable() || old->isUsedByMetadata() ||
+        !scope || !scope->getType() || scope->getType()->getTypeArray().size() != old->arg_size() + 1)
+      continue;
+    // A musttail caller must return immediately with the unchanged ABI.
+    if (!old->isDeclaration() && llvm::any_of(instructions(old), [](Instruction &instruction) {
+          auto *call = dyn_cast<CallInst>(&instruction);
+          return call && call->isMustTailCall();
+        })) continue;
+    uint64_t bytes = *size;
+    auto signature = scope->getType()->getTypeArray();
+    SmallVector<CallInst *, 8> calls;
+    bool closed = true;
+    for (Use &use : old->uses()) {
+      auto *call = dyn_cast<CallInst>(use.getUser());
+      if (!call || !call->isCallee(&use) || call->getCalledFunction() != old ||
+          call->getFunctionType() != old->getFunctionType() || call->isMustTailCall() ||
+          call->hasOperandBundles()) { closed = false; break; }
+      calls.push_back(call);
+    }
+    if (!closed) continue;
+    SmallVector<Type *, 8> parameters(old->getFunctionType()->params());
+    parameters.push_back(PointerType::get(module.getContext(), 0));
+    auto *next = Function::Create(FunctionType::get(Type::getVoidTy(module.getContext()), parameters, false),
+        old->getLinkage(), old->getAddressSpace(), "", &module);
+    next->copyAttributesFrom(old);
+    auto attributes = [&](AttributeList original) {
+      SmallVector<AttributeSet, 8> args;
+      for (unsigned i = 0; i < old->arg_size(); ++i) {
+        AttrBuilder argument(module.getContext(), original.getParamAttrs(i));
+        argument.removeAttribute(Attribute::Returned);
+        args.push_back(AttributeSet::get(module.getContext(), argument));
+      }
+      AttrBuilder output(module.getContext());
+      output.addAttribute(Attribute::NoCapture).addAttribute(Attribute::WriteOnly);
+      args.push_back(AttributeSet::get(module.getContext(), output));
+      AttrBuilder function(module.getContext(), original.getFnAttrs());
+      // A formerly pure function now writes its private ABI result storage.
+      function.removeAttribute(Attribute::Memory).removeAttribute(Attribute::Speculatable);
+      return AttributeList::get(module.getContext(), AttributeSet::get(module.getContext(), function), {}, args);
+    };
+    next->setAttributes(attributes(old->getAttributes()));
+    SmallVector<std::pair<unsigned, MDNode *>, 8> metadata;
+    old->getAllMetadata(metadata);
+    for (auto [kind, node] : metadata) next->setMetadata(kind, node);
+    if (!next->getMetadata("ebpfos.source.value-abi"))
+      next->setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {scope->getType()}));
+    std::string physical;
+    raw_string_ostream description(physical); integerResultLayout(result, description);
+    next->addFnAttr("ebpfos.integer.result", description.str());
+    next->takeName(old);
+    bool definition = !old->isDeclaration();
+    if (definition) next->splice(next->begin(), old);
+    for (Argument &argument : old->args()) {
+      auto *replacement = next->getArg(argument.getArgNo()); replacement->takeName(&argument);
+      argument.replaceAllUsesWith(replacement);
+    }
+    auto *output = next->getArg(next->arg_size() - 1); output->setName("integer.result");
+    if (definition) {
+      SmallVector<ReturnInst *, 8> returns;
+      for (Instruction &instruction : instructions(next))
+        if (auto *ret = dyn_cast<ReturnInst>(&instruction)) returns.push_back(ret);
+      for (ReturnInst *ret : returns) {
+        IRBuilder<> builder(ret); builder.SetCurrentDebugLocation(ret->getDebugLoc());
+        builder.CreateAlignedStore(ret->getReturnValue(), output, layout.getABITypeAlign(result));
+        builder.CreateRetVoid(); ret->eraseFromParent();
+      }
+    }
+    DIBuilder debug(module, true);
+    auto *byte = debug.createBasicType("unsigned char", 8, dwarf::DW_ATE_unsigned_char);
+    auto *storage = debug.createArrayType(bytes * 8, 8, byte,
+        debug.getOrCreateArray({debug.getOrCreateSubrange(0, bytes)}));
+    auto *pointer = debug.createPointerType(storage, 64);
+    SmallVector<Metadata *, 8> types(signature.begin(), signature.end());
+    types[0] = nullptr; types.push_back(pointer);
+    auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray(types));
+    if (definition) {
+      auto *revised = MDNode::replaceWithDistinct(scope->clone());
+      rebaseDebugSubprogram(*next, revised); scope = revised; scope->replaceType(type);
+      auto annotations = debug.getOrCreateArray({MDTuple::get(module.getContext(), {
+          MDString::get(module.getContext(), "btf_decl_tag"), MDString::get(module.getContext(), "arg:nonnull")})});
+      auto nodes = scope->getRetainedNodes();
+      SmallVector<Metadata *, 8> retained(nodes.begin(), nodes.end());
+      retained.push_back(debug.createParameterVariable(scope, "integer_result", next->arg_size(),
+          scope->getFile(), scope->getLine(), pointer, false, DINode::FlagArtificial, annotations));
+      scope->replaceRetainedNodes(debug.getOrCreateArray(retained));
+    } else {
+      next->setSubprogram(DISubprogram::get(module.getContext(), scope->getScope(), scope->getName(),
+          scope->getLinkageName(), scope->getFile(), scope->getLine(), type, scope->getScopeLine(),
+          scope->getContainingType(), scope->getVirtualIndex(), scope->getThisAdjustment(), scope->getFlags(),
+          scope->getSPFlags(), scope->getUnit(), scope->getTemplateParams(), scope->getDeclaration(), nullptr,
+          scope->getThrownTypes(), scope->getAnnotations(), scope->getTargetFuncName()));
+    }
+    debug.finalize(); old->setSubprogram(nullptr);
+    for (CallInst *call : calls) {
+      IRBuilder<> entry(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
+      auto *slot = entry.CreateAlloca(result, nullptr, "integer.result.storage");
+      slot->setAlignment(layout.getABITypeAlign(result));
+      IRBuilder<> builder(call); builder.SetCurrentDebugLocation(call->getDebugLoc());
+      builder.CreateLifetimeStart(slot, builder.getInt64(bytes));
+      // Padding also belongs to this private frame. Initialize it explicitly;
+      // no source object or field is written by this initialization.
+      builder.CreateMemSet(slot, builder.getInt8(0), bytes, slot->getAlign());
+      SmallVector<Value *, 8> values(call->args()); values.push_back(slot);
+      auto *replacement = builder.CreateCall(next, values);
+      replacement->setCallingConv(call->getCallingConv());
+      replacement->setAttributes(attributes(call->getAttributes()));
+      replacement->setDebugLoc(call->getDebugLoc()); replacement->copyMetadata(*call);
+      Value *value = builder.CreateAlignedLoad(result, slot, slot->getAlign(), "integer.result.value");
+      builder.CreateLifetimeEnd(slot, builder.getInt64(bytes));
+      call->replaceAllUsesWith(value); call->eraseFromParent();
+    }
+    assert(old->use_empty()); old->eraseFromParent(); ++changed;
+    errs() << "INTEGER_RESULT_ABI " << next->getName() << " bytes=" << bytes << '\n';
+  }
+  return changed;
+}
+} // namespace ebpfos

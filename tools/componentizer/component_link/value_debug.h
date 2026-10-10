@@ -3,6 +3,7 @@
 #include "parameter_debug.h"
 #include "../debug_linkage.h"
 #include "../idioms/scalar_source_bits.h"
+#include "../idioms/integer_result_abi.h"
 #include "llvm/TargetParser/Triple.h"
 
 namespace component_link {
@@ -170,7 +171,8 @@ inline bool fragmentParameterBindings(llvm::Function &function,
   if (!signature.size()) return false;
   const auto &layout = function.getParent()->getDataLayout();
   if (!function.getReturnType()->isVoidTy() &&
-      !parameterTypeMatches(signature[0], function.getReturnType(), layout)) return false;
+      !parameterTypeMatches(signature[0], function.getReturnType(), layout) &&
+      !ebpfos::integerResultBytes(function)) return false;
   using Binding = FragmentParameterBinding;
   bindings.resize(function.arg_size());
   SmallVector<DILocalVariable *, 8> eliminated(signature.size(), nullptr);
