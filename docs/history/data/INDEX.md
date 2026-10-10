@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T15:03:59.518030+00:00. 2955 entries.
+Inventory updated 2026-10-10T15:04:02.519849+00:00. 2955 entries.
 
 Recorded retained storage: 22,413,512,704 allocated bytes (20.874 GiB). Raw storage freed and recorded in this inventory: 63,171,371,008 allocated bytes (58.833 GiB).
 
@@ -2923,7 +2923,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-result-projections-20261010.tar.gz | 59,498,496 | 2026-10-10 | V: v-result-projections-20261010 | [v-result-projections-20261010.tar.gz.md](../../../docs/history/data/v-result-projections-20261010.tar.gz.md) | [v-result-projections-20261010.tar.gz.001.csv](../../../docs/history/data/v-result-projections-20261010.tar.gz.001.csv) | retained archive |
 | v-selected-address-20261010.tar.gz | 21,094,400 | 2026-10-10 | V: v-selected-address-20261010 | [v-selected-address-20261010.tar.gz.md](../../../docs/history/data/v-selected-address-20261010.tar.gz.md) | [v-selected-address-20261010.tar.gz.001.csv](../../../docs/history/data/v-selected-address-20261010.tar.gz.001.csv) | retained archive |
 | v-selected-tables-20261010.tar.gz | 22,482,944 | 2026-10-10 | V: v-selected-tables-20261010 | [v-selected-tables-20261010.tar.gz.md](../../../docs/history/data/v-selected-tables-20261010.tar.gz.md) | [v-selected-tables-20261010.tar.gz.001.csv](../../../docs/history/data/v-selected-tables-20261010.tar.gz.001.csv) | retained archive |
-| v-sret-results-20261010 | 8,192 | 2026-10-10 | V: v-sret-results-20261010 |  |  | retained directory |
+| v-sret-results-20261010 | 8,192 | 2026-10-10 | V: v-sret-results-20261010 | [v-sret-results-20261010.md](../../../docs/history/data/v-sret-results-20261010.md) | [v-sret-results-20261010.001.csv](../../../docs/history/data/v-sret-results-20261010.001.csv) | retained directory |
 | v-table-fields-20261010.tar.gz | 14,176,256 | 2026-10-10 | V: v-table-fields-20261010 | [v-table-fields-20261010.tar.gz.md](../../../docs/history/data/v-table-fields-20261010.tar.gz.md) | [v-table-fields-20261010.tar.gz.001.csv](../../../docs/history/data/v-table-fields-20261010.tar.gz.001.csv) | retained archive |
 | v-type-next-20261010.tar.gz | 20,402,176 | 2026-10-10 | V: v-type-next-20261010 | [v-type-next-20261010.tar.gz.md](../../../docs/history/data/v-type-next-20261010.tar.gz.md) | [v-type-next-20261010.tar.gz.001.csv](../../../docs/history/data/v-type-next-20261010.tar.gz.001.csv) | retained archive |
 | v-unused-prototype-20261010.tar.gz | 15,122,432 | 2026-10-10 | V: v-unused-prototype-20261010 | [v-unused-prototype-20261010.tar.gz.md](../../../docs/history/data/v-unused-prototype-20261010.tar.gz.md) | [v-unused-prototype-20261010.tar.gz.001.csv](../../../docs/history/data/v-unused-prototype-20261010.tar.gz.001.csv) | retained archive |
