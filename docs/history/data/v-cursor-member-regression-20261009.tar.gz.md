@@ -1,56 +1,38 @@
-# v-cursor-member-regression-20261009.tar.gz
+# Preserve non-null memory through constant offsets and pointer joins: historical evidence
 
-Recorded 2026-10-10 from `results/v-cursor-member-regression-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 36,544,512 bytes.
+Raw: `results/v-cursor-member-regression-20261009.tar.gz`. Original key data: [v-cursor-member-regression-20261009.tar.gz.001.csv](v-cursor-member-regression-20261009.tar.gz.001.csv), [v-cursor-member-regression-20261009.tar.gz.002.csv](v-cursor-member-regression-20261009.tar.gz.002.csv), [v-cursor-member-regression-20261009.tar.gz.003.csv](v-cursor-member-regression-20261009.tar.gz.003.csv).
+[Source/schema extract](v-cursor-member-regression-20261009.tar.gz.schema.csv) preserves all four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
 
-The existing committed analysis describes the experiment and its inputs:
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Preserve non-null memory through constant offsets and pointer joins | Historical WK `181325` restores `proc_pid_arch_status`; no isolated rule delta or new admission here | Saved `v_cursor_member_outputs`: 4,096 paired native/eBPF KVM cases, zero differences; both globals independently accepted. Earlier variants reject; stock out-of-object negative remains rejected |
 
-From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
+## Current result and open problems
 
-> Cursor-member regression raw: `results/v-cursor-member-regression-20261009.tar.gz`
-> (exact WK compiler recipe and failure, repaired object, focused call/byte-contract
-> tests, separate native/eBPF KVM boots, baseline compiler rejection, compiler
-> sources/binaries, stock out-of-object rejection and initial diagnostics).
-> The KVM execution image is #108; WK now confirms the caller body above.
-> No whole-image load loop ran;
-> canonical IR/BTF/images were referenced in place. WK now confirms caller recovery above.
+Compiler base `6b4b2c09` plus the memory-call-contract repair; other lowering binaries frozen from WK `151459`. The archived summary still says admission pending; the later [V history](../2026-10-10-v-verifier-rounds.md) confirms caller recovery in mixed WK `181325`, without isolated attribution. The second `seq_put_decimal_ull` caller shares this repair/evidence but its callee still rejects. Core execution remains unmeasured. Completed control uses four vCPUs on execution image #108 (`7ed99443…`), distinct from the canonical WK image. Old checker rejects `buffer + 8`; dynamic nullable arguments remain excluded. Initial invalid-register diagnostics and earlier rejected differential variants remain in the original extracts; only `differential-complete` supplies the saved paired result. The source/schema CSV independently compares its saved native/eBPF payloads and preserves each earlier guest outcome. The out-of-object negative is not executed.
 
-Recorded command/input/tool observations:
+Source/compiler identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
 
-- `v-cursor-member-regression-20261009/memory-call-tests-complete/nullable_phi-ir.log`: !0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: false, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)
-- `v-cursor-member-regression-20261009/memory-call-tests-complete/nullable_phi-ir.log`: !11 = !{!"Ubuntu clang version 18.1.3 (1ubuntu1)"}
-- `v-cursor-member-regression-20261009/memory-call-tests-complete/dynamic-check.log`: 0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/v-cursor-member-regression-20261009/subprograms.so -passes=ebpfos-component-subprograms,verify results/v-cursor-member-regression-20261009/memory-call-tests-complete/dynamic-ordinary.ll -disable-output
+## Table meaning
 
-Observed results (source statements, including failed attempts):
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
 
-- `v-cursor-member-regression-20261009/memory-call-tests/image.log`: results/v-cursor-member-regression-20261009/memory-call-tests/source.c:14:25: error: invalid register/token name
-- `v-cursor-member-regression-20261009/memory-call-tests-complete/dynamic-check.log`: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
-- `v-cursor-member-regression-20261009/memory-call-tests/image.log`: 1 error generated.
-- `v-cursor-member-regression-20261009/memory-call-tests-complete/nullable_phi-ir.log`: !89 = distinct !DISubprogram(name: "invalid", scope: !1, file: !1, line: 20, type: !37, scopeLine: 20, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !0, retainedNodes: !20)
-- `v-cursor-member-regression-20261009.tar.gz:artifact-counts`: member_bytes=89713882
-- `v-cursor-member-regression-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=8
-- `v-cursor-member-regression-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=25
+## Retention
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1,077 regular files and read 309 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-cursor-member-regression-20261009/compiler-source/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [v-cursor-member-regression-20261009.tar.gz.001.csv](v-cursor-member-regression-20261009.tar.gz.001.csv), [v-cursor-member-regression-20261009.tar.gz.002.csv](v-cursor-member-regression-20261009.tar.gz.002.csv), [v-cursor-member-regression-20261009.tar.gz.003.csv](v-cursor-member-regression-20261009.tar.gz.003.csv).
+Both unnamed table-schema holds are resolved; the two explicit-header tables also retain source evidence. Raw remains until this analysis
+and every companion CSV are pushed. Earlier positional observations remain
+alongside the named recovery.
