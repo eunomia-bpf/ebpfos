@@ -36,6 +36,8 @@ On 2026-10-10 [84d7786f](https://github.com/eunomia-bpf/ebpfos/commit/84d7786fcd
 
 ## Root cause
 
+The later [2fd4a2c8 control](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) executes the decisive matrix after the earlier `83dbaf1f` boundary. It rejects the specified scalar/type/authority/expired-reference negatives, but admits NULL into stock-never-NULL `task_struct.group_leader` at seven processed instructions. That wrong-value program is never executed; the diagnostic patch is removed and rollout stops. Valid loaded-pointer insertion and the real independently checked LRU writer still reject on unmodeled persistent publication. The 64/64 matching read outputs are neither a writer nor topology result. The distinct [read-side-facts lesson](typed-store-read-facts.md) owns this further trap; [analysis and three extracts](../../experiments/u-imports/typed-pointer-stores-20261010.md) preserve actual image #34, LLVM 18.1.3, four-vCPU identities and failures.
+
 Inference: local pattern coverage was growing around the same provenance and write-authority mismatch. The contracts’ scoped successes do not establish a general shared-memory model.
 
 ## Options and trade-offs
@@ -49,6 +51,8 @@ The options make the design conflict explicit. Generic contracts using existing 
 [Implementation lane rules and U memory-model task](../implementation.md) require the half-page rule and stock control; [design function/type authority](../design.md) remains the required property.
 
 The operator's [decision and required control](../idioms/memory-model.md) now select option (b); [Design P3 and Verification](../design.md) and [AGENTS.md](../../AGENTS.md) contain the single approved exception. The unsafe destination-only candidate remains removed. Other verifier analyses, budgets and private engines remain outside authorization. The decisive matrix must independently validate real global contracts and reject wrong values, incompatible pointees, unrelated authority and expired references before landing or rollout; successful valid execution and WK coverage remain separate evidence.
+
+Current status is the later **failed candidate / operator question**, not an unexecuted matrix or adopted memory representation. WK retains its stock guest after the candidate failure in [f299940e](https://github.com/eunomia-bpf/ebpfos/commit/f299940e32acf0b22f2e6d99db78793a080250c0). The earlier source cutoff remains historical evidence; current [memory-model decision](../idioms/memory-model.md) and [implementation U/V](../implementation.md) hold pointer rollout. Approval does not authorize weakening stock read facts or filling the publication gap with trusted assertions.
 
 ## Notice it early
 
