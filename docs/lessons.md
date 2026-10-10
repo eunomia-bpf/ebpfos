@@ -66,6 +66,9 @@ The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-
 - [Synthetic entry memory](lessons/synthetic-entry-memory.md) — NULL and bounded map inputs test a fixture contract, not the actual Linux object closure.
 - [Separate census and execution pipelines produced incomparable counts](lessons/two-pipelines.md) — One compiler path needed to carry the same source object through measurement.
 - [Per-message fixes did not generalize Linux idioms](lessons/idiom-census-before-patches.md) — Generic designs must distinguish candidate patterns from actual failure causes.
+- [Assembly outputs and scalar globals disappeared from the write census](lessons/assembly-write-destination-census.md) — Parse operand roles and actual destinations; a memory clobber alone does not name a written field.
+- [Stored pointer encodings had no ptrtoint ancestor](lessons/stored-integer-tag-census.md) — Integer-loaded tags need actual address-flow analysis; missing ptrtoint does not establish absence.
+- [A containing record was mistaken for an accessed Linux idiom](lessons/layout-presence-versus-access-path.md) — A nested type must be on the actual access path before it supplies an idiom label.
 - [A select condition was mistaken for the selected value's origin](lessons/value-flow-versus-control-dependence.md) — Census ancestry confused select conditions and GEP indexes with value transfer.
 - [Static-call trampolines are mutable bindings](lessons/static-call-bindings.md) — Decoding an initial trampoline target did not close Linux’s runtime target set.
 - [Callback catalogs grew with unrelated metadata](lessons/callback-catalog-scope.md) — Extraction needed complete per-site reachable graphs rather than every adapter catalog.
