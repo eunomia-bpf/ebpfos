@@ -10,6 +10,8 @@ Earlier on October 6, [6e04ccb0](https://github.com/eunomia-bpf/ebpfos/commit/6e
 
 On 2026-10-10 a standalone C++ MC requirement query exposed a separate include-order dependency: `asm_inline_requirements.h` used `liftLocalMemoryBitUpdate` but relied on `x86_ir_pass.cpp` having already included `mc_bit_update.h`. Its direct include now makes the diagnostic usable independently. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md) cite `results/p-memory-xor-20261010.tar.gz`, `build-diagnose-before.log`, the successful build and 36 prefix controls. This was a host declaration error, not an incomplete archived header tree or a verifier verdict.
 
+The recovered October 6 archive preserves the precise first layout failure: `before-layout-subprograms-build.log` source line 2 names `cold-unified/subprograms.h:9:10` and missing `../debug_linkage.h`. Its separate `unified-native-differential.log` lines 5–6 report 90,009 host comparisons, nine exclusions, two stack-pointer exclusions, LLVM verification and seven BPF code-generation cases. Those cells distinguish the repaired compiler preparation/control from any Linux cohort admission or guest execution. The recovery analysis says tool/image identity is unknown unless recovered in its CSV; artifact/member counts add no execution evidence. [Whole recovery analysis](../history/data/p-frontier-20261006.tar.gz.md), [small source-coordinate CSV](../history/data/p-frontier-20261006.tar.gz.001.csv). This lane read the committed extract and created no new run.
+
 ## Root cause
 
 The report identifies incomplete dependency capture and a changed include-path meaning. Inference: warm-build residue made snapshot validity depend on earlier work rather than the selected compiler revision.
