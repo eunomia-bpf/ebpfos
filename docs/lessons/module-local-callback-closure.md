@@ -23,3 +23,7 @@ Signature enumeration is cheap but either very large or incomplete. Sealed local
 ## Notice it early
 
 Link a caller that supplies a callback from another unit. Track escape and mutation, distinguish unresolved targets from a proved empty set, and inspect residual `callx` after optimization.
+
+## Related lessons
+
+[Indirect callx](indirect-callx.md), [static-call bindings](static-call-bindings.md), [callable-storage effects](callable-storage-derived-pointers.md).

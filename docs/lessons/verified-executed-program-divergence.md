@@ -23,3 +23,7 @@ Substitution cheaply reduces proof work but can remove source effects and invali
 ## Notice it early
 
 Follow the actual bytes from LLVM through load and execution. Test a call's writes and returns and a loop's full effects. Search for consumers of an obligation before treating its presence as implementation.
+
+## Related lessons
+
+[Successor verifier frontier](successor-verifier-frontier.md), [source-less admissions](source-less-admissions.md), [two pipelines](two-pipelines.md).

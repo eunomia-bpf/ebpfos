@@ -23,3 +23,7 @@ Copying into maps simplifies loading but changes address arithmetic and shared-o
 ## Notice it early
 
 Compare actual numeric values and source results for two different objects, both `__pa()` arms, pointer equality and dereferences. Passing with an unrelated constant identifies a type experiment, not a semantic fix.
+
+## Related lessons
+
+[Copy-in staging](copy-in-staging.md), [pointer round-trip origin](pointer-roundtrip-origin.md), [arena address representation](arena-free-representation.md).
