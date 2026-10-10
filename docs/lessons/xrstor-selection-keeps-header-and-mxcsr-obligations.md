@@ -35,3 +35,37 @@ call restored the original image inside assembly before C resumed; known
 XMM0 words, MXCSR, registers, flags and context checks passed. Other FPU
 registers and internal tracking were not measured. No hard interrupt,
 NMI, BPF admission, full FPU-preservation proof or boot handoff ran.
+
+## Compacted-format follow-up
+
+The [compacted-header control](../../experiments/proto/xrstor-compacted-header/README.md)
+on 2026-10-10 extends this same header/MXCSR problem. Its
+[analysis](../../experiments/proto/xrstor-compacted-header/analysis.md) cites
+`results/px3-xrstor-compacted-header-20261010-01/`; adjacent
+[508-row CSV](../../experiments/proto/xrstor-compacted-header/measurements.csv)
+retains 504 native calls, 336 successes, 96 page faults, 72 GP faults,
+zero check failures and exit 0. One four-vCPU AMD/KVM guest, no warning.
+
+Incoming MXCSR is deliberately `0x5f80`, prepared value `0x3f80`.
+Compacted zero-state headers initialize MXCSR to `0x1f80` in 144 successful
+SSE/full selections and retain `0x5f80` in 72 AVX-only selections. A
+present-SSE compacted header loads prepared MXCSR in 32 successful SSE/full
+selections, but retains it on AVX-only selection. All 24 fully mapped
+standard/compacted zero-state pairs have matching measured YMM0 effects
+and different MXCSR. Compacted format is not just a storage-layout choice.
+
+An inconsistent compacted header sets present AVX without its layout bit;
+all 72 calls fault with vector 13, including 32 AVX/full selections whose
+source also lacks mapped AVX data. This is the observed fault class,
+not a universal exception-priority proof. The
+[Intel compacted XRSTOR description, section 13.8.2](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-1-manual.pdf#page=324)
+separates header consistency, selected initialization and MXCSR handling.
+Its semantics cannot be replaced with the standard-format rule. This
+measurement is AMD/KVM, not physical Intel execution.
+
+The [memory-span lesson](xrstor-absent-state-does-not-shorten-mapped-footprint.md)
+now keeps the standard/compacted distinction: compacted absent state
+succeeded without mapped AVX payload here. All four original YMM0 words
+and MXCSR restore before C in every case; fault snapshots retain observed
+state in all 168 recoveries, without a general atomicity guarantee.
+No other FPU-state proof, BPF admission, JIT or boot handoff follows.
