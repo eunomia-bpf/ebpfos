@@ -59,6 +59,7 @@ Prototype diagnostics follow lane records.
 | Branch loop call sites | [Record](2026-10-10-proto-branch-loop-call-sites-rounds.md) |
 | Futex partial requeue rollback | [Record](2026-10-10-proto-futex-partial-requeue-rollback-rounds.md) |
 | Bootstrap btf kfunc | [Record](2026-10-10-proto-bootstrap-btf-kfunc-rounds.md) |
+| Branch loop bounds | [Record](2026-10-10-proto-branch-loop-bounds-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
