@@ -104,7 +104,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A register intrinsic’s metadata spelling crashed the backend](lessons/register-intrinsic-metadata.md) — A bare register-name string lacked the node expected by LLVM instruction selection.
 - [Canonicalizing unselected loops broke a later field proof](lessons/unselected-loop-canonicalization.md) — LCSSA introduced pointer PHIs even when the effect pass unrolled nothing.
 - [An undefined LLVM integer argument still needed a BPF scalar](lessons/undefined-integer-call-operands.md) — Optimization left a literal undefined operand while the call prototype still required a scalar register.
-- [Nested table indices describe one modular address](lessons/nested-table-modular-addresses.md) — Flattening immutable arrays must preserve row-crossing and wrapped addresses, rather than bound each index separately.
+- [Nested table indices describe one modular address](lessons/nested-table-modular-addresses.md) — Preserve row-crossing and wrapped addresses; a 24-byte record stride can wrap onto another field.
 - [Source alignment and verifier storage rules are different obligations](lessons/source-alignment-versus-verifier-storage.md) — Unlocked x86 word instructions allow addresses that the stock BPF stack rules can still reject.
 - [Kernel module flags misaligned the separate userspace oracle](lessons/native-oracle-module-stack-alignment.md) — The kernel’s eight-byte stack override was incompatible with the wrapper’s libc calls.
 - [Weak alignment split a full-width per-CPU read](lessons/source-load-width-and-alignment.md) — Alignment one changed a source eight-byte GS read into byte loads.

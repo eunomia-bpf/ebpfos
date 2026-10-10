@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "llvm/ADT/MapVector.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
@@ -18,7 +19,8 @@ inline unsigned lowerFiniteGlobalLoads(llvm::Function &function) {
   using namespace llvm;
   const auto &layout = function.getParent()->getDataLayout();
   struct Plan { LoadInst *load; GlobalVariable *global; ArrayType *array;
-                WeakTrackingVH index; uint64_t stride; };
+                WeakTrackingVH index; uint64_t stride;
+                SmallVector<Constant *, 4> members; };
   SmallVector<Plan, 8> plans;
   for (Instruction &instruction : instructions(function)) {
     auto *load = dyn_cast<LoadInst>(&instruction);
@@ -27,24 +29,60 @@ inline unsigned lowerFiniteGlobalLoads(llvm::Function &function) {
     unsigned bits = load->getType()->getIntegerBitWidth();
     if (bits < 8 || bits > 64 || !isPowerOf2_32(bits)) continue;
     auto *address = dyn_cast<GEPOperator>(load->getPointerOperand());
-    if (!address || address->getNumIndices() != 2) continue;
+    if (!address || address->getNumIndices() < 2) continue;
     auto *global = dyn_cast<GlobalVariable>(address->getPointerOperand());
     auto *array = global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
     auto *first = dyn_cast<ConstantInt>(address->getOperand(1));
     Value *index = address->getOperand(2);
-    if (!array || array->getElementType() != load->getType() ||
+    Type *cell = address->getResultElementType();
+    // An opaque pointer to a row can read its first scalar field without
+    // spelling the trailing zero indices. Require that exact field type.
+    for (unsigned depth = 0; depth < 16 && cell != load->getType(); ++depth) {
+      if (auto *nested = dyn_cast<ArrayType>(cell)) {
+        if (!nested->getNumElements()) break;
+        cell = nested->getElementType();
+      } else if (auto *record = dyn_cast<StructType>(cell)) {
+        if (record->isOpaque() || !record->getNumElements()) break;
+        cell = record->getElementType(0);
+      } else break;
+    }
+    if (!array || cell != load->getType() ||
         address->getSourceElementType() != array || !first || !first->isZero() ||
         global->isConstant() || !global->hasDefinitiveInitializer() ||
         global->isThreadLocal() || global->getAddressSpace() ||
         !array->getNumElements() || array->getNumElements() > 32 ||
         isa<Constant>(index) || !index->getType()->isIntegerTy() ||
         index->getType()->getIntegerBitWidth() > 64) continue;
-    auto stride = layout.getTypeAllocSize(load->getType());
-    if (stride.isScalable() || stride.getFixedValue() != bits / 8) continue;
+    auto width = layout.getTypeAllocSize(load->getType());
+    auto stride = layout.getTypeAllocSize(array->getElementType());
+    if (width.isScalable() || width.getFixedValue() != bits / 8 ||
+        stride.isScalable() || !stride.getFixedValue()) continue;
+    SmallVector<Constant *, 4> members;
+    bool fixedMembers = true;
+    for (unsigned i = 3; i < address->getNumOperands(); ++i) {
+      auto *member = dyn_cast<ConstantInt>(address->getOperand(i));
+      if (!member) { fixedMembers = false; break; }
+      members.push_back(member);
+    }
+    if (!fixedMembers) continue;
+    MapVector<Value *, APInt> terms;
+    APInt offset(64, 0);
+    if (!address->collectOffset(layout, 64, terms, offset) || terms.size() != 1 ||
+        terms.begin()->first != index || terms.begin()->second != stride.getFixedValue() ||
+        offset.getZExtValue() > stride.getFixedValue() ||
+        width.getFixedValue() > stride.getFixedValue() - offset.getZExtValue()) continue;
     auto known = computeKnownBits(index, layout, 0, nullptr, load);
     if (known.isNonNegative() &&
         known.getMaxValue().zextOrTrunc(64).ult(array->getNumElements())) continue;
-    plans.push_back({load, global, array, index, stride.getFixedValue()});
+    // A non-power-of-two record stride can wrap onto another field. Only
+    // select rows when the complete unsigned byte offset cannot wrap.
+    if (!isPowerOf2_64(stride.getFixedValue())) {
+      APInt maximum = known.getMaxValue().zextOrTrunc(128);
+      if (!known.isNonNegative() ||
+          (maximum * stride.getFixedValue() + offset.zext(128)).getActiveBits() > 64)
+        continue;
+    }
+    plans.push_back({load, global, array, index, stride.getFixedValue(), members});
   }
   for (const Plan &plan : plans) {
     auto *load = plan.load;
@@ -53,8 +91,9 @@ inline unsigned lowerFiniteGlobalLoads(llvm::Function &function) {
     // LLVM GEP sign-extends each index, then multiplies modulo the pointer
     // index width. Non-inbounds indices can wrap onto a defined source cell.
     Value *index = builder.CreateSExtOrTrunc(plan.index, builder.getInt64Ty());
-    index = builder.CreateAnd(index, ConstantInt::get(function.getContext(),
-        APInt::getLowBitsSet(64, 64 - Log2_64(plan.stride))), "array.cell.index");
+    if (isPowerOf2_64(plan.stride))
+      index = builder.CreateAnd(index, ConstantInt::get(function.getContext(),
+          APInt::getLowBitsSet(64, 64 - Log2_64(plan.stride))), "array.cell.index");
     BasicBlock *before = load->getParent();
     BasicBlock *after = before->splitBasicBlock(load, "array.read.result");
     before->getTerminator()->eraseFromParent();
@@ -68,8 +107,9 @@ inline unsigned lowerFiniteGlobalLoads(llvm::Function &function) {
       auto *cell = i ? BasicBlock::Create(function.getContext(), "array.read.cell", &function, after) : zero;
       if (i) dispatch->addCase(builder.getInt64(i), cell);
       auto *read = cast<LoadInst>(load->clone());
-      read->setOperand(0, ConstantExpr::getGetElementPtr(plan.array, plan.global,
-          ArrayRef<Constant *>{builder.getInt64(0), builder.getInt64(i)}));
+      SmallVector<Constant *, 8> indices{builder.getInt64(0), builder.getInt64(i)};
+      indices.append(plan.members);
+      read->setOperand(0, ConstantExpr::getGetElementPtr(plan.array, plan.global, indices));
       builder.SetInsertPoint(cell);
       builder.Insert(read, "array.read");
       builder.CreateBr(after);

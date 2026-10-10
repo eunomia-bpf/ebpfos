@@ -37,12 +37,18 @@ This grants no pointer or write contract. WK measures admissions; the
 
 For mutable globals, a separate lowering retains the actual loads instead of
 selecting initializer values. A dynamic read of a complete i8/i16/i32/i64 cell
-in an actual one-dimensional array of at most 32 elements becomes branches
-to constant-address loads and a result PHI. The normalized index preserves
-defined modular GEP addresses. Out-of-allocation source reads are undefined;
+in an actual array of at most 32 elements becomes branches to constant-address
+loads and a result PHI. Constant field indices may select complete scalar
+fields of padded or mixed records, including an implicit first field. The
+field's exact type and complete byte extent must lie within its row.
+Power-of-two row strides preserve defined modular GEP addresses by normalizing
+the row index. Other strides require a known nonnegative index and proof that
+the complete unsigned byte offset cannot wrap; otherwise the load stays intact.
+Out-of-allocation source reads are undefined;
 the default arm reads the existing first cell. Every defined source execution
 still reads exactly its original cell once, with its load metadata intact.
 Known nonnegative indices already bounded within the array stay unchanged.
-Pointer cells, partial/mismatched layouts, weak or externally initialized
-storage, TLS, volatile/atomic reads and larger arrays retain their source loads.
+Pointer cells, partial/mismatched fields, variable field indices, weak or
+externally initialized storage, TLS, volatile/atomic reads and larger arrays
+retain their source loads.
 Shared storage and writes remain intact; no pointer or write contract is added.

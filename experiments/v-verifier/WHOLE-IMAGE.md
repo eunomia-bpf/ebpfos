@@ -5,6 +5,7 @@ WK gains pending; pairs: separate native/BPF KVM.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Mutable record fields at constant source addresses; non-power-of-two strides require no-wrap bounds | Pending WK: two core offset failures (`ktime_get_ntp_seconds`, `ntp_tick_length`), both 7→4 slots; NTP independently admits in focused check | Varied updates: 4,096 KVM pairs, zero differences/six words; two exports independently verified, 266 processed. Original NTP: 4,096 matching pairs, zero-initialized field only; baseline rejects its unbounded offset. Host: 5,200 pairs/100 updates; wrapped 24-byte stride counterexample retained |
 | Finite mutable-array reads at source constant addresses; preserve storage/updates | Pending: three offset failures (`cachemode2protval`, Intel/Zhaoxin event maps); original cache-mode global admits, 9→46 slots | Cache mode: 4,096 pairs/eight valid inputs, zero differences/six words; 50 processed. Exact baseline rejects its unbounded offset. Host: 352 mutable-update/wrapped-address pairs; eleven exclusions |
 | Checked products: modular/high-word multiplication/overflow flags | Pending: `adjust_scalar_min_max_vals` lowers ten intrinsics; emits 1,701 slots; baseline: four failing `__multi3` calls | 4,096 pairs, zero differences/six words; 64 signed-minimum × −1 cases; three globals admitted, 452 processed; 214,380 host pairs/exhaustive byte inputs |
 | Bound public aggregate inlining; retain exports/prototypes/write attribution | Pending: 36 failures; `bpf_mkobj_ops`/`make_bad_inode` emit 174 slots each; standalone aggregate exports remain unsupported | 4,096 pairs, zero differences/six words, nested returns/volatile writes; containing global admitted/38 processed; 18 host cases/1,024 native pairs |
@@ -21,6 +22,7 @@ WK gains pending; pairs: separate native/BPF KVM.
 Stock limits unchanged. **Open:** WK gains/driver regressions/typed-memory; selected-pointer tables lose bounds (failed control retained). [Overflow raw](../../results/v-overflow-results-20261010.tar.gz). No image-admission/boot claim. Exclusions: writer/escape/atomic/unknown-call/annotation; inlining preserves effects.
 
 Raw: [public](../../results/v-pure-results-20261010.tar.gz),
+[record fields](../../results/v-core-offsets-20261010.tar.gz) (`summary.json`, `wk-affected.json`, `differential-{baseline,fixed,control}/`, `core-codegen/`, `host/`),
 [mutable reads](../../results/v-finite-loads-20261010.tar.gz),
 [byte export](../../results/v-selected-tables-20261010.tar.gz) (baseline admitted; dense-view withheld, 1,112 host pairs only),
 [chained](../../results/v-type-next-20261010.tar.gz),

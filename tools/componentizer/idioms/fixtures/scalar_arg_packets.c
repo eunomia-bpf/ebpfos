@@ -82,6 +82,42 @@ int __v_scalar_driver(struct input *p) {
   p->argument[4] = v_mul_low(c, d) ^ (v_mul_flags(c, d) << 17) ^ v_mul_narrow(c, d);
   return 0;
 }
+#elif defined(FINITE_RECORD_READ_CONTROL)
+// Keep visible shared storage: each case changes fields before reading them.
+struct v_padded_record { unsigned char a; unsigned short b; unsigned c; u64 d; };
+struct v_three_record { u64 a, b, c; };
+struct v_padded_record v_shared_padded[4];
+struct v_three_record v_shared_three[4];
+__attribute__((noinline))
+u64 v_finite_padded_read(unsigned index) {
+  return (u64)v_shared_padded[index].a +
+      (u64)v_shared_padded[index].b * 17 +
+      (u64)v_shared_padded[index].c * 31 + v_shared_padded[index].d * 67;
+}
+__attribute__((noinline))
+u64 v_finite_three_read(unsigned index) {
+  return v_shared_three[index].a ^
+      (v_shared_three[index].b * 17 + v_shared_three[index].c * 31);
+}
+__attribute__((section("syscall"), noinline))
+int __v_scalar_driver(struct input *p) {
+#define ROW(i) \
+  v_shared_padded[i].a = p->argument[1] + (i) * 71; \
+  v_shared_padded[i].b = p->argument[2] + (i) * 101; \
+  v_shared_padded[i].c = p->argument[3] + (i) * 1009; \
+  v_shared_padded[i].d = p->argument[4] + (i) * 123; \
+  v_shared_three[i].a = p->argument[1] + (i) * 17; \
+  v_shared_three[i].b = p->argument[2] + (i) * 31; \
+  v_shared_three[i].c = p->argument[3] + (i) * 101
+  ROW(0); ROW(1); ROW(2); ROW(3);
+#undef ROW
+  unsigned index = p->argument[0] & 3;
+  p->result = v_finite_padded_read(index);
+  p->argument[1] = v_finite_three_read(index);
+  p->argument[2] = v_finite_padded_read(index ^ 1);
+  p->argument[3] = v_finite_three_read(index ^ 2);
+  return 0;
+}
 #elif defined(BOUND_REGISTER_RESULT_CONTROL)
 // Bound public aggregate helpers keep their exports. Their real direct calls
 // can use the original source body in the caller's frame on BPF.
