@@ -42,7 +42,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - sc-hub-key-domains-20261010/candidate-keys.jsonl: oversized observation omitted
 - sc-hub-key-domains-20261010/details.jsonl: oversized observation omitted

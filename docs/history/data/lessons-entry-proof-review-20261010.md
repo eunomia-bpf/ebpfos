@@ -33,7 +33,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - lessons-entry-proof-review-20261010/source-inventory.json.gz: scalar chronology too large for a key-data record
 

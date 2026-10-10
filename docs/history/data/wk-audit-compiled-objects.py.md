@@ -6,18 +6,18 @@ No committed document mentioning this exact run was found. The entry was inspect
 
 Recorded command/input/tool observations:
 
-- Link target: `WK raw excluded from inspection and cleanup; use its committed lane report` (target bytes were not followed).
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
 
 No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
+Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. No raw log was read for this scope record; its CSV row describes the inspection limit. They preserve key observations rather than large raw logs.
 
 Reader inspection version: 1.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
-- No regular raw files available in this entry; link targets were not followed.
+- No regular raw files were inspected; excluded targets and absent raw supply no execution evidence.
 
 CSV extracts: [wk-audit-compiled-objects.py.001.csv](wk-audit-compiled-objects.py.001.csv).

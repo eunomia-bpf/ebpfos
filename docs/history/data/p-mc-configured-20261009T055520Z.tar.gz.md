@@ -32,7 +32,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - p-mc-configured-20261009T055520Z/auxiliary-functions.jsonl.gz: decompressed text exceeds 2000000 bytes bytes of text not read
 - p-mc-configured-20261009T055520Z/function-debug-names.tsv.gz: no unambiguous named header; cells retained by position, column meanings need review

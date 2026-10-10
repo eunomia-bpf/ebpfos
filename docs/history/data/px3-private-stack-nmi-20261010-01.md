@@ -47,7 +47,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - px3-private-stack-nmi-20261010-01/measurements.csv: no unambiguous named header; cells retained by position, column meanings need review
 

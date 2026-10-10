@@ -14,7 +14,8 @@ From [experiments/proto/fault-conditional-store/README.md](../../../experiments/
 
 Recorded command/input/tool observations:
 
-- `px3-fault-conditional-store-20261010-01/linux-console.log.gz`: Booting from ROM...[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+- `px3-fault-conditional-store-20261010-01/linux-console.log.gz`: Booting from ROM...
+[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
 - `px3-fault-conditional-store-20261010-01/build.log.gz`: Ubuntu clang version 18.1.3 (1ubuntu1)
 
 Observed results (source statements, including failed attempts):
@@ -44,7 +45,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - px3-fault-conditional-store-20261010-01/measurements.csv: no unambiguous named header; cells retained by position, column meanings need review
 
