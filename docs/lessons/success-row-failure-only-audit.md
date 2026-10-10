@@ -1,0 +1,27 @@
+# A failure-only audit could not describe a successful stock load
+
+A reporter written from rejected examples can assume every row has failure fields and a failure cause. When a real load admits, those assumptions can make the host audit fail after complete guest evidence already exists.
+
+## What happened
+
+On 2026-10-10 [ffb9aceb](https://github.com/eunomia-bpf/ebpfos/commit/ffb9acebc) published the RDSEED compilation-gain checkpoint. The independent host audit first expected failure-only `dependency_status`, then passed an admitted row to failure-only cause normalization. Both errors and original scripts were retained; the corrected audit handles success separately and excludes admitted rows from failure clustering. [Analysis and CSV](../history/wk-runs/wk-gains-20261010T053749Z.md) cite `results/wk-gains-20261010T053749Z/`. The unchanged real canonical stock KVM triplet admits the named global `bpf_ebpfos_x86_rdseed64`, loader rc 0, 27 processed instructions. The 5.235268-second stock phase is separate from audit/reporting. No entry executes and the corrected host audit does not rerun KVM.
+
+## Root cause
+
+The preceding selection had negative outcomes; its assumed failure schema did not apply to an admitted row. The [checkpoint analysis](../history/wk-runs/wk-gains-20261010T053749Z.md) identifies both failures directly. Absence of a failure field is not proof of missing source dependencies, and a successful verdict has no rejection cause to normalize.
+
+## Options and trade-offs
+
+Adding dummy failure fields would conceal outcome meaning. Counting the audit crash as a verifier rejection would misreport actual stock evidence. Explicit success/failure/not-checked handling costs small reporting effort and preserves the complete triplet, warning and named-body attribution. Re-auditing saved evidence avoids unnecessary guest work. This changes no Linux behavior, verifier acceptance or runtime performance; it fits [Design Measurement](../design.md). A successful body check still does not imply whole-image closure or execution.
+
+## Decision and rule location
+
+The retained checkpoint's `audit-review.py.gz` owns the corrected diagnostic audit; [WK reporting](../../experiments/wk-whole-kernel/report.py) owns failure normalization. [Design Measurement](../design.md) and [Implementation Headline](../implementation.md) own actual verdict and cohort scope. No new product gate follows.
+
+## Notice it early
+
+Exercise reporting on admitted, rejected and not-checked rows, including absent failure-only fields. Join the actual JSON/verifier/libbpf record before assigning a cause. Keep host audit failures separate from guest syscall outcomes and repair from saved complete observations.
+
+## Related lessons
+
+[Partial cohort scope](partial-stock-cohort-scope.md), [own-body attribution](global-verification-attribution.md), [outcome columns](result-outcome-column-selection.md), [host versus guest failures](px2-prototype-helper-import-shadowing.md).

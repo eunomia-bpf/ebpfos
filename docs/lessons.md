@@ -488,6 +488,9 @@ The [entry and transport review](history/2026-10-10-lessons-entry-and-transport-
 
 ## Measurement
 
+- [A result parser read the failed attempt after the successful load](lessons/postprocessing-wrong-saved-attempt.md) — Selecting an earlier saturated-log archive misreported completed observations until postprocessing used the actual saved attempt.
+- [A failure-only audit could not describe a successful stock load](lessons/success-row-failure-only-audit.md) — Successful rows needed their own audit path instead of absent failure fields and rejection-cause normalization.
+
 - [Sharing remainders saved measured cycles while adding text](lessons/px2-loop-volatile-remainder-cycles.md) — Smaller shared remainder bodies reduced measured call costs while growing text and slowing the no-remainder control.
 
 - [Compressed tables inside archives missed the complete table reader](lessons/nested-compressed-table-extraction.md) — Streaming nested gzip tables through the full parser retained row and outcome accounting without on-disk expansion.
