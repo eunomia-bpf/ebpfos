@@ -1,34 +1,9 @@
-# px3-xsavec-initial-bytes-20261010-01
+# Native save control stops at a host build warning
 
-Recorded 2026-10-10 from `results/px3-xsavec-initial-bytes-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xsavec-initial-bytes-20261010-01/`. [Build notices](px3-xsavec-initial-bytes-20261010-01.measurements.csv) preserve actual `-Werror=misleading-indentation` failures from adjacent unbraced cleanup statements in the native probe. [Commands](px3-xsavec-initial-bytes-20261010-01.commands.csv) retain the module-build invocation against the existing configured guest-kernel headers. The archive retains executed source and build context, but no completed module load or guest output for this attempt.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 xsavec initial bytes 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+Current assessment: this is host preparation failure, separate from architectural save behavior or stock BPF rejection. Formatting cleanup statements separately allows the later attempt to build; the [completed control](px3-xsavec-initial-bytes-20261010-02.md) retains its own guest measurements. No compiler rule, KVM execution, save behavior, performance or WK gain is inferred from this failed build.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px3-xsavec-initial-bytes-20261010-01/build.log.gz`: probe.c:148:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
-- `px3-xsavec-initial-bytes-20261010-01/build.log.gz`: probe.c:149:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
-- `px3-xsavec-initial-bytes-20261010-01/build.log.gz`: make[3]: *** [/workspaces/repository/results/px3-xsavec-initial-bytes-20261010-01/build-tfwjd3dg/source/scripts/Makefile.build:289: probe.o] Error 1
-- `px3-xsavec-initial-bytes-20261010-01/build.log.gz`: make[2]: *** [/workspaces/repository/results/px3-xsavec-initial-bytes-20261010-01/build-tfwjd3dg/source/Makefile:2165: .] Error 2
-- `px3-xsavec-initial-bytes-20261010-01/build.log.gz`: make[1]: *** [/workspaces/repository/results/px3-xsavec-initial-bytes-20261010-01/build-tfwjd3dg/source/Makefile:248: __sub-make] Error 2
-- `px3-xsavec-initial-bytes-20261010-01/build.log.gz`: make: *** [Makefile:248: __sub-make] Error 2
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 4 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xsavec-initial-bytes-20261010-01.001.csv](px3-xsavec-initial-bytes-20261010-01.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

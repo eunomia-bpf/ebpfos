@@ -1,0 +1,3 @@
+argv
+"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""b809cfaaf37b"", ""Makefile"", ""Kbuild"", ""include"", ""arch/x86"", ""scripts"", ""mm/vmalloc.c""]"
+"[""make"", ""-s"", ""-C"", ""/workspaces/repository/results/px3-xsavec-initial-bytes-20261010-01/build-tfwjd3dg/source"", ""O=/workspaces/repository/results/px3-xsavec-initial-bytes-20261010-01/build-tfwjd3dg/prepared"", ""M=/workspaces/repository/results/px3-xsavec-initial-bytes-20261010-01/build-tfwjd3dg/module"", ""-j2"", ""modules""]"
