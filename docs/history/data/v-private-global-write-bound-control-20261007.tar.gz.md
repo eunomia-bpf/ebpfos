@@ -19,7 +19,7 @@ Pre-bound host compiler diagnostics record changes=11 and recovery for `wide_wri
 | Same logs | Stock admission / KVM execution | Not established |
 
 
-[Key extract](v-private-global-write-bound-control-20261007.tar.gz.key.csv): 23 rows, 2,383 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](v-private-global-write-bound-control-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
@@ -27,5 +27,4 @@ Inspection streamed 5 regular members; 1 selected text observations. Images, IR/
 
 ## Retention
 
-Raw retained as evidence for the linked historical bug controls. Rereading recovers every pass-log line as named compiler facts or transformation counts, with original line numbers. These counters do not establish correctness or admission.
-
+Raw removed after this analysis and its CSV were pushed (commit `7fbc1e53`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
