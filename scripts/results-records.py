@@ -250,6 +250,13 @@ def inspect(names):
                             header = ["provider_expansion_depth", "source_file"]
                             schema_known = True
                             schema_source = "df6925612:tools/componentizer/imports/trial.py recursion output (retired native-import route)"
+                        elif (not has_header and re.fullmatch(r"[0-9]+\.tsv", base)
+                              and len(first) == 3 and all(cell.isdigit() for cell in first)
+                              and any(part.startswith("field-") or part in {"load-before", "load-after"}
+                                      for part in Path(member_name).parts[:-1])):
+                            header = ["btf_id", "offset_bytes", "size_bytes"]
+                            schema_known = True
+                            schema_source = "072b381e:tools/componentizer/imports/cut_authority.cpp: emit_fields per-program field declaration output (retired route)"
                         elif not has_header and first and first[0] == "PPLAN":
                             header = ["marker", "record_kind", "module", "subject"]
                             schema_known = True
