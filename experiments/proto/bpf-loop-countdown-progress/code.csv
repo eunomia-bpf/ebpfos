@@ -1,0 +1,4 @@
+style,dispatch,comparison,left_text_bytes,right_text_bytes,equal_unlinked_text,left_relocations,right_relocations,equal_relocations
+inline,guard,c31_minus_u31,536,536,0,12,12,0
+inline,guard,c32_minus_u32,536,536,0,12,12,0
+inline,guard,c33_minus_u33,536,536,0,12,12,0
