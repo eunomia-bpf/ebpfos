@@ -73,6 +73,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Context conversion remains part of a compiled entry's ABI](lessons/syscall-prototype-context.md) — The verifier rewrote source context accesses to the socket-filter runtime context layout.
 - [Per-CPU object lifetime does not imply current-CPU identity](lessons/percpu-pointer-cpu-identity.md) — A valid per-CPU pointer can keep naming the old CPU after its holder migrates.
 - [Field permission did not establish stored-value safety](lessons/px2-field-authority-value-type.md) — An experimental destination-field table admitted an invalid integer value into a pointer field.
+- [Small loops can exhaust stock verifier proof work](lessons/px2-loop-proof-work.md) — Ten-to-fifteen-instruction fixtures reached the processed-instruction limit despite tiny static code.
 
 ## Components and switching
 
@@ -99,6 +100,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Publishing a binding is not retiring the old version](lessons/px1-rcu-publication-retirement.md) — publishing a new pointer and waiting until no old reader can execute are different events.
 - [RCU protection does not make repeated binding loads one version](lessons/px1-callback-entry-snapshot.md) — RCU protected both versions while repeated loads still selected a mixed callback.
 - [A timer-dependent release helper delayed an in-flight timer test](lessons/px1-timer-release-progress.md) — A switching test’s release mechanism depended on another timer wakeup.
+- [JIT return thunks belong to the emitted dependency closure](lessons/jit-return-thunk-closure.md) — Mitigation-selected return code introduced dependencies absent from the source BPF graph.
+- [Queued callbacks retain code and captured state layout](lessons/px1-queued-callback-state.md) — An RCU grace period completed while queued jobs still held old code and old-layout payloads.
 
 ## Measurement
 

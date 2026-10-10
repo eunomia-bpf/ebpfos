@@ -1,27 +1,29 @@
-# Queued callbacks retain both implementation and state layout
+# Queued callbacks retain code and captured state layout
 
-An ordered native Linux queue held 2,000 jobs across an RCU grace period
-before any callback ran. Rebinding code alone made every old-layout payload
-produce wrong field values, even though both layouts occupied 24 bytes.
-Retaining old registrations preserved every value but executed 2,000 old
-callbacks after the grace period. Migrating payloads and registrations while
-blocked also preserved every value; all references were released on drain.
-Evidence: `results/px1-queued-layout-20261010a/console.log.gz`.
+Publishing a new callback does not convert the state already captured by pending jobs. A queue can hold those jobs beyond a CPU grace period, before any callback has entered an RCU read section, so code retirement and layout migration must account for the pending holders together.
 
-## Cause and trade-off
+## What happened
 
-Pending work had not entered an RCU read section, so the CPU grace period
-could finish while future old-code calls remained queued. A callback binding
-and its captured state cannot be changed independently. Retaining the old
-registration delays retirement until completion; converting its payload
-requires knowing and blocking every affected holder. The prototype supplies
-that registry and writes its migration explicitly; it does not establish
-automatic discovery, BTF-generated migration or individually unload code.
+On 2026-10-10 [69b45e3e](https://github.com/eunomia-bpf/ebpfos/commit/69b45e3e) queued 2,000 native jobs behind a blocker in four-vCPU KVM. Both state layouts occupied 24 bytes. Rebinding code alone produced 2,000 wrong results; retaining old registrations or explicitly migrating blocked payloads and registrations preserved every tested value. All RCU grace periods completed with zero callbacks executed; the retained policy still had 2,000 future old-code calls. See [the report](../../experiments/proto/queued-work-layout/README.md) and `results/px1-queued-layout-20261010a/console.log.gz`.
 
-## Existing rule
+After drain, diagnostic references were released. Both implementations stayed allocated, migration and registry were manual, and neither individual unload, rollback, rearming nor BPF admission was tested. This lane did not repeat the run.
 
-[Design Safety](../design.md) owns effect-ledger holders, whole-call epochs
-and coordinated type-layout migration. This native result extends the
-[callback entry snapshot](px1-callback-entry-snapshot.md) and
-[effect retirement](effect-ledger-retirement.md) evidence to callbacks that
-have not started; it adds no product mechanism or admission rule.
+## Root cause
+
+Queued work had not entered a read-side section, so CPU quiescence did not exhaust future old-code holders. A matching callback signature and object size did not imply layout compatibility.
+
+## Options and trade-offs
+
+Retaining each old registration preserves captured-state semantics but delays retirement until backlog completion. Migrating all blocked payloads and registrations can release old holders earlier, but requires a complete registry, quiescence and coordinated conversion. Rebinding code alone is cheap and incorrect for the tested layouts. Native single-run drain timings do not establish a policy performance ranking. P5 needs these obligations implemented in admitted compiled code, including rearming and rollback.
+
+## Decision and rule location
+
+[Design Safety](../design.md) owns effect-ledger holders, whole-call epochs and coordinated type migration. The prototype supplies bounded native evidence; it adds no native coexistence route.
+
+## Notice it early
+
+Hold a queue before callback entry, complete a grace period, and count outstanding code/state holders before releasing it. Test equal-sized reordered layouts.
+
+## Related lessons
+
+[px1 callback entry snapshot](px1-callback-entry-snapshot.md), [effect ledger retirement](effect-ledger-retirement.md), [stale pointee layouts](stale-pointee-layouts.md), [px1 migration interior pointers](px1-migration-interior-pointers.md).
