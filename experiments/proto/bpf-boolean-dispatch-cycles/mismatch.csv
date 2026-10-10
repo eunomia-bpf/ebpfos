@@ -1,0 +1,9 @@
+cohort,kind,style,comparison,median,q25,q75,minimum,maximum,positive_pairs
+zero,bpf,inline,hot7_minus_hot0_hint_cost,7.32421875,0.703125,12.171875,-115.265625,56.2109375,77
+zero,bpf,shared,hot7_minus_hot0_hint_cost,6.53515625,3.578125,9.0234375,-31.234375,73.4921875,86
+zero,native,inline,hot7_minus_hot0_hint_cost,2.5859375,1.71875,4.21484375,-3.2578125,29.66796875,93
+zero,native,shared,hot7_minus_hot0_hint_cost,2.47265625,1.74609375,3.60546875,-7.03515625,94.34765625,95
+groups,bpf,inline,hot7_minus_hot0_hint_cost,-0.44140625,-5.6328125,2.21875,-293.34765625,248.671875,46
+groups,bpf,shared,hot7_minus_hot0_hint_cost,1.44140625,-1.62890625,5.35546875,-425.67578125,97.23828125,64
+groups,native,inline,hot7_minus_hot0_hint_cost,-1.32421875,-4.48046875,8.6640625,-285.875,330.62109375,44
+groups,native,shared,hot7_minus_hot0_hint_cost,-1.49609375,-2.62109375,-0.69921875,-98.78125,210.28125,22

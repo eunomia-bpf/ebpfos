@@ -1,0 +1,2 @@
+kvm_runs,stock_admissions,correct_batches,bpf_batches,native_batches,records_per_batch,warmups,warmup,negative_cycles,negative_ticks,multiplexed,baseline_multiplexed,guest,timer
+1,6,4848,2424,2424,256,4,replayed,12,0,0,0,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,timer perf_type=hardware config=cpu_cycles task=user_kernel exclude_hv=1 tsc_ticks=separate clocksource=

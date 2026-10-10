@@ -1,0 +1,7 @@
+entry,rc,errno,translated_slots,jit_bytes,entry_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+tree_inline,0,22,636,3778,234,39602,1000000,37,2410,232,0
+guard_inline,0,22,636,3778,234,39602,1000000,37,2410,232,0
+hint_inline,0,22,636,3774,230,31111,1000000,31,2166,240,0
+tree_shared,0,22,480,2741,234,36941,1000000,37,2413,232,0
+guard_shared,0,22,480,2741,234,36941,1000000,37,2413,232,0
+hint_shared,0,22,480,2737,230,28450,1000000,31,2169,240,0
