@@ -1,56 +1,17 @@
-# u-register-feedback-20261004.tar.gz
+# Cumulative registration feedback with frozen loader objects
 
-Recorded 2026-10-10 from `results/u-register-feedback-20261004.tar.gz`. Run date 2026-10-04 (name); lane U; stored allocation 472,080,384 bytes.
+Recorded from `results/u-register-feedback-20261004.tar.gz`. The historical U trial compares prior and cumulative native kfunc priority sets on pinned Linux source `f696333e3`, using the same LTO configuration, frozen Clang/LLVM 18.1.3 cut objects and loader in four-vCPU KVM batches. The [guest observations](u-register-feedback-20261004.tar.gz.guest-batches.csv) retain distinct control #1 and candidate #2 Linux 7.1.8 images, both Clang/LLD 18.1.3 builds. Their generated include is the reported source difference; required operation IDs match.
 
-The existing committed analysis describes the experiment and its inputs:
+The [registration extract](u-register-feedback-20261004.tar.gz.registrations.csv) and [per-function coverage](u-register-feedback-20261004.tar.gz.coverage.csv) retain the actual paired sets and unchanged admitted set. The [first failures](u-register-feedback-20261004.tar.gz.first-failures.csv) and [diagnostic differences](u-register-feedback-20261004.tar.gz.diagnostic-delta.csv) show `proc_root_lookup` and `proc_pid_lookup` moving past `name_to_int` permission to the verifier's `struct qstr` scalar-field argument restriction. Those are later failures, not admissions. The [summary](u-register-feedback-20261004.tar.gz.summary.csv) separates the frozen source cohort's earlier verdicts from the new paired image loads; it is not a one-variable regression comparison against that older cohort.
 
-From [experiments/u-imports/GLOBAL-DATA-PROBE.md](../../../experiments/u-imports/GLOBAL-DATA-PROBE.md):
+The [raw load returns](u-register-feedback-20261004.tar.gz.load-outcomes.csv) agree with both paired admitted sets and preserve intact physical return records. A watchdog message splits `14216`'s failed case token; the [serial fragments](u-register-feedback-20261004.tar.gz.serial-fragments.csv) retain both exact halves and the observed insertion. Removing only that message in a parsing view yields the complete failed return, without supplying missing values; it remains separate from intact physical records. The [serial lesson](../../lessons/interleaved-serial-records.md) applies. Guest workload end markers precede the ioperm/init shutdown panic, which remains visible in the batch extract and supplies no eBPF kernel boot. Successful loads at synthetic entries do not mean the source bodies executed. The separate composed route was not rerun.
 
-> Raw coverage, both first-failure tables, KVM consoles, object staging,
-> archive identity, and provider targets:
-> `results/u-global-data-probe-20261004/`. The earlier 891-object baseline is
-> `results/u-register-feedback-20261004/candidate891/`. Arena compatibility
-> provides isolation, not verification.
+The [object-staging extract](u-register-feedback-20261004.tar.gz.object-staging.csv) retains every selected loader path. An [earlier interrupted copy](u-register-feedback-20261004.tar.gz.interruption.csv) lost a producer-owned object; the subsequent loader stages even objects needing no map normalization before starting guests. The [derived-object lifetime lesson](../../lessons/derived-object-lifetime-during-guest-batches.md) distinguishes the retained failure from its completed recovery.
 
-Recorded command/input/tool observations:
+The [operation-ID extract](u-register-feedback-20261004.tar.gz.operation-ids.csv) names headerless operation/decimal image-local BTF-function-ID pairs using historical [image lookup](https://github.com/eunomia-bpf/ebpfos/blob/3a5f4a470/tools/componentizer/plan/koperation_image_ids.sh). These IDs are descriptive inputs, not field authority, lifetime or current-image acceptance. The [schema lesson](../../lessons/headerless-result-tables.md) applies.
 
-- `u-register-feedback-20261004/control891/guest-6/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 22:24:01 UTC 2026
-- `u-register-feedback-20261004/control891/guest-5/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 22:24:01 UTC 2026
-- `u-register-feedback-20261004/control891/guest-3/guest.log`: Booting from ROM...
-Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 22:24:01 UTC 2026
+Current assessment: cumulative registration changed a diagnostic frontier without improving admission or composition. The [historical producer report](https://github.com/eunomia-bpf/ebpfos/blob/d3a324743/experiments/u-imports/REGISTRATION-FEEDBACK.md) remains the paired-run analysis; the later [global-data feature probe](../../../experiments/u-imports/GLOBAL-DATA-PROBE.md) is a separate experiment using this candidate as its baseline. Native imports, syscall-hook registration and coexistence are retired by today's design, so these historical loads establish no current WK gain.
 
-Observed results (source statements, including failed attempts):
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 
-- `u-register-feedback-20261004/control891/guest-6/guest.log`: libbpf: object '12976__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step...
-- `u-register-feedback-20261004/control891/guest-6/guest.log`: Program unexpectedly failed with message: .
-- `u-register-feedback-20261004/candidate-kop-ids.tsv`: rows=16
-- `u-register-feedback-20261004/control891/decision-table.tsv`: rows=683
-- `u-register-feedback-20261004/control891/decision-table.tsv`: counts.terminal_kind.libbpf_open=200
-- `u-register-feedback-20261004.tar.gz:artifact-counts`: regular_files=2825
-- `u-register-feedback-20261004.tar.gz:artifact-counts`: member_bytes=1260242775
-- `u-register-feedback-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=2673
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 2,825 regular files and read 127 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- u-register-feedback-20261004/candidate-kop-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-register-feedback-20261004/control-kop-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [u-register-feedback-20261004.tar.gz.001.csv](u-register-feedback-20261004.tar.gz.001.csv), [u-register-feedback-20261004.tar.gz.002.csv](u-register-feedback-20261004.tar.gz.002.csv), [u-register-feedback-20261004.tar.gz.003.csv](u-register-feedback-20261004.tar.gz.003.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

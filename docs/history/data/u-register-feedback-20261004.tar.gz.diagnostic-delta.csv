@@ -1,0 +1,3 @@
+id,function,control_cluster,candidate_cluster,control_message,candidate_message
+14466,proc_root_lookup,native_kfunc_permission,unsupported_call_abi,calling kernel function name_to_int is not allowed,"arg#0 pointer type STRUCT qstr must point to scalar, or struct with scalar"
+14545,proc_pid_lookup,native_kfunc_permission,unsupported_call_abi,calling kernel function name_to_int is not allowed,"arg#0 pointer type STRUCT qstr must point to scalar, or struct with scalar"

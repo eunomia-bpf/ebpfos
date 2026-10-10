@@ -1,0 +1,2 @@
+source,prefix_line,suffix_line,observed_prefix,inserted_fragment,observed_suffix,joined_record,scope
+u-register-feedback-20261004/candidate891/guest-8/guest.log,728,729,F_CASE_RC 14216__unit,clocksource: Watchdog remote CPU 2 read timed out,__closure 1,F_CASE_RC 14216__unit__closure 1,exact observed message removed in parsing view only; raw load-outcomes table retains intact physical records

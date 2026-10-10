@@ -1,0 +1,8 @@
+source,stage,exception,missing_object,diagnostic
+u-register-feedback-20261004/interrupted-source-cleanup.log,shutil.copyfile source open,FileNotFoundError,results/m2-q-cr3-pinned-20261004/cut/btf-merged/objects/13595.o,"Traceback (most recent call last):
+  File ""<stdin>"", line 11, in <module>
+  File ""/usr/lib/python3.12/shutil.py"", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/results/m2-q-cr3-pinned-20261004/cut/btf-merged/objects/13595.o'
+"
