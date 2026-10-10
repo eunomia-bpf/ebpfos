@@ -1,0 +1,25 @@
+source,source_commit,path,scope
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/lessons-completion-and-inputs-review-20261010.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/lessons-scalar-and-ownership-review-20261010.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/lk-caller-context-cpp-20261005.tar.gz.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/lk-compiled-cut-20261005.tar.gz.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/lk-cpp-admission-units-20261005.tar.gz.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/p-fault-loads-20261009.tar.gz.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/p-sparse-frame-20261010.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/proto-bpf-private-continuation-byte-progress-20261010.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/proto-bpf-private-continuation-carried-cursor-20261010.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/proto-bpf-private-continuation-packed-progress-20261010.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/proto-bpf-private-continuation-scalar-end-20261010.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/px1-tee-operations-rebind-20261010a.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/px1-tee-pipe-buffer-lifetime-20261010a.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/px3-bit-update-shared-word-20261010-01.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/px3-cache-hint-fault-contract-20261010-01.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/px3-xadd-memory-ticket-races-20261010-02.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/sc-binding-values-20261010.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/sc-binding-values-20261010.tar.gz.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/sc-bitfield-code-transport-20261009-archive-audit.json.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/sc-bitfield-code-transport-20261009-commit.json.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/sc-bitfield-code-transport-20261009.tar.gz.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/v-core-integer-abi-20261010.tar.gz.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/v-cursor-member-regression-20261009.tar.gz.md,selected source prose; not execution
+selected-analysis-scope.json.gz,9606dcfe6a813db2c9561a838f885ea1126b9157,docs/history/data/wk-20261010T162136Z.md,selected source prose; not execution

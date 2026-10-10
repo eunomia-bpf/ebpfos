@@ -1,0 +1,2 @@
+source,publication_source,publication_files,indexed_lines,missing
+publication-scope.json.gz,f4c19f9e5fdd8abb7a2d7fbe6162f93c6179fb3e,1251,1243,"[""cache-flush-is-not-a-nonfaulting-prefetch.md"", ""cleared-pte-bits-do-not-reset-cached-translation.md"", ""pte-value-print-format-type.md"", ""px1-tee-operations-rebind.md"", ""px1-tee-pipe-buffer-lifetime.md"", ""px2-byte-progress-does-not-restore-admission.md"", ""px2-caller-index-preserves-cursor-return-admission.md"", ""px2-packed-progress-loses-small-step-admission.md""]"
