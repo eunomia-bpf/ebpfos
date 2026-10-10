@@ -41,3 +41,9 @@ compiler defect. Memory operands, overlapping registers, other processors
 and compiled replacements remain unmeasured. Timing medians include clocks,
 dispatch, flag preparation/capture and stores; the retained 19,090 ns maximum
 has no established cause and is not an instruction-cycle measurement.
+
+## BEXTR start and length control
+
+The [native BEXTR record](../history/data/px3-bextr-start-length-domain-20261010-01.md) executes BEXTR beside SHRX/BZHI. BEXTR reads start and length from separate control bytes, returns zero for an out-of-width start, and clips valid extraction to the remaining operand. SHRX masks its start count to operand width, so the unconditional fold wraps starts that BEXTR rejects. The final BZHI sets carry for an out-of-width length, while BEXTR clears carry; equal results can therefore conceal a defined-flag mismatch.
+
+The linked case CSV keeps native task and hard-IRQ controls, full input/output registers, exact flag masks and both sequences' separate expected states. Undefined BEXTR SF/PF/AF are excluded. This extends the count-domain trap; it establishes no BPF lowering or admission. A replacement needs faithful byte-selected control semantics and defined flags, or actual source preconditions for a narrower operation.
