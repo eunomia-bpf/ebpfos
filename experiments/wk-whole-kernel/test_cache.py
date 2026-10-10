@@ -95,6 +95,22 @@ class Caching(unittest.TestCase):
         self.cache.command(recipe,[],self.root/'log.gz',{},invoke,validate=lambda:False)
         self.assertIsNone(self.cache.read(key(recipe)))
 
+    def test_missing_scratch_outputs_recompute_without_losing_raw_verdicts(self):
+        blob=self.cache.blob(b'generated IR')
+        for field in ('outputs','units'):
+            self.cache.put(key(field),{field:{'unit':blob}})
+        self.cache.put(key('raw'),{'kind':'verdict'},{'verifier':b'actual raw proof'})
+        self.cache.path('blobs',blob,'.gz').unlink()
+        self.assertIsNone(self.cache.read(key('outputs')))
+        self.assertIsNone(self.cache.read(key('units')))
+        self.assertEqual(self.cache.read(key('raw'))[1]['verifier'],b'actual raw proof')
+        self.cache.close()
+        shutil.rmtree(self.root/'cache/blobs')
+        (self.root/'cache/blobs').symlink_to(self.root/'absent-host-scratch',target_is_directory=True)
+        rebuilt=Cache(self.root/'cache',self.root/'new-run')
+        self.addCleanup(rebuilt.close)
+        self.assertEqual(rebuilt.read_blob(rebuilt.blob(b'new generated IR')),b'new generated IR')
+
     def test_collection_uses_completion_time_not_diagnostic_name_order(self):
         self.cache.close(True)
         for name in ['zzz-old-diagnostic','aaa-baseline','bbb-replay']:

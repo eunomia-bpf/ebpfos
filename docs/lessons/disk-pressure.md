@@ -8,6 +8,22 @@ The [coordination runbook](../history/before-end-state/coordination.md) records 
 
 ## Root cause
 
+On 2026-10-10, WK's first P9 population reached 65,993 compressed generated
+blobs (13,904,110,757 bytes) midway through 21,322 compile attempts. The shared
+125 GB volume had only 5.9 GB free; recompressing a 32-blob sample at gzip level
+6 saved just 6.8%. The host filesystem had 573 GB free. WK therefore paused its
+sole cache writer, moved only generated compressed blobs to host scratch,
+checked source/destination compressed SHA256 equality, and resumed the same
+batch through a directory symlink. The final transfer count and timing are in
+`results/wk-20261010T001808Z/cache-backing-move.json.gz`. No canonical asset was
+copied. A regression control covers missing scratch outputs becoming compile
+or extraction misses while retained raw verdict evidence remains readable.
+
+This learned trade-off concerns rebuildable experiment outputs: host scratch
+relieves workspace pressure but may disappear with the container. Authoritative
+compressed measurement evidence remains on the workspace volume; missing cache
+blobs trigger recomputation rather than admission or a cached rejection.
+
 Inference: redundant canonical artifacts, expanded raw output and large numbers of compressed tiny files all contributed; no per-lane disk attribution is inferred without an inventory.
 
 ## Options and trade-offs

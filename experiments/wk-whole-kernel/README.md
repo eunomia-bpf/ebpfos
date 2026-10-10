@@ -33,6 +33,13 @@ The file-assembly pass streams P's archived original ELF into memory; the
 canonical IR/BTF/images are never copied. Its compact catalog and report are
 compressed with the run. The changed persistent ELF is not consumed.
 
+P9 stores compressed generated blobs in `results/wk-cache/blobs`; this directory
+may link to `/var/tmp/ebpfos-wk-cache/blobs` on the larger host filesystem.
+Measurement tables and raw compiler/KVM records remain under `results/` on
+the workspace volume. Host scratch is rebuildable: if its backing disappears,
+compile/extraction records with missing outputs become cache misses. Complete
+raw stock verdict records retain their exact loaded-object keys and evidence.
+
 ## Open problems and evidence
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.

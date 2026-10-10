@@ -40,6 +40,12 @@ class Cache:
         self.started = time.monotonic()
         self.lease = (self.root/'lease').open('a')
         fcntl.flock(self.lease, fcntl.LOCK_SH)
+        # Generated blobs may use host scratch to spare the shared volume.
+        # A container replacement can remove that backing; records remain
+        # useful only when their referenced outputs are still available.
+        blobs = self.root/'blobs'
+        if blobs.is_symlink() and not blobs.exists():
+            blobs.unlink()
 
     def file(self, path):
         path = Path(path)
@@ -81,6 +87,9 @@ class Cache:
         with ZipFile(path) as archive:
             result = json.loads(archive.read('record.json'))
             payload = {name: archive.read(name) for name in archive.namelist() if name != 'record.json'}
+        references = [*result.get('outputs', {}).values(), *result.get('units', {}).values()]
+        if any(not self.path('blobs', value, '.gz').exists() for value in references):
+            return None
         with self.lock: self.used.add(identity)
         return result, payload
 
