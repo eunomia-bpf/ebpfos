@@ -52,6 +52,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A descriptor store needed its complete destination span](lessons/descriptor-store-complete-destination-span.md) — Exact ten-byte writes permit data-only attribution while short, crossing and callback-overlaid destinations stay unresolved.
 - [A control used an unavailable ElementType constructor](lessons/llvm-elementtype-attribute-construction.md) — The LLVM 18 typed-attribute API repaired a failed host control without removing its assembly operand contract.
 - [One auto declaration tried to deduce two LLVM pointer types](lessons/mixed-auto-declarator-types.md) — Separate declarations repaired a host control whose IntegerType and PointerType results could not share auto deduction.
+- [STI's following instruction is part of its interrupt effect](lessons/sti-delay-versus-enabled-if.md) — Native pending-timer windows distinguish enabled IF from the instruction boundary that permits entry.
 - [Mixed plugins can select an older inline helper](lessons/mixed-plugin-inline-helper-interposition.md) — Weak helper interposition hid a scoped header change; an ABI-only terminal kept held memory analyses unchanged.
 - [A debug typedef's width comes from its underlying type](lessons/debug-typedef-width-follows-base.md) — Resolve permitted aliases before checking an exact integer field; retain const, annotation and representation exclusions.
 - [A struct's DWARF children omitted its referenced container types](lessons/dwarf-child-tree-omitted-referenced-types.md) — The slab reader needed cross-root type references; its byte decoder shared that reader and supplied no independent parser control.
@@ -675,6 +676,9 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [Advancing command pointers saved text and verification work but kept spills](lessons/px2-paired-command-pointer-keeps-spills.md) — Explicit progress reduced processed work and BPF text while frames, spills and larger native text remained.
+- [An unmasked wide ordinal became an advancing pointer with a different bias](lessons/px2-unmasked-ordinal-becomes-biased-pointer.md) — Indexed source became biased pointer progress with distinct initialization, text and stock-verifier work.
+- [Narrowing an unmasked ordinal retained command-address construction](lessons/px2-narrow-unmasked-ordinal-keeps-address-construction.md) — Narrow scalar progress increased BPF text and processed work while reducing native text and state counts.
 - [The init oracle ran a script instead of the declared init program](lessons/init-oracle-ran-a-different-command.md) — Direct script execution repaired the host fixture; PID-1 boot and console dependencies remain separate.
 - [UART output did not establish the workload's exit result](lessons/uart-output-versus-process-exit.md) — Task-state decode controls were host diagnostics; signal termination could still look like status zero (source inference).
 - [A derived command ordinal became advancing pointer progress](lessons/px2-derived-ordinal-restores-pointer-progress.md) — Different source arithmetic converged to the same generated address progress and measured stock work.
@@ -917,6 +921,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [A generic affinity request can be overwritten at kernel thread startup](lessons/kthread-startup-overwrites-generic-affinity.md) — Pre-wake kthread binding repaired observed cross-trial migration that within-trial CPU checks missed.
 - [A serializer fixture expected metadata the extractor did not copy](lessons/unit-context-control-expected-uncopied-metadata.md) — Testing retained source attachments isolated the serializer from an unsupported upstream metadata expectation.
 - [The synthetic request used a stale subprogram size](lessons/generated-call-stride-lagged-body-size.md) — Subprogram stride repaired; fixed synthetic KVM runs supply placement evidence, not Linux workload execution.
 - [Unused context metadata names invalidated unit hashes](lessons/context-metadata-kind-cache-invalidation.md) — Identical printed to_ratio IR had different bitcode kind tables; the active compiler checkpoint recorded zero original input-hash matches.
