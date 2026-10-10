@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+sc-hub-binding-effects-20261009.commit.json,0,json,commit,a4eb5ecb5538558854ddd7310fc3fa879631d083
+sc-hub-binding-effects-20261009.commit.json,0,json,changed_paths.length,6
+sc-hub-binding-effects-20261009.commit.json,0,json,changed_paths[0],experiments/sc-static-calls/PRIORITY.md
+sc-hub-binding-effects-20261009.commit.json,0,json,changed_paths[1],experiments/sc-static-calls/STATUS.md
+sc-hub-binding-effects-20261009.commit.json,0,json,changed_paths[2],tools/componentizer/indirect_calls/README.md
+sc-hub-binding-effects-20261009.commit.json,0,json,changed_paths[3],tools/componentizer/static_calls/indirect_calls.h
+sc-hub-binding-effects-20261009.commit.json,0,json,changed_paths[4],tools/componentizer/static_calls/pass.cpp
+sc-hub-binding-effects-20261009.commit.json,0,json,changed_paths[5],tools/componentizer/static_calls/test_object_types.cpp
+sc-hub-binding-effects-20261009.commit.json,0,json,verified,true
+sc-hub-binding-effects-20261009.commit.json,0,json,push,origin/main contains commit
+sc-hub-binding-effects-20261009.commit.json,0,json,archive,results/sc-hub-binding-effects-20261009.tar.gz
+sc-hub-binding-effects-20261009.commit.json,0,json,archive_sha256,b25e7b1f865f5a81c43e0361756473e2430f6bea360fa7a346959f605231dd9d
+sc-hub-binding-effects-20261009.commit.json,0,json,archive_source_matches_commit,true

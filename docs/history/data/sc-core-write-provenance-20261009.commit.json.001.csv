@@ -1,0 +1,15 @@
+member,line_in_preview,record,key,value
+sc-core-write-provenance-20261009.commit.json,0,json,commit,5865b17e413a98cdd2625cb9d5479e7f76022c86
+sc-core-write-provenance-20261009.commit.json,0,json,pushed,true
+sc-core-write-provenance-20261009.commit.json,0,json,only_owned_paths.length,6
+sc-core-write-provenance-20261009.commit.json,0,json,only_owned_paths[0],tools/componentizer/static_calls/pass.cpp
+sc-core-write-provenance-20261009.commit.json,0,json,only_owned_paths[1],tools/componentizer/static_calls/indirect_calls.h
+sc-core-write-provenance-20261009.commit.json,0,json,only_owned_paths[2],tools/componentizer/static_calls/test_object_types.cpp
+sc-core-write-provenance-20261009.commit.json,0,json,only_owned_paths[3],tools/componentizer/indirect_calls/README.md
+sc-core-write-provenance-20261009.commit.json,0,json,only_owned_paths[4],experiments/sc-static-calls/STATUS.md
+sc-core-write-provenance-20261009.commit.json,0,json,only_owned_paths[5],experiments/sc-static-calls/PRIORITY.md
+sc-core-write-provenance-20261009.commit.json,0,json,archive,/workspaces/repository/results/sc-core-write-provenance-20261009.tar.gz
+sc-core-write-provenance-20261009.commit.json,0,json,archive_sha256,f5f9b2d038fa270685057c6293c1708b6244dddf5edeecb798cba91444b78c9e
+sc-core-write-provenance-20261009.commit.json,0,json,all_30_comparison_checks_pass,true
+sc-core-write-provenance-20261009.commit.json,0,json,source_matches_committed_compiler,true
+sc-core-write-provenance-20261009.commit.json,0,json,expanded_raw_removed,true

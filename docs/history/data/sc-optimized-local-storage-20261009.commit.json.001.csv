@@ -1,0 +1,12 @@
+member,line_in_preview,record,key,value
+sc-optimized-local-storage-20261009.commit.json,0,json,commit,4e3a2f29daaed4e48c6a5ed9b982877eb63b5218
+sc-optimized-local-storage-20261009.commit.json,0,json,pushed,true
+sc-optimized-local-storage-20261009.commit.json,0,json,paths.length,5
+sc-optimized-local-storage-20261009.commit.json,0,json,paths[0],experiments/sc-static-calls/PRIORITY.md
+sc-optimized-local-storage-20261009.commit.json,0,json,paths[1],experiments/sc-static-calls/STATUS.md
+sc-optimized-local-storage-20261009.commit.json,0,json,paths[2],tools/componentizer/indirect_calls/README.md
+sc-optimized-local-storage-20261009.commit.json,0,json,paths[3],tools/componentizer/static_calls/pass.cpp
+sc-optimized-local-storage-20261009.commit.json,0,json,paths[4],tools/componentizer/static_calls/test_object_types.cpp
+sc-optimized-local-storage-20261009.commit.json,0,json,archive_sha256,84987a5c6b900fdb2471cbce93e1ff98fb0fe941d241486be71682bed0a14a85
+sc-optimized-local-storage-20261009.commit.json,0,json,committed_source_matches_measured_source,true
+sc-optimized-local-storage-20261009.commit.json,0,json,archive_hashes_and_crc_verified,true

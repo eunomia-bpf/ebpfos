@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+sc-merge-flow-effects-20261009-commit.json,0,json,commit,7e39e82ded7fe3e24366de90ee7b571af82fee55
+sc-merge-flow-effects-20261009-commit.json,0,json,owned_files.tools/componentizer/static_calls/indirect_calls.h,09030f4a274dc0bebfa9c1b6e1f347ce013041e63eb08e5b3b392e0284645175
+sc-merge-flow-effects-20261009-commit.json,0,json,owned_files.tools/componentizer/static_calls/test_object_types.cpp,4e9c2f3f3c097c5bd9a501f7d9bece4404b8264d3b2fa4c48cd58f68618b6f37
+sc-merge-flow-effects-20261009-commit.json,0,json,owned_files.tools/componentizer/indirect_calls/README.md,904baaf741361d53dafb2416eaef547eb6c84d451538e487fa082758d3e6f6b4
+sc-merge-flow-effects-20261009-commit.json,0,json,owned_files.experiments/sc-static-calls/STATUS.md,92b25652f6c6f8f085c8999a8e24363cf0e066cece010bcdd24b48d8eca3f2ec
+sc-merge-flow-effects-20261009-commit.json,0,json,owned_files.experiments/sc-static-calls/PRIORITY.md,c52b89f9dd3a9887657e4de0f70910bfaf7044d82a71ddd218a4fdddb3160349
+sc-merge-flow-effects-20261009-commit.json,0,json,pushed,true
+sc-merge-flow-effects-20261009-commit.json,0,json,origin_main,7e39e82ded7fe3e24366de90ee7b571af82fee55
+sc-merge-flow-effects-20261009-commit.json,0,json,archive_sha256,588ef3ce6c66852b36923320af3d866edd700d2d3bb4e7f899821f2e9320b576

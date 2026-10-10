@@ -1,0 +1,11 @@
+member,line_in_preview,record,key,value
+sc-core-write-provenance-20261009.tar.audit.json,0,json,archive,/workspaces/repository/results/sc-core-write-provenance-20261009.tar.gz
+sc-core-write-provenance-20261009.tar.audit.json,0,json,bytes,35805699
+sc-core-write-provenance-20261009.tar.audit.json,0,json,sha256,f5f9b2d038fa270685057c6293c1708b6244dddf5edeecb798cba91444b78c9e
+sc-core-write-provenance-20261009.tar.audit.json,0,json,files,673
+sc-core-write-provenance-20261009.tar.audit.json,0,json,member_bytes,620366665
+sc-core-write-provenance-20261009.tar.audit.json,0,json,elapsed_seconds,8.582078794948757
+sc-core-write-provenance-20261009.tar.audit.json,0,json,all_member_hashes_match,true
+sc-core-write-provenance-20261009.tar.audit.json,0,json,gzip_crc_pass,true
+sc-core-write-provenance-20261009.tar.audit.json,0,json,canonical_files_copied,false
+sc-core-write-provenance-20261009.tar.audit.json,0,json,all_comparison_checks_pass,true

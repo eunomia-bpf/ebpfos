@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+sc-hub-key-uses-20261009.tar.audit.json,0,json,archive,results/sc-hub-key-uses-20261009.tar.gz
+sc-hub-key-uses-20261009.tar.audit.json,0,json,bytes,11253219
+sc-hub-key-uses-20261009.tar.audit.json,0,json,sha256,b93a1189517c143f6e49e48fa6321dbe43dfbacff5d74aaf799c89a39724c328
+sc-hub-key-uses-20261009.tar.audit.json,0,json,audited_files,910
+sc-hub-key-uses-20261009.tar.audit.json,0,json,expanded_bytes,45303374
+sc-hub-key-uses-20261009.tar.audit.json,0,json,gzip_crc,pass

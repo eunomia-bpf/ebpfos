@@ -1,0 +1,11 @@
+member,line_in_preview,record,key,value
+sc-guarded-pointer-effects-20261009-commit.json,0,json,commit,8e4ed0c098d45cd7a83e3db685c775a1057a0252
+sc-guarded-pointer-effects-20261009-commit.json,0,json,origin_main,8e4ed0c098d45cd7a83e3db685c775a1057a0252
+sc-guarded-pointer-effects-20261009-commit.json,0,json,committed_owned_hashes.tools/componentizer/static_calls/indirect_calls.h,cdda8ce905856c16df718ec3a362cff44d59716a89104e73c5c8f16405757f70
+sc-guarded-pointer-effects-20261009-commit.json,0,json,committed_owned_hashes.tools/componentizer/static_calls/test_object_types.cpp,b939dff06ff659803443fdc3be1c44d4e2cfb04e7d1ca333501b4e18606bddd5
+sc-guarded-pointer-effects-20261009-commit.json,0,json,committed_owned_hashes.tools/componentizer/indirect_calls/README.md,9b0b76eceb7900da8ec8c4d04313f3d0dc35667e9f6e889fcb5f3654202c8451
+sc-guarded-pointer-effects-20261009-commit.json,0,json,committed_owned_hashes.experiments/sc-static-calls/STATUS.md,bb5c30fcb21cac8e0df9732d7f2781903e45186cf781c21d1b2a249981fbac7a
+sc-guarded-pointer-effects-20261009-commit.json,0,json,committed_owned_hashes.experiments/sc-static-calls/PRIORITY.md,0ab6cc006702e85206864e9c1729e6f6b800d45feb8756d3455db8a9615da94b
+sc-guarded-pointer-effects-20261009-commit.json,0,json,archive,/workspaces/repository/results/sc-guarded-pointer-effects-20261009.tar.gz
+sc-guarded-pointer-effects-20261009-commit.json,0,json,archive_sha256,bc3dc64c3aafe455cea21cdc76a7614757638113f04a94dec008629863c3f4b1
+sc-guarded-pointer-effects-20261009-commit.json,0,json,pushed,true

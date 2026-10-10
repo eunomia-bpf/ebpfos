@@ -1,0 +1,9 @@
+member,line_in_preview,record,key,value
+sc-optimized-local-storage-20261009.tar.audit.json,0,json,archive,/workspaces/repository/results/sc-optimized-local-storage-20261009.tar.gz
+sc-optimized-local-storage-20261009.tar.audit.json,0,json,sha256,84987a5c6b900fdb2471cbce93e1ff98fb0fe941d241486be71682bed0a14a85
+sc-optimized-local-storage-20261009.tar.audit.json,0,json,bytes,20035871
+sc-optimized-local-storage-20261009.tar.audit.json,0,json,checked_members,630
+sc-optimized-local-storage-20261009.tar.audit.json,0,json,raw_bytes,318467805
+sc-optimized-local-storage-20261009.tar.audit.json,0,json,member_hashes_match,true
+sc-optimized-local-storage-20261009.tar.audit.json,0,json,gzip_crc_pass,true
+sc-optimized-local-storage-20261009.tar.audit.json,0,json,canonical_copied,false

@@ -1,0 +1,11 @@
+member,line_in_preview,record,key,value
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,archive,results/sc-optimized-local-storage-site-counts-20261009.tar.gz
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,sha256,02c54a699bf31fb3f84bd3c50970216b921b603a5d3bcb7c154ff0486f732bdd
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,bytes,64390
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,members_verified,5
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,gzip_crc_pass,true
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,member_hashes.site-delta.json,5b3ca1d8666ec6c5ce14fa29ad826157980100cceac4dc46e09e7857e4a9d4f4
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,member_hashes.checks.json,1f029c02c1302b050a74380125db6ec7e4381ef86de2b2b0cad3aada4ea26386
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,member_hashes.report.diff,2806498c93d667e34899fa256ff57d0ecbbeee501d8e397b9c8829ea55699bf2
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,member_hashes.summary.json,6038c102bd2009acd4d8da331a8b72225b9cbf85e0d29c20090e0ac841f3771c
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,member_hashes.count.py,26e2f0fe2643bf1be4e6d2781ff213f062f13d044561d74b91354f7f435a07b9

@@ -1,0 +1,9 @@
+member,line_in_preview,record,key,value
+sc-indexed-field-effects-20261009-archive-audit.json,0,json,archive,/workspaces/repository/results/sc-indexed-field-effects-20261009.tar.gz
+sc-indexed-field-effects-20261009-archive-audit.json,0,json,bytes,47410764
+sc-indexed-field-effects-20261009-archive-audit.json,0,json,sha256,8fa0cfab787a855c370940bc8006b069141d58199d347645796d3d11ac028671
+sc-indexed-field-effects-20261009-archive-audit.json,0,json,regular_members,1022
+sc-indexed-field-effects-20261009-archive-audit.json,0,json,member_bytes,786748070
+sc-indexed-field-effects-20261009-archive-audit.json,0,json,gzip_bytes,788664320
+sc-indexed-field-effects-20261009-archive-audit.json,0,json,all_members_hashed,true
+sc-indexed-field-effects-20261009-archive-audit.json,0,json,full_gzip_CRC_checked,true

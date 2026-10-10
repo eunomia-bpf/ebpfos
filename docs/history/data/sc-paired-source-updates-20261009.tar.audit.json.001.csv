@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+sc-paired-source-updates-20261009.tar.audit.json,0,json,archive,/workspaces/repository/results/sc-paired-source-updates-20261009.tar.gz
+sc-paired-source-updates-20261009.tar.audit.json,0,json,bytes,168450387
+sc-paired-source-updates-20261009.tar.audit.json,0,json,sha256,604cb78803c5dd7f4dcc28ac7245880aa4e11c3e7dc8212541f563bd35d00f42
+sc-paired-source-updates-20261009.tar.audit.json,0,json,regular_files,3712
+sc-paired-source-updates-20261009.tar.audit.json,0,json,expanded_bytes,3114512994
+sc-paired-source-updates-20261009.tar.audit.json,0,json,member_hashes_verified,true
+sc-paired-source-updates-20261009.tar.audit.json,0,json,gzip_CRC_verified,true
