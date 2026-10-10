@@ -117,6 +117,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
+- [Read calls advanced the call sequence without changing file state](lessons/call-sequence-state-frontier.md) — Total call order and mutation progress are different quantities.
+- [Reader failure after writer commit could invite a duplicate append](lessons/committed-writer-reader-recovery.md) — When one provider has committed an append, returning an ordinary retryable failure or replaying that writer can duplicate completed work.
+- [Separate route updates exposed a mixed provider graph](lessons/graph-publication-atomicity.md) — Local compatibility of two replacements does not preserve a coupled Linux object if a caller can observe one new role and one old role during publication.
 - [Matching roles did not identify the publisher owning live FDs](lessons/role-identity-not-publisher-ownership.md) — A role number or equal program bytes identifies what can be called, not who holds the live resources.
 - [Enabling interrupts exposed inherited timer state](lessons/inherited-interrupt-handoff.md) — A new root can publish successfully while its interrupt handlers and inherited hardware state are not ready.
 - [Cold CPU entry was invoked on CPUs already online](lessons/cold-entry-on-online-cpu.md) — A cold boot routine’s calling arguments and lifecycle assumptions cannot be replaced with zero defaults or replayed onto an already initialized CPU.
