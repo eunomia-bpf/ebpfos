@@ -1,12 +1,22 @@
 # Repeated bounded-loop calls and verifier work
 
-**Question:** How much stock verifier work do repeated call sites add when the same bounded loop is static, compared with an independently verified global callee?
+Ten programs: static/global pairs with 1/2/8/32/128 call sites. LLVM
+18.1.3/O2/BPF v3, ordinary program BTF; canonical stock Linux 7.1.8 #10
+(`2d3e88d9f`), one-vCPU KVM/4 GiB. Noinline callee masks count to six bits,
+repeats unsigned `x = x * 1664525 + 1013904223`; unrolling disabled.
+Caller sums results for `seed + i`; Clang fully unrolls its fixed loop.
+Volatile inputs retain calls. Raw `sys_enter` entries filter `getpid`.
+Level-one logs: 8 MiB buffer; every log complete, under 200 bytes.
 
-**Setup:** Ten small source programs: static/global pairs with 1, 2, 8, 32 and 128 call sites. LLVM 18.1.3, O2, BPF v3, ordinary program BTF; canonical stock Linux 7.1.8 #10 (`2d3e88d9f`) in one-vCPU KVM, 4 GiB. A noinline callee masks its count to six bits, then repeats unsigned `x = x * 1664525 + 1013904223`, with loop unrolling disabled. The caller sums results for seeds `seed + i`; its fixed loop is fully unrolled by Clang. Volatile input loads keep the source calls present. Each entry attaches to raw `sys_enter`, filtered to `getpid`. Level-one verification uses an 8 MiB buffer; every retained log is complete and under 200 bytes.
+Disassembly confirms call counts, one identical nine-slot callee in all ten
+objects, and identical caller bytes/pair before ELF relocations. Static/global
+BTF linkage/call relocation metadata differ. Source compilation, no bytecode
+rewriting/verifier change.
 
-Disassembly confirms the requested number of calls, a **single identical nine-slot callee body in all ten objects**, and identical caller instruction bytes within each pair before ELF relocations. Static/global BTF linkage and call relocation metadata differ. This uses source compilation, with no bytecode rewriting or verifier change.
-
-**Result:** All ten objects loaded, with named independent `recurrence` success for every global version. Each matched 2,048 native C++ oracle cases executed in KVM: **20,480 matches**. Inputs cover counts 0–63 and large raw counts with the same low-bit range, crossed with sixteen seeds including unsigned wraparound. Count and seed fields also remained unchanged.
+**Result:** ten objects load; each global independently verifies named
+`recurrence`. Each matches 2,048 native C++ cases executed in KVM: **20,480
+matches**. Counts 0–63/large raw values with those low bits, crossed with
+sixteen seeds including unsigned wraparound; count/seed unchanged.
 
 | Call sites | Emitted / translated slots, either linkage | Processed instructions, static / global | Total / peak states, static | Total / peak states, global | JIT bytes, either linkage |
 |---:|---:|---:|---:|---:|---:|
@@ -16,14 +26,27 @@ Disassembly confirms the requested number of calls, a **single identical nine-sl
 | 32 | 205 | 10,708 / 517 | 214 / 214 | 22 / 22 | 846 |
 | 128 | 781 | 42,804 / 1,093 | 854 / 854 | 70 / 70 | 3,054 |
 
-Maximum states per instruction were 3 for every global, 3 for the two smallest statics, and 4 for the remaining statics. Across measured counts 2, 8, 32 and 128, each additional call site adds exactly 334 processed instructions for static linkage, versus six for global linkage. At 128 sites the static proof uses about 39 times the instruction work. Neither reaches the stock 1,000,000 processed-instruction limit. These are verifier work counts, not execution cycles or wall-clock load timings; no universal growth law or limit-crossing extrapolation is claimed.
+Maximum states/instruction: 3 all globals/two smallest statics; 4 remaining
+statics. Across 2/8/32/128 sites, each additional call adds exactly 334
+processed instructions static, six global. At 128, static uses about 39 times
+the instruction work. Neither reaches stock 1,000,000-instruction limit.
+Verifier work, not execution cycles/load time; no universal growth law or
+limit-crossing extrapolation.
 
-**What it teaches:** Sharing emitted callee code does not by itself share caller-context proof work. An independently bounded global makes repeated verification much cheaper in this fixture, while both versions still execute all calls and have equal emitted/JIT sizes. This complements the [caller-bound prototype](../global-loop-bounds/README.md): independent verification helps only when the callee itself has enough information to prove its operations. The count mask defines this toy operation; imposing it on arbitrary Linux loops would change semantics. No Linux function admission or product compiler fix is claimed. [Lesson](../../../docs/lessons/px2-repeated-loop-proof-work.md).
+**Finding/open:** sharing callee bytes does not share caller-context proof.
+Independently bounded global verification costs less here; both linkages
+execute every call with equal emitted/JIT sizes. Independent verification
+needs enough callee information ([caller-bound control](../global-loop-bounds/README.md)).
+Toy count mask defines different semantics from arbitrary Linux loops;
+zero Linux admissions/product fixes.
+[Lesson](../../../docs/lessons/px2-repeated-loop-proof-work.md).
+Next: do paths to one common static call share more proof work than distinct
+sites with equal input ranges?
 
-**Raw:** [results/proto-repeated-loop-calls-20261010/](../../../results/proto-repeated-loop-calls-20261010/) (~2.9 MiB, compressed): exact executed sources/runner, optimized IR, objects, symbols/disassembly, caller byte comparisons, loader builds, KVM serial/archive, complete verifier logs, all native comparisons and summary. The canonical image/library were read in place; no canonical IR/BTF/image copy or whole-image batch.
-
-```sh
-python3 experiments/proto/repeated-loop-calls/run.py --out results/proto-repeated-loop-calls-rerun
-```
-
-Next: if a loop and its caller are static, do several execution paths that reach one common call site share more verifier work than distinct call sites with the same input ranges?
+[Compressed raw](../../../results/proto-repeated-loop-calls-20261010/) (~2.9 MiB):
+exact executed sources/runner, optimized IR, objects/symbols/disassembly, caller
+byte comparisons, loader builds, KVM serial/archive, complete verifier logs,
+every native comparison/summary. Canonical image/library read in place;
+no IR/BTF/image copy or whole-image batch.
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-repeated-loop-calls-rounds.md).
+[Preservation audit](../../../results/docs-cleanup-repeated-loop-calls-20261010.tar.gz).

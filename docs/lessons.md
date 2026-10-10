@@ -252,6 +252,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [A futex registration carries its own wake mask](lessons/px1-futex-wake-bitset-state.md).
 
+- [One emitted static callee still incurred proof work at each call site](lessons/px2-repeated-loop-proof-work.md).
+
 ## Measurement
 
 - [A passing matrix could omit planned cases](lessons/passing-matrix-with-missing-cases.md) — A runner can report that all emitted cases passed while never emitting important cases from the intended workload.

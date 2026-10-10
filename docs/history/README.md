@@ -55,6 +55,7 @@ Prototype diagnostics follow lane records.
 | Futex unmap restart | [Record](2026-10-10-proto-futex-unmap-restart-rounds.md) |
 | Global loop bounds | [Record](2026-10-10-proto-global-loop-bounds-rounds.md) |
 | Futex requeue bitset | [Record](2026-10-10-proto-futex-requeue-bitset-rounds.md) |
+| Repeated loop calls | [Record](2026-10-10-proto-repeated-loop-calls-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
