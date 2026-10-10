@@ -10,6 +10,8 @@ The [complete 2026-10-06 native-result report](../history/2026-10-10-v-verifier-
 
 On 2026-09-30 [e40a3a1](https://github.com/eunomia-bpf/ebpfos/commit/e40a3a1) found another actual coordinate defect: the new top-level compiler-barrier index list was omitted from the packed-index remapping registry. Arena pointer lowering inserted instructions, leaving index 180353 on an LDDW continuation instead of its emitted operation; the correct post-lowering position was 186168. Registering that list repaired the static diagnostic in `results/successor-gate-ab7bbbc2b-bridge-20260930/`. The host subsequently stopped with EPERM, so this correction supplied no KVM admission credit. The arena/bytecode bridge is retired; the need for compiler-owned coordinate mappings remains.
 
+The [September 8 v56 evidence](https://github.com/eunomia-bpf/ebpfos/blob/9ee28726/results/upstream-jit-busybox-compiler-20260908-runtime-pointer-loads-v56/repair-evidence.md) already recorded verifier-fixup coordinates: trace target 142451 differed from request target 142455, with the request coordinate identifying pcpu_setup_first_chunk. The actual offset-56 scalar rejection stayed unchanged. This is a documented mapping fact, not a reported mistaken v56 diagnosis or new admission result; it explains why comparing raw indices without their artifact axis is unsafe.
+
 ## Root cause
 
 Insertion and rewriting changed coordinate systems, while the metadata omitted which module the index described. A proposed defensive calculation was separately withdrawn as an unobserved bug in efa15cbb.

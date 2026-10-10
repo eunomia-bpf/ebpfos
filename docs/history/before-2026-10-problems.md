@@ -295,6 +295,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-08:** [Generated load wrappers hid the actual pointer storage slot](../lessons/compiler-wrapper-induced-pointer-analysis-opacity.md) — Exact wrapper analysis repaired; zero actual full-image materializations and unresolved lifetime retained.
 - **09-08:** [A separately merged adapter bypassed source analysis](../lessons/launch-adapter-outside-source-analysis.md) — Analysis boundary repaired; source-root pointer authority and compiled bootstrap remain open.
 - **09-08:** [A runtime generator maintained its own kmalloc size formula](../lessons/copied-allocator-size-formula.md) — Independent formula removed; compiled allocator bootstrap and lifetime remain open.
+- **09-08:** [The verifier checked a different program from the one executed](../lessons/verified-executed-program-divergence.md) — Alternate execution route retired; verifier and executor must share the actual program.
+- **09-08:** [Instruction numbers belonged to different transformed artifacts](../lessons/instruction-coordinate-domains.md) — Fixed in the recorded scope.
 - **09-09:** [Freelist storage overwrote a constructed slab payload](../lessons/slab-constructor-freelist-storage.md) — Historical payload repair recorded; complete compiled allocator bootstrap remains **open**.
 - **09-09:** [Flat allocator pools placed objects across slab page boundaries](../lessons/slab-slot-geometry-versus-flat-pool.md) — Frozen geometry repaired; complete compiled allocator/bootstrap remains open.
 - **09-09:** [A struct-only storage analysis missed pointer-array slots](../lessons/nested-pointer-array-analysis-gap.md) — Nested slot traversal repaired; exported dynamic table authority remained open.
@@ -305,10 +307,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-18:** [A numeric counter or free call did not prove lifetime](../lessons/allocation-reference-protocols.md) — Census clarified; actual producer/alias/release protocols remain **open**.
 - **09-18:** [A scalar lookup in tuple keys produced a false negative](../lessons/diagnostic-set-key-shape.md) — Fixed in the recorded scope.
 - **09-18:** [Changing the loop API did not establish the length bound](../lessons/loop-api-without-length-bound.md) — Iterator proposal withheld; faithful dynamic-copy admission remains **open**.
-- **09-18:** [The verifier checked a different program from the one executed](../lessons/verified-executed-program-divergence.md) — Alternate execution route retired; verifier and executor must share the actual program.
 - **09-19:** [Arena acceptance did not prove object memory safety](../lessons/arena-confinement.md) — Arena route retired; real object bounds, type and lifetime remain **open**.
 - **09-19:** [An arena probe cast a map immediate instead of its mapped address](../lessons/arena-probe-address-origin.md) — Fixed in the recorded scope.
-- **09-19:** [Instruction numbers belonged to different transformed artifacts](../lessons/instruction-coordinate-domains.md) — Fixed in the recorded scope.
 - **09-19:** [Placed JIT instructions also needed matching fault fixups](../lessons/jit-fault-fixup-placement.md) — Fixed in the recorded scope.
 - **09-19:** [JIT return thunks belong to the emitted dependency closure](../lessons/jit-return-thunk-closure.md) — Fixed in the recorded scope.
 - **09-19:** [One LLVM module did not contain every possible callback](../lessons/module-local-callback-closure.md) — Configured callback closure exposed; complete source closure remains **open**.
