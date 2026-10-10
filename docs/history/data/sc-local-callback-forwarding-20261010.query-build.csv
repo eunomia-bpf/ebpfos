@@ -1,0 +1,2 @@
+source,diagnostic,meaning
+query-build.log,,host compilation diagnostic; no guest outcome
