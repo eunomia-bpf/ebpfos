@@ -359,7 +359,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Union embedding type walk](lessons/union-embedding-type-walk.md) — Follow exact source and BTF storage relationships without treating overlapping alternatives as interchangeable.
 - [Repeated narrow contracts signaled a memory-model gap](lessons/typed-memory-model.md) — The approved typed-store rule must check values, modeled lifetime and writer authority, with its decisive matrix still required.
 - [A const scalar pointer did not describe a native function's buffer extent](lessons/native-buffer-argument-extent.md) — Readonly is a permission, not a buffer-length proof.
-- [Arena acceptance did not prove object memory safety](lessons/arena-confinement.md) — Explicit casts enabled containment but not object safety; failed local re-encoding and later representation proposals stayed distinct.
+- [Arena acceptance did not prove object memory safety](lessons/arena-confinement.md) — A length ceiling, final-byte store and verifier-only cast did not establish object extent or faults; the incomplete authority audit was corrected.
 - [An arena free call returned without freeing the intended page](lessons/arena-free-representation.md) — Address-space conversion changed the value consumed by the allocator.
 - [A zero-delta atomic read selected a rejected arena instruction](lessons/arena-atomic-read-selection.md) — Constant and runtime operands selected different atomic opcodes and contracts.
 - [Pointer-return functions could not be BTF-global](lessons/pointer-return-globals.md) — Static caller-context checks remained necessary for real pointer returns.
@@ -743,7 +743,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A concurrent probe shared progress and lost observations](lessons/probe-counter-concurrency.md) — Per-CPU progress and atomic test accounting repaired bounded loop fixtures.
 - [Lifecycle probe hold window](lessons/lifecycle-probe-hold-window.md) — Observe closure and retirement before explicitly releasing the held call.
 - [A compound lifecycle assertion hid its failed condition](lessons/compound-lifecycle-assertion-diagnostics.md) — Missing constituent observations left the failed held-call/drain condition unknown despite a passing retry.
-- [Stale BTF IDs could bind the wrong KOperation](lessons/descriptor-id-drift.md) — Raw load success with an old numeric descriptor was not semantic admission.
+- [Stale BTF IDs could bind the wrong KOperation](lessons/descriptor-id-drift.md) — Frozen numeric descriptors drifted after image rebuilds; a matching hash label did not establish the actual header-to-operation binding.
 - [An adapter or fixture failure was not an application result](lessons/workload-oracle-boundaries.md) — Earlier workload repairs showed why complete semantic observations matter.
 - [A request exceeded the driver's rate-limited budget](lessons/io-size-versus-rate-limit.md) — Smaller requests tested queue wake without truncating source I/O.
 - [QEMU hot removal failed before driver teardown](lessons/device-hot-remove-platform-support.md) — Sysfs remove/probe tested lifecycle with explicitly narrower platform coverage.
