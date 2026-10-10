@@ -210,7 +210,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [An unresolved call placeholder executed as a self-call](lessons/unresolved-call-placeholder.md) — Deferred calls lacked executing targets; section-local copied helpers still needed complete source contracts and stock admission.
 - [Copied iterator IR assumed signed arithmetic could not wrap](lessons/copied-iterator-no-wrap-assumptions.md) — A short valid Linux interval still needs wrapping initialization; copied no-wrap annotations require caller range proofs, with actual exposure unproven.
 - [A sentinel-loop countdown overwrote the lookup result](lessons/sentinel-loop-result-clobber.md) — Stale byte layout/result liveness broke a counted lookup; actual reads and saved request identity narrow the repair claim.
-- [Changing the loop API did not establish the length bound](lessons/loop-api-without-length-bound.md) — Callback syntax left canonical memset with an unconstrained length.
+- [Changing the loop API did not establish the length bound](lessons/loop-api-without-length-bound.md) — Reverted callback experiment had a helper-count guard and zero flags; its admission and destination extent were not measured.
 - [Moving the verifier frontier did not compile Linux](lessons/successor-verifier-frontier.md) — The execve successor accumulated bytecode repairs and verifier changes without passing BusyBox.
 - [Product generators reappeared after removal](lessons/product-generators.md) — Python and regex code generation needed replacement by LLVM and BTF compiler passes.
 - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
