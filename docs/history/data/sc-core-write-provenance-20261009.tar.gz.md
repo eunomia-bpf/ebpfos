@@ -18,4 +18,4 @@ Canonical IR/BTF were referenced in place. Assembly lifting used the same pre-ex
 
 ## Retention
 
-Raw remains until this analysis and every companion CSV are pushed and actual file/member timestamps are older than a day. [INDEX](INDEX.md) records retention. Historical paths name the original evidence.
+Raw removed after this analysis and its CSV were pushed (commit `e2852bbc`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

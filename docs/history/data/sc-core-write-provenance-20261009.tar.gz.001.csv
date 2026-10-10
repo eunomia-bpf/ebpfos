@@ -1186,7 +1186,7 @@ sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,failure_
 sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,failure_clusters.no observed caller ABI,15
 sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,failure_clusters.non-general-purpose memory base requires typed data binding,1
 sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,failure_clusters.symbolic data relocation requires typed data binding,4
-sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,failure_clusters.unresolved external/indirect branch: ,1
+"sc-core-write-provenance-20261009/combined/guarded-assembly.json","0","json","failure_clusters.unresolved external/indirect branch: ","1"
 sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,failure_clusters.unresolved external/indirect branch: __switch_to,1
 sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,failure_clusters.unsupported declared ABI,1
 sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,functions.length,120
@@ -1378,7 +1378,7 @@ sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,function
 sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,functions[9].decode_failure,
 sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,functions[9].decoded_instructions,5
 sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,functions[9].direction_flag_clear_on_entry,true
-sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,functions[9].failure,unresolved external/indirect branch: 
+"sc-core-write-provenance-20261009/combined/guarded-assembly.json","0","json","functions[9].failure","unresolved external/indirect branch: "
 sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,functions[9].function,asm_acpi_mp_play_dead
 sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,functions[9].lifted,false
 sc-core-write-provenance-20261009/combined/guarded-assembly.json,0,json,functions[9].object,/workspaces/repository/.build/u-endstate-kernel/arch/x86/kernel/acpi/madt_playdead.o
@@ -4740,7 +4740,7 @@ sc-core-write-provenance-20261009/guarded-assembly.json,0,json,failure_clusters.
 sc-core-write-provenance-20261009/guarded-assembly.json,0,json,failure_clusters.no observed caller ABI,15
 sc-core-write-provenance-20261009/guarded-assembly.json,0,json,failure_clusters.non-general-purpose memory base requires typed data binding,1
 sc-core-write-provenance-20261009/guarded-assembly.json,0,json,failure_clusters.symbolic data relocation requires typed data binding,4
-sc-core-write-provenance-20261009/guarded-assembly.json,0,json,failure_clusters.unresolved external/indirect branch: ,1
+"sc-core-write-provenance-20261009/guarded-assembly.json","0","json","failure_clusters.unresolved external/indirect branch: ","1"
 sc-core-write-provenance-20261009/guarded-assembly.json,0,json,failure_clusters.unresolved external/indirect branch: __switch_to,1
 sc-core-write-provenance-20261009/guarded-assembly.json,0,json,failure_clusters.unsupported declared ABI,1
 sc-core-write-provenance-20261009/guarded-assembly.json,0,json,functions.length,120
@@ -4932,7 +4932,7 @@ sc-core-write-provenance-20261009/guarded-assembly.json,0,json,functions[9].clos
 sc-core-write-provenance-20261009/guarded-assembly.json,0,json,functions[9].decode_failure,
 sc-core-write-provenance-20261009/guarded-assembly.json,0,json,functions[9].decoded_instructions,5
 sc-core-write-provenance-20261009/guarded-assembly.json,0,json,functions[9].direction_flag_clear_on_entry,true
-sc-core-write-provenance-20261009/guarded-assembly.json,0,json,functions[9].failure,unresolved external/indirect branch: 
+"sc-core-write-provenance-20261009/guarded-assembly.json","0","json","functions[9].failure","unresolved external/indirect branch: "
 sc-core-write-provenance-20261009/guarded-assembly.json,0,json,functions[9].function,asm_acpi_mp_play_dead
 sc-core-write-provenance-20261009/guarded-assembly.json,0,json,functions[9].lifted,false
 sc-core-write-provenance-20261009/guarded-assembly.json,0,json,functions[9].object,/workspaces/repository/.build/u-endstate-kernel/arch/x86/kernel/acpi/madt_playdead.o
@@ -8583,3 +8583,5 @@ sc-core-write-provenance-20261009/indirect_calls-suite/argument_escape_fixture.j
 sc-core-write-provenance-20261009/indirect_calls-suite/argument_escape_fixture.json,0,json,calls[1].file,results/sc-core-write-provenance-20261009/guarded-compiler/indirect_calls/argument_escape_fixture.c
 sc-core-write-provenance-20261009/indirect_calls-suite/argument_escape_fixture.json,0,json,calls[1].function,store_and_invoke
 sc-core-write-provenance-20261009/indirect_calls-suite/argument_escape_fixture.json,0,json,calls[1].instruction,4
+sc-core-write-provenance-20261009.tar.gz,0,retention,freed_allocated_bytes,35811328
+sc-core-write-provenance-20261009.tar.gz,0,retention,deleted_after_pushed_commit,e2852bbc10004c584e5f0cefc4007835fc1a48bd

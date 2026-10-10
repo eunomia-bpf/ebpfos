@@ -54,3 +54,5 @@ sc-core-write-provenance-20261009.tar.audit.json,0,saved_archive_audit,all_membe
 sc-core-write-provenance-20261009.tar.audit.json,0,saved_archive_audit,gzip_crc_pass,true
 sc-core-write-provenance-20261009.tar.audit.json,0,saved_archive_audit,canonical_files_copied,false
 sc-core-write-provenance-20261009.tar.audit.json,0,saved_archive_audit,all_comparison_checks_pass,true
+sc-core-write-provenance-20261009.tar.audit.json,0,retention,freed_allocated_bytes,4096
+sc-core-write-provenance-20261009.tar.audit.json,0,retention,deleted_after_pushed_commit,e2852bbc10004c584e5f0cefc4007835fc1a48bd
