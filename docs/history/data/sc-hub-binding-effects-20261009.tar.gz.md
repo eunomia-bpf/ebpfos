@@ -18,4 +18,4 @@ Archive audit and commit metadata are separate records, not workload oracles. Th
 
 ## Retention
 
-The unnamed-table and skipped candidate-discovery holds are resolved. Raw remains until this analysis and every linked CSV are pushed and indexed; retirement also checks actual age and current consumers. Earlier positional and diagnostic observations remain preserved.
+Raw removed after this analysis and every linked CSV were pushed (commit `eba51e22`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

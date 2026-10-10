@@ -83,7 +83,7 @@ sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,failure_clusters.l
 sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,failure_clusters.no observed caller ABI,8
 sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,failure_clusters.non-general-purpose memory base requires typed data binding,1
 sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,failure_clusters.symbolic data relocation requires typed data binding,4
-sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,failure_clusters.unresolved external/indirect branch: ,1
+"sc-hub-binding-effects-20261009/baseline-assembly.json","0","json","failure_clusters.unresolved external/indirect branch: ","1"
 sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,failure_clusters.unsupported declared ABI,1
 sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,failure_clusters.unsupported opcode (semantics or KOperation required): INT3,1
 sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,functions.length,120
@@ -283,7 +283,7 @@ sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,functions[9].closu
 sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,functions[9].decode_failure,
 sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,functions[9].decoded_instructions,5
 sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,functions[9].direction_flag_clear_on_entry,true
-sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,functions[9].failure,unresolved external/indirect branch: 
+"sc-hub-binding-effects-20261009/baseline-assembly.json","0","json","functions[9].failure","unresolved external/indirect branch: "
 sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,functions[9].function,asm_acpi_mp_play_dead
 sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,functions[9].lifted,false
 sc-hub-binding-effects-20261009/baseline-assembly.json,0,json,functions[9].object,/workspaces/repository/.build/u-endstate-kernel/arch/x86/kernel/acpi/madt_playdead.o
@@ -6509,3 +6509,5 @@ sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1933].lowering_status,not_lowered
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1934].function,bpf_task_fd_query_copy
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1934].lowering_status,not_lowered
+sc-hub-binding-effects-20261009.tar.gz,0,retention,freed_allocated_bytes,26501120
+sc-hub-binding-effects-20261009.tar.gz,0,retention,deleted_after_pushed_commit,eba51e228d522d8f2d7b74b14aac97cdb68e9d27
