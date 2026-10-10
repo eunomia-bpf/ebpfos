@@ -14,6 +14,8 @@ The [ownership/reporting follow-up](2026-10-10-lessons-ownership-and-reporting-f
 continues through source `aed5879e`, keeping earlier evidence boundaries fixed.
 The [effects/observation follow-up](2026-10-10-lessons-effects-and-observation-followup.md)
 continues through source `0da8e37c`, with committed check-data extracts.
+The [fault/control follow-up](2026-10-10-lessons-fault-and-control-followup.md)
+continues through source `cd117a69`, completing current compiler, loop, cleanup, fault and infrastructure records with its adjacent CSV.
 H1 owns [the pre-October collection](before-2026-10-problems.md); H2 owns
 [October 1–6](2026-10-01-to-06-problems.md). October 6 overlaps deliberately:
 H2 records the abandoned routes, while this review follows the end-state
