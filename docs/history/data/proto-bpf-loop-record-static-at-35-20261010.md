@@ -1,34 +1,15 @@
-# proto-bpf-loop-record-static-at-35-20261010
+# Static and global pointer dispatch at visit bound 35
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-record-static-at-35-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-loop-record-static-at-35-20261010/`. Clang/LLVM 18.1.3 builds BPF v3 with optimized debug information, no jump tables and no strict-overflow assumption; a C++ libbpf harness executes the fixture in a one-vCPU KVM guest using canonical Linux 7.1.8 #10, built October 6. Stock verifier, JIT and budgets are unchanged.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop record static at 35 20261010. The commands, tables and diagnostics below define the recoverable scope.
+Both interfaces pass a guarded record pointer, read the same volatile count/seed/selector and choose the same global recurrences. Four-visit countdown groups precede the remainder. The static noinline dispatcher retains caller context; the global noinline dispatcher has stock `arg:nonnull` and independent checking. Both retain a physical pointer argument; constant-argument specialization does not explain this comparison.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [admission extract](proto-bpf-loop-record-static-at-35-20261010.admission.csv) shows both forms admitted. The [completed work differences](proto-bpf-loop-record-static-at-35-20261010.proof-delta.csv) show lower processed work for static dispatch alongside higher total/peak states and states per instruction. These are completed checks, without a detailed successful trace identifying a particular pruning mechanism. Saved code diagnostics find matching unlinked instruction bytes and dispatcher relocations; entry relocations differ by the dispatcher symbol/boundary. Equal sizes do not establish relocated or JIT byte equality.
 
-Observed results (source statements, including failed attempts):
+The [execution extract](proto-bpf-loop-record-static-at-35-20261010.execution.csv) records native and admitted BPF comparisons against a single-step oracle over forward/backward/alternating/random patterns and recurrence distributions. Outputs and unchanged inputs agree through the selected visit bound. The producer [analysis and adjacent CSVs](../../../experiments/proto/bpf-loop-record-static-at-35/README.md) retain per-input, code, BTF and linkage evidence.
 
-- `proto-bpf-loop-record-static-at-35-20261010/parameters.json.gz`: count_widths[0]=64
-- `proto-bpf-loop-record-static-at-35-20261010/parameters.json.gz`: count_widths[1]=64
-- `proto-bpf-loop-record-static-at-35-20261010/parameters.json.gz`: counts[0]=0
-- `proto-bpf-loop-record-static-at-35-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-loop-record-static-at-35-20261010/btf-functions.csv.gz`: numeric.arg_count.max=2.0
-- `proto-bpf-loop-record-static-at-35-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=20.0
+Current assessment: verification boundaries can trade processed work against retained states. This bounded fixture establishes no universal static/global resource ordering, per-iteration cost, above-bound behavior, intermediate-write equivalence, execution timing, automatic Linux lowering or WK gain.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 89 regular files and read 9 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-loop-record-static-at-35-20261010.001.csv](proto-bpf-loop-record-static-at-35-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
