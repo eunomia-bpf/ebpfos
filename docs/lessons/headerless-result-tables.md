@@ -2,6 +2,19 @@
 
 Assuming that a historical CSV/TSV begins with named columns can turn its first data record into a schema. That loses a row from counts and can overwrite cells when the inferred names repeat, making the committed extract less complete than its raw evidence.
 
+The oldest retained [restricted-callback archive](../history/data/m3-restricted-next-20261001.tar.gz.md)
+also contains headerless block-completion `route.tsv` inputs. The
+[historical writer](https://github.com/eunomia-bpf/ebpfos/blob/69661f1d0/tools/componentizer/context/build_route.py)
+emits timer callback (or `none`), request size, timer offset and status offset.
+The [historical consumer](https://github.com/eunomia-bpf/ebpfos/blob/072b381e/tools/componentizer/context/route_pass.cpp)
+confirms the byte units through its byte-pointer arithmetic. The corrected
+reader names those matching cells and preserves their source values; its
+linked CSV records the format instead of guessing a verdict from offsets.
+These are inputs to a retired native/eBPF route, not current component
+authority or proof of whole-kernel admission. Resolving their interpretation
+removes that archive's extraction hold; retirement still follows publication
+of its corrected analysis and extract.
+
 ## What happened
 
 On 2026-10-10 [49a899ed](https://github.com/eunomia-bpf/ebpfos/commit/49a899ed) recorded the first-row mistake and reader correction below. [11b72e0a](https://github.com/eunomia-bpf/ebpfos/commit/11b72e0a) records the 198-table/59-run audit snapshot. The [retained data index](../history/data/INDEX.md) links each run's analysis, extract and applicable header-audit CSV; this lane repeated no archive extraction or guest run.

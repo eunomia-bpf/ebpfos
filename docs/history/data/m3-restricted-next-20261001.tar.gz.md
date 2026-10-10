@@ -1,8 +1,8 @@
 # m3-restricted-next-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/m3-restricted-next-20261001.tar.gz`. Run date 2026-10-01 (name); lane M3; stored allocation 54,407,168 bytes.
+Recorded 2026-10-10 from `results/m3-restricted-next-20261001.tar.gz`. Run date 2026-10-01 (name); lane M3. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-The existing committed analysis describes the experiment and its inputs:
+The existing committed document records experiment context and inputs:
 
 From [docs/history/toolchain-before-end-state/retired-takeover/experiments/modules/restricted/nbd-summary.md](../../../docs/history/toolchain-before-end-state/retired-takeover/experiments/modules/restricted/nbd-summary.md):
 
@@ -26,12 +26,14 @@ Observed results (source statements, including failed attempts):
 - `m3-restricted-next-20261001/nullblk-load-final/provider-build.log`: context=softirq imports=0 rejected=0
 - `m3-restricted-next-20261001/nbd/compile.log`: /workspaces/repository/kernel/drivers/block/nbd.c:2749:1: warning: returning 'unsigned int *' from a function with result type 'int *' converts between pointers to integer types with different sign [-Wpointer-sign]
 - `m3-restricted-next-20261001/nbd/compile-attempt-0.log`: /workspaces/repository/kernel/drivers/block/nbd.c:2749:1: warning: returning 'unsigned int *' from a function with result type 'int *' converts between pointers to integer types with different sign [-Wpointer-sign]
-- `m3-restricted-next-20261001/nullblk-route-generic/route.tsv`: rows=1
-- `m3-restricted-next-20261001.tar.gz:artifact-counts`: member_bytes=128596724
-- `m3-restricted-next-20261001.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=3
-- `m3-restricted-next-20261001.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=21
+- `m3-restricted-next-20261001/nbd-load/guest.log`: [    1.462546] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD
+- `m3-restricted-next-20261001/nbd-load-final/guest.log`: libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring.
+- `m3-restricted-next-20261001/nbd-load-final/guest.log`: M3_RESTRICTED_LOAD_PASS programs=1
+- `m3-restricted-next-20261001/nbd-load-final/provider-build.log`: context=softirq imports=0 rejected=0
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+The headerless route inputs are interpreted from the [historical writer](https://github.com/eunomia-bpf/ebpfos/blob/69661f1d0/tools/componentizer/context/build_route.py) and [consumer](https://github.com/eunomia-bpf/ebpfos/blob/072b381e/tools/componentizer/context/route_pass.cpp): callback (or `none`), request size, timer offset and status offset, with sizes and offsets in bytes. The linked CSV preserves the original cells under these names. These are archived configuration inputs to a retired native block-completion mechanism; they supply no current component authority. The guest load markers retain their historical load-only scope.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -46,12 +48,6 @@ Key-data format revision: 2.
 Reader inspection version: 9.
 
 Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- m3-restricted-next-20261001/nullblk-route-generic/route.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- m3-restricted-next-20261001/nbd-route/route.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- m3-restricted-next-20261001/nullblk-live/route/route.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 

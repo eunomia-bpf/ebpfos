@@ -251,6 +251,12 @@ def inspect(names):
                             header = ["provider_expansion_depth", "source_file"] + (["added_functions"] if len(first) == 3 else [])
                             schema_known = True
                             schema_source = "df6925612 and a65311551:tools/componentizer/imports/trial.py recursion output (retired native-import route); optional third cell names added functions"
+                        elif (not has_header and base == "route.tsv" and len(first) == 4
+                              and first[0] in {"null_cmd_timer_expired", "none"}
+                              and all(cell.isdigit() for cell in first[1:])):
+                            header = ["timer_callback", "request_size_bytes", "timer_offset_bytes", "status_offset_bytes"]
+                            schema_known = True
+                            schema_source = "69661f1d0:tools/componentizer/context/build_route.py output and 072b381e:context/route_pass.cpp readRule (retired native block-completion route)"
                         elif (not has_header and re.fullmatch(r"[0-9]+\.tsv", base)
                               and len(first) == 3 and all(cell.isdigit() for cell in first)
                               and any(part.startswith("field-") or part.endswith("-field-load") or part in {"load-before", "load-after"}
