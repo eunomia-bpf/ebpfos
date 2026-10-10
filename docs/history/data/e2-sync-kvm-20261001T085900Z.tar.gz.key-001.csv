@@ -1,8 +1,4 @@
 member,line_in_preview,record,key,value
-e2-sync-kvm-20261001T085900Z/provenance.txt,6,observation,text,cpus=4
-e2-sync-kvm-20261001T085900Z/provenance.txt,6,field,cpus,4
-e2-sync-kvm-20261001T085900Z/provenance.txt,7,observation,text,ram_mib=2048
-e2-sync-kvm-20261001T085900Z/provenance.txt,7,field,ram_mib,2048
 e2-sync-kvm-20261001T085900Z/parsed/sites.tsv,0,json,rows,229
 e2-sync-kvm-20261001T085900Z/parsed/sites.tsv,0,json,columns.length,17
 e2-sync-kvm-20261001T085900Z/parsed/sites.tsv,0,json,columns[0],module

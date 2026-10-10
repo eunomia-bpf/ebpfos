@@ -1,5 +1,7 @@
 # w-blocking-20261001.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/w-blocking-20261001.tar.gz`. Run date 2026-10-01 (name); lane W; stored allocation 57,323,520 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -44,10 +46,10 @@ Observed results (source statements, including failed attempts):
 - `w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/object-command.txt`: clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/pipe.d -fpass-plugin=/workspaces/repository/results/w-blocking-20261001/mutex_pass.so -fpass-plugin=/workspaces/repository/results/w-blocking-20261001/f_unit_pass.so -c /workspaces/repository/kernel/fs/pipe.c -o /workspaces/repository/results/w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/pipe.o
 - `w-blocking-20261001/f-mutex-12/build-summary.tsv`: 12 data rows; columns: unit, function, compile_rc, mutex_imports
 
-The extract contains 1,906 observation/field/table rows from 14 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 1,455 observation/field/table rows from 14 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
 Inspection listed 892 regular files and read 409 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-CSV extracts: [w-blocking-20261001.tar.gz.001.csv](w-blocking-20261001.tar.gz.001.csv).
+CSV extracts: [w-blocking-20261001.tar.gz.key-001.csv](w-blocking-20261001.tar.gz.key-001.csv).

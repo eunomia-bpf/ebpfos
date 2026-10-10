@@ -1,14 +1,6 @@
 member,line_in_preview,record,key,value
 z-irq-e1-kvm-20261001/qemu-exit-code.txt,1,observation,text,1
 z-irq-e1-kvm-20261001/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00134-g24d7e24f6397-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #10 SMP PREEMPT_DYNAMIC Thu Oct  1 10:05:21 UTC 2026"
-z-irq-e1-kvm-20261001/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-z-irq-e1-kvm-20261001/guest.log,16,field,console,ttyS0
-z-irq-e1-kvm-20261001/guest.log,16,field,init,/init
-z-irq-e1-kvm-20261001/guest.log,16,field,panic,-1
-z-irq-e1-kvm-20261001/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-z-irq-e1-kvm-20261001/guest.log,74,observation,text,[    0.002433] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-z-irq-e1-kvm-20261001/guest.log,278,observation,text,"[    1.591306]   ""trace_clock=local"""
-z-irq-e1-kvm-20261001/guest.log,278,field,trace_clock,"local"""
 z-irq-e1-kvm-20261001/guest.log,282,observation,text,[    1.600753] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
 z-irq-e1-kvm-20261001/guest.log,308,observation,text,[    1.625583] # ebpfos-effect-services: pass:3 fail:0 skip:0 total:3
 z-irq-e1-kvm-20261001/guest.log,310,observation,text,[    1.627564] # Totals: pass:3 fail:0 skip:0 total:3

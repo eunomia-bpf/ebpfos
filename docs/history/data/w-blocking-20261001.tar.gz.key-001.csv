@@ -1,5 +1,4 @@
 member,line_in_preview,record,key,value
-w-blocking-20261001/mutex-arch-pipe/ir.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/mutex-arch-pipe/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/mutex-arch-pipe/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/mutex-arch-pipe/clang-version.txt,3,observation,text,Thread model: posix
@@ -19,42 +18,19 @@ w-blocking-20261001/mutex-arch-pipe/rq-offsets-command.txt,1,field,std,gnu11
 w-blocking-20261001/mutex-kunit-build.log,350,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#11)
 w-blocking-20261001/eventfd-no-provider-final/qemu-exit-code.txt,1,observation,text,1
 w-blocking-20261001/eventfd-no-provider-final/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00156-gdffaffb6e134-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT_DYNAMIC Thu Oct  1 12:25:39 UTC 2026"
-w-blocking-20261001/eventfd-no-provider-final/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-w-blocking-20261001/eventfd-no-provider-final/guest.log,16,field,console,ttyS0
-w-blocking-20261001/eventfd-no-provider-final/guest.log,16,field,init,/init
-w-blocking-20261001/eventfd-no-provider-final/guest.log,16,field,panic,-1
-w-blocking-20261001/eventfd-no-provider-final/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/eventfd-no-provider-final/guest.log,74,observation,text,[    0.002425] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/eventfd-no-provider-final/guest.log,258,observation,text,"[    1.464198]   ""trace_clock=local"""
-w-blocking-20261001/eventfd-no-provider-final/guest.log,258,field,trace_clock,"local"""
 w-blocking-20261001/eventfd-no-provider-final/guest.log,262,observation,text,[    1.473459] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
 w-blocking-20261001/eventfd-no-provider-final/guest.log,290,observation,text,[    1.498105] # ebpfos-effect-services: pass:4 fail:0 skip:0 total:4
 w-blocking-20261001/eventfd-no-provider-final/guest.log,292,observation,text,[    1.499831] # Totals: pass:4 fail:0 skip:0 total:4
-w-blocking-20261001/eventfd-no-provider-final/guest.log,342,observation,text,W_ROUTE mode=component handle=982273 native_before=0
-w-blocking-20261001/eventfd-no-provider-final/guest.log,342,field,mode,component
-w-blocking-20261001/eventfd-no-provider-final/guest.log,342,field,handle,982273
-w-blocking-20261001/eventfd-no-provider-final/guest.log,342,field,native_before,0
-w-blocking-20261001/eventfd-no-provider-final/guest.log,346,observation,text,W_READER_WAIT phase=wake elapsed_ms=250 cpu_ms=0
-w-blocking-20261001/eventfd-no-provider-final/guest.log,346,field,phase,wake
-w-blocking-20261001/eventfd-no-provider-final/guest.log,346,field,elapsed_ms,250
-w-blocking-20261001/eventfd-no-provider-final/guest.log,346,field,cpu_ms,0
 w-blocking-20261001/eventfd-no-provider-final/guest.log,348,observation,text,W_READ phase=wake result=8 errno=0 value=7
 w-blocking-20261001/eventfd-no-provider-final/guest.log,348,field,phase,wake
 w-blocking-20261001/eventfd-no-provider-final/guest.log,348,field,result,8
 w-blocking-20261001/eventfd-no-provider-final/guest.log,348,field,errno,0
 w-blocking-20261001/eventfd-no-provider-final/guest.log,348,field,value,7
-w-blocking-20261001/eventfd-no-provider-final/guest.log,350,observation,text,W_READER_WAIT phase=signal elapsed_ms=250 cpu_ms=0
-w-blocking-20261001/eventfd-no-provider-final/guest.log,350,field,phase,signal
-w-blocking-20261001/eventfd-no-provider-final/guest.log,350,field,elapsed_ms,250
-w-blocking-20261001/eventfd-no-provider-final/guest.log,350,field,cpu_ms,0
 w-blocking-20261001/eventfd-no-provider-final/guest.log,352,observation,text,W_READ phase=signal result=-1 errno=4 value=0
 w-blocking-20261001/eventfd-no-provider-final/guest.log,352,field,phase,signal
 w-blocking-20261001/eventfd-no-provider-final/guest.log,352,field,result,-1
 w-blocking-20261001/eventfd-no-provider-final/guest.log,352,field,errno,4
 w-blocking-20261001/eventfd-no-provider-final/guest.log,352,field,value,0
-w-blocking-20261001/eventfd-no-provider-final/guest.log,354,observation,text,W_ROUTE_STATS mode=component native_after=3
-w-blocking-20261001/eventfd-no-provider-final/guest.log,354,field,mode,component
-w-blocking-20261001/eventfd-no-provider-final/guest.log,354,field,native_after,3
 w-blocking-20261001/eventfd-no-provider-final/guest.log,358,observation,text,W_EVENTFD_FAIL mode=component errno=0
 w-blocking-20261001/eventfd-no-provider-final/guest.log,358,field,mode,component
 w-blocking-20261001/eventfd-no-provider-final/guest.log,358,field,errno,0
@@ -229,14 +205,6 @@ w-blocking-20261001/mutex-lowered-brd/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/mutex-lowered-brd/rq-offsets-command.txt,1,field,std,gnu11
 w-blocking-20261001/eventfd-linux-oracle/qemu-exit-code.txt,1,observation,text,1
 w-blocking-20261001/eventfd-linux-oracle/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00156-gdffaffb6e134-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT_DYNAMIC Thu Oct  1 12:25:39 UTC 2026"
-w-blocking-20261001/eventfd-linux-oracle/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-w-blocking-20261001/eventfd-linux-oracle/guest.log,16,field,console,ttyS0
-w-blocking-20261001/eventfd-linux-oracle/guest.log,16,field,init,/init
-w-blocking-20261001/eventfd-linux-oracle/guest.log,16,field,panic,-1
-w-blocking-20261001/eventfd-linux-oracle/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/eventfd-linux-oracle/guest.log,74,observation,text,[    0.002363] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/eventfd-linux-oracle/guest.log,274,observation,text,"[    1.411836]   ""trace_clock=local"""
-w-blocking-20261001/eventfd-linux-oracle/guest.log,274,field,trace_clock,"local"""
 w-blocking-20261001/eventfd-linux-oracle/guest.log,278,observation,text,[    1.421079] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
 w-blocking-20261001/eventfd-linux-oracle/guest.log,306,observation,text,[    1.448035] # ebpfos-effect-services: pass:4 fail:0 skip:0 total:4
 w-blocking-20261001/eventfd-linux-oracle/guest.log,308,observation,text,[    1.450046] # Totals: pass:4 fail:0 skip:0 total:4
@@ -259,7 +227,6 @@ w-blocking-20261001/mutex-arch-eventfd/rq-offsets-command.txt,1,observation,text
 w-blocking-20261001/mutex-arch-eventfd/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/mutex-arch-eventfd/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/mutex-arch-eventfd/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-shim-pipe_lock/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-shim-pipe_lock/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-shim-pipe_lock/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-shim-pipe_lock/clang-version.txt,3,observation,text,Thread model: posix
@@ -280,42 +247,19 @@ w-blocking-20261001/f-shim-pipe_lock/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-shim-pipe_lock/rq-offsets-command.txt,1,field,std,gnu11
 w-blocking-20261001/eventfd-linux-oracle-final/qemu-exit-code.txt,1,observation,text,1
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00156-gdffaffb6e134-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT_DYNAMIC Thu Oct  1 12:25:39 UTC 2026"
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,16,field,console,ttyS0
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,16,field,init,/init
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,16,field,panic,-1
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,74,observation,text,[    0.002380] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,264,observation,text,"[    1.450965]   ""trace_clock=local"""
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,264,field,trace_clock,"local"""
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,268,observation,text,[    1.460873] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,296,observation,text,[    1.488073] # ebpfos-effect-services: pass:4 fail:0 skip:0 total:4
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,298,observation,text,[    1.490035] # Totals: pass:4 fail:0 skip:0 total:4
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,346,observation,text,W_ROUTE mode=linux handle=982273 native_before=0
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,346,field,mode,linux
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,346,field,handle,982273
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,346,field,native_before,0
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,350,observation,text,W_READER_WAIT phase=wake elapsed_ms=250 cpu_ms=0
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,350,field,phase,wake
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,350,field,elapsed_ms,250
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,350,field,cpu_ms,0
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,352,observation,text,W_READ phase=wake result=8 errno=0 value=7
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,352,field,phase,wake
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,352,field,result,8
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,352,field,errno,0
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,352,field,value,7
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,354,observation,text,W_READER_WAIT phase=signal elapsed_ms=250 cpu_ms=0
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,354,field,phase,signal
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,354,field,elapsed_ms,250
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,354,field,cpu_ms,0
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,356,observation,text,W_READ phase=signal result=-1 errno=4 value=0
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,356,field,phase,signal
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,356,field,result,-1
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,356,field,errno,4
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,356,field,value,0
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,358,observation,text,W_ROUTE_STATS mode=linux native_after=3
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,358,field,mode,linux
-w-blocking-20261001/eventfd-linux-oracle-final/guest.log,358,field,native_after,3
 w-blocking-20261001/eventfd-linux-oracle-final/guest.log,360,observation,text,W_EVENTFD_LINUX_PASS
 w-blocking-20261001/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
@@ -340,8 +284,6 @@ w-blocking-20261001/f-mutex-12-shim/brd/brd_alloc/rq-offsets-command.txt,1,obser
 w-blocking-20261001/f-mutex-12-shim/brd/brd_alloc/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12-shim/brd/brd_alloc/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12-shim/brd/brd_alloc/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12-shim/brd/brd_alloc/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12-shim/brd/brd_alloc/driver.log,1,field,compile_exit,0
 w-blocking-20261001/f-mutex-12-shim/guest-summary.tsv,0,table,rows_excluding_header,12
 w-blocking-20261001/f-mutex-12-shim/guest-summary.tsv,1,table_row,columns,"{""case"": ""pipe__pipe_lock__function"", ""first_failure"": ""verifier"", ""processed"": ""5""}"
 w-blocking-20261001/f-mutex-12-shim/guest-summary.tsv,2,table_row,columns,"{""case"": ""pipe__pipe_unlock__function"", ""first_failure"": ""verifier"", ""processed"": ""5""}"
@@ -356,97 +298,11 @@ w-blocking-20261001/f-mutex-12-shim/guest-summary.tsv,10,table_row,columns,"{""c
 w-blocking-20261001/f-mutex-12-shim/guest-summary.tsv,11,table_row,columns,"{""case"": ""pipe__anon_pipe_write__function"", ""first_failure"": ""extern:send_sig"", ""processed"": ""NA""}"
 w-blocking-20261001/f-mutex-12-shim/guest-summary.tsv,12,table_row,columns,"{""case"": ""brd__brd_alloc__function"", ""first_failure"": ""extern:kmalloc_caches"", ""processed"": ""NA""}"
 w-blocking-20261001/f-mutex-12-shim/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00156-gdffaffb6e134-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT_DYNAMIC Thu Oct  1 12:25:39 UTC 2026"
-w-blocking-20261001/f-mutex-12-shim/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-w-blocking-20261001/f-mutex-12-shim/guest.log,16,field,console,ttyS0
-w-blocking-20261001/f-mutex-12-shim/guest.log,16,field,init,/init
-w-blocking-20261001/f-mutex-12-shim/guest.log,16,field,panic,-1
-w-blocking-20261001/f-mutex-12-shim/guest.log,66,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/f-mutex-12-shim/guest.log,76,observation,text,[    0.002319] last_pfn = 0x140000 max_arch_pfn = 0x400000000
-w-blocking-20261001/f-mutex-12-shim/guest.log,82,observation,text,[    0.003018] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/f-mutex-12-shim/guest.log,170,observation,text,"libbpf: elf: section(31) .symtab, size 1272, link 1, flags 0, type=2"
-w-blocking-20261001/f-mutex-12-shim/guest.log,170,field,type,2
 w-blocking-20261001/f-mutex-12-shim/guest.log,176,observation,text,OPEN_FAIL -2
-w-blocking-20261001/f-mutex-12-shim/guest.log,190,observation,text,"libbpf: elf: section(2) .text, size 1936, link 0, flags 6, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,190,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,194,observation,text,"libbpf: elf: section(3) .rel.text, size 288, link 27, flags 40, type=9"
-w-blocking-20261001/f-mutex-12-shim/guest.log,194,field,type,9
-w-blocking-20261001/f-mutex-12-shim/guest.log,196,observation,text,"libbpf: elf: section(4) syscall, size 40, link 0, flags 6, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,196,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,200,observation,text,"libbpf: elf: section(5) .relsyscall, size 16, link 27, flags 40, type=9"
-w-blocking-20261001/f-mutex-12-shim/guest.log,200,field,type,9
-w-blocking-20261001/f-mutex-12-shim/guest.log,202,observation,text,"libbpf: elf: section(6) license, size 4, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,202,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,206,observation,text,"libbpf: elf: section(17) .BTF, size 6590, link 0, flags 0, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,206,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,208,observation,text,"libbpf: elf: section(19) .BTF.ext, size 1832, link 0, flags 0, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,208,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,210,observation,text,"libbpf: elf: section(21) .eh_frame, size 80, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,210,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,214,observation,text,"libbpf: elf: section(22) .rel.eh_frame, size 32, link 27, flags 40, type=9"
-w-blocking-20261001/f-mutex-12-shim/guest.log,214,field,type,9
-w-blocking-20261001/f-mutex-12-shim/guest.log,218,observation,text,"libbpf: elf: section(27) .symtab, size 1200, link 1, flags 0, type=2"
-w-blocking-20261001/f-mutex-12-shim/guest.log,218,field,type,2
 w-blocking-20261001/f-mutex-12-shim/guest.log,224,observation,text,OPEN_FAIL -2
-w-blocking-20261001/f-mutex-12-shim/guest.log,238,observation,text,"libbpf: elf: section(2) .text, size 2872, link 0, flags 6, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,238,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,242,observation,text,"libbpf: elf: section(3) .rel.text, size 464, link 29, flags 40, type=9"
-w-blocking-20261001/f-mutex-12-shim/guest.log,242,field,type,9
-w-blocking-20261001/f-mutex-12-shim/guest.log,244,observation,text,"libbpf: elf: section(4) syscall, size 40, link 0, flags 6, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,244,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,248,observation,text,"libbpf: elf: section(5) .relsyscall, size 16, link 29, flags 40, type=9"
-w-blocking-20261001/f-mutex-12-shim/guest.log,248,field,type,9
-w-blocking-20261001/f-mutex-12-shim/guest.log,250,observation,text,"libbpf: elf: section(6) .rodata, size 32, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,250,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,252,observation,text,"libbpf: elf: section(7) .rel.rodata, size 48, link 29, flags 40, type=9"
-w-blocking-20261001/f-mutex-12-shim/guest.log,252,field,type,9
-w-blocking-20261001/f-mutex-12-shim/guest.log,256,observation,text,"libbpf: elf: section(8) license, size 4, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,256,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,260,observation,text,"libbpf: elf: section(19) .BTF, size 18157, link 0, flags 0, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,260,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,262,observation,text,"libbpf: elf: section(21) .BTF.ext, size 2856, link 0, flags 0, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,262,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,264,observation,text,"libbpf: elf: section(23) .eh_frame, size 80, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,264,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,268,observation,text,"libbpf: elf: section(24) .rel.eh_frame, size 32, link 29, flags 40, type=9"
-w-blocking-20261001/f-mutex-12-shim/guest.log,268,field,type,9
-w-blocking-20261001/f-mutex-12-shim/guest.log,272,observation,text,"libbpf: elf: section(29) .symtab, size 1680, link 1, flags 0, type=2"
-w-blocking-20261001/f-mutex-12-shim/guest.log,272,field,type,2
 w-blocking-20261001/f-mutex-12-shim/guest.log,278,observation,text,OPEN_FAIL -2
-w-blocking-20261001/f-mutex-12-shim/guest.log,292,observation,text,"libbpf: elf: section(2) .text, size 1176, link 0, flags 6, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,292,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,296,observation,text,"libbpf: elf: section(3) .rel.text, size 416, link 33, flags 40, type=9"
-w-blocking-20261001/f-mutex-12-shim/guest.log,296,field,type,9
-w-blocking-20261001/f-mutex-12-shim/guest.log,298,observation,text,"libbpf: elf: section(4) syscall, size 32, link 0, flags 6, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,298,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,302,observation,text,"libbpf: elf: section(5) .relsyscall, size 16, link 33, flags 40, type=9"
-w-blocking-20261001/f-mutex-12-shim/guest.log,302,field,type,9
-w-blocking-20261001/f-mutex-12-shim/guest.log,304,observation,text,"libbpf: elf: section(6) .data, size 32, link 0, flags 3, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,304,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,306,observation,text,"libbpf: elf: section(7) .rel.data, size 32, link 33, flags 40, type=9"
-w-blocking-20261001/f-mutex-12-shim/guest.log,306,field,type,9
-w-blocking-20261001/f-mutex-12-shim/guest.log,310,observation,text,"libbpf: elf: section(8) .rodata.str1.1, size 6, link 0, flags 32, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,310,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,312,observation,text,"libbpf: elf: section(9) .bss, size 0, link 0, flags 3, type=8"
-w-blocking-20261001/f-mutex-12-shim/guest.log,312,field,type,8
-w-blocking-20261001/f-mutex-12-shim/guest.log,314,observation,text,"libbpf: elf: section(10) .rodata, size 144, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,314,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,316,observation,text,"libbpf: elf: section(11) .rel.rodata, size 32, link 33, flags 40, type=9"
-w-blocking-20261001/f-mutex-12-shim/guest.log,316,field,type,9
-w-blocking-20261001/f-mutex-12-shim/guest.log,320,observation,text,"libbpf: elf: section(12) license, size 4, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,320,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,324,observation,text,"libbpf: elf: section(23) .BTF, size 19569, link 0, flags 0, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,324,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,326,observation,text,"libbpf: elf: section(25) .BTF.ext, size 1000, link 0, flags 0, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,326,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,328,observation,text,"libbpf: elf: section(27) .eh_frame, size 80, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12-shim/guest.log,328,field,type,1
-w-blocking-20261001/f-mutex-12-shim/guest.log,332,observation,text,"libbpf: elf: section(28) .rel.eh_frame, size 32, link 33, flags 40, type=9"
-w-blocking-20261001/f-mutex-12-shim/guest.log,332,field,type,9
-w-blocking-20261001/f-mutex-12-shim/guest.log,336,observation,text,"libbpf: elf: section(33) .symtab, size 1032, link 1, flags 0, type=2"
-w-blocking-20261001/f-mutex-12-shim/guest.log,336,field,type,2
 w-blocking-20261001/f-mutex-12-shim/guest.log,342,observation,text,OPEN_FAIL -2
 w-blocking-20261001/f-mutex-12-shim/kernel-head.txt,1,observation,text,70335a99211417cfb9100ed55f0e0b45c454bcf5
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fcntl/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fcntl/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fcntl/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fcntl/clang-version.txt,3,observation,text,Thread model: posix
@@ -465,9 +321,6 @@ w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fcntl/rq-offsets-command.txt,1,obs
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fcntl/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fcntl/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fcntl/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fcntl/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fcntl/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_read/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_read/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_read/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_read/clang-version.txt,3,observation,text,Thread model: posix
@@ -486,9 +339,6 @@ w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_read/rq-offsets-command.txt,1
 w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_read/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_read/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_read/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_read/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_read/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_writable/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_writable/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_writable/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_writable/clang-version.txt,3,observation,text,Thread model: posix
@@ -507,9 +357,6 @@ w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_writable/rq-offsets-command.t
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_writable/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_writable/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_writable/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_writable/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_writable/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_release/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_release/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_release/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_release/clang-version.txt,3,observation,text,Thread model: posix
@@ -528,9 +375,6 @@ w-blocking-20261001/f-mutex-12-shim/pipe/pipe_release/rq-offsets-command.txt,1,o
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_release/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_release/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_release/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_release/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_release/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_lock/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_lock/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_lock/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_lock/clang-version.txt,3,observation,text,Thread model: posix
@@ -549,9 +393,6 @@ w-blocking-20261001/f-mutex-12-shim/pipe/pipe_lock/rq-offsets-command.txt,1,obse
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_lock/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_lock/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_lock/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_lock/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_lock/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_unlock/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_unlock/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_unlock/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_unlock/clang-version.txt,3,observation,text,Thread model: posix
@@ -570,9 +411,6 @@ w-blocking-20261001/f-mutex-12-shim/pipe/pipe_unlock/rq-offsets-command.txt,1,ob
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_unlock/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_unlock/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_unlock/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_unlock/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_unlock/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_double_lock/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_double_lock/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_double_lock/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_double_lock/clang-version.txt,3,observation,text,Thread model: posix
@@ -591,9 +429,6 @@ w-blocking-20261001/f-mutex-12-shim/pipe/pipe_double_lock/rq-offsets-command.txt
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_double_lock/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_double_lock/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_double_lock/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_double_lock/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_double_lock/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fasync/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fasync/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fasync/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fasync/clang-version.txt,3,observation,text,Thread model: posix
@@ -612,9 +447,6 @@ w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fasync/rq-offsets-command.txt,1,ob
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fasync/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fasync/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fasync/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fasync/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_fasync/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_write/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_write/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_write/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_write/clang-version.txt,3,observation,text,Thread model: posix
@@ -633,9 +465,6 @@ w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_write/rq-offsets-command.txt,
 w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_write/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_write/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_write/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_write/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12-shim/pipe/anon_pipe_write/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_readable/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_readable/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_readable/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_readable/clang-version.txt,3,observation,text,Thread model: posix
@@ -654,9 +483,6 @@ w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_readable/rq-offsets-command.t
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_readable/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_readable/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_readable/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_readable/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_wait_readable/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_ioctl/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_ioctl/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_ioctl/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_ioctl/clang-version.txt,3,observation,text,Thread model: posix
@@ -675,8 +501,6 @@ w-blocking-20261001/f-mutex-12-shim/pipe/pipe_ioctl/rq-offsets-command.txt,1,obs
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_ioctl/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_ioctl/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12-shim/pipe/pipe_ioctl/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_ioctl/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12-shim/pipe/pipe_ioctl/driver.log,1,field,compile_exit,0
 w-blocking-20261001/f-mutex-12-shim/build-summary.tsv,0,table,rows_excluding_header,12
 w-blocking-20261001/f-mutex-12-shim/build-summary.tsv,1,table_row,columns,"{""unit"": ""pipe"", ""function"": ""pipe_lock"", ""compile_rc"": ""0"", ""mutex_imports"": """"}"
 w-blocking-20261001/f-mutex-12-shim/build-summary.tsv,2,table_row,columns,"{""unit"": ""pipe"", ""function"": ""pipe_unlock"", ""compile_rc"": ""0"", ""mutex_imports"": """"}"
@@ -868,42 +692,19 @@ w-blocking-20261001/f-mutex-12-shim/cases.json,0,json,[11].undefined[13],sized_s
 w-blocking-20261001/f-mutex-12-shim/cases.json,0,json,[11].undefined[14],snprintf
 w-blocking-20261001/eventfd-linux-oracle2/qemu-exit-code.txt,1,observation,text,1
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00156-gdffaffb6e134-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT_DYNAMIC Thu Oct  1 12:25:39 UTC 2026"
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,16,field,console,ttyS0
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,16,field,init,/init
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,16,field,panic,-1
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,74,observation,text,[    0.002358] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,262,observation,text,"[    1.577072]   ""trace_clock=local"""
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,262,field,trace_clock,"local"""
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,266,observation,text,[    1.586241] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,294,observation,text,[    1.613009] # ebpfos-effect-services: pass:4 fail:0 skip:0 total:4
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,296,observation,text,[    1.614951] # Totals: pass:4 fail:0 skip:0 total:4
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,346,observation,text,W_ROUTE mode=linux handle=982273 native_before=0
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,346,field,mode,linux
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,346,field,handle,982273
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,346,field,native_before,0
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,350,observation,text,W_READER_WAIT phase=wake elapsed_ms=250 cpu_ms=0
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,350,field,phase,wake
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,350,field,elapsed_ms,250
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,350,field,cpu_ms,0
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,352,observation,text,W_READ phase=wake result=8 errno=0 value=7
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,352,field,phase,wake
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,352,field,result,8
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,352,field,errno,0
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,352,field,value,7
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,354,observation,text,W_READER_WAIT phase=signal elapsed_ms=250 cpu_ms=0
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,354,field,phase,signal
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,354,field,elapsed_ms,250
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,354,field,cpu_ms,0
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,356,observation,text,W_READ phase=signal result=-1 errno=4 value=0
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,356,field,phase,signal
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,356,field,result,-1
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,356,field,errno,4
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,356,field,value,0
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,358,observation,text,W_ROUTE_STATS mode=linux native_after=3
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,358,field,mode,linux
-w-blocking-20261001/eventfd-linux-oracle2/guest.log,358,field,native_after,3
 w-blocking-20261001/eventfd-linux-oracle2/guest.log,360,observation,text,W_EVENTFD_LINUX_PASS
 w-blocking-20261001/mutex-kunit-build-final.log,50,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#12)
 w-blocking-20261001/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/w-blocking-20261001/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/w-blocking-20261001/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/w-blocking-20261001/bounds.s
@@ -917,16 +718,6 @@ w-blocking-20261001/ir-command.txt,1,field,std,gnu11
 w-blocking-20261001/ir-command.txt,1,field,fpass-plugin,/workspaces/repository/results/w-blocking-20261001/wait_pass.so
 w-blocking-20261001/mutex-kunit-guest2/qemu-exit-code.txt,1,observation,text,0
 w-blocking-20261001/mutex-kunit-guest2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00156-gdffaffb6e134-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT_DYNAMIC Thu Oct  1 12:25:39 UTC 2026"
-w-blocking-20261001/mutex-kunit-guest2/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1 kunit.filter_glob=ebpfos-effect-services.*
-w-blocking-20261001/mutex-kunit-guest2/guest.log,16,field,console,ttyS0
-w-blocking-20261001/mutex-kunit-guest2/guest.log,16,field,init,/init
-w-blocking-20261001/mutex-kunit-guest2/guest.log,16,field,panic,-1
-w-blocking-20261001/mutex-kunit-guest2/guest.log,16,field,kunit.filter_glob,ebpfos-effect-services.*
-w-blocking-20261001/mutex-kunit-guest2/guest.log,66,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/mutex-kunit-guest2/guest.log,76,observation,text,[    0.002462] last_pfn = 0x140000 max_arch_pfn = 0x400000000
-w-blocking-20261001/mutex-kunit-guest2/guest.log,82,observation,text,[    0.003187] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/mutex-kunit-guest2/guest.log,272,observation,text,"[    1.682458]   ""trace_clock=local"""
-w-blocking-20261001/mutex-kunit-guest2/guest.log,272,field,trace_clock,"local"""
 w-blocking-20261001/mutex-kunit-guest2/guest.log,276,observation,text,[    1.691655] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
 w-blocking-20261001/mutex-kunit-guest2/guest.log,304,observation,text,[    1.719293] # ebpfos-effect-services: pass:4 fail:0 skip:0 total:4
 w-blocking-20261001/mutex-kunit-guest2/guest.log,306,observation,text,[    1.721273] # Totals: pass:4 fail:0 skip:0 total:4
@@ -935,7 +726,6 @@ w-blocking-20261001/object-command.txt,1,field,target,bpf
 w-blocking-20261001/object-command.txt,1,field,mcpu,v3
 w-blocking-20261001/object-command.txt,1,field,std,gnu11
 w-blocking-20261001/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/w-blocking-20261001/wait_pass.so
-w-blocking-20261001/mutex-lowered-pipe/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/mutex-lowered-pipe/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/mutex-lowered-pipe/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/mutex-lowered-pipe/clang-version.txt,3,observation,text,Thread model: posix
@@ -955,84 +745,7 @@ w-blocking-20261001/mutex-lowered-pipe/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/mutex-lowered-pipe/rq-offsets-command.txt,1,field,std,gnu11
 w-blocking-20261001/f-shim-kvm/qemu-exit-code.txt,1,observation,text,1
 w-blocking-20261001/f-shim-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00156-gdffaffb6e134-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT_DYNAMIC Thu Oct  1 12:25:39 UTC 2026"
-w-blocking-20261001/f-shim-kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-w-blocking-20261001/f-shim-kvm/guest.log,16,field,console,ttyS0
-w-blocking-20261001/f-shim-kvm/guest.log,16,field,init,/init
-w-blocking-20261001/f-shim-kvm/guest.log,16,field,panic,-1
-w-blocking-20261001/f-shim-kvm/guest.log,66,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/f-shim-kvm/guest.log,76,observation,text,[    0.002408] last_pfn = 0x140000 max_arch_pfn = 0x400000000
-w-blocking-20261001/f-shim-kvm/guest.log,82,observation,text,[    0.003120] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
 w-blocking-20261001/f-shim-kvm/guest.log,170,observation,text,POLICY_ACTIVATE_PASS
-w-blocking-20261001/f-shim-kvm/guest.log,180,observation,text,"libbpf: elf: section(2) .text, size 104, link 0, flags 6, type=1"
-w-blocking-20261001/f-shim-kvm/guest.log,180,field,type,1
-w-blocking-20261001/f-shim-kvm/guest.log,184,observation,text,"libbpf: elf: section(3) .rel.text, size 48, link 27, flags 40, type=9"
-w-blocking-20261001/f-shim-kvm/guest.log,184,field,type,9
-w-blocking-20261001/f-shim-kvm/guest.log,186,observation,text,"libbpf: elf: section(4) syscall, size 32, link 0, flags 6, type=1"
-w-blocking-20261001/f-shim-kvm/guest.log,186,field,type,1
-w-blocking-20261001/f-shim-kvm/guest.log,190,observation,text,"libbpf: elf: section(5) .relsyscall, size 16, link 27, flags 40, type=9"
-w-blocking-20261001/f-shim-kvm/guest.log,190,field,type,9
-w-blocking-20261001/f-shim-kvm/guest.log,192,observation,text,"libbpf: elf: section(6) license, size 4, link 0, flags 2, type=1"
-w-blocking-20261001/f-shim-kvm/guest.log,192,field,type,1
-w-blocking-20261001/f-shim-kvm/guest.log,196,observation,text,"libbpf: elf: section(17) .BTF, size 3137, link 0, flags 0, type=1"
-w-blocking-20261001/f-shim-kvm/guest.log,196,field,type,1
-w-blocking-20261001/f-shim-kvm/guest.log,198,observation,text,"libbpf: elf: section(19) .BTF.ext, size 248, link 0, flags 0, type=1"
-w-blocking-20261001/f-shim-kvm/guest.log,198,field,type,1
-w-blocking-20261001/f-shim-kvm/guest.log,200,observation,text,"libbpf: elf: section(21) .eh_frame, size 80, link 0, flags 2, type=1"
-w-blocking-20261001/f-shim-kvm/guest.log,200,field,type,1
-w-blocking-20261001/f-shim-kvm/guest.log,204,observation,text,"libbpf: elf: section(22) .rel.eh_frame, size 32, link 27, flags 40, type=9"
-w-blocking-20261001/f-shim-kvm/guest.log,204,field,type,9
-w-blocking-20261001/f-shim-kvm/guest.log,208,observation,text,"libbpf: elf: section(27) .symtab, size 456, link 1, flags 0, type=2"
-w-blocking-20261001/f-shim-kvm/guest.log,208,field,type,2
-w-blocking-20261001/f-shim-kvm/guest.log,262,observation,text,topo_order[0] = pipe_lock
-w-blocking-20261001/f-shim-kvm/guest.log,264,observation,text,topo_order[1] = f_probe_entry
-w-blocking-20261001/f-shim-kvm/guest.log,270,observation,text,0: (b7) r1 = 0
-w-blocking-20261001/f-shim-kvm/guest.log,274,observation,text,2: (b4) w0 = 0
-w-blocking-20261001/f-shim-kvm/guest.log,282,observation,text,4: (61) r2 = *(u32 *)(r1 +84)
-w-blocking-20261001/f-shim-kvm/guest.log,284,observation,text,5: (16) if w2 == 0x0 goto pc+10
-w-blocking-20261001/f-shim-kvm/guest.log,286,observation,text,6: (79) r6 = *(u64 *)(r1 +0)
-w-blocking-20261001/f-shim-kvm/guest.log,290,observation,text,8: (bf) r1 = r0
-w-blocking-20261001/f-shim-kvm/guest.log,292,observation,text,9: (bf) r2 = r6
-w-blocking-20261001/f-shim-kvm/guest.log,296,observation,text,11: (16) if w0 == 0x0 goto pc+4
-w-blocking-20261001/f-shim-kvm/guest.log,298,observation,text,12: (bc) w1 = w0
-w-blocking-20261001/f-shim-kvm/guest.log,300,observation,text,13: (67) r1 <<= 32
-w-blocking-20261001/f-shim-kvm/guest.log,302,observation,text,14: (c7) r1 s>>= 32
-w-blocking-20261001/f-shim-kvm/guest.log,310,observation,text,0: (b7) r1 = 0
-w-blocking-20261001/f-shim-kvm/guest.log,314,observation,text,2: (b4) w0 = 0
-w-blocking-20261001/f-shim-kvm/guest.log,320,observation,text,4: (61) r2 = *(u32 *)(r1 +84)
-w-blocking-20261001/f-shim-kvm/guest.log,322,observation,text,5: (16) if w2 == 0x0 goto pc+10
-w-blocking-20261001/f-shim-kvm/guest.log,324,observation,text,6: (79) r6 = *(u64 *)(r1 +0)
-w-blocking-20261001/f-shim-kvm/guest.log,328,observation,text,8: (bf) r1 = r0
-w-blocking-20261001/f-shim-kvm/guest.log,330,observation,text,9: (bf) r2 = r6
-w-blocking-20261001/f-shim-kvm/guest.log,334,observation,text,11: (16) if w0 == 0x0 goto pc+4
-w-blocking-20261001/f-shim-kvm/guest.log,336,observation,text,12: (bc) w1 = w0
-w-blocking-20261001/f-shim-kvm/guest.log,338,observation,text,13: (67) r1 <<= 32
-w-blocking-20261001/f-shim-kvm/guest.log,340,observation,text,14: (c7) r1 s>>= 32
-w-blocking-20261001/f-shim-kvm/guest.log,348,observation,text,0: ..2345.... (b7) r1 = 0
-w-blocking-20261001/f-shim-kvm/guest.log,352,observation,text,2: .......... (b4) w0 = 0
-w-blocking-20261001/f-shim-kvm/guest.log,356,observation,text,4: 01........ (61) r2 = *(u32 *)(r1 +84)
-w-blocking-20261001/f-shim-kvm/guest.log,358,observation,text,5: 012....... (16) if w2 == 0x0 goto pc+10
-w-blocking-20261001/f-shim-kvm/guest.log,360,observation,text,6: .1........ (79) r6 = *(u64 *)(r1 +0)
-w-blocking-20261001/f-shim-kvm/guest.log,364,observation,text,8: 0.....6... (bf) r1 = r0
-w-blocking-20261001/f-shim-kvm/guest.log,366,observation,text,9: .1....6... (bf) r2 = r6
-w-blocking-20261001/f-shim-kvm/guest.log,370,observation,text,11: 0......... (16) if w0 == 0x0 go[    2.025975] f-load (103) used greatest stack depth: 13128 bytes left
-w-blocking-20261001/f-shim-kvm/guest.log,374,observation,text,12: 0......... (bc) w1 = w0
-w-blocking-20261001/f-shim-kvm/guest.log,376,observation,text,13: .1........ (67) r1 <<= 32
-w-blocking-20261001/f-shim-kvm/guest.log,378,observation,text,14: .1........ (c7) r1 s>>= 32
-w-blocking-20261001/f-shim-kvm/guest.log,386,observation,text,0: R1=ctx() R10=fp0
-w-blocking-20261001/f-shim-kvm/guest.log,386,field,R1,ctx()
-w-blocking-20261001/f-shim-kvm/guest.log,386,field,R10,fp0
-w-blocking-20261001/f-shim-kvm/guest.log,390,observation,text,0: (b7) r1 = 0                        ; R1=0
-w-blocking-20261001/f-shim-kvm/guest.log,390,field,R1,0
-w-blocking-20261001/f-shim-kvm/guest.log,398,observation,text,from 1 to 2: R10=fp0
-w-blocking-20261001/f-shim-kvm/guest.log,398,field,R10,fp0
-w-blocking-20261001/f-shim-kvm/guest.log,400,observation,text,2: R10=fp0
-w-blocking-20261001/f-shim-kvm/guest.log,400,field,R10,fp0
-w-blocking-20261001/f-shim-kvm/guest.log,402,observation,text,2: (b4) w0 = 0                        ; R0=0
-w-blocking-20261001/f-shim-kvm/guest.log,402,field,R0,0
-w-blocking-20261001/f-shim-kvm/guest.log,408,observation,text,"4: R1=mem_or_null(id=1,sz=152) R10=fp0"
-w-blocking-20261001/f-shim-kvm/guest.log,408,field,R1,"mem_or_null(id=1,sz=152)"
-w-blocking-20261001/f-shim-kvm/guest.log,408,field,R10,fp0
-w-blocking-20261001/f-shim-kvm/guest.log,412,observation,text,4: (61) r2 = *(u32 *)(r1 +84)
 w-blocking-20261001/f-shim-kvm/guest.log,416,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 w-blocking-20261001/f-shim-kvm/guest.log,422,observation,text,PROGRAM f_probe_entry FAIL fd=-2
 w-blocking-20261001/f-shim-kvm/guest.log,422,field,fd,-2
@@ -1047,10 +760,6 @@ w-blocking-20261001/f-shim-kvm/cases.json,0,json,[0].object,/workspaces/reposito
 w-blocking-20261001/f-shim-pipe_double_lock/rq-offsets.log,45,observation,text,/workspaces/repository/tools/componentizer/arch/ebpf/include/linux/mutex.h:20:29: error: use of undeclared identifier '__noinline__'
 w-blocking-20261001/f-shim-pipe_double_lock/rq-offsets.log,57,observation,text,/workspaces/repository/tools/componentizer/arch/ebpf/include/linux/mutex.h:27:29: error: use of undeclared identifier '__noinline__'
 w-blocking-20261001/f-shim-pipe_double_lock/rq-offsets.log,69,observation,text,/workspaces/repository/tools/componentizer/arch/ebpf/include/linux/mutex.h:34:29: error: use of undeclared identifier '__noinline__'
-w-blocking-20261001/f-shim-pipe_double_lock/rq-offsets.log,86,observation,text,198 |         case 2: set->sig[1] = 0;
-w-blocking-20261001/f-shim-pipe_double_lock/rq-offsets.log,95,observation,text,211 |         case 2: set->sig[1] = -1;
-w-blocking-20261001/f-shim-pipe_double_lock/rq-offsets.log,104,observation,text,242 |         case 2: set->sig[1] = 0;
-w-blocking-20261001/f-shim-pipe_double_lock/rq-offsets.log,113,observation,text,255 |         case 2: set->sig[1] = -1;
 w-blocking-20261001/f-shim-pipe_double_lock/rq-offsets.log,123,observation,text,/workspaces/repository/tools/componentizer/arch/ebpf/include/asm/uaccess.h:6:12: error: conflicting types for 'bpf_ebpfos_effect_current_handle'
 w-blocking-20261001/f-shim-pipe_double_lock/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-shim-pipe_double_lock/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
@@ -1084,7 +793,6 @@ w-blocking-20261001/mutex-arch-brd/rq-offsets-command.txt,1,observation,text,cla
 w-blocking-20261001/mutex-arch-brd/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/mutex-arch-brd/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/mutex-arch-brd/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-pipe_double_lock/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-pipe_double_lock/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-pipe_double_lock/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-pipe_double_lock/clang-version.txt,3,observation,text,Thread model: posix
@@ -1103,7 +811,6 @@ w-blocking-20261001/f-pipe_double_lock/rq-offsets-command.txt,1,observation,text
 w-blocking-20261001/f-pipe_double_lock/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-pipe_double_lock/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-pipe_double_lock/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-pipe_lock/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-pipe_lock/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-pipe_lock/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-pipe_lock/clang-version.txt,3,observation,text,Thread model: posix
@@ -1124,22 +831,11 @@ w-blocking-20261001/f-pipe_lock/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-pipe_lock/rq-offsets-command.txt,1,field,std,gnu11
 w-blocking-20261001/mutex-kunit-guest/qemu-exit-code.txt,1,observation,text,0
 w-blocking-20261001/mutex-kunit-guest/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00156-gdffaffb6e134-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT_DYNAMIC Thu Oct  1 12:25:39 UTC 2026"
-w-blocking-20261001/mutex-kunit-guest/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1 kunit.filter_glob=ebpfos-effect-services.*
-w-blocking-20261001/mutex-kunit-guest/guest.log,16,field,console,ttyS0
-w-blocking-20261001/mutex-kunit-guest/guest.log,16,field,init,/init
-w-blocking-20261001/mutex-kunit-guest/guest.log,16,field,panic,-1
-w-blocking-20261001/mutex-kunit-guest/guest.log,16,field,kunit.filter_glob,ebpfos-effect-services.*
-w-blocking-20261001/mutex-kunit-guest/guest.log,66,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/mutex-kunit-guest/guest.log,76,observation,text,[    0.002386] last_pfn = 0x140000 max_arch_pfn = 0x400000000
-w-blocking-20261001/mutex-kunit-guest/guest.log,82,observation,text,[    0.003116] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/mutex-kunit-guest/guest.log,254,observation,text,"[    1.658877]   ""trace_clock=local"""
-w-blocking-20261001/mutex-kunit-guest/guest.log,254,field,trace_clock,"local"""
 w-blocking-20261001/mutex-kunit-guest/guest.log,258,observation,text,[    1.671141] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
 w-blocking-20261001/mutex-kunit-guest/guest.log,286,observation,text,[    1.698707] # ebpfos-effect-services: pass:4 fail:0 skip:0 total:4
 w-blocking-20261001/mutex-kunit-guest/guest.log,288,observation,text,[    1.700690] # Totals: pass:4 fail:0 skip:0 total:4
 w-blocking-20261001/mutex-kunit-guest/guest.log,330,observation,text,[    1.848277] Failed to execute /init (error -2)
 w-blocking-20261001/mutex-kunit-guest/guest.log,334,observation,text,[    1.850758] Kernel panic - not syncing: Requested init /init failed (error -2).
-w-blocking-20261001/mutex-kunit-guest/guest.log,338,observation,text,[    1.851717] Tainted: [N]=TEST
 w-blocking-20261001/mutex-kunit-guest/guest.log,350,observation,text,[    1.851717]  panic+0x5e/0x60
 w-blocking-20261001/f-brd_alloc/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-brd_alloc/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
@@ -1162,10 +858,6 @@ w-blocking-20261001/f-brd_alloc/rq-offsets-command.txt,1,field,std,gnu11
 w-blocking-20261001/f-shim-brd_alloc/rq-offsets.log,45,observation,text,/workspaces/repository/tools/componentizer/arch/ebpf/include/linux/mutex.h:20:29: error: use of undeclared identifier '__noinline__'
 w-blocking-20261001/f-shim-brd_alloc/rq-offsets.log,57,observation,text,/workspaces/repository/tools/componentizer/arch/ebpf/include/linux/mutex.h:27:29: error: use of undeclared identifier '__noinline__'
 w-blocking-20261001/f-shim-brd_alloc/rq-offsets.log,69,observation,text,/workspaces/repository/tools/componentizer/arch/ebpf/include/linux/mutex.h:34:29: error: use of undeclared identifier '__noinline__'
-w-blocking-20261001/f-shim-brd_alloc/rq-offsets.log,86,observation,text,198 |         case 2: set->sig[1] = 0;
-w-blocking-20261001/f-shim-brd_alloc/rq-offsets.log,95,observation,text,211 |         case 2: set->sig[1] = -1;
-w-blocking-20261001/f-shim-brd_alloc/rq-offsets.log,104,observation,text,242 |         case 2: set->sig[1] = 0;
-w-blocking-20261001/f-shim-brd_alloc/rq-offsets.log,113,observation,text,255 |         case 2: set->sig[1] = -1;
 w-blocking-20261001/f-shim-brd_alloc/rq-offsets.log,123,observation,text,/workspaces/repository/tools/componentizer/arch/ebpf/include/asm/uaccess.h:6:12: error: conflicting types for 'bpf_ebpfos_effect_current_handle'
 w-blocking-20261001/f-shim-brd_alloc/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-shim-brd_alloc/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
@@ -1179,8 +871,6 @@ w-blocking-20261001/f-shim-brd_alloc/rq-offsets-command.txt,1,observation,text,c
 w-blocking-20261001/f-shim-brd_alloc/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-shim-brd_alloc/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-shim-brd_alloc/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/wait-btf-check.txt,1,observation,text,bpf_ebpfos_effect_wait_locked FUNC id=80
-w-blocking-20261001/wait-btf-check.txt,1,field,id,80
 w-blocking-20261001/combined/eventfd-layout.tsv,0,table,rows_excluding_header,3
 w-blocking-20261001/combined/eventfd-layout.tsv,1,table_row,columns,"{""llvm_type"": ""struct.task_struct"", ""class"": ""task_struct"", ""bytes"": ""1664"", ""align"": ""8""}"
 w-blocking-20261001/combined/eventfd-layout.tsv,2,table_row,columns,"{""llvm_type"": ""struct.eventfd_ctx"", ""class"": ""eventfd_ctx"", ""bytes"": ""48"", ""align"": ""8""}"
@@ -1337,42 +1027,19 @@ w-blocking-20261001/combined/eventfd-inventory.tsv,80,table_row,columns,"{""kind
 w-blocking-20261001/combined/eventfd-inventory.tsv,81,table_row,columns,"{""kind"": ""allocation_candidate"", ""function"": ""kmalloc_noprof"", ""class"": ""unknown"", ""address_space"": ""0"", ""location"": ""kernel/include/linux/slab.h:969""}"
 w-blocking-20261001/eventfd-no-provider/qemu-exit-code.txt,1,observation,text,1
 w-blocking-20261001/eventfd-no-provider/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00156-gdffaffb6e134-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT_DYNAMIC Thu Oct  1 12:25:39 UTC 2026"
-w-blocking-20261001/eventfd-no-provider/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-w-blocking-20261001/eventfd-no-provider/guest.log,16,field,console,ttyS0
-w-blocking-20261001/eventfd-no-provider/guest.log,16,field,init,/init
-w-blocking-20261001/eventfd-no-provider/guest.log,16,field,panic,-1
-w-blocking-20261001/eventfd-no-provider/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/eventfd-no-provider/guest.log,74,observation,text,[    0.002413] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/eventfd-no-provider/guest.log,254,observation,text,"[    1.566830]   ""trace_clock=local"""
-w-blocking-20261001/eventfd-no-provider/guest.log,254,field,trace_clock,"local"""
 w-blocking-20261001/eventfd-no-provider/guest.log,258,observation,text,[    1.575920] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
 w-blocking-20261001/eventfd-no-provider/guest.log,286,observation,text,[    1.603492] # ebpfos-effect-services: pass:4 fail:0 skip:0 total:4
 w-blocking-20261001/eventfd-no-provider/guest.log,288,observation,text,[    1.605505] # Totals: pass:4 fail:0 skip:0 total:4
-w-blocking-20261001/eventfd-no-provider/guest.log,336,observation,text,W_ROUTE mode=component handle=982273 native_before=0
-w-blocking-20261001/eventfd-no-provider/guest.log,336,field,mode,component
-w-blocking-20261001/eventfd-no-provider/guest.log,336,field,handle,982273
-w-blocking-20261001/eventfd-no-provider/guest.log,336,field,native_before,0
-w-blocking-20261001/eventfd-no-provider/guest.log,340,observation,text,W_READER_WAIT phase=wake elapsed_ms=250 cpu_ms=0
-w-blocking-20261001/eventfd-no-provider/guest.log,340,field,phase,wake
-w-blocking-20261001/eventfd-no-provider/guest.log,340,field,elapsed_ms,250
-w-blocking-20261001/eventfd-no-provider/guest.log,340,field,cpu_ms,0
 w-blocking-20261001/eventfd-no-provider/guest.log,342,observation,text,W_READ phase=wake result=8 errno=0 value=7
 w-blocking-20261001/eventfd-no-provider/guest.log,342,field,phase,wake
 w-blocking-20261001/eventfd-no-provider/guest.log,342,field,result,8
 w-blocking-20261001/eventfd-no-provider/guest.log,342,field,errno,0
 w-blocking-20261001/eventfd-no-provider/guest.log,342,field,value,7
-w-blocking-20261001/eventfd-no-provider/guest.log,350,observation,text,W_READER_WAIT phase=signal elapsed_ms=250 cpu_ms=0
-w-blocking-20261001/eventfd-no-provider/guest.log,350,field,phase,signal
-w-blocking-20261001/eventfd-no-provider/guest.log,350,field,elapsed_ms,250
-w-blocking-20261001/eventfd-no-provider/guest.log,350,field,cpu_ms,0
 w-blocking-20261001/eventfd-no-provider/guest.log,352,observation,text,W_READ phase=signal result=-1 errno=4 value=0
 w-blocking-20261001/eventfd-no-provider/guest.log,352,field,phase,signal
 w-blocking-20261001/eventfd-no-provider/guest.log,352,field,result,-1
 w-blocking-20261001/eventfd-no-provider/guest.log,352,field,errno,4
 w-blocking-20261001/eventfd-no-provider/guest.log,352,field,value,0
-w-blocking-20261001/eventfd-no-provider/guest.log,354,observation,text,W_ROUTE_STATS mode=component native_after=3
-w-blocking-20261001/eventfd-no-provider/guest.log,354,field,mode,component
-w-blocking-20261001/eventfd-no-provider/guest.log,354,field,native_after,3
 w-blocking-20261001/eventfd-no-provider/guest.log,356,observation,text,W_EVENTFD_FAIL mode=component errno=0
 w-blocking-20261001/eventfd-no-provider/guest.log,356,field,mode,component
 w-blocking-20261001/eventfd-no-provider/guest.log,356,field,errno,0
@@ -1395,97 +1062,11 @@ w-blocking-20261001/f-mutex-12/brd/brd_alloc/rq-offsets-command.txt,1,observatio
 w-blocking-20261001/f-mutex-12/brd/brd_alloc/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12/brd/brd_alloc/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12/brd/brd_alloc/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12/brd/brd_alloc/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12/brd/brd_alloc/driver.log,1,field,compile_exit,0
 w-blocking-20261001/f-mutex-12/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00156-gdffaffb6e134-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT_DYNAMIC Thu Oct  1 12:25:39 UTC 2026"
-w-blocking-20261001/f-mutex-12/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-w-blocking-20261001/f-mutex-12/guest.log,16,field,console,ttyS0
-w-blocking-20261001/f-mutex-12/guest.log,16,field,init,/init
-w-blocking-20261001/f-mutex-12/guest.log,16,field,panic,-1
-w-blocking-20261001/f-mutex-12/guest.log,66,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/f-mutex-12/guest.log,76,observation,text,[    0.002351] last_pfn = 0x140000 max_arch_pfn = 0x400000000
-w-blocking-20261001/f-mutex-12/guest.log,82,observation,text,[    0.003056] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-w-blocking-20261001/f-mutex-12/guest.log,180,observation,text,"libbpf: elf: section(2) .text, size 1904, link 0, flags 6, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,180,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,184,observation,text,"libbpf: elf: section(3) .rel.text, size 288, link 27, flags 40, type=9"
-w-blocking-20261001/f-mutex-12/guest.log,184,field,type,9
-w-blocking-20261001/f-mutex-12/guest.log,186,observation,text,"libbpf: elf: section(4) syscall, size 40, link 0, flags 6, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,186,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,190,observation,text,"libbpf: elf: section(5) .relsyscall, size 16, link 27, flags 40, type=9"
-w-blocking-20261001/f-mutex-12/guest.log,190,field,type,9
-w-blocking-20261001/f-mutex-12/guest.log,192,observation,text,"libbpf: elf: section(6) license, size 4, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,192,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,196,observation,text,"libbpf: elf: section(17) .BTF, size 6115, link 0, flags 0, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,196,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,198,observation,text,"libbpf: elf: section(19) .BTF.ext, size 1640, link 0, flags 0, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,198,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,200,observation,text,"libbpf: elf: section(21) .eh_frame, size 80, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,200,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,204,observation,text,"libbpf: elf: section(22) .rel.eh_frame, size 32, link 27, flags 40, type=9"
-w-blocking-20261001/f-mutex-12/guest.log,204,field,type,9
-w-blocking-20261001/f-mutex-12/guest.log,208,observation,text,"libbpf: elf: section(27) .symtab, size 1200, link 1, flags 0, type=2"
-w-blocking-20261001/f-mutex-12/guest.log,208,field,type,2
 w-blocking-20261001/f-mutex-12/guest.log,214,observation,text,OPEN_FAIL -2
-w-blocking-20261001/f-mutex-12/guest.log,228,observation,text,"libbpf: elf: section(2) .text, size 2840, link 0, flags 6, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,228,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,232,observation,text,"libbpf: elf: section(3) .rel.text, size 464, link 29, flags 40, type=9"
-w-blocking-20261001/f-mutex-12/guest.log,232,field,type,9
-w-blocking-20261001/f-mutex-12/guest.log,234,observation,text,"libbpf: elf: section(4) syscall, size 40, link 0, flags 6, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,234,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,238,observation,text,"libbpf: elf: section(5) .relsyscall, size 16, link 29, flags 40, type=9"
-w-blocking-20261001/f-mutex-12/guest.log,238,field,type,9
-w-blocking-20261001/f-mutex-12/guest.log,240,observation,text,"libbpf: elf: section(6) .rodata, size 32, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,240,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,242,observation,text,"libbpf: elf: section(7) .rel.rodata, size 48, link 29, flags 40, type=9"
-w-blocking-20261001/f-mutex-12/guest.log,242,field,type,9
-w-blocking-20261001/f-mutex-12/guest.log,246,observation,text,"libbpf: elf: section(8) license, size 4, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,246,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,250,observation,text,"libbpf: elf: section(19) .BTF, size 17682, link 0, flags 0, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,250,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,252,observation,text,"libbpf: elf: section(21) .BTF.ext, size 2648, link 0, flags 0, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,252,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,254,observation,text,"libbpf: elf: section(23) .eh_frame, size 80, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,254,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,258,observation,text,"libbpf: elf: section(24) .rel.eh_frame, size 32, link 29, flags 40, type=9"
-w-blocking-20261001/f-mutex-12/guest.log,258,field,type,9
-w-blocking-20261001/f-mutex-12/guest.log,262,observation,text,"libbpf: elf: section(29) .symtab, size 1680, link 1, flags 0, type=2"
-w-blocking-20261001/f-mutex-12/guest.log,262,field,type,2
 w-blocking-20261001/f-mutex-12/guest.log,268,observation,text,OPEN_FAIL -2
-w-blocking-20261001/f-mutex-12/guest.log,282,observation,text,"libbpf: elf: section(2) .text, size 1176, link 0, flags 6, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,282,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,286,observation,text,"libbpf: elf: section(3) .rel.text, size 416, link 33, flags 40, type=9"
-w-blocking-20261001/f-mutex-12/guest.log,286,field,type,9
-w-blocking-20261001/f-mutex-12/guest.log,288,observation,text,"libbpf: elf: section(4) syscall, size 32, link 0, flags 6, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,288,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,292,observation,text,"libbpf: elf: section(5) .relsyscall, size 16, link 33, flags 40, type=9"
-w-blocking-20261001/f-mutex-12/guest.log,292,field,type,9
-w-blocking-20261001/f-mutex-12/guest.log,294,observation,text,"libbpf: elf: section(6) .data, size 32, link 0, flags 3, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,294,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,296,observation,text,"libbpf: elf: section(7) .rel.data, size 32, link 33, flags 40, type=9"
-w-blocking-20261001/f-mutex-12/guest.log,296,field,type,9
-w-blocking-20261001/f-mutex-12/guest.log,300,observation,text,"libbpf: elf: section(8) .rodata.str1.1, size 6, link 0, flags 32, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,300,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,302,observation,text,"libbpf: elf: section(9) .bss, size 0, link 0, flags 3, type=8"
-w-blocking-20261001/f-mutex-12/guest.log,302,field,type,8
-w-blocking-20261001/f-mutex-12/guest.log,304,observation,text,"libbpf: elf: section(10) .rodata, size 144, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,304,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,306,observation,text,"libbpf: elf: section(11) .rel.rodata, size 32, link 33, flags 40, type=9"
-w-blocking-20261001/f-mutex-12/guest.log,306,field,type,9
-w-blocking-20261001/f-mutex-12/guest.log,310,observation,text,"libbpf: elf: section(12) license, size 4, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,310,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,314,observation,text,"libbpf: elf: section(23) .BTF, size 19147, link 0, flags 0, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,314,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,316,observation,text,"libbpf: elf: section(25) .BTF.ext, size 856, link 0, flags 0, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,316,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,318,observation,text,"libbpf: elf: section(27) .eh_frame, size 80, link 0, flags 2, type=1"
-w-blocking-20261001/f-mutex-12/guest.log,318,field,type,1
-w-blocking-20261001/f-mutex-12/guest.log,322,observation,text,"libbpf: elf: section(28) .rel.eh_frame, size 32, link 33, flags 40, type=9"
-w-blocking-20261001/f-mutex-12/guest.log,322,field,type,9
-w-blocking-20261001/f-mutex-12/guest.log,326,observation,text,"libbpf: elf: section(33) .symtab, size 1032, link 1, flags 0, type=2"
-w-blocking-20261001/f-mutex-12/guest.log,326,field,type,2
 w-blocking-20261001/f-mutex-12/guest.log,332,observation,text,OPEN_FAIL -2
 w-blocking-20261001/f-mutex-12/kernel-head.txt,1,observation,text,70335a99211417cfb9100ed55f0e0b45c454bcf5
-w-blocking-20261001/f-mutex-12/pipe/pipe_fcntl/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12/pipe/pipe_fcntl/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12/pipe/pipe_fcntl/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12/pipe/pipe_fcntl/clang-version.txt,3,observation,text,Thread model: posix
@@ -1504,9 +1085,6 @@ w-blocking-20261001/f-mutex-12/pipe/pipe_fcntl/rq-offsets-command.txt,1,observat
 w-blocking-20261001/f-mutex-12/pipe/pipe_fcntl/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12/pipe/pipe_fcntl/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12/pipe/pipe_fcntl/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12/pipe/pipe_fcntl/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12/pipe/pipe_fcntl/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12/pipe/anon_pipe_read/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12/pipe/anon_pipe_read/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12/pipe/anon_pipe_read/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12/pipe/anon_pipe_read/clang-version.txt,3,observation,text,Thread model: posix
@@ -1525,9 +1103,6 @@ w-blocking-20261001/f-mutex-12/pipe/anon_pipe_read/rq-offsets-command.txt,1,obse
 w-blocking-20261001/f-mutex-12/pipe/anon_pipe_read/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12/pipe/anon_pipe_read/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12/pipe/anon_pipe_read/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12/pipe/anon_pipe_read/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12/pipe/anon_pipe_read/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12/pipe/pipe_wait_writable/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12/pipe/pipe_wait_writable/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12/pipe/pipe_wait_writable/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12/pipe/pipe_wait_writable/clang-version.txt,3,observation,text,Thread model: posix
@@ -1546,9 +1121,6 @@ w-blocking-20261001/f-mutex-12/pipe/pipe_wait_writable/rq-offsets-command.txt,1,
 w-blocking-20261001/f-mutex-12/pipe/pipe_wait_writable/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12/pipe/pipe_wait_writable/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12/pipe/pipe_wait_writable/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12/pipe/pipe_wait_writable/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12/pipe/pipe_wait_writable/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12/pipe/pipe_release/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12/pipe/pipe_release/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12/pipe/pipe_release/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12/pipe/pipe_release/clang-version.txt,3,observation,text,Thread model: posix
@@ -1567,9 +1139,6 @@ w-blocking-20261001/f-mutex-12/pipe/pipe_release/rq-offsets-command.txt,1,observ
 w-blocking-20261001/f-mutex-12/pipe/pipe_release/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12/pipe/pipe_release/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12/pipe/pipe_release/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12/pipe/pipe_release/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12/pipe/pipe_release/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12/pipe/pipe_lock/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12/pipe/pipe_lock/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12/pipe/pipe_lock/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12/pipe/pipe_lock/clang-version.txt,3,observation,text,Thread model: posix
@@ -1588,9 +1157,6 @@ w-blocking-20261001/f-mutex-12/pipe/pipe_lock/rq-offsets-command.txt,1,observati
 w-blocking-20261001/f-mutex-12/pipe/pipe_lock/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12/pipe/pipe_lock/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12/pipe/pipe_lock/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12/pipe/pipe_lock/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12/pipe/pipe_lock/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12/pipe/pipe_unlock/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12/pipe/pipe_unlock/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12/pipe/pipe_unlock/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12/pipe/pipe_unlock/clang-version.txt,3,observation,text,Thread model: posix
@@ -1609,9 +1175,6 @@ w-blocking-20261001/f-mutex-12/pipe/pipe_unlock/rq-offsets-command.txt,1,observa
 w-blocking-20261001/f-mutex-12/pipe/pipe_unlock/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12/pipe/pipe_unlock/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12/pipe/pipe_unlock/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12/pipe/pipe_unlock/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12/pipe/pipe_unlock/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12/pipe/pipe_double_lock/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12/pipe/pipe_double_lock/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12/pipe/pipe_double_lock/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12/pipe/pipe_double_lock/clang-version.txt,3,observation,text,Thread model: posix
@@ -1630,9 +1193,6 @@ w-blocking-20261001/f-mutex-12/pipe/pipe_double_lock/rq-offsets-command.txt,1,ob
 w-blocking-20261001/f-mutex-12/pipe/pipe_double_lock/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12/pipe/pipe_double_lock/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12/pipe/pipe_double_lock/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12/pipe/pipe_double_lock/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12/pipe/pipe_double_lock/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12/pipe/pipe_fasync/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12/pipe/pipe_fasync/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12/pipe/pipe_fasync/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12/pipe/pipe_fasync/clang-version.txt,3,observation,text,Thread model: posix
@@ -1651,9 +1211,6 @@ w-blocking-20261001/f-mutex-12/pipe/pipe_fasync/rq-offsets-command.txt,1,observa
 w-blocking-20261001/f-mutex-12/pipe/pipe_fasync/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12/pipe/pipe_fasync/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12/pipe/pipe_fasync/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12/pipe/pipe_fasync/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12/pipe/pipe_fasync/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12/pipe/anon_pipe_write/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12/pipe/anon_pipe_write/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12/pipe/anon_pipe_write/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12/pipe/anon_pipe_write/clang-version.txt,3,observation,text,Thread model: posix
@@ -1672,9 +1229,6 @@ w-blocking-20261001/f-mutex-12/pipe/anon_pipe_write/rq-offsets-command.txt,1,obs
 w-blocking-20261001/f-mutex-12/pipe/anon_pipe_write/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12/pipe/anon_pipe_write/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12/pipe/anon_pipe_write/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12/pipe/anon_pipe_write/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12/pipe/anon_pipe_write/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12/pipe/pipe_wait_readable/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12/pipe/pipe_wait_readable/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12/pipe/pipe_wait_readable/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12/pipe/pipe_wait_readable/clang-version.txt,3,observation,text,Thread model: posix
@@ -1693,9 +1247,6 @@ w-blocking-20261001/f-mutex-12/pipe/pipe_wait_readable/rq-offsets-command.txt,1,
 w-blocking-20261001/f-mutex-12/pipe/pipe_wait_readable/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12/pipe/pipe_wait_readable/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12/pipe/pipe_wait_readable/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12/pipe/pipe_wait_readable/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12/pipe/pipe_wait_readable/driver.log,1,field,compile_exit,0
-w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/clang-version.txt,3,observation,text,Thread model: posix
@@ -1714,8 +1265,6 @@ w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/rq-offsets-command.txt,1,observat
 w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/rq-offsets-command.txt,1,field,target,bpf
 w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/rq-offsets-command.txt,1,field,mcpu,v3
 w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/rq-offsets-command.txt,1,field,std,gnu11
-w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/driver.log,1,observation,text,compile_exit=0
-w-blocking-20261001/f-mutex-12/pipe/pipe_ioctl/driver.log,1,field,compile_exit,0
 w-blocking-20261001/f-mutex-12/build-summary.tsv,0,table,rows_excluding_header,12
 w-blocking-20261001/f-mutex-12/build-summary.tsv,1,table_row,columns,"{""unit"": ""pipe"", ""function"": ""pipe_lock"", ""compile_rc"": ""0"", ""mutex_imports"": """"}"
 w-blocking-20261001/f-mutex-12/build-summary.tsv,2,table_row,columns,"{""unit"": ""pipe"", ""function"": ""pipe_unlock"", ""compile_rc"": ""0"", ""mutex_imports"": """"}"
