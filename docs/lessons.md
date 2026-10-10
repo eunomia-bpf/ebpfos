@@ -739,7 +739,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A timer-dependent release helper delayed an in-flight timer test](lessons/px1-timer-release-progress.md) — A switching test’s release mechanism depended on another timer wakeup.
 - [JIT return thunks belong to the emitted dependency closure](lessons/jit-return-thunk-closure.md) — Mitigation-selected return code introduced dependencies absent from the source BPF graph.
 - [Queued callbacks retain code and captured state layout](lessons/px1-queued-callback-state.md) — An RCU grace period completed while queued jobs still held old code and old-layout payloads.
-- [Placed JIT instructions also needed matching fault fixups](lessons/jit-fault-fixup-placement.md) — Resolved map immediates, moved exception entries and the successor’s consulted recovery state were separate obligations; cross-load byte equivalence remained structural.
+- [Placed JIT instructions also needed matching fault fixups](lessons/jit-fault-fixup-placement.md) — Resolved operands, moved exception entries, successor recovery state and its non-JIT lookup/handler build were separate obligations; byte comparisons remained structural.
 - [An invalidation reply did not establish pathname withdrawal](lessons/fuse-invalidation-visible-state.md) — Targeted FUSE notification errors coexisted with a still-visible stale cached entry.
 - [A workqueue flush did not finish a self-rearming chain](lessons/px1-work-flush-generations.md) — A later work generation survived the flush that drained the preceding generation.
 - [Rollback preserved state but lost a suppressed work invocation](lessons/px1-rollback-pending-work.md) — Enabling the drained old item did not recreate its rejected tail enqueue.
