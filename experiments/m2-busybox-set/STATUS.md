@@ -18,6 +18,8 @@ Canonical LLVM 18.1.3 IR/BTF and stock Linux `2d3e88d9f`; image `b068d04e3e74`, 
 
 Completed admission gains: `acpi_is_pnp_device`, `build_open_how`, `copy_cpu_funcs`, `in_gate_area`, `set_sched_topology`, `topology_reset_possible_cpus_up`. Closure gains: `build_open_how`, `copy_cpu_funcs`, `topology_reset_possible_cpus_up`. All six lie outside frozen CORE. [Named changes CSV](STATUS-162136-changes.csv) retains compilation gains too.
 
+[Audited WK delta/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-delta.md) retains the final 117.46-minute controller window, including report/audit/publication; the few-minute target remains unmet. [WK `181917` start/CSV](../../docs/history/wk-runs/wk-20261010T181917Z-start.md) is active; no new verdict is joined.
+
 The parent RTC entry still stops before its named-body check; the separate repair is not added to these full-run totals. [V separate native/eBPF oracle/CSV](../v-verifier/INTEGER-SRET-ABI-20261010.md) preserves all open-how return bytes. Other owners' representative differential obligations remain; stock admission is not source equivalence or execution.
 
 Main normalized barriers: dependency not compiled 9490; typed CPU/context storage assembly 3711; unresolved indirect target set 2168. [WK STATUS](../wk-whole-kernel/STATUS.md) retains cause/callee rankings; [counts CSV](STATUS-162136-counts.csv) preserves stages and input context.
