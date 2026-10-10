@@ -321,6 +321,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-19:** [A -524 test-run return was not execution](../lessons/test-run-not-execution.md) — Execution credit withheld for unsupported -524; load and execution kept separate.
 - **09-19:** [A 32-bit test-run result could not carry a 64-bit sentinel](../lessons/test-run-return-width.md) — 32-bit transport scope established; full sentinel checked through actual storage.
 - **09-19:** [A timed loop guard could skip Linux work](../lessons/timed-loop-truncation.md) — Time-cut shortcut rejected; complete continuation and cleanup remain **open**.
+- **09-19:** [Inlining broke a shape assertion while preserving its safety discriminator](../lessons/optimization-shape-versus-semantic-negative-control.md) — Semantic discriminator remained intact; final repair of the historical shape assertion is unrecorded.
+- **09-19:** [A reduced reproducer omitted the provenance relation machinery](../lessons/minimal-fixture-omitted-provenance-relations.md) — Reduced fixture retained only as a shape reference; standalone reproduction remained unestablished.
 - **09-20:** [Spills preserved a register class but lost its caller-frame identity](../lessons/caller-frame-origin-through-spills.md) — Bytecode analysis retired; faithful caller/effect preservation remains **open**.
 - **09-20:** [A missing producer write looked like a pointer-verifier failure](../lessons/dropped-out-parameter-effects.md) — Producer diagnosis corrected; faithful full producer closure remains **open**.
 - **09-20:** [Operator precedence made a register guard reject every normal opcode](../lessons/generated-guard-precedence.md) — Fixed in the recorded scope.

@@ -394,6 +394,7 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Measurement
 
+- [Inlining broke a shape assertion while preserving its safety discriminator](lessons/optimization-shape-versus-semantic-negative-control.md) — A test that requires an intermediate call to remain can fail after valid inlining even when the intended negative safety property is still enforced.
 - [Register assignments were mistaken for result fields](lessons/verifier-register-traces-versus-key-data.md) — Guest key-data parsing excluded verifier register-state tokens that had been mistaken for published measurements.
 
 - [An unroll request left an admitted bounded inspection loop](lessons/unroll-request-retained-loop.md) — Final bytecode and stock logs established the retained loop despite source unroll hints and compiler warnings.
@@ -607,6 +608,7 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Infrastructure
 
+- [A reduced reproducer omitted the provenance relation machinery](lessons/minimal-fixture-omitted-provenance-relations.md) — A small fixture that reproduces a call shape may still omit the analysis inputs needed to run the real pass.
 - [A shadowed local variable stopped slab image generation](lessons/generator-variable-shadowing.md) — An orchestration generator can fail before producing an image because a local variable accidentally replaces another value.
 - [A completed workload emitted the final semantic row twice](lessons/duplicate-semantic-row-emission.md) — A runner can execute the intended workload and still produce invalid evidence by emitting one semantic observation twice.
 - [Whole-image cleanup lacked publication of its analysis and CSV](lessons/raw-retention-before-data-publication.md) — Required explicit-path data publication now precedes raw deletion; publication failure retains the payloads.
