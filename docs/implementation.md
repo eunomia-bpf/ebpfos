@@ -68,14 +68,14 @@ raw outputs compressed.
 | LS | assistant (assistant model) | Historical review extended: 188 lessons with trade-offs and evidence in [the grouped index](lessons.md), through source `bce656d7`; current compiler/runtime lessons delivered before short earlier-workload lessons | [Current review/checks](history/2026-10-10-lessons-end-state-review.md), [first review](history/2026-10-10-lessons-review.md) and [prior continuation](history/2026-10-10-lessons-review-continuation.md); all 34 starting entries preserved; later source findings remain for continuation |
 | PX1 | assistant (assistant model) | Prototypes: components, switching and the runtime (live replacement, layout migration, effect ledger, waits, rollback, per-process views) | `experiments/proto/<name>/README.md` per prototype; lessons when they teach one |
 | PX2 | assistant (assistant model) | Prototypes: verification and code generation (largest core functions, code quality, dispatch cost, typed-pointer model gap, loops, stack) | Same |
-| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; eleven measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
+| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; twelve measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
 | RW1–RW3, OM1, OM2 | — | Stopped; their documents stay as written | — |
 | Q, I, R, S, M3, LK | — | Stopped | — |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests of compiled closures against native Linux run separately | Mismatches reported as defects with the failing input |
 
 ## PX3 prototypes
 
-Eleven controls measured and published individually on 2026-10-10. Native code
+Twelve controls measured and published individually on 2026-10-10. Native code
 and entry carriers are confined to the experiments; these are prototype
 observations, not WK admission gains or whole-kernel execution claims.
 Every README gives its exact scope, image/compiler identity and compressed
@@ -94,10 +94,11 @@ raw path. Raw logs are compressed; inputs and images were read in place.
 | [JIT return linking](../experiments/proto/bootstrap-jit-linking/README.md) | Mitigation-enabled constant-return JIT text depends on measured `retbleed_return_thunk`; moving exact text without the binding causes KVM shutdown. |
 | [SWAPGS entry state](../experiments/proto/swapgs-entry-state/README.md) | 64 native swaps alternate mapped bases at CPL 0. Privilege does not identify active GS ownership. |
 | [Boot loader stages](../experiments/proto/bootstrap-loader-stages/README.md) | Two instructions/27 JIT bytes execute before workqueue initialization and at four initcall stages; bad-pointer controls reject at all five. Early descriptor publication faults on an uninitialized anonymous inode; late publication works. Early timing remains unresolved. |
+| [Syscall user memory](../experiments/proto/syscall-user-memory/README.md) | 48 native/BPF cases pass their stated contracts. Both helpers compile to 15 instructions/87 JIT bytes. Seven partial copies retain native prefixes that the BPF helper clears; nofault access fails on a valid nonresident mapping. Scalar dereference and sleeping-helper misuse reject. |
 
 Next prototype questions: loading earlier than the measured pre-workqueue
-point, and the extra BTF/kfunc prerequisites of typed components; task-register
-and user-pointer typing for a syscall with real user-memory effects; inherited
+point, and the extra BTF/kfunc prerequisites of typed components; actual
+task-register typing and user writes at syscall entry; inherited
 IRQ/RCU state at a hard interrupt entry; actual NMI arrival during a GS entry
 sequence; acquire/release message passing and contention costs of the
 locked-atomic barrier. These are
