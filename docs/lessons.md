@@ -331,7 +331,9 @@ The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup
 - [A provider load mode rejected the calls its source required](lessons/provider-call-mode-contract.md) — A mode/image contract must permit the actual calls; a stock label alone does not identify it.
 - [The runtime BTF retained a function signature but lost its effect tags](lessons/effect-tags-lost-at-btf-emission.md) — Final signatures do not establish that source effect annotations survived emission.
 - [Source inventories did not establish exclusive ownership](lessons/source-census-authority.md) — Missing pointer members, interior aliases and ambiguous views limited discovery claims.
+- [Compiler retention references were counted as runtime registration](lessons/compiler-retention-versus-runtime-registration.md) — llvm.used references retained definitions but supplied no runtime ops binding or object owner.
 - [Different field names were assigned owners for overlapping storage](lessons/overlapping-btf-member-ownership.md) — A single writer source per field name did not establish disjoint bytes; overlapping BTF members remained ambiguous.
+- [LLVM and BTF member numbers did not identify the same field](lessons/llvm-btf-member-index-mismatch.md) — Match a unique layout, byte offset and table-pointer type; LLVM and BTF field indices can differ.
 - [Pointer canonicalization erased an explicit first-field path](lessons/zero-offset-member-path.md) — Equal byte addresses can retain different source member paths.
 - [A bitfield access was labeled with the storage word's first member](lessons/bitfield-storage-word-versus-member-identity.md) — Recover the actual member and bit span before converting a word-level observation into a typed field import.
 - [An arena reservation was not a trapping guard page](lessons/reserved-arena-guard.md) — Allocation exclusion did not detect invalid accesses.
