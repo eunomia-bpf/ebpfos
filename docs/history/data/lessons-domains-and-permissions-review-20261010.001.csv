@@ -1,0 +1,207 @@
+member,line_in_preview,record,key,value
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,summary.source,73f21d6e42289102715401366ffebc4ebab371b0
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,summary.base,685bdb21a3154bc301ab60613c93b759e60c3264
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,52
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,6668
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,3610
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,summary.history_files,12375
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3301
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6077005103
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,66
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,records.length,12407
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,chronology.length,6668
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,52
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],e7651c448f02b089d2f05f4742d3f1c52103c6be 2026-10-10 WK: publish whole-image compilation and stock admission results
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],71bd6151cf46340ee1ee4634c02b447aa01578c4 2026-10-10 SC: separate inaccessible call effects from source writes
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],5f05d66aa2795e122652c21978d1b5e7089a48c4 2026-10-10 WK: publish measured analysis and CSV before retention
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],8d3d85387660abb336ea93f954f688982d55085c 2026-10-10 proto: separate device register decoding from DMA completion
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],2f32313e234310212f62296c72096048d890c633 2026-10-10 docs(data): explain closing controls and record newly aged retirement
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],159a3115f9dd87c21ba51f962e18a0f2e51ad6e9 2026-10-10 docs(m2): restore report-linked extracts removed by data refresh
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],84e8091e2ecfab543df4c051fa50f75950b82dd4 2026-10-10 docs(m2): rank common core from completed WK 073245 graph
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],17b7eaf4ceb9c0410dcc43eeec1c0224e7d06407 2026-10-10 docs(data): record 3 retained runs through 2026-10-10
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],9518cf0c2c6ecec3b2660aa3d28df594e87ec04d 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],31c638bda8c0712ca2520257dbf508f3ccead80f 2026-10-10 docs: trace retired July gates and stale current instructions
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],cf78144be6fec5fbca85d842f51d26be8f17b009 2026-10-10 U: confirm subtraction-loop admission in completed WK run
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],0c64a037f7f14b3a94c17239fab4acd7f0281c55 2026-10-10 wk: publish audited whole-image named gains and regression
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],c3f83033c3bbe0877ca94295ae6a271c98318572 2026-10-10 docs(data): explain archived comparisons and protect active WK evidence
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],93e53da84bde5211f22242450307f8b97a44abb7 2026-10-10 PX1: measure native copy retry after retained-prefix mutation
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],aacbf1c0de1fdc593494149120b93f317347c9f1 2026-10-10 docs(m2): join completed WK 073245 admissions and closure gains
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],121d15026ba943e2fe819a5b1c9806cc76d4c7bc 2026-10-10 docs: bound July lifecycle and kernel-build concurrency repairs
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],5ece84b7de4b9bff63394a6719d21b7474835c6e 2026-10-10 docs(data): record 3 retained runs through 2026-10-10
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],3f385d6cf6b1551fa602a15b0b42d8f26885438b 2026-10-10 docs(U): align lane acceptance with completed WK verdicts
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],1b3c0eec6e358eceffd3f933ef54e81dc3c73ce8 2026-10-10 proto: measure branch-walk count range and stock verification work
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],33bbb6416b20a52f4fa25f7a2544c6103a42d272 2026-10-10 wk: record started post-cache single-plugin replay
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],56ed2d60e9e5976b6fbc316dd772ef7e6156547e 2026-10-10 asm: report the MC instruction that refused lifting
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],4bedb85b1fe7b2df9445498b08656051bcab081f 2026-10-10 docs: record July organization and KVM-build history cross-check
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],702c6f7f90f411ad911d124e6a68c4318072be66 2026-10-10 fix(data): preserve report-owned extracts during record refresh
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],67ff8a83005ff35097d7938f404db72953a6d3c0 2026-10-10 docs: complete changing-direction and surviving-prefix trade-offs
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],b527638f72defdb16f05634a3021e1f9c97908ec 2026-10-10 SC: refresh call barriers from completed WK 073245
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],8f4b93ec387fa53ee219e70f46f07c03f30c7569 2026-10-10 docs(data): record compressed storage for completed M2 report joins
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],652571f97821d8550a72692a928d68f15128c10c 2026-10-10 docs(data): retain M2 report raw compressed after analysis publication
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],7392c837eb40ae6faee59af2312a1e8c11c860e4 2026-10-10 docs(data): record 3 retained runs through 2026-10-10
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],5ab0ba9410e71a6e917c96598864a387d9995876 2026-10-10 docs(data): record cleanup of 2 published raw entries
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],16f90869f6501887c00a158502308410b7b5ff3b 2026-10-10 docs: distinguish complete preparation coverage and bounded proof costs
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],de9ec012fcce8525b5a2951813a7ae1f447456ae 2026-10-10 docs(data): link completed M2 headline extracts and compressed report storage
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],7b9d98ecde1b1dc55c46de5dc818b2bd44fb9fe4 2026-10-10 docs: record registered-object reachability and revocation trade-offs
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],c8692141c92ef14694468b853b6e60cbcf0fc608 2026-10-10 proto: measure DMA source contents through completion
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],a88d5e842af8a7bce9862ba869095fa167d58c13 2026-10-10 docs: record completed WK join and report-extract preservation repair
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],e5a6943d3a3e24c6a51df6d2c644bfca813cdccb 2026-10-10 docs: complete copy-mutation and count-range lesson records
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],77edebb4dc34a979c701900d6481c02f6f53566a 2026-10-10 docs(data): condense complete SC publication metadata before retirement
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],df368408d7813dfa8ed0d3008bc900d4ca755389 2026-10-10 docs: index disabled device reads and repeated failed module loads
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],de4316d35e3d665d546b689467f23fec0bd79e97 2026-10-10 docs(data): retire aged published SC publication metadata raw
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],d4a1bd6cfa63863abe558b88f493e09cf207e99d 2026-10-10 docs(data): index aged SC metadata raw retirement
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],5d6b7a9bb383e614a06183b23b31612218d16be2 2026-10-10 wk: refresh cached policy before sequential runner reload
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],08b4d743383d21699299e04d2261767c433807fa 2026-10-10 docs: record completed M2 join and current data retirement queue
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],6b1baea1f8a5715459e56aabfc721c908e88368c 2026-10-10 proto: measure guarded count bounds lost before branch-walk loop
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],33149b9ebc33c69dd230e2cdcec938f3f69e012a 2026-10-10 docs(data): recover planner summary and identify its reused counter
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],428e901a6d1671ca01e67eb9db1bebcf54bad75d 2026-10-10 docs: qualify kernel replacement overlap and symlink lifetime evidence
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],a52dc1143215945a8b59003855847540219b47da 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],d45e3e2618c8983fafa7f7c66e12509d0dcb0529 2026-10-10 PX1: measure native copy recovery through a protected prefix
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],6ae6156776b1faa2a99e7a12b57dccbdbec9325c 2026-10-10 docs: explain conservative dispatch and non-sleeping publication trade-offs
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],11cbff571024f9b1c9c0245e7eccce0cebacdc0b 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],4bb77edb970c3f547eba70e6472ebf0b200a088f 2026-10-10 docs: publish copy recovery and count-range review with key data
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],0f61fc6b3db3c57a90c5a7b6b028207b37596698 2026-10-10 docs: checkpoint pre-October VFS publication and lifetime audit
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],17e8c5d3b175c481f40fef29c7d10c9a7c80815f 2026-10-10 docs: update lessons lane review boundary and retained evidence
+lessons-domains-and-permissions-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],73f21d6e42289102715401366ffebc4ebab371b0 2026-10-10 proto: measure interrupt acknowledgment register effects
+lessons-domains-and-permissions-review-20261010:artifact-counts,0,json,regular_files,1
+lessons-domains-and-permissions-review-20261010:artifact-counts,0,json,member_bytes,738588
+lessons-domains-and-permissions-review-20261010:artifact-counts,0,json,extensions..gz,1
