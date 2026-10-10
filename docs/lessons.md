@@ -265,6 +265,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [A successful quit command did not establish service termination](lessons/quit-command-versus-service-termination.md) — A successful command that requests shutdown does not prove that the service has exited or released its listener.
+- [Twenty samples made nearest-rank p99 the maximum](lessons/sparse-tail-percentile-is-maximum.md) — A high percentile from a small sample can simply select the largest observation.
 - [An unattached row did not establish a never-attached control](lessons/unattached-row-versus-never-attached-control.md) — A baseline row with no program currently attached does not prove that the surrounding process or system never activated the hook.
 - [A PASS policy measured the complete hook path](lessons/pass-policy-versus-static-branch-cost.md) — A policy returning PASS still pays every operation required to reach and invoke it.
 - [Sample count was treated as a computed confidence interval](lessons/sample-count-without-confidence-interval.md) — Having several samples does not mean a confidence interval has been calculated.
@@ -386,6 +388,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Build cleanup failed under the redirected directory view](lessons/cleanup-under-redirected-directory-view.md) — A cleanup traversal can observe a policy’s virtual names rather than the physical build tree it was written to remove.
 - [Host benchmark overrides were not forwarded to guest Make](lessons/host-knobs-not-forwarded-to-guest.md) — An orchestration variable set on the host does not automatically configure a new Make invocation inside a VM.
 - [The guest overlay could not serve as an OverlayFS upper](lessons/overlayfs-upper-on-guest-overlay.md) — A writable guest path is not necessarily a supported upper filesystem for another OverlayFS mount.
 - [A Make recipe lost status in the next shell](lessons/make-recipe-shell-status-lifetime.md) — Variables assigned in one Make recipe shell do not survive into a later recipe line’s shell.

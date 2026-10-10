@@ -25,6 +25,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-14:** [A Search-capable server did not make grep use its index](../lessons/feature-present-but-unexercised-backend.md) — Indexed CLI performance withheld; semantic and helper-test evidence separated.
 - **06-14:** [Nginx’s default worker owner did not fit the mapped guest filesystem](../lessons/nginx-mapped-guest-ownership.md) — Fixed in the recorded scope.
 - **06-14:** [A runtime checksum was not an independent mutation witness](../lessons/self-reported-forensic-witness.md) — Observation design corrected; review was not an executed mutation experiment.
+- **06-14:** [A successful quit command did not establish service termination](../lessons/quit-command-versus-service-termination.md) — Historical wording repaired; that review did not execute full teardown observation.
 - **06-15:** [A quantile of batch averages was called syscall tail latency](../lessons/batch-quantiles-versus-call-latency.md) — Batch-mean scope corrected; individual syscall tails were not measured.
 - **06-15:** [A basename or broad parent rule selected the wrong sibling](../lessons/path-selection-key-scope.md) — Fixed in the recorded scope.
 - **06-15:** [Several policy objects did not establish a need for programmable selection](../lessons/policy-count-without-algorithmic-necessity.md) — Necessity claim withheld; the old selection route was retired.
@@ -44,6 +45,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-15:** [Host benchmark overrides were not forwarded to guest Make](../lessons/host-knobs-not-forwarded-to-guest.md) — Historical guest parameter forwarding repaired.
 - **06-15:** [Several documents appeared to own the current claims](../lessons/competing-current-claim-documents.md) — Historical routing consolidated; current rule ownership lives in AGENTS.md.
 - **06-15:** [Different cohorts and recipes were compared as one compiler delta](../lessons/measurement-identity-drift.md) — Fixed in the recorded scope.
+- **06-15:** [Build cleanup failed under the redirected directory view](../lessons/cleanup-under-redirected-directory-view.md) — Historical rebuild preparation repaired; complete directory-operation semantics remain open.
+- **06-15:** [Twenty samples made nearest-rank p99 the maximum](../lessons/sparse-tail-percentile-is-maximum.md) — Historical interpretation corrected; current performance distributions remain to be established.
 - **06-16:** [Different source directories changed the build oracle](../lessons/differential-build-source-paths.md) — Same-tree oracle repaired; preprocessing scope retained.
 - **06-16:** [Two manifest entries tried to mount the same visible path](../lessons/alias-manifest-duplicate-destinations.md) — Directory/name deduplication repaired the recorded bind-mount harness.
 - **06-16:** [Mounting a FUSE view could hide its own backing files](../lessons/mount-hides-fuse-backing.md) — Hazard avoided in the historical backing/mount layout; no failed recursive run claimed.
