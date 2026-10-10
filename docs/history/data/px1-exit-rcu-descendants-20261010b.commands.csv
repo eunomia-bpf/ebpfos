@@ -1,0 +1,59 @@
+record,detail
+commands.json.gz,"[
+  [
+    ""make"",
+    ""-s"",
+    ""-C"",
+    ""/workspaces/repository/kernel"",
+    ""O=/workspaces/repository/.build/kvm-test-kernel-x86_64"",
+    ""M=/workspaces/repository/results/px1-exit-rcu-descendants-20261010b/px1-kaxy9zjd/module"",
+    ""-j2"",
+    ""modules""
+  ],
+  [
+    ""g++"",
+    ""-std=c++17"",
+    ""-O2"",
+    ""-static"",
+    ""-pthread"",
+    ""-Wall"",
+    ""-Wextra"",
+    ""-Werror"",
+    ""/workspaces/repository/experiments/proto/exit-rcu-descendants/client.cpp"",
+    ""-o"",
+    ""/workspaces/repository/results/px1-exit-rcu-descendants-20261010b/px1-kaxy9zjd/root/client""
+  ],
+  [
+    ""cpio"",
+    ""--null"",
+    ""-o"",
+    ""-H"",
+    ""newc"",
+    ""--quiet""
+  ],
+  [
+    ""qemu-system-x86_64"",
+    ""-enable-kvm"",
+    ""-cpu"",
+    ""host"",
+    ""-smp"",
+    ""4"",
+    ""-m"",
+    ""512"",
+    ""-kernel"",
+    ""/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage"",
+    ""-initrd"",
+    ""/workspaces/repository/results/px1-exit-rcu-descendants-20261010b/px1-kaxy9zjd/initrd.gz"",
+    ""-append"",
+    ""console=ttyS0 loglevel=7 panic=-1 kunit.enable=0"",
+    ""-nographic"",
+    ""-no-reboot""
+  ]
+]
+"
+host-identities.txt.gz,"gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+GNU ld (GNU Binutils for Ubuntu) 2.42
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+"
+build.log.gz,
