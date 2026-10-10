@@ -30,6 +30,8 @@ Inspect optimized control IR before attributing a load failure to the intended o
 
 ## Two frozen allocations, measured 2026-10-10
 
+Evidence owner: [59f9448a](https://github.com/eunomia-bpf/ebpfos/commit/59f9448a). This repairs the eligible single-select form; it does not reclassify the failed earlier overflow control as admitted.
+
 WK `001808` records `amd_pmu_event_map` rejecting unbounded pointer arithmetic.
 Its source selects two complete ten-word immutable arrays before indexing;
 neither matcher saw a global at the selected base. Distributing the scalar
@@ -45,3 +47,5 @@ returns. Host controls include an index valid only in the selected longer
 array, modular wraparound, chained offsets, argument-producing effects and
 eight exclusions. Raw: `results/v-selected-address-20261010.tar.gz`.
 The expected WK gain is one function; its full-run delta remains pending.
+
+Both candidate reads fold to scalars within the pass, so selection introduces no speculative memory read from the unselected allocation. Actual extents may differ; mutable, unknown, interposable, volatile/atomic or undefined arms exclude the entire transformation. The 20→48-slot body costs text/proof work to expose stock bounds, with no runtime timing measured. All 146 defined/wrapped host comparisons and eight exclusions remain diagnostic evidence; the separate 4,096-pair KVM control establishes only its tested values/effects.
