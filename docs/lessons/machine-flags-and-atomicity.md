@@ -4,19 +4,9 @@ An instruction can return the expected integer while changing carry, overflow, d
 
 ## What happened
 
-On 2026-10-10 the XArray mark helpers returned CF from unlocked BTS/BTR64;
-`xas_set_mark` used a nonvolatile LLVM assembly call with a memory clobber.
-The existing unlocked descriptors returned zero, and the locked descriptors
-had a stronger memory effect. Neither supplied the source contract. A separate
-`local_bit64_carry` descriptor now retains one unlocked instruction and its old
-bit; old images cannot bind it through the existing `bit64` ABI. Evidence:
-`results/p-local-carry-20261010.tar.gz`: four newly compiled original bodies,
-zero scoped admissions, six host bit controls, real-BTF binding controls,
-1,024 separate native/eBPF KVM pairs with zero differences, and a stock rejection
-for an out-of-bounds bit offset. XArray next rejects a nullable parameter read.
-The legacy generated-data test also assumed eleven headers while the C++
-catalog emitted twenty-two. Removing that stale count retains exact comparison
-of every emitted header with its pinned kernel data; both outputs are retained.
+The 2026-10-10 XArray failures have separate records:
+[unlocked old-bit results](unlocked-bit-carry-contract.md) and
+[the stale catalog-count assertion](catalog-header-count-assumption.md).
 
 The [P planner archive](../history/2026-10-10-p-planner-rounds.md) records defined bit scans, CMPXCHG, XADD old-value outputs and bit-string addressing in 2026-10-03–06. The [inline-assembly archive](../history/2026-10-10-p-inline-asm-rounds.md) records later signed SUB/CMP predicates, caller DF preservation across C memory intrinsics, and unlocked XADD/CMPXCHG at their actual addresses. It distinguishes 1,024-case KVM family differentials from unchanged or pending full-image gains.
 

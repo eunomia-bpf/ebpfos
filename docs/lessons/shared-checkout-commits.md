@@ -4,13 +4,8 @@ A shared main checkout can have another lane’s paths staged or its push in fli
 
 ## What happened
 
-On 2026-10-10 P initially passed the parent's `main` name to the pinned
-kernel push. Git reported `src refspec main does not match any`: the existing
-submodule branch was `ebpfos/v7.1.8`, tracking `origin/ebpfos/v7.1.8`.
-Reading those refs and pushing its configured upstream published kernel
-`c8da94d59` before the parent gitlink. No branch was created or switched.
-Evidence: `results/p-local-carry-20261010.tar.gz`, `compiler-identity.json`
-and `git-push-control.log` record the observed refs, failure and correction.
+The distinct 2026-10-10 kernel push failure is recorded in
+[submodule upstream refs](submodule-upstream-ref.md).
 
 On 2026-10-10 this lane first observed foreign staged archive paths and `.git/index.lock` while preparing its initial lessons. It waited and committed only its own explicit pathspec in [6e50a83f](https://github.com/eunomia-bpf/ebpfos/commit/6e50a83f). Later push attempts around [e6a07e02](https://github.com/eunomia-bpf/ebpfos/commit/e6a07e02) and [1bfa285e](https://github.com/eunomia-bpf/ebpfos/commit/1bfa285e) returned remote “cannot lock ref … expected …” races; normal push retry succeeded/was up to date. No foreign files were reset, stashed or committed by these steps.
 
