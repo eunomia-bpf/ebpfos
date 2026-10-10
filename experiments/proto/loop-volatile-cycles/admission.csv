@@ -1,0 +1,7 @@
+phase,raw_path,style,iterations,rc,errno,verdict,bpf_timed_batches,native_timed_batches,diagnostic,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+failed,results/proto-loop-volatile-cycles-20261010,inline,4096,-7,7,load_failed,0,0,The sequence of 8193 jumps is too complex.,73727,1000000,4,825,825,0
+failed,results/proto-loop-volatile-cycles-20261010,step,4096,,,not_attempted,0,0,loader stopped after first failed load,,,,,,
+failed,results/proto-loop-volatile-cycles-20261010,group,4096,,,not_attempted,0,0,loader stopped after first failed load,,,,,,
+timed,results/proto-loop-volatile-cycles-1024-20261010,inline,1024,0,,loaded,404,404,,98967,1000000,28,5506,379,0
+timed,results/proto-loop-volatile-cycles-1024-20261010,step,1024,0,,loaded,404,404,,98812,1000000,28,5537,379,0
+timed,results/proto-loop-volatile-cycles-1024-20261010,group,1024,0,,loaded,404,404,,98626,1000000,28,5510,379,0
