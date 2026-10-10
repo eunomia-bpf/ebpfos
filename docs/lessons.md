@@ -1,7 +1,5 @@
 # Lessons
 
-[Unused context metadata names invalidated unit hashes](lessons/context-metadata-kind-cache-invalidation.md): identical printed `to_ratio` IR had different bitcode kind tables; the active full compiler checkpoint records zero original input-hash matches.
-
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
 The [CPU-effects, write-permission and reader review](history/2026-10-10-lessons-cpu-and-write-permission-followup.md) extends source coverage through `346111eb`, adds three traps, completes six records including four explicit later-publication completions, updates three related lessons and restores five existing-file index lines by hand; its CSV and compressed checks preserve those boundaries. The [preceding machine-extents/record-fields review](history/2026-10-10-lessons-word-and-record-followup.md) retains its `556ebcd4` scope.
@@ -911,6 +909,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [Unused context metadata names invalidated unit hashes](lessons/context-metadata-kind-cache-invalidation.md) — Identical printed to_ratio IR had different bitcode kind tables; the active compiler checkpoint recorded zero original input-hash matches.
 - [A hardlink saved file data but still added archive bytes](lessons/hardlink-payload-versus-archive-size.md) — Zero file payload still needs a newc header, pathname and padding; the reported zero-byte claim is corrected by source arithmetic.
 - [A passing end record can outlive missing case records](lessons/printk-buffer-drops-completed-cases.md) — The printk ring overwrote 64 completed case records before a valid archive exported the surviving tail.
 - [The Workspace image assumed its builder supplied an architecture](lessons/workspace-build-missing-target-architecture.md) — An amd64 default repaired absent-argument selection; the external builder invocation and startup outcome remain unreported.
