@@ -16,7 +16,7 @@ Separate stage status and operation return/errno, with modest reporting and tran
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) owns honest observed operations; [design Verification and Measurement](../design.md) separates safety, Linux behavior and performance.The historical child protocol separated setup from operation. [Child failure attribution](aggregate-child-error-hid-failure-stage.md) records the related loss of diagnostic stage.
+[AGENTS.md Execution evidence](../../AGENTS.md) owns honest observed operations; [design Verification and Measurement](../design.md) separates safety, Linux behavior and performance.The historical child protocol separated setup from operation. [Child failure attribution](historical-evaluation-harnesses.md) records the related loss of diagnostic stage.
 
 ## Notice it early
 

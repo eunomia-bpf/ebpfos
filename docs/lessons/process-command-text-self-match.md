@@ -24,4 +24,4 @@ Inspect the selected PID and executable before sending a signal, and include a s
 
 ## Related lessons
 
-[Guest output attribution](guest-output-attribution.md), [quit versus service termination](quit-command-versus-service-termination.md), [guest memory failures](guest-memory-without-host-oom.md).
+[Guest output attribution](guest-output-attribution.md), [quit versus service termination](historical-workload-oracles.md), [guest memory failures](guest-memory-without-host-oom.md).
