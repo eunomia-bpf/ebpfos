@@ -1,0 +1,287 @@
+member,source_line,record,field,value
+step1/coverage.tsv,0,outcome_count,bpf_codegen:fail,738
+step1/coverage.tsv,0,outcome_count,bpf_codegen:pass,261
+step1/coverage.tsv,0,outcome_count,guest_load:fail,166
+step1/coverage.tsv,0,outcome_count,guest_load:not_run,738
+step1/coverage.tsv,0,outcome_count,guest_load:pass,95
+step1/coverage.tsv,0,outcome_count,verified:fail,166
+step1/coverage.tsv,0,outcome_count,verified:not_run,738
+step1/coverage.tsv,0,outcome_count,verified:pass,95
+step1/coverage.tsv,0,outcome_count,first_failure:,95
+step1/coverage.tsv,0,outcome_count,first_failure:backend_select,4
+step1/coverage.tsv,0,outcome_count,first_failure:bpf_call_abi,2
+step1/coverage.tsv,0,outcome_count,first_failure:builtin_memcpy,1
+step1/coverage.tsv,0,outcome_count,first_failure:codegen_failed,18
+step1/coverage.tsv,0,outcome_count,first_failure:libbpf_load_failed,1
+step1/coverage.tsv,0,outcome_count,first_failure:libbpf_open_failed,1
+step1/coverage.tsv,0,outcome_count,first_failure:llvm_error,1
+step1/coverage.tsv,0,outcome_count,first_failure:unmapped_inline_asm,36
+step1/coverage.tsv,0,outcome_count,first_failure:unmapped_x86_operation,676
+step1/coverage.tsv,0,outcome_count,first_failure:unresolved_external_btf,81
+step1/coverage.tsv,0,outcome_count,first_failure:verifier_invalid_access,32
+step1/coverage.tsv,0,outcome_count,first_failure:verifier_pointer_type,35
+step1/coverage.tsv,0,outcome_count,first_failure:verifier_reject,16
+step2/coverage.tsv,0,outcome_count,bpf_codegen:fail,732
+step2/coverage.tsv,0,outcome_count,bpf_codegen:pass,267
+step2/coverage.tsv,0,outcome_count,guest_load:fail,171
+step2/coverage.tsv,0,outcome_count,guest_load:not_run,732
+step2/coverage.tsv,0,outcome_count,guest_load:pass,96
+step2/coverage.tsv,0,outcome_count,verified:fail,171
+step2/coverage.tsv,0,outcome_count,verified:not_run,732
+step2/coverage.tsv,0,outcome_count,verified:pass,96
+step2/coverage.tsv,0,outcome_count,first_failure:,96
+step2/coverage.tsv,0,outcome_count,first_failure:backend_select,5
+step2/coverage.tsv,0,outcome_count,first_failure:bpf_call_abi,2
+step2/coverage.tsv,0,outcome_count,first_failure:builtin_memcpy,1
+step2/coverage.tsv,0,outcome_count,first_failure:codegen_failed,1
+step2/coverage.tsv,0,outcome_count,first_failure:libbpf_load_failed,1
+step2/coverage.tsv,0,outcome_count,first_failure:libbpf_open_failed,1
+step2/coverage.tsv,0,outcome_count,first_failure:llvm_error,6
+step2/coverage.tsv,0,outcome_count,first_failure:unmapped_inline_asm,41
+step2/coverage.tsv,0,outcome_count,first_failure:unmapped_x86_operation,676
+step2/coverage.tsv,0,outcome_count,first_failure:unresolved_external_btf,87
+step2/coverage.tsv,0,outcome_count,first_failure:verifier_invalid_access,36
+step2/coverage.tsv,0,outcome_count,first_failure:verifier_pointer_type,39
+step2/coverage.tsv,0,outcome_count,first_failure:verifier_reject,6
+step2/coverage.tsv,0,outcome_count,first_failure:verifier_timeout,1
+step3/coverage.tsv,0,outcome_count,bpf_codegen:fail,726
+step3/coverage.tsv,0,outcome_count,bpf_codegen:pass,273
+step3/coverage.tsv,0,outcome_count,guest_load:fail,178
+step3/coverage.tsv,0,outcome_count,guest_load:not_run,726
+step3/coverage.tsv,0,outcome_count,guest_load:pass,95
+step3/coverage.tsv,0,outcome_count,verified:fail,178
+step3/coverage.tsv,0,outcome_count,verified:not_run,726
+step3/coverage.tsv,0,outcome_count,verified:pass,95
+step3/coverage.tsv,0,outcome_count,first_failure:,95
+step3/coverage.tsv,0,outcome_count,first_failure:backend_select,3
+step3/coverage.tsv,0,outcome_count,first_failure:builtin_memcpy,1
+step3/coverage.tsv,0,outcome_count,first_failure:entry_optimize_timeout,2
+step3/coverage.tsv,0,outcome_count,first_failure:libbpf_open_failed,23
+step3/coverage.tsv,0,outcome_count,first_failure:llvm_error,3
+step3/coverage.tsv,0,outcome_count,first_failure:unmapped_inline_asm,41
+step3/coverage.tsv,0,outcome_count,first_failure:unmapped_x86_operation,676
+step3/coverage.tsv,0,outcome_count,first_failure:unresolved_external_btf,80
+step3/coverage.tsv,0,outcome_count,first_failure:verifier_invalid_access,24
+step3/coverage.tsv,0,outcome_count,first_failure:verifier_pointer_type,33
+step3/coverage.tsv,0,outcome_count,first_failure:verifier_reject,18
+step4/coverage.tsv,0,outcome_count,bpf_codegen:fail,727
+step4/coverage.tsv,0,outcome_count,bpf_codegen:pass,272
+step4/coverage.tsv,0,outcome_count,guest_load:fail,176
+step4/coverage.tsv,0,outcome_count,guest_load:not_run,727
+step4/coverage.tsv,0,outcome_count,guest_load:pass,96
+step4/coverage.tsv,0,outcome_count,verified:fail,176
+step4/coverage.tsv,0,outcome_count,verified:not_run,727
+step4/coverage.tsv,0,outcome_count,verified:pass,96
+step4/coverage.tsv,0,outcome_count,first_failure:,96
+step4/coverage.tsv,0,outcome_count,first_failure:backend_select,3
+step4/coverage.tsv,0,outcome_count,first_failure:builtin_memcpy,1
+step4/coverage.tsv,0,outcome_count,first_failure:libbpf_open_failed,23
+step4/coverage.tsv,0,outcome_count,first_failure:llvm_error,4
+step4/coverage.tsv,0,outcome_count,first_failure:unmapped_inline_asm,43
+step4/coverage.tsv,0,outcome_count,first_failure:unmapped_x86_operation,676
+step4/coverage.tsv,0,outcome_count,first_failure:unresolved_external_btf,80
+step4/coverage.tsv,0,outcome_count,first_failure:verifier_invalid_access,33
+step4/coverage.tsv,0,outcome_count,first_failure:verifier_pointer_type,32
+step4/coverage.tsv,0,outcome_count,first_failure:verifier_reject,8
+step5/coverage.tsv,0,outcome_count,bpf_codegen:fail,723
+step5/coverage.tsv,0,outcome_count,bpf_codegen:pass,276
+step5/coverage.tsv,0,outcome_count,guest_load:fail,167
+step5/coverage.tsv,0,outcome_count,guest_load:not_run,723
+step5/coverage.tsv,0,outcome_count,guest_load:pass,109
+step5/coverage.tsv,0,outcome_count,verified:fail,167
+step5/coverage.tsv,0,outcome_count,verified:not_run,723
+step5/coverage.tsv,0,outcome_count,verified:pass,109
+step5/coverage.tsv,0,outcome_count,first_failure:,109
+step5/coverage.tsv,0,outcome_count,first_failure:backend_select,2
+step5/coverage.tsv,0,outcome_count,first_failure:libbpf_load_failed,1
+step5/coverage.tsv,0,outcome_count,first_failure:libbpf_open_failed,77
+step5/coverage.tsv,0,outcome_count,first_failure:llvm_error,3
+step5/coverage.tsv,0,outcome_count,first_failure:unmapped_inline_asm,42
+step5/coverage.tsv,0,outcome_count,first_failure:unmapped_x86_operation,676
+step5/coverage.tsv,0,outcome_count,first_failure:unresolved_external_btf,7
+step5/coverage.tsv,0,outcome_count,first_failure:verifier_invalid_access,38
+step5/coverage.tsv,0,outcome_count,first_failure:verifier_pointer_type,36
+step5/coverage.tsv,0,outcome_count,first_failure:verifier_reject,8
+incomplete-step6-full-catalog/coverage.tsv,0,outcome_count,bpf_codegen:fail,684
+incomplete-step6-full-catalog/coverage.tsv,0,outcome_count,bpf_codegen:pass,28
+incomplete-step6-full-catalog/coverage.tsv,0,outcome_count,guest_load:not_run,712
+incomplete-step6-full-catalog/coverage.tsv,0,outcome_count,verified:not_run,712
+incomplete-step6-full-catalog/coverage.tsv,0,outcome_count,first_failure:,28
+incomplete-step6-full-catalog/coverage.tsv,0,outcome_count,first_failure:entry_timeout,3
+incomplete-step6-full-catalog/coverage.tsv,0,outcome_count,first_failure:p_lower_timeout,1
+incomplete-step6-full-catalog/coverage.tsv,0,outcome_count,first_failure:unmapped_inline_asm,4
+incomplete-step6-full-catalog/coverage.tsv,0,outcome_count,first_failure:unmapped_x86_operation,676
+fixture-full-kvm/guest.log,10,guest_observation,text,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+fixture-full-kvm/guest.log,363,guest_observation,text,INDIRECT_TEST_RUN case=0 error=0
+fixture-full-kvm/guest.log,373,guest_observation,text,INDIRECT_TEST_RUN case=1 error=0
+fixture-full-kvm/guest.log,384,guest_observation,text,INDIRECT_TEST_RUN case=2 error=0
+fixture-full-kvm/guest.log,394,guest_observation,text,INDIRECT_TEST_RUN case=3 error=0
+fixture-full-kvm/guest.log,404,guest_observation,text,INDIRECT_TEST_RUN case=4 error=0
+fixture-full-kvm/guest.log,406,guest_observation,text,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+fixture-extracted-query-kvm/guest.log,10,guest_observation,text,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+fixture-extracted-query-kvm/guest.log,440,guest_observation,text,INDIRECT_TEST_RUN case=0 error=0
+fixture-extracted-query-kvm/guest.log,527,guest_observation,text,INDIRECT_TEST_RUN case=1 error=0
+fixture-extracted-query-kvm/guest.log,613,guest_observation,text,INDIRECT_TEST_RUN case=2 error=0
+fixture-extracted-query-kvm/guest.log,699,guest_observation,text,INDIRECT_TEST_RUN case=3 error=0
+fixture-extracted-query-kvm/guest.log,785,guest_observation,text,INDIRECT_TEST_RUN case=4 error=0
+fixture-extracted-query-kvm/guest.log,872,guest_observation,text,INDIRECT_TEST_RUN case=5 error=0
+fixture-extracted-query-kvm/guest.log,874,guest_observation,text,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+fixture-extracted-query-kvm/guest.log,875,guest_observation,text,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+fixture-nested-kvm/guest.log,10,guest_observation,text,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+fixture-nested-kvm/guest.log,439,guest_observation,text,INDIRECT_TEST_RUN case=0 error=0
+fixture-nested-kvm/guest.log,525,guest_observation,text,INDIRECT_TEST_RUN case=1 error=0
+fixture-nested-kvm/guest.log,611,guest_observation,text,INDIRECT_TEST_RUN case=2 error=0
+fixture-nested-kvm/guest.log,697,guest_observation,text,INDIRECT_TEST_RUN case=3 error=0
+fixture-nested-kvm/guest.log,784,guest_observation,text,INDIRECT_TEST_RUN case=4 error=0
+fixture-nested-kvm/guest.log,786,guest_observation,text,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+fixture-kvm-status-live/guest.log,10,guest_observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026"
+fixture-kvm-status-live/guest.log,193,guest_observation,text,INDIRECT_TEST_RUN case=0 error=-524
+fixture-kvm/guest.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026"
+fixture-kvm/guest.log,189,guest_observation,text,libbpf: failed to find valid kernel BTF
+fixture-kvm-status-error/guest.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026"
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,revision,"""33455a62f7e1814dcbfb484e1d00ba9f8b51afa3"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,f_revision,"""33455a62f7e1814dcbfb484e1d00ba9f8b51afa3"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,prune_revision,"""33455a62f7e1814dcbfb484e1d00ba9f8b51afa3"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,abi_revision,"""33455a62f7e1814dcbfb484e1d00ba9f8b51afa3"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,ir,"""/tmp/p-atomicxor8-20261003/vmlinux-save.o.0.4.opt.bc"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,image,"""/tmp/p-atomicxor8-20261003/build/arch/x86/boot/bzImage"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,link_unit,"""vmlinux"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,case_timeout,60
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,clang,"""Ubuntu clang version 18.1.3 (1ubuntu1)"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,llc,"""Ubuntu LLVM version 18.1.3"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,kop_ids_sha256,"""10d0eaf80a42e00bccbf0cc4b47da617ca54aa09d801da6e2a5288102479a76f"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,normalize_btf_lines,true
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,prune_dead_data,true
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,pack_defined_abi,true
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,pack_defined_return,true
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,lower_wide_mul_compare,false
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,machine_imports,true
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,irq_pairs,false
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,entry_context,true
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,entry_context_revision,"""33455a62f7e1814dcbfb484e1d00ba9f8b51afa3"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,constant_callbacks,true
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,checked_output_root,4096
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,checked_root_mode,"""all-bounded"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,checked_root_entries,16
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,entry_pointer_fields,true
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,entry_pointer_graph,true
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,entry_graph_arguments,true
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,entry_inline_target,true
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,optimize_entry,true
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,prune_dead_entry,false
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,lower_cttz,false
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,cttz_revision,null
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,lower_dynamic_memset,false
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,memset_revision,null
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,checked_output_root_revision,"""33455a62f7e1814dcbfb484e1d00ba9f8b51afa3"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,global_data_probe,"""syscall"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,indirect_plugin,"""/workspaces/repository/.build/i-indirect/indirect-query.so"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,native_addresses,"""/workspaces/repository/.build/i-indirect/native-addresses.tsv"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,kop_ids,"""/workspaces/repository/.build/i-indirect/koperation-ids.tsv"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,pipeline,"""/workspaces/repository/results/m2-canonical-p9185-20261003"""
+incomplete-step6-full-catalog/inputs.json,0,saved_fact,dispatch_stage,"""pre-abi"""
+fixture-kvm-status-final/guest.log,10,guest_observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026"
+fixture-kvm-terminator/guest.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026"
+fixture-key-kvm/guest.log,10,guest_observation,text,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+fixture-key-kvm/guest.log,438,guest_observation,text,INDIRECT_TEST_RUN case=0 error=0
+fixture-key-kvm/guest.log,525,guest_observation,text,INDIRECT_TEST_RUN case=1 error=0
+fixture-key-kvm/guest.log,611,guest_observation,text,INDIRECT_TEST_RUN case=2 error=0
+fixture-key-kvm/guest.log,697,guest_observation,text,INDIRECT_TEST_RUN case=3 error=0
+fixture-key-kvm/guest.log,786,guest_observation,text,INDIRECT_TEST_RUN case=4 error=0
+fixture-key-kvm/guest.log,788,guest_observation,text,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+fixture-query-kvm/guest.log,10,guest_observation,text,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+fixture-query-kvm/guest.log,441,guest_observation,text,INDIRECT_TEST_RUN case=0 error=0
+fixture-query-kvm/guest.log,527,guest_observation,text,INDIRECT_TEST_RUN case=1 error=0
+fixture-query-kvm/guest.log,613,guest_observation,text,INDIRECT_TEST_RUN case=2 error=0
+fixture-query-kvm/guest.log,699,guest_observation,text,INDIRECT_TEST_RUN case=3 error=0
+fixture-query-kvm/guest.log,785,guest_observation,text,INDIRECT_TEST_RUN case=4 error=0
+fixture-query-kvm/guest.log,871,guest_observation,text,INDIRECT_TEST_RUN case=5 error=0
+fixture-query-kvm/guest.log,873,guest_observation,text,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+fixture-query-kvm/guest.log,874,guest_observation,text,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+fixture-kvm-private/guest.log,10,guest_observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026"
+fixture-static-read-final-kvm/guest.log,10,guest_observation,text,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+fixture-static-read-final-kvm/guest.log,439,guest_observation,text,INDIRECT_TEST_RUN case=0 error=0
+fixture-static-read-final-kvm/guest.log,526,guest_observation,text,INDIRECT_TEST_RUN case=1 error=0
+fixture-static-read-final-kvm/guest.log,612,guest_observation,text,INDIRECT_TEST_RUN case=2 error=0
+fixture-static-read-final-kvm/guest.log,698,guest_observation,text,INDIRECT_TEST_RUN case=3 error=0
+fixture-static-read-final-kvm/guest.log,784,guest_observation,text,INDIRECT_TEST_RUN case=4 error=0
+fixture-static-read-final-kvm/guest.log,871,guest_observation,text,INDIRECT_TEST_RUN case=5 error=0
+fixture-static-read-final-kvm/guest.log,873,guest_observation,text,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+fixture-static-read-final-kvm/guest.log,874,guest_observation,text,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+fixture-preabi-kvm/guest.log,10,guest_observation,text,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+fixture-preabi-kvm/guest.log,438,guest_observation,text,INDIRECT_TEST_RUN case=0 error=0
+fixture-preabi-kvm/guest.log,524,guest_observation,text,INDIRECT_TEST_RUN case=1 error=0
+fixture-preabi-kvm/guest.log,610,guest_observation,text,INDIRECT_TEST_RUN case=2 error=0
+fixture-preabi-kvm/guest.log,696,guest_observation,text,INDIRECT_TEST_RUN case=3 error=0
+fixture-preabi-kvm/guest.log,783,guest_observation,text,INDIRECT_TEST_RUN case=4 error=0
+fixture-preabi-kvm/guest.log,785,guest_observation,text,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+fixture-static-kvm-definition/guest.log,10,guest_observation,text,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+fixture-static-read-kvm/guest.log,10,guest_observation,text,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+fixture-static-final-kvm/guest.log,10,guest_observation,text,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+fixture-static-final-kvm/guest.log,440,guest_observation,text,INDIRECT_TEST_RUN case=0 error=0
+fixture-static-final-kvm/guest.log,526,guest_observation,text,INDIRECT_TEST_RUN case=1 error=0
+fixture-static-final-kvm/guest.log,612,guest_observation,text,INDIRECT_TEST_RUN case=2 error=0
+fixture-static-final-kvm/guest.log,699,guest_observation,text,INDIRECT_TEST_RUN case=3 error=0
+fixture-static-final-kvm/guest.log,785,guest_observation,text,INDIRECT_TEST_RUN case=4 error=0
+fixture-static-final-kvm/guest.log,871,guest_observation,text,INDIRECT_TEST_RUN case=5 error=0
+fixture-static-final-kvm/guest.log,873,guest_observation,text,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+fixture-static-final-kvm/guest.log,874,guest_observation,text,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+fixture-kvm-fixed/guest.log,10,guest_observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026"
+fixture-static-kvm/guest.log,10,guest_observation,text,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+fixture-kvm-status/guest.log,10,guest_observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026"
+step5/callx-scan.json,0,saved_fact,objects,276
+step5/callx-scan.json,0,saved_fact,callx_objects,[]
+step5/candidate-summary.json,0,saved_fact,whole_sites,4029
+step5/candidate-summary.json,0,saved_fact,whole_static_sites,602
+step5/candidate-summary.json,0,saved_fact,canonical_sites,222
+step5/candidate-summary.json,0,saved_fact,canonical_owners,142
+step5/candidate-summary.json,0,saved_fact,canonical_edges,64594
+step5/candidate-summary.json,0,saved_fact,canonical_max,1368
+step5/candidate-summary.json,0,saved_fact,canonical_median,15.0
+step5/candidate-summary.json,0,saved_fact,canonical_ops_narrowed,99
+step5/candidate-summary.json,0,saved_fact,canonical_static_sites,15
+step5/candidate-summary.json,0,saved_fact,canonical_static_edges,3824
+step5/candidate-summary.json,0,saved_fact,canonical_static_installed,0
+step5/inputs.json,0,saved_fact,revision,"""33455a62f7e1814dcbfb484e1d00ba9f8b51afa3"""
+step5/inputs.json,0,saved_fact,f_revision,"""33455a62f7e1814dcbfb484e1d00ba9f8b51afa3"""
+step5/inputs.json,0,saved_fact,prune_revision,"""33455a62f7e1814dcbfb484e1d00ba9f8b51afa3"""
+step5/inputs.json,0,saved_fact,abi_revision,"""33455a62f7e1814dcbfb484e1d00ba9f8b51afa3"""
+step5/inputs.json,0,saved_fact,ir,"""/tmp/p-atomicxor8-20261003/vmlinux-save.o.0.4.opt.bc"""
+step5/inputs.json,0,saved_fact,image,"""/tmp/p-atomicxor8-20261003/build/arch/x86/boot/bzImage"""
+step5/inputs.json,0,saved_fact,link_unit,"""vmlinux"""
+step5/inputs.json,0,saved_fact,case_timeout,60
+step5/inputs.json,0,saved_fact,clang,"""Ubuntu clang version 18.1.3 (1ubuntu1)"""
+step5/inputs.json,0,saved_fact,llc,"""Ubuntu LLVM version 18.1.3"""
+step5/inputs.json,0,saved_fact,kop_ids_sha256,"""10d0eaf80a42e00bccbf0cc4b47da617ca54aa09d801da6e2a5288102479a76f"""
+step5/inputs.json,0,saved_fact,normalize_btf_lines,true
+step5/inputs.json,0,saved_fact,prune_dead_data,true
+step5/inputs.json,0,saved_fact,pack_defined_abi,true
+step5/inputs.json,0,saved_fact,pack_defined_return,true
+step5/inputs.json,0,saved_fact,lower_wide_mul_compare,false
+step5/inputs.json,0,saved_fact,machine_imports,true
+step5/inputs.json,0,saved_fact,irq_pairs,false
+step5/inputs.json,0,saved_fact,entry_context,true
+step5/inputs.json,0,saved_fact,entry_context_revision,"""33455a62f7e1814dcbfb484e1d00ba9f8b51afa3"""
+step5/inputs.json,0,saved_fact,constant_callbacks,true
+step5/inputs.json,0,saved_fact,checked_output_root,4096
+step5/inputs.json,0,saved_fact,checked_root_mode,"""all-bounded"""
+step5/inputs.json,0,saved_fact,checked_root_entries,16
+step5/inputs.json,0,saved_fact,entry_pointer_fields,true
+step5/inputs.json,0,saved_fact,entry_pointer_graph,true
+step5/inputs.json,0,saved_fact,entry_graph_arguments,true
+step5/inputs.json,0,saved_fact,entry_inline_target,true
+step5/inputs.json,0,saved_fact,optimize_entry,true
+step5/inputs.json,0,saved_fact,prune_dead_entry,false
+step5/inputs.json,0,saved_fact,lower_cttz,false
+step5/inputs.json,0,saved_fact,cttz_revision,null
+step5/inputs.json,0,saved_fact,lower_dynamic_memset,false
+step5/inputs.json,0,saved_fact,memset_revision,null
+step5/inputs.json,0,saved_fact,checked_output_root_revision,"""33455a62f7e1814dcbfb484e1d00ba9f8b51afa3"""
+step5/inputs.json,0,saved_fact,global_data_probe,"""syscall"""
+step5/inputs.json,0,saved_fact,indirect_plugin,"""/workspaces/repository/.build/i-indirect/indirect-static.so"""
+step5/inputs.json,0,saved_fact,native_addresses,"""/workspaces/repository/.build/i-indirect/native-addresses.tsv"""
+step5/inputs.json,0,saved_fact,kop_ids,"""/workspaces/repository/.build/i-indirect/koperation-ids.tsv"""
+step5/inputs.json,0,saved_fact,pipeline,"""/workspaces/repository/results/m2-canonical-p9185-20261003"""
+step5/inputs.json,0,saved_fact,dispatch_stage,"""pre-abi"""
+step5/indirect-pass.cpp,556,schema,reader,"input >> symbol >> hex; std::stoull(hex, nullptr, 16)"
+native-addresses.tsv,0,schema,paired_tables,step5 and incomplete-step6 bytes identical
