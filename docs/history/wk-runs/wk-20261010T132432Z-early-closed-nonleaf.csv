@@ -326,3 +326,15 @@ loaded real body readback,timestamp_truncate,global_binding,True,load root=inode
 loaded real body readback,timestamp_truncate,instruction_bytes_equal,True,load root=inode_set_ctime_deleg
 loaded real body readback,timestamp_truncate,loaded_body_hash,62446e253c345decee663d5ec7026d280e1bc1fa2c17bd7a34742dbda9472499,load root=inode_set_ctime_deleg
 loaded real body readback,timestamp_truncate,original_body_hash,62446e253c345decee663d5ec7026d280e1bc1fa2c17bd7a34742dbda9472499,load root=inode_set_ctime_deleg
+post-publication cleanup,,borrowed_body_unit_links,10,after analysis and CSV pushed in 053a705e1; parent untouched
+post-publication cleanup,,compressed_load_objects,5,after analysis and CSV pushed in 053a705e1; parent untouched
+post-publication cleanup,,compressed_load_object_bytes,253151,after analysis and CSV pushed in 053a705e1; parent untouched
+post-publication cleanup,,private_audit_objects,2,after analysis and CSV pushed in 053a705e1; parent untouched
+post-publication cleanup,,private_audit_object_bytes,315768,after analysis and CSV pushed in 053a705e1; parent untouched
+post-publication cleanup,,frozen_binary_links,30,after analysis and CSV pushed in 053a705e1; parent untouched
+post-publication cleanup,,private_scripts_logs,6,after analysis and CSV pushed in 053a705e1; parent untouched
+post-publication cleanup,,private_script_log_bytes,24994,after analysis and CSV pushed in 053a705e1; parent untouched
+post-publication cleanup,,analysis_csv_pushed,053a705e1,compressed raw original evidence retained
+post-publication cleanup,,parent_payloads_untouched,True,compressed raw original evidence retained
+post-publication cleanup,,compressed_recipes_tables_audits_kvm_retained,True,compressed raw original evidence retained
+post-publication cleanup,,private_build_remaining_files,0,compressed raw original evidence retained
