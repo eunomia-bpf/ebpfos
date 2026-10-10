@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-contract-types-20261002/generated/coverage.tsv,0,json,small_rows[299].object,mm/backing-dev.c:cgwb_debug_stats_fops
+p-contract-types-20261002/generated/coverage.tsv,0,json,small_rows[299].subset,outside
 p-contract-types-20261002/generated/coverage.tsv,0,json,small_rows[299].reasons,"cross_unit_entry_uncut,unknown_private_ownership,unmapped_import"
 p-contract-types-20261002/generated/coverage.tsv,0,json,small_rows[299].unmapped_imports,1
 p-contract-types-20261002/generated/coverage.tsv,0,json,small_rows[300].kind,file_class

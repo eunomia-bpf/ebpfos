@@ -8573,5 +8573,3 @@ p-contract-types-20261002/generated/coverage.tsv,0,json,small_rows[298].subset,o
 p-contract-types-20261002/generated/coverage.tsv,0,json,small_rows[298].reasons,"cross_unit_entry_uncut,unknown_private_ownership,unmapped_import"
 p-contract-types-20261002/generated/coverage.tsv,0,json,small_rows[298].unmapped_imports,1
 p-contract-types-20261002/generated/coverage.tsv,0,json,small_rows[299].kind,file_class
-p-contract-types-20261002/generated/coverage.tsv,0,json,small_rows[299].object,mm/backing-dev.c:cgwb_debug_stats_fops
-p-contract-types-20261002/generated/coverage.tsv,0,json,small_rows[299].subset,outside

@@ -1,635 +1,314 @@
 member,line_in_preview,record,key,value
-p-call-abi-pack-20261002/trial/fs/libfs.c_empty_dir_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/libfs.c_empty_dir_operations/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/libfs.c_empty_dir_operations/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/libfs.c_empty_dir_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function empty_dir_readdir i32 (ptr, ptr): 0x5c5c532f1d60: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5c5c530c3030, 0x5c5c532f22a0, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/libfs.c:1753:2 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/libfs.c_empty_dir_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function empty_dir_readdir i32 (ptr, ptr): 0x5c5c532f2000: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5c5c530c3030, 0x5c5c53327070, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/libfs.c:1753:2 ] ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/libfs.c_simple_offset_dir_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/libfs.c_simple_offset_dir_operations/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/libfs.c_simple_offset_dir_operations/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/libfs.c_simple_offset_dir_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function offset_readdir i32 (ptr, ptr): 0x5efcf688b8a0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5efcf665b890, 0x5efcf688bb40, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/libfs.c:561:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/libfs.c_simple_offset_dir_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function offset_readdir i32 (ptr, ptr): 0x5efcf688bec0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5efcf665b890, 0x5efcf68d6220, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/libfs.c:561:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/libfs.c_simple_offset_dir_operations/codegen.log,5,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function offset_readdir i32 (ptr, ptr): 0x5efcf68d63e0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5efcf688b830:1, 0x5efcf688bc20, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/libfs.c:499:9 @[ kernel/fs/libfs.c:515:8 @[ kernel/fs/libfs.c:564:3 ] ] ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/9p/vfs_dir.c_v9fs_dir_operations_dotl/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/9p/vfs_dir.c_v9fs_dir_operations_dotl/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/9p/vfs_dir.c_v9fs_dir_operations_dotl/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/9p/vfs_dir.c_v9fs_dir_operations_dotl/codegen.log,1,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/9p/vfs_dir.c_v9fs_dir_operations_dotl/codegen.log,4,observation,text,note: !srcloc = 2148429038
 p-call-abi-pack-20261002/trial/fs/9p/vfs_dir.c_v9fs_dir_operations_dotl/codegen.log,5,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function v9fs_dir_readdir_dotl i32 (ptr, ptr): 0x5e062a819c20: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5e062a8690e0:1, 0x5e062a86ae60, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/9p/vfs_dir.c:185:9 ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/9p/vfs_dir.c_v9fs_dir_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/9p/vfs_dir.c_v9fs_dir_operations/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/9p/vfs_dir.c_v9fs_dir_operations/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/9p/vfs_dir.c_v9fs_dir_operations/codegen.log,1,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/9p/vfs_dir.c_v9fs_dir_operations/codegen.log,4,observation,text,note: !srcloc = 2148429038
 p-call-abi-pack-20261002/trial/fs/9p/vfs_dir.c_v9fs_dir_operations/codegen.log,5,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function v9fs_dir_readdir i32 (ptr, ptr): 0x5ca3b01313a0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5ca3b00ed440:1, 0x5ca3b01312c0, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/9p/vfs_dir.c:129:12 ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=1 calls=1
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/pack.log,1,field,functions,1
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/pack.log,1,field,calls,1
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,1,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,4,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,5,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,8,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,9,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,12,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,13,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,16,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,17,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,20,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,21,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,24,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,25,observation,text,<inline asm>:5:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,28,observation,text,note: !srcloc = 2150162919
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,29,observation,text,<inline asm>:21:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,32,observation,text,note: !srcloc = 2150163644
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,33,observation,text,<inline asm>:46:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,36,observation,text,note: !srcloc = 2523839
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,37,observation,text,<inline asm>:47:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,40,observation,text,note: !srcloc = 2523876
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,41,observation,text,<inline asm>:48:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,44,observation,text,note: !srcloc = 2523897
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,45,observation,text,<inline asm>:5:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,48,observation,text,note: !srcloc = 2150162919
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,49,observation,text,<inline asm>:21:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,52,observation,text,note: !srcloc = 2150163644
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,53,observation,text,<inline asm>:46:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,56,observation,text,note: !srcloc = 2523839
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,57,observation,text,<inline asm>:47:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,60,observation,text,note: !srcloc = 2523876
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,61,observation,text,<inline asm>:48:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,64,observation,text,note: !srcloc = 2523897
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,65,observation,text,<inline asm>:5:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,68,observation,text,note: !srcloc = 2150162919
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,69,observation,text,<inline asm>:21:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,72,observation,text,note: !srcloc = 2150163644
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,73,observation,text,<inline asm>:46:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,76,observation,text,note: !srcloc = 2523839
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,77,observation,text,<inline asm>:47:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,80,observation,text,note: !srcloc = 2523876
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,81,observation,text,<inline asm>:48:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,84,observation,text,note: !srcloc = 2523897
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,85,observation,text,<inline asm>:5:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,88,observation,text,note: !srcloc = 2150162919
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,89,observation,text,<inline asm>:21:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,92,observation,text,note: !srcloc = 2150163644
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,93,observation,text,<inline asm>:46:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,96,observation,text,note: !srcloc = 2523839
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,97,observation,text,<inline asm>:47:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,100,observation,text,note: !srcloc = 2523876
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,101,observation,text,<inline asm>:48:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_rollup_operations/codegen.log,104,observation,text,note: !srcloc = 2523897
-p-call-abi-pack-20261002/trial/fs/proc/namespaces.c_proc_ns_dir_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/proc/namespaces.c_proc_ns_dir_operations/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/proc/namespaces.c_proc_ns_dir_operations/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/proc/namespaces.c_proc_ns_dir_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_ns_dir_readdir i32 (ptr, ptr): 0x563c58265000: i64,ch = load<(load (s64) from %ir.<badref>)> 0x563c57f70150, 0x563c58265700, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/namespaces.c:139:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/namespaces.c_proc_ns_dir_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_ns_dir_readdir i32 (ptr, ptr): 0x563c58264cf0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x563c57f70150, 0x563c582541f0, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/namespaces.c:139:7 ] ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fd_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fd_operations/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fd_operations/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fd_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_readfd_common i32 (ptr, ptr, ptr): 0x5f97a9968e90: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5f97a962c200, 0x5f97a99681e0, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/fd.c:252:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fd_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_readfd_common i32 (ptr, ptr, ptr): 0x5f97a9934640: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5f97a962c200, 0x5f97a9968480, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/fd.c:252:7 ] ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=1 calls=3
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/pack.log,1,field,functions,1
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/pack.log,1,field,calls,3
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_pident_readdir i32 (ptr, ptr, ptr, i32): 0x5e7c7272e510: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5e7c7241dd60, 0x5e7c7272dbe0, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/base.c:2728:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_pident_readdir i32 (ptr, ptr, ptr, i32): 0x5e7c726fa980: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5e7c7241dd60, 0x5e7c726fade0, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/base.c:2728:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,5,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,8,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,9,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,12,observation,text,note: !srcloc = 2158792440
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,13,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,16,observation,text,note: !srcloc = 2151477674
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,17,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,20,observation,text,note: !srcloc = 2151493258
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,21,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,24,observation,text,note: !srcloc = 2150570107
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,25,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,28,observation,text,note: !srcloc = 2150572278
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,29,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,32,observation,text,note: !srcloc = 2150572088
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,33,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,36,observation,text,note: !srcloc = 2159076684
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,37,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,40,observation,text,note: !srcloc = 2159078886
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,41,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,44,observation,text,note: !srcloc = 2159078696
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,45,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,48,observation,text,note: !srcloc = 2150570107
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,49,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,52,observation,text,note: !srcloc = 2150572278
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,53,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,56,observation,text,note: !srcloc = 2150572088
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,57,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,60,observation,text,note: !srcloc = 2159070557
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,61,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,64,observation,text,note: !srcloc = 2159072065
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,65,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,68,observation,text,note: !srcloc = 2159071875
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,69,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,72,observation,text,note: !srcloc = 2150570107
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,73,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,76,observation,text,note: !srcloc = 2150572278
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,77,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,80,observation,text,note: !srcloc = 2150572088
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,81,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_map_files_readdir i32 (ptr, ptr): 0x5e7c7276c9a0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5e7c7241dd60, 0x5e7c72813b10, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/base.c:2403:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,83,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_map_files_readdir i32 (ptr, ptr): 0x5e7c727dadf0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5e7c7241dd60, 0x5e7c7272def0, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/base.c:2403:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,85,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,88,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,89,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,92,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,93,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,96,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,97,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,100,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,101,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,104,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,105,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,108,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,109,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,112,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,113,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,116,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,117,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,120,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,121,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,124,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,125,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,128,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,129,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,132,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,133,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,136,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,137,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,140,observation,text,note: !srcloc = 2159276417
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,141,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,144,observation,text,note: !srcloc = 2159278589
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,145,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,148,observation,text,note: !srcloc = 2159278399
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,149,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_task_readdir i32 (ptr, ptr): 0x5e7c7272de10: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5e7c7241dd60, 0x5e7c727db870, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/base.c:3904:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,151,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_task_readdir i32 (ptr, ptr): 0x5e7c7272e5f0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5e7c7241dd60, 0x5e7c72702370, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/base.c:3904:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tgid_base_operations/codegen.log,153,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function proc_fill_cache.frame i1 (ptr): 0x5e7c72702610: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5e7c7241dd60, 0x5e7c726fb2b0, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/proc/base.c:2142:9 ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=1 calls=1
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/pack.log,1,field,functions,1
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/pack.log,1,field,calls,1
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,1,observation,text,"error: kernel/include/linux/uaccess.h:405:3: in function procfs_procmap_ioctl i64 (ptr, i32, i64): A call to built-in function 'memset' is not supported."
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,3,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,6,observation,text,note: !srcloc = 2153650617
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,7,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,10,observation,text,note: !srcloc = 2153652788
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,11,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,14,observation,text,note: !srcloc = 2153652598
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,15,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,18,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,19,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,22,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,23,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,26,observation,text,note: !srcloc = 2154910789
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,27,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,30,observation,text,note: !srcloc = 2154912254
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,31,observation,text,<inline asm>:10:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,34,observation,text,note: !srcloc = 2154912064
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,35,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,38,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,39,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,42,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,43,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,46,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,47,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,50,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,51,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,54,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,55,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,58,observation,text,note: !srcloc = 2148516378
-p-call-abi-pack-20261002/trial/fs/proc/generic.c_proc_dir_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/proc/generic.c_proc_dir_operations/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/proc/generic.c_proc_dir_operations/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/proc/generic.c_proc_dir_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_readdir_de i32 (ptr, ptr, ptr): 0x580007998090: i64,ch = load<(load (s64) from %ir.<badref>)> 0x580007709cd0, 0x580007997d10, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/generic.c:294:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/generic.c_proc_dir_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_readdir_de i32 (ptr, ptr, ptr): 0x580007998560: i64,ch = load<(load (s64) from %ir.<badref>)> 0x580007709cd0, 0x580007a1a060, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/generic.c:294:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/generic.c_proc_dir_operations/codegen.log,5,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function proc_readdir_de i32 (ptr, ptr, ptr): 0x580007998560: i64,ch = load<(load (s64) from %ir.<badref>)> 0x580007998410, 0x580007998330, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/proc/generic.c:315:8 ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=1 calls=1
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/pack.log,1,field,functions,1
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/pack.log,1,field,calls,1
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,1,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,4,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,5,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,8,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,9,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,12,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,13,observation,text,<inline asm>:5:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,16,observation,text,note: !srcloc = 2150162919
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,17,observation,text,<inline asm>:21:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,20,observation,text,note: !srcloc = 2150163644
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,21,observation,text,<inline asm>:46:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,24,observation,text,note: !srcloc = 2523839
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,25,observation,text,<inline asm>:47:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,28,observation,text,note: !srcloc = 2523876
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,29,observation,text,<inline asm>:48:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,32,observation,text,note: !srcloc = 2523897
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,33,observation,text,<inline asm>:5:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,36,observation,text,note: !srcloc = 2150162919
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,37,observation,text,<inline asm>:21:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,40,observation,text,note: !srcloc = 2150163644
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,41,observation,text,<inline asm>:46:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,44,observation,text,note: !srcloc = 2523839
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,45,observation,text,<inline asm>:47:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,48,observation,text,note: !srcloc = 2523876
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,49,observation,text,<inline asm>:48:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,52,observation,text,note: !srcloc = 2523897
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,53,observation,text,<inline asm>:5:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,56,observation,text,note: !srcloc = 2150162919
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,57,observation,text,<inline asm>:21:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,60,observation,text,note: !srcloc = 2150163644
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,61,observation,text,<inline asm>:46:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,64,observation,text,note: !srcloc = 2523839
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,65,observation,text,<inline asm>:47:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,68,observation,text,note: !srcloc = 2523876
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,69,observation,text,<inline asm>:48:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,72,observation,text,note: !srcloc = 2523897
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,73,observation,text,<inline asm>:5:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,76,observation,text,note: !srcloc = 2150162919
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,77,observation,text,<inline asm>:21:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,80,observation,text,note: !srcloc = 2150163644
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,81,observation,text,<inline asm>:46:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,84,observation,text,note: !srcloc = 2523839
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,85,observation,text,<inline asm>:47:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,88,observation,text,note: !srcloc = 2523876
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,89,observation,text,<inline asm>:48:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,92,observation,text,note: !srcloc = 2523897
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,93,observation,text,<inline asm>:5:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,96,observation,text,note: !srcloc = 2150162919
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,97,observation,text,<inline asm>:21:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,100,observation,text,note: !srcloc = 2150163644
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,101,observation,text,<inline asm>:46:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,104,observation,text,note: !srcloc = 2523839
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,105,observation,text,<inline asm>:47:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,108,observation,text,note: !srcloc = 2523876
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,109,observation,text,<inline asm>:48:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,112,observation,text,note: !srcloc = 2523897
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,113,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,116,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,117,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_smaps_operations/codegen.log,120,observation,text,note: !srcloc = 2148516378
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=1 calls=1
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/pack.log,1,field,functions,1
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/pack.log,1,field,calls,1
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/codegen.log,1,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/codegen.log,4,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/codegen.log,5,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/codegen.log,8,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/codegen.log,9,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/codegen.log,12,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/codegen.log,13,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/codegen.log,16,observation,text,note: !srcloc = 2148516378
 p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/codegen.log,17,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/task_mmu.c_proc_pid_numa_maps_operations/codegen.log,20,observation,text,note: !srcloc = 2148516378
-p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_sys_readdir i32 (ptr, ptr): 0x630c463246e0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x630c45e6e9e0, 0x630c46325240, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/proc_sysctl.c:776:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_sys_readdir i32 (ptr, ptr): 0x630c46324910: i64,ch = load<(load (s64) from %ir.<badref>)> 0x630c45e6e9e0, 0x630c462e3800, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/proc_sysctl.c:776:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,5,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,8,observation,text,note: !srcloc = 2160577772
 p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,9,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,12,observation,text,note: !srcloc = 2160579280
 p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,13,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,16,observation,text,note: !srcloc = 2160579090
 p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,17,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function proc_sys_fill_cache i1 (ptr, ptr, ptr, ptr): 0x630c46325320: i64,ch = load<(load (s64) from %ir.<badref>)> 0x630c462e38e0, 0x630c46325240, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/proc/proc_sysctl.c:719:9 ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,19,observation,text,<inline asm>:1:12: error: unexpected token
-p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,22,observation,text,note: !srcloc = 2154567822
 p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,23,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,26,observation,text,note: !srcloc = 2153133820
 p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,27,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,30,observation,text,note: !srcloc = 2153135991
 p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,31,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/proc_sysctl.c_proc_sys_dir_file_operations/codegen.log,34,observation,text,note: !srcloc = 2153135801
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_attr_dir_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=1 calls=1
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_attr_dir_operations/pack.log,1,field,functions,1
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_attr_dir_operations/pack.log,1,field,calls,1
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_attr_dir_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_pident_readdir i32 (ptr, ptr, ptr, i32): 0x59dfdfd0ea90: i64,ch = load<(load (s64) from %ir.<badref>)> 0x59dfdfa1a100, 0x59dfdfd0e160, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/base.c:2728:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_attr_dir_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_pident_readdir i32 (ptr, ptr, ptr, i32): 0x59dfdfcdb310: i64,ch = load<(load (s64) from %ir.<badref>)> 0x59dfdfa1a100, 0x59dfdfcdb770, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/base.c:2728:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_attr_dir_operations/codegen.log,5,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function proc_fill_cache.frame i1 (ptr): 0x59dfdfd0e320: i64,ch = load<(load (s64) from %ir.<badref>)> 0x59dfdfa1a100, 0x59dfdfd0eb70, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/proc/base.c:2142:9 ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=1 calls=1
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/pack.log,1,field,functions,1
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/pack.log,1,field,calls,1
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_pident_readdir i32 (ptr, ptr, ptr, i32): 0x6485c64186f0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x6485c6119e50, 0x6485c6417dc0, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/base.c:2728:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_pident_readdir i32 (ptr, ptr, ptr, i32): 0x6485c63e3f60: i64,ch = load<(load (s64) from %ir.<badref>)> 0x6485c6119e50, 0x6485c63e43c0, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/base.c:2728:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,5,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,8,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,9,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,12,observation,text,note: !srcloc = 2158792440
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,13,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,16,observation,text,note: !srcloc = 2151477674
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,17,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,20,observation,text,note: !srcloc = 2151493258
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,21,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,24,observation,text,note: !srcloc = 2150570107
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,25,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,28,observation,text,note: !srcloc = 2150572278
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,29,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,32,observation,text,note: !srcloc = 2150572088
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,33,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,36,observation,text,note: !srcloc = 2159076684
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,37,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,40,observation,text,note: !srcloc = 2159078886
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,41,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,44,observation,text,note: !srcloc = 2159078696
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,45,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,48,observation,text,note: !srcloc = 2150570107
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,49,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,52,observation,text,note: !srcloc = 2150572278
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,53,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,56,observation,text,note: !srcloc = 2150572088
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,57,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,60,observation,text,note: !srcloc = 2159070557
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,61,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,64,observation,text,note: !srcloc = 2159072065
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,65,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,68,observation,text,note: !srcloc = 2159071875
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,69,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,72,observation,text,note: !srcloc = 2150570107
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,73,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,76,observation,text,note: !srcloc = 2150572278
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,77,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,80,observation,text,note: !srcloc = 2150572088
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_tid_base_operations/codegen.log,81,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function proc_fill_cache.frame i1 (ptr): 0x6485c6503900: i64,ch = load<(load (s64) from %ir.<badref>)> 0x6485c6119e50, 0x6485c65041c0, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/proc/base.c:2142:9 ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=1 calls=2
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/pack.log,1,field,functions,1
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/pack.log,1,field,calls,2
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,1,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,4,observation,text,note: !srcloc = 2159276417
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,5,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,8,observation,text,note: !srcloc = 2159278589
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,9,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,12,observation,text,note: !srcloc = 2159278399
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,13,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_task_readdir i32 (ptr, ptr): 0x5b427870d770: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5b42784053f0, 0x5b427870d930, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/base.c:3904:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,15,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_task_readdir i32 (ptr, ptr): 0x5b427870dd90: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5b42784053f0, 0x5b4278710570, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/base.c:3904:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,17,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_pident_readdir i32 (ptr, ptr, ptr, i32): 0x5b4278710960: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5b42784053f0, 0x5b4278710490, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/base.c:2728:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,19,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_pident_readdir i32 (ptr, ptr, ptr, i32): 0x5b427870d700: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5b42784053f0, 0x5b427870d070, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/base.c:2728:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,21,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,24,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,25,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,28,observation,text,note: !srcloc = 2158792440
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,29,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,32,observation,text,note: !srcloc = 2151477674
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,33,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,36,observation,text,note: !srcloc = 2151493258
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,37,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,40,observation,text,note: !srcloc = 2150570107
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,41,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,44,observation,text,note: !srcloc = 2150572278
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,45,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,48,observation,text,note: !srcloc = 2150572088
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,49,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,52,observation,text,note: !srcloc = 2159076684
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,53,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,56,observation,text,note: !srcloc = 2159078886
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,57,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,60,observation,text,note: !srcloc = 2159078696
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,61,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,64,observation,text,note: !srcloc = 2150570107
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,65,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,68,observation,text,note: !srcloc = 2150572278
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,69,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,72,observation,text,note: !srcloc = 2150572088
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,73,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,76,observation,text,note: !srcloc = 2159070557
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,77,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,80,observation,text,note: !srcloc = 2159072065
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,81,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,84,observation,text,note: !srcloc = 2159071875
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,85,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,88,observation,text,note: !srcloc = 2150570107
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,89,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,92,observation,text,note: !srcloc = 2150572278
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,93,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,96,observation,text,note: !srcloc = 2150572088
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_task_operations/codegen.log,97,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function proc_fill_cache.frame i1 (ptr): 0x5b42787a0b80: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5b42784053f0, 0x5b42787fe4d0, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/proc/base.c:2142:9 ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fdinfo_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fdinfo_operations/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fdinfo_operations/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fdinfo_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_readfd_common i32 (ptr, ptr, ptr): 0x5cac6e0cb4b0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5cac6dd8d2b0, 0x5cac6e0ca870, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/fd.c:252:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fdinfo_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_readfd_common i32 (ptr, ptr, ptr): 0x5cac6e0cac60: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5cac6dd8d2b0, 0x5cac6e0cabf0, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/fd.c:252:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fdinfo_operations/codegen.log,5,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fdinfo_operations/codegen.log,8,observation,text,note: !srcloc = 2154384581
 p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fdinfo_operations/codegen.log,9,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fdinfo_operations/codegen.log,12,observation,text,note: !srcloc = 2154386046
 p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fdinfo_operations/codegen.log,13,observation,text,<inline asm>:10:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/fd.c_proc_fdinfo_operations/codegen.log,16,observation,text,note: !srcloc = 2154385856
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=1 calls=1
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/pack.log,1,field,functions,1
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/pack.log,1,field,calls,1
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_map_files_readdir i32 (ptr, ptr): 0x576297e13110: i64,ch = load<(load (s64) from %ir.<badref>)> 0x576297b0e960, 0x576297e12c40, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/base.c:2403:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_map_files_readdir i32 (ptr, ptr): 0x576297dd4330: i64,ch = load<(load (s64) from %ir.<badref>)> 0x576297b0e960, 0x576297dd4090, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/base.c:2403:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,5,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,8,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,9,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,12,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,13,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,16,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,17,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,20,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,21,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,24,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,25,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,28,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,29,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,32,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,33,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,36,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,37,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,40,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,41,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,44,observation,text,note: !srcloc = 2148443344
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,45,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,48,observation,text,note: !srcloc = 2150570107
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,49,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,52,observation,text,note: !srcloc = 2150572278
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,53,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,56,observation,text,note: !srcloc = 2150572088
 p-call-abi-pack-20261002/trial/fs/proc/base.c_proc_map_files_operations/codegen.log,57,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function proc_fill_cache.frame i1 (ptr): 0x576297e12a80: i64,ch = load<(load (s64) from %ir.<badref>)> 0x576297b0e960, 0x576297dd59b0, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/proc/base.c:2142:9 ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,1,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,4,observation,text,note: !srcloc = 2154655096
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,5,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,8,observation,text,note: !srcloc = 2154657287
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,9,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,12,observation,text,note: !srcloc = 2154657097
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,13,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,16,observation,text,note: !srcloc = 2161737557
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,17,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,20,observation,text,note: !srcloc = 2148382670
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,21,observation,text,"error: invalid operand in inline asm: '.pushsection .smp_locks,""a"""
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,27,observation,text,<inline asm>:6:7: error: invalid operand for instruction
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,30,observation,text,note: !srcloc = 2148483171
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,31,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,34,observation,text,note: !srcloc = 2148382670
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,35,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,38,observation,text,note: !srcloc = 2148382670
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,39,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,42,observation,text,note: !srcloc = 2148382670
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,43,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,46,observation,text,note: !srcloc = 2163020845
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,47,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,50,observation,text,note: !srcloc = 2151522674
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,51,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,54,observation,text,note: !srcloc = 2151538258
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,55,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,58,observation,text,note: !srcloc = 2148382670
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,59,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,62,observation,text,note: !srcloc = 2148382670
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,63,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,66,observation,text,note: !srcloc = 2148382670
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,67,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,70,observation,text,note: !srcloc = 2163056117
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,71,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,74,observation,text,note: !srcloc = 2151522674
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,75,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,78,observation,text,note: !srcloc = 2151538258
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,79,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,82,observation,text,note: !srcloc = 2163086395
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,83,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,86,observation,text,note: !srcloc = 2151522674
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,87,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,90,observation,text,note: !srcloc = 2151538258
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,91,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,94,observation,text,note: !srcloc = 2162776328
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,95,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,98,observation,text,note: !srcloc = 2151522674
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,99,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,102,observation,text,note: !srcloc = 2151538258
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,103,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,106,observation,text,note: !srcloc = 2162809218
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,107,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,110,observation,text,note: !srcloc = 2151522674
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,111,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,114,observation,text,note: !srcloc = 2151538258
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,115,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,118,observation,text,note: !srcloc = 2163020845
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,119,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,122,observation,text,note: !srcloc = 2151522674
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,123,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,126,observation,text,note: !srcloc = 2151538258
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,127,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,130,observation,text,note: !srcloc = 2162747446
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,131,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,134,observation,text,note: !srcloc = 2151522674
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,135,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,138,observation,text,note: !srcloc = 2151538258
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,139,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,142,observation,text,note: !srcloc = 2154655096
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,143,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,146,observation,text,note: !srcloc = 2154657287
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,147,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,150,observation,text,note: !srcloc = 2154657097
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,151,observation,text,"error: invalid operand in inline asm: '.pushsection .smp_locks,""a"""
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,157,observation,text,<inline asm>:6:7: error: invalid operand for instruction
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,160,observation,text,note: !srcloc = 2148483171
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,161,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function nfs_do_filldir void (ptr, ptr): 0x5e2d0f4c71c0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5e2d0f4c20b0:1, 0x5e2d0f4c2190, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/nfs/dir.c:1108:8 ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,163,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,166,observation,text,note: !srcloc = 2154655096
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,167,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,170,observation,text,note: !srcloc = 2154657287
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,171,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,174,observation,text,note: !srcloc = 2154657097
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,175,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,178,observation,text,note: !srcloc = 2148382670
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,179,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,182,observation,text,note: !srcloc = 2163277733
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,183,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,186,observation,text,note: !srcloc = 2151522674
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,187,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,190,observation,text,note: !srcloc = 2151538258
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,191,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,194,observation,text,note: !srcloc = 2148382670
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,195,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,198,observation,text,note: !srcloc = 2163312945
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,199,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,202,observation,text,note: !srcloc = 2151522674
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,203,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,206,observation,text,note: !srcloc = 2151538258
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,207,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,210,observation,text,note: !srcloc = 2148382670
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,211,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,214,observation,text,note: !srcloc = 2163244934
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,215,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,218,observation,text,note: !srcloc = 2151522674
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,219,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,222,observation,text,note: !srcloc = 2151538258
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,223,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,226,observation,text,note: !srcloc = 2161737557
 p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,227,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/nfs/dir.c_nfs_dir_operations/codegen.log,230,observation,text,note: !srcloc = 2161737557
-p-call-abi-pack-20261002/trial/fs/tracefs/event_inode.c_eventfs_file_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/tracefs/event_inode.c_eventfs_file_operations/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/tracefs/event_inode.c_eventfs_file_operations/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/tracefs/event_inode.c_eventfs_file_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function eventfs_iterate i32 (ptr, ptr): 0x5605b531c8b0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5605b5013170, 0x5605b531c6f0, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/tracefs/event_inode.c:582:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/tracefs/event_inode.c_eventfs_file_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function eventfs_iterate i32 (ptr, ptr): 0x5605b531c840: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5605b5013170, 0x5605b5322520, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/tracefs/event_inode.c:582:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/tracefs/event_inode.c_eventfs_file_operations/codegen.log,5,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function eventfs_iterate i32 (ptr, ptr): 0x5605b531cc30: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5605b531c990:1, 0x5605b5322280, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/tracefs/event_inode.c:622:8 ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/tracefs/event_inode.c_eventfs_file_operations/codegen.log,7,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function eventfs_iterate i32 (ptr, ptr): 0x5605b531cae0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5605b531cdf0:1, 0x5605b53220c0, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/tracefs/event_inode.c:646:8 ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/tracefs/event_inode.c_eventfs_file_operations/codegen.log,9,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/tracefs/event_inode.c_eventfs_file_operations/codegen.log,12,observation,text,note: !srcloc = 2151671145
 p-call-abi-pack-20261002/trial/fs/tracefs/event_inode.c_eventfs_file_operations/codegen.log,13,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/tracefs/event_inode.c_eventfs_file_operations/codegen.log,16,observation,text,note: !srcloc = 2151673311
 p-call-abi-pack-20261002/trial/fs/tracefs/event_inode.c_eventfs_file_operations/codegen.log,17,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/tracefs/event_inode.c_eventfs_file_operations/codegen.log,20,observation,text,note: !srcloc = 2151673121
-p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,1,observation,text,"error: invalid operand in inline asm: '.pushsection .smp_locks,""a"""
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,7,observation,text,<inline asm>:6:7: error: invalid operand for instruction
-p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,10,observation,text,note: !srcloc = 2148134128
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,11,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,14,observation,text,note: !srcloc = 2148477791
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,15,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,18,observation,text,note: !srcloc = 2158473905
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,19,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,22,observation,text,note: !srcloc = 2151735981
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,23,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,26,observation,text,note: !srcloc = 2151751565
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,27,observation,text,"error: kernel/include/linux/highmem.h:377:3: in function hugetlbfs_zero_partial_page void (ptr, ptr, i64, i64): A call to built-in function 'memset' is not supported."
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,29,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,32,observation,text,note: !srcloc = 2155631806
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,33,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,36,observation,text,note: !srcloc = 2155633314
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,37,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,40,observation,text,note: !srcloc = 2155633124
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,41,observation,text,"error: invalid operand in inline asm: '.pushsection .smp_locks,""a"""
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,47,observation,text,<inline asm>:6:7: error: invalid operand for instruction
-p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,50,observation,text,note: !srcloc = 2148135440
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,51,observation,text,"error: invalid operand in inline asm: '.pushsection .smp_locks,""a"""
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,57,observation,text,<inline asm>:6:7: error: invalid operand for instruction
-p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,60,observation,text,note: !srcloc = 2148135440
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,61,observation,text,"error: <unknown>:0:0: in function __traceiter_hugetlbfs_fallocate i32 (ptr, ptr, i32, i64, i64, i32): stack arguments are not supported"
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,63,observation,text,"error: kernel/include/trace/events/hugetlbfs.h:117:1: in function __traceiter_hugetlbfs_fallocate i32 (ptr, ptr, i32, i64, i64, i32): 0x5e4c26d175d0: i64,ch = load<(volatile load (s64) from %ir.<badref>)> 0x5e4c269353b0, 0x5e4c26d17640, undef:i64, kernel/include/trace/events/hugetlbfs.h:117:1 too many arguments"
 p-call-abi-pack-20261002/trial/fs/hugetlbfs/inode.c_hugetlbfs_file_operations/codegen.log,65,observation,text,"error: <unknown>:0:0: in function __probestub_hugetlbfs_fallocate void (ptr, ptr, i32, i64, i64, i32): stack arguments are not supported"
-p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function kernfs_fop_readdir i32 (ptr, ptr): 0x5a1ef73d0760: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5a1ef71354a0, 0x5a1ef73d08b0, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/kernfs/dir.c:1978:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function kernfs_fop_readdir i32 (ptr, ptr): 0x5a1ef73d0990: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5a1ef71354a0, 0x5a1ef73cff80, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/kernfs/dir.c:1978:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,5,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function kernfs_fop_readdir i32 (ptr, ptr): 0x5a1ef738fe80: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5a1ef738f940:1, 0x5a1ef73d0b50, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/kernfs/dir.c:1999:8 ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,7,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,10,observation,text,note: !srcloc = 2158013032
 p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,11,observation,text,<inline asm>:8:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,14,observation,text,note: !srcloc = 2158015212
 p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,15,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,18,observation,text,note: !srcloc = 2158015022
 p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,19,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,22,observation,text,note: !srcloc = 2158033107
 p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,23,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,26,observation,text,note: !srcloc = 2158034587
 p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,27,observation,text,<inline asm>:10:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,30,observation,text,note: !srcloc = 2158034397
 p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,31,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,34,observation,text,note: !srcloc = 2158033107
 p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,35,observation,text,<inline asm>:9:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,38,observation,text,note: !srcloc = 2158034587
 p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,39,observation,text,<inline asm>:10:2: error: unknown directive
-p-call-abi-pack-20261002/trial/fs/kernfs/dir.c_kernfs_dir_fops/codegen.log,42,observation,text,note: !srcloc = 2158034397
-p-call-abi-pack-20261002/trial/fs/fat/dir.c_fat_dir_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=2 calls=3
-p-call-abi-pack-20261002/trial/fs/fat/dir.c_fat_dir_operations/pack.log,1,field,functions,2
-p-call-abi-pack-20261002/trial/fs/fat/dir.c_fat_dir_operations/pack.log,1,field,calls,3
 p-call-abi-pack-20261002/trial/fs/fat/dir.c_fat_dir_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function __fat_readdir i32 (ptr, ptr, ptr, i32, ptr): 0x62b6f1d7d3c0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x62b6f1a62db0, 0x62b6f1d7f920, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/fat/dir.c:590:8 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/fat/dir.c_fat_dir_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function __fat_readdir i32 (ptr, ptr, ptr, i32, ptr): 0x62b6f1d7fc30: i64,ch = load<(load (s64) from %ir.<badref>)> 0x62b6f1a62db0, 0x62b6f1d39ae0, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/fat/dir.c:590:8 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/fat/dir.c_fat_dir_operations/codegen.log,5,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function __fat_readdir i32 (ptr, ptr, ptr, i32, ptr): 0x62b6f1d80090: i64,ch = load<(load (s64) from %ir.<badref>)> 0x62b6f1a62db0, 0x62b6f1d393e0, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/fat/dir.c:691:8 ] too many arguments"
@@ -645,32 +324,21 @@ p-call-abi-pack-20261002/trial/fs/fat/dir.c_fat_dir_operations/codegen.log,18,fi
 p-call-abi-pack-20261002/trial/fs/fat/dir.c_fat_dir_operations/codegen.log,18,field,filetype,obj
 p-call-abi-pack-20261002/trial/fs/fat/dir.c_fat_dir_operations/codegen.log,19,observation,text,1.	Running pass 'Function Pass Manager' on module 'results/p-call-abi-pack-20261002/trial/fs/fat/dir.c_fat_dir_operations/packed.ll'.
 p-call-abi-pack-20261002/trial/fs/fat/dir.c_fat_dir_operations/codegen.log,20,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@fat_dir_ioctl'
-p-call-abi-pack-20261002/trial/fs/libfs.c_simple_dir_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/libfs.c_simple_dir_operations/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/libfs.c_simple_dir_operations/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/libfs.c_simple_dir_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function dcache_readdir i32 (ptr, ptr): 0x5d051ae78e20: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5d051abdd590, 0x5d051ae79280, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/libfs.c:197:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/libfs.c_simple_dir_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function dcache_readdir i32 (ptr, ptr): 0x5d051ae79590: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5d051abdd590, 0x5d051ae79360, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/libfs.c:197:7 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/libfs.c_simple_dir_operations/codegen.log,5,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function dcache_readdir i32 (ptr, ptr): 0x5d051ae78b80: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5d051ae79440:1, 0x5d051ae78790, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/libfs.c:206:8 ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/isofs/dir.c_isofs_dir_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=0 calls=0
-p-call-abi-pack-20261002/trial/fs/isofs/dir.c_isofs_dir_operations/pack.log,1,field,functions,0
-p-call-abi-pack-20261002/trial/fs/isofs/dir.c_isofs_dir_operations/pack.log,1,field,calls,0
 p-call-abi-pack-20261002/trial/fs/isofs/dir.c_isofs_dir_operations/codegen.log,1,observation,text,"error: kernel/fs/isofs/dir.c:137:4: in function isofs_readdir i32 (ptr, ptr): A call to built-in function 'memcpy' is not supported."
 p-call-abi-pack-20261002/trial/fs/isofs/dir.c_isofs_dir_operations/codegen.log,3,observation,text,"error: kernel/fs/isofs/dir.c:146:5: in function isofs_readdir i32 (ptr, ptr): A call to built-in function 'memcpy' is not supported."
 p-call-abi-pack-20261002/trial/fs/isofs/dir.c_isofs_dir_operations/codegen.log,5,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function isofs_readdir i32 (ptr, ptr): 0x5d0b344a65a0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5d0b342da7c0, 0x5d0b344aa050, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/fs/isofs/dir.c:188:9 @[ kernel/fs/isofs/dir.c:264:11 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/isofs/dir.c_isofs_dir_operations/codegen.log,7,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function isofs_readdir i32 (ptr, ptr): 0x5d0b344a6450: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5d0b342da7c0, 0x5d0b344a71e0, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/fs/isofs/dir.c:178:9 @[ kernel/fs/isofs/dir.c:264:11 ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/isofs/dir.c_isofs_dir_operations/codegen.log,9,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function isofs_readdir i32 (ptr, ptr): 0x5d0b344a6ae0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5d0b342da7c0, 0x5d0b344a6d80, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/isofs/dir.c:236:9 @[ kernel/fs/isofs/dir.c:264:11 ] ] too many arguments"
-p-call-abi-pack-20261002/trial/fs/ext4/dir.c_ext4_dir_operations/pack.log,1,observation,text,P_CALL_ABI_PACK functions=1 calls=1
-p-call-abi-pack-20261002/trial/fs/ext4/dir.c_ext4_dir_operations/pack.log,1,field,functions,1
-p-call-abi-pack-20261002/trial/fs/ext4/dir.c_ext4_dir_operations/pack.log,1,field,calls,1
 p-call-abi-pack-20261002/trial/fs/ext4/dir.c_ext4_dir_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function ext4_readdir i32 (ptr, ptr): 0x5c59620b8040: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5c5961dc69a0, 0x5c59620b7b70, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/ext4/dir.c:545:8 @[ kernel/fs/ext4/dir.c:583:7 @[ kernel/fs/ext4/dir.c:147:9 ] ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/ext4/dir.c_ext4_dir_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function ext4_readdir i32 (ptr, ptr): 0x5c59620b8660: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5c5961dc69a0, 0x5c59620b8890, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/ext4/dir.c:545:8 @[ kernel/fs/ext4/dir.c:616:7 @[ kernel/fs/ext4/dir.c:147:9 ] ] ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/ext4/dir.c_ext4_dir_operations/codegen.log,5,observation,text,"error: kernel/include/linux/fs.h:3588:9: in function ext4_readdir i32 (ptr, ptr): 0x5c59620b7c50: i64,ch = load<(load (s64) from %ir.<badref>)> 0x5c5961dc69a0, 0x5c59620bb770, undef:i64, kernel/include/linux/fs.h:3588:14 @[ kernel/fs/ext4/dir.c:277:11 ] too many arguments"
 p-call-abi-pack-20261002/trial/fs/ext4/dir.c_ext4_dir_operations/codegen.log,7,observation,text,"error: invalid operand in inline asm: '.pushsection .smp_locks,""a"""
 p-call-abi-pack-20261002/trial/fs/ext4/dir.c_ext4_dir_operations/codegen.log,13,observation,text,<inline asm>:6:7: error: invalid operand for instruction
-p-call-abi-pack-20261002/trial/fs/ext4/dir.c_ext4_dir_operations/codegen.log,16,observation,text,note: !srcloc = 2148535392
 p-call-abi-pack-20261002/trial/fs/ext4/dir.c_ext4_dir_operations/codegen.log,17,observation,text,"error: invalid operand in inline asm: '.pushsection .smp_locks,""a"""
 p-call-abi-pack-20261002/trial/fs/ext4/dir.c_ext4_dir_operations/codegen.log,23,observation,text,<inline asm>:6:7: error: invalid operand for instruction
-p-call-abi-pack-20261002/trial/fs/ext4/dir.c_ext4_dir_operations/codegen.log,26,observation,text,note: !srcloc = 2148534080
 p-call-abi-pack-20261002/trial/trial.tsv,0,json,rows,26
 p-call-abi-pack-20261002/trial/trial.tsv,0,json,columns.length,6
 p-call-abi-pack-20261002/trial/trial.tsv,0,json,columns[0],component

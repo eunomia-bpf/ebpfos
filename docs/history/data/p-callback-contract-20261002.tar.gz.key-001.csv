@@ -4011,14 +4011,6 @@ p-callback-contract-20261002/raw/composition-edges.tsv,0,json,malformed_rows,0
 p-callback-contract-20261002/raw/composition-edges.tsv,0,json,counts.status.LLVM_type_match_BTF_unchecked,35346
 p-callback-contract-20261002/raw/composition-edges.tsv,0,json,outcomes.length,0
 p-callback-contract-20261002/raw/composition-edges.tsv,0,json,small_rows.length,0
-p-callback-contract-20261002/run.log,12,observation,text,occurrences=3 typedef_match=3
-p-callback-contract-20261002/run.log,12,field,occurrences,3
-p-callback-contract-20261002/run.log,12,field,typedef_match,3
-p-callback-contract-20261002/run.log,13,observation,text,targets=7 definition_match=7
-p-callback-contract-20261002/run.log,13,field,targets,7
-p-callback-contract-20261002/run.log,13,field,definition_match,7
-p-callback-contract-20261002/run.log,14,observation,text,"planned 4 targets; screened 337 candidates; certified subset 0; taxonomy={'multi_tu_closure_unresolved': 1, 'unmapped_import': 304, 'btf_type_unverified': 241, 'assembly_origin_unresolved': 248, 'split_local_closure': 242, 'unproved_lock_lifetime': 213, 'non_wait_blocking': 5, 'unproved_anchor': 4, 'owned_struct_unobserved': 1, 'cross_unit_entry_uncut': 278, 'unknown_private_ownership': 329}"
-p-callback-contract-20261002/run.log,14,field,taxonomy,{'multi_tu_closure_unresolved':
 p-callback-contract-20261002/generated/import-btf-checks.tsv,0,json,rows,28
 p-callback-contract-20261002/generated/import-btf-checks.tsv,0,json,columns.length,12
 p-callback-contract-20261002/generated/import-btf-checks.tsv,0,json,columns[0],object
@@ -8280,3 +8272,8 @@ p-callback-contract-20261002/generated/service-gaps.tsv,0,json,small_rows[466].c
 p-callback-contract-20261002/generated/service-gaps.tsv,0,json,small_rows[467].unmapped_import,mfill_atomic_poison
 p-callback-contract-20261002/generated/service-gaps.tsv,0,json,small_rows[467].candidate_objects,1
 p-callback-contract-20261002/generated/service-gaps.tsv,0,json,small_rows[468].unmapped_import,mfill_atomic_zeropage
+p-callback-contract-20261002/generated/service-gaps.tsv,0,json,small_rows[468].candidate_objects,1
+p-callback-contract-20261002/generated/service-gaps.tsv,0,json,small_rows[469].unmapped_import,mlock_future_ok
+p-callback-contract-20261002/generated/service-gaps.tsv,0,json,small_rows[469].candidate_objects,1
+p-callback-contract-20261002/generated/service-gaps.tsv,0,json,small_rows[470].unmapped_import,mm_get_unmapped_area_vmflags
+p-callback-contract-20261002/generated/service-gaps.tsv,0,json,small_rows[470].candidate_objects,1

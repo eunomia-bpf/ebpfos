@@ -1,5 +1,7 @@
 # p-import-layout-20261002.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Header audit, 2026-10-10: 2 table(s) have a data record where the original reader assumed a header. Their counts in the primary CSV are corrected to include that record; `first_data_record` preserves its cells. `later_rows_with_inferred_keys` retains the earlier positional interpretation and must not be read as named source columns. Duplicate inferred keys can have lost later cells; this is an extraction limit, not a source verdict. The raw archive is retained for a complete reread. See [p-import-layout-20261002.tar.gz.header-audit.csv](p-import-layout-20261002.tar.gz.header-audit.csv) and [the lesson](../../lessons/headerless-result-tables.md).
 
 Recorded 2026-10-10 from `results/p-import-layout-20261002.tar.gz`. Run date 2026-10-02 (name); lane P; stored allocation 12,288 bytes.
@@ -39,4 +41,4 @@ Current assessment: the observed outputs remain historical facts for this source
 
 Inspection listed 23 regular files and read 19 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
 
-CSV extracts: [p-import-layout-20261002.tar.gz.001.csv](p-import-layout-20261002.tar.gz.001.csv).
+CSV extracts: [p-import-layout-20261002.tar.gz.key-001.csv](p-import-layout-20261002.tar.gz.key-001.csv).
