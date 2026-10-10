@@ -295,6 +295,8 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Measurement
 
+- [Independent hardware-random calls need relationship checks](lessons/random-instruction-differential.md) — Separate native and compiled random words cannot serve as equal replay inputs, so the control checks defined flags and value relationships.
+- [A passing random sample never exercised failure](lessons/random-failure-unobserved.md) — Zero observed failures leave the carry-clear return branch untested despite passing conditional assertions.
 - [The benchmark label did not identify the actual operation](lessons/benchmark-label-versus-source-operation.md) — A paper description or workload name can differ from the pinned benchmark’s source operation.
 - [The FUSE baseline imposed an extra write-denial policy](lessons/baseline-added-write-denial.md) — A read-only test command does not make read-only and writable views feature-equivalent.
 - [Repeated Bazel samples could reuse a cached action](lessons/cached-build-versus-repeated-action-execution.md) — A repeated build command need not execute its action again.

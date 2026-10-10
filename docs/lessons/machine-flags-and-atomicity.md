@@ -4,26 +4,7 @@ An instruction can return the expected integer while changing carry, overflow, d
 
 ## What happened
 
-On 2026-10-10, `RDRAND64r` blocked three image bodies, including
-`extract_entropy` (175 reached closures). The shared MC emitter lacked the
-instruction and its inline dispatch rejected it before translation. The
-`RDSEED` native wrapper also used `SETCCm`, beyond the old flag-first recipe.
-The generic rules now bind the random value and CF, clear OF/SF/ZF/PF, and
-preserve flags through register or one-byte memory `SETcc` outputs. `RDRAND`
-has its own descriptor; it does not use the `RDSEED` recipe.
-
-The [Intel SDM, RDRAND/RDSEED](https://cdrdv2-public.intel.com/782151/253667-sdm-vol-2b.pdf#page=545)
-defines availability through CF and zero data on failure. Independent native
-and eBPF invocations have different hardware random observations, so the
-family comparison checks defined flags and value relationships in each
-invocation and retains availability counts separately. Evidence:
-`results/p-rng-20261010.tar.gz`; 1,024 separate native/eBPF KVM pairs passed
-those checks. Both guests observed zero failures: the failure-return path
-was not exercised, and the test establishes no random-distribution property.
-Four original bodies newly compiled; only the `RDSEED` wrapper was admitted.
-The other three stopped at unresolved callees before stock verification.
-The memory-output control was rejected for a one-byte store at offset 40
-of a 40-byte map value; the new `SETCCm` rule retains stock bounds checking.
+The 2026-10-10 random-instruction work has separate records for [independent hardware observations](random-instruction-differential.md) and [zero failure-path coverage](random-failure-unobserved.md). Its MC rules bind data and carry, retain condition outputs and stock memory bounds, and keep matched-image compilation distinct from admission.
 
 The 2026-10-10 XArray failures have separate records:
 [unlocked old-bit results](unlocked-bit-carry-contract.md) and
