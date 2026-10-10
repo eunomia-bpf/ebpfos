@@ -37,3 +37,5 @@ For an independently checked control, inspect final debug locality and `BTF_FUNC
 ## Related lessons
 
 [Named global attribution](global-verification-attribution.md), [extracted definitions](extracted-global-definition.md), [physical void result BTF](physical-void-result-btf.md), [typed-store read facts](typed-store-read-facts.md).
+
+The retained [October 2 debug-linkage replay](../history/data/p-ir-debug-linkage-20261002.tar.gz.md) captures the earlier metadata form of this problem: entry-root internalization left a global debug subprogram until LLVM metadata remapping made it local. The saved BTF tables agree with the prior text-edited objects, and retained current/prior code disassemblies compare equal. The timer and xfrm KVM loads nevertheless reject scalar-base access and an infinite source retry loop. Correct LLVM/debug/BTF linkage removes a metadata inconsistency without establishing admission, execution or preservation of all metadata; the historical arena route remains retired. This archive review reran no compiler or guest.

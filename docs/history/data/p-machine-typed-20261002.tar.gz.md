@@ -1,51 +1,17 @@
 # p-machine-typed-20261002.tar.gz
 
-Recorded 2026-10-10 from `results/p-machine-typed-20261002.tar.gz`. Run date 2026-10-02 (name); lane P; stored allocation 4,096 bytes.
+Reviewed 2026-10-10. Raw: `results/p-machine-typed-20261002.tar.gz`. Storage, availability and freed allocation are in the [index](INDEX.md).
 
-The existing committed analysis describes the experiment and its inputs:
+This static host audit examined retained executable assembly sites in U's component candidates, P's matching in-Kbuild LLVM declarations and the same build's vmlinux BTF. It classified the sites as patchable tracepoint static-call trampolines and compared their declarations with the coarse ABI shapes of their initial iterator targets. The [committed experiment analysis](../retired-experiments/p-planner/module-machine/typed-summary.md) records the invocation and its limits. No new guest, verifier load or compiled component execution occurred.
 
-From [docs/history/retired-experiments/p-planner/module-machine/typed-summary.md](../../../docs/history/retired-experiments/p-planner/module-machine/typed-summary.md):
+The [supplemental CSV](p-machine-typed-20261002.tar.gz.diagnostics.csv) preserves named counters, per-symbol declarations/BTF identities and per-site classifications. The [historical writer](https://github.com/eunomia-bpf/ebpfos/blob/cd0842b21/tools/componentizer/plan/module_machine_frontier.py) emits typed-counts.tsv as counter/value pairs. Its counters reproduce the symbol statuses and weighted site totals, and each symbol's site/direct-reference counters agree with sites.tsv. The recorded declaration strings agree with the coarse BTF ABI strings; pointer spelling alone does not establish pointer semantics. Original positional and header-audit extracts remain below; the named cells resolve the current hold.
 
-> All 240 retained executable assembly sites in U's ten component candidates
-> are 48 distinct `__SCT__tp_func_*` trampolines. Each symbol has one consistent
-> LLVM function declaration across P's in-Kbuild inventory. Each declaration
-> matches the coarse ABI shape of its initial `__traceiter_*` target in the same
-> build's `vmlinux` BTF: **48/48 symbols, covering 240/240 sites**. Of these,
-> 73 sites across 21 symbols have direct references in the retained non-module
-> IR. Per-symbol declarations, BTF IDs, and counts are in the untracked raw
-> report at `results/p-machine-typed-20261002/typed-symbols.tsv`.
-
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
-
-Observed results (source statements, including failed attempts):
-
-- `p-machine-typed-20261002/typed-counts.tsv`: rows=3
-- `p-machine-typed-20261002/typed-symbols.tsv`: rows=48
-- `p-machine-typed-20261002/typed-symbols.tsv`: counts.status.coarse_abi_match=48
-- `p-machine-typed-20261002/counts.tsv`: numeric.count.sum=632.0
-- `p-machine-typed-20261002.tar.gz:artifact-counts`: regular_files=4
-- `p-machine-typed-20261002.tar.gz:artifact-counts`: member_bytes=46182
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 4 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
+An initial iterator's matching ABI does not make Linux's tracepoint target immutable or admitted. Target updates, enable/RCU context, pointer meanings and callable verification remain obligations; the audit marks no site ready as a KOperation. That conclusion remains consistent with today's compiled mutable-binding design. This historical static inventory is not current whole-image coverage or an execution claim, and no canonical inputs were copied.
 
 Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations (current raw availability is recorded in the inventory):
+Key-data format revision: 2.
 
-- p-machine-typed-20261002/typed-counts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-machine-typed-20261002.tar.gz.001.csv](p-machine-typed-20261002.tar.gz.001.csv), [p-machine-typed-20261002.tar.gz.header-audit.csv](p-machine-typed-20261002.tar.gz.header-audit.csv).
+CSV extracts: [p-machine-typed-20261002.tar.gz.001.csv](p-machine-typed-20261002.tar.gz.001.csv), [p-machine-typed-20261002.tar.gz.header-audit.csv](p-machine-typed-20261002.tar.gz.header-audit.csv), [p-machine-typed-20261002.tar.gz.diagnostics.csv](p-machine-typed-20261002.tar.gz.diagnostics.csv).

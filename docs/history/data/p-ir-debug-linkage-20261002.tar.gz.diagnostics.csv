@@ -1,0 +1,53 @@
+member,line_in_preview,record,key,value
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,1,table_cell,object_path,results/p-ir-debug-linkage-20261002/xfrm-build/root.o
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,1,table_cell,btf_func_id,61
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,1,table_cell,btf_linkage,0
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,1,table_cell,btf_proto_id,48
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,1,interpretation,linkage_name,static
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,2,table_cell,object_path,results/p-entry-root-local-20261002/root.o
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,2,table_cell,btf_func_id,61
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,2,table_cell,btf_linkage,0
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,2,table_cell,btf_proto_id,48
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,2,interpretation,linkage_name,static
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,1,table_cell,object_path,results/p-ir-debug-linkage-20261002/timer-build/root.o
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,1,table_cell,btf_func_id,47
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,1,table_cell,btf_linkage,1
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,1,table_cell,btf_proto_id,45
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,1,interpretation,linkage_name,global
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,2,table_cell,object_path,results/p-timer-root-internal-20261002/root.o
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,2,table_cell,btf_func_id,47
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,2,table_cell,btf_linkage,1
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,2,table_cell,btf_proto_id,45
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,2,interpretation,linkage_name,global
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,3,table_cell,object_path,results/p-ir-debug-linkage-20261002/xfrm-build/root.o
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,3,table_cell,btf_func_id,72
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,3,table_cell,btf_linkage,1
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,3,table_cell,btf_proto_id,70
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,3,interpretation,linkage_name,global
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,4,table_cell,object_path,results/p-entry-root-local-20261002/root.o
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,4,table_cell,btf_func_id,72
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,4,table_cell,btf_linkage,1
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,4,table_cell,btf_proto_id,70
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,4,interpretation,linkage_name,global
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,1,table_cell,object_path,results/p-ir-debug-linkage-20261002/timer-build/root.o
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,1,table_cell,btf_func_id,43
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,1,table_cell,btf_linkage,0
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,1,table_cell,btf_proto_id,42
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,1,interpretation,linkage_name,static
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,2,table_cell,object_path,results/p-timer-root-internal-20261002/root.o
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,2,table_cell,btf_func_id,43
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,2,table_cell,btf_linkage,0
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,2,table_cell,btf_proto_id,42
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,2,interpretation,linkage_name,static
+p-ir-debug-linkage-20261002/disassembly-sha256.txt,1,observation,text,106ab975ea4e6ceefb793361163e17903fa3871ed362702f3e07ddba84716d68  results/p-ir-debug-linkage-20261002/timer-code.disasm
+p-ir-debug-linkage-20261002/disassembly-sha256.txt,2,observation,text,106ab975ea4e6ceefb793361163e17903fa3871ed362702f3e07ddba84716d68  results/p-ir-debug-linkage-20261002/timer-prior-code.disasm
+p-ir-debug-linkage-20261002/disassembly-sha256.txt,3,observation,text,cdb5b669d4fe53cba567d114e503a898b99f204dee812aa17d6de90d51843a2f  results/p-ir-debug-linkage-20261002/xfrm-code.disasm
+p-ir-debug-linkage-20261002/disassembly-sha256.txt,4,observation,text,cdb5b669d4fe53cba567d114e503a898b99f204dee812aa17d6de90d51843a2f  results/p-ir-debug-linkage-20261002/xfrm-prior-code.disasm
+p-ir-debug-linkage-20261002/timer-build/guest.log,591,observation,text,R2 invalid mem access 'scalar'
+p-ir-debug-linkage-20261002/timer-build/guest.log,592,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,596,observation,text,LOAD_RESULT -13
+p-ir-debug-linkage-20261002/timer-build/guest.log,599,observation,text,F_GUEST_END
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1033,observation,text,infinite loop detected at insn 95
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1036,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1040,observation,text,LOAD_RESULT -22
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1043,observation,text,F_GUEST_END
