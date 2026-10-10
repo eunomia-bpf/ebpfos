@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T16:33:46.675785+00:00. 3009 entries.
+Inventory updated 2026-10-10T16:33:52.069434+00:00. 3009 entries.
 
 Recorded retained storage: 17,133,928,448 allocated bytes (15.957 GiB). Raw storage freed and recorded in this inventory: 64,553,365,504 allocated bytes (60.120 GiB).
 
@@ -2942,7 +2942,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-constant-fields-20261010.tar.gz | 19,410,944 | 2026-10-10 | V: v-constant-fields-20261010 | [v-constant-fields-20261010.tar.gz.md](../../../docs/history/data/v-constant-fields-20261010.tar.gz.md) | [v-constant-fields-20261010.tar.gz.001.csv](../../../docs/history/data/v-constant-fields-20261010.tar.gz.001.csv) | retained archive |
 | v-core-integer-abi-20261010.tar.gz | 16,048,128 | 2026-10-10 | V: v-core-integer-abi-20261010 | [v-core-integer-abi-20261010.tar.gz.md](../../../docs/history/data/v-core-integer-abi-20261010.tar.gz.md) | [v-core-integer-abi-20261010.tar.gz.001.csv](../../../docs/history/data/v-core-integer-abi-20261010.tar.gz.001.csv), [v-core-integer-abi-20261010.tar.gz.outcomes.csv](../../../docs/history/data/v-core-integer-abi-20261010.tar.gz.outcomes.csv), [v-core-integer-abi-20261010.tar.gz.scope-checks.csv](../../../docs/history/data/v-core-integer-abi-20261010.tar.gz.scope-checks.csv), [v-core-integer-abi-20261010.tar.gz.references.csv](../../../docs/history/data/v-core-integer-abi-20261010.tar.gz.references.csv) | retained archive |
 | v-core-offsets-20261010.tar.gz | 12,853,248 | 2026-10-10 | V: v-core-offsets-20261010 | [v-core-offsets-20261010.tar.gz.md](../../../docs/history/data/v-core-offsets-20261010.tar.gz.md) | [v-core-offsets-20261010.tar.gz.001.csv](../../../docs/history/data/v-core-offsets-20261010.tar.gz.001.csv) | retained archive |
-| v-core-time-result-20261010 | 6,692,864 | 2026-10-10 | V: v-core-time-result-20261010 |  |  | retained directory |
+| v-core-time-result-20261010 | 6,692,864 | 2026-10-10 | V: v-core-time-result-20261010 | [v-core-time-result-20261010.md](../../../docs/history/data/v-core-time-result-20261010.md) | [v-core-time-result-20261010.001.csv](../../../docs/history/data/v-core-time-result-20261010.001.csv) | retained directory |
 | v-finite-loads-20261010.tar.gz | 15,192,064 | 2026-10-10 | V: v-finite-loads-20261010 | [v-finite-loads-20261010.tar.gz.md](../../../docs/history/data/v-finite-loads-20261010.tar.gz.md) | [v-finite-loads-20261010.tar.gz.001.csv](../../../docs/history/data/v-finite-loads-20261010.tar.gz.001.csv) | retained archive |
 | v-fragment-abi-20261010 | 19,898,368 | 2026-10-10 | V: v-fragment-abi-20261010 | [v-fragment-abi-20261010.md](../../../docs/history/data/v-fragment-abi-20261010.md) | [v-fragment-abi-20261010.001.csv](../../../docs/history/data/v-fragment-abi-20261010.001.csv) | missing since prior inventory (removed outside DA) |
 | v-fragment-abi-20261010.tar.gz | 5,734,400 | 2026-10-10 | V: v-fragment-abi-20261010 | [v-fragment-abi-20261010.tar.gz.md](../../../docs/history/data/v-fragment-abi-20261010.tar.gz.md) | [v-fragment-abi-20261010.tar.gz.001.csv](../../../docs/history/data/v-fragment-abi-20261010.tar.gz.001.csv) | retained archive |
