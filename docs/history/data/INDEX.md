@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T18:40:57.798983+00:00. 3094 entries.
+Inventory updated 2026-10-10T18:41:02.445039+00:00. 3094 entries.
 
 Recorded retained storage: 20,541,067,264 allocated bytes (19.130 GiB). Raw storage freed and recorded in this inventory: 64,759,402,496 allocated bytes (60.312 GiB).
 
@@ -3052,7 +3052,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-register-results-20261010.tar.gz | 41,369,600 | 2026-10-10 | V: v-register-results-20261010 | [v-register-results-20261010.tar.gz.md](../../../docs/history/data/v-register-results-20261010.tar.gz.md) | [v-register-results-20261010.tar.gz.001.csv](../../../docs/history/data/v-register-results-20261010.tar.gz.001.csv) | retained archive |
 | v-result-projections-20261010 | 3,903,488 | 2026-10-10 | V: v-result-projections-20261010 | [v-result-projections-20261010.md](../../../docs/history/data/v-result-projections-20261010.md) | [v-result-projections-20261010.001.csv](../../../docs/history/data/v-result-projections-20261010.001.csv), [v-result-projections-20261010.preparation.csv](../../../docs/history/data/v-result-projections-20261010.preparation.csv) | missing since prior inventory (removed outside DA) |
 | v-result-projections-20261010.tar.gz | 59,498,496 | 2026-10-10 | V: v-result-projections-20261010 | [v-result-projections-20261010.tar.gz.md](../../../docs/history/data/v-result-projections-20261010.tar.gz.md) | [v-result-projections-20261010.tar.gz.001.csv](../../../docs/history/data/v-result-projections-20261010.tar.gz.001.csv), [v-result-projections-20261010.tar.gz.outcomes.csv](../../../docs/history/data/v-result-projections-20261010.tar.gz.outcomes.csv) | retained archive |
-| v-scalar-storage-20261010 | 16,261,120 | 2026-10-10 | V: v-scalar-storage-20261010 |  |  | retained directory |
+| v-scalar-storage-20261010 | 16,261,120 | 2026-10-10 | V: v-scalar-storage-20261010 | [v-scalar-storage-20261010.md](../../../docs/history/data/v-scalar-storage-20261010.md) | [v-scalar-storage-20261010.001.csv](../../../docs/history/data/v-scalar-storage-20261010.001.csv) | retained directory |
 | v-selected-address-20261010.tar.gz | 21,094,400 | 2026-10-10 | V: v-selected-address-20261010 | [v-selected-address-20261010.tar.gz.md](../../../docs/history/data/v-selected-address-20261010.tar.gz.md) | [v-selected-address-20261010.tar.gz.001.csv](../../../docs/history/data/v-selected-address-20261010.tar.gz.001.csv) | retained archive |
 | v-selected-tables-20261010.tar.gz | 22,482,944 | 2026-10-10 | V: v-selected-tables-20261010 | [v-selected-tables-20261010.tar.gz.md](../../../docs/history/data/v-selected-tables-20261010.tar.gz.md) | [v-selected-tables-20261010.tar.gz.001.csv](../../../docs/history/data/v-selected-tables-20261010.tar.gz.001.csv) | retained archive |
 | v-singleword-bounds-20261010 | 15,892,480 | 2026-10-10 | V: v-singleword-bounds-20261010 | [v-singleword-bounds-20261010.md](../../../docs/history/data/v-singleword-bounds-20261010.md) | [v-singleword-bounds-20261010.001.csv](../../../docs/history/data/v-singleword-bounds-20261010.001.csv) | missing since prior inventory (removed outside DA) |
