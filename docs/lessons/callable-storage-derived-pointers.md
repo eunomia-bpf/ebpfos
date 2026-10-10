@@ -6,11 +6,23 @@ Marking an object as carrying an unresolved function address is insufficient if 
 
 On 2026-10-10 [c981adb4](https://github.com/eunomia-bpf/ebpfos/commit/c981adb4) recorded an indexed-storage control: an unaligned code-address store marked the whole native object, but a variable record GEP reported `data=true` and `complete_domain=true`. The repair retains the mark through GEP/PHI/select/freeze origins; both results become false, while native pointer identity and unmarked data spans stay unchanged. See [the function-pointer idiom](../idioms/function-pointer-calls.md) and `results/sc-indexed-code-erasure-20261010.tar.gz`.
 
-The C++ source-effect control is compiler evidence. It ran no KVM program and claims no whole-image admission gain. This lane did not rerun it.
+The C++ source-effect control is compiler evidence. It ran no KVM program and claims no whole-image admission gain. The lessons review did not rerun it.
+
+A subsequent SC control found another lost effect: a variable `inbounds` GEP
+into a native integer array classified a write as data with an empty callback
+domain even when the index reached the adjacent callback in the same object.
+Requiring source index bounds refuses that classification and keeps bounded
+indices accepted. Nine exclusions in three core allocator writers reopen;
+all 587 pointer-value rows are unchanged. Evidence:
+`results/sc-array-index-effects-20261010.tar.gz`, `baseline-control.json`,
+`final-control.json` and `checks.json`. No KVM execution or admission gain.
 
 ## Root cause
 
 The derived-pointer path trusted a native record stride/type without retaining the originating object’s unresolved code-transport effect.
+The array recurrence treated a declaration's element count as a bound on the
+runtime index. LLVM `inbounds` constrains the whole allocation, so it does not
+exclude writes into adjacent fields.
 
 ## Options and trade-offs
 

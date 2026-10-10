@@ -996,8 +996,9 @@ struct IndirectAnalysis {
       offsets.push_back(constant.getSExtValue());
     } else {
       // A native array member has the same field producers in each element.
-      // Project every element, including overlapping declarations; selecting
-      // its index supplies no bounds or pointer authority to generated code.
+      // Project its elements only after source facts bound the subscript.
+      // Even an inbounds GEP can leave this member for an adjacent field of
+      // the same allocated object. The array's extent alone is no index fact.
       if(!first->isZero())return {};
       Type *physical=gep->getSourceElementType();offsets.push_back(0);bool variable=false;
       for(auto it=std::next(gep->idx_begin());it!=gep->idx_end();++it) {
@@ -1018,6 +1019,17 @@ struct IndirectAnalysis {
           if(count>512 || offsets.size()>512/count)return {};
           if(index && (index->isNegative() || index->getValue().getActiveBits()>63 ||
                        index->getZExtValue()>=array->getNumElements()))return {};
+          if(!index) {
+            auto *subscript=it->get();
+            if(!subscript->getType()->isIntegerTy() ||
+               subscript->getType()->getIntegerBitWidth()>64)return {};
+            // GEP sign-extends a narrow index to the native pointer index
+            // width. Unsigned facts on the original bits must not turn a
+            // negative effective offset into a permitted array element.
+            auto range=integerRange(subscript,true,use).sextOrTrunc(64);
+            if(range.isEmptySet() || range.getSignedMin().isNegative() ||
+               range.getUnsignedMax().uge(APInt(64,array->getNumElements())))return {};
+          }
           SmallVector<int64_t,8> projected;
           for(auto offset:offsets)for(uint64_t element=0;element<count;++element) {
             int64_t adjustment,at;

@@ -95,6 +95,14 @@ storage when its source object carries an unmapped code address. Such writes
 retain an unresolved effect; neither a data span nor a complete callback-field
 domain is inferred from the derived pointer's native type.
 
+Projecting a write onto a native array member requires source facts placing
+every variable subscript within that member, after GEP's signed extension to
+the pointer index width. An `inbounds` GEP bounds the allocated object, not
+each array member: an index can reach an adjacent callback slot. Unbounded,
+negative, crossing or overflowing index ranges retain an unresolved write;
+the declared array extent cannot exclude callback effects. This analysis
+changes no pointer identity or generated source access.
+
 The typed field registry records prototype, target identities/code, source
 store writers, initializer objects, reader functions and dispatch code.
 These are publication dependencies:

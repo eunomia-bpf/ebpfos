@@ -2009,7 +2009,7 @@ int main(int argc,char **argv) {
   recovered.effectSourceViews.erase(identityPhi);
   errs()<<"identity_phi_container_effects_and_refusals=pass\n";
   errs()<<"indexed_record_field_effects_code_transport_and_refusals=pass\n";
-  // Variable native array indices retain the selected fields in every
+  // Bounded native array indices retain the selected fields in every
   // element and every complete storage alternative, including code overlays.
   int memberArray=btf__add_array(types.data,word,mergeParent,2);
   int memberAlternativeArray=btf__add_array(types.data,word,instanceAlternative,2);
@@ -2035,10 +2035,11 @@ int main(int argc,char **argv) {
   auto *memberEntry=BasicBlock::Create(context,"entry",memberFunction);
   IRBuilder<> memberBuilder(memberEntry);auto *memberRoot=memberFunction->getArg(0);
   auto *memberLayout=StructType::get(builder.getInt64Ty(),ArrayType::get(builder.getInt64Ty(),0),ArrayType::get(instanceUnionLayout,2));
+  auto *memberIndex=memberBuilder.CreateAnd(memberFunction->getArg(1),builder.getInt64(1));
   auto *memberData=memberBuilder.CreateGEP(memberLayout,memberRoot,
-    {builder.getInt64(0),builder.getInt32(2),memberFunction->getArg(1),builder.getInt32(0)});
+    {builder.getInt64(0),builder.getInt32(2),memberIndex,builder.getInt32(0)});
   auto *memberCode=memberBuilder.CreateGEP(memberLayout,memberRoot,
-    {builder.getInt64(0),builder.getInt32(2),memberFunction->getArg(1),builder.getInt32(1),builder.getInt32(0),builder.getInt32(1)});
+    {builder.getInt64(0),builder.getInt32(2),memberIndex,builder.getInt32(1),builder.getInt32(0),builder.getInt32(1)});
   auto *memberWrite=memberBuilder.CreateStore(builder.getInt8(1),memberCode);
   memberBuilder.CreateRetVoid();
   recovered.effectSourceViews[memberRoot]={{memberRoot,0,unsigned(memberRecord),{cast<Instruction>(memberData)}},
@@ -2582,6 +2583,80 @@ int main(int argc,char **argv) {
      intervalEffects.nonCodeSpan(intervalAddress,9,0,intervalWrite)) {
     errs()<<"private input interval failed or hid callback overlap\n";return 1;
   }
+  // A member-array GEP is still inbounds at the adjacent callback's byte
+  // offset. Only source index facts distinguish the member's elements from
+  // other storage in the same native object; its declared length is no fact.
+  int narrowArray=btf__add_array(intervalSource.btf.data,intervalWord,intervalWord,256);
+  int narrowRecord=btf__add_struct(intervalSource.btf.data,"narrow_index_record",2056);
+  if(narrowArray<0 || narrowRecord<0 ||
+     btf__add_field(intervalSource.btf.data,"callback",intervalPointer,0,0)<0 ||
+     btf__add_field(intervalSource.btf.data,"data",narrowArray,64,0)<0)return 2;
+  uint32_t indexBTFSize=0;auto *indexBTF=btf__raw_data(intervalSource.btf.data,&indexBTFSize);
+  auto indexPath=std::string(argv[2])+".array-index.btf";
+  raw_fd_ostream indexOutput(indexPath,error);if(error || !indexBTF)return 2;
+  indexOutput.write(static_cast<const char *>(indexBTF),indexBTFSize);indexOutput.close();
+  intervalSource.sourceTypes=std::make_unique<ImageTypes>(indexPath.c_str(),intervalModule.getDataLayout());
+  auto *arrayFunction=Function::Create(FunctionType::get(builder.getVoidTy(),{builder.getInt64Ty()},false),
+    GlobalValue::ExternalLinkage,"array_index_effect_controls",intervalModule);
+  auto *arrayEntry=BasicBlock::Create(context,"entry",arrayFunction);
+  auto *arrayNear=BasicBlock::Create(context,"near",arrayFunction);
+  auto *arrayInside=BasicBlock::Create(context,"inside",arrayFunction);
+  auto *arrayExit=BasicBlock::Create(context,"exit",arrayFunction);
+  IRBuilder<> arrayBuilder(arrayEntry);auto *arrayIndex=arrayFunction->getArg(0);
+  auto addressAt=[&](Value *index) {
+    return arrayBuilder.CreateInBoundsGEP(intervalPhysical,intervalObject,
+      {builder.getInt64(0),builder.getInt32(0),index});
+  };
+  auto *arrayUnknown=addressAt(arrayIndex);
+  auto *arrayBounded=addressAt(arrayBuilder.CreateAnd(arrayIndex,builder.getInt64(7)));
+  auto *arrayUnknownWrite=arrayBuilder.CreateStore(builder.getInt64(7),arrayUnknown);
+  arrayBuilder.CreateCondBr(arrayBuilder.CreateICmpULT(arrayIndex,builder.getInt64(12)),arrayNear,arrayExit);
+  arrayBuilder.SetInsertPoint(arrayNear);
+  auto *arrayCrossingWrite=arrayBuilder.CreateStore(builder.getInt64(7),arrayUnknown);
+  arrayBuilder.CreateCondBr(arrayBuilder.CreateICmpULT(arrayIndex,builder.getInt64(11)),arrayInside,arrayExit);
+  arrayBuilder.SetInsertPoint(arrayInside);
+  auto *arrayInsideWrite=arrayBuilder.CreateStore(builder.getInt64(7),arrayUnknown);
+  arrayBuilder.CreateBr(arrayExit);arrayBuilder.SetInsertPoint(arrayExit);arrayBuilder.CreateRetVoid();
+  IndirectAnalysis arrayIndexEffects(intervalSource);std::set<IndirectAnalysis::Field> arrayFields;
+  if(arrayIndexEffects.nonCodeSpan(arrayUnknown,8,0,arrayUnknownWrite) ||
+     arrayIndexEffects.writeSpanFields(arrayUnknown,8,0,arrayUnknownWrite,arrayFields) ||
+     arrayIndexEffects.nonCodeSpan(arrayUnknown,8,0,arrayCrossingWrite) ||
+     arrayIndexEffects.nonCodeSpan(arrayUnknown,8,-1,arrayInsideWrite) ||
+     arrayIndexEffects.nonCodeSpan(arrayUnknown,9,0,arrayInsideWrite) ||
+     !arrayIndexEffects.nonCodeSpan(arrayBounded,8,0,arrayUnknownWrite) ||
+     !arrayIndexEffects.nonCodeSpan(arrayUnknown,8,0,arrayInsideWrite)) {
+    errs()<<"array member extent concealed an unbounded/crossing source index\n";return 1;
+  }
+  errs()<<"native_array_member_source_index_bounds_and_adjacent_callbacks=pass\n";
+  // A raw i8 GEP index is signed even when every unsigned bit pattern fits
+  // the array's declared count. -1 reaches the callback before this member;
+  // an explicit zero extension or nonnegative source guard preserves data.
+  auto *narrowPhysical=StructType::get(add->getType(),ArrayType::get(builder.getInt64Ty(),256));
+  auto *narrowObject=new GlobalVariable(intervalModule,narrowPhysical,false,GlobalValue::InternalLinkage,
+    ConstantAggregateZero::get(narrowPhysical),"narrow_index_object");
+  intervalSource.objectAssumptions[narrowObject]=narrowRecord;
+  auto *narrowFunction=Function::Create(FunctionType::get(builder.getVoidTy(),{builder.getInt8Ty()},false),
+    GlobalValue::ExternalLinkage,"narrow_index_effect_controls",intervalModule);
+  auto *narrowEntry=BasicBlock::Create(context,"entry",narrowFunction);
+  auto *narrowInside=BasicBlock::Create(context,"inside",narrowFunction);
+  auto *narrowExit=BasicBlock::Create(context,"exit",narrowFunction);
+  arrayBuilder.SetInsertPoint(narrowEntry);auto *narrowIndex=narrowFunction->getArg(0);
+  auto *narrowAddress=arrayBuilder.CreateInBoundsGEP(narrowPhysical,narrowObject,
+    {builder.getInt64(0),builder.getInt32(1),narrowIndex});
+  auto *unsignedAddress=arrayBuilder.CreateInBoundsGEP(narrowPhysical,narrowObject,
+    {builder.getInt64(0),builder.getInt32(1),arrayBuilder.CreateZExt(narrowIndex,builder.getInt64Ty())});
+  auto *narrowWrite=arrayBuilder.CreateStore(builder.getInt64(7),narrowAddress);
+  arrayBuilder.CreateCondBr(arrayBuilder.CreateICmpSGE(narrowIndex,builder.getInt8(0)),narrowInside,narrowExit);
+  arrayBuilder.SetInsertPoint(narrowInside);
+  auto *nonnegativeWrite=arrayBuilder.CreateStore(builder.getInt64(7),narrowAddress);
+  arrayBuilder.CreateBr(narrowExit);arrayBuilder.SetInsertPoint(narrowExit);arrayBuilder.CreateRetVoid();
+  IndirectAnalysis narrowIndexEffects(intervalSource);
+  if(narrowIndexEffects.nonCodeSpan(narrowAddress,8,0,narrowWrite) ||
+     !narrowIndexEffects.nonCodeSpan(unsignedAddress,8,0,narrowWrite) ||
+     !narrowIndexEffects.nonCodeSpan(narrowAddress,8,0,nonnegativeWrite)) {
+    errs()<<"GEP index extension lost negative callback overlap\n";return 1;
+  }
+  errs()<<"native_array_member_signed_index_extension_and_source_guards=pass\n";
   // The source counter may be widened, with its low bits compared at
   // the backedge. Keep that representation only inside a proven interval.
   intervals.SetInsertPoint(cast<Instruction>(intervalEnd));

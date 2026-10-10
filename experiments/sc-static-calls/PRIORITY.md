@@ -40,8 +40,9 @@ require initialization before use; they supply no return-zero target.
 
 Focused source-effect checks preserve **217 store / 587 pointer-value rows**,
 including **126 nonzero native identities**. Unresolved stores: scheduler 19,
-reclaim 16, page free 12, and three allocator writers 7 each (**68 total**).
-Complete native alternatives and empty intervals constrain effects; unknown
+reclaim 16, page free 12, allocator 11/9/10 (**77 total**). Requiring source
+array-index bounds reopens nine unsafe data exclusions. Complete native
+alternatives, source bounds and empty intervals constrain effects; unknown
 inputs, changed layouts/strides, overruns and unguarded NULL arms supply no
 pointer authority. Both leading target sets remain open.
 
@@ -52,7 +53,8 @@ recorded git includes array effects `cc5b472f` and precedes erasure repair
 Raw ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
 Target replay: `results/sc-hub-verdicts-20261010.tar.gz`
 (`bindings.json`, `verdicts.json`, `hubs.json`, `checks.json`, `check.py`).
-Source checks: `results/sc-indexed-code-erasure-20261010.tar.gz`;
+Source checks: `results/sc-array-index-effects-20261010.tar.gz`;
+`results/sc-indexed-code-erasure-20261010.tar.gz`;
 `results/sc-array-member-effects-20261010.tar.gz`.
 Earlier immutable-array specialization and compiler controls: [STATUS.md](STATUS.md),
 `results/sc-private-callback-dependencies-20261009.tar.gz`.
