@@ -1,39 +1,38 @@
 # Whole-image batch
 
-Completed `212020`: **13,893/20,965 compiled; 2,829 own-body admitted; 2,602 closure-complete**. Delta: compiled 0; admitted +20 (21 gained/one lost); closed +18 (18 gained/zero lost). Attribution/boot/BusyBox untested.
+Last completed run: compiled **13851/20,965**; own-body admitted **2813/20,965**; closure-complete **2605/20,965**. All-eBPF boot/BusyBox untested.
 
-Active `wk-20261010T001808Z`: **13,851 compiled**, -42 (17 gained/59 lost). Losses: 58 typed CPU/context storage, one BPF stack (U). Eight admitted/five closed compile failures; full verdicts pending. [Causes](../../results/wk-20261010T001808Z/compiler-clusters.json.gz), [names/delta](../../results/wk-20261010T001808Z/compiler-function-delta.json.gz), [ELF audit](../../results/wk-20261010T001808Z/compiled-object-audit.json.gz).
+Delta from previous full run on the same IR/BTF/guest image: compiled -42 (17 gained/59 lost); own-body admitted -16 (37 gained/53 lost); closure-complete +3 (23 gained/20 lost). No per-rule attribution.
 
-Ready checkpoint: **1,854/7,810 originals own-body admitted**; cohort delta -2 (12 gained/14 lost): nine own-body stops (eight offset rejections/one without terminating diagnostic), five unmeasured. Auxiliary: seven loads/six admitted. 7,305 reused raw verdicts plus 512 new KVM records; 7,782 reusable, 35 saturated logs uncached. Overlap loads await full batch. [Summary/audit](../../results/wk-ready-stock-20261010/summary.json.gz), [named losses](../../results/wk-ready-stock-20261010/cohort-losses.json.gz). Full delta pending.
+Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Compilation gains: **13/17 load attempts: one own-body admitted; 12 unmeasured**. Nine dependency stops: 9.554s, reusable verdicts. `mod_node_page_state` blocks six and `down_write` one (U); two open-group loads lack callees. [Coverage](../../results/wk-compile-gains-stock-20261010/compilation-gain-coverage.json.gz), [observed callees](../../results/wk-compile-gains-stock-20261010/observed-load-symbols.json.gz). [Earlier three](../../results/wk-newly-compiled-stock-20261010/summary.json.gz) unmeasured: open groups/callee ABI stop (one saturated log).
+Initial compile-cache population: 11315.8s before reporting/audit; 10208 reused stock loads, 3796 new KVM loads. Cached raw logs undergo the same named-body/closure audit.
 
-Active graph: 9,072 compiled roots reach uncompiled callees; 9,098 reach missing/unavailable/indirect dependencies (overlap). Blockers: `sized_strscpy` 8,752 (P); `__ebpfos_bound_apic_call_read` 8,737 (unavailable, SC); `copy_from_kernel_nofault` 8,737 (P); `_prb_read_valid` 8,734 (U); `__mod_zone_page_state` 8,733 (U). [Full rank/checks](../../results/wk-20261010T001808Z/compilation-dependency-ranking.json.gz).
-
-| Compilation cause | Functions | Owner |
+| Normalized cause | Functions | Owner |
 |---|---:|---|
-| assembly: typed CPU/context storage binding required | 3675 | U |
-| types: unresolved indirect call targets before BPF codegen | 2168 | SC |
-| assembly: opcode=TRAP; instruction or operand lowering required | 223 | P |
-| assembly: Linux exception recovery (MOVSB, type 3) | 129 | P |
+| dependency not compiled | 9309 | P/U/V/SC (callees) |
+| inline assembly: typed CPU/context storage binding required | 3711 | U |
+| types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC |
+| inline assembly: opcode=TRAP; instruction or operand lowering required | 252 | P |
+| verifier_limit: The sequence of # jumps is too complex. | 214 | U |
+| loop_bound: infinite loop detected at insn # | 185 | U |
+| pointer_provenance: # invalid mem access 'mem_or_null' | 171 | V |
+| verifier stopped at memory store without diagnostic | 146 | U |
+| dependency binding unresolved | 134 | SC |
+| pointer_provenance: # invalid mem access 'scalar' | 119 | V |
+| offset_bounds: math between map_value pointer and register with unbounded min value is not allowed | 110 | V |
+| btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 108 | V |
 | codegen: unimplemented opcode | 106 | U |
+| codegen: unsupported argument ABI | 90 | V |
+| inline assembly: opcode=STAC; instruction or operand lowering required | 89 | P |
+| inline assembly: opcode=OR8mi; instruction or operand lowering required | 82 | P |
+| pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first | 69 | V |
+| inline assembly: Linux exception recovery (RDMSR, type 9) | 68 | P |
+| verifier_limit: BPF program is too large. Processed # insn | 64 | U |
+| linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object | 63 | V |
 
-LLVM 18.1.3/canonical IR/BTF; stock `2d3e88d9f` KVM, unchanged limits. Named-global success counts despite callee rejection; statics: caller context. Missing bodies/bindings/interrupted checks unmeasured; no placeholders/execution.
+Blocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): `sized_strscpy` 8910 (not compiled, P); `__ebpfos_bound_apic_call_read` 8895 (unavailable body or binding, SC); `copy_from_kernel_nofault` 8895 (not compiled, U); `_prb_read_valid` 8892 (not compiled, U); `__mod_zone_page_state` 8891 (not compiled, U). Unresolved extern bindings to compiled functions (SC): `acpi_fwnode_device_is_available` 14; `rcu_sr_normal_gp_cleanup_work` 11; `ftrace_stub` 9.
 
-| Completed-run cause | Functions | Owner |
-|---|---:|---|
-| dependency not compiled | 9334 | P/U/V/SC (callees) |
-| assembly: typed CPU/context storage binding required | 3609 | U |
-| types: unresolved indirect call targets before BPF codegen | 2168 | SC |
-| assembly: opcode=TRAP; instruction or operand lowering required | 228 | P |
-| verifier_limit: The sequence of # jumps is too complex. | 196 | U |
-| loop_bound: infinite loop detected at insn # | 187 | U |
-| pointer_provenance: # invalid mem access 'mem_or_null' | 165 | V |
-| verifier stopped at memory store without diagnostic | 148 | U |
-| codegen: unimplemented opcode | 106 | U |
+U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261010T001808Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Completed loss: `bpf_prog_ksym_find` unmeasured: driver 8,193 jumps before 15-instruction body (U); no closure loss. Blockers: `sized_strscpy` 8,941 (P); `__ebpfos_bound_apic_call_read` 8,923 (unavailable, SC); `copy_from_kernel_nofault` 8,923 (P); `_prb_read_valid` 8,920 (U); `ktime_get_with_offset` 8,918 (SC); sets overlap.
-
-**Open:** bodies/bindings/edges, all-eBPF execution/timing. [Completed diagnostics](../../results/wk-20261009T212020Z.tar.gz). P9: 74 tests pass; deltas join source names ([scope audit](../../results/wk-ready-stock-20261010/cohort-scope-control.json.gz)); preparation complete: 14,004 load candidates, 10,208 reused verdicts/3,796 KVM loads. [Guest memory panic](../../docs/lessons/guest-memory-without-host-oom.md) requires individual missing-record retries; full delta/timing pending. Objects/units deleted. Timing: compilation/preparation/verdict/audit. Compressed cache: host scratch; raw: shared. Two-function KVM: 1.864s cold/0.009s warm (bounded). [12 unchanged load preparations](../../results/wk-cache-preparation-controls-20261010/result.json.gz): 1.584s, identical ELF, zero compiler/KVM calls (bounded). WK alone runs full batches.
-
-[Full report/rounds](../../docs/history/2026-10-10-wk-whole-kernel-rounds.md#post-panic-preparation-report-before-condensation). [Preservation audit](../../results/docs-cleanup-wk-post-panic-report-20261010.tar.gz).
+Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). Single-pass loop-rule timing queued after initial cache population.
