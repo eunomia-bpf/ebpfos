@@ -1579,3 +1579,15 @@ compiler,tables.so,,04dfde2148a23e005f5d14f2bc6a31c6a4631ded417ebea134ea38f34525
 compiler,types.so,,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230,,active run frozen artifacts; no compiler invoked by this checkpoint
 compiler,units,,88400065ac5bfdb4e26ff5a578cf4ff30031ce12337f655affeb842ed888db9b,,active run frozen artifacts; no compiler invoked by this checkpoint
 compiler,wide-integers.so,,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,,active run frozen artifacts; no compiler invoked by this checkpoint
+cleanup,publication_commit,,22dd83949,,after cited analysis and CSV were pushed
+cleanup,origin_main_at_cleanup,,50d63f24db223f47df76aa74d5d25fe5fc5737f0,,after cited analysis and CSV were pushed
+cleanup,load_object_symlinks_deleted,,13,,after cited analysis and CSV were pushed
+cleanup,loader_symlinks_deleted,,1,,after cited analysis and CSV were pushed
+cleanup,canonical_payload_deleted_bytes,,0,,after cited analysis and CSV were pushed
+cleanup,parent_load_objects_retained_at_cleanup,,10248,,after cited analysis and CSV were pushed
+cleanup,private_codec_deleted_bytes,,1765760,,after cited analysis and CSV were pushed
+cleanup,private_script_log_files_deleted,,5,,after cited analysis and CSV were pushed
+cleanup,private_script_log_bytes_deleted,,15347,,after cited analysis and CSV were pushed
+cleanup,compressed_per_function_present,,True,,after cited analysis and CSV were pushed
+cleanup,compressed_kvm_archive_present,,True,,after cited analysis and CSV were pushed
+cleanup,shared_verdict_manifest_retained,,True,,after cited analysis and CSV were pushed
