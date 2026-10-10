@@ -1,6 +1,13 @@
 # Linux's current macro cannot name a local variable
 
-The first host build of the
+Linux headers expand macros before C parsing. A local name that looks harmless
+in an isolated fixture can turn into a different declaration and prevent the
+intended native oracle from building.
+
+## What happened
+
+On 2026-10-10 [74d3b711c](https://github.com/eunomia-bpf/ebpfos/commit/74d3b711c8f2802bc9dcc1cc3b365ba6f3f138e1)
+recorded the first host build of the
 [memory-exchange prototype](../../experiments/proto/xchg-memory-implicit-lock/README.md)
 used `current` for its local chain cursor. Linux's x86 header defines
 `current` as `get_current()`, so the declaration became a conflicting
@@ -9,11 +16,34 @@ reported four errors, starting with a strict-prototype error and a conflict
 with the existing task-pointer accessor. No module or KVM execution was
 produced by that attempt.
 
-The source was corrected to use `chain_value`. Kernel headers bring macro
+The source was corrected to use `chain_value`; the separately recorded final
+attempt built and ran the native control. [Both attempts and CSV](../../experiments/proto/xchg-memory-implicit-lock/README.md).
+
+## Root cause
+
+Kernel headers bring macro
 names into every included translation unit; an ordinary-looking local name
 can therefore change the parsed program. Inspect the actual macro expansion
 when diagnostics describe a function declaration that the source never
 intended. This is a host C toolchain fact, independent of verifier behavior.
+
+## Options and trade-offs
+
+Renaming this fixture-local cursor preserves its meaning and Linux's task
+accessor at minimal effort; no runtime cost was measured. Undefining `current`
+can alter later source that expects that accessor. Editing Linux to avoid the
+macro would change the unmodified compiler input. The compiler must process
+the actual configured headers and preprocessing context. This fits source
+fidelity in the design; none of these choices supplies BPF pointer authority
+or changes stock admission. The alternatives are inferred engineering choices,
+not separately measured builds.
+
+## Decision and rule location
+
+The prototype uses `chain_value` in its [native module](../../experiments/proto/xchg-memory-implicit-lock/probe.c).
+[Design Compilation](../design.md) owns actual source/header context;
+[AGENTS.md Execution evidence](../../AGENTS.md) separates a failed host build
+from a real KVM result. No new naming rule is needed.
 
 The README analyzes `results/px3-xchg-memory-implicit-lock-20261010-01/`
 and the subsequent run. Its
@@ -23,3 +53,16 @@ retains the compressed original C/runner/Makefile, build log, commands and
 frozen source headers. The defining header is
 [asm/current.h](../../kernel/arch/x86/include/asm/current.h), also preserved
 at the build's frozen `b809cfaaf37b` revision in the raw header archive.
+
+## Notice it early
+
+Inspect preprocessing when diagnostics describe a declaration absent from the
+intended source. Build against the real kernel headers before scheduling the
+guest, and retain the failed attempt separately from successful execution.
+[Four original diagnostics](../../experiments/proto/xchg-memory-implicit-lock/measurements.csv).
+
+## Related lessons
+
+[Memory exchange atomicity](memory-xchg-is-atomic-without-lock-prefix.md),
+[actual module compiler](px1-module-compiler.md),
+[configured machine features](configured-machine-features.md).
