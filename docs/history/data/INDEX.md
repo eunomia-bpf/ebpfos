@@ -1868,8 +1868,8 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-byte-flags-kvm-20261009.tar.gz | 143,360 | 2026-10-09 | P: p-byte-flags-kvm-20261009 |  |  | retained archive |
 | p-byte-following-20261009.tar.gz | 2,854,912 | 2026-10-09 | P: p-byte-following-20261009 |  |  | retained archive |
 | p-byte-following-kvm-20261009.tar.gz | 131,072 | 2026-10-09 | P: p-byte-following-kvm-20261009 |  |  | retained archive |
-| p-byte-regions-20261009.tar.gz | 1,957,888 | 2026-10-09 | P: p-byte-regions-20261009 |  |  | retained archive |
-| p-byte-regions-kvm-20261009.tar.gz | 131,072 | 2026-10-09 | P: p-byte-regions-kvm-20261009 |  |  | retained archive |
+| p-byte-regions-20261009.tar.gz | 1,957,888 | 2026-10-09 | P: p-byte-regions-20261009 | [analysis](p-byte-regions-20261009.tar.gz.md) | [CSV](p-byte-regions-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-byte-regions-kvm-20261009.tar.gz | 131,072 | 2026-10-09 | P: p-byte-regions-kvm-20261009 | [analysis](p-byte-regions-kvm-20261009.tar.gz.md) | [CSV](p-byte-regions-kvm-20261009.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-cmov-20261009.tar.gz | 2,560,000 | 2026-10-09 | P: p-cmov-20261009 |  |  | retained archive |
 | p-cmov-kvm-20261009.tar.gz | 188,416 | 2026-10-09 | P: p-cmov-kvm-20261009 |  |  | retained archive |
 | p-cmp-kop-20261009.tar.gz | 2,834,432 | 2026-10-09 | P: p-cmp-kop-20261009 |  |  | retained archive |
