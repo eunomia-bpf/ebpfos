@@ -5,6 +5,8 @@ quotient/remainder form encountered a map-bound rejection first.
 
 ## What happened
 
+On 2026-10-10, [50d63f24](https://github.com/eunomia-bpf/ebpfos/commit/50d63f24db223f47df76aa74d5d25fe5fc5737f0)
+published the six-entry comparison and its adjacent CSVs.
 The [three-visit prototype](../../experiments/proto/bpf-loop-three-visit-groups/README.md)
 compares paired versus three-visit explicit-pointer command walks at bounds
 34/35/36 under `-fno-strict-overflow`. Three-visit entries run a one/two-visit
@@ -54,6 +56,15 @@ visits. No triple JIT exists because admission fails. A four-visit control is a
 next small question: power-of-two quotient/remainder operations may preserve
 different facts, but that remains unmeasured.
 
+Retaining paired source code preserves its measured 34/35 admissions but
+leaves the bound-36 work failure. Three-visit grouping preserves ordered source
+visits with fewer iterations at the cost of quotient/remainder arithmetic,
+more dispatch sites and spills; the rejected entries provide no runtime cost
+measurement. A source-proven alternative count representation could require
+more compiler analysis and new controls; this record establishes no such fix.
+Dropping valid visits or changing verifier reasoning/budgets cannot preserve
+the intended Linux and stock-admission obligations in [design P2/P4](../design.md).
+
 ## Decision and rule location
 
 Keep this as a prototype fact. [Design](../design.md) owns faithful compiler
@@ -66,3 +77,9 @@ iterations, smaller processed counters after rejection, or matching native check
 Read the first guard, mask, quotient and loop-entry states together with the
 actual rejection. Follow which emitted value carries each bound. Keep rejected
 programs outside BPF execution and JIT measurements.
+
+## Related lessons
+
+[Paired bound-36 work limit](px2-paired-loops-hit-work-limit-at-36.md),
+[four-visit work exhaustion](px2-four-visit-groups-retain-bounds-but-exhaust-work.md),
+[source counter width](px2-loop-counter-width.md).

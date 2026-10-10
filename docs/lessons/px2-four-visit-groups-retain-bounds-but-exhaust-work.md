@@ -5,6 +5,8 @@ saved trace, but fewer source loop iterations did not improve stock admission.
 
 ## What happened
 
+On 2026-10-10, [ad12f11b](https://github.com/eunomia-bpf/ebpfos/commit/ad12f11badf2eb21cec49d3de222a9aeb62f6f23)
+published the six-entry comparison and its adjacent CSVs.
 The [four-visit prototype](../../experiments/proto/bpf-loop-four-visit-groups/README.md)
 compares paired versus four-visit explicit-pointer walks at bounds 34/35/36.
 Four-visit entries run up to three remainder visits first, then divide the captured
@@ -49,6 +51,15 @@ exists because admission fails. Moving remainder visits after full groups is
 a next small source-order control; it must preserve visit/effect order and still
 be measured against unchanged limits. Do not enlarge budgets or alter bytecode.
 
+Retaining paired groups costs more iterations but keeps the measured 34/35
+admissions and smaller code/frame. Four visits trade those iterations for
+seven dispatch sites and remainder branches; useful first-path bounds do not
+settle their total state cost. Remainder placement is a modest fixture change,
+while a general Linux lowering needs a source argument and controls for all
+effects and counts. Runtime speed remains unmeasured because all four-visit
+BPF entries reject. Faithful source transformations and unchanged stock checks
+fit [design Compilation/Verification/Measurement](../design.md).
+
 ## Decision and rule location
 
 This remains a prototype fact. [Design](../design.md) owns faithful compilation
@@ -62,3 +73,9 @@ useful scalar bounds establish stock admission or CPU performance.
 Compare emitted count values and trace ranges alongside static code, stack and
 exact stopping cause. Separate complete admitted counters from budget-capped
 rejections and rejected programs from BPF execution/JIT measurements.
+
+## Related lessons
+
+[Three-visit count relations](px2-three-visit-countdown-lost-count-relations.md),
+[paired bound-36 work limit](px2-paired-loops-hit-work-limit-at-36.md),
+[larger loop groups](px2-loop-wide-grouping.md).

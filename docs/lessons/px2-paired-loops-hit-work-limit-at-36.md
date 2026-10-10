@@ -6,6 +6,8 @@ unchanged verifier work budget.
 
 ## What happened
 
+On 2026-10-10, [3f4a4393](https://github.com/eunomia-bpf/ebpfos/commit/3f4a4393c6bfa0b49d8d5fa7db00909685e327e1)
+published this measured boundary and its adjacent CSVs.
 The [next-bounds prototype](../../experiments/proto/bpf-loop-paired-kernel-next-bounds/README.md)
 changes only guards to 34/35/36 for signed long command ordinals and explicit
 volatile byte pointers. Odd-first paired countdown loops keep shared recurrence
@@ -54,6 +56,14 @@ changes can trade larger text/frames for fewer loop iterations, but must preserv
 all visits and effects. A three-visit control at 36 is a next small question;
 this fixture guard is no proposed limit on Linux work.
 
+Keeping paired groups preserves the measured admissions at 34/35 with little
+new compiler effort, but leaves 36 rejected. Larger groups preserve visit
+order only with correct remainder handling and may increase dispatch branches,
+spills and verifier states. Raising the stock budget or removing valid Linux
+iterations would evade the intended obligation. The chosen next step is a
+small source grouping comparison, with separate admission and execution
+evidence; no runtime speedup is established. This fits [design P2/P4/P9](../design.md).
+
 ## Decision and rule location
 
 This remains a bounded prototype fact. [Design](../design.md) owns faithful
@@ -67,3 +77,9 @@ Related: [pointer progress under the kernel flag](px2-explicit-pointer-keeps-ker
 Read the exact rejection and processed-work counters alongside static code
 size, frame size and logged count ranges. Keep rejected programs separate from
 actually executed BPF checks and loaded/JIT measurements.
+
+## Related lessons
+
+[Pointer progress under Linux flags](px2-explicit-pointer-keeps-kernel-overflow-flags.md),
+[three-visit count relations](px2-three-visit-countdown-lost-count-relations.md),
+[four-visit work exhaustion](px2-four-visit-groups-retain-bounds-but-exhaust-work.md).
