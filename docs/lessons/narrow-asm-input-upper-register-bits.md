@@ -32,6 +32,13 @@ The compiler retained live narrow inputs and checked the supported zero case aga
 
 Compare original native assembly and lifted IR with nonzero high register bits and realistic allocation/coalescing. Inspect the actual defining instruction instead of assuming that the LLVM input width zeroes the rest of the register.
 
+The [13b51708 integer-definition repair](https://github.com/eunomia-bpf/ebpfos/commit/13b51708ce73fa718a3a7659ca887372a29c5662)
+also demonstrates why a positive control needs an old/new dependency check:
+an intervening MOV32 made both compilers lift the first fixture. The corrected
+source control removes that later definition before attributing the 0→2 leaf
+gain. No new original admission follows from the matching 1,024 KVM pairs.
+[Separate test trap and evidence](intervening-native-mov-masked-register-test.md).
+
 ## Related lessons
 
 [Inline alternative input facts](inline-alternative-input-facts.md), [resolved branch facts](mc-branch-register-facts.md), [BPF call ABI](bpf-call-abi.md), [stack byval slots](asm-stack-byval-register-slots.md).

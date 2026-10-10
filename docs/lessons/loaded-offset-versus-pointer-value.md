@@ -42,3 +42,11 @@ hits the unchanged instruction limit. Clearing its prototype failure does not
 establish admission. The null-GEP exclusion uses literal LLVM IR: Clang 18
 folded the C version into an existing full-width mask/inttoptr representation,
 so checking that C spelling alone tested a different operation.
+
+The current repair is [9a5feb6b](https://github.com/eunomia-bpf/ebpfos/commit/9a5feb6b2fb8057fe00cfadc4cb3ce8ef370ecd9).
+Its [individual narrowed-alignment lesson](narrowed-alignment-displacement.md)
+spells out the supported independent-base index, retained arithmetic,
+null/reconstructed-base exclusions and original read-graph order. Those
+compiler controls grant no general pointer recovery or completed Linux closure;
+the fixed `memchr_inv` load still stops at 1,000,001 processed instructions.
+[Exact result rows](../../experiments/v-verifier/NARROWED-OFFSETS-20261010.csv).

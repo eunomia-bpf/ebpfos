@@ -18,6 +18,15 @@ Keeping calls opaque is conservative but loses source facts the compiler itself 
 
 The historical analyzer understood the exact wrapper shape; dynamic allocation/publication closure remained open. [Design P2/P3/P4](../design.md) owns complete generic source analysis; [AGENTS.md Safety invariant](../../AGENTS.md) excludes fabricated pointers.
 
+For the current LLVM case, [9a5feb6b](https://github.com/eunomia-bpf/ebpfos/commit/9a5feb6b2fb8057fe00cfadc4cb3ce8ef370ecd9)
+checks original returned-view graphs before introducing caller-local argument
+stores and still rechecks changed available bodies. Ignoring every store
+would erase genuine Linux writes; tracking compiler-owned observations keeps
+that distinction with more pass-order/dataflow work and no measured runtime
+gain. Extraction, either module order and logical linking-type controls remain
+host checks, separate from the 4,096 KVM value pairs. [Narrowed-index lesson](narrowed-alignment-displacement.md)
+records the distinct numeric-terminal repair and unchanged Linux budget stop.
+
 ## Notice it early
 
 Inspect wrappers introduced before analysis and follow each actual argument to its storage slot. Test two different slots through the same wrapper plus a body with an extra effect.
