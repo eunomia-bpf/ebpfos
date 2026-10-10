@@ -2,7 +2,37 @@
 // Argument-ABI control: mixed scalar widths, with every tail value observable.
 typedef unsigned long long u64;
 struct input { u64 argument[5], result; };
-#ifdef CODE_POINTER_CONTROL
+#ifdef FIXED_ARRAY_CONTROL
+static volatile unsigned cache_a[64], cache_b[64];
+static volatile u64 slots[10];
+__attribute__((noinline)) void v_array_configure(u64 seed) {
+#pragma clang loop unroll(full)
+  for (unsigned i = 0; i < 64; ++i) {
+    cache_a[i] = (unsigned)(seed ^ (i * 65537ULL));
+    cache_b[i] = (unsigned)((seed >> 32) ^ (i * 257ULL));
+  }
+#pragma clang loop unroll(full)
+  for (unsigned i = 0; i < 10; ++i) slots[i] = seed ^ (i * 8191ULL);
+}
+__attribute__((noinline)) unsigned v_array_cache(int index, _Bool which, unsigned salt) {
+  volatile unsigned *cell = which ? &cache_a[index] : &cache_b[index];
+  unsigned previous = *cell;
+  *cell = previous ^ salt;
+  return previous;
+}
+__attribute__((noinline)) void v_array_install(int index, u64 value) { slots[index] = value; }
+__attribute__((noinline)) u64 v_array_read(int index) { return slots[index]; }
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *p) {
+  v_array_configure(p->argument[2]);
+  unsigned cache = p->argument[0] & 63;
+  unsigned slot = p->argument[1] % 10;
+  p->result = v_array_cache(cache, p->argument[3] & 1, (unsigned)p->argument[4]);
+  v_array_install(slot, p->result ^ p->argument[2]);
+  p->argument[3] = v_array_cache(cache, p->argument[3] & 1, (unsigned)p->argument[1]);
+  p->argument[4] = v_array_read(slot);
+  return 0;
+}
+#elif defined(CODE_POINTER_CONTROL)
 typedef u64 word;
 typedef void (*code_pointer)(void);
 #ifdef CODE_POINTER_WORD_CONTROL

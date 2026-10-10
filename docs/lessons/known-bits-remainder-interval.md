@@ -1,0 +1,5 @@
+# Known bits do not retain the exact remainder interval
+
+LLVM 18's `computeKnownBits` gives remainder modulo ten a maximum bit-pattern value of fifteen. Treating that maximum as the exact interval made the fixed-array pass add a second remainder when run again. The first repeat control failed; recognizing the existing constant divisor restored identical IR. This also leaves source remainders with an equal or smaller divisor unchanged.
+
+Evidence: [array bounds analysis/CSV](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md), raw `results/v-array-offsets-20261010/host-repeat-initial/` and `host-published/`; [repeat control](../../tools/componentizer/idioms/test_fixed_global_array_indices.py) and [compiler rule](../../tools/componentizer/idioms/fixed_global_array_indices.h). The final compiler reproduces the exact bitcode executed in KVM. Bit facts and interval facts answer different questions; an idempotence check caught the distinction without changing verifier rules or source memory effects.

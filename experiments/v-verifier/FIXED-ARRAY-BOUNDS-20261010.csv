@@ -1,0 +1,60 @@
+kind,name,verdict,count,details,evidence
+kvm-differential,fixed_global_scalar_arrays,zero_differences,4096,six output words; cache read/store and ten-cell install/read; distinct_results=120,generic/comparison.json; generic/native-kvm.log; generic/bpf-kvm.log
+kvm-admission,__wk_btf_765f61727261795f636f6e666967757265,independent_global_safe,1,"representative control, not Linux admission",generic/stock-verifier.log
+kvm-admission,__wk_btf_765f61727261795f6361636865,independent_global_safe,1,"representative control, not Linux admission",generic/stock-verifier.log
+kvm-admission,__wk_btf_765f61727261795f696e7374616c6c,independent_global_safe,1,"representative control, not Linux admission",generic/stock-verifier.log
+kvm-admission,__wk_btf_765f61727261795f72656164,independent_global_safe,1,"representative control, not Linux admission",generic/stock-verifier.log
+kvm-admission,processed_instructions,stock_success,480,stock_limit=1000000,generic/stock-verifier.log
+wk-baseline,amd_pmu_addr_offset,rejected,269,math between map_value pointer and register with unbounded min value is not allowed,wk-candidates.json; results/wk-20261010T035509Z/per-function.jsonl.gz
+wk-baseline,open_softirq,not_checked,3016,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22,wk-candidates.json; results/wk-20261010T035509Z/per-function.jsonl.gz
+scoped-compiler,269,compiled,1,three GEPs across both functions; byte-identical to earlier tested object; sha256=f5e012ca75ec9f006bc1e18afe2b0259a974645c5cbe00d3f0535af80d7f823d,269-published/optimize.log; published-linux-commands.json; published-linux.json
+scoped-compiler,3016,compiled,1,three GEPs across both functions; byte-identical to earlier tested object; sha256=f4ad8e782c466b9d6cfb6ecd836c9b930116d07fb1acd734e39246d26cabc67b,3016-published/optimize.log; published-linux-commands.json; published-linux.json
+whole-image,Linux_new_admissions,WK_pending,,no new Linux admission claimed; no own image/load loop,experiments/wk-whole-kernel/STATUS.md
+host-diagnostic,positive_functions,passed,5,5,host-published/summary.json
+host-diagnostic,bounded_geps,passed,7,7,host-published/summary.json
+host-diagnostic,excluded_functions,passed,15,15,host-published/summary.json
+host-diagnostic,idempotent,passed,True,True,host-published/summary.json
+host-diagnostic,native_no_change,passed,True,True,host-published/summary.json
+host-diagnostic,wrapping_pointer_identity_controls,passed,2,2,host-published/summary.json
+host-diagnostic,host_pairs,passed,100,100,host-published/summary.json
+host-diagnostic,host_differences,passed,0,0,host-published/summary.json
+compiler-repeat,executed_control,identical_bitcode,1,final artifact reproduces actual KVM input,published-control.json
+host-regression,constant_pointer_offsets,passed,1,existing round-trip control,host-existing.log
+failed-host-control,host-initial,failed,1,LLVM fixture function collided with percpu global name; opt returned 1,failed-host-checks.json; host-initial/
+failed-host-control,host-repeat-initial,failed,1,second pass inserted another modulo-ten remainder; repeat assertion failed,failed-host-checks.json; host-repeat-initial/
+failed-host-control,host-final,failed,1,host diagnostic shared library had unresolved external global; dlopen failed,failed-host-checks.json; host-final/
+execution-identity,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage,,,generic/comparison.json
+execution-identity,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,,,generic/comparison.json
+execution-identity,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,,,generic/comparison.json
+execution-identity,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,,,generic/comparison.json
+execution-identity,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,,,generic/comparison.json
+compiler,LLVM,18.1.3,,BPF v3; verifier rules/limits unchanged,generic/comparison.json; published-linux-commands.json
+compiler-snapshot,abi.so,a494981fb7d1a029f14a74c11b87b187c0ee371e7dc99257d74c51eab60c79d8,204312,actual artifact/source,compiler/abi.so
+compiler-snapshot,assembly.so,028d5f61276dd0702b7b9e479adb9919bc0c35088c2831b94c8ba804cbc3c4ad,1352928,actual artifact/source,compiler/assembly.so
+compiler-snapshot,bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,50296,actual artifact/source,compiler/bounds.so
+compiler-snapshot,clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,117736,actual artifact/source,compiler/clamp.so
+compiler-snapshot,constant_pointer_offsets.cpp,aae3c4697eaa2ab0a204c3c5a19f1382b4d4a2bf528cf8921594f950347388da,5331,actual artifact/source,compiler/constant_pointer_offsets.cpp
+compiler-snapshot,cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650,45320,actual artifact/source,compiler/cttz.so
+compiler-snapshot,fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1,213928,actual artifact/source,compiler/fences.so
+compiler-snapshot,fixed_global_array_indices.h,4398b897e8b14deeaa3be24b6a78b8d3b1425ecc0ff1260f6414ad1efc8ee91a,5679,actual artifact/source,compiler/fixed_global_array_indices.h
+compiler-snapshot,identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,34488,actual artifact/source,compiler/identities.so
+compiler-snapshot,induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,45880,actual artifact/source,compiler/induction.so
+compiler-snapshot,kop-bindings.so,4be3bbeb6eac960eee6e18ffe64e9f59123cb0e492ea96dea62338b960e61b54,290008,actual artifact/source,compiler/kop-bindings.so
+compiler-snapshot,loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,129480,actual artifact/source,compiler/loop-counts.so
+compiler-snapshot,memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93,34960,actual artifact/source,compiler/memory.so
+compiler-snapshot,offsets-before.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4,50632,actual artifact/source,compiler/offsets-before.so
+compiler-snapshot,offsets.so,cb8b319b30e37bf0e1eee52ecc39b48487c6e07b13f5579379db0317493e2547,70680,actual artifact/source,compiler/offsets.so
+compiler-snapshot,packets.so,56a62890c3fab3f8b3b85e0a6cf56d35a0185f401bf4340ea4f1cee6d2a4c6f0,413264,actual artifact/source,compiler/packets.so
+compiler-snapshot,returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c,45768,actual artifact/source,compiler/returns.so
+compiler-snapshot,rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,45616,actual artifact/source,compiler/rounded.so
+compiler-snapshot,roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,40480,actual artifact/source,compiler/roundtrips.so
+compiler-snapshot,scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,50744,actual artifact/source,compiler/scalar-switches.so
+compiler-snapshot,scalar_arg_packets.c,a47e3f88f45f0bb9907da44f0a97c6621557b952509846a76e580e6f6c49afaf,22902,actual artifact/source,compiler/scalar_arg_packets.c
+compiler-snapshot,scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,35440,actual artifact/source,compiler/scaled.so
+compiler-snapshot,sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,74512,actual artifact/source,compiler/sections.so
+compiler-snapshot,subprograms.so,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,226072,actual artifact/source,compiler/subprograms.so
+compiler-snapshot,tables.so,4a39d5ab0be951bbeea315039809f33c5a4ec35bd6941e79d3ca9233e3490d99,218576,actual artifact/source,compiler/tables.so
+compiler-snapshot,test_fixed_global_array_indices.py,eb022f3e93713b1cdff21c335dfc497cac04f1815fca5a445de83f2583d38e80,10380,actual artifact/source,compiler/test_fixed_global_array_indices.py
+compiler-snapshot,types.so,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230,681368,actual artifact/source,compiler/types.so
+compiler-snapshot,wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,63328,actual artifact/source,compiler/wide-integers.so
+raw,archive,retained,,raw outputs and scoped derived inputs; canonical IR/BTF/images referenced only,results/v-array-offsets-20261010.tar.gz

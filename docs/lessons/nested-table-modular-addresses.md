@@ -24,6 +24,10 @@ Test negative indices, a column crossing into an adjacent row, modular wrap, omi
 
 The 2026-10-10 [record-stride counterexample](record-stride-wrap.md) has its own file: a wrapped 24-byte row stride can reach another field in row zero. Mutable record selection needs the complete-offset proof, not row selection alone.
 
+The later [fixed-array bounds control](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md) tests the same trap for direct scalar accesses. In a non-`inbounds` GEP into ten eight-byte cells, index `2^61 + 1` wraps to cell one; taking that index modulo ten would change the address. The access-index rule therefore requires `inbounds` or a nonwrapping signed scale established from LLVM's index bits. Both selected Linux bodies use a sign-extended 32-bit index. The 100 host comparisons include forty wide wrapping accesses left unchanged; 4,096 separate native/eBPF KVM pairs cover the supported narrow rule, with zero differences. Linux admissions remain pending WK.
+
+[Known bits versus the exact remainder interval](known-bits-remainder-interval.md) records the separate repeat-pass failure found by this control.
+
 ## Related lessons
 
 [constant storage address chains](constant-storage-address-chains.md), [immutable table bounds](immutable-table-bounds.md), [signed index bounds folding](signed-index-bounds-folding.md), [zero gain probes](zero-gain-probes.md).

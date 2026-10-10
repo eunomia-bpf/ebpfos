@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Recover constant byte offsets in integral pointer round trips.
+#include "fixed_global_array_indices.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
@@ -40,7 +41,7 @@ std::optional<BaseOffset> recover(Value *value,const DataLayout &layout,
 struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
   PreservedAnalyses run(Function &function,FunctionAnalysisManager &) {
     const auto &layout=function.getParent()->getDataLayout();
-    bool changed=false;
+    bool changed=ebpfos::boundFixedGlobalArrayIndices(function) != 0;
     SmallVector<Instruction *> instructions;
     for (auto &inst:llvm::instructions(function)) instructions.push_back(&inst);
     auto canRecover=[&](Operator *op)->std::optional<BaseOffset> {

@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Scoped LLVM controls; host execution is diagnostic, not kernel evidence."""
+import argparse
+import ctypes
+import json
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def run(plugin, work):
+    work.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def command(argv, name):
+        argv = [str(x) for x in argv]
+        result = subprocess.run(argv, text=True, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT)
+        (work / (name + '.log')).write_text(result.stdout)
+        commands.append({'argv': argv, 'rc': result.returncode})
+        (work / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        result.check_returncode()
+
+    prefix = '''target datalayout = "e-m:e-p:64:64-i64:64-n32:64-S128"
+target triple = "bpf"
+@a = internal global [10 x i64] zeroinitializer
+@b = internal global [10 x i64] zeroinitializer
+@callbacks = internal global [10 x { ptr }] zeroinitializer
+@weak = weak global [10 x i64] zeroinitializer
+@external = external global [10 x i64]
+@percpu = internal global [10 x i64] zeroinitializer, section ".data..percpu"
+@tls = internal thread_local global [10 x i64] zeroinitializer
+@floats = internal global [10 x double] zeroinitializer
+@large = internal global [10 x { i64, i64 }] zeroinitializer
+@sink = internal global ptr null
+'''
+    narrow = '%index = sext i32 %i to i64\n'
+    gep = '%p = getelementptr [10 x i64], ptr @a, i64 0, i64 %index\n'
+    load = '%value = load volatile i64, ptr %p\nret i64 %value'
+    cases = {
+        'signed_narrow': ('i64', 'i32 %i', narrow + gep + load, 1),
+        'inbounds_wide': ('i64', 'i64 %index', gep.replace('getelementptr ', 'getelementptr inbounds ') + load, 1),
+        'selected': ('i64', 'i32 %i, i1 %which', narrow + gep +
+                     '%q = getelementptr [10 x i64], ptr @b, i64 0, i64 %index\n'
+                     '%cell = select i1 %which, ptr %p, ptr %q\n'
+                     '%value = load volatile i64, ptr %cell\n'
+                     'store volatile i64 %value, ptr %cell\nret i64 %value', 2),
+        'joined': ('i64', 'i32 %i, i1 %which', narrow + gep +
+                   'br i1 %which, label %left, label %right\nleft:\n'
+                   'br label %join\nright:\n'
+                   '%q = getelementptr [10 x i64], ptr @b, i64 0, i64 %index\n'
+                   'br label %join\njoin:\n'
+                   '%cell = phi ptr [ %p, %left ], [ %q, %right ]\n'
+                   '%value = load i64, ptr %cell\nret i64 %value', 2),
+        'scalar_union': ('void', 'i32 %i, ptr %callback', narrow +
+                         '%p = getelementptr [10 x { ptr }], ptr @callbacks, i64 0, i64 %index\n'
+                         'store ptr %callback, ptr %p\nret void', 1),
+        # Scaling a wide non-inbounds index can wrap into a valid cell.
+        'wrapping_wide': ('i64', 'i64 %index', gep + load, 0),
+        'already_bounded': ('i64', 'i64 %i', '%index = and i64 %i, 7\n' + gep + load, 0),
+        'returned': ('ptr', 'i32 %i', narrow + gep + 'ret ptr %p', 0),
+        'compared': ('i1', 'i32 %i', narrow + gep +
+                     '%value = load i64, ptr %p\n%equal = icmp eq ptr %p, @a\nret i1 %equal', 0),
+        'stored_pointer': ('void', 'i32 %i', narrow + gep +
+                           'store ptr %p, ptr @sink\nret void', 0),
+        'forwarded': ('i64', 'i32 %i', narrow + gep +
+                      '%previous = getelementptr i64, ptr %p, i64 -1\n'
+                      '%value = load i64, ptr %previous\nret i64 %value', 0),
+        'partial': ('i32', 'i32 %i', narrow + gep +
+                    '%value = load i32, ptr %p\nret i32 %value', 0),
+        'weak_extent': ('i64', 'i32 %i', narrow + gep.replace('@a', '@weak') + load, 0),
+        'external_extent': ('i64', 'i32 %i', narrow + gep.replace('@a', '@external') + load, 0),
+        'percpu_case': ('i64', 'i32 %i', narrow + gep.replace('@a', '@percpu') + load, 0),
+        'tls_case': ('i64', 'i32 %i', narrow + gep.replace('@a', '@tls') + load, 0),
+        'atomic': ('i64', 'i32 %i', narrow + gep +
+                   '%value = load atomic i64, ptr %p monotonic, align 8\nret i64 %value', 0),
+        'float_cell': ('double', 'i32 %i', narrow +
+                       '%p = getelementptr [10 x double], ptr @floats, i64 0, i64 %index\n'
+                       '%value = load double, ptr %p\nret double %value', 0),
+        'large_record': ('i64', 'i32 %i', narrow +
+                         '%p = getelementptr [10 x { i64, i64 }], ptr @large, i64 0, i64 %index\n' + load, 0),
+        'whole_array_step': ('i64', 'i32 %i', narrow +
+                             gep.replace('i64 0,', 'i64 1,') + load, 0),
+    }
+    cells = ', '.join('i64 ' + str(101 + i * 37) for i in range(10))
+    prefix = prefix.replace('@a = internal global [10 x i64] zeroinitializer',
+                            '@a = internal global [10 x i64] [' + cells + ']')
+    source = prefix + '\n'.join('define ' + result + ' @' + name + '(' + args +
+                                ') {\n' + body + '\n}\n'
+                                for name, (result, args, body, _) in cases.items())
+    (work / 'controls.ll').write_text(source)
+    passes = '-passes=function(ebpfos-constant-pointer-offsets),verify'
+    command(['opt-18', '-load-pass-plugin=' + str(plugin), passes, '-S',
+             work / 'controls.ll', '-o', work / 'lowered.ll'], 'lower')
+    lowered = (work / 'lowered.ll').read_text()
+    for name, (_, _, _, expected) in cases.items():
+        body = lowered.split('@' + name + '(', 1)[1].split('\n}', 1)[0]
+        actual = len(re.findall(r'= urem ', body))
+        assert actual == expected, (name, actual, expected)
+    command(['opt-18', '-load-pass-plugin=' + str(plugin), passes, '-S',
+             work / 'lowered.ll', '-o', work / 'repeated.ll'], 'repeat')
+    normalize = lambda text: '\n'.join(line for line in text.splitlines()
+                                      if not line.startswith('; ModuleID'))
+    assert normalize(lowered) == normalize((work / 'repeated.ll').read_text())
+    (work / 'native.ll').write_text(source.replace('target triple = "bpf"',
+                                                  'target triple = "x86_64-pc-linux-gnu"'))
+    command(['opt-18', '-load-pass-plugin=' + str(plugin), passes, '-S',
+             work / 'native.ll', '-o', work / 'native-after.ll'], 'native-pass')
+    assert 'array.access.index' not in (work / 'native-after.ll').read_text()
+    libraries = []
+    for variant, path in [('before', work / 'controls.ll'), ('after', work / 'lowered.ll')]:
+        # Also observe address identity in the modular-pointer control.
+        text = path.read_text().replace('target triple = "bpf"',
+                                       'target triple = "x86_64-pc-linux-gnu"')
+        # Supply the diagnostic library's unresolved declaration after the
+        # pass; the exclusion check above still uses an external allocation.
+        text = text.replace('@external = external global [10 x i64]',
+                            '@external = internal global [10 x i64] zeroinitializer')
+        text += '''\ndefine i1 @wrap_returns_cell_one() {
+  %p = getelementptr [10 x i64], ptr @a, i64 0, i64 2305843009213693953
+  %q = getelementptr [10 x i64], ptr @a, i64 0, i64 1
+  %same = icmp eq ptr %p, %q
+  ret i1 %same
+}
+'''
+        ir = work / (variant + '.ll')
+        ir.write_text(text)
+        command(['clang-18', '-shared', '-fPIC', '-O2', ir, '-o',
+                 work / (variant + '.so')], variant + '-host')
+        library = ctypes.CDLL(str((work / (variant + '.so')).resolve()))
+        library.wrap_returns_cell_one.restype = ctypes.c_bool
+        assert library.wrap_returns_cell_one()
+        libraries.append(library)
+    pairs = 0
+    for name in ('signed_narrow', 'inbounds_wide', 'wrapping_wide', 'selected', 'joined'):
+        for library in libraries:
+            function = getattr(library, name)
+            function.restype = ctypes.c_uint64
+            function.argtypes = [ctypes.c_int64 if name in ('inbounds_wide', 'wrapping_wide')
+                                 else ctypes.c_int32]
+            if name in ('selected', 'joined'):
+                function.argtypes.append(ctypes.c_bool)
+        indices = [offset + i for offset in (0, 1 << 61, 1 << 62, -(1 << 61))
+                   for i in range(10)] if name == 'wrapping_wide' else range(10)
+        for index in indices:
+            for which in (False, True) if name in ('selected', 'joined') else (None,):
+                args = [index] if which is None else [index, which]
+                before, after = (getattr(library, name)(*args) for library in libraries)
+                assert before == after, (name, args, before, after)
+                if name == 'wrapping_wide':
+                    assert before == 101 + (index % (1 << 61)) * 37
+                pairs += 1
+    summary = {'positive_functions': sum(case[3] > 0 for case in cases.values()),
+               'bounded_geps': sum(case[3] for case in cases.values()),
+               'excluded_functions': sum(case[3] == 0 for case in cases.values()),
+               'idempotent': True, 'native_no_change': True,
+               'wrapping_pointer_identity_controls': len(libraries),
+               'host_pairs': pairs, 'host_differences': 0}
+    (work / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    print(json.dumps(summary))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--plugin', type=Path)
+    parser.add_argument('--out', type=Path)
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as temporary:
+        work = args.out or Path(temporary)
+        plugin = args.plugin
+        if plugin is None:
+            plugin = Path(temporary) / 'offsets.so'
+            flags = subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
+                                             '--libs', 'core', 'passes', 'analysis',
+                                             '--system-libs'], text=True).split()
+            subprocess.run(['clang++-18', '-shared', '-fPIC',
+                            HERE / 'constant_pointer_offsets.cpp', *flags,
+                            '-std=c++17', '-O2', '-o', plugin], check=True)
+        run(plugin.resolve(), work)
+
+
+if __name__ == '__main__':
+    main()
