@@ -25,7 +25,7 @@ Host type/effect controls explicitly decline stock admission claims. The CSV ret
 | `v-source-null-slots-20261008/baseline/comparison.json` | `differences` | 0 |
 
 
-[Key extract](v-source-null-slots-20261008.tar.gz.key.csv): 2,983 rows, 344,449 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](v-source-null-slots-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
@@ -33,4 +33,4 @@ Inspection streamed 385 regular members; 235 selected text observations. Images,
 
 ## Retention
 
-Raw retained for the linked historical report. The archived analyzer resolves all 14 initial and 24 compatible rows as function, zero-based argument index, previous-record-writer predicate and writable-source-record predicate. Every recorded change is 0 to 1; cohorts are separate and may overlap. Named cells and the writer coordinates are now in the CSV, alongside the earlier positional cells. These are recognized source contracts, not stock admissions.
+Raw removed after this analysis and its CSV were pushed (commit `8dec38bc`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
