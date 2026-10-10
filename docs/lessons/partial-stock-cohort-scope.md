@@ -71,6 +71,19 @@ observations above retain their original limits. Raw and key tables:
 
 The checkpoints have incomplete global coverage: the October 5 snapshot lacked compiler outcomes, the first October 10 stock checkpoint prioritized selected entries, and the ready-object snapshot excludes unprepared and incomplete groups. Missing outcomes cannot be compared as measured failures. Inference: treating those rows as a new headline would conflate early feedback with the fixed whole-image denominator; multiple compiler changes also prevent single-rule attribution.
 
+The completed `110731Z` [analysis](../history/wk-runs/wk-20261010T110731Z.md)
+and [named delta with CSV](../history/wk-runs/wk-20261010T110731Z-delta.md)
+now supply the whole comparison for the earlier selected gains: 13,896
+compiled, 2,866 own-body admitted and 2,659 closure-complete of 20,965
+originals. Compilation gains fourteen and loses three; admissions gain ten
+with no losses, and closure gains nine with no losses. All fourteen new
+compilation gains remain dependency stops; the earlier selected cpuid recovery
+belongs to a previously compiled body. Multiple compiler changes still prevent
+per-rule credit. The 8,205.446583-second final batch clock is distinct from
+both a selected stock phase and the separate 35.10-minute one-plugin clock.
+These entries were loaded, never executed; the new `132432Z` full delta remains
+pending at the [review's fixed source](../history/2026-10-10-lessons-linkage-and-rollback-followup.md).
+
 ## Options and trade-offs
 
 The [132432 integer-result checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-early-integer-results.md)

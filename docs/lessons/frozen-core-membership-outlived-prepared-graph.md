@@ -1,11 +1,21 @@
 # Frozen core membership outlived the prepared graph
 
-## Evidence
+A frozen image cohort and a current prepared call graph answer different
+questions. Joining new verdicts with a historical graph's common-core subset
+can keep stale members in the reported denominator even when its admission
+counts happen to agree.
+
+## What happened
 
 On 2026-10-10, `join_wk.py` read current WK verdicts but supplied common-core
 membership from the `073245` archive. Applying that reader to saved completed
 `results/wk-20261010T110731Z/` retained five preemption scheduling/thunk names
 that were no longer reachable from `_raw_spin_lock` in the selected graph.
+[Commit cfee251c](https://github.com/eunomia-bpf/ebpfos/commit/cfee251c83835fd45dbddd2cdbb6d3642f2d69ed)
+records the repair. The adjacent comparison changes core total 1,928→1,923
+and measured 1,924→1,921; compiled 775, admitted 72 and closure-complete 58
+stay fixed. The earlier completed join was published by
+[a10e67d7](https://github.com/eunomia-bpf/ebpfos/commit/a10e67d76e609edc13961acc934ed4ebcebfd7e9).
 
 [Reader comparison CSV](frozen-core-membership-outlived-prepared-graph.csv)
 records the stale and repaired measurements on the same saved input.
@@ -15,7 +25,7 @@ and its CSV record current membership. The
 [WK analysis](../history/wk-runs/wk-20261010T110731Z.md) records stock execution
 scope. M2 launched no compiler or guest.
 
-## Cause and repair
+## Root cause
 
 The frozen image-name set establishes the denominator's source cohort. Its
 older common-core subset also encoded an earlier preparation graph, so using
@@ -28,8 +38,34 @@ The corrected CLI agrees with the independently ranked current graph and WK's
 closure count. Core admission and closure-complete counts did not change.
 Graph membership changes do not establish source removal or per-rule credit.
 
-## Current rule
+## Options and trade-offs
 
-Report the actual selected measurement under AGENTS.md's safety invariant and
+Keeping the frozen configured-image names gives a stable source denominator,
+including absent bodies, and costs no new image census. Reusing its old core
+subset saves graph traversal but mixes preparation snapshots. Deriving core
+membership from the selected recorded graph requires traversal and a saved
+comparison; intersecting with frozen names preserves the image cohort while
+allowing real graph changes. Recounting a changed persistent image would change
+the denominator instead of repairing the join. These are measurement choices:
+none changes Linux semantics, verifier rules or runtime performance. The
+selected-graph repair fits [design measurement](../design.md), which separates
+own-body admission and closure completion from dependency priority.
+
+## Decision and rule location
+
+Report the actual selected measurement under [AGENTS.md](../../AGENTS.md)'s safety invariant and
 execution-evidence rule. Dependency ranking grants no admission or execution
 claim.
+
+## Notice it early
+
+Compare named membership, not only unchanged admission totals, when replacing
+a graph snapshot. Keep graph-derived subsets separate from the frozen image
+names and verify the reported closure count against the selected WK table.
+The linked CSV is a saved-reader comparison, not new guest evidence.
+
+## Related lessons
+
+[Measurement identity drift](measurement-identity-drift.md),
+[partial stock cohorts](partial-stock-cohort-scope.md) and
+[current baseline before candidate](current-baseline-before-candidate.md).
