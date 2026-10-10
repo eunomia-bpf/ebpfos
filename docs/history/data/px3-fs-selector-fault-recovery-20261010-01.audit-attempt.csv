@@ -1,0 +1,8 @@
+source,scope,diagnostic
+audit-first-failure.log.gz,host audit after successful native guest,"Traceback (most recent call last):
+  File ""<stdin>"", line 5, in <module>
+  File ""/workspaces/repository/experiments/proto/fs-selector-fault-recovery/analyze.py"", line 82, in analyze
+    assert len(recovery) == 24
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError
+"

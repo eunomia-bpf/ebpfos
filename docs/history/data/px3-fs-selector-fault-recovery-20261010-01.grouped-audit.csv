@@ -1,0 +1,18 @@
+source,group,cases,changed,faults,after_values,operation_ns,wait_ns,fault_pairs,differing_fault_pairs,emitted_recovery_types,null_seg_bug
+audit-summary.json.gz:groups,context0_mode0_selector0,32,24,0,[0],"{""maximum"": 200, ""median"": 160.0, ""minimum"": 160}","{""maximum"": 0, ""median"": 0.0, ""minimum"": 0}",,,,
+audit-summary.json.gz:groups,context0_mode0_selector1,32,24,0,[0],"{""maximum"": 140, ""median"": 130.0, ""minimum"": 120}","{""maximum"": 0, ""median"": 0.0, ""minimum"": 0}",,,,
+audit-summary.json.gz:groups,context0_mode0_selector2,32,0,32,"[0, 2309737967, 6604705263, 18446642954073559040]","{""maximum"": 23380, ""median"": 1740.0, ""minimum"": 1730}","{""maximum"": 0, ""median"": 0.0, ""minimum"": 0}",,,,
+audit-summary.json.gz:groups,context0_mode0_selector3,32,0,32,"[0, 2309737967, 6604705263, 18446642954073559040]","{""maximum"": 1880, ""median"": 1730.0, ""minimum"": 1730}","{""maximum"": 0, ""median"": 0.0, ""minimum"": 0}",,,,
+audit-summary.json.gz:groups,context0_mode1_selector0,32,24,0,[0],"{""maximum"": 360, ""median"": 165.0, ""minimum"": 160}","{""maximum"": 0, ""median"": 0.0, ""minimum"": 0}",,,,
+audit-summary.json.gz:groups,context0_mode1_selector1,32,24,0,[0],"{""maximum"": 160, ""median"": 130.0, ""minimum"": 120}","{""maximum"": 0, ""median"": 0.0, ""minimum"": 0}",,,,
+audit-summary.json.gz:groups,context0_mode1_selector2,32,24,32,[0],"{""maximum"": 2420, ""median"": 1760.0, ""minimum"": 1750}","{""maximum"": 0, ""median"": 0.0, ""minimum"": 0}",,,,
+audit-summary.json.gz:groups,context0_mode1_selector3,32,24,32,[0],"{""maximum"": 2150, ""median"": 1760.0, ""minimum"": 1750}","{""maximum"": 0, ""median"": 0.0, ""minimum"": 0}",,,,
+audit-summary.json.gz:groups,context1_mode0_selector0,32,24,0,[0],"{""maximum"": 210, ""median"": 190.0, ""minimum"": 180}","{""maximum"": 568070, ""median"": 527030.0, ""minimum"": 523000}",,,,
+audit-summary.json.gz:groups,context1_mode0_selector1,32,24,0,[0],"{""maximum"": 170, ""median"": 150.0, ""minimum"": 140}","{""maximum"": 528280, ""median"": 526495.0, ""minimum"": 519520}",,,,
+audit-summary.json.gz:groups,context1_mode0_selector2,32,0,32,"[0, 2309737967, 6604705263, 18446642954073559040]","{""maximum"": 7670, ""median"": 2150.0, ""minimum"": 2080}","{""maximum"": 546290, ""median"": 529285.0, ""minimum"": 520320}",,,,
+audit-summary.json.gz:groups,context1_mode0_selector3,32,0,32,"[0, 2309737967, 6604705263, 18446642954073559040]","{""maximum"": 2360, ""median"": 2140.0, ""minimum"": 2080}","{""maximum"": 586690, ""median"": 528800.0, ""minimum"": 525970}",,,,
+audit-summary.json.gz:groups,context1_mode1_selector0,32,24,0,[0],"{""maximum"": 260, ""median"": 200.0, ""minimum"": 180}","{""maximum"": 531250, ""median"": 526320.0, ""minimum"": 521790}",,,,
+audit-summary.json.gz:groups,context1_mode1_selector1,32,24,0,[0],"{""maximum"": 170, ""median"": 150.0, ""minimum"": 140}","{""maximum"": 533160, ""median"": 526075.0, ""minimum"": 522000}",,,,
+audit-summary.json.gz:groups,context1_mode1_selector2,32,24,32,[0],"{""maximum"": 2620, ""median"": 2200.0, ""minimum"": 2140}","{""maximum"": 546820, ""median"": 528430.0, ""minimum"": 524450}",,,,
+audit-summary.json.gz:groups,context1_mode1_selector3,32,24,32,[0],"{""maximum"": 2370, ""median"": 2170.0, ""minimum"": 2140}","{""maximum"": 535890, ""median"": 528390.0, ""minimum"": 525920}",,,,
+audit-summary.json.gz,paired fault scope,,,,,,,128,96,"[9, 1, 9, 5]",0
