@@ -6,21 +6,22 @@
 WK owns the only full-image compilation/admission run.
 
 All **120 real assembly rows** were lifted together:
-**33 lifted / 47 weak C-body alias obligations / 40 unavailable**.
-The final comparison has zero gains and zero losses. SC owns trampolines.
+**34 lifted / 47 weak C-body alias obligations / 39 unavailable**.
+The final comparison gains `rep_stos_alternative` and loses no bodies. SC owns trampolines.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Decode Linux alternatives before reconstructing the MC CFG; retain reachable exception edges, including multiple entries into shared recovery code; discover ABIs from original and configured CALLs. Distinguish a source RET from the compiler's appended helper return | **0 newly admitted; next WK delta pending.** Both previous MSR admissions remain admitted in scoped WK checks (213/188 BPF instructions). ABI discovery now reaches `rep_movs_alternative` and `rep_stos_alternative`; instruction recovery and incoming AX state still block their bodies | **1,024 separate native/eBPF KVM pairs, zero differences**, JMP/Jcc and arithmetic with original unreachable RDMSR/UD2 bytes. Canonical stock load; execution on the existing L1 image. Actual faults untested. Six CFG/ABI, ten batch and eight MSR host controls pass |
+| Prove register upper halves from configured native MC callers, retaining conservative proofs for inactive original CALLs; bind a configured lone CALL when its only metadata is fixed alternatives | **0 newly admitted; WK pending.** `rep_stos_alternative` now lifts (all 11 callers prove zero upper AX bits), then normal WK codegen rejects its aggregate return (V). No body regressions. Exception/jump-label metadata still prevents direct call rebinding | **1,024 separate native/eBPF KVM pairs, zero differences**, full AX values after narrow input constraints, ADD/ROR/XOR and direct calls. Canonical stock load; execution on the existing L1 image. Nine configured-CFG/register and ten batch host controls pass |
 | RDMSR/WRMSR, Linux exception type 1: preserve fault registers/flags and execute the original decoded fixup | Two prior scoped own-body admissions: `rdmsr_safe_regs`, `wrmsr_safe_regs`. Full WK delta pending | 1,024 separate native/eBPF KVM pairs, zero differences: 256 stable reads, 256 restored TSC_AUX writes, 512 actual faults; AX/DX, CF/ZF and original 32-bit error assignment |
 | LOCK AND/OR/XOR8: prove the containing word from original scalar accesses, including plain GEPs and RMW/CMPXCHG | One prior canonical scoped admission (`speculation_ctrl_update_tif`); ten new compilations / zero losses in 145 first failures. Full WK delta pending | 1,024 separate native/eBPF KVM pairs, zero differences; byte offsets, immediate/register masks, unchanged neighboring bits |
 
-Current evidence: `results/p-configured-cfg-20261010.tar.gz` (120-body
-comparison, scoped WK admissions, KVM family, source snapshots and controls).
-Broader host controls: 57/68 pass; the same 11 GS-binding failures occur in
-both compiler versions. The temporary ABI and inline-RET regressions were
-fixed before committing. Canonical execution returns `-524` (unsupported);
-its successful stock load and execution failure are retained separately.
+Current evidence: `results/p-caller-configured-20261010.tar.gz` (120-body
+comparison, scoped WK aggregate-return failure, native caller facts, KVM family
+and controls). The temporary `__clear_pages_unrolled` regression was fixed
+before committing. Baseline KVM-family helpers both failed on unbound upper AX;
+current helpers lift and their configured calls bind directly. No additional
+kernel call sites rebind under the configured feature set. This is one
+instruction-family test, not execution of the kernel store helper.
 
 Matching L1 kernel: `fa4111f7e`; WK can select
 `--kernel-build .build/p-wrmsr-measured-20261009` (BTF `vmlinux`, image

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include <tuple>
 
 namespace asm_lifter {
 // Recover the unspecified high halves of narrow register constraints only
@@ -10,10 +11,11 @@ class NativeCallerRegisters {
   struct Calls {bool valid=false;unsigned count=0;uint16_t zeroHigh=0;};
   const object::ObjectFile &image;
   const std::map<std::string,ObjectSymbol> &symbols;
+  const MachineFeatures *features;
   ObjectDecoder decoder;
   std::vector<LinuxSectionRecord> records;
   bool sectionsValid=false;
-  std::map<std::pair<std::string,uint64_t>,Calls> cache;
+  std::map<std::tuple<std::string,uint64_t,bool>,Calls> cache;
   std::map<uint64_t,uint16_t> leafMasks;
   static uint16_t bit(unsigned bank) {return uint16_t(1)<<bank;}
   static bool memoryString(StringRef opcode) {
@@ -53,18 +55,55 @@ class NativeCallerRegisters {
     }
     return leafMasks[address]=found?preserved:0;
   }
-  Calls analyze(StringRef owner,uint64_t callee) {
+  Calls analyze(StringRef owner,uint64_t callee,bool useConfigured) {
     auto found=symbols.find(owner.str());if (found==symbols.end()) return {};
-    auto bytes=symbolBytes(image,found->second);
-    if (!bytes) {consumeError(bytes.takeError());return {};}
     const auto &symbol=found->second;
+    std::optional<SectionLocation> start;
+    for (auto section:image.sections())
+      if (section.isText() && symbol.address>=section.getAddress() &&
+          symbol.address-section.getAddress()<=section.getSize() &&
+          symbol.size<=section.getSize()-(symbol.address-section.getAddress())) {
+        start=SectionLocation{section,symbol.address-section.getAddress()};break;
+      }
+    if (!start) return {};
+    // Register facts describe the configured caller, just as the body lifter
+    // does. In particular, a replacement CALL has a real call-site state;
+    // an inactive replacement neither writes registers nor supplies an edge.
+    std::vector<FunctionInstruction> decoded;
+    std::vector<AlternativePatch> selected;
+    if (useConfigured) {
+      auto configured=decodeConfiguredExtent(image,*start,symbol.size,decoder,records,features);
+      if (!configured) {consumeError(configured.takeError());return {};}
+      decoded=std::move(*configured);
+      auto patches=selectAlternatives(records,start->section,start->offset,symbol.size,features);
+      if (!patches) {consumeError(patches.takeError());return {};}
+      selected=std::move(*patches);
+    }
+    auto address=[&](SectionLocation location) {
+      for (const auto &patch:selected)
+        if (location.section==patch.replacement.section && location.offset>=patch.replacement.offset &&
+            location.offset-patch.replacement.offset<patch.replacementLength)
+          return patch.original.section.getAddress()+patch.original.offset+
+              location.offset-patch.replacement.offset;
+      return location.section.getAddress()+location.offset;
+    };
     std::vector<Instruction> instructions;std::map<uint64_t,unsigned> positions;
-    for (uint64_t offset=0;offset<bytes->size();) {
-      Instruction item;item.address=symbol.address+offset;
-      if (!decoder.decode(bytes->drop_front(offset),item.address,item.inst,item.size) || item.size>bytes->size()-offset) return {};
-      uint64_t target;
-      if (decoder.analysis->evaluateBranch(item.inst,item.address,item.size,target)) item.target=target;
-      positions[item.address]=instructions.size();instructions.push_back(item);offset+=item.size;
+    if (useConfigured) for (const auto &item:decoded) {
+      Instruction instruction{item.inst,symbol.address+item.offset,item.size,{}};
+      if (item.branch) instruction.target=symbol.address+*item.branch;
+      else if (item.controlTarget) instruction.target=address(*item.controlTarget);
+      positions[instruction.address]=instructions.size();instructions.push_back(instruction);
+    }
+    else {
+      auto bytes=symbolBytes(image,symbol);
+      if (!bytes) {consumeError(bytes.takeError());return {};}
+      for (uint64_t offset=0;offset<bytes->size();) {
+        Instruction item;item.address=symbol.address+offset;
+        if (!decoder.decode(bytes->drop_front(offset),item.address,item.inst,item.size) || item.size>bytes->size()-offset) return {};
+        uint64_t target;
+        if (decoder.analysis->evaluateBranch(item.inst,item.address,item.size,target)) item.target=target;
+        positions[item.address]=instructions.size();instructions.push_back(item);offset+=item.size;
+      }
     }
     if (instructions.empty()) return {};
     std::map<uint64_t,uint64_t> exceptional,jumps;
@@ -73,9 +112,10 @@ class NativeCallerRegisters {
     std::vector<Alternative> alternatives;
     std::map<uint64_t,uint16_t> alternativeClobbers;
     for (const auto &record:records) {
-      uint64_t start=record.original.section.getAddress()+record.original.offset;
+      if (useConfigured && record.kind==".altinstructions") continue;
+      uint64_t start=address(record.original);
       if (start<symbol.address || start-symbol.address>=symbol.size) continue;
-      uint64_t target=record.replacement.section.getAddress()+record.replacement.offset;
+      uint64_t target=address(record.replacement);
       if (record.kind=="__ex_table" || record.kind=="__jump_table") {
         if (!positions.count(start) || !positions.count(target)) return {};
         (record.kind=="__ex_table"?exceptional:jumps)[start]=target;
@@ -200,16 +240,23 @@ class NativeCallerRegisters {
     return result;
   }
 public:
-  NativeCallerRegisters(const object::ObjectFile &object,const std::map<std::string,ObjectSymbol> &map):image(object),symbols(map) {
+  NativeCallerRegisters(const object::ObjectFile &object,const std::map<std::string,ObjectSymbol> &map,
+                        const MachineFeatures *configuredFeatures=nullptr):image(object),symbols(map),features(configuredFeatures) {
     auto parsed=readLinuxSections(object);
     if (parsed) {records=std::move(*parsed);sectionsValid=true;}
     else consumeError(parsed.takeError());
   }
   bool zeroHigh(StringRef owner,uint64_t callee,unsigned bank,unsigned sourceCalls) {
     if (!sectionsValid) return false;
-    auto key=std::make_pair(owner.str(),callee);
-    auto [it,added]=cache.try_emplace(key);if (added) it->second=analyze(owner,callee);
-    return it->second.valid && it->second.count>=sourceCalls && (it->second.zeroHigh&bit(bank));
+    // The all-alternatives proof also covers source CALLs that are inactive
+    // on this machine. Keep that valid prototype evidence rather than losing
+    // an already lifted helper merely because its native CALL was replaced.
+    for (bool configured:{true,false}) {
+      auto key=std::make_tuple(owner.str(),callee,configured);
+      auto [it,added]=cache.try_emplace(key);if (added) it->second=analyze(owner,callee,configured);
+      if (it->second.valid && it->second.count>=sourceCalls && (it->second.zeroHigh&bit(bank))) return true;
+    }
+    return false;
   }
 };
 } // namespace asm_lifter

@@ -33,7 +33,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Non-text section sequences looked like executable instructions](lessons/nontext-sections.md) — Section data and push/pop directives needed interpretation before MC binding.
 - [MC expressions outlived their parser context](lessons/mc-parser-lifetime.md) — Release-mode comparisons missed a real compiler use-after-free.
 - [Instruction values alone did not preserve machine effects](lessons/machine-flags-and-atomicity.md) — Flags, widths, addresses, DF and LOCK semantics needed explicit lifting.
-- [Feature selection and the native oracle had to match the guest](lessons/configured-machine-features.md) — Configured alternatives and unsupported AVX instructions limited conclusions.
+- [Feature selection and the native oracle had to match the guest](lessons/configured-machine-features.md) — Caller-register proofs must distinguish original and configured CALLs; inactive bytes and unsupported AVX instructions cannot supply execution evidence.
 - [Lifting vector code exposed BPF stack limits](lessons/assembly-stack-and-vectors.md) — Emitted IR was progress, but large private frames still failed stock-scale compilation.
 
 ## Verification model

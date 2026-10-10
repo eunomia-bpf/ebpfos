@@ -354,6 +354,7 @@ declare void @llvm.write_register.i64(metadata,i64)
             subprocess.run(['ld.lld-18',work/'fixture.o','-e','defined','-o',work/'native.elf','-Map='+str(work/'linker.map')],check=True,capture_output=True)
             (work/'features.tsv').write_text('7 0\n')
             for name in cases:
+                (work/'features.tsv').write_text('7 '+str(int(name=='replacement_overwrite'))+'\n')
                 with self.subTest(name=name):
                     target='keep' if name=='loop_preserved' else 'helper'
                     (work/'input.ll').write_text(f'target triple = "x86_64-pc-linux-gnu"\ndefine i64 @{name}(i32 %value) {{\n%v = call i64 asm sideeffect "call {target}", "={{ax}},{{ax}}"(i32 %value)\nret i64 %v\n}}\n')
@@ -445,8 +446,9 @@ call {name}
             prepared = (work/'prepared.ll').read_text()
             self.assertIn('call i32 @plain_helper(i32 %value)', prepared)
             self.assertIn(', i64 %stack, 1', prepared)
-            self.assertIn('asm sideeffect "661:', prepared)
-            self.assertIn('call alternative_helper', prepared)
+            self.assertIn('asm sideeffect ".byte 0x31,0xff', prepared)
+            self.assertIn('call i32 @alternative_helper(i32 %value)', prepared)
+            self.assertEqual(outcomes['alternative_helper']['rebound_single_call_sites'], 1)
             self.assertIn('define { i32, i64 } @changed_helper(', prepared)
             import re
             attributes={number:body for number,body in re.findall(r'attributes #(\d+) = \{([^\n]*)\}',prepared)}

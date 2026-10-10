@@ -99,13 +99,18 @@ struct AssemblyCallIndex {
           auto &object=*assembled->getBinary();
           auto records=readLinuxSections(object);
           if (!records) {consumeError(records.takeError());continue;}
-          bool ancillary=false;
+          bool ancillary=false,onlyAlternatives=true;
           for (auto section:object.sections())
             if (section.getSize() && cantFail(section.getName())!=".text" &&
-                (object::ELFSectionRef(section).getFlags()&ELF::SHF_ALLOC)) ancillary=true;
+                (object::ELFSectionRef(section).getFlags()&ELF::SHF_ALLOC)) {
+              ancillary=true;
+              StringRef name=cantFail(section.getName());
+              onlyAlternatives&=name==".altinstructions" || name==".altinstr_replacement";
+            }
+          std::string configuredTarget;
           for (auto section:object.sections()) {
             if (!section.isText() || cantFail(section.getName())!=".text" || !section.getSize()) continue;
-            auto discover=[&](Expected<std::vector<FunctionInstruction>> decoded) {
+            auto discover=[&](Expected<std::vector<FunctionInstruction>> decoded,bool configured) {
               if (!decoded) {consumeError(decoded.takeError());return;}
               std::string target;bool pure=true;uint64_t callOffset=0,callEnd=0;
               for (const auto &instruction:*decoded) {
@@ -127,22 +132,30 @@ struct AssemblyCallIndex {
                     record.replacement.section==section && record.replacement.offset>=callEnd &&
                     record.replacement.offset<=section.getSize();
               }
-              if (pure && !target.empty()) item.abiTargets.insert(std::move(target));
+              if (pure && !target.empty()) {
+                if (configured) configuredTarget=target;
+                item.abiTargets.insert(std::move(target));
+              }
             };
             // A replaced CALL still establishes its assembly entry's ABI.
             // It supplies no permission to execute inactive bytes or to drop
             // the alternative at its caller. Also inspect configured CALLs
             // introduced by replacement of an original non-CALL instruction.
             discover(decodeFunctionRange(object,{section,0},section.getSize(),0,
-                {section,0},section.getSize(),decoder));
-            discover(decodeConfiguredExtent(object,{section,0},section.getSize(),decoder,*records,&features));
+                {section,0},section.getSize(),decoder),false);
+            discover(decodeConfiguredExtent(object,{section,0},section.getSize(),decoder,*records,&features),true);
           }
-          // Metadata/replacement sections supply prototype evidence only.
-          // Rebinding retains every original CALL effect by requiring a
-          // lone CALL and no ancillary allocated section.
-          item.singleCall=!item.abiTargets.empty() && records->empty() && !ancillary &&
+          // A configured lone CALL plus NOP padding can bind directly when
+          // the only metadata is fixed machine-feature alternatives. Keep
+          // exception recovery, jump labels and every other allocated section
+          // for the ordinary lifter. One named target prevents two bindings
+          // from trying to replace the same source site.
+          bool fixedAlternativeCall=onlyAlternatives && item.targets.size()==1 &&
+              !configuredTarget.empty() && configuredTarget==*item.targets.begin() &&
+              llvm::all_of(*records,[](const auto &record) {return record.kind==".altinstructions";});
+          item.singleCall=fixedAlternativeCall || (!item.abiTargets.empty() && records->empty() && !ancillary &&
               instructions.size()==1 &&
-              opcodes->getName(instructions.front().getOpcode())=="CALL64pcrel32";
+              opcodes->getName(instructions.front().getOpcode())=="CALL64pcrel32");
         }
       }
       for (auto &name:item.targets) calls[name].push_back(call);
@@ -246,7 +259,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     if (!binding.function && binding.failure.empty()) binding.failure="no observed caller ABI";
   }
   if (image && nativeSymbols) {
-    NativeCallerRegisters facts(*image,*nativeSymbols);
+    NativeCallerRegisters facts(*image,*nativeSymbols,&features);
     for (auto &[name,binding]:bindings) {
       if (!binding.created || !binding.failure.empty() || index.calls[name].empty()) continue;
       auto target=nativeSymbols->find(name);if (target==nativeSymbols->end()) continue;

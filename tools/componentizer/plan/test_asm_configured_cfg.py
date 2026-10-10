@@ -11,7 +11,7 @@ PLUGIN = Path(os.environ['ASM_FILE_BATCH_PLUGIN']).resolve()
 
 
 class ConfiguredCFG(unittest.TestCase):
-    def run_batch(self, assembly, ir, names, feature=0):
+    def run_batch(self, assembly, ir, names, feature=0, native=False):
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
             (work/'input.S').write_text(assembly)
@@ -19,12 +19,18 @@ class ConfiguredCFG(unittest.TestCase):
                             work/'input.S', '-o', work/'input.o'], check=True, capture_output=True)
             (work/'input.ll').write_text('target triple = "x86_64-linux-gnu"\n'+ir)
             (work/'features.tsv').write_text(f'7 {feature}\n')
-            (work/'catalog.json').write_text(json.dumps(dict(functions=[dict(function=name,
+            catalog=dict(functions=[dict(function=name,
                 size=1, source_candidates=[dict(object=str(work/'input.o'),
-                    nonrelocated_bytes_match=True)]) for name in names])))
+                    nonrelocated_bytes_match=True)]) for name in names])
+            if native:
+                subprocess.run(['ld.lld-18', work/'input.o', '-e', 'caller', '-o', work/'native.elf',
+                                '-Map='+str(work/'native.map')], check=True, capture_output=True)
+                catalog['linker_map']=str(work/'native.map')
+            (work/'catalog.json').write_text(json.dumps(catalog))
             env=dict(os.environ, EBPFOS_ASM_FILES_CATALOG=str(work/'catalog.json'),
                      EBPFOS_ASM_FILES_FEATURES=str(work/'features.tsv'),
-                     EBPFOS_ASM_FILES_IMAGE='none', EBPFOS_ASM_FILES_REPORT=str(work/'report.json'))
+                     EBPFOS_ASM_FILES_IMAGE=str(work/'native.elf') if native else 'none',
+                     EBPFOS_ASM_FILES_REPORT=str(work/'report.json'))
             subprocess.run(['opt-18', '-load-pass-plugin='+str(PLUGIN),
                             '-passes=ebpfos-asm-file-batch,verify', work/'input.ll',
                             '-S', '-o', work/'output.ll'], check=True, capture_output=True, env=env)
@@ -56,6 +62,138 @@ retq
             report, _=self.run_batch(control, 'declare i64 @leaf(i64)\n', ['leaf'])
             self.assertEqual(report['lifted'], 0, report)
             self.assertIn('exception recovery required', report['functions'][0]['failure'])
+
+    def test_configured_caller_register_facts_follow_selected_instructions(self):
+        leaf='''.text
+.globl leaf
+.type leaf,@function
+leaf: addq $17,%rax
+retq
+.size leaf,.-leaf
+'''
+        call_ir='''define i64 @caller(i32 %v) {
+%r=call i64 asm sideeffect "call leaf", "={ax},{ax}"(i32 %v)
+ret i64 %r
+}
+'''
+        cases=[
+            # An inactive overwrite supplies no register definition.
+            ('movl %edi,%eax\n1: .skip 10,0x90\n2:\ncall leaf',
+             'movabsq $0x100000000,%rax', True, False),
+            # A selected narrow write proves the high half from machine code.
+            ('1: movabsq $0x100000000,%rax\n2:\ncall leaf',
+             'movl %edi,%eax', False, True),
+            # A replacement branch bypasses that narrow definition.
+            ('1: .skip 5,0x90\n2:\nmovl %edi,%eax\n3: call leaf',
+             'jmp 3b', True, False),
+        ]
+        for original, replacement, default_ok, selected_ok in cases:
+            source=leaf+f'''.globl caller
+.type caller,@function
+caller:
+{original}
+retq
+.size caller,.-caller
+.pushsection .altinstr_replacement,"ax"
+4: {replacement}
+5:
+.popsection
+.pushsection .altinstructions,"a"
+.long 1b-.,4b-.,7
+.byte 2b-1b,5b-4b
+.popsection
+'''
+            for feature, expected in ((0,default_ok),(1,selected_ok)):
+                with self.subTest(original=original, feature=feature):
+                    report, _=self.run_batch(source, call_ir, ['leaf'], feature, native=True)
+                    row=report['functions'][0]
+                    self.assertEqual(row['lifted'], expected, report)
+                    if expected:self.assertEqual(row['native_caller_zero_high_inputs'], [0])
+                    else:self.assertIn('incoming state', row['failure'])
+
+    def test_replacement_call_has_its_own_incoming_register_state(self):
+        source='''.text
+.globl leaf
+.type leaf,@function
+leaf: addq $17,%rax
+retq
+.size leaf,.-leaf
+.globl caller
+.type caller,@function
+caller:
+movl %edi,%eax
+1: .skip 5,0x90
+2: retq
+.size caller,.-caller
+.pushsection .altinstr_replacement,"ax"
+4: call leaf
+5:
+.popsection
+.pushsection .altinstructions,"a"
+.long 1b-.,4b-.,7
+.byte 2b-1b,5b-4b
+.popsection
+'''
+        template='''1: .skip 5,0x90
+2:
+.pushsection .altinstr_replacement,"ax"
+4: call leaf
+5:
+.popsection
+.pushsection .altinstructions,"a"
+.long 1b-.,4b-.,7
+.byte 2b-1b,5b-4b
+.popsection'''.replace('"','\\22').replace('\n','\\0A')
+        ir=f'''define i64 @caller(i32 %v) {{
+%r=call i64 asm sideeffect "{template}", "={{ax}},{{ax}}"(i32 %v)
+ret i64 %r
+}}
+'''
+        report, lowered=self.run_batch(source, ir, ['leaf'], 1, native=True)
+        row=report['functions'][0]
+        self.assertTrue(row['lifted'], report)
+        self.assertEqual(row['native_caller_zero_high_inputs'], [0])
+        self.assertEqual(report['rebound_callers'], ['caller'])
+        self.assertNotIn('asm sideeffect', lowered)
+        report, _=self.run_batch(source.replace('movl %edi,%eax','movw %di,%ax'), ir,
+                                 ['leaf'], 1, native=True)
+        self.assertFalse(report['functions'][0]['lifted'], report)
+
+    def test_fixed_alternative_call_rebinds_only_a_configured_bare_call(self):
+        source='''.text
+.globl leaf
+.type leaf,@function
+leaf: leaq 17(%rdi),%rax
+retq
+.size leaf,.-leaf
+'''
+        template='''1: call leaf
+2:
+.pushsection .altinstr_replacement,"ax"
+4: movl $$7,%eax
+5:
+.popsection
+.pushsection .altinstructions,"a"
+.long 1b-.,4b-.,7
+.byte 2b-1b,5b-4b
+.popsection'''
+        def ir(text):
+            escaped=text.replace('"','\\22').replace('\n','\\0A')
+            return f'''define i64 @caller(i64 %v) {{
+%r=call i64 asm sideeffect "{escaped}", "={{ax}},{{di}}"(i64 %v)
+ret i64 %r
+}}
+'''
+        report, lowered=self.run_batch(source, ir(template), ['leaf'], 0)
+        self.assertEqual(report['rebound_callers'], ['caller'], report)
+        self.assertIn('call i64 @leaf(i64 %v)', lowered)
+        self.assertNotIn('asm sideeffect', lowered)
+        for feature, text in ((1,template),
+                              (0,template+'\n.pushsection __ex_table,"a"\n.long 1b-.,2b-.,3\n.popsection'),
+                              (0,template+'\n.pushsection .rodata,"a"\n.long 7\n.popsection')):
+            report, lowered=self.run_batch(source, ir(text), ['leaf'], feature)
+            self.assertEqual(report['rebound_callers'], [], report)
+            self.assertIn('asm sideeffect', lowered)
 
     def test_alternative_selection_precedes_reachability(self):
         source='''.text
