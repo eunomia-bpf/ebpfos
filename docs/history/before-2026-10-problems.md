@@ -115,7 +115,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **07-28:** [A virtual PID did not identify a fresh checkpoint restart](../lessons/virtual-pid-versus-restart-instance.md) — Plan oracle corrected; general restored continuation remains **open**.
 - **07-28:** [Published analysis bundles omitted their replay inputs](../lessons/published-summary-without-replay-inputs.md) — Portable replay inputs and console facts are distinct; the old guest artifact identity escaped reboot, but its byte handoff was not implemented.
 - **07-28:** [Recursive evidence counts escaped direct-boot validation](../lessons/recursive-evidence-count-versus-direct-validation.md) — Historical boot-boundary validator repaired and bounded Agent preflight passed.
-- **07-28:** [The negative load oracle expected the wrong verifier errno](../lessons/negative-verifier-test-wrong-errno.md) — Historical load errno oracle corrected; no universal stock errno claim.
+- **07-28:** [The negative load oracle expected the wrong verifier errno](../lessons/negative-verifier-test-wrong-errno.md) — Plan corrected and EACCES/EINVAL preflight evidence reported; no universal errno or current closure-admission claim.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
 - **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.
 - **07-29:** [The collector looked for direct boot observations at nested depth](../lessons/readdir-observation-depth.md) — Fixed in the recorded scope.
