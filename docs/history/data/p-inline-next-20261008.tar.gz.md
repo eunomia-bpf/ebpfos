@@ -1,0 +1,37 @@
+# p-inline-next-20261008.tar.gz
+
+Reviewed 2026-10-10 from `results/p-inline-next-20261008.tar.gz`; named run date 2026-10-08. No new execution.
+
+## Scope
+
+Retained p inline next 20261008 experiment output.
+Original experiment context: [2026-10-08-assembly-batch-before-short-report.md](../../../docs/history/2026-10-08-assembly-batch-before-short-report.md), [2026-10-10-p-inline-asm-rounds.md](../../../docs/history/2026-10-10-p-inline-asm-rounds.md).
+
+Recorded invocation/tool observation (`p-inline-next-20261008/baseline-instcombine-failure.log`):
+
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-asm-stack/batch.so -load-pass-plugin=/workspaces/repository/results/p-inline-next-20261008/kop-bindings.so -load-pass-plugin=/workspaces/repository/.build/p-inline-next/baseline.so -load-pass-plugin=/workspaces/repository/results/p-inline-next-20261008/source-inventory.so -passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,p-x86-lower,function(instcombine,dce),source-inventory,verify -disable-output /workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+
+The original diagnostic comparison records gain 78, 65 WK named-register failure functions and file IR identical to its stock run. These are that historical comparison, not a new whole-image measurement.
+
+## Observations
+
+| Raw member | Recorded field | Value |
+|---|---|---|
+| `p-inline-next-20261008/summary.json` | `wk_named_register_failure_functions` | 65 |
+| `p-inline-next-20261008/summary.json` | `wk_named_register_failures_removed\[0]` | __bitmap_weight |
+| `p-inline-next-20261008/summary.json` | `wk_named_register_failures_removed\[1]` | __bitmap_weight_and |
+| `p-inline-next-20261008/summary.json` | `wk_named_register_failures_removed\[2]` | __bitmap_weight_andnot |
+| `p-inline-next-20261008/summary.json` | `wk_named_register_failures_removed\[3]` | __bitmap_weighted_or |
+| `p-inline-next-20261008/summary.json` | `wk_named_register_failures_removed\[4]` | __bitmap_weighted_xor |
+
+
+[Key extract](p-inline-next-20261008.tar.gz.key.csv): 871 rows, 98,607 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+
+Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+
+Inspection streamed 67 regular members; 42 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+
+## Retention
+
+Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
+
