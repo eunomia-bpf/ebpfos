@@ -84,6 +84,17 @@ key, no worker or full-run row is changed, and no compiler/KVM call runs.
 This saves only the completed snapshot; it supplies neither whole-image
 coverage nor a post-fix changed-rule rerun time or new admission.
 
+Once all preparation attempts joined, the [complete ready-object import and CSV](../history/wk-runs/wk-20261010T073245Z-terminal-preparation-import-final.md)
+captured all 14,037 successful preparations in 52.235946s. Its independent
+35.797642s readback matches every object and 35,034 original successful stage
+logs. The 806,843-byte CSV retains all root/route/size/log totals; compressed
+raw is `results/wk-20261010T073245Z/terminal-preparation-import-final/`.
+The import creates no restored object/unit or new compiler/KVM call and
+leaves the parent workers and rows unchanged. All 74 preparation failures
+remain outside successful terminal reuse. The parent has moved to stock
+verification (9,912 reused / 4,125 new loads pending); its full named-body and
+closure audit and the queued post-cache rerun clock are still separate.
+
 The October 10 [terminal preparation comparison](../history/wk-runs/wk-20261010T073245Z-terminal-preparation.md)
 removes intermediate bitcode restoration after a complete load object is
 already cached. For the same 384 unchanged objects (128 image links, 128
