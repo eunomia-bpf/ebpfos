@@ -123,6 +123,7 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 - [More loop coverage exceeded the BPF stack limit](lessons/iterator-scope-stack-growth.md) — Disjoint source leaves could reuse iterator storage after balanced cleanup.
 - [A map progress counter did not establish loop termination](lessons/loop-progress-in-external-storage.md) — A bounded local ordinal admitted the fixture while arbitrary live drains remained outside compiled code.
 - [Equivalent loop counts lost verifier index bounds](lessons/loop-scalar-range.md) — Pointer-loop normalization could break a scalar countdown that already carried useful bounds.
+- [Clang split the checked array index before the memory access](lessons/checked-sum-address-reassociation.md) — A check of a sum must still describe the value used to form the memory address.
 - [A valid FIFO occupancy check did not establish the copy index bound](lessons/kfifo-variable-copy-bounds.md) — Specialized local copies passed while persistent variable-length copies still rejected.
 - [Re-entering a loop could reload a value the source captured once](lessons/checkpoint-scalar-snapshots.md) — Mutable pre-loop loads and calls needed retained scalar snapshots.
 - [An iterator exhaustion edge left loop exit PHIs incomplete](lessons/checkpoint-exit-phi.md) — Added cleanup predecessors needed the source's last-iteration values.
@@ -361,6 +362,7 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 - [Tracing and ops-table hooks were not a general replacement runtime](lessons/substitution-hooks.md) — ftrace, fentry, freplace and struct_ops had distinct context and lifetime limits.
 - [jit_subprogs did not link separately verified programs into one kernel image](lessons/jit-subprograms-versus-whole-image-linking.md) — Within-load JIT relocation is not a generic cross-load component linker.
 - [Redirecting methods did not transfer a live object](lessons/live-object-ownership.md) — Bounded live-file results and hook demos needed honest ownership limits.
+- [A byte-count route omitted the regular file’s position and append state](lessons/file-route-missing-position-state.md) — A matching operation prototype cannot replace the source position, append and inode-state protocol.
 - [Absent file-operation bindings changed poll readiness and skipped release](lessons/missing-binding-lifecycle.md) — Read/write coverage cannot substitute for poll and final release.
 - [Per-call staging changed shared-object semantics](lessons/copy-in-staging.md) — Copy-in and delayed writeback obscured aliasing, partial effects and concurrent visibility.
 - [Component grouping could not define safety authority](lessons/function-type-safety-units.md) — Functions and types replaced components as the safety and layout units.
@@ -460,6 +462,7 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 - [An unreadable error log was treated as containing no error](lessons/unreadable-log-treated-as-no-error.md) — A log search needs to distinguish no matching error from failure to read the log.
 - [Filesystem initialization could continue inside a timed condition](lessons/filesystem-lazy-initialization-in-timing.md) — Formatting a filesystem can leave inode-table or journal initialization for later execution.
 - [An uncollected counter was emitted as zero](lessons/uncollected-counter-reported-as-zero.md) — A default zero after an early failure is not a measured counter value.
+- [A read/write counter omitted native seek, sync and release entries](lessons/native-entry-counter-method-coverage.md) — Instrumented zero is limited to the observed operation set; teardown and other methods remain dependencies.
 - [Registry reuse turned insertion timing into replacement timing](lessons/reused-registry-compared-insertion-with-replacement.md) — A scalar-versus-batch comparison using the same live target IDs can charge the later arm for replacing existing registrations.
 - [Signed probe-load modes survived exported bytecode](lessons/signed-probe-dump-modes.md) — Signed fault-protected modes survived export while unsigned modes normalized, and actual faults still lost native status.
 - [A preloaded-policy lifecycle was not a cold-start result](lessons/preloaded-policy-lifecycle-versus-cold-start.md) — A lifecycle measurement that excludes one-time policy load and attach can be valid for many volumes sharing an existing policy.
