@@ -1,5 +1,10 @@
 # More grouping had diminishing proof-work returns and more total states
 
+Grouping more pure recurrence steps can reduce processed verifier instructions without reducing every state count. The extra remainder paths also keep increasing code, so a smaller main loop bound is only one part of the cost.
+
+## What happened
+
+On 2026-10-10 [dbd0da09](https://github.com/eunomia-bpf/ebpfos/commit/dbd0da09) published the
 [Prototype and analysis](../../experiments/proto/loop-octets/README.md),
 [eight-row CSV](../../experiments/proto/loop-octets/results.csv), raw
 `results/proto-loop-octets-20261010/`. LLVM 18.1.3/O2/BPF v3,
@@ -30,6 +35,12 @@ The remainder does not erase the processed-work benefit, but lower
 processed work and a lower per-instruction maximum do not guarantee fewer
 total or peak states. Aggregate counts do not explain individual pruning.
 
+## Root cause
+
+Grouping reduces the main iteration count and folds arithmetic while remainder handling adds paths and bytes. The reversed static case demonstrates that fewer processed instructions and a lower local state maximum can coexist with more total/peak states. The actual state-pruning mechanism is unestablished; the statistics alone do not locate it.
+
+## Options and trade-offs
+
 Larger groups keep paying for remainder code while the measured
 processed-work reduction diminishes. Code bytes, proof counts and execution
 cycles remain separate costs; cycles and verification time were not
@@ -39,3 +50,17 @@ adopts no product rule or WK admission gain.
 [AGENTS.md](../../AGENTS.md) and [design P2–P4 and Measurement](../design.md)
 own semantic preservation, unchanged stock limits and evidence scope;
 LS owns the lesson index.
+
+Four steps retain smaller remainder code; eight save additional proof work here but add nine callee slots and 39 JIT bytes. Both preserve this closed unsigned scalar recurrence. Applying grouping to Linux iterations requires a compiler argument preserving every intermediate effect and ordering, with substantially more effort than changing this fixture. Static/global caller controls are necessary to see the cost trade-off; stock limits stay unchanged and runtime performance remains unmeasured. This fits P2–P4 as a bounded diagnostic, not a product rule.
+
+## Decision and rule location
+
+The prototype retains processed work, state counters, final bytecode and JIT size separately. [Design Verification/Performance/Measurement](../design.md) owns those distinct objectives; [AGENTS.md](../../AGENTS.md) owns unchanged stock checks and measured scope.
+
+## Notice it early
+
+Compare the full statistic vector and remainder coverage, not only main group count. Include zero groups, every remainder, both caller-mask orders and independent global validation. Measure cycles or elapsed verification separately before claiming speed.
+
+## Related lessons
+
+[Quartet grouping](px2-loop-quartets.md), [sixteen-step reversal](px2-loop-sixteen.md), [caller-context bounds](px2-shared-call-loop-bounds.md), [pairing](px2-loop-pairing.md).

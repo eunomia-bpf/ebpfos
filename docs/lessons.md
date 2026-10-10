@@ -173,6 +173,9 @@ The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-
 
 ## Verification model
 
+- [More grouping had diminishing proof-work returns and more total states](lessons/px2-loop-octets.md) — Eight-step grouping saved processed work while enlarging remainder code and increasing some state counts.
+- [A smaller grouped loop can require more stock verifier work](lessons/px2-loop-sixteen.md) — Sixteen-step grouping reversed the proof-work benefit for one static caller ordering.
+
 - [Explicit page-fault disabling is a count, not an interrupt-context flag](lessons/pagefault-disable-inheritance.md) — Native and compiled read controls preserved inherited nesting while distinguishing atomic context and fault-handler state.
 - [A failed native nofault copy did not retain its initialized destination](lessons/nofault-copy-error-destination.md) — The actual error path invalidated an oracle borrowed from a hand-written MOV.
 - [A matching nofault status can hide erased destination writes](lessons/kernel-nofault-copy-prefix.md) — A bulk probe helper cleared completed native copy prefixes despite matching EFAULT results.

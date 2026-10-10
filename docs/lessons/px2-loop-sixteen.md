@@ -1,5 +1,10 @@
 # A smaller grouped loop can require more stock verifier work
 
+Shrinking a bounded loop's main iteration count does not guarantee less stock verifier work. Larger folded groups introduce remainder paths, and their effect can reverse across otherwise similar callers.
+
+## What happened
+
+On 2026-10-10 [c105bcc5](https://github.com/eunomia-bpf/ebpfos/commit/c105bcc5) published the
 [Prototype and analysis](../../experiments/proto/loop-sixteen/README.md),
 [eight-row CSV](../../experiments/proto/loop-sixteen/results.csv), raw
 `results/proto-loop-sixteen-20261010/`. LLVM 18.1.3/O2/BPF v3,
@@ -26,6 +31,8 @@ branch adds nine callee slots, 37→46; program slots grow 99→108 and JIT
 bytes 487→526. Caller bytes match across grouping before relocation;
 static/global callee pairs match; loaded callee bytes match emitted.
 
+## Root cause
+
 A smaller main bound does not guarantee less verification work, even when
 the continuing iteration has the same instruction count. Larger groups
 pay for remainder branches; here the measured proof benefit depends on
@@ -37,3 +44,19 @@ faults, callbacks, exits and ordering. This control adopts no product rule
 or WK gain. [AGENTS.md](../../AGENTS.md) and
 [design P2–P4 and Measurement](../design.md) own semantic preservation,
 unchanged stock limits and evidence scope; LS owns the lesson index.
+
+## Options and trade-offs
+
+Eight-step grouping is smaller and cheaper for the reversed static arrangement; sixteen-step grouping is cheaper in processed work for ascending statics and independent globals but adds nine slots/39 JIT bytes. Selecting by main bound alone misses that trade-off. Native final-value equality is sufficient only for this pure recurrence; generic Linux grouping must preserve stores, faults, exits and ordering. Representative caller controls cost testing effort and support [Design P2–P4/P9](../design.md), without changing verifier limits. No runtime or verification-time result was measured.
+
+## Decision and rule location
+
+The prototype records the reversal without claiming a general grouping rule. [Design Verification/Measurement](../design.md) owns actual stock results and measured gain; [AGENTS.md](../../AGENTS.md) owns honest limitations. The aggregate data do not establish an individual pruning cause.
+
+## Notice it early
+
+Hold caller bytes constant and compare both mask orders and global checks. Record remainder code and every cost counter while covering all sixteen remainders. A reduced continuing loop count needs actual stock feedback before being called cheaper.
+
+## Related lessons
+
+[Eight-step grouping](px2-loop-octets.md), [quartets](px2-loop-quartets.md), [static helper bounds](px2-shared-call-loop-bounds.md), [odd-step placement](px2-paired-odd-placement.md).
