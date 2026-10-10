@@ -39,6 +39,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [A narrow asm input did not define the whole physical register](lessons/narrow-asm-input-upper-register-bits.md) — A native STOSQ comparison rejected zero-extension of a live i32 AX input.
 - [LLVM MC named full-width memory immediates differently](lessons/mc-full-width-memory-immediates.md) — An invented mi32 name missed actual ADD32mi/SUB32mi/OR32mi encodings.
 - [Empty assembly was counted as an unmapped machine instruction](lessons/empty-asm-preflight.md) — Correcting 49 excluded closures repaired the original global census.
+- [An empty compiler barrier was implemented as a runtime operation](lessons/compiler-barrier-runtime-call.md) — Preserve compile-time ordering without inventing a machine call.
 - [Whole closures hid local compiler progress](lessons/per-function-compilation.md) — Per-function units expose failures while complete callee closure remains a separate requirement.
 - [Synthetic entry memory](lessons/synthetic-entry-memory.md) — NULL and bounded map inputs test a fixture contract, not the actual Linux object closure.
 - [Separate census and execution pipelines produced incomparable counts](lessons/two-pipelines.md) — One compiler path needed to carry the same source object through measurement.
@@ -107,6 +108,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Stale purity attributes erased real call effects](lessons/optimizer-attributes-effects.md) — Dead returns and old memory(none) promises did not justify removing work.
 - [Debug storage extents did not always match linked ELF](lessons/btf-storage-extent.md) — Discarded variables, duplicate DATASEC entries and pre-LTO sizes broke BTF loads.
 - [Globalizing maps did not repair section relocations](lessons/map-section-relocations.md) — Two-map controls caught a relocation still naming the wrong storage object.
+- [ENUM64 encoding for map_extra failed before verifier admission](lessons/libbpf-enum64-map-definition.md) — Verify the consumer's actual map encoding before attributing a failure to stock instruction checks.
 - [A socket-filter feature probe failed on a networking-disabled guest](lessons/feature-probe-configuration-mismatch.md) — An available syscall probe exposed the real source rejection without an admission gain.
 - [Dead-code elimination deleted the program license](lessons/license-load-metadata.md) — Compiler-owned load metadata needed retention through unit merging and GlobalDCE.
 - [Kernel IR wrappers need matching LLVM module flags](lessons/px2-wrapper-module-flags.md) — The diagnostic wrapper module declared a different wchar ABI from the canonical kernel IR.
@@ -475,6 +477,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Restoring a base archive overwrote newer compiled objects](lessons/archive-overlay-order.md) — Wrong extraction order replaced 66 deltas before the replay was corrected.
 - [Rebuilding mutable outputs overwrote their hardlinked snapshots](lessons/hardlinked-output-snapshots.md) — Shared inodes did not preserve independent control artifacts.
 - [Two assembly scanners classified the same instruction differently](lessons/assembly-census-class-parity.md) — Correct totals concealed inconsistent subtotals and stale prose.
+- [Path filtering counted foreign architecture and GPU assembly as x86](lessons/assembly-inventory-architecture-scope.md) — Architecture scope must follow actual paths and configured source selection.
 - [Interrupted or interleaved serial output changed verdict accounting](lessons/guest-output-attribution.md) — Missing records and printk fragments were not compiler rejections.
 - [Quoted guest initialization suppressed the requested setup](lessons/guest-setup-heredoc.md) — Host setup commands remained unexpanded in the guest script.
 - [A runtime query used the admission descriptor](lessons/diagnostic-file-descriptor-role.md) — A valid fd did not support the control device’s counter operation.
