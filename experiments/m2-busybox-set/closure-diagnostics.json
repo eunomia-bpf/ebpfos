@@ -66,7 +66,7 @@
         },
         "verifier_statistics": "processed 4240 insns (limit 1000000) max_states_per_insn 25 total_states 352 peak_states 143 mark_read 0",
         "headline_new_source_functions": 0,
-        "fresh_m2_canonical_admission_evidence": "results/m2-tree-first-inline-canonical-20261007.tar.gz",
+        "fresh_m2_canonical_admission_evidence": "docs/history/data/m2-tree-first-inline-canonical-20261007.tar.gz.md",
         "independent_reported_state_review": {
           "paired_cases": 256,
           "differences": 0,
@@ -150,7 +150,7 @@
         },
         "verifier_statistics": "processed 2935 insns (limit 1000000) max_states_per_insn 9 total_states 226 peak_states 125 mark_read 0",
         "headline_new_source_functions": 0,
-        "fresh_m2_canonical_admission_evidence": "results/m2-tree-next-inline-canonical-20261007.tar.gz",
+        "fresh_m2_canonical_admission_evidence": "docs/history/data/m2-tree-next-inline-canonical-20261007.tar.gz.md",
         "independent_reported_state_review": {
           "paired_cases": 256,
           "differences": 0,
