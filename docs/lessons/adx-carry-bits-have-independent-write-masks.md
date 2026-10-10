@@ -4,6 +4,12 @@ ADOX reads and writes OF as unsigned carry, rather than signed overflow.
 ADCX independently reads and writes CF. Both preserve the other arithmetic
 flags, so a compiler cannot recompute all flags from each addition's value.
 
+## What happened
+
+On 2026-10-10,
+[262e5820](https://github.com/eunomia-bpf/ebpfos/commit/262e5820fb6af711b5ebcf6d387f82f0f1b09298)
+published the independent-carry native control.
+
 The [prototype analysis](../../experiments/proto/adx-independent-carry-flags/README.md)
 and [adjacent CSV](../../experiments/proto/adx-independent-carry-flags/measurements.csv)
 record one real four-vCPU KVM guest on 2026-10-10: QEMU 8.2.2,
@@ -26,6 +32,8 @@ SF/ZF/AF/PF stay seeded throughout. Final ZF remains 1 with both results
 nonzero in 64 cases. All 128 width-32 cases clear both upper destination
 halves while preserving the sources' full register values.
 
+## Root cause
+
 The documented [ADCX](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2a-manual.pdf#page=131)
 and [ADOX](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2a-manual.pdf#page=150)
 contracts specify these independent updates. Faithful lifting needs separate
@@ -33,6 +41,18 @@ CF/OF state and an instruction-specific flag write mask; treating every OF
 as a signed-overflow predicate can corrupt the next ADOX input. Inferring
 ZF from the last result loses explicitly preserved state. These observations
 support [Design Compilation/P4](../design.md) without changing verifier rules.
+
+## Options and trade-offs
+
+Recomputing ordinary-add flags from each result is simple but changes defined
+CF/OF and preserved state, as the linked controls demonstrate. Carrying CF and
+OF separately with opcode-specific write masks needs more lifter cases and may
+emit extra scalar operations. Dropping a flag requires actual absence of live
+uses; unchanged arithmetic results do not establish that. These choices must
+preserve Linux's assembly contract under [design](../design.md). This native
+experiment measures neither emitted BPF cost nor stock acceptance.
+
+## Decision and rule location
 
 Raw `results/px3-adx-independent-carry-flags-20261010-01/` retains compressed
 inputs/logs, module, disassembly, original archive and audit. Its 258 raw
@@ -44,6 +64,19 @@ native/BPF performance measurements. There are no build warnings, guest
 BUG/WARNING, timeouts or extraction errors; the original gzip checksum passes.
 
 Memory/aliased operands, repeated multiword chains, flag-consuming branches,
-other processors and compiler replacements remain unmeasured. The related
-[ordinary carry-folding lesson](carry-folding-loses-arithmetic-flags.md)
-records a different way that result equality can hide changed arithmetic state.
+other processors and compiler replacements remain unmeasured. Faithful
+machine semantics remain required by [design compilation](../design.md); no
+product compiler fix or general proof is claimed.
+
+## Notice it early
+
+Seed all CF/OF combinations and noncarry flags, capture intermediate as well
+as final flags, and compare both instruction orders. Include cases where
+unsigned carry differs from signed overflow and preserved ZF disagrees with
+the new result, as the linked CSV does.
+
+## Related lessons
+
+[Carry folding](carry-folding-loses-arithmetic-flags.md) and
+[INC/DEC carry consumers](inc-dec-preserved-carry-reaches-next-instruction.md)
+record other equal-result substitutions with changed live flags.
