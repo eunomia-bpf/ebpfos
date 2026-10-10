@@ -66,6 +66,9 @@ The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-
 - [Synthetic entry memory](lessons/synthetic-entry-memory.md) — NULL and bounded map inputs test a fixture contract, not the actual Linux object closure.
 - [Separate census and execution pipelines produced incomparable counts](lessons/two-pipelines.md) — One compiler path needed to carry the same source object through measurement.
 - [Per-message fixes did not generalize Linux idioms](lessons/idiom-census-before-patches.md) — Generic designs must distinguish candidate patterns from actual failure causes.
+- [A volatile-load fixture expected a stronger memory summary than LLVM supplied](lessons/volatile-load-effect-summary.md) — Conservative mayWriteToMemory labels can exceed source load direction; they grant no write authority.
+- [Inlining erased API names from callee-effect classification](lessons/inlined-api-effect-census.md) — Retained inlined scopes expose source effects but supply neither paired-state proofs nor native-call authority.
+- [A short API list omitted Linux reference protocols](lessons/reference-api-family-census.md) — API presence describes a protocol candidate, not successful acquisition or verifier ownership.
 - [Assembly outputs and scalar globals disappeared from the write census](lessons/assembly-write-destination-census.md) — Parse operand roles and actual destinations; a memory clobber alone does not name a written field.
 - [Stored pointer encodings had no ptrtoint ancestor](lessons/stored-integer-tag-census.md) — Integer-loaded tags need actual address-flow analysis; missing ptrtoint does not establish absence.
 - [A containing record was mistaken for an accessed Linux idiom](lessons/layout-presence-versus-access-path.md) — A nested type must be on the actual access path before it supplies an idiom label.
