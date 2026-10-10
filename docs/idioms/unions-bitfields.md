@@ -44,6 +44,18 @@ musttail calls and incomplete descriptions keep their original ABI. This
 storage supplies no authority over a kernel object. See the
 [integer-result rule/CSV](../../experiments/v-verifier/INTEGER-RESULT-ABI-20261010.md).
 
+Native LLVM may already return such an integer record through a leading
+`sret` pointer. When the exact source/result storage extent agrees, the pointer
+is noncapturing and write-only, and direct calls retain the same result ABI,
+make that compiler-owned result argument explicit for BPF. Keep its position,
+all original stores and call operands; remove `sret` on both definitions and
+calls. Physical BTF describes the sized byte array with `arg:nonnull`, while
+linking retains the logical C result and physical storage layout. Source
+parameter debug indices shift past the explicit output argument. Pointer/float
+records and unresolved call graphs remain excluded. This is the same private
+result-storage rule, not a kernel-object write contract.
+[SRet rule/CSV](../../experiments/v-verifier/INTEGER-SRET-ABI-20261010.md).
+
 Native integer register fragments can span numeric union alternatives or
 several adjacent fields. Recover their source offsets from actual entry
 copies, or complete, consistent shift/truncate slices in SSA or debug

@@ -6,6 +6,15 @@ A large case count can still cover only one slice of a multi-argument function. 
 
 On 2026-10-10 [8a3bd107](https://github.com/eunomia-bpf/ebpfos/commit/8a3bd107) found sequential scalar seeds leaving the second argument zero when the first range exceeded the sample count. A wider small-value sample reached every HUF decoder row but still returned only zero. An optional seed stride scattered both axes: 4,096 separate native/eBPF KVM pairs covered all sixteen rows, 256 scale values and both returns, including 281 ones. Earlier restricted samples and a 128-case default-input comparison remain in `results/v-type-next-20261010.tar.gz`; [the driver](../../experiments/v-verifier/run-scalar-differential.py) leaves its default corpus unchanged.
 
+The [SRet follow-up/CSV](../../experiments/v-verifier/INTEGER-SRET-ABI-20261010.md)
+retains a 4,096-pair initial `build_open_how` sample with just five returned
+records and no nonzero modes: most flags selected O_PATH, discarding other
+bits. Scattering the full 32-bit flags range covered both paths, 1,247 nonzero
+modes and 2,056 records, again with zero native/eBPF differences. The result
+word records the output extent; record diversity comes from the three observed
+words, not that constant extent. Both corpora remain in
+`results/v-sret-results-20261010.tar.gz` (`differential/`, `differential-wide/`).
+
 ## Root cause
 
 The mixed-radix enumeration did not carry into later argument axes within the chosen prefix; a second attempted range still missed the branch outcome.

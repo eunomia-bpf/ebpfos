@@ -26,6 +26,7 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
     DIBuilder debug(module, true);
     bool changed = false;
     changed |= component_link::lowerMultiplyOverflow(module);
+    changed |= ebpfos::lowerIntegerSRetABI(module) != 0;
     changed |= ebpfos::explicitByvalArguments(module) != 0;
     // LLVM may leave an unused scalar formal as undef/poison after optimizing
     // a private callee. BPF calls must still supply a scalar register for its

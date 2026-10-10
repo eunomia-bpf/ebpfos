@@ -17,6 +17,7 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
 #include "../idioms/numeric_address_uses.h"
+#include "../idioms/integer_result_abi.h"
 #include <optional>
 #include <tuple>
 using namespace llvm;
@@ -212,10 +213,14 @@ int main(int argc, char **argv) {
     WriteBitcodeToFile(*source,output);return 0;
   }
   if (!original || original->isDeclaration() || original->isVarArg() ||
-      original->arg_size() > 5 || !original->getReturnType()->isIntegerTy() ||
-      original->getReturnType()->getIntegerBitWidth() > 64) return 2;
+      original->arg_size() > 5) return 2;
+  auto resultBytes = ebpfos::integerSRetBytes(*original);
+  if (resultBytes ? *resultBytes > 40 :
+      (!original->getReturnType()->isIntegerTy() ||
+       original->getReturnType()->getIntegerBitWidth() > 64)) return 2;
   DenseMap<unsigned,MemoryDescription> memory;
   for (Argument &arg : original->args()) {
+    if (resultBytes && !arg.getArgNo()) continue;
     // The request word is cast to the exact source integer width below.
     if (arg.getType()->isIntegerTy() &&
         arg.getType()->getIntegerBitWidth() <= 64) continue;
@@ -277,8 +282,17 @@ int main(int argc, char **argv) {
   IRBuilder<> b(BasicBlock::Create(c, "entry", entry));
   auto *storage = ArrayType::get(b.getInt64Ty(), 6);
   SmallVector<Value *, 5> args;
+  AllocaInst *resultStorage = nullptr;
+  if (resultBytes) {
+    auto *type = root->getArg(0)->getParamStructRetType();
+    resultStorage = b.CreateAlloca(type, nullptr, "integer.result.storage");
+    resultStorage->setAlignment(unit->getDataLayout().getABITypeAlign(type));
+    b.CreateMemSet(resultStorage, b.getInt8(0), *resultBytes, resultStorage->getAlign());
+  }
   for (Argument &arg : root->args()) {
-    auto *slot = b.CreateConstInBoundsGEP2_32(storage, entry->getArg(0), 0, arg.getArgNo());
+    if (resultBytes && !arg.getArgNo()) { args.push_back(resultStorage); continue; }
+    unsigned inputIndex = arg.getArgNo() - (resultBytes ? 1 : 0);
+    auto *slot = b.CreateConstInBoundsGEP2_32(storage, entry->getArg(0), 0, inputIndex);
     auto *word = b.CreateAlignedLoad(b.getInt64Ty(), slot, Align(8));
     auto found=memory.find(arg.getArgNo());
     if (found!=memory.end()) {
@@ -314,7 +328,26 @@ int main(int argc, char **argv) {
     else args.push_back(b.CreateZExtOrTrunc(word, arg.getType()));
   }
   auto *call = b.CreateCall(root, args); call->setCallingConv(root->getCallingConv());
-  auto *result = b.CreateZExtOrTrunc(call, b.getInt64Ty());
+  Value *result;
+  if (resultBytes) {
+    SmallVector<AttributeSet, 5> attributes;
+    for (unsigned i = 0; i < root->arg_size(); ++i)
+      attributes.push_back(root->getAttributes().getParamAttrs(i));
+    call->setAttributes(AttributeList::get(c, {}, {}, attributes));
+    // Observe every returned byte. Padding is initialized in the caller on
+    // both sides; the original native sret ABI and source body stay intact.
+    for (unsigned offset = 0; offset < *resultBytes; offset += 8) {
+      Value *word = b.getInt64(0);
+      for (unsigned byte = 0; byte < 8 && offset + byte < *resultBytes; ++byte) {
+        auto *address = b.CreateConstGEP1_64(b.getInt8Ty(), resultStorage, offset + byte);
+        auto *value = b.CreateAlignedLoad(b.getInt8Ty(), address, Align(1));
+        word = b.CreateOr(word, b.CreateShl(b.CreateZExt(value, b.getInt64Ty()), byte * 8));
+      }
+      b.CreateAlignedStore(word,
+          b.CreateConstInBoundsGEP2_32(storage, entry->getArg(0), 0, offset / 8), Align(8));
+    }
+    result = b.getInt64(*resultBytes);
+  } else result = b.CreateZExtOrTrunc(call, b.getInt64Ty());
   b.CreateAlignedStore(result, b.CreateConstInBoundsGEP2_32(storage, entry->getArg(0), 0, 5), Align(8));
   b.CreateRet(b.getInt32(0));
   DIBuilder debug(*unit, true);

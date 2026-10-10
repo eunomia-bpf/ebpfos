@@ -125,6 +125,113 @@ inline std::optional<uint64_t> integerResultBytes(llvm::Function &function) {
   return complete ?
       std::optional<uint64_t>(size.getFixedValue()) : std::nullopt;
 }
+// Native C returns larger integer records through an LLVM sret argument.
+// It is already caller-owned result storage, not a kernel object argument.
+inline std::optional<uint64_t> integerSRetBytes(llvm::Function &function) {
+  using namespace llvm;
+  auto *scope = function.getSubprogram();
+  if (!function.getReturnType()->isVoidTy() || function.arg_empty() ||
+      !function.getArg(0)->hasStructRetAttr() || !scope || !scope->getType()) return std::nullopt;
+  auto signature = scope->getType()->getTypeArray();
+  // The source signature has a C result and omits the leading hidden pointer.
+  if (signature.size() != function.arg_size()) return std::nullopt;
+  auto *argument = function.getArg(0);
+  Type *storage = argument->getParamStructRetType();
+  if (!argument->getType()->isPointerTy() || argument->getType()->getPointerAddressSpace() ||
+      !argument->hasNoCaptureAttr() || !argument->hasAttribute(Attribute::WriteOnly) ||
+      argument->hasByValAttr() || argument->hasInAllocaAttr() || argument->hasPreallocatedAttr() ||
+      !storage || !storage->isAggregateType() || !storage->isSized() || !integerResultStorage(storage))
+    return std::nullopt;
+  auto size = function.getParent()->getDataLayout().getTypeAllocSize(storage);
+  if (size.isScalable() || !size.getFixedValue() || size.getFixedValue() > 256) return std::nullopt;
+  auto *source = dyn_cast_or_null<DIType>(signature[0]);
+  SmallPtrSet<DIType *, 16> active;
+  if (!integerResultSource(source, active)) return std::nullopt;
+  while (auto *alias = dyn_cast<DIDerivedType>(source)) source = alias->getBaseType();
+  return source->getSizeInBits() == size.getFixedValue() * 8 ?
+      std::optional<uint64_t>(size.getFixedValue()) : std::nullopt;
+}
+inline unsigned lowerIntegerSRetABI(llvm::Module &module) {
+  using namespace llvm;
+  const auto &layout = module.getDataLayout();
+  if (!Triple(module.getTargetTriple()).isBPF() || layout.getPointerSizeInBits(0) != 64 ||
+      layout.isNonIntegralAddressSpace(0)) return 0;
+  unsigned changed = 0;
+  for (Function &function : module) {
+    auto size = integerSRetBytes(function);
+    if (!size || function.isVarArg() || function.isInterposable() ||
+        function.hasFnAttribute(Attribute::Naked)) continue;
+    bool closed = !llvm::any_of(instructions(function), [](Instruction &instruction) {
+      auto *call = dyn_cast<CallBase>(&instruction);
+      return call && call->isMustTailCall();
+    });
+    SmallVector<CallInst *, 8> calls;
+    Type *storage = function.getArg(0)->getParamStructRetType();
+    for (Use &use : function.uses()) {
+      auto *call = dyn_cast<CallInst>(use.getUser());
+      if (!call || !call->isCallee(&use) || call->getCalledFunction() != &function ||
+          call->getFunctionType() != function.getFunctionType() || call->isMustTailCall() ||
+          call->hasOperandBundles() || call->getParamStructRetType(0) != storage) {
+        closed = false; break;
+      }
+      calls.push_back(call);
+    }
+    if (!closed) continue;
+    auto *scope = function.getSubprogram();
+    auto signature = scope->getType()->getTypeArray();
+    if (!function.getMetadata("ebpfos.source.value-abi"))
+      function.setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {scope->getType()}));
+    std::string physical;
+    raw_string_ostream description(physical); description << "sret:";
+    integerResultLayout(storage, description);
+    function.addFnAttr("ebpfos.integer.result", description.str());
+    DIBuilder debug(module, true);
+    auto *byte = debug.createBasicType("unsigned char", 8, dwarf::DW_ATE_unsigned_char);
+    auto *array = debug.createArrayType(*size * 8, 8, byte,
+        debug.getOrCreateArray({debug.getOrCreateSubrange(0, *size)}));
+    auto *pointer = debug.createPointerType(array, 64);
+    SmallVector<Metadata *, 8> types{nullptr, pointer};
+    for (unsigned index = 1; index < signature.size(); ++index) types.push_back(signature[index]);
+    auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray(types));
+    if (function.isDeclaration()) {
+      function.setSubprogram(DISubprogram::get(module.getContext(), scope->getScope(), scope->getName(),
+          scope->getLinkageName(), scope->getFile(), scope->getLine(), type, scope->getScopeLine(),
+          scope->getContainingType(), scope->getVirtualIndex(), scope->getThisAdjustment(), scope->getFlags(),
+          scope->getSPFlags(), scope->getUnit(), scope->getTemplateParams(), scope->getDeclaration(), nullptr,
+          scope->getThrownTypes(), scope->getAnnotations(), scope->getTargetFuncName()));
+    } else {
+      auto *revised = MDNode::replaceWithDistinct(scope->clone());
+      rebaseDebugSubprogram(function, revised); scope = revised;
+      DenseMap<DILocalVariable *, DILocalVariable *> locals;
+      auto local = [&](DILocalVariable *variable) {
+        if (variable->getScope() != scope || !variable->getArg()) return variable;
+        auto [found, inserted] = locals.try_emplace(variable, nullptr);
+        if (inserted) found->second = DILocalVariable::get(module.getContext(), scope,
+            variable->getName(), variable->getFile(), variable->getLine(), variable->getType(),
+            variable->getArg() + 1, variable->getFlags(), variable->getAlignInBits(), variable->getAnnotations());
+        return found->second;
+      };
+      SmallVector<Metadata *, 8> retained;
+      for (DINode *node : scope->getRetainedNodes())
+        retained.push_back(isa<DILocalVariable>(node) ? local(cast<DILocalVariable>(node)) : node);
+      for (Instruction &instruction : instructions(function)) {
+        if (auto *value = dyn_cast<DbgVariableIntrinsic>(&instruction)) value->setVariable(local(value->getVariable()));
+        for (DPValue &value : instruction.getDbgValueRange()) value.setVariable(local(value.getVariable()));
+      }
+      auto annotations = debug.getOrCreateArray({MDTuple::get(module.getContext(), {
+          MDString::get(module.getContext(), "btf_decl_tag"), MDString::get(module.getContext(), "arg:nonnull")})});
+      retained.push_back(debug.createParameterVariable(scope, "integer_result", 1,
+          scope->getFile(), scope->getLine(), pointer, false, DINode::FlagArtificial, annotations));
+      scope->replaceType(type); scope->replaceRetainedNodes(debug.getOrCreateArray(retained));
+    }
+    debug.finalize();
+    function.removeParamAttr(0, Attribute::StructRet);
+    for (CallInst *call : calls) call->removeParamAttr(0, Attribute::StructRet);
+    errs() << "integer_sret_abi " << function.getName() << " bytes=" << *size << '\n';
+    ++changed;
+  }
+  return changed;
+}
 inline unsigned lowerIntegerResultABI(llvm::Module &module) {
   using namespace llvm;
   if (!Triple(module.getTargetTriple()).isBPF()) return 0;

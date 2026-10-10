@@ -31,6 +31,18 @@ On October 1 [the E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3
 
 The October 4 LK initial `pinned-compact` diagnostic accepted an int-versus-u64 return-width mismatch through stock freplace. The loader then compared the actual object and target BTF and refused the mismatch with EPROTOTYPE; host contract controls also refused unknown or unequal shared type versions. The report establishes acceptance of the mismatch and the added compatibility check, without claiming a measured wrong source result for that initial case. These returning-call contracts are separate from verifier memory safety and the later typed-export selection defect. Raw `results/lk-component-linker-20261004/`. [Whole LK initial and multi-entry record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md).
 
+The 2026-10-10 [integer SRet report and CSV](../../experiments/v-verifier/INTEGER-SRET-ABI-20261010.md)
+record a native void LLVM function still failing `aggregate returns are not
+supported`: the actual result convention was its leading `sret` argument.
+`build_open_how` and `rtc_ktime_to_tm` use 24- and 36-byte integer result
+objects. Making that existing compiler-owned output argument explicit,
+preserving its source result description on extracted declarations and
+shifting debug parameter indices, emits both. Canonical stock independently
+admits `build_open_how`; 4,096 separate native/eBPF KVM pairs match all 24
+returned bytes. Pointer/float records and escaping calls stay excluded;
+logical and physical separate-unit mismatches reject. WK's containing-run
+admission delta remains pending. Raw: `results/v-sret-results-20261010.tar.gz`.
+
 ## Root cause
 
 The distinct [unused-pointer prototype lesson](unused-pointer-prototype-checks.md) records [6f97305a](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a)'s 2026-10-10 smaller-arity case. It preserves argument-producing effects and logical BTF types without requiring an unobserved physical pointer's size; it supplies no whole-image gain.

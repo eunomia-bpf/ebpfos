@@ -1,0 +1,41 @@
+scope,measurement,value,evidence_relative_to_results/v-sret-results-20261010
+wk,containing-run admission delta,pending,WK next full run
+scoped,build_open_how before codegen rc,1,12835-before-final-codegen.log
+scoped,build_open_how after codegen rc,0,12835-after-final-codegen.log
+scoped,rtc_ktime_to_tm before codegen rc,1,19649-before-final-codegen.log
+scoped,rtc_ktime_to_tm after codegen rc,0,19649-after-final-codegen.log
+stock,build_open_how rc,0,stock/12835-after-final.json
+stock,build_open_how load_instructions,27,stock/12835-after-final.json
+stock,build_open_how global_functions,2,stock/12835-after-final.json
+stock,build_open_how named prototype success,1,stock/12835-after-final.verifier
+differential,pairs,4096,differential/returned-records.json
+differential,differences,0,differential/returned-records.json
+differential,observed_bytes,24,differential/returned-records.json
+differential,distinct_records,5,differential/returned-records.json
+differential-wide,pairs,4096,differential-wide/returned-records.json
+differential-wide,differences,0,differential-wide/returned-records.json
+differential-wide,observed_bytes,24,differential-wide/returned-records.json
+differential-wide,distinct_records,2056,differential-wide/returned-records.json
+differential-wide,nonzero_modes,1247,differential-wide/returned-records.json
+differential-wide,path_records,2048,differential-wide/returned-records.json
+identity,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,differential-wide/comparison.json
+identity,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-wide/comparison.json
+identity,input_seed_stride,11400714819323198485,differential-wide/comparison.json
+host,integer_sret_sizes,"[24, 36]",host-sret-complete/summary.json
+host,native_abi_unchanged,true,host-sret-complete/summary.json
+host,idempotent,true,host-sret-complete/summary.json
+host,exclusions,"[""wrong-extent"", ""capture"", ""read-result"", ""no-debug"", ""pointer"", ""floating"", ""escaped""]",host-sret-complete/summary.json
+host,matching_link,1,host-sret-complete/summary.json
+host,incompatible_links_rejected,2,host-sret-complete/summary.json
+host,parameter_indices_shifted,true,host-sret-complete/summary.json
+host,stock_admission_claim,false,host-sret-complete/summary.json
+host-register,host_pairs,1031,host-register-results/summary.json
+host-register,differences,0,host-register-results/summary.json
+host-register,matching_link,2,host-register-results/summary.json
+host-register,incompatible_links_rejected,3,host-register-results/summary.json
+archive,archive_sha256,0dd03a9338fdbc82008c8e8bd43f5cde9c7294fd56b82e304dc535d9476ef40d,results/v-sret-results-20261010.tar.gz
+archive,archive_bytes,35716609,results/v-sret-results-20261010.tar.gz
+archive,manifest_files_verified,555,results/v-sret-results-20261010.tar.gz
+identity,abi-current.so_sha256,cc533aa4f3035f9d15998e2afb834c2d92aacb8ffa4f7ea1b5d961934691c322,build-recipes.json
+identity,scalar-driver_sha256,b340397a65dd79bf96a677f2ffdce91249773ca7072c726af42053b7565d2524,build-recipes.json
+identity,units-current_sha256,bf755f7934ef3bf1c2cf9d2bd0678c8e2263985664ded5746bdc2beb336e48ca,build-recipes.json
