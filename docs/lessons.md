@@ -50,6 +50,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [Lowered atomic calls left stale provider obligations](lessons/stale-provider-obligations-after-llvm-lowering.md) — Only LLVM’s no-remaining-use result removed the old dependency; a mixed unsupported call kept it required.
 - [Function-unit IDs belong to their input module](lessons/function-unit-ids-follow-the-input-module.md) — A prepared-image ID selected a different original SHA body; the input's named inventory corrected the scoped check.
 - [A GEP index was treated as a byte displacement](lessons/gep-index-is-not-byte-displacement.md) — Pointer relation discovery copied an element index into byte-offset metadata without checking its scale.
 - [A per-CPU callsite slot did not provide storage for each active call](lessons/percpu-callsite-storage-versus-call-activations.md) — Variadic frames moved off the stack, but portal and callsite identity did not establish recursion or interruption safety.
