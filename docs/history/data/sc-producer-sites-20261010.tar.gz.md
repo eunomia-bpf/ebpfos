@@ -1,39 +1,12 @@
 # sc-producer-sites-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/sc-producer-sites-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/sc-producer-sites-20261010.tar.gz`. Storage, date and raw status are in the [index](INDEX.md).
 
-The existing committed document records experiment context and inputs:
+This completed SC archive extends the previously recorded directory with a host reachability ranking joined to WK `110731` and CORE-110731. C++ LLVM reporting records initializer/store source coordinates and immediate value definitions. The [controls](sc-producer-sites-20261010.tar.gz.controls.csv) show unchanged decisions and reporting-on/off IR bytes; before/after comparison allows ordering changes only in generated dispatcher arrays and named dispatcher metadata. Earlier failed comparison and build diagnostics remain in the generic extract.
 
-From [experiments/sc-static-calls/PRIORITY.md](../../../experiments/sc-static-calls/PRIORITY.md):
+The [priority table](sc-producer-sites-20261010.tar.gz.priority.csv) ranks unresolved field/static-call groups by union of affected image and core roots, owner sites and unknown-flow reasons. It is a conservative dependency ranking, not predicted admission. The [barrier transitions](sc-producer-sites-20261010.tar.gz.barriers.csv) move from unresolved binding to uncompiled dependencies while admission and closure-complete stay false.
 
-> Raw: `results/sc-producer-sites-20261010.tar.gz` (`priority.json`,
-> `rank_saved.py`, `wk-barrier-exits.json`), reading WK `110731` in place and
-> CORE-110731.csv. Earlier
-> 035509 ranking retains its historical graph scope.
-
-Recorded command/input/tool observations:
-
-- `sc-producer-sites-20261010/compiler.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
-
-Observed results (source statements, including failed attempts):
-
-- `sc-producer-sites-20261010/build-compare-failure.log`: results/sc-producer-sites-20261010/compare_ir.cpp:34:14: error: no viable overloaded '='
-- `sc-producer-sites-20261010/context-comparison-failure.log`: AssertionError: ([PosixPath('/workspaces/repository/.build/sc-producer-sites-20261010/compare_ir'), PosixPath('/workspaces/repository/.build/sc-producer-sites-20261010/copy_open_fixture-before.bc'), PosixPath('/workspaces/repository/.build/sc-producer-sites-20261010/copy_open_fixture-after.bc')], 1, '')
-- `sc-producer-sites-20261010/build-after.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
-- `sc-producer-sites-20261010/build-before.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
-- `sc-producer-sites-20261010/wk-barrier-exits.json`: [6].admitted=false
-- `sc-producer-sites-20261010/wk-barrier-exits.json`: [7].admitted=false
-- `sc-producer-sites-20261010/wk-barrier-exits.json`: [8].admitted=false
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 59 regular files and read 30 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+This remains host reporting and analysis of an existing WK run, with no new KVM execution or admission. Parameter/copy/mutable-memory flows still require proof. The generic controls-header limitation is resolved by the explicit saved JSON schema and named CSV; published observations from the original directory remain intact.
 
 Key-data format revision: 2.
 

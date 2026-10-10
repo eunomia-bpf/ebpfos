@@ -1,0 +1,4 @@
+control,fields,producer_sites,value_definitions,kinds,same_report_decisions,same_ir_except_dispatcher_order,report_on_off_same_ir,kvm
+copy_open_fixture,2,5,2,initializer;store,True,True,True,not_run
+object_copy_fixture,2,4,1,initializer;store,True,True,True,not_run
+fixture,9,19,4,initializer;store,True,True,True,not_run

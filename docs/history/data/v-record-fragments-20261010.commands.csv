@@ -1,0 +1,3 @@
+stage,argv,rc
+build-abi,"[""clang++-18"", ""-O2"", ""-shared"", ""-fPIC"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""tools/componentizer/abi_debug_pass.cpp"", ""-o"", "".build/v-record-fragments-20261010/abi-current.so""]",0
+extract,"[""/workspaces/repository/.build/v-record-fragments-20261010/frozen/units"", ""--input"", ""/workspaces/repository/.build/wk-whole-kernel/20261010T132432Z/prepared/linked.bc"", ""--out"", ""/workspaces/repository/.build/v-record-fragments-20261010/selected"", ""--select=9101,9110""]",0

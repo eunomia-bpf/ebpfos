@@ -1,0 +1,10 @@
+function,previous,current,admitted,closure_complete
+__unregister_ftrace_function,dependency binding unresolved,dependency not compiled,False,False
+ftrace_find_tramp_ops_any,dependency binding unresolved,dependency not compiled,False,False
+ftrace_find_tramp_ops_next,dependency binding unresolved,dependency not compiled,False,False
+ftrace_find_unique_ops,dependency binding unresolved,dependency not compiled,False,False
+ftrace_init_global_array_ops,dependency binding unresolved,dependency not compiled,False,False
+ftrace_kill,dependency binding unresolved,dependency not compiled,False,False
+ftrace_ops_set_global_filter,dependency binding unresolved,dependency not compiled,False,False
+ftrace_reset_array_ops,dependency binding unresolved,dependency not compiled,False,False
+update_ftrace_function,dependency binding unresolved,dependency not compiled,False,False

@@ -1,0 +1,16 @@
+kind,binding,core_roots,image_roots,sites,owners,unknown
+field,struct bpf_prog.bpf_func,1414,13921,58,28,cyclic_or_deep_value_flow;memory_flow;mutable_memory;unattributed_memory_writes;unresolved_value
+static,__SCK__apic_call_read,1185,13720,79,1,nullable_initialization;unassociated_update_sites;unattributed_memory_writes
+field,struct clocksource.read,1184,13729,28,24,unattributed_memory_writes
+field,struct fwnode_operations.get_parent,1183,13700,13,13,btf_prototype_mismatch;call_prototype_mismatch;unattributed_memory_writes
+field,struct fwnode_operations.put,1183,13697,14,11,btf_prototype_mismatch;call_prototype_mismatch;unattributed_memory_writes
+field,struct pmu.pmu_enable,1183,13688,16,15,unattributed_memory_writes
+field,struct pmu.pmu_disable,1183,13687,14,13,unattributed_memory_writes
+field,struct pmu.del,1182,13683,1,1,unattributed_memory_writes
+field,struct regex.match,1182,13682,6,1,unattributed_memory_writes
+field,struct fwnode_operations.get,1181,13685,7,7,btf_prototype_mismatch;call_prototype_mismatch;unattributed_memory_writes
+field,struct event_command.count_func,1181,13681,3,2,unattributed_memory_writes
+field,struct event_command.trigger,1181,13681,3,2,unattributed_memory_writes
+field,struct pmu.event_idx,1180,13681,1,1,unattributed_memory_writes
+field,struct sched_class.put_prev_task,1180,13680,3,3,unattributed_memory_writes
+value,fwnode_full_name_string,1180,13680,3,1,memory_flow;missing_btf_prototype;no_function_targets
