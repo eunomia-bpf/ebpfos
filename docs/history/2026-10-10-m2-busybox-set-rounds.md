@@ -11935,3 +11935,16 @@ The publication JSON remains until 16:20:59 UTC; the already-published cursor
 record reaches its cutoff at 16:25:14 UTC. No uncovered aged run or eligible
 unheld raw remains at this check. CORE/STATUS stay on completed WK `132432`;
 `155611` has a compilation checkpoint, with KVM/admission results pending.
+
+## Bitfield publication raw retired — 2026-10-10 16:21 UTC
+
+The [publication record/CSV](data/sc-bitfield-code-transport-20261009-commit.json.md)
+was pushed before its cutoff; its raw is retired in `5f1cd414c`. All three
+bitfield raw inputs are absent; every analysis and companion CSV stays indexed.
+The candidate remains deferred, with zero credited admissions and no KVM differential.
+The [typed exception-load report/CSV](data/p-fault-loads-20261009.tar.gz.md) is
+shortened and pushed in `c693844f3`; its prior technical narrative remains in
+CSV. Its saved readable-source pair does not exercise fault recovery. Raw
+waits for 16:44:21 UTC. The cursor record is already pushed and reaches
+16:25:14 UTC; there is no uncovered aged run or eligible unheld raw at check.
+M2 launched no execution. CORE/STATUS remain joined to completed WK `132432`.
