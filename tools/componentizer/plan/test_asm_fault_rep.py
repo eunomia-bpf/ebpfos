@@ -10,6 +10,41 @@ PLUGIN=Path(os.environ['ASM_INLINE_PLUGIN']).resolve()
 
 
 class FaultRep(unittest.TestCase):
+    def test_word_progress_and_nonoverflowing_byte_footprint(self):
+        for type in (3,14):
+            for calculation, count, accepted in (
+                    ('shrq $$3,%rcx;', '%count', True),
+                    ('shrq $$4,%rcx;', '%count', True),
+                    ('', '2305843009213693951', True),
+                    ('', '%count', False),
+                    ('', '2305843009213693952', False),
+                    ('', '18446744073709551615', False)):
+                with self.subTest(type=type,count=count,calculation=calculation), tempfile.TemporaryDirectory() as directory:
+                    work=Path(directory)
+                    source=fr'''target triple = "x86_64-pc-linux-gnu"
+define {{i64,ptr,ptr,i8}} @copy(ptr %dest,ptr %src,i64 %count) {{
+%result=call {{i64,ptr,ptr,i8}} asm sideeffect "{calculation}stc;1:rep movsq;2:\0A.pushsection __ex_table, \22a\22\0A.balign 4\0A.long 1b-.\0A.long 2b-.\0A.long {type}\0A.popsection", "={{cx}},={{di}},={{si}},={{@ccc}},0,1,2,~{{memory}},~{{flags}}"(i64 {count},ptr %dest,ptr %src)
+ret {{i64,ptr,ptr,i8}} %result
+}}
+!ebpfos.koperation.bindings=!{{!0}}
+!0=!{{!"fault_rep_movsq",i32 102}}
+'''
+                    (work/'input.ll').write_text(source)
+                    result=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
+                        '-passes=p-x86-lower,verify','-S',work/'input.ll','-o',work/'output.ll'],
+                        capture_output=True,text=True)
+                    self.assertEqual(result.returncode,0,result.stderr)
+                    output=(work/'output.ll').read_text()
+                    if accepted:
+                        self.assertNotIn('__ex_table',output)
+                        self.assertIn('!ebpfos.koperation.func !',output)
+                        self.assertIn('mul i64',output)
+                        self.assertIn('getelementptr i8',output)
+                    else:
+                        self.assertIn('__ex_table',output)
+                        self.assertIn('nonoverflowing byte footprint',output)
+                        self.assertNotIn('!ebpfos.koperation.func !',output)
+
     def test_valued_goto_retains_progress_on_recovery_edge(self):
         source=r'''target triple = "x86_64-pc-linux-gnu"
 define {i64,ptr,ptr} @copy(ptr %dest,ptr %src,i64 %count) {

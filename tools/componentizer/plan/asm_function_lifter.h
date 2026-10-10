@@ -316,7 +316,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
       if (instruction!=instructions.end() && nonfaultingExceptionSite(*instruction,decoder)) continue;
       StringRef opcode=instruction==instructions.end()?StringRef():
           decoder.opcodes->getName(instruction->inst.getOpcode());
-      bool repeatedMove=opcode=="MOVSB" && instruction->inst.getFlags()==decoder.repeatPrefix &&
+      bool repeatedMove=(opcode=="MOVSB" || opcode=="MOVSQ") && instruction->inst.getFlags()==decoder.repeatPrefix &&
           (record.data==3 || record.data==14);
       bool protectedPrefetch=opcode=="PREFETCHT0" && !instruction->inst.getFlags() &&
           record.data==1 && record.replacement.section==record.original.section &&
@@ -625,6 +625,8 @@ public:
             std::string &failure,InstructionRefusal *refusal=nullptr) {
     if (refusal) *refusal={};
     SmallVector<WeakVH> memoryWords;
+    struct RepeatedFootprint {WeakTrackingVH count;unsigned bytes;};
+    SmallVector<RepeatedFootprint> repeatedFootprints;
     auto loadWord=[&](unsigned bits,Value *pointer)->Value * {
       auto *load=builder.CreateAlignedLoad(builder.getIntNTy(bits),pointer,Align(1),volatileMemoryAccesses);
       // A decoded memory read supplies one stable machine word. LLVM undef
@@ -958,19 +960,29 @@ public:
           unsigned bytes=opcode.ends_with("B")?1:opcode.ends_with("W")?2:opcode.ends_with("L")?4:8;
           bool repeat=prefixes==decoder.repeatPrefix;
           if (item.recovery) {
-            unsigned descriptor=koperation_data::descriptorId(*function.getParent(),"fault_rep_movsb");
-            if (!descriptor) return fail("REP MOVSB exception recovery requires its image descriptor");
-            if (opcode!="MOVSB" || !repeat || (item.exceptionData!=3 && item.exceptionData!=14))
+            if ((opcode!="MOVSB" && opcode!="MOVSQ") || !repeat || (item.exceptionData!=3 && item.exceptionData!=14))
               return fail("unsupported string exception register state");
+            unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
+                opcode=="MOVSB"?"fault_rep_movsb":"fault_rep_movsq");
+            if (!descriptor) return fail(Twine("REP ")+opcode+" exception recovery requires its image descriptor");
             returnDirections.emplace_back(flag(5));
             Value *dest=read(registerNumber("RDI")),*source=read(registerNumber("RSI")),
                 *count=read(registerNumber("RCX"));
             if (!dest || !source || !count) return fail(error);
+            // The descriptor checks bytes but returns the source's element
+            // count. Prove the multiplication after register-state SSA, so
+            // a wrapped footprint can never authorize a larger native copy.
+            Value *footprint=count;
+            if (bytes!=1) {
+              repeatedFootprints.push_back({count,bytes});
+              footprint=builder.CreateMul(count,builder.getInt64(bytes));
+            }
             Value *remaining=koperation_data::emitKoperation(builder,descriptor,
                 (uint64_t(descriptor)<<8)|item.exceptionData,
-                {builder.CreateIntToPtr(dest,builder.getPtrTy()),count,
+                {builder.CreateIntToPtr(dest,builder.getPtrTy()),footprint,
                  builder.CreateIntToPtr(source,builder.getPtrTy())},64,true);
             Value *copied=builder.CreateSub(count,remaining);
+            if (bytes!=1) copied=builder.CreateMul(copied,builder.getInt64(bytes));
             auto advance=[&](Value *address) {
               return builder.CreatePtrToInt(builder.CreateGEP(builder.getInt8Ty(),
                   builder.CreateIntToPtr(address,builder.getPtrTy()),copied),builder.getInt64Ty());
@@ -1695,6 +1707,14 @@ public:
     pruneDeadComputation();
     FunctionAnalysisManager analyses;PassBuilder passes;
     passes.registerFunctionAnalyses(analyses);
+    for (const auto &footprint:repeatedFootprints) {
+      auto *count=static_cast<Value *>(footprint.count);
+      if (!count || !count->getType()->isIntegerTy(64) ||
+          analyses.getResult<ScalarEvolutionAnalysis>(function).getUnsignedRange(
+              analyses.getResult<ScalarEvolutionAnalysis>(function).getSCEV(count)).getUnsignedMax().ugt(
+                  APInt(64,UINT64_MAX/footprint.bytes)))
+        return fail("REP element count lacks a nonoverflowing byte footprint");
+    }
     if (!vectors.validateAlignments(error,analyses.getResult<ScalarEvolutionAnalysis>(function))) return fail(error);
     if (!frames.validateIndexed(function,analyses.getResult<ScalarEvolutionAnalysis>(function),
           analyses.getResult<LazyValueAnalysis>(function),tree,error)) return fail(error);

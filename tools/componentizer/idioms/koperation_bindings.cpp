@@ -100,6 +100,7 @@ struct Bind : PassInfoMixin<Bind> {
         abis.emplace("fault_movzx"+std::to_string(destination)+"rm"+std::to_string(source),
             "u64(u64,void*,u32*)");
     abis.emplace("fault_rep_movsb","u64(void*,u64,void*)");
+    abis.emplace("fault_rep_movsq","u64(void*,u64,void*)");
     for (unsigned bits : {8U,16U,32U,64U})
       abis.emplace("fault_store"+std::to_string(bits),"u64(u64,void*,u32*)");
     for (unsigned bits : {32U,64U})

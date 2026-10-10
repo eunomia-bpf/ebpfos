@@ -14,6 +14,17 @@ Inference: common metadata syntax encouraged a common fixup interpretation, alth
 
 The 2026-10-10 scoped `sized_strscpy` check separates descriptor availability from recovery implementation. Canonical BTF binds 25 descriptors and lacks `fault_mov64`; the existing L1 `fa4111f7e` binds 59, supplies it, and the same extracted body compiles. Stock KVM on that matching L1 then rejects the named body at instruction 21: `R2 pointer arithmetic on mem_or_null prohibited, null-check it first`. The remaining failure is pointer typing, not a missing MOV rule. Evidence: `results/p-regression-routing-20261010.tar.gz` (`summary.json`, `matching-l1.json`, `sized-verdict.json`, raw KVM records). This is a load-only result, with zero new admissions; the alternate image is not the canonical WK headline.
 
+The protected REP MOVSQ addition distinguishes checked byte footprints from
+RCX's remaining word count: multiply by eight only after proving a nonoverflowing
+count, then advance RSI/RDI by completed words times eight. An arbitrary caller
+SSA range does not survive as a bound on the outlined helper's formal; the decoded
+shift in `rep_movs_alternative` supplies its own bound. Same-input all-120 lifting
+adds that body with no losses, but WK's scoped codegen rejects its aggregate return.
+Evidence: [REP CSV](../../experiments/p-asm-files/rep-words-20261010.csv) and
+`results/p-rep-word-20261010.tar.gz` (initial/final host controls, all-120 reports,
+scoped failure and separate native/BPF KVM logs). The family matches 1,024 pairs
+and rejects null and both byte-range overruns; actual faults/MCE remain untested.
+
 ## Options and trade-offs
 
 A generic zero-on-fault rule is cheap and may be verifier-friendly, but loses source errors or readability preconditions. Keeping raw assembly preserves source intent but blocks BPF codegen. Interpreting the kernel’s actual section conventions costs compiler effort and permits precise instruction lowerings or KOperations. It fits P1/P4; fault tests must compare partial outputs and recovery status, and performance is still measured per family.
