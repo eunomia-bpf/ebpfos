@@ -12513,3 +12513,26 @@ no joined verdicts. Switching and CORE membership stay frozen; STATUS/CORE
 remain one page. No newly aged uncovered or unrecorded run remains. Next actual
 cutoff is V pointer-joins, 18:58:05 UTC. No M2 compiler/verifier/KVM or whole-image
 round ran, and no canonical IR/BTF/image was copied; boot/BusyBox is untested.
+
+## Call ABI and indirect-output raw retired — 2026-10-10 18:54 UTC
+
+| Rule / record | Functions newly admitted | Differential test / evidence |
+| --- | --- | --- |
+| Historical scalar call ABI | No per-rule Linux gain established | [Analysis/CSVs](data/p-call-abi-20261008.tar.gz.md): matching host control, failed final BPF guest, separate unnamed emitted-body admission diagnostic. |
+| Historical indirect register outputs | Original driver control admitted; Linux admission unmeasured | [Analysis/CSVs](data/p-indirect-outputs-20261008.tar.gz.md): exact saved native/BPF CASE equality in initial/final cohorts; repeated values are not added coverage. |
+
+Recovery `cf93a777b`, selected index `1b588f997`, retirement `693d7ce1b`.
+M2 removed both raw only after all companions were pushed/indexed, actual age
+passed and no open reader/current tool consumer was found. Complete small
+summaries, archived writers, commands, logs and prior technical text remain
+in linked CSVs; all table-schema/old-threshold holds are resolved.
+
+[STATUS](../../experiments/m2-busybox-set/STATUS.md) and
+[CORE](../../experiments/m2-busybox-set/CORE.md) link WK's published active
+compilation checkpoint (`e36419e24`). Original compilation is unchanged;
+stock admission/closure remain pending. Completed `162136` verdicts and
+frozen CORE membership stay unchanged. The recurring extraction lesson is
+updated, with no new lesson file. At the queue check, no uncovered eligible
+or unrecorded run remains; next actual cutoff is V pointer-joins 18:58:05 UTC.
+Other documented holds and active WK/tool inputs remain. No new M2 compiler,
+verifier, KVM or whole-image round; no canonical copies; boot/BusyBox untested.
