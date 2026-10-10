@@ -72,3 +72,5 @@ docs/history/data/sc-bitfield-code-transport-20261009-archive-audit.json.md,28,p
 docs/history/data/sc-bitfield-code-transport-20261009-archive-audit.json.md,29,prior_analysis,text,"This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here."
 docs/history/data/sc-bitfield-code-transport-20261009-archive-audit.json.md,30,prior_analysis,text,
 docs/history/data/sc-bitfield-code-transport-20261009-archive-audit.json.md,31,prior_analysis,text,CSV extracts: [sc-bitfield-code-transport-20261009-archive-audit.json.001.csv](sc-bitfield-code-transport-20261009-archive-audit.json.001.csv).
+sc-bitfield-code-transport-20261009-archive-audit.json,0,retention,freed_allocated_bytes,4096
+sc-bitfield-code-transport-20261009-archive-audit.json,0,retention,deleted_after_pushed_commit,a99b0e26f7a1b7224da4773c54fce2c05f3b6d74
