@@ -45,7 +45,7 @@ def named_header(cells):
              "bytes", "time", "elapsed", "duration", "component", "path", "source", "operation", "seq",
              "cpu", "event", "number", "module", "site", "caller", "callee", "experiment", "metric",
              "item", "target", "table", "object", "import", "link_unit", "pattern", "semantic_class",
-             "form_id", "form_sha256", "object_type", "type_version", "entry", "program", "test", "recipe_id", "service"}
+             "form_id", "form_sha256", "object_type", "type_version", "entry", "program", "test", "recipe_id", "service", "struct", "llvm_type", "unit", "get", "consumer", "global", "section", "class", "command", "stop_reason", "guest_loader_status", "unmapped_import", "owner", "origin_callee"}
     if not cells or not all(cells) or len(set(cells)) != len(cells):
         return False
     identifiers = all(re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", h) for h in cells)
@@ -128,6 +128,8 @@ def write(rows):
     rows = sorted(rows, key=lambda row: (row["date"], row["run"]))
     # Inventory is data too: keep every CSV page below 1 MB.
     page_paths = []
+    freed = sum(int(row["freed_bytes"] or 0) for row in rows)
+    retained = sum(int(row["allocated_bytes"] or 0) for row in rows if not row["raw_status"].startswith(("deleted", "missing")))
     page = io.StringIO()
     writer = csv.DictWriter(page, FIELDS, lineterminator="\n")
     writer.writeheader()
@@ -154,7 +156,9 @@ def write(rows):
         if path not in page_paths:
             path.unlink()
     lines = ["# Retained result records", "",
-             f"Inventory updated {utc(dt.datetime.now(dt.timezone.utc).timestamp())}.", "",
+             f"Inventory updated {utc(dt.datetime.now(dt.timezone.utc).timestamp())}. {len(rows)} entries.", "",
+             f"Recorded retained storage: {retained:,} allocated bytes ({retained / 2**30:.3f} GiB). "
+             f"Raw storage freed and recorded in this inventory: {freed:,} allocated bytes ({freed / 2**30:.3f} GiB).", "",
              "One row per top-level results/ entry, oldest named run first. Dates come from names; "
              "mtime is used only when a name has no date. Archive mtime can be the compression date. "
              "Sizes use allocated bytes without following links; live sizes can change. "
@@ -216,6 +220,11 @@ def inspect(names):
                         reader = csv.reader((line.decode("utf-8", errors="replace") for line in stream),
                                             delimiter="\t" if base.endswith(".tsv") else ",")
                         first = next(reader, [])
+                        preface = []
+                        if base in {"section-features.tsv", "feature-bits.tsv"}:
+                            while first and first[0].startswith("#"):
+                                preface.append("\t".join(first))
+                                first = next(reader, [])
                         has_header = named_header(first)
                         header = first if has_header else [f"column_{i+1}" for i in range(len(first))]
                         schema_known = has_header or not first
@@ -225,6 +234,32 @@ def inspect(names):
                             header = ["kind", "asm_or_intrinsic_b64", "constraints_b64", "signature_b64", "function", "side_effect", "call_kind"]
                             schema_known = True
                             schema_source = "tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py"
+                        elif (not has_header and len(first) == 8 and first[0].isdigit()
+                              and first[1] in {"module_asm", "asm", "intrinsic"}):
+                            header = ["form_index", "kind", "asm_or_intrinsic_b64", "constraints_b64", "signature_b64", "function", "side_effect", "call_kind"]
+                            schema_known = True
+                            schema_source = "tools/componentizer/whole_kernel/preflight.py: ready_forms indexed seven-cell inventory"
+                        elif (not has_header and base == "counts.tsv" and len(first) == 2
+                              and first[0] in {"pairs", "one_hop_matched_roots", "sites"}
+                              and first[1].isdigit()):
+                            header = ["metric", "count"]
+                            schema_known = True
+                            schema_source = "tools/componentizer/plan/import_layout_compare.py, import_second_hop_compare.py and module_machine_frontier.py: summary output"
+                        elif (not has_header and base == "recursion.tsv" and len(first) == 2
+                              and first[0].isdigit() and first[1].startswith("/")):
+                            header = ["provider_expansion_depth", "source_file"]
+                            schema_known = True
+                            schema_source = "df6925612:tools/componentizer/imports/trial.py recursion output (retired native-import route)"
+                        elif not has_header and first and first[0] == "PPLAN":
+                            header = ["marker", "record_kind", "module", "subject"]
+                            schema_known = True
+                            variable_width = True
+                            schema_source = "tools/componentizer/plan/inventory_pass.cpp: PPLAN output records; trailing fields depend on record_kind"
+                        elif (not has_header and base in {"section-features.tsv", "feature-bits.tsv"}
+                              and len(first) == 3 and first[0].isdigit() and first[1] in {"0", "1"}):
+                            header = ["feature_bit", "present", "source_name"]
+                            schema_known = True
+                            schema_source = "tools/componentizer/sections/capture-features.sh and pass.cpp: cpuFeatures; third cell is archived source/name annotation"
                         elif not has_header and first and first[0] == "E2IR":
                             header = ["marker", "record_kind", "module", "function"]
                             schema_known = True
@@ -289,7 +324,7 @@ def inspect(names):
                             if keep_outcomes:
                                 outcomes.append({h: cells[i] if i < len(cells) else None for i, h in selected_fields})
                     summary = {"rows": count, "columns": header, "malformed_rows": malformed,
-                               "header_recognized": has_header,
+                               "header_recognized": has_header, "preface": preface,
                                "schema_known": schema_known, "schema_source": schema_source,
                                "counts": {h: dict(c) for h, c in counters.items()}, "outcomes": outcomes,
                                "numeric": numeric, "small_rows": small_rows if count <= 1000 else []}
@@ -365,7 +400,7 @@ def inspect(names):
                                "extensions": dict(collections.Counter(Path(member).suffix or "[no suffix]" for member, size in members)),
                                "elf_headers": dict(elf_headers)}
             observations.append((name + ":artifact-counts", "artifact_summary", json.dumps(artifact_counts)))
-        output.write_text(json.dumps({"run": name, "inspection_version": 9, "members": members, "observations": observations,
+        output.write_text(json.dumps({"run": name, "inspection_version": 9, "table_format_revision": 2, "members": members, "observations": observations,
                                       "newest_member_mtime": newest, "raw_mtime": path.lstat().st_mtime}, indent=2))
         print(name, len(members), "members;", len(observations), "text observations;", output, flush=True)
 
@@ -460,7 +495,7 @@ def analyze(names, refresh=False):
                                 flatten(v, key + ("." if key else "") + str(k))
                         elif isinstance(value, list):
                             values.append([member, 0, "json", key + ".length", str(len(value))])
-                            if key == "small_rows" and base in {"forms.tsv", "whole-forms.tsv", "frontier-forms.tsv", "residual-forms.tsv"}:
+                            if key == "small_rows" and "asm_or_intrinsic_b64" in parsed.get("columns", []):
                                 # These cells are compiler input assembly
                                 # inventories, not verdicts or timings.
                                 return
@@ -650,6 +685,8 @@ def analyze(names, refresh=False):
                       "They do not establish stock admission or guest execution; missing invocation and outcome logs "
                       "remain missing. No object instructions, images or canonical input bytes were copied.", ""]
         lines += [f"Reader inspection version: {data.get('inspection_version', 1)}.", ""]
+        if data.get("table_format_revision"):
+            lines += [f"Table format revision: {data['table_format_revision']}.", ""]
         if limitations:
             lines += ["Extraction limitations; raw is retained for further review:", ""]
             unique = list(dict.fromkeys(limitations))

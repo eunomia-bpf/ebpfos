@@ -75,7 +75,8 @@ def inspect_one(row):
     else:
         if preview.exists():
             try:
-                if json.loads(preview.read_text()).get("inspection_version", 1) >= 9:
+                cached = json.loads(preview.read_text())
+                if cached.get("inspection_version", 1) >= 9 and cached.get("table_format_revision", 0) >= 2:
                     return
             except json.JSONDecodeError:
                 pass
@@ -132,7 +133,9 @@ def refresh(batch_size, jobs, cleanup_after_batch=False):
                and not row["raw_status"].startswith(("deleted", "missing"))
                and (ROOT / "results" / row["run"]).exists()
                and not (ROOT / "results" / row["run"]).is_symlink()
-               and "Reader inspection version: 9." not in (ROOT / row["analysis"]).read_text()]
+               and ("Reader inspection version: 9." not in (ROOT / row["analysis"]).read_text()
+                    or ("further review" in row["raw_status"]
+                        and "Table format revision: 2." not in (ROOT / row["analysis"]).read_text()))]
     for start in range(0, len(pending), batch_size):
         batch = pending[start:start+batch_size]
         with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:
