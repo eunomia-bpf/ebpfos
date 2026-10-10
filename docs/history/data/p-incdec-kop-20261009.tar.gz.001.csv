@@ -9928,3 +9928,5 @@ p-incdec-kop-20261009/baseline-mc.json,0,json,opcodes[96].function_names[72],int
 p-incdec-kop-20261009/baseline-mc.json,0,json,opcodes[96].function_names[73],intel_pstate_platform_pwr_mgmt_exists
 p-incdec-kop-20261009/baseline-mc.json,0,json,opcodes[96].function_names[74],intel_pstate_update_util
 p-incdec-kop-20261009/baseline-mc.json,0,json,opcodes[96].function_names[75],intel_thermal_interrupt
+p-incdec-kop-20261009.tar.gz,0,retention,freed_allocated_bytes,2887680
+p-incdec-kop-20261009.tar.gz,0,retention,deleted_after_pushed_commit,521d2fa3d2d155a7b67a2bd9ad8dacc26ba33b25

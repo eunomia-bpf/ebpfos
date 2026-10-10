@@ -11,3 +11,6 @@ Saved host run: `results/p-incdec-kop-20261009.tar.gz`. This review ran no compi
 The baseline family codegen control fails; its original diagnostics remain alongside the final host suite. Host success and the bounded guest comparison do not prove arbitrary alignment, concurrent atomicity, interrupt behavior, whole-kernel closure or BusyBox boot. Missing identities, invocations or outcomes remain missing, and no fresh execution is inferred from saved success flags.
 
 All indexed CSV pages are unchanged. Prior reader corrections remain in Git history. Repeated log observations retain counts and first/last source coordinates rather than repetition ordering. No canonical IR/BTF/images or objects were copied.
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `521d2fa3`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
