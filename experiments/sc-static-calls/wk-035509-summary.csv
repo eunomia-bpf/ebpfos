@@ -1,0 +1,12 @@
+metric,previous,current,delta
+denominator,20965,20965,0
+compiled,13851,13875,24
+own_body_admitted,2813,2840,27
+closure_complete,2605,2639,34
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2168,2168,0
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation named members changed,0,0,0
+dependency binding unresolved,134,134,0
+dependency binding unresolved named members changed,0,0,0
+__ebpfos_bound_apic_call_read blocked compiled functions,8895,8915,20
+ktime_get_with_offset blocked compiled functions,8890,8910,20
+SC_owned_admission_losses,,0,

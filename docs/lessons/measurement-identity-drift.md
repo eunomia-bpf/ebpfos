@@ -43,6 +43,15 @@ actual unresolved call-site groups; all saved M2 node counts and four independen
 traversals agree. Raw: `results/sc-call-priority-035509-20261010.tar.gz`. This is a
 priority update with no compiler, admission or execution gain.
 
+The [completed SC barrier comparison](../../experiments/sc-static-calls/STATUS.md)
+then found identical named sets of 2,168 indirect and 134 binding barriers in
+WK `001808`/`035509`, with no SC-owned admission losses. Compilation grew by 24;
+APIC/clock's blocked compiled-function counts grew by 20 each. Those overlapping
+reach counts did not establish new call failures. The adjacent
+[comparison CSV](../../experiments/sc-static-calls/wk-035509-summary.csv) and
+target/loss extracts cite both runs' saved compressed tables; no new KVM run or
+per-rule credit is claimed.
+
 ## Root cause
 
 Inference: shared names and totals concealed changed experiment inputs. More observed calls can come from a different measurement window, not improved code.

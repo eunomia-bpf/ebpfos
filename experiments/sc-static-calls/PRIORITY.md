@@ -36,11 +36,11 @@ No IR/BTF/image copy, compiler or verifier batch.
 | `struct wait_queue_entry.func` | 1,486 | 14,349 |
 | `__SCK__apic_call_read` | 1,485 | 14,368 |
 
-**First priority:** APIC read blocks **8,895 compiled closures**;
-`ktime_get_with_offset` blocks **8,890** through open clock read.
-No SC-owned admission regressions in completed WK 001808.
+**First priority:** APIC read blocks **8,915 compiled closures**;
+`ktime_get_with_offset` blocks **8,910** through open clock read.
+No SC-owned admission regressions in completed WK `035509`.
 
-| Observed target | WK 001808 next barrier |
+| Observed target | WK 035509 next barrier |
 | --- | --- |
 | `native_apic_mem_read`, `noop_apic_read` | Closure-complete |
 | `read_tsc` | Closure-complete |
@@ -59,10 +59,11 @@ alternatives, source bounds and empty intervals constrain effects; unknown
 inputs, changed layouts/strides, overruns and unguarded NULL arms supply no
 pointer authority. Both leading target sets remain open.
 
-Completed WK 001808: **2,813 own-body / 2,605 closure-complete**. Its
-53 admission losses classify as U/V under WK's cause tool; none is SC-owned.
-The new producer rule awaits the next round. Raw replay:
-`results/sc-wk-hubs-20261010.tar.gz` (summary, losses, target verdicts).
+Completed WK `035509`: **2,840 own-body / 2,639 closure-complete**. The
+2,168 indirect and 134 binding barrier members are identical to `001808`;
+all three admission losses belong to U/V. [Counts](wk-035509-summary.csv),
+[losses](wk-035509-losses.csv), [targets](wk-035509-targets.csv), and [analysis](STATUS.md).
+Earlier replay: `results/sc-wk-hubs-20261010.tar.gz` (`001808` summary, losses, targets).
 
 Two RCU callback stores in the tracepoint registration writer now resolve to
 `struct callback_head.func`, with compatible target prototypes; eight other

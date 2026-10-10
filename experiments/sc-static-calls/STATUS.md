@@ -16,6 +16,7 @@
 | Decode safe MSR exception records when classifying callback-storage effects | Pending WK; [two scoped effects removed](safe-msr-effects.md) | Existing host MC controls and product build pass; KVM not executed |
 | Preserve modular field positions when classifying callback storage | Pending WK; [correctness repair](record-effect-wrap.md) | Paired existing host compiler controls and product plugin check pass; KVM not executed |
 | Retain exact native aggregate member identities | 0; [candidate withheld](native-subrecord-effects.md): no changed write effects in eight core/hub functions | Paired C++ source analysis; KVM not executed |
+| Review completed WK `035509` call barriers | 0 named SC barriers removed; no per-rule admission credit | Existing WK stock KVM admission; no entry execution or new differential test |
 
 The source type walk now follows fixed-array record elements and the first
 record in a flexible tail. The canonical tracepoint registration writer gains
@@ -28,11 +29,22 @@ closure gain is predicted. [Ranking](PRIORITY.md); no SC-owned regression.
 
 [Source-effect prerequisites](effect-prerequisites.md): WK already lifts assembly before SC, but `__switch_to_asm` still lacks its stack-register binding (8,639 closures blocked). Its unavailable effects cannot be discarded. APIC/clock remain open; no product or admission change.
 
-Latest completed WK 001808: **2,813 own-body / 2,605 closure-complete**
-(net **-16 / +3**, no per-rule attribution); **2,168 indirect / 134 binding**
-barriers. No SC-owned admission losses. APIC blocks **8,895** compiled
-closures; clock read blocks **8,890**. The new producer repair awaits the next
-WK round. No SC full run or KVM execution.
+Latest completed WK `035509`: **2,840 own-body / 2,639 closure-complete**
+(net **+27 / +34**, no per-rule attribution). Both the counts and named members
+of the **2,168 indirect / 134 binding** barriers are unchanged from `001808`.
+No SC-owned admission losses. APIC blocks **8,915** compiled closures; clock
+read blocks **8,910** (both +20 as compilation grows by 24). The ten checked
+target/producer verdicts are unchanged. No SC rule earns new admission credit
+from this run; the next single-plugin WK replay supplies further attribution.
+No SC full run or KVM execution.
+
+Saved-table review only, using WK's cause/owner classifier:
+[counts and named-set comparison](wk-035509-summary.csv),
+[target verdicts](wk-035509-targets.csv), [three admission losses](wk-035509-losses.csv).
+Two losses stop before their bodies at budgets (U); the map-bounds rejection
+is V. Raw: `results/wk-20261010T{001808,035509}Z/{summary.json,per-function.jsonl}.gz`;
+WK's [completed audit and delta](../../docs/history/wk-runs/wk-20261010T035509Z-delta.md)
+retains the stock KVM scope. No new results directory or compilation.
 
 Raw: `results/sc-hub-source-20261010.tar.gz` (`delta.json`, `summary.json`,
 `check.py`, paired canonical store rows, compiler-control logs, frozen sources).
