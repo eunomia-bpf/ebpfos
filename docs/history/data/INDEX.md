@@ -1407,26 +1407,26 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-asm-private-frames-20261007.tar.gz | 65,536 | 2026-10-07 | P: p-asm-private-frames-20261007 | [analysis](p-asm-private-frames-20261007.tar.gz.md) | [CSV](p-asm-private-frames-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-asm-private-frames-admission-20261007.tar.gz | 159,744 | 2026-10-07 | P: p-asm-private-frames-admission-20261007 | [analysis](p-asm-private-frames-admission-20261007.tar.gz.md) | [CSV](p-asm-private-frames-admission-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-asm-projection-admission-20261007.tar.gz | 131,072 | 2026-10-07 | P: p-asm-projection-admission-20261007 | [analysis](p-asm-projection-admission-20261007.tar.gz.md) | [CSV](p-asm-projection-admission-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| p-asm-projection-batch-20261007.tar.gz | 102,400 | 2026-10-07 | P: p-asm-projection-batch-20261007 |  |  | retained archive |
-| p-asm-register-admission-20261007.tar.gz | 118,784 | 2026-10-07 | P: p-asm-register-admission-20261007 |  |  | retained archive |
-| p-asm-register-batch-20261007.tar.gz | 49,152 | 2026-10-07 | P: p-asm-register-batch-20261007 |  |  | retained archive |
-| p-asm-register-family-20261007.tar.gz | 86,016 | 2026-10-07 | P: p-asm-register-family-20261007 |  |  | retained archive |
-| p-asm-set-pointer-visible-20261007.tar.gz | 294,912 | 2026-10-07 | P: p-asm-set-pointer-visible-20261007 |  |  | retained archive |
-| p-asm-set-scaled-20261007.tar.gz | 929,792 | 2026-10-07 | P: p-asm-set-scaled-20261007 |  |  | retained archive |
-| p-asm-sha-ni-exact-20261007.tar.gz | 5,177,344 | 2026-10-07 | P: p-asm-sha-ni-exact-20261007 |  |  | retained archive |
-| p-asm-sha-ni-initial-20261007.tar.gz | 10,117,120 | 2026-10-07 | P: p-asm-sha-ni-initial-20261007 |  |  | retained archive |
-| p-asm-sha-ni-pointer-20261007.tar.gz | 1,384,448 | 2026-10-07 | P: p-asm-sha-ni-pointer-20261007 |  |  | retained archive |
-| p-asm-sha-ni-source-20261007.tar.gz | 1,634,304 | 2026-10-07 | P: p-asm-sha-ni-source-20261007 |  |  | retained archive |
-| p-asm-types-admission-20261007.tar.gz | 126,976 | 2026-10-07 | P: p-asm-types-admission-20261007 |  |  | retained archive |
-| p-asm-types-batch-20261007.tar.gz | 45,056 | 2026-10-07 | P: p-asm-types-batch-20261007 |  |  | retained archive |
-| p-asm-weights-final-20261007.tar.gz | 40,960 | 2026-10-07 | P: p-asm-weights-final-20261007 |  |  | retained archive |
-| p-asm-wk-admission-20261007.tar.gz | 118,784 | 2026-10-07 | P: p-asm-wk-admission-20261007 |  |  | retained archive |
-| sc-constant-effects-20261007.tar.gz | 250,744,832 | 2026-10-07 | SC: sc-constant-effects-20261007 |  |  | retained archive |
-| sc-field-effects-20261007.tar.gz | 320,589,824 | 2026-10-07 | SC: sc-field-effects-20261007 |  |  | retained archive |
-| sc-field-effects-kvm-final-20261007.tar.gz | 17,813,504 | 2026-10-07 | SC: sc-field-effects-kvm-final-20261007 |  |  | retained archive |
-| sc-indirect-20261007.tar.gz | 152,084,480 | 2026-10-07 | SC: sc-indirect-20261007 |  |  | retained archive |
-| sc-object-effects-20261007.tar.gz | 80,969,728 | 2026-10-07 | SC: sc-object-effects-20261007 |  |  | retained archive |
-| sc-object-effects-kvm-20261007.tar.gz | 17,850,368 | 2026-10-07 | SC: sc-object-effects-kvm-20261007 |  |  | retained archive |
+| p-asm-projection-batch-20261007.tar.gz | 102,400 | 2026-10-07 | P: p-asm-projection-batch-20261007 | [analysis](p-asm-projection-batch-20261007.tar.gz.md) | [CSV](p-asm-projection-batch-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-register-admission-20261007.tar.gz | 118,784 | 2026-10-07 | P: p-asm-register-admission-20261007 | [analysis](p-asm-register-admission-20261007.tar.gz.md) | [CSV](p-asm-register-admission-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-register-batch-20261007.tar.gz | 49,152 | 2026-10-07 | P: p-asm-register-batch-20261007 | [analysis](p-asm-register-batch-20261007.tar.gz.md) | [CSV](p-asm-register-batch-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-register-family-20261007.tar.gz | 86,016 | 2026-10-07 | P: p-asm-register-family-20261007 | [analysis](p-asm-register-family-20261007.tar.gz.md) | [CSV](p-asm-register-family-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-set-pointer-visible-20261007.tar.gz | 294,912 | 2026-10-07 | P: p-asm-set-pointer-visible-20261007 | [analysis](p-asm-set-pointer-visible-20261007.tar.gz.md) | [CSV](p-asm-set-pointer-visible-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-set-scaled-20261007.tar.gz | 929,792 | 2026-10-07 | P: p-asm-set-scaled-20261007 | [analysis](p-asm-set-scaled-20261007.tar.gz.md) | [CSV](p-asm-set-scaled-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-sha-ni-exact-20261007.tar.gz | 5,177,344 | 2026-10-07 | P: p-asm-sha-ni-exact-20261007 | [analysis](p-asm-sha-ni-exact-20261007.tar.gz.md) | [CSV](p-asm-sha-ni-exact-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-sha-ni-initial-20261007.tar.gz | 10,117,120 | 2026-10-07 | P: p-asm-sha-ni-initial-20261007 | [analysis](p-asm-sha-ni-initial-20261007.tar.gz.md) | [CSV](p-asm-sha-ni-initial-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-sha-ni-pointer-20261007.tar.gz | 1,384,448 | 2026-10-07 | P: p-asm-sha-ni-pointer-20261007 | [analysis](p-asm-sha-ni-pointer-20261007.tar.gz.md) | [CSV](p-asm-sha-ni-pointer-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-sha-ni-source-20261007.tar.gz | 1,634,304 | 2026-10-07 | P: p-asm-sha-ni-source-20261007 | [analysis](p-asm-sha-ni-source-20261007.tar.gz.md) | [CSV](p-asm-sha-ni-source-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-types-admission-20261007.tar.gz | 126,976 | 2026-10-07 | P: p-asm-types-admission-20261007 | [analysis](p-asm-types-admission-20261007.tar.gz.md) | [CSV](p-asm-types-admission-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-types-batch-20261007.tar.gz | 45,056 | 2026-10-07 | P: p-asm-types-batch-20261007 | [analysis](p-asm-types-batch-20261007.tar.gz.md) | [CSV](p-asm-types-batch-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-weights-final-20261007.tar.gz | 40,960 | 2026-10-07 | P: p-asm-weights-final-20261007 | [analysis](p-asm-weights-final-20261007.tar.gz.md) | [CSV](p-asm-weights-final-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-wk-admission-20261007.tar.gz | 118,784 | 2026-10-07 | P: p-asm-wk-admission-20261007 | [analysis](p-asm-wk-admission-20261007.tar.gz.md) | [CSV](p-asm-wk-admission-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| sc-constant-effects-20261007.tar.gz | 250,744,832 | 2026-10-07 | SC: sc-constant-effects-20261007 | [analysis](sc-constant-effects-20261007.tar.gz.md) | [CSV](sc-constant-effects-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| sc-field-effects-20261007.tar.gz | 320,589,824 | 2026-10-07 | SC: sc-field-effects-20261007 | [analysis](sc-field-effects-20261007.tar.gz.md) | [CSV](sc-field-effects-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| sc-field-effects-kvm-final-20261007.tar.gz | 17,813,504 | 2026-10-07 | SC: sc-field-effects-kvm-final-20261007 | [analysis](sc-field-effects-kvm-final-20261007.tar.gz.md) | [CSV](sc-field-effects-kvm-final-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| sc-indirect-20261007.tar.gz | 152,084,480 | 2026-10-07 | SC: sc-indirect-20261007 | [analysis](sc-indirect-20261007.tar.gz.md) | [CSV](sc-indirect-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| sc-object-effects-20261007.tar.gz | 80,969,728 | 2026-10-07 | SC: sc-object-effects-20261007 | [analysis](sc-object-effects-20261007.tar.gz.md) | [CSV](sc-object-effects-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| sc-object-effects-kvm-20261007.tar.gz | 17,850,368 | 2026-10-07 | SC: sc-object-effects-kvm-20261007 | [analysis](sc-object-effects-kvm-20261007.tar.gz.md) | [CSV](sc-object-effects-kvm-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | sc-ops-kvm-20261007.tar.gz | 11,509,760 | 2026-10-07 | SC: sc-ops-kvm-20261007 |  |  | retained archive |
 | sc-ops-kvm-data-20261007.tar.gz | 11,505,664 | 2026-10-07 | SC: sc-ops-kvm-data-20261007 |  |  | retained archive |
 | sc-ops-kvm-entry-20261007.tar.gz | 11,505,664 | 2026-10-07 | SC: sc-ops-kvm-entry-20261007 |  |  | retained archive |
