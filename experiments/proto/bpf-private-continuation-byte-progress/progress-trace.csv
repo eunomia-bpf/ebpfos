@@ -1,0 +1,289 @@
+entry,phase,line_number,text
+wide1,pack,104,; return ((unsigned long)index << 32) | cursor; @ entries.c:34
+wide1,pack,105,76: (67) r1 <<= 32                    ; frame1: R1=0xff00000000
+wide1,pack,106,77: (bc) w2 = w6                      ; frame1: R2=1 R6=1
+wide1,pack,107,78: (4f) r1 |= r2                     ; frame1: R1=0xff00000001 R2=1
+wide1,pack,108,79: (bf) r0 = r1                      ; frame1: R0=0xff00000001 R1=0xff00000001
+wide1,pack,109,80: (95) exit
+wide1,pack,110,returning from callee:
+wide1,pack,111, frame1: R0=0xff00000001 R1=0xff00000001 R2=1 R6=1 R7=fp[0]-24 R10=fp0
+wide1,pack,112,to caller at 33:
+wide1,pack,113," R0=0xff00000001 R6=scalar(id=1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xffffff01 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar(id=2)"
+wide1,pack,114,"; STEP_RESULT progress = STEP_NAME(&state, end, cursor, index); @ entries.c:47"
+wide1,pack,115,"33: (be) if w6 <= w0 goto pc-17       ; R0=0xff00000001 R6=scalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+wide1,unpack,122,; index = (unsigned)(progress >> 32); @ entries.c:53
+wide1,unpack,123,14: (bf) r4 = r0                      ; R0=0xff00000001 R4=0xff00000001
+wide1,unpack,124,15: (77) r4 >>= 32                    ; R4=255
+wide1,unpack,125,; for (unsigned remaining = STEPS; remaining; --remaining) { @ entries.c:46
+wide1,unpack,126,16: (56) if w1 != 0x1 goto pc+11      ; R1=0
+wide1,unpack,127,; data.state.end = state.end; @ entries.c:60
+wide1,unpack,128,28: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+wide1,unpack,129,;  @ entries.c:0
+wide1,unpack,130,29: (07) r1 += -24                    ; R1=fp-24
+wide1,unpack,131,"; STEP_RESULT progress = STEP_NAME(&state, end, cursor, index); @ entries.c:47"
+wide1,unpack,132,"30: (bc) w2 = w6                      ; R2=scalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=scalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+wide1,unpack,133,31: (bc) w3 = w0                      ; R3=1
+wide1,unpack,134,32: (85) call pc+8
+wide1,unpack,135,caller:
+wide1,unpack,136," R6=scalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xffffff02 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar()"
+wide1,unpack,137,callee:
+wide1,unpack,138," frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=1 R4=255 R10=fp0"
+wide1,unpack,139,"41: frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=1 R4=255 R10=fp0"
+wide1,unpack,140,"; static __attribute__((noinline)) STEP_RESULT STEP_NAME(volatile struct Continuation *state, unsigned end, unsigned cursor, unsigned index) { @ entries.c:20"
+wide1,unpack,141,41: (bc) w8 = w4                      ; frame1: R4=255 R8=255
+wide1,unpack,142,42: (bc) w6 = w3                      ; frame1: R3=1 R6=1
+wide1,unpack,143,43: (bf) r7 = r1                      ; frame1: R1=fp[0]-24 R7=fp[0]-24
+wide1,unpack,144,; unsigned long sum=state->sum; @ entries.c:21
+wide1,unpack,145,44: (79) r3 = *(u64 *)(r7 +0)         ; frame1: R3=scalar(id=3) R7=fp[0]-24
+byte1,pack,104,; return (index << 8) | cursor; @ entries.c:32
+byte1,pack,105,78: (64) w1 <<= 8                     ; frame1: R1=0xff00
+byte1,pack,106,79: (4c) w1 |= w6                     ; frame1: R1=0xff01 R6=1
+byte1,pack,107,80: (bc) w0 = w1                      ; frame1: R0=0xff01 R1=0xff01
+byte1,pack,108,81: (95) exit
+byte1,pack,109,returning from callee:
+byte1,pack,110," frame1: R0=0xff01 R1=0xff01 R2=map_value(ks=4,vs=6448) R6=1 R7=fp[0]-24 R10=fp0"
+byte1,pack,111,to caller at 33:
+byte1,pack,112," R0=0xff01 R6=scalar(id=1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xffffff01 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar(id=2)"
+byte1,pack,113,; cursor = progress & 255; @ entries.c:49
+byte1,pack,114,33: (bc) w3 = w0                      ; R0=0xff01 R3=0xff01
+byte1,pack,115,34: (54) w3 &= 255                    ; R3=1
+byte1,unpack,123,; index = (progress >> 8) & 255; @ entries.c:50
+byte1,unpack,124,14: (74) w0 >>= 8                     ; R0=255
+byte1,unpack,125,15: (54) w0 &= 255                    ; R0=255
+byte1,unpack,126,; for (unsigned remaining = STEPS; remaining; --remaining) { @ entries.c:46
+byte1,unpack,127,16: (56) if w1 != 0x1 goto pc+11      ; R1=0
+byte1,unpack,128,; data.state.end = state.end; @ entries.c:60
+byte1,unpack,129,28: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+byte1,unpack,130,;  @ entries.c:0
+byte1,unpack,131,29: (07) r1 += -24                    ; R1=fp-24
+byte1,unpack,132,"; STEP_RESULT progress = STEP_NAME(&state, end, cursor, index); @ entries.c:47"
+byte1,unpack,133,"30: (bc) w2 = w6                      ; R2=scalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=scalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+byte1,unpack,134,31: (bc) w4 = w0                      ; R4=255
+byte1,unpack,135,32: (85) call pc+10
+byte1,unpack,136,caller:
+byte1,unpack,137," R6=scalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xffffff02 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar()"
+byte1,unpack,138,callee:
+byte1,unpack,139," frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=1 R4=255 R10=fp0"
+byte1,unpack,140,"43: frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=1 R4=255 R10=fp0"
+byte1,unpack,141,"; static __attribute__((noinline)) STEP_RESULT STEP_NAME(volatile struct Continuation *state, unsigned end, unsigned cursor, unsigned index) { @ entries.c:20"
+byte1,unpack,142,43: (bc) w8 = w4                      ; frame1: R4=255 R8=255
+byte1,unpack,143,44: (bc) w6 = w3                      ; frame1: R3=1 R6=1
+byte1,unpack,144,45: (bf) r7 = r1                      ; frame1: R1=fp[0]-24 R7=fp[0]-24
+byte1,unpack,145,; unsigned long sum=state->sum; @ entries.c:21
+byte1,unpack,146,46: (79) r3 = *(u64 *)(r7 +0)         ; frame1: R3=scalar(id=3) R7=fp[0]-24
+wide4,pack,308,; return ((unsigned long)index << 32) | cursor; @ entries.c:34
+wide4,pack,309,97: (67) r0 <<= 32                    ; frame1: R0=0xfc00000000
+wide4,pack,310,98: (bc) w1 = w9                      ; frame1: R1=4 R9=4
+wide4,pack,311,99: (4f) r0 |= r1                     ; frame1: R0=0xfc00000004 R1=4
+wide4,pack,312,100: (95) exit
+wide4,pack,313,returning from callee:
+wide4,pack,314," frame1: R0=0xfc00000004 R1=4 R2=map_value(ks=4,vs=6448) R5=scalar(id=12) R9=4 R10=fp0"
+wide4,pack,315,to caller at 33:
+wide4,pack,316," R0=0xfc00000004 R6=scalar(id=1,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xffffffc0 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar(id=12)"
+wide4,pack,317,"; STEP_RESULT progress = STEP_NAME(&state, end, cursor, index); @ entries.c:47"
+wide4,pack,318,"33: (be) if w6 <= w0 goto pc-17       ; R0=0xfc00000004 R6=scalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+wide4,pack,319,; for (unsigned remaining = STEPS; remaining; --remaining) { @ entries.c:46
+wide4,unpack,325,; index = (unsigned)(progress >> 32); @ entries.c:53
+wide4,unpack,326,14: (bf) r4 = r0                      ; R0=0xfc00000004 R4=0xfc00000004
+wide4,unpack,327,15: (77) r4 >>= 32                    ; R4=252
+wide4,unpack,328,; for (unsigned remaining = STEPS; remaining; --remaining) { @ entries.c:46
+wide4,unpack,329,16: (56) if w1 != 0x1 goto pc+11      ; R1=0
+wide4,unpack,330,; data.state.end = state.end; @ entries.c:60
+wide4,unpack,331,28: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+wide4,unpack,332,;  @ entries.c:0
+wide4,unpack,333,29: (07) r1 += -24                    ; R1=fp-24
+wide4,unpack,334,"; STEP_RESULT progress = STEP_NAME(&state, end, cursor, index); @ entries.c:47"
+wide4,unpack,335,"30: (bc) w2 = w6                      ; R2=scalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=scalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+wide4,unpack,336,31: (bc) w3 = w0                      ; R3=4
+wide4,unpack,337,32: (85) call pc+8
+wide4,unpack,338,caller:
+wide4,unpack,339," R6=scalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xffffffc1 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar()"
+wide4,unpack,340,callee:
+wide4,unpack,341," frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=4 R4=252 R10=fp0"
+wide4,unpack,342,"41: frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=4 R4=252 R10=fp0"
+wide4,unpack,343,"; static __attribute__((noinline)) STEP_RESULT STEP_NAME(volatile struct Continuation *state, unsigned end, unsigned cursor, unsigned index) { @ entries.c:20"
+wide4,unpack,344,41: (bc) w0 = w4                      ; frame1: R0=252 R4=252
+wide4,unpack,345,42: (bc) w9 = w3                      ; frame1: R3=4 R9=4
+wide4,unpack,346,; unsigned long sum=state->sum; @ entries.c:21
+wide4,unpack,347,43: (79) r5 = *(u64 *)(r1 +0)         ; frame1: R1=fp[0]-24 R5=scalar(id=13)
+wide4,unpack,348,; for(unsigned remaining=QUANTUM; remaining && cursor<end; --remaining) { @ entries.c:24
+byte4,pack,308,; return (index << 8) | cursor; @ entries.c:32
+byte4,pack,309,99: (64) w0 <<= 8                     ; frame1: R0=0xfc00
+byte4,pack,310,100: (4c) w0 |= w9                    ; frame1: R0=0xfc04 R9=4
+byte4,pack,311,101: (95) exit
+byte4,pack,312,returning from callee:
+byte4,pack,313," frame1: R0=0xfc04 R1=fp[0]-24 R2=map_value(ks=4,vs=6448) R5=scalar(id=12) R9=4 R10=fp0"
+byte4,pack,314,to caller at 33:
+byte4,pack,315," R0=0xfc04 R6=scalar(id=1,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xffffffc0 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar(id=12)"
+byte4,pack,316,; cursor = progress & 255; @ entries.c:49
+byte4,pack,317,33: (bc) w3 = w0                      ; R0=0xfc04 R3=0xfc04
+byte4,pack,318,34: (54) w3 &= 255                    ; R3=4
+byte4,pack,319,"35: (3e) if w3 >= w6 goto pc-19       ; R3=4 R6=scalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+byte4,unpack,326,; index = (progress >> 8) & 255; @ entries.c:50
+byte4,unpack,327,14: (74) w0 >>= 8                     ; R0=252
+byte4,unpack,328,15: (54) w0 &= 255                    ; R0=252
+byte4,unpack,329,; for (unsigned remaining = STEPS; remaining; --remaining) { @ entries.c:46
+byte4,unpack,330,16: (56) if w1 != 0x1 goto pc+11      ; R1=0
+byte4,unpack,331,; data.state.end = state.end; @ entries.c:60
+byte4,unpack,332,28: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+byte4,unpack,333,;  @ entries.c:0
+byte4,unpack,334,29: (07) r1 += -24                    ; R1=fp-24
+byte4,unpack,335,"; STEP_RESULT progress = STEP_NAME(&state, end, cursor, index); @ entries.c:47"
+byte4,unpack,336,"30: (bc) w2 = w6                      ; R2=scalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=scalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+byte4,unpack,337,31: (bc) w4 = w0                      ; R4=252
+byte4,unpack,338,32: (85) call pc+10
+byte4,unpack,339,caller:
+byte4,unpack,340," R6=scalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xffffffc1 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar()"
+byte4,unpack,341,callee:
+byte4,unpack,342," frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=4 R4=252 R10=fp0"
+byte4,unpack,343,"43: frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=4 R4=252 R10=fp0"
+byte4,unpack,344,"; static __attribute__((noinline)) STEP_RESULT STEP_NAME(volatile struct Continuation *state, unsigned end, unsigned cursor, unsigned index) { @ entries.c:20"
+byte4,unpack,345,43: (bc) w0 = w4                      ; frame1: R0=252 R4=252
+byte4,unpack,346,44: (bc) w9 = w3                      ; frame1: R3=4 R9=4
+byte4,unpack,347,; unsigned long sum=state->sum; @ entries.c:21
+byte4,unpack,348,45: (79) r5 = *(u64 *)(r1 +0)         ; frame1: R1=fp[0]-24 R5=scalar(id=13)
+byte4,unpack,349,; for(unsigned remaining=QUANTUM; remaining && cursor<end; --remaining) { @ entries.c:24
+wide16,pack,1064,; return ((unsigned long)index << 32) | cursor; @ entries.c:34
+wide16,pack,1065,97: (67) r0 <<= 32                    ; frame1: R0=0xf000000000
+wide16,pack,1066,98: (bc) w1 = w9                      ; frame1: R1=16 R9=16
+wide16,pack,1067,99: (4f) r0 |= r1                     ; frame1: R0=0xf000000010 R1=16
+wide16,pack,1068,100: (95) exit
+wide16,pack,1069,returning from callee:
+wide16,pack,1070," frame1: R0=0xf000000010 R1=16 R2=map_value(ks=4,vs=6448) R5=scalar(id=48) R9=16 R10=fp0"
+wide16,pack,1071,to caller at 33:
+wide16,pack,1072," R0=0xf000000010 R6=scalar(id=1,smin=umin=smin32=umin32=16,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xfffffff0 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=16,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar(id=48)"
+wide16,pack,1073,"; STEP_RESULT progress = STEP_NAME(&state, end, cursor, index); @ entries.c:47"
+wide16,pack,1074,"33: (be) if w6 <= w0 goto pc-17       ; R0=0xf000000010 R6=scalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+wide16,pack,1075,; for (unsigned remaining = STEPS; remaining; --remaining) { @ entries.c:46
+wide16,unpack,1081,; index = (unsigned)(progress >> 32); @ entries.c:53
+wide16,unpack,1082,14: (bf) r4 = r0                      ; R0=0xf000000010 R4=0xf000000010
+wide16,unpack,1083,15: (77) r4 >>= 32                    ; R4=240
+wide16,unpack,1084,; for (unsigned remaining = STEPS; remaining; --remaining) { @ entries.c:46
+wide16,unpack,1085,16: (56) if w1 != 0x1 goto pc+11      ; R1=0
+wide16,unpack,1086,; data.state.end = state.end; @ entries.c:60
+wide16,unpack,1087,28: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+wide16,unpack,1088,;  @ entries.c:0
+wide16,unpack,1089,29: (07) r1 += -24                    ; R1=fp-24
+wide16,unpack,1090,"; STEP_RESULT progress = STEP_NAME(&state, end, cursor, index); @ entries.c:47"
+wide16,unpack,1091,"30: (bc) w2 = w6                      ; R2=scalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=scalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+wide16,unpack,1092,31: (bc) w3 = w0                      ; R3=16
+wide16,unpack,1093,32: (85) call pc+8
+wide16,unpack,1094,caller:
+wide16,unpack,1095," R6=scalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xfffffff1 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar()"
+wide16,unpack,1096,callee:
+wide16,unpack,1097," frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=16 R4=240 R10=fp0"
+wide16,unpack,1098,"41: frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=16 R4=240 R10=fp0"
+wide16,unpack,1099,"; static __attribute__((noinline)) STEP_RESULT STEP_NAME(volatile struct Continuation *state, unsigned end, unsigned cursor, unsigned index) { @ entries.c:20"
+wide16,unpack,1100,41: (bc) w0 = w4                      ; frame1: R0=240 R4=240
+wide16,unpack,1101,42: (bc) w9 = w3                      ; frame1: R3=16 R9=16
+wide16,unpack,1102,; unsigned long sum=state->sum; @ entries.c:21
+wide16,unpack,1103,43: (79) r5 = *(u64 *)(r1 +0)         ; frame1: R1=fp[0]-24 R5=scalar(id=49)
+wide16,unpack,1104,; for(unsigned remaining=QUANTUM; remaining && cursor<end; --remaining) { @ entries.c:24
+byte16,pack,1064,; return (index << 8) | cursor; @ entries.c:32
+byte16,pack,1065,99: (64) w0 <<= 8                     ; frame1: R0=0xf000
+byte16,pack,1066,100: (4c) w0 |= w9                    ; frame1: R0=0xf010 R9=16
+byte16,pack,1067,101: (95) exit
+byte16,pack,1068,returning from callee:
+byte16,pack,1069," frame1: R0=0xf010 R1=fp[0]-24 R2=map_value(ks=4,vs=6448) R5=scalar(id=48) R9=16 R10=fp0"
+byte16,pack,1070,to caller at 33:
+byte16,pack,1071," R0=0xf010 R6=scalar(id=1,smin=umin=smin32=umin32=16,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xfffffff0 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=16,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar(id=48)"
+byte16,pack,1072,; cursor = progress & 255; @ entries.c:49
+byte16,pack,1073,33: (bc) w3 = w0                      ; R0=0xf010 R3=0xf010
+byte16,pack,1074,34: (54) w3 &= 255                    ; R3=16
+byte16,pack,1075,"35: (3e) if w3 >= w6 goto pc-19       ; R3=16 R6=scalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+byte16,unpack,1082,; index = (progress >> 8) & 255; @ entries.c:50
+byte16,unpack,1083,14: (74) w0 >>= 8                     ; R0=240
+byte16,unpack,1084,15: (54) w0 &= 255                    ; R0=240
+byte16,unpack,1085,; for (unsigned remaining = STEPS; remaining; --remaining) { @ entries.c:46
+byte16,unpack,1086,16: (56) if w1 != 0x1 goto pc+11      ; R1=0
+byte16,unpack,1087,; data.state.end = state.end; @ entries.c:60
+byte16,unpack,1088,28: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+byte16,unpack,1089,;  @ entries.c:0
+byte16,unpack,1090,29: (07) r1 += -24                    ; R1=fp-24
+byte16,unpack,1091,"; STEP_RESULT progress = STEP_NAME(&state, end, cursor, index); @ entries.c:47"
+byte16,unpack,1092,"30: (bc) w2 = w6                      ; R2=scalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=scalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+byte16,unpack,1093,31: (bc) w4 = w0                      ; R4=240
+byte16,unpack,1094,32: (85) call pc+10
+byte16,unpack,1095,caller:
+byte16,unpack,1096," R6=scalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xfffffff1 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar()"
+byte16,unpack,1097,callee:
+byte16,unpack,1098," frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=16 R4=240 R10=fp0"
+byte16,unpack,1099,"43: frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=16 R4=240 R10=fp0"
+byte16,unpack,1100,"; static __attribute__((noinline)) STEP_RESULT STEP_NAME(volatile struct Continuation *state, unsigned end, unsigned cursor, unsigned index) { @ entries.c:20"
+byte16,unpack,1101,43: (bc) w0 = w4                      ; frame1: R0=240 R4=240
+byte16,unpack,1102,44: (bc) w9 = w3                      ; frame1: R3=16 R9=16
+byte16,unpack,1103,; unsigned long sum=state->sum; @ entries.c:21
+byte16,unpack,1104,45: (79) r5 = *(u64 *)(r1 +0)         ; frame1: R1=fp[0]-24 R5=scalar(id=49)
+byte16,unpack,1105,; for(unsigned remaining=QUANTUM; remaining && cursor<end; --remaining) { @ entries.c:24
+wide40,pack,2576,; return ((unsigned long)index << 32) | cursor; @ entries.c:34
+wide40,pack,2577,97: (67) r0 <<= 32                    ; frame1: R0=0xd800000000
+wide40,pack,2578,98: (bc) w1 = w9                      ; frame1: R1=40 R9=40
+wide40,pack,2579,99: (4f) r0 |= r1                     ; frame1: R0=0xd800000028 R1=40
+wide40,pack,2580,100: (95) exit
+wide40,pack,2581,returning from callee:
+wide40,pack,2582," frame1: R0=0xd800000028 R1=40 R2=map_value(ks=4,vs=6448) R5=scalar(id=119) R9=40 R10=fp0"
+wide40,pack,2583,to caller at 33:
+wide40,pack,2584," R0=0xd800000028 R6=scalar(id=1,smin=umin=smin32=umin32=40,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xfffffff9 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=40,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar(id=119)"
+wide40,pack,2585,"; STEP_RESULT progress = STEP_NAME(&state, end, cursor, index); @ entries.c:47"
+wide40,pack,2586,"33: (be) if w6 <= w0 goto pc-17       ; R0=0xd800000028 R6=scalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+wide40,pack,2587,; for (unsigned remaining = STEPS; remaining; --remaining) { @ entries.c:46
+wide40,unpack,2593,; index = (unsigned)(progress >> 32); @ entries.c:53
+wide40,unpack,2594,14: (bf) r4 = r0                      ; R0=0xd800000028 R4=0xd800000028
+wide40,unpack,2595,15: (77) r4 >>= 32                    ; R4=216
+wide40,unpack,2596,; for (unsigned remaining = STEPS; remaining; --remaining) { @ entries.c:46
+wide40,unpack,2597,16: (56) if w1 != 0x1 goto pc+11      ; R1=0
+wide40,unpack,2598,; data.state.end = state.end; @ entries.c:60
+wide40,unpack,2599,28: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+wide40,unpack,2600,;  @ entries.c:0
+wide40,unpack,2601,29: (07) r1 += -24                    ; R1=fp-24
+wide40,unpack,2602,"; STEP_RESULT progress = STEP_NAME(&state, end, cursor, index); @ entries.c:47"
+wide40,unpack,2603,"30: (bc) w2 = w6                      ; R2=scalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=scalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+wide40,unpack,2604,31: (bc) w3 = w0                      ; R3=40
+wide40,unpack,2605,32: (85) call pc+8
+wide40,unpack,2606,caller:
+wide40,unpack,2607," R6=scalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xfffffffa R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar()"
+wide40,unpack,2608,callee:
+wide40,unpack,2609," frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=40 R4=216 R10=fp0"
+wide40,unpack,2610,"41: frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=40 R4=216 R10=fp0"
+wide40,unpack,2611,"; static __attribute__((noinline)) STEP_RESULT STEP_NAME(volatile struct Continuation *state, unsigned end, unsigned cursor, unsigned index) { @ entries.c:20"
+wide40,unpack,2612,41: (bc) w0 = w4                      ; frame1: R0=216 R4=216
+wide40,unpack,2613,42: (bc) w9 = w3                      ; frame1: R3=40 R9=40
+wide40,unpack,2614,; unsigned long sum=state->sum; @ entries.c:21
+wide40,unpack,2615,43: (79) r5 = *(u64 *)(r1 +0)         ; frame1: R1=fp[0]-24 R5=scalar(id=120)
+wide40,unpack,2616,; for(unsigned remaining=QUANTUM; remaining && cursor<end; --remaining) { @ entries.c:24
+byte40,pack,2576,; return (index << 8) | cursor; @ entries.c:32
+byte40,pack,2577,99: (64) w0 <<= 8                     ; frame1: R0=0xd800
+byte40,pack,2578,100: (4c) w0 |= w9                    ; frame1: R0=0xd828 R9=40
+byte40,pack,2579,101: (95) exit
+byte40,pack,2580,returning from callee:
+byte40,pack,2581," frame1: R0=0xd828 R1=fp[0]-24 R2=map_value(ks=4,vs=6448) R5=scalar(id=119) R9=40 R10=fp0"
+byte40,pack,2582,to caller at 33:
+byte40,pack,2583," R0=0xd828 R6=scalar(id=1,smin=umin=smin32=umin32=40,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xfffffff9 R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=40,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar(id=119)"
+byte40,pack,2584,; cursor = progress & 255; @ entries.c:49
+byte40,pack,2585,33: (bc) w3 = w0                      ; R0=0xd828 R3=0xd828
+byte40,pack,2586,34: (54) w3 &= 255                    ; R3=40
+byte40,pack,2587,"35: (3e) if w3 >= w6 goto pc-19       ; R3=40 R6=scalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+byte40,unpack,2594,; index = (progress >> 8) & 255; @ entries.c:50
+byte40,unpack,2595,14: (74) w0 >>= 8                     ; R0=216
+byte40,unpack,2596,15: (54) w0 &= 255                    ; R0=216
+byte40,unpack,2597,; for (unsigned remaining = STEPS; remaining; --remaining) { @ entries.c:46
+byte40,unpack,2598,16: (56) if w1 != 0x1 goto pc+11      ; R1=0
+byte40,unpack,2599,; data.state.end = state.end; @ entries.c:60
+byte40,unpack,2600,28: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+byte40,unpack,2601,;  @ entries.c:0
+byte40,unpack,2602,29: (07) r1 += -24                    ; R1=fp-24
+byte40,unpack,2603,"; STEP_RESULT progress = STEP_NAME(&state, end, cursor, index); @ entries.c:47"
+byte40,unpack,2604,"30: (bc) w2 = w6                      ; R2=scalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=scalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+byte40,unpack,2605,31: (bc) w4 = w0                      ; R4=216
+byte40,unpack,2606,32: (85) call pc+10
+byte40,unpack,2607,caller:
+byte40,unpack,2608," R6=scalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=0xfffffffa R10=fp0 fp-8=ppppscalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-16=mmmmmmmm fp-24=scalar()"
+byte40,unpack,2609,callee:
+byte40,unpack,2610," frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=40 R4=216 R10=fp0"
+byte40,unpack,2611,"43: frame1: R1=fp[0]-24 R2=scalar(id=1,smin=umin=smin32=umin32=41,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=40 R4=216 R10=fp0"
+byte40,unpack,2612,"; static __attribute__((noinline)) STEP_RESULT STEP_NAME(volatile struct Continuation *state, unsigned end, unsigned cursor, unsigned index) { @ entries.c:20"
+byte40,unpack,2613,43: (bc) w0 = w4                      ; frame1: R0=216 R4=216
+byte40,unpack,2614,44: (bc) w9 = w3                      ; frame1: R3=40 R9=40
+byte40,unpack,2615,; unsigned long sum=state->sum; @ entries.c:21
+byte40,unpack,2616,45: (79) r5 = *(u64 *)(r1 +0)         ; frame1: R1=fp[0]-24 R5=scalar(id=120)
+byte40,unpack,2617,; for(unsigned remaining=QUANTUM; remaining && cursor<end; --remaining) { @ entries.c:24

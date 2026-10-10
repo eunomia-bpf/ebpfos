@@ -1,0 +1,9 @@
+entry,admitted,log_bytes,log_lines,memory_failures,work_limits
+wide1,0,1839893,25729,,1
+byte1,0,1798718,25629,,1
+wide4,0,1496377,19575,,1
+byte4,0,1403868,18467,,1
+wide16,0,1238652,16222,,1
+byte16,0,1265588,16586,,1
+wide40,0,1229297,16125,,1
+byte40,0,1237401,16164,,1

@@ -1,0 +1,17 @@
+name,physical_args,definition,btf_args,btf_linkage
+wide1_step,4,"define internal fastcc i64 @wide1_step(ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) unnamed_addr #2 !dbg !112 {",4,0
+wide1_record,1,define internal fastcc i64 @wide1_record(ptr noundef %0) unnamed_addr #2 !dbg !154 {,1,0
+byte1_step,4,"define internal fastcc i32 @byte1_step(ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) unnamed_addr #2 !dbg !111 {",4,0
+byte1_record,1,define internal fastcc i64 @byte1_record(ptr noundef %0) unnamed_addr #2 !dbg !151 {,1,0
+wide4_step,4,"define internal fastcc i64 @wide4_step(ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) unnamed_addr #2 !dbg !112 {",4,0
+wide4_record,1,define internal fastcc i64 @wide4_record(ptr noundef %0) unnamed_addr #2 !dbg !158 {,1,0
+byte4_step,4,"define internal fastcc i32 @byte4_step(ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) unnamed_addr #2 !dbg !111 {",4,0
+byte4_record,1,define internal fastcc i64 @byte4_record(ptr noundef %0) unnamed_addr #2 !dbg !155 {,1,0
+wide16_step,4,"define internal fastcc i64 @wide16_step(ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) unnamed_addr #2 !dbg !112 {",4,0
+wide16_record,1,define internal fastcc i64 @wide16_record(ptr noundef %0) unnamed_addr #2 !dbg !158 {,1,0
+byte16_step,4,"define internal fastcc i32 @byte16_step(ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) unnamed_addr #2 !dbg !111 {",4,0
+byte16_record,1,define internal fastcc i64 @byte16_record(ptr noundef %0) unnamed_addr #2 !dbg !155 {,1,0
+wide40_step,4,"define internal fastcc i64 @wide40_step(ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) unnamed_addr #2 !dbg !112 {",4,0
+wide40_record,1,define internal fastcc i64 @wide40_record(ptr noundef %0) unnamed_addr #2 !dbg !158 {,1,0
+byte40_step,4,"define internal fastcc i32 @byte40_step(ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) unnamed_addr #2 !dbg !111 {",4,0
+byte40_record,1,define internal fastcc i64 @byte40_record(ptr noundef %0) unnamed_addr #2 !dbg !155 {,1,0
