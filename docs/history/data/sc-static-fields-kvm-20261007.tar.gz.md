@@ -25,7 +25,7 @@ The original control reports canonical stock admission, 1024 cases and 0 differe
 | `sc-static-fields-kvm-20261007/canonical-admission-verifier-0.log` | `diagnostic` | processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0 |
 
 
-[Key extract](sc-static-fields-kvm-20261007.tar.gz.key.csv): 332 rows, 30,171 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](sc-static-fields-kvm-20261007.tar.gz.key.csv): 334 rows, 30,369 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

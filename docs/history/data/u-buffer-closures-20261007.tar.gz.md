@@ -25,7 +25,7 @@ The final chacha_permute/chacha_block_generic private-layout control records two
 | `results/u-buffer-closures-20261007/first/summary.json` | `admitted` | 2 |
 
 
-[Key extract](u-buffer-closures-20261007.tar.gz.key.csv): 927 rows, 101,931 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](u-buffer-closures-20261007.tar.gz.key.csv): 929 rows, 102,121 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
