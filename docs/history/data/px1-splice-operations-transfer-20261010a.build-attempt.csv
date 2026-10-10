@@ -1,0 +1,9 @@
+source,source_line,scope,observation
+build.log.gz,1,"host client compilation, no KVM",/workspaces/repository/experiments/proto/splice-operations-transfer/client.cpp: In function ‘int main()’:
+build.log.gz,2,"host client compilation, no KVM",/workspaces/repository/experiments/proto/splice-operations-transfer/client.cpp:49:3: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+build.log.gz,3,"host client compilation, no KVM",   49 |   if (transfer!=0) bind(0); if (method==1) bind(1);
+build.log.gz,4,"host client compilation, no KVM",      |   ^~
+build.log.gz,5,"host client compilation, no KVM","/workspaces/repository/experiments/proto/splice-operations-transfer/client.cpp:49:29: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’"
+build.log.gz,6,"host client compilation, no KVM",   49 |   if (transfer!=0) bind(0); if (method==1) bind(1);
+build.log.gz,7,"host client compilation, no KVM",      |                             ^~
+build.log.gz,8,"host client compilation, no KVM",cc1plus: all warnings being treated as errors
