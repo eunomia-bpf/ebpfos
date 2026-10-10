@@ -248,3 +248,36 @@ copying/comparison and restoration, not an isolated opcode cost. Independent
 pages do not test virtual aliases. Only AVX extends legacy state; no larger
 layout, altered-image restore, fault atomicity, interrupt-side ownership,
 stock admission or boot result was established.
+
+## Two virtual mappings of one physical page
+
+The [virtual-alias control](../../experiments/proto/xsaveopt-virtual-aliases/README.md),
+[analysis](../../experiments/proto/xsaveopt-virtual-aliases/analysis.md) and
+[CSV](../../experiments/proto/xsaveopt-virtual-aliases/measurements.csv) cite
+`results/px3-xsaveopt-virtual-aliases-20261010-01/`: one AMD/KVM guest, 384
+native task pairs / 768 studied saves, zero state/register/flag/context failures.
+The direct and writable vmap addresses resolve to the same page frame, 8936.
+All 4 KiB compare equal through both mappings before and after every pair.
+Valid originals are restored before C; overwritten images are never restored.
+
+All 96 standard same-address cases retain overwritten payload; all 96 saves
+through the other address refresh selected words, in both directions. All
+192 compacted-history cases refresh selected words. The 192 matched address-
+switch pairs retain equal measured YMM0/MXCSR, seed headers and reconstructed
+832-byte before images. Only the 96 standard pairs change observed writes
+when the virtual address changes despite unchanged physical-page identity.
+
+Intel records the linear address, rather than physical-page identity, as a
+condition for modified-state reuse. Alias equality cannot replace the source
+address in this machine operation. Preserve that address dependency with the
+source masks and restore history; this extends the same problem rather than
+adding a product rule or duplicate lesson.
+[Intel SDM volume 1, §§13.8.3–13.9](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-1-manual.pdf)
+
+Raw/CSV retain one pre-probe clock watchdog notice and paired-window
+1,050/1,100/1,900 ns minimum/median/maximum. Checks pass for the maximum;
+its cause and any watchdog connection remain unestablished. The before
+comparison/copy and restoration are timed; the after comparison is not.
+No isolated alias cost, remapping, larger layout, altered-image restore,
+fault atomicity, interrupt-side ownership, stock admission or boot result
+was established. Conservative tracking may save unchanged state elsewhere.
