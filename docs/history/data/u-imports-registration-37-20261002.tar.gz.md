@@ -1,5 +1,7 @@
 # u-imports-registration-37-20261002.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/u-imports-registration-37-20261002.tar.gz`. Run date 2026-10-02 (name); lane U; stored allocation 790,528 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -35,7 +37,7 @@ Observed results (source statements, including failed attempts):
 - `u-imports-registration-37-20261002/components/fs/proc/base.c_proc_single_file_operations/codegen.log`: <inline asm>:9:2: error: unknown directive
 - `u-imports-registration-37-20261002/components/fs/proc/base.c_proc_single_file_operations/codegen.log`: <inline asm>:10:2: error: unknown directive
 
-The extract contains 42,108 observation/field/table rows from 254 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 41,757 observation/field/table rows from 254 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -54,4 +56,4 @@ Extraction limitations; raw is retained for further review:
 
 254 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 
-CSV extracts: [u-imports-registration-37-20261002.tar.gz.001.csv](u-imports-registration-37-20261002.tar.gz.001.csv), [u-imports-registration-37-20261002.tar.gz.002.csv](u-imports-registration-37-20261002.tar.gz.002.csv), [u-imports-registration-37-20261002.tar.gz.003.csv](u-imports-registration-37-20261002.tar.gz.003.csv), [u-imports-registration-37-20261002.tar.gz.004.csv](u-imports-registration-37-20261002.tar.gz.004.csv), [u-imports-registration-37-20261002.tar.gz.005.csv](u-imports-registration-37-20261002.tar.gz.005.csv), [u-imports-registration-37-20261002.tar.gz.006.csv](u-imports-registration-37-20261002.tar.gz.006.csv), [u-imports-registration-37-20261002.tar.gz.007.csv](u-imports-registration-37-20261002.tar.gz.007.csv), [u-imports-registration-37-20261002.tar.gz.008.csv](u-imports-registration-37-20261002.tar.gz.008.csv), [u-imports-registration-37-20261002.tar.gz.009.csv](u-imports-registration-37-20261002.tar.gz.009.csv).
+CSV extracts: [u-imports-registration-37-20261002.tar.gz.key-001.csv](u-imports-registration-37-20261002.tar.gz.key-001.csv), [u-imports-registration-37-20261002.tar.gz.key-002.csv](u-imports-registration-37-20261002.tar.gz.key-002.csv), [u-imports-registration-37-20261002.tar.gz.key-003.csv](u-imports-registration-37-20261002.tar.gz.key-003.csv), [u-imports-registration-37-20261002.tar.gz.key-004.csv](u-imports-registration-37-20261002.tar.gz.key-004.csv), [u-imports-registration-37-20261002.tar.gz.key-005.csv](u-imports-registration-37-20261002.tar.gz.key-005.csv), [u-imports-registration-37-20261002.tar.gz.key-006.csv](u-imports-registration-37-20261002.tar.gz.key-006.csv), [u-imports-registration-37-20261002.tar.gz.key-007.csv](u-imports-registration-37-20261002.tar.gz.key-007.csv), [u-imports-registration-37-20261002.tar.gz.key-008.csv](u-imports-registration-37-20261002.tar.gz.key-008.csv), [u-imports-registration-37-20261002.tar.gz.key-009.csv](u-imports-registration-37-20261002.tar.gz.key-009.csv).

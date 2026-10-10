@@ -1,5 +1,7 @@
 # u-imports-three-deps-20261002.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/u-imports-three-deps-20261002.tar.gz`. Run date 2026-10-02 (name); lane U; stored allocation 4,784,128 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -32,4 +34,4 @@ Extraction limitations; raw is retained for further review:
 - u-imports-three-deps-20261002/closed-leaves.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - u-imports-three-deps-20261002/promotions.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
-CSV extracts: [u-imports-three-deps-20261002.tar.gz.001.csv](u-imports-three-deps-20261002.tar.gz.001.csv).
+CSV extracts: [u-imports-three-deps-20261002.tar.gz.key-001.csv](u-imports-three-deps-20261002.tar.gz.key-001.csv).

@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+u-imports-machine-c-kvm-20261002/qemu-exit-code.txt,1,observation,text,1
+u-imports-machine-c-kvm-20261002/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00193-g72237ebe70b9-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #65 SMP PREEMPT_DYNAMIC Thu Oct  1 23:04:35 UTC 2026"
+u-imports-machine-c-kvm-20261002/guest.log,832,observation,text,PROGRAM bad_file_open FAIL fd=-2
+u-imports-machine-c-kvm-20261002/guest.log,832,field,fd,-2
+u-imports-machine-c-kvm-20261002/guest.log,834,observation,text,LOAD_RESULT -22
+u-imports-machine-c-kvm-20261002/guest.log,866,observation,text,OPEN_FAIL -2
+u-imports-machine-c-kvm-20261002/guest.log,914,observation,text,LOAD_RESULT 0
+u-imports-machine-c-kvm-20261002/guest.log,946,observation,text,OPEN_FAIL -2
+u-imports-machine-c-kvm-20261002/guest.log,994,observation,text,LOAD_RESULT 0
