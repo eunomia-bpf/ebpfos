@@ -1033,7 +1033,7 @@ def main():
             key = resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
             if args.watch:
                 from single_pass_benchmark import pending
-                pending(args)
+                pending(args, sys.modules[__name__])
         except Exception as error:
             if CACHE is not None: CACHE.close(False); CACHE = None
             if not args.watch: raise

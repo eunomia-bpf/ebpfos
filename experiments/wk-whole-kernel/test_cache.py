@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 import tarfile
 import shutil
+import sys
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -191,6 +192,32 @@ class Caching(unittest.TestCase):
         self.assertFalse(baseline.exists())
         self.assertEqual(gzip.decompress((measured/'STATUS.md.gz').read_bytes()),b'replay counts\n')
         self.assertIn(b'canonical counts',gzip.decompress((measured/'canonical-publication/STATUS.md.gz').read_bytes()))
+
+    def test_cli_benchmark_uses_live_main_cache_instead_of_second_import(self):
+        from single_pass_benchmark import pending
+        baseline=self.root/'results/baseline';baseline.mkdir(parents=True)
+        measured=self.root/'results/replay';measured.mkdir()
+        (baseline/'identity.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+            compiler={'loop-counts.so':'old'},input={'linked-ir.bc':'ir'})).encode()))
+        (baseline/'STATUS.md.gz').write_bytes(gzip.compress(b'canonical counts\n'))
+        replacement=self.root/'replacement.so';replacement.write_bytes(b'changed rule')
+        marker=self.root/'.build/wk-whole-kernel/single-pass-benchmark.json'
+        marker.parent.mkdir(parents=True);marker.write_text(json.dumps(dict(plugin='loop-counts.so',replacement=str(replacement))))
+        entry=SimpleNamespace(__file__=run.__file__,ROOT=self.root,CACHE=SimpleNamespace(run=baseline),
+            digest=run.digest,packed=run.packed)
+        def replay(args):
+            entry.CACHE=SimpleNamespace(run=measured)
+            (measured/'cache-metrics.json.gz').write_bytes(gzip.compress(json.dumps(dict(operations={})).encode()))
+            (measured/'summary.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+                delta={'compiled':0,'admitted':0,'closure_complete':0})).encode()))
+        entry.run_once=replay
+        with patch.object(run,'CACHE',None),patch.dict(sys.modules,{'__main__':entry}), \
+             patch.object(entry,'publish_status',create=True) as publish:
+            # This is the one-argument call in an already-running CLI watcher.
+            pending(SimpleNamespace(limit=0))
+        publish.assert_called_once_with(measured/'canonical-publication')
+        self.assertTrue((measured/'single-pass-timing.json.gz').exists())
+        self.assertFalse(marker.exists())
 
 
 if __name__=='__main__':unittest.main()

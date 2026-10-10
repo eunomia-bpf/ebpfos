@@ -3,6 +3,7 @@ import copy
 import gzip
 import json
 from pathlib import Path
+import sys
 import time
 
 
@@ -27,8 +28,17 @@ def restore(build, snapshot, replacements):
     return identity['lowering_stages']
 
 
-def pending(args):
-    import run
+def pending(args, runner=None):
+    # The CLI lives in __main__. Importing run again creates a different CACHE
+    # and silently skips the queued replay. The default also repairs already
+    # running watchers whose original caller passes only args.
+    if runner is None:
+        entry=sys.modules.get('__main__')
+        if getattr(entry,'__file__',None) and Path(entry.__file__).resolve()==Path(__file__).with_name('run.py').resolve():
+            runner=entry
+        else:
+            import run as runner
+    run=runner
     marker=run.ROOT/'.build/wk-whole-kernel/single-pass-benchmark.json'
     if args.limit or run.CACHE is None or not marker.exists():return
     baseline=run.CACHE.run
