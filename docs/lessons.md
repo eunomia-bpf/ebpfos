@@ -1078,6 +1078,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [Kernel CPU capacity was required to equal the test topology](lessons/kernel-cpu-capacity-versus-test-topology.md) — The compiler guest runner replaced an exact four-CPU build limit with capacity of at least four, retaining its actual four-CPU boot observation.
 - [A sequential tar reader stopped at concatenated gzip members](lessons/concatenated-gzip-tar-stream-reader.md) — Separate gzip decoding and sequential tar interpretation recovered complete cached verdicts after the first audit reader failed.
 - [A saved-verdict audit retained entire decoded archives](lessons/archive-audit-retained-whole-decoded-inputs.md) — Streaming complete records reduced full-audit memory while preserving every saved verdict and gzip footer check, without a measured speedup.
 - [A tar file object lost the input name used by its recorder](lessons/tar-file-object-lost-input-name.md) — An empty name produced zero captured members until instrumentation retained the actual archive input.
