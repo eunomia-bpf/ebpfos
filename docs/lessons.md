@@ -46,6 +46,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [Returning from initramfs unpack did not finish file release](lessons/initramfs-writers-outlived-unpack.md) — September 20 removed file-release calls; September 23 restored them in source, with no recorded exec witness.
+- [Compiling the script handler did not register it for exec](lessons/compiled-script-handler-was-not-registered.md) — Script registration added in source; actual compiled script launch remains **open**.
 - [A descriptor store needed its complete destination span](lessons/descriptor-store-complete-destination-span.md) — Exact ten-byte writes permit data-only attribution while short, crossing and callback-overlaid destinations stay unresolved.
 - [A control used an unavailable ElementType constructor](lessons/llvm-elementtype-attribute-construction.md) — The LLVM 18 typed-attribute API repaired a failed host control without removing its assembly operand contract.
 - [Mixed plugins can select an older inline helper](lessons/mixed-plugin-inline-helper-interposition.md) — Weak helper interposition hid a scoped header change; an ABI-only terminal kept held memory analyses unchanged.
