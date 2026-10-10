@@ -149,13 +149,13 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.
 - **07-31:** [A clean workload oracle coexisted with unresolved sanitizer races](../lessons/sanitizer-window-versus-report-attribution.md) — **Open historical diagnosis**; strict-KCSAN races unresolved, route retired.
 - **07-31:** [The analyzer required states the workload never forced readers to see](../lessons/scheduled-state-coverage.md) — Fixed in the recorded scope.
-- **07-31:** [BTF did not imply an fexit attachment site existed](../lessons/tracing-btf-without-ftrace-site.md) — Fixed in the recorded scope.
+- **07-31:** [BTF did not imply an fexit attachment site existed](../lessons/tracing-btf-without-ftrace-site.md) — Instrumentation repaired and normal/KASAN litmus observed; register/layout scope explicit, full sanitizer preflight negative.
 - **07-31:** [A faster workload overwhelmed its complete-history capture](../lessons/unbounded-evidence-capture.md) — Fixed in the recorded scope.
 - **07-31:** [A conditional subshell suppressed Bash failure exit](../lessons/conditional-subshell-errexit.md) — Host failure propagation repaired with a missing-image injection.
 - **07-31:** [A live KCSAN gauge was counted as cumulative activity](../lessons/live-gauge-versus-cumulative-engagement.md) — Gauge and cumulative activity separated; sanitizer proof remains **open**.
 - **07-31:** [Tracer arrival order did not define syscall real-time order](../lessons/tracer-arrival-versus-real-time.md) — Oracle ordering corrected in design; traced scope remained bounded.
 - **08-01:** [Recording teardown did not establish when it happened](../lessons/continuation-teardown-event-order.md) — Fixed in the recorded scope.
-- **08-01:** [Internal device numbers did not match the userspace map-key ABI](../lessons/device-number-abi-encoding.md) — Fixed in the recorded scope.
+- **08-01:** [Internal device numbers did not match the userspace map-key ABI](../lessons/device-number-abi-encoding.md) — Encoding repaired; later scoped KVM action engagement passed, full comparison invalid; compound ABI specification remains open.
 - **08-01:** [The guest root did not provide a writable mountpoint parent](../lessons/guest-mountpoint-parent.md) — Fixed in the recorded scope.
 - **08-01:** [A variable-length directory record used the wrong header size](../lessons/variable-dirent-header-size.md) — Historical parser repaired in host smoke; no performance result for that repair.
 - **08-01:** [The first-after-update sample followed an earlier state probe](../lessons/first-after-acknowledgement-was-already-probed.md) — Historical observation order repaired; later paired run remained invalid for resources.

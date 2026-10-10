@@ -234,7 +234,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Spills preserved a register class but lost its caller-frame identity](lessons/caller-frame-origin-through-spills.md) — Lost slot/frame facts and a genuine pointer-or-NULL join needed distinct explanations; more bindings did not close the named blocker.
 - [A discarded frame conflict could return on a later loop edge](lessons/forgotten-frame-conflict-at-loop-join.md) — Remember disagreement across repeated joins; contextual coverage remains inferred and open.
 - [Widening an unsigned value lost the intended 32-bit sign](lessons/signed-width-after-widening.md) — The retired executor treated signed 32-bit shifts and comparisons as positive 64-bit values.
-- [Internal device numbers did not match the userspace map-key ABI](lessons/device-number-abi-encoding.md) — Kernel s_dev and stat st_dev encoded the same device differently.
+- [Internal device numbers did not match the userspace map-key ABI](lessons/device-number-abi-encoding.md) — Internal/stat device encodings differed; later KVM actions engaged after repair, full performance preflight stayed invalid.
 - [LLVM’s stack diagnostic included the valid 512-byte boundary](lessons/px2-stack-diagnostic-boundary.md) — Three diagnosed frames equalled the stock limit rather than exceeding it.
 - [Native extension promises did not bound independent global inputs](lessons/scalar-entry-extension.md) — LLVM relied on zeroext callers while independent stock verification supplied an unconstrained scalar.
 - [The same UD2 assembly form represented warnings and terminal BUGs](lessons/warning-versus-terminal-traps.md) — Callsite exception metadata determined whether the trap could resume.
@@ -1056,7 +1056,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Relative artifact paths changed meaning inside workload children](lessons/workload-artifact-path-bases.md) — Bazel, nginx and Spindle setup used artifact paths under a different directory or prefix.
 - [Nginx’s default worker owner did not fit the mapped guest filesystem](lessons/nginx-mapped-guest-ownership.md) — Physical validation failed on chown before pathname selection was exercised.
 - [The collector looked for direct boot observations at nested depth](lessons/readdir-observation-depth.md) — All guest cells completed but a mistaken optional argument blocked publication.
-- [BTF did not imply an fexit attachment site existed](lessons/tracing-btf-without-ftrace-site.md) — The retirement probe loaded but could not install a trampoline in the configured kernel.
+- [BTF did not imply an fexit attachment site existed](lessons/tracing-btf-without-ftrace-site.md) — BTF did not supply the fexit patch site; paired probes needed saved arguments and matching register layouts.
 - [A remaining process-group member did not establish a live Spindle process](lessons/process-group-zombie-completion.md) — The source command finished but a process-group existence check rejected cleanup.
 - [A fresh ext4 filesystem was not an empty directory](lessons/ext4-lost-found-cleanup.md) — The cleanup predicate rejected mkfs’s expected lost+found after all workload files were removed.
 - [Unmount success was rejected by the wrong mountpoint exit code](lessons/mountpoint-exit-status-contract.md) — The harness expected 1 where util-linux reports 32 for an existing non-mountpoint.
