@@ -12,7 +12,7 @@ then host postprocessing raised `FileNotFoundError` for `summary.json.gz`.
 The guest archive and prototype's `results.json.gz` were already complete
 under `results/proto-loop-counter-direction-20261010/`.
 
-U's scoped compiler replay encountered a related host collision: after
+U's 2026-10-10 scoped replay, [b8dccdc7](https://github.com/eunomia-bpf/ebpfos/commit/b8dccdc7), encountered a related host collision: after
 symlinking LLVM plugins into its script directory, Python selected `types.so`
 instead of its standard-library `types` module, failing with
 `ImportError: dynamic module does not define module export function (PyInit_types)`.
@@ -55,5 +55,7 @@ does not turn successful guest loads into verifier rejections. This lookup
 collision differs from [duplicate main-module state](python-main-module-state.md).
 
 ## Related lessons
+
+Check binary/plugin names in the script directory too: `types.so` can shadow the standard library before the intended replay begins. The recorded `python3 -P` repair removes that unsafe search entry without changing product code or stock acceptance. Host import evidence remains separate from the later completed [subtraction-loop control](guarded-subtraction-loops.md).
 
 [Loop direction](px2-loop-counter-direction.md), [IR function order](ir-function-order-reporting.md), [Python main-module state](python-main-module-state.md), [guest output attribution](guest-output-attribution.md).

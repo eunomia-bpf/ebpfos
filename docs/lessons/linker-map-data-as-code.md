@@ -24,4 +24,4 @@ Inspect symbol type and actual section flags alongside map rows. Include allocat
 
 ## Related lessons
 
-[Incomplete native index](incomplete-native-caller-index.md), [native address escapes](native-caller-address-escapes.md), [ELF section identity](elf-section-name-versus-index.md), [machine census scope](machine-census-scope.md).
+[Incomplete native index](incomplete-native-caller-index.md), [native address escapes](native-caller-address-escapes.md), [ELF section identity](elf-section-name-versus-index.md), [assembly census parity](assembly-census-class-parity.md).
