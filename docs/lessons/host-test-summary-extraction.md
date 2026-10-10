@@ -8,6 +8,8 @@ On 2026-10-10 [3a338c64](https://github.com/eunomia-bpf/ebpfos/commit/3a338c64) 
 
 ## Root cause
 
+A later 2026-10-10 repair, [d46a365f](https://github.com/eunomia-bpf/ebpfos/commit/d46a365f), changes the generic [reader](../../scripts/results-records.py) to recognize exact standalone unittest `Ran … tests in …s` and `OK` lines. The [wait-caller reread](../history/data/m2-wait-callers-20261007.tar.gz.md) keeps the earlier 13-test/one-failure suite distinct from the later 19-test passing suite; the 311-test retained log supplies another control. An instruction trace merely containing `OK` stays excluded. This later repair is broader than `3a338c64`'s record-only recovery and still establishes no stock admission or new execution. The wait-caller extract's separate cap limitation remains.
+
 The selected-text extract omitted recognizable unittest/model completion lines. The correction's exact raw member and line numbers establish the omission. Its [commit](https://github.com/eunomia-bpf/ebpfos/commit/3a338c64) changes data records, not the generic reader, so a universal parser repair is not claimed. Inference: relying solely on the absence of selected observations can confuse unrecognized output with an empty run.
 
 ## Options and trade-offs
@@ -15,6 +17,8 @@ The selected-text extract omitted recognizable unittest/model completion lines. 
 Keeping an explicit unresolved extract is honest but leaves available evidence unread. Inferring success from a filename or archive presence fabricates evidence. Rereading retained raw recovers the original fields with small analysis effort and eight compact records; it does not reconstruct missing commands or tool identities. Adding a generic recognized-summary rule could prevent recurrence, but needs failure/partial-run controls and is not established by this commit. All choices leave Linux fidelity, stock acceptance and runtime cost unchanged. Distinguishing host models from execution/proof fits [Design Measurement](../design.md) and [AGENTS.md](../../AGENTS.md).
 
 ## Decision and rule location
+
+The later generic summary selection lives in [results-records.py](../../scripts/results-records.py); compact rereads retain original member/line coordinates and actual earlier failures. [Capped late-member omission](extract-cap-hides-later-members.md) is a separate coverage problem, not a host-verdict meaning.
 
 The cited retained-data analysis owns this repair; [AGENTS.md Execution evidence](../../AGENTS.md) owns honest scope and raw retention. The 1,061 event, 17 interleaving and 5,138 reference states are bounded model summaries, not proofs or KVM observations. Unknown invocation/image identity remains unknown.
 
