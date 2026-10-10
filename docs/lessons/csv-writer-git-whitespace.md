@@ -1,5 +1,11 @@
 # Default CSV line endings failed the Git whitespace check
 
+Valid CSV formatting can still conflict with repository publication checks. Opening a Python output stream with `newline=''` does not override the CSV writer's default record terminator.
+
+## What happened
+
+On 2026-10-10 [47979988](https://github.com/eunomia-bpf/ebpfos/commit/47979988) recorded the failure and preserved-value correction below.
+
 While publishing the [POSIX timer prototype](../../experiments/proto/posix-timer-pending/analysis.md),
 Python's `csv.DictWriter` used its default CRLF record terminator even though
 the file was opened with `newline=''`. `git diff --cached --check` flagged
@@ -7,12 +13,28 @@ all 37 lines as trailing whitespace. The failed check is retained in
 `results/px1-posix-timer-pending-20261010a/csv-crlf-check.log.gz`; the
 committed analysis cites that run and its adjacent CSV.
 
+## Root cause
+
 Setting `lineterminator='\n'` explicitly produced LF records, reduced the
 extract from 3,261 to 3,224 bytes and preserved every parsed field value.
 Opening with `newline=''` controls stream translation; it does not select
 the CSV writer's record terminator. CRLF was valid CSV, so this was a
 publishing-format issue, not an experiment failure.
 
+## Options and trade-offs
+
+Keeping CRLF preserves CSV validity but fails the observed Git whitespace check. Setting the writer's LF terminator is a small local publication fix and preserved every parsed field here. Replacing CSV with an informal text table would require more parsing effort and weaken machine-readable evidence; stripping bytes without comparing parsed records could corrupt quoted data. No choice changes Linux behavior, stock acceptance or runtime performance. The adjacent analysis/extract supports [Design Measurement](../design.md) and the existing execution-evidence rule.
+
+## Decision and rule location
+
 The prototype's extractor owns the formatting choice. Existing Git and
 execution-evidence rules remain in [AGENTS.md](../../AGENTS.md); no new
 repository rule or check is introduced.
+
+## Notice it early
+
+Inspect the writer dialect as well as the stream's newline setting. Run the existing Git whitespace check on the small staged extract, and compare parsed records before and after a formatting repair. Retain the failed check separately from the guest's actual verdict.
+
+## Related lessons
+
+[Timer notification invalidation](px1-posix-timer-pending-invalidation.md), [streaming CSV extraction](streaming-tar-text-wrapper.md), [archive relocation](archive-relocation.md).

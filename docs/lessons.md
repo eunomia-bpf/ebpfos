@@ -322,6 +322,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Measurement
 
+- [Head and tail previews omitted the middle of diagnostic logs](lessons/bounded-log-previews.md) — Bounded full-log extraction preserves middle diagnostics and distinguishes source coordinates from preview coordinates.
 - [Parent wait4 did not account for unreaped FxMark workers](lessons/wait4-without-reaped-workers-omitted-client-work.md) — A parent process resource record is not automatically the aggregate work of a multiprocess benchmark.
 - [An unreadable error log was treated as containing no error](lessons/unreadable-log-treated-as-no-error.md) — A log search needs to distinguish no matching error from failure to read the log.
 - [Filesystem initialization could continue inside a timed condition](lessons/filesystem-lazy-initialization-in-timing.md) — Formatting a filesystem can leave inode-table or journal initialization for later execution.
@@ -505,6 +506,9 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Infrastructure
 
+- [One metadata lock serialized independent cache input reads](lessons/cache-global-hash-lock.md) — Moving hashing outside the digest-map lock restored independent reads without a measured whole-image speedup.
+- [A text wrapper queried an absent tar-stream method](lessons/streaming-tar-text-wrapper.md) — Decoding sequential binary member lines avoided a seekability query that stopped CSV extraction.
+- [Default CSV line endings failed the Git whitespace check](lessons/csv-writer-git-whitespace.md) — An explicit LF record terminator preserved parsed values and repaired publication formatting.
 - [A language package changed the English PDF section labels](lessons/language-package-changed-english-section-labels.md) — A document package can alter generated headings even when all authored prose is English.
 - [The worker I/O probe ran before nginx started](lessons/worker-probe-before-worker-start.md) — A worker-specific probe cannot test the intended process before it has been spawned and discovered.
 - [Successful printing masked a failed report expression](lessons/command-substitution-error-masked-by-output.md) — A shell command that prints the result of a failed command substitution can itself succeed.
