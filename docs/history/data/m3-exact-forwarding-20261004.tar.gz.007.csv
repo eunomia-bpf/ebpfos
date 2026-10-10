@@ -1,377 +1,4 @@
 member,line_in_preview,record,key,value
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[6][2],448
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[6][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[7].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[7][0],component_entries
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[7][1],typedef atomic64_t(struct (anon) layout=8f121bc0c6ff8eb69e7f095fa6132bf02308ac251eae17ff1e5d86ba30a5064e)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[7][2],512
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[7][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[8].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[8][0],hardirq_entries
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[8][1],typedef atomic64_t(struct (anon) layout=8f121bc0c6ff8eb69e7f095fa6132bf02308ac251eae17ff1e5d86ba30a5064e)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[8][2],576
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[8][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[9].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[9][0],faults
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[9][1],typedef atomic64_t(struct (anon) layout=8f121bc0c6ff8eb69e7f095fa6132bf02308ac251eae17ff1e5d86ba30a5064e)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[9][2],640
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].fields[9][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].size,88
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.completion_route[0].version,052c13d824b8a1f93ae75ce888bf2df81b47e6dd3dfc3b86e795f2e69c9c5413
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].btf_id,32117
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].canonical_field_types.length,6
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].canonical_field_types[0],struct list_head layout=cbdc9c4cf87fb932292f1dbef8da29885ed2ce2efb9021b72e3bdcc7fe010fb5
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].canonical_field_types[1],ptr(struct aggregate_device)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].canonical_field_types[2],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].canonical_field_types[3],ptr(const (anon)(struct component_ops))
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].canonical_field_types[4],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].canonical_field_types[5],ptr(struct device)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields.length,6
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[0][0],node
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[0][1],struct list_head layout=cbdc9c4cf87fb932292f1dbef8da29885ed2ce2efb9021b72e3bdcc7fe010fb5
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[1][0],adev
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[1][1],ptr(struct aggregate_device)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[1][2],128
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[2].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[2][0],bound
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[2][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[2][2],192
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[2][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[3].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[3][0],ops
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[3][1],ptr(const (anon)(struct component_ops))
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[3][2],256
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[3][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[4].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[4][0],subcomponent
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[4][1],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[4][2],320
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[4][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[5].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[5][0],dev
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[5][1],ptr(struct device)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[5][2],384
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].fields[5][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].size,56
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component[0].version,de3a8239502bd90451e2ac217707efec0c703a38a820550874302cf99a986a66
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].btf_id,32128
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].canonical_field_types.length,2
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].canonical_field_types[0],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].canonical_field_types[1],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].fields.length,2
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].fields[0][0],bind
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].fields[0][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].fields[1][0],unbind
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].fields[1][1],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].fields[1][2],64
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].size,16
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_master_ops[0].version,941782321dc7331073c7497ccb94c1b70c9efe98db3f619dfb7f6ec0f4386ac0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].btf_id,32129
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].canonical_field_types.length,3
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].canonical_field_types[0],"[""INT"",""unsigned long"",8,""(none)"",0,64]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].canonical_field_types[1],"[""INT"",""unsigned long"",8,""(none)"",0,64]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].canonical_field_types[2],ptr(struct component_match_array)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields.length,3
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[0][0],alloc
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[0][1],"typedef size_t(typedef __kernel_size_t(typedef __kernel_ulong_t([""INT"",""unsigned long"",8,""(none)"",0,64])))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[1][0],num
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[1][1],"typedef size_t(typedef __kernel_size_t(typedef __kernel_ulong_t([""INT"",""unsigned long"",8,""(none)"",0,64])))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[1][2],64
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[2].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[2][0],compare
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[2][1],ptr(struct component_match_array)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[2][2],128
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].fields[2][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].size,24
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match[0].version,f8484f2c0addf15386f794b002136344c91b43b0b4a278b9d69eac6e504bfa26
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].btf_id,32132
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].canonical_field_types.length,6
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].canonical_field_types[0],ptr(void)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].canonical_field_types[1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)"",""ptr(void)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].canonical_field_types[2],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""ptr(void)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].canonical_field_types[3],"ptr([""fn"",""void"",[""ptr(struct device)"",""ptr(void)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].canonical_field_types[4],ptr(struct component)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].canonical_field_types[5],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields.length,6
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[0][0],data
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[0][1],ptr(void)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[1][0],compare
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[1][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)"",""ptr(void)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[1][2],64
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[2].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[2][0],compare_typed
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[2][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""ptr(void)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[2][2],128
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[2][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[3].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[3][0],release
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[3][1],"ptr([""fn"",""void"",[""ptr(struct device)"",""ptr(void)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[3][2],192
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[3][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[4].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[4][0],component
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[4][1],ptr(struct component)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[4][2],256
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[4][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[5].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[5][0],duplicate
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[5][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[5][2],320
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].fields[5][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].size,48
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_match_array[0].version,6e0be53d255f6460de9f4f3903568894a3ccde705462ce1ac50daa888db2efe7
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].btf_id,32134
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].canonical_field_types.length,2
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].canonical_field_types[0],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)"",""ptr(struct device)"",""ptr(void)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].canonical_field_types[1],"ptr([""fn"",""void"",[""ptr(struct device)"",""ptr(struct device)"",""ptr(void)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].fields.length,2
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].fields[0][0],bind
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].fields[0][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)"",""ptr(struct device)"",""ptr(void)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].fields[1][0],unbind
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].fields[1][1],"ptr([""fn"",""void"",[""ptr(struct device)"",""ptr(struct device)"",""ptr(void)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].fields[1][2],64
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].size,16
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.component_ops[0].version,970807305d3fa7af6c975e5072f5b401fa66ad3f6fb3d79871c16dbb6310eab3
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].btf_id,32139
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].canonical_field_types.length,3
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].canonical_field_types[0],"array[2]([""INT"",""unsigned char"",1,""(none)"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].canonical_field_types[1],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].canonical_field_types[2],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr([\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8])"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",""ptr([\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""ptr(void)\"",\""[\\\""INT\\\"",\\\""unsigned long\\\"",8,\\\""(none)\\\"",0,64]\""]])"",""ptr([\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""ptr(void)\"",\""[\\\""INT\\\"",\\\""unsigned long\\\"",8,\\\""(none)\\\"",0,64]\""]])"",""ptr([\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8])"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",""ptr([\""fn\"",\""void\"",[\""ptr([\\\""INT\\\"",\\\""char\\\"",1,\\\""(none)\\\"",0,8])\""]])""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields.length,3
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[0][0],magic
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[0][1],"array[2]([""INT"",""unsigned char"",1,""(none)"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[1][0],name
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[1][1],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[1][2],64
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[2].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[2][0],decompressor
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[2][1],"typedef decompress_fn(ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr([\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8])"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",""ptr([\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""ptr(void)\"",\""[\\\""INT\\\"",\\\""unsigned long\\\"",8,\\\""(none)\\\"",0,64]\""]])"",""ptr([\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""ptr(void)\"",\""[\\\""INT\\\"",\\\""unsigned long\\\"",8,\\\""(none)\\\"",0,64]\""]])"",""ptr([\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8])"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",""ptr([\""fn\"",\""void\"",[\""ptr([\\\""INT\\\"",\\\""char\\\"",1,\\\""(none)\\\"",0,8])\""]])""]]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[2][2],128
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].fields[2][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].size,24
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.compress_format[0].version,10da9cf01f017a7e1910e5e7440bbb8ae4a145cf2ad546f8b7d921ecc545c455
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].btf_id,32150
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].canonical_field_types.length,7
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].canonical_field_types[0],ptr(const (anon)(struct consw))
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].canonical_field_types[1],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].canonical_field_types[2],ptr(struct device)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].canonical_field_types[3],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].canonical_field_types[4],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].canonical_field_types[5],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].canonical_field_types[6],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields.length,7
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[0][0],con
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[0][1],ptr(const (anon)(struct consw))
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[1][0],desc
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[1][1],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[1][2],64
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[2].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[2][0],dev
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[2][1],ptr(struct device)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[2][2],128
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[2][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[3].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[3][0],node
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[3][1],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[3][2],192
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[3][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[4].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[4][0],first
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[4][1],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[4][2],224
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[4][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[5].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[5][0],last
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[5][1],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[5][2],256
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[5][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[6].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[6][0],flag
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[6][1],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[6][2],288
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].fields[6][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].size,40
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.con_driver[0].version,e47000b7cdda663d65a748966f0f0c6ba2261df28111a0c34e9770ebdbdd3180
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].btf_id,32194
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types.length,29
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[0],"array[16]([""INT"",""char"",1,""(none)"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[1],"ptr([""fn"",""void"",[""ptr(struct console)"",""ptr(const([\""INT\"",\""char\"",1,\""(none)\"",0,8]))"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[2],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct console)"",""ptr([\""INT\"",\""char\"",1,\""(none)\"",0,8])"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[3],"ptr([""fn"",""ptr(struct tty_driver)"",[""ptr(struct console)"",""ptr([\""INT\"",\""int\"",4,\""SIGNED\"",0,32])""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[4],"ptr([""fn"",""void"",[]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[5],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct console)"",""ptr([\""INT\"",\""char\"",1,\""(none)\"",0,8])""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[6],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct console)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[7],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct console)"",""ptr([\""INT\"",\""char\"",1,\""(none)\"",0,8])"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""ptr([\""INT\"",\""char\"",1,\""(none)\"",0,8])""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[8],"[""INT"",""short"",2,""SIGNED"",0,16]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[9],"[""INT"",""short"",2,""SIGNED"",0,16]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[10],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[11],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[12],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[13],"[""INT"",""unsigned long long"",8,""(none)"",0,64]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[14],"[""INT"",""unsigned long"",8,""(none)"",0,64]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[15],ptr(void)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[16],struct hlist_node layout=e57b627ce70145e2c4c767cfdfcb7b01a4e293773b26d818049987bfc6f43507
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[17],"ptr([""fn"",""void"",[""ptr(struct console)"",""ptr(struct nbcon_write_context)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[18],"ptr([""fn"",""void"",[""ptr(struct console)"",""ptr(struct nbcon_write_context)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[19],"ptr([""fn"",""void"",[""ptr(struct console)"",""ptr([\""INT\"",\""unsigned long\"",8,\""(none)\"",0,64])""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[20],"ptr([""fn"",""void"",[""ptr(struct console)"",""[\""INT\"",\""unsigned long\"",8,\""(none)\"",0,64]""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[21],typedef atomic_t(struct (anon) layout=79c46a040be84ae182750b2e26c456ce8a79d36003b746b4b831ec9a42351210)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[22],typedef atomic_long_t(typedef atomic64_t(struct (anon) layout=80478f35ab5e3fbff84c21e011ebbbbaeb798399a24010bcd25f2043c8b0de3c))
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[23],struct nbcon_context layout=07f6445ad18acb4b4a760549e51c7ff0b1a8a43e7ca1326d1bdcf27fef8608ae
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[24],typedef atomic_long_t(typedef atomic64_t(struct (anon) layout=80478f35ab5e3fbff84c21e011ebbbbaeb798399a24010bcd25f2043c8b0de3c))
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[25],ptr(struct printk_buffers)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[26],ptr(struct task_struct)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[27],struct rcuwait layout=a6a546936039313ab498280484c9fae0c7644b13b5cc752fb90ae306a5164ceb
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].canonical_field_types[28],struct irq_work layout=2e9db825c671a2a35331590ca00175fe8e4e8d305901c9777350736f94e3fbe6
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields.length,29
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[0][0],name
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[0][1],"array[16]([""INT"",""char"",1,""(none)"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[1][0],write
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[1][1],"ptr([""fn"",""void"",[""ptr(struct console)"",""ptr(const([\""INT\"",\""char\"",1,\""(none)\"",0,8]))"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[1][2],128
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[2].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[2][0],read
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[2][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct console)"",""ptr([\""INT\"",\""char\"",1,\""(none)\"",0,8])"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[2][2],192
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[2][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[3].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[3][0],device
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[3][1],"ptr([""fn"",""ptr(struct tty_driver)"",[""ptr(struct console)"",""ptr([\""INT\"",\""int\"",4,\""SIGNED\"",0,32])""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[3][2],256
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[3][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[4].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[4][0],unblank
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[4][1],"ptr([""fn"",""void"",[]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[4][2],320
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[4][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[5].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[5][0],setup
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[5][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct console)"",""ptr([\""INT\"",\""char\"",1,\""(none)\"",0,8])""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[5][2],384
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[5][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[6].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[6][0],exit
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[6][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct console)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[6][2],448
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[6][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[7].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[7][0],match
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[7][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct console)"",""ptr([\""INT\"",\""char\"",1,\""(none)\"",0,8])"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""ptr([\""INT\"",\""char\"",1,\""(none)\"",0,8])""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[7][2],512
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[7][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[8].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[8][0],flags
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[8][1],"[""INT"",""short"",2,""SIGNED"",0,16]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[8][2],576
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[8][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[9].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[9][0],index
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[9][1],"[""INT"",""short"",2,""SIGNED"",0,16]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[9][2],592
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[9][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[10].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[10][0],cflag
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[10][1],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[10][2],608
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[10][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[11].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[11][0],ispeed
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[11][1],"typedef uint([""INT"",""unsigned int"",4,""(none)"",0,32])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[11][2],640
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[11][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[12].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[12][0],ospeed
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[12][1],"typedef uint([""INT"",""unsigned int"",4,""(none)"",0,32])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[12][2],672
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[12][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[13].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[13][0],seq
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[13][1],"typedef u64(typedef __u64([""INT"",""unsigned long long"",8,""(none)"",0,64]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[13][2],704
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[13][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[14].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[14][0],dropped
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[14][1],"[""INT"",""unsigned long"",8,""(none)"",0,64]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[14][2],768
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[14][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[15].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[15][0],data
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[15][1],ptr(void)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[15][2],832
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[15][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[16].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[16][0],node
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[16][1],struct hlist_node layout=e57b627ce70145e2c4c767cfdfcb7b01a4e293773b26d818049987bfc6f43507
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[16][2],896
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[16][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[17].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[17][0],write_atomic
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[17][1],"ptr([""fn"",""void"",[""ptr(struct console)"",""ptr(struct nbcon_write_context)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[17][2],1024
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[17][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[18].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[18][0],write_thread
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[18][1],"ptr([""fn"",""void"",[""ptr(struct console)"",""ptr(struct nbcon_write_context)""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[18][2],1088
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[18][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[19].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[19][0],device_lock
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[19][1],"ptr([""fn"",""void"",[""ptr(struct console)"",""ptr([\""INT\"",\""unsigned long\"",8,\""(none)\"",0,64])""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[19][2],1152
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[19][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[20].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[20][0],device_unlock
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[20][1],"ptr([""fn"",""void"",[""ptr(struct console)"",""[\""INT\"",\""unsigned long\"",8,\""(none)\"",0,64]""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[20][2],1216
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[20][3],0
 m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[21].length,4
 m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[21][0],nbcon_state
 m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.console[0].fields[21][1],typedef atomic_t(struct (anon) layout=79c46a040be84ae182750b2e26c456ce8a79d36003b746b4b831ec9a42351210)
@@ -7314,3 +6941,388 @@ m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_dma_pa
 m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_dma_parameters[0].fields[2][2],64
 m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_dma_parameters[0].fields[2][3],0
 m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_dma_parameters[0].size,16
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_dma_parameters[0].version,0468b8074913d2f76092d822a1b70fe8c81199eb0b3cc40590251118ed9bfa6f
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].btf_id,33224
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types.length,20
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[0],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[1],ptr(const (anon)(struct bus_type))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[2],ptr(struct module)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[3],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[4],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[5],"[""ENUM"",""probe_type"",4,""UNSIGNED"",[[""PROBE_DEFAULT_STRATEGY"",0],[""PROBE_PREFER_ASYNCHRONOUS"",1],[""PROBE_FORCE_SYNCHRONOUS"",2]]]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[6],ptr(const (anon)(struct of_device_id))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[7],ptr(const (anon)(struct acpi_device_id))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[8],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[9],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[10],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[11],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[12],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)"",""struct pm_message layout=7bd3d76abb2c82350017a95ebdd8e658541d97cc26a6fe1b45fadfa98e3be172""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[13],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[14],ptr(ptr(const (anon)(struct attribute_group)))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[15],ptr(ptr(const (anon)(struct attribute_group)))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[16],ptr(const (anon)(struct dev_pm_ops))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[17],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[18],ptr(struct driver_private)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].canonical_field_types[19],struct (anon) layout=2c9ca6f95be988350e77be63842190efae6fc4398a6f97b48f9f037b5c76591b
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields.length,20
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[0][0],name
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[0][1],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[1][0],bus
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[1][1],ptr(const (anon)(struct bus_type))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[1][2],64
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[2].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[2][0],owner
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[2][1],ptr(struct module)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[2][2],128
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[2][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[3].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[3][0],mod_name
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[3][1],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[3][2],192
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[3][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[4].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[4][0],suppress_bind_attrs
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[4][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[4][2],256
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[4][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[5].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[5][0],probe_type
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[5][1],"[""ENUM"",""probe_type"",4,""UNSIGNED"",[[""PROBE_DEFAULT_STRATEGY"",0],[""PROBE_PREFER_ASYNCHRONOUS"",1],[""PROBE_FORCE_SYNCHRONOUS"",2]]]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[5][2],288
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[5][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[6].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[6][0],of_match_table
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[6][1],ptr(const (anon)(struct of_device_id))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[6][2],320
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[6][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[7].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[7][0],acpi_match_table
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[7][1],ptr(const (anon)(struct acpi_device_id))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[7][2],384
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[7][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[8].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[8][0],probe
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[8][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[8][2],448
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[8][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[9].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[9][0],sync_state
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[9][1],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[9][2],512
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[9][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[10].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[10][0],remove
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[10][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[10][2],576
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[10][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[11].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[11][0],shutdown
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[11][1],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[11][2],640
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[11][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[12].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[12][0],suspend
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[12][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)"",""typedef pm_message_t(struct pm_message layout=7bd3d76abb2c82350017a95ebdd8e658541d97cc26a6fe1b45fadfa98e3be172)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[12][2],704
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[12][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[13].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[13][0],resume
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[13][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[13][2],768
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[13][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[14].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[14][0],groups
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[14][1],ptr(ptr(const (anon)(struct attribute_group)))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[14][2],832
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[14][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[15].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[15][0],dev_groups
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[15][1],ptr(ptr(const (anon)(struct attribute_group)))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[15][2],896
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[15][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[16].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[16][0],pm
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[16][1],ptr(const (anon)(struct dev_pm_ops))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[16][2],960
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[16][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[17].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[17][0],coredump
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[17][1],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[17][2],1024
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[17][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[18].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[18][0],p
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[18][1],ptr(struct driver_private)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[18][2],1088
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[18][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[19].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[19][0],p_cb
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[19][1],struct (anon) layout=2c9ca6f95be988350e77be63842190efae6fc4398a6f97b48f9f037b5c76591b
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[19][2],1152
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].fields[19][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].size,152
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[0].version,0f29ee9c2c2777199501968b551fee9ebcb31d651390292dfd9eebdb963a1049
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].btf_id,33225
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types.length,20
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[0],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[1],ptr(const (anon)(struct bus_type))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[2],ptr(struct module)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[3],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[4],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[5],"[""ENUM"",""probe_type"",4,""UNSIGNED"",[[""PROBE_DEFAULT_STRATEGY"",0],[""PROBE_PREFER_ASYNCHRONOUS"",1],[""PROBE_FORCE_SYNCHRONOUS"",2]]]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[6],ptr(const (anon)(struct of_device_id))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[7],ptr(const (anon)(struct acpi_device_id))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[8],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[9],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[10],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[11],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[12],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)"",""struct pm_message layout=7bd3d76abb2c82350017a95ebdd8e658541d97cc26a6fe1b45fadfa98e3be172""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[13],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[14],ptr(ptr(const (anon)(struct attribute_group)))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[15],ptr(ptr(const (anon)(struct attribute_group)))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[16],ptr(const (anon)(struct dev_pm_ops))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[17],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[18],ptr(struct driver_private)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].canonical_field_types[19],struct (anon) layout=2c9ca6f95be988350e77be63842190efae6fc4398a6f97b48f9f037b5c76591b
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields.length,20
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[0][0],name
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[0][1],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[1][0],bus
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[1][1],ptr(const (anon)(struct bus_type))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[1][2],64
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[2].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[2][0],owner
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[2][1],ptr(struct module)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[2][2],128
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[2][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[3].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[3][0],mod_name
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[3][1],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[3][2],192
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[3][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[4].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[4][0],suppress_bind_attrs
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[4][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[4][2],256
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[4][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[5].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[5][0],probe_type
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[5][1],"[""ENUM"",""probe_type"",4,""UNSIGNED"",[[""PROBE_DEFAULT_STRATEGY"",0],[""PROBE_PREFER_ASYNCHRONOUS"",1],[""PROBE_FORCE_SYNCHRONOUS"",2]]]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[5][2],288
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[5][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[6].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[6][0],of_match_table
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[6][1],ptr(const (anon)(struct of_device_id))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[6][2],320
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[6][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[7].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[7][0],acpi_match_table
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[7][1],ptr(const (anon)(struct acpi_device_id))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[7][2],384
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[7][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[8].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[8][0],probe
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[8][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[8][2],448
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[8][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[9].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[9][0],sync_state
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[9][1],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[9][2],512
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[9][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[10].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[10][0],remove
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[10][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[10][2],576
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[10][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[11].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[11][0],shutdown
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[11][1],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[11][2],640
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[11][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[12].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[12][0],suspend
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[12][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)"",""typedef pm_message_t(struct pm_message layout=7bd3d76abb2c82350017a95ebdd8e658541d97cc26a6fe1b45fadfa98e3be172)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[12][2],704
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[12][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[13].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[13][0],resume
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[13][1],"ptr([""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[13][2],768
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[13][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[14].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[14][0],groups
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[14][1],ptr(ptr(const (anon)(struct attribute_group)))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[14][2],832
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[14][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[15].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[15][0],dev_groups
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[15][1],ptr(ptr(const (anon)(struct attribute_group)))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[15][2],896
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[15][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[16].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[16][0],pm
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[16][1],ptr(const (anon)(struct dev_pm_ops))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[16][2],960
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[16][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[17].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[17][0],coredump
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[17][1],"ptr([""fn"",""void"",[""ptr(struct device)""]])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[17][2],1024
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[17][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[18].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[18][0],p
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[18][1],ptr(struct driver_private)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[18][2],1088
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[18][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[19].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[19][0],p_cb
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[19][1],struct (anon) layout=2c9ca6f95be988350e77be63842190efae6fc4398a6f97b48f9f037b5c76591b
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[19][2],1152
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].fields[19][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].size,152
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_driver[1].version,0f29ee9c2c2777199501968b551fee9ebcb31d651390292dfd9eebdb963a1049
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].btf_id,33245
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].canonical_field_types.length,11
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].canonical_field_types[0],ptr(struct device)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].canonical_field_types[1],struct list_head layout=cbdc9c4cf87fb932292f1dbef8da29885ed2ce2efb9021b72e3bdcc7fe010fb5
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].canonical_field_types[2],ptr(struct device)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].canonical_field_types[3],struct list_head layout=cbdc9c4cf87fb932292f1dbef8da29885ed2ce2efb9021b72e3bdcc7fe010fb5
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].canonical_field_types[4],struct device layout=8db54e68be21c52c0e0b871c5312a1ed524303c8891757e8e750de0b7c840aa9
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].canonical_field_types[5],"[""ENUM"",""device_link_state"",4,""SIGNED"",[[""DL_STATE_NONE"",-1],[""DL_STATE_DORMANT"",0],[""DL_STATE_AVAILABLE"",1],[""DL_STATE_CONSUMER_PROBE"",2],[""DL_STATE_ACTIVE"",3],[""DL_STATE_SUPPLIER_UNBIND"",4]]]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].canonical_field_types[6],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].canonical_field_types[7],struct refcount_struct layout=b541b489ffbe357deb5af9b9ce883a929e77750f8f63fb5f19d490b325a39972
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].canonical_field_types[8],struct kref layout=af6ee0a5879cfc976cbda847b7874adc9d42cffe61ccc29ebd939321773ee325
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].canonical_field_types[9],struct work_struct layout=2f2221eef93237fb6ee3692c8cffd6c8de9083841e18619a1227f73f0893e9dd
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].canonical_field_types[10],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields.length,11
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[0][0],supplier
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[0][1],ptr(struct device)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[1][0],s_node
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[1][1],struct list_head layout=cbdc9c4cf87fb932292f1dbef8da29885ed2ce2efb9021b72e3bdcc7fe010fb5
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[1][2],64
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[2].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[2][0],consumer
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[2][1],ptr(struct device)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[2][2],192
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[2][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[3].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[3][0],c_node
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[3][1],struct list_head layout=cbdc9c4cf87fb932292f1dbef8da29885ed2ce2efb9021b72e3bdcc7fe010fb5
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[3][2],256
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[3][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[4].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[4][0],link_dev
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[4][1],struct device layout=3ddd0d16a79a47e864643c91d551917e7fc886b4781e4c4e9e463027fad3bd8f
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[4][2],384
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[4][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[5].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[5][0],status
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[5][1],"[""ENUM"",""device_link_state"",4,""SIGNED"",[[""DL_STATE_NONE"",-1],[""DL_STATE_DORMANT"",0],[""DL_STATE_AVAILABLE"",1],[""DL_STATE_CONSUMER_PROBE"",2],[""DL_STATE_ACTIVE"",3],[""DL_STATE_SUPPLIER_UNBIND"",4]]]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[5][2],4096
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[5][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[6].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[6][0],flags
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[6][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[6][2],4128
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[6][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[7].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[7][0],rpm_active
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[7][1],typedef refcount_t(struct refcount_struct layout=b541b489ffbe357deb5af9b9ce883a929e77750f8f63fb5f19d490b325a39972)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[7][2],4160
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[7][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[8].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[8][0],kref
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[8][1],struct kref layout=0c0e3d795097eec28be0b0ccafbf3ca9770f382affa8f7bf88210717ee5bd1aa
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[8][2],4192
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[8][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[9].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[9][0],rm_work
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[9][1],struct work_struct layout=ef1a1dbacd38f36449604d165bb4adfcd1e7fbeb0d07252bc56c5d6f958f9c5b
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[9][2],4224
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[9][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[10].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[10][0],supplier_preactivated
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[10][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[10][2],4480
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].fields[10][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].size,568
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_link[0].version,d4b97bfa18d768779a6100abaea6f78ac59a5252ef54539ea970218c106504f2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].btf_id,33283
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].canonical_field_types.length,11
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].canonical_field_types[0],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].canonical_field_types[1],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].canonical_field_types[2],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].canonical_field_types[3],struct fwnode_handle layout=6e0cd49595b6d8bb2b4eec60a11bab096981b989a8a2d21361e256f80285466f
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].canonical_field_types[4],ptr(struct property)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].canonical_field_types[5],ptr(struct property)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].canonical_field_types[6],ptr(struct device_node)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].canonical_field_types[7],ptr(struct device_node)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].canonical_field_types[8],ptr(struct device_node)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].canonical_field_types[9],"[""INT"",""unsigned long"",8,""(none)"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].canonical_field_types[10],ptr(void)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields.length,11
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[0][0],name
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[0][1],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[1][0],phandle
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[1][1],"typedef phandle(typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32])))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[1][2],64
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[2].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[2][0],full_name
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[2][1],"ptr(const([""INT"",""char"",1,""(none)"",0,8]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[2][2],128
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[2][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[3].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[3][0],fwnode
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[3][1],struct fwnode_handle layout=6e0cd49595b6d8bb2b4eec60a11bab096981b989a8a2d21361e256f80285466f
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[3][2],192
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[3][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[4].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[4][0],properties
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[4][1],ptr(struct property)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[4][2],704
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[4][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[5].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[5][0],deadprops
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[5][1],ptr(struct property)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[5][2],768
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[5][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[6].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[6][0],parent
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[6][1],ptr(struct device_node)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[6][2],832
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[6][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[7].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[7][0],child
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[7][1],ptr(struct device_node)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[7][2],896
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[7][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[8].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[8][0],sibling
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[8][1],ptr(struct device_node)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[8][2],960
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[8][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.device_node[0].fields[9].length,4

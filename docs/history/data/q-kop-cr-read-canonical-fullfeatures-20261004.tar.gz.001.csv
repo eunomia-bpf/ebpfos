@@ -10,6 +10,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/whole-forms.tsv,0,json,columns[5],
 q-kop-cr-read-canonical-fullfeatures-20261004/whole-forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/whole-forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/whole-forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/whole-forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/whole-forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/whole-forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/whole-forms.tsv,0,json,counts.kind.module_asm,16233
@@ -38,6 +39,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/inventory/functions.tsv,0,json,col
 q-kop-cr-read-canonical-fullfeatures-20261004/inventory/functions.tsv,0,json,columns[13],unit
 q-kop-cr-read-canonical-fullfeatures-20261004/inventory/functions.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/inventory/functions.tsv,0,json,header_recognized,true
+q-kop-cr-read-canonical-fullfeatures-20261004/inventory/functions.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/inventory/functions.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/inventory/functions.tsv,0,json,schema_source,named header
 q-kop-cr-read-canonical-fullfeatures-20261004/inventory/functions.tsv,0,json,outcomes.length,0
@@ -62,6 +64,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/inventory/bindings.tsv,0,json,colu
 q-kop-cr-read-canonical-fullfeatures-20261004/inventory/bindings.tsv,0,json,columns[3],native_address
 q-kop-cr-read-canonical-fullfeatures-20261004/inventory/bindings.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/inventory/bindings.tsv,0,json,header_recognized,true
+q-kop-cr-read-canonical-fullfeatures-20261004/inventory/bindings.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/inventory/bindings.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/inventory/bindings.tsv,0,json,schema_source,named header
 q-kop-cr-read-canonical-fullfeatures-20261004/inventory/bindings.tsv,0,json,outcomes.length,0
@@ -74,6 +77,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/preflight.tsv,0,json,columns[2],re
 q-kop-cr-read-canonical-fullfeatures-20261004/preflight.tsv,0,json,columns[3],koperation_class
 q-kop-cr-read-canonical-fullfeatures-20261004/preflight.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/preflight.tsv,0,json,header_recognized,true
+q-kop-cr-read-canonical-fullfeatures-20261004/preflight.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/preflight.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/preflight.tsv,0,json,schema_source,named header
 q-kop-cr-read-canonical-fullfeatures-20261004/preflight.tsv,0,json,counts.reason_id.12578,756
@@ -2469,6 +2473,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/6430/forms.tsv,0,json,columns
 q-kop-cr-read-canonical-fullfeatures-20261004/work/6430/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/6430/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/6430/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/6430/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/6430/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/6430/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/6430/forms.tsv,0,json,counts.kind.asm,19
@@ -2554,6 +2559,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/10529/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10529/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10529/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10529/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/10529/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10529/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10529/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10529/forms.tsv,0,json,counts.kind.asm,71
@@ -2608,6 +2614,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/13595/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13595/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13595/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13595/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/13595/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13595/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13595/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13595/forms.tsv,0,json,counts.kind.asm,11
@@ -2677,6 +2684,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/12985/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12985/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12985/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12985/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/12985/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12985/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12985/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12985/forms.tsv,0,json,counts.kind.asm,78
@@ -2906,6 +2914,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/4308/forms.tsv,0,json,columns
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4308/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4308/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4308/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/4308/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4308/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4308/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4308/forms.tsv,0,json,counts.kind.asm,52
@@ -2947,6 +2956,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/13069/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13069/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13069/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13069/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/13069/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13069/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13069/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13069/forms.tsv,0,json,counts.kind.asm,57
@@ -2981,6 +2991,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/13070/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13070/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13070/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13070/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/13070/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13070/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13070/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13070/forms.tsv,0,json,counts.kind.asm,50
@@ -3097,6 +3108,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/10511/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10511/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10511/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10511/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/10511/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10511/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10511/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10511/forms.tsv,0,json,counts.kind.asm,111
@@ -3173,6 +3185,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/4465/forms.tsv,0,json,columns
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4465/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4465/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4465/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/4465/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4465/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4465/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4465/forms.tsv,0,json,counts.kind.asm,52
@@ -3269,6 +3282,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/14154/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/14154/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/14154/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/14154/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/14154/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/14154/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/14154/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/14154/forms.tsv,0,json,counts.kind.asm,78
@@ -3321,6 +3335,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/4304/forms.tsv,0,json,columns
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4304/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4304/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4304/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/4304/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4304/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4304/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4304/forms.tsv,0,json,counts.kind.asm,23
@@ -3438,6 +3453,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/18191/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/18191/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/18191/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/18191/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/18191/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/18191/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/18191/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/18191/forms.tsv,0,json,counts.kind.asm,40
@@ -3506,6 +3522,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/12619/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12619/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12619/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12619/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/12619/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12619/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12619/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12619/forms.tsv,0,json,counts.kind.asm,6
@@ -3555,6 +3572,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/13066/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13066/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13066/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13066/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/13066/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13066/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13066/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13066/forms.tsv,0,json,counts.kind.asm,66
@@ -3608,6 +3626,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/4745/forms.tsv,0,json,columns
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4745/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4745/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4745/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/4745/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4745/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4745/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4745/forms.tsv,0,json,counts.kind.asm,23
@@ -3739,6 +3758,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/4309/forms.tsv,0,json,columns
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4309/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4309/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4309/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/4309/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4309/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4309/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4309/forms.tsv,0,json,counts.kind.asm,22
@@ -3829,6 +3849,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/6455/forms.tsv,0,json,columns
 q-kop-cr-read-canonical-fullfeatures-20261004/work/6455/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/6455/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/6455/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/6455/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/6455/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/6455/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/6455/forms.tsv,0,json,counts.kind.asm,5
@@ -3938,6 +3959,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/4302/forms.tsv,0,json,columns
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4302/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4302/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4302/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/4302/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4302/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4302/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4302/forms.tsv,0,json,counts.kind.asm,45
@@ -3987,6 +4009,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/4502/forms.tsv,0,json,columns
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4502/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4502/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4502/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/4502/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4502/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4502/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/4502/forms.tsv,0,json,counts.kind.asm,58
@@ -4055,6 +4078,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/13337/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13337/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13337/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13337/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/13337/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13337/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13337/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13337/forms.tsv,0,json,counts.kind.asm,56
@@ -4096,6 +4120,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/13763/forms.tsv,0,json,rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13763/forms.tsv,0,json,columns.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13763/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13763/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/13763/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13763/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13763/forms.tsv,0,json,schema_source,empty table
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13763/forms.tsv,0,json,outcomes.length,0
@@ -4238,6 +4263,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/10512/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10512/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10512/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10512/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/10512/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10512/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10512/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10512/forms.tsv,0,json,counts.kind.asm,100
@@ -4272,6 +4298,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/12949/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12949/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12949/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12949/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/12949/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12949/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12949/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/12949/forms.tsv,0,json,counts.kind.asm,11
@@ -4297,6 +4324,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/15012/forms.tsv,0,json,rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/15012/forms.tsv,0,json,columns.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/15012/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/15012/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/15012/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/15012/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/15012/forms.tsv,0,json,schema_source,empty table
 q-kop-cr-read-canonical-fullfeatures-20261004/work/15012/forms.tsv,0,json,outcomes.length,0
@@ -4378,6 +4406,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/13078/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13078/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13078/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13078/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/13078/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13078/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13078/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/13078/forms.tsv,0,json,counts.kind.asm,5
@@ -4417,6 +4446,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/work/10533/forms.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10533/forms.tsv,0,json,columns[6],call_kind
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10533/forms.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10533/forms.tsv,0,json,header_recognized,false
+q-kop-cr-read-canonical-fullfeatures-20261004/work/10533/forms.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10533/forms.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10533/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 q-kop-cr-read-canonical-fullfeatures-20261004/work/10533/forms.tsv,0,json,counts.kind.asm,72
@@ -4477,6 +4507,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/stream/functions.tsv,0,json,column
 q-kop-cr-read-canonical-fullfeatures-20261004/stream/functions.tsv,0,json,columns[13],unit
 q-kop-cr-read-canonical-fullfeatures-20261004/stream/functions.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/stream/functions.tsv,0,json,header_recognized,true
+q-kop-cr-read-canonical-fullfeatures-20261004/stream/functions.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/stream/functions.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/stream/functions.tsv,0,json,schema_source,named header
 q-kop-cr-read-canonical-fullfeatures-20261004/stream/functions.tsv,0,json,outcomes.length,0
@@ -4501,6 +4532,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/stream/bindings.tsv,0,json,columns
 q-kop-cr-read-canonical-fullfeatures-20261004/stream/bindings.tsv,0,json,columns[3],native_address
 q-kop-cr-read-canonical-fullfeatures-20261004/stream/bindings.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/stream/bindings.tsv,0,json,header_recognized,true
+q-kop-cr-read-canonical-fullfeatures-20261004/stream/bindings.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/stream/bindings.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/stream/bindings.tsv,0,json,schema_source,named header
 q-kop-cr-read-canonical-fullfeatures-20261004/stream/bindings.tsv,0,json,outcomes.length,0
@@ -4529,6 +4561,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/coverage.tsv,0,json,columns[18],ko
 q-kop-cr-read-canonical-fullfeatures-20261004/coverage.tsv,0,json,columns[19],evidence
 q-kop-cr-read-canonical-fullfeatures-20261004/coverage.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/coverage.tsv,0,json,header_recognized,true
+q-kop-cr-read-canonical-fullfeatures-20261004/coverage.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/coverage.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/coverage.tsv,0,json,schema_source,named header
 q-kop-cr-read-canonical-fullfeatures-20261004/coverage.tsv,0,json,counts.first_failure.unmapped_x86_operation,737
@@ -7660,6 +7693,7 @@ q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,columns[0],pat
 q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,columns[1],functions
 q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,malformed_rows,0
 q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,header_recognized,true
+q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,preface.length,0
 q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,schema_known,true
 q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,schema_source,named header
 q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,outcomes.length,0
@@ -7670,36 +7704,3 @@ q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[0][
 q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[1].length,2
 q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[1][0],unresolved_external_btf
 q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[1][1],84
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[2].length,2
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[2][0],verifier_invalid_access
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[2][1],39
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[3].length,2
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[3][0],verifier_pointer_type
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[3][1],38
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[4].length,2
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[4][0],kop:percpu_access:typed_pointer_proof_needed
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[4][1],28
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[5].length,2
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[5][0],kop:bit64_test:ready
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[5][1],20
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[6].length,2
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[6][0],unmapped_inline_asm
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[6][1],19
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[7].length,2
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[7][0],kop:atomic_cmpxchg32:ready
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[7][1],15
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[8].length,2
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[8][0],kop:pause:ready
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[8][1],14
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[9].length,2
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[9][0],verifier_unknown_opcode
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[9][1],12
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[10].length,2
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[10][0],kop:atomic_cmpxchg64:ready
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[10][1],9
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[11].length,2
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[11][0],kop:atomic_inc64:ready
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[11][1],6
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[12].length,2
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[12][0],kop:current_task:ready
-q-kop-cr-read-canonical-fullfeatures-20261004/patterns.tsv,0,json,small_rows[12][1],6

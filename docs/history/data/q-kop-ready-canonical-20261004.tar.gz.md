@@ -35,7 +35,7 @@ Observed results (source statements, including failed attempts):
 - `q-kop-ready-canonical-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=20
 - `q-kop-ready-canonical-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=614
 
-The extract contains 89,053 observation/field/table rows from 68 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -45,16 +45,12 @@ Identical selected lines within one log are stored once with occurrence count an
 
 Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
+Key-data format revision: 2.
+
 Reader inspection version: 9.
 
-Extraction limitations; raw is retained for further review:
-
-- q-kop-ready-canonical-20261004/standard/bound-pairs.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-ready-canonical-20261004/standard/btf-retry/whole-ready-forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-ready-canonical-20261004/standard/whole-ready-forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-ready-canonical-20261004/standard/section-features.tsv: 768 rows disagree with the table header
-- q-kop-ready-canonical-20261004/standard/section-features.tsv: no unambiguous named header; cells retained by position, column meanings need review
+Table format revision: 2.
 
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-CSV extracts: [q-kop-ready-canonical-20261004.tar.gz.001.csv](q-kop-ready-canonical-20261004.tar.gz.001.csv), [q-kop-ready-canonical-20261004.tar.gz.002.csv](q-kop-ready-canonical-20261004.tar.gz.002.csv), [q-kop-ready-canonical-20261004.tar.gz.003.csv](q-kop-ready-canonical-20261004.tar.gz.003.csv), [q-kop-ready-canonical-20261004.tar.gz.004.csv](q-kop-ready-canonical-20261004.tar.gz.004.csv), [q-kop-ready-canonical-20261004.tar.gz.005.csv](q-kop-ready-canonical-20261004.tar.gz.005.csv), [q-kop-ready-canonical-20261004.tar.gz.006.csv](q-kop-ready-canonical-20261004.tar.gz.006.csv), [q-kop-ready-canonical-20261004.tar.gz.007.csv](q-kop-ready-canonical-20261004.tar.gz.007.csv), [q-kop-ready-canonical-20261004.tar.gz.008.csv](q-kop-ready-canonical-20261004.tar.gz.008.csv), [q-kop-ready-canonical-20261004.tar.gz.009.csv](q-kop-ready-canonical-20261004.tar.gz.009.csv), [q-kop-ready-canonical-20261004.tar.gz.010.csv](q-kop-ready-canonical-20261004.tar.gz.010.csv), [q-kop-ready-canonical-20261004.tar.gz.011.csv](q-kop-ready-canonical-20261004.tar.gz.011.csv).
+CSV extracts: [q-kop-ready-canonical-20261004.tar.gz.001.csv](q-kop-ready-canonical-20261004.tar.gz.001.csv), [q-kop-ready-canonical-20261004.tar.gz.002.csv](q-kop-ready-canonical-20261004.tar.gz.002.csv).

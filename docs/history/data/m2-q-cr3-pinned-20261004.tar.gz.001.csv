@@ -23,6 +23,7 @@ m2-q-cr3-pinned-20261004/selected890/coverage.tsv,0,json,columns[18],koperation_
 m2-q-cr3-pinned-20261004/selected890/coverage.tsv,0,json,columns[19],evidence
 m2-q-cr3-pinned-20261004/selected890/coverage.tsv,0,json,malformed_rows,0
 m2-q-cr3-pinned-20261004/selected890/coverage.tsv,0,json,header_recognized,true
+m2-q-cr3-pinned-20261004/selected890/coverage.tsv,0,json,preface.length,0
 m2-q-cr3-pinned-20261004/selected890/coverage.tsv,0,json,schema_known,true
 m2-q-cr3-pinned-20261004/selected890/coverage.tsv,0,json,schema_source,named header
 m2-q-cr3-pinned-20261004/selected890/coverage.tsv,0,json,counts.first_failure.unresolved_external_btf,113
@@ -3164,6 +3165,7 @@ m2-q-cr3-pinned-20261004/selected890/bindings.tsv,0,json,columns[6],compiled_exp
 m2-q-cr3-pinned-20261004/selected890/bindings.tsv,0,json,columns[7],object
 m2-q-cr3-pinned-20261004/selected890/bindings.tsv,0,json,malformed_rows,0
 m2-q-cr3-pinned-20261004/selected890/bindings.tsv,0,json,header_recognized,true
+m2-q-cr3-pinned-20261004/selected890/bindings.tsv,0,json,preface.length,0
 m2-q-cr3-pinned-20261004/selected890/bindings.tsv,0,json,schema_known,true
 m2-q-cr3-pinned-20261004/selected890/bindings.tsv,0,json,schema_source,named header
 m2-q-cr3-pinned-20261004/selected890/bindings.tsv,0,json,outcomes.length,0
@@ -8295,210 +8297,148 @@ m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,columns[2],ve
 m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,columns[3],guest
 m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,malformed_rows,0
 m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,header_recognized,true
+m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,preface.length,0
 m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,schema_known,true
 m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,schema_source,named header
 m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,outcomes.length,0
 m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows.length,890
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[0].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[0][0],127
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[0][1],map_vdso
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[0][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[0][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[1].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[1][0],129
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[1][1],vdso_fault
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[1][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[1][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[2].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[2][0],747
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[2][1],set_personality_64bit
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[2][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[2][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[3].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[3][0],754
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[3][1],arch_do_signal_or_restart
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[3][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[3][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[4].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[4][0],927
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[4][1],__common_interrupt
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[4][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[4][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[5].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[5][0],1070
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[5][1],__x64_sys_mmap
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[5][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[5][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[6].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[6][0],1298
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[6][1],arch_setup_new_exec
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[6][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[6][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[7].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[7][0],1316
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[7][1],arch_align_stack
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[7][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[7][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[8].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[8][0],1319
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[8][1],__x64_sys_arch_prctl
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[8][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[8][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[9].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[9][0],1347
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[9][1],irq_fpu_usable
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[9][2],pass
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[9][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[10].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[10][0],1354
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[10][1],fpstate_reset
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[10][2],pass
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[10][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[11].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[11][0],1359
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[11][1],fpu__drop
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[11][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[11][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[12].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[12][0],1363
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[12][1],fpregs_mark_activate
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[12][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[12][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[13].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[13][0],1365
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[13][1],switch_fpu_return
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[13][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[13][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[14].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[14][0],1443
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[14][1],user_disable_single_step
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[14][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[14][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[15].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[15][0],1905
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[15][1],__sysvec_call_function_single
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[15][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[15][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[16].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[16][0],2017
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[16][1],__sysvec_apic_timer_interrupt
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[16][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[16][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[17].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[17][0],2080
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[17][1],native_smp_send_reschedule
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[17][2],pass
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[17][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[18].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[18][0],2081
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[18][1],native_send_call_func_single_ipi
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[18][2],pass
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[18][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[19].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[19][0],2139
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[19][1],apic_ack_edge
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[19][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[19][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[20].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[20][0],2147
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[20][1],apic_ack_irq
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[20][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[20][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[21].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[21][0],2297
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[21][1],arch_uprobe_clear_state
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[21][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[21][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[22].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[22][0],2422
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[22][1],fault_in_kernel_space
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[22][2],pass
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[22][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[23].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[23][0],2470
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[23][1],arch_pick_mmap_layout
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[23][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[23][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[24].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[24][0],2476
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[24][1],pte_alloc_one
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[24][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[24][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[25].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[25][0],2482
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[25][1],pgd_alloc
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[25][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[25][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[26].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[26][0],2483
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[26][1],pgd_free
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[26][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[26][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[27].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[27][0],2512
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[27][1],mm_free_global_asid
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[27][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[27][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[28].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[28][0],2541
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[28][1],copy_from_kernel_nofault_allowed
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[28][2],pass
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[28][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[29].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[29][0],2721
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[29][1],put_task_stack
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[29][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[29][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[30].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[30][0],2722
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[30][1],try_release_thread_stack_to_cache
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[30][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[30][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[31].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[31][0],2723
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[31][1],thread_stack_free_rcu
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[31][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[31][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[32].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[32][0],2724
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[32][1],dup_mm_exe_file
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[32][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[32][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[33].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[33][0],2725
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[33][1],get_mm_exe_file
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[33][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[33][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[34].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[34][0],2731
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[34][1],mm_alloc
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[34][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[34][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[35].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[35][0],2732
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[35][1],mm_init
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[35][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[35][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[36].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[36][0],2733
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[36][1],set_mm_exe_file
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[36][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[36][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[37].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[37][0],2735
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[37][1],get_task_exe_file
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[37][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[37][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[38].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[38][0],2740
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[38][1],__cleanup_sighand
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[38][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[38][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[39].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[39][0],2743
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[39][1],copy_process
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[39][2],fail
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[39][3],0
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[40].length,4
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[40][0],2744
-m2-q-cr3-pinned-20261004/selected890-full-load/coverage.tsv,0,json,small_rows[40][1],dup_task_struct
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/qemu-exit-code.txt,1,observation,text,0
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,250,repeated_observation,occurrences,60
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,250,repeated_observation,last_source_line,20015
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,251,repeated_observation,occurrences,60
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,251,repeated_observation,last_source_line,20016
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,255,repeated_observation,occurrences,7
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,255,repeated_observation,last_source_line,20019
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,256,repeated_observation,occurrences,7
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,256,repeated_observation,last_source_line,20020
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,728,repeated_observation,occurrences,33
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,728,repeated_observation,last_source_line,20028
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,729,repeated_observation,occurrences,7
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,729,repeated_observation,last_source_line,20029
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,773,repeated_observation,occurrences,26
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,773,repeated_observation,last_source_line,19415
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,774,repeated_observation,occurrences,26
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,774,repeated_observation,last_source_line,19416
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,977,repeated_observation,occurrences,6
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,977,repeated_observation,last_source_line,12530
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,978,repeated_observation,occurrences,3
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,978,repeated_observation,last_source_line,11595
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,982,repeated_observation,occurrences,26
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,982,repeated_observation,last_source_line,19814
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1026,repeated_observation,occurrences,3
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1026,repeated_observation,last_source_line,5760
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1027,repeated_observation,occurrences,5
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1027,repeated_observation,last_source_line,17942
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1028,repeated_observation,occurrences,40
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1028,repeated_observation,last_source_line,20063
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1468,repeated_observation,occurrences,13
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1468,repeated_observation,last_source_line,17664
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1470,repeated_observation,occurrences,27
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1470,repeated_observation,last_source_line,19978
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1799,repeated_observation,occurrences,2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1799,repeated_observation,last_source_line,2439
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1872,repeated_observation,occurrences,7
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1872,repeated_observation,last_source_line,17776
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1875,repeated_observation,occurrences,3
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1875,repeated_observation,last_source_line,15390
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1937,repeated_observation,occurrences,4
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1937,repeated_observation,last_source_line,8101
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2148,repeated_observation,occurrences,2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2148,repeated_observation,last_source_line,2248
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2305,repeated_observation,occurrences,21
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2305,repeated_observation,last_source_line,20061
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2306,repeated_observation,occurrences,21
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2306,repeated_observation,last_source_line,20062
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5455,repeated_observation,occurrences,2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5455,repeated_observation,last_source_line,9666
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5849,repeated_observation,occurrences,2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5849,repeated_observation,last_source_line,10828
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5903,repeated_observation,occurrences,3
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5903,repeated_observation,last_source_line,20024
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5904,repeated_observation,occurrences,6
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5904,repeated_observation,last_source_line,20025
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,6855,repeated_observation,occurrences,2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,6855,repeated_observation,last_source_line,9814
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,6918,repeated_observation,occurrences,2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,6918,repeated_observation,last_source_line,9182
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,7053,repeated_observation,occurrences,2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,7053,repeated_observation,last_source_line,9486
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,7917,repeated_observation,occurrences,2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,7917,repeated_observation,last_source_line,14351
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,7979,repeated_observation,occurrences,5
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,7979,repeated_observation,last_source_line,17779
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,8639,repeated_observation,occurrences,14
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,8639,repeated_observation,last_source_line,18047
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,9105,repeated_observation,occurrences,2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,9105,repeated_observation,last_source_line,11002
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,10272,repeated_observation,occurrences,4
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,10272,repeated_observation,last_source_line,19973
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,14985,repeated_observation,occurrences,2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,14985,repeated_observation,last_source_line,15174
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,17360,repeated_observation,occurrences,2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,17360,repeated_observation,last_source_line,19976
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026"
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,247,observation,text,"libbpf: object '3414__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,250,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,251,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,255,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,256,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,257,observation,text,libbpf: failed to load object '/objects/3414__unit__closure.o'
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,724,observation,text,math between fp pointer and 7046029254386353131 is not allowed
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,725,observation,text,processed 53 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,728,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,728,field,fd,-2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,729,observation,text,LOAD_RESULT -22
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,765,observation,text,"libbpf: object '3418__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,773,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,774,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,775,observation,text,libbpf: failed to load object '/objects/3418__unit__closure.o'
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,977,observation,text,R1 invalid mem access 'scalar'
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,978,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,982,observation,text,LOAD_RESULT -13
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1026,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1027,observation,text,OPEN_FAIL -2
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1028,observation,text,LOAD_RESULT 1
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1122,observation,text,"libbpf: object '3502__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1465,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1468,observation,text,PROGRAM f_probe_entry PASS fd=6
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1468,field,fd,6
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1470,observation,text,LOAD_RESULT 0
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1524,observation,text,"libbpf: object '3503__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1536,observation,text,libbpf: failed to load object '/objects/3503__unit__closure.o'
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1799,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1846,observation,text,"libbpf: object '3541__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1872,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1875,observation,text,PROGRAM f_probe_entry PASS fd=9
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1875,field,fd,9
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1909,observation,text,"libbpf: object '3542__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1937,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1988,observation,text,"libbpf: object '3545__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,1998,observation,text,libbpf: failed to load object '/objects/3545__unit__closure.o'
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2112,observation,text,"libbpf: object '3546__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2148,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2199,observation,text,"libbpf: object '3551__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2209,observation,text,libbpf: failed to load object '/objects/3551__unit__closure.o'
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2305,observation,text,libbpf: map 'i_native_calls': unsupported map linkage static.
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2306,observation,text,OPEN_FAIL -95
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2349,observation,text,"libbpf: object '3560__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2359,observation,text,libbpf: failed to load object '/objects/3560__unit__closure.o'
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2438,observation,text,calling kernel function put_pid is not allowed
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2593,observation,text,"libbpf: object '3562__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,2619,observation,text,libbpf: failed to load object '/objects/3562__unit__closure.o'
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5049,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5050,observation,text,processed 111 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5093,observation,text,"libbpf: object '3570__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5102,observation,text,libbpf: failed to load object '/objects/3570__unit__closure.o'
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5454,observation,text,R0 bitwise operator &= on pointer prohibited
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5455,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5503,observation,text,"libbpf: object '3579__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5512,observation,text,libbpf: failed to load object '/objects/3579__unit__closure.o'
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5623,observation,text,R4 invalid mem access 'scalar'
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5624,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5692,observation,text,"libbpf: object '3899__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5814,observation,text,"libbpf: object '3910__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5849,observation,text,PROGRAM f_probe_entry PASS fd=10
+m2-q-cr3-pinned-20261004/selected890-full-load/guest-1/guest.log,5849,field,fd,10

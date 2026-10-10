@@ -1,372 +1,4 @@
 member,line_in_preview,record,key,value
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].fields[0][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].fields[1][0],cnt
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].fields[1][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].fields[1][2],32
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].fields[2].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].fields[2][0],map
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].fields[2][1],array[600](struct bpf_id_pair layout=66eff18b489737c6fb0ea43473df2a8b2576d8a096aa3b8828c2c5f3a3baf31e)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].fields[2][2],64
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].fields[2][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].size,4808
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idmap[0].version,35b2c6eda0f80c3f092ed9f2467b9b83d9baa482862890a79cc8d75838845a4e
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].btf_id,29866
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].canonical_field_types.length,2
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].canonical_field_types[0],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].canonical_field_types[1],array[600](struct (anon) layout=e8bc778bcca49e962c6d0af2d13267ceeaf5dbd30f63d94736f2526499f87b56)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].fields.length,2
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].fields[0][0],num_ids
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].fields[0][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].fields[1][0],entries
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].fields[1][1],array[600](struct (anon) layout=fe6113a5dc104f6066632cfacac21be64091d819a09986db8869ccb007542151)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].fields[1][2],32
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].size,4804
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_idset[0].version,b0894724fd65c7960398e1231430900619e3a86a54d4693a5f5fd7a409c6b66a
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].btf_id,29872
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].canonical_field_types.length,5
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].canonical_field_types[0],"[""INT"",""unsigned char"",1,""(none)"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].canonical_field_types[1],"[""INT"",""unsigned char"",1,""(none)"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].canonical_field_types[2],"[""INT"",""unsigned char"",1,""(none)"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].canonical_field_types[3],"[""INT"",""short"",2,""SIGNED"",0,16]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].canonical_field_types[4],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields.length,5
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[0][0],code
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[0][1],"typedef __u8([""INT"",""unsigned char"",1,""(none)"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[1][0],dst_reg
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[1][1],"typedef __u8([""INT"",""unsigned char"",1,""(none)"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[1][2],8
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[1][3],4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[2].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[2][0],src_reg
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[2][1],"typedef __u8([""INT"",""unsigned char"",1,""(none)"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[2][2],12
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[2][3],4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[3].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[3][0],off
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[3][1],"typedef __s16([""INT"",""short"",2,""SIGNED"",0,16])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[3][2],16
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[3][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[4].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[4][0],imm
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[4][1],"typedef __s32([""INT"",""int"",4,""SIGNED"",0,32])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[4][2],32
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].fields[4][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].size,8
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn[0].version,34217b1940451a2bbb4105ccd693b0cd57d16242b4eb4207436154b5860f13fd
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].btf_id,29873
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].canonical_field_types.length,5
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].canonical_field_types[0],"[""ENUM"",""bpf_reg_type"",4,""UNSIGNED"",[[""NOT_INIT"",0],[""SCALAR_VALUE"",1],[""PTR_TO_CTX"",2],[""CONST_PTR_TO_MAP"",3],[""PTR_TO_MAP_VALUE"",4],[""PTR_TO_MAP_KEY"",5],[""PTR_TO_STACK"",6],[""PTR_TO_PACKET_META"",7],[""PTR_TO_PACKET"",8],[""PTR_TO_PACKET_END"",9],[""PTR_TO_FLOW_KEYS"",10],[""PTR_TO_SOCKET"",11],[""PTR_TO_SOCK_COMMON"",12],[""PTR_TO_TCP_SOCK"",13],[""PTR_TO_TP_BUFFER"",14],[""PTR_TO_XDP_SOCK"",15],[""PTR_TO_BTF_ID"",16],[""PTR_TO_MEM"",17],[""PTR_TO_ARENA"",18],[""PTR_TO_BUF"",19],[""PTR_TO_FUNC"",20],[""PTR_TO_INSN"",21],[""CONST_PTR_TO_DYNPTR"",22],[""__BPF_REG_TYPE_MAX"",23],[""PTR_TO_MAP_VALUE_OR_NULL"",260],[""PTR_TO_SOCKET_OR_NULL"",267],[""PTR_TO_SOCK_COMMON_OR_NULL"",268],[""PTR_TO_TCP_SOCK_OR_NULL"",269],[""PTR_TO_BTF_ID_OR_NULL"",272],[""__BPF_REG_TYPE_LIMIT"",536870911]]]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].canonical_field_types[1],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].canonical_field_types[2],union (anon) layout=a53af6e33b398f95ab851378aab22a0f340673cd30fced3612dc75dafe5f54d8
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].canonical_field_types[3],ptr(struct bpf_verifier_log)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].canonical_field_types[4],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields.length,5
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[0][0],reg_type
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[0][1],"[""ENUM"",""bpf_reg_type"",4,""UNSIGNED"",[[""NOT_INIT"",0],[""SCALAR_VALUE"",1],[""PTR_TO_CTX"",2],[""CONST_PTR_TO_MAP"",3],[""PTR_TO_MAP_VALUE"",4],[""PTR_TO_MAP_KEY"",5],[""PTR_TO_STACK"",6],[""PTR_TO_PACKET_META"",7],[""PTR_TO_PACKET"",8],[""PTR_TO_PACKET_END"",9],[""PTR_TO_FLOW_KEYS"",10],[""PTR_TO_SOCKET"",11],[""PTR_TO_SOCK_COMMON"",12],[""PTR_TO_TCP_SOCK"",13],[""PTR_TO_TP_BUFFER"",14],[""PTR_TO_XDP_SOCK"",15],[""PTR_TO_BTF_ID"",16],[""PTR_TO_MEM"",17],[""PTR_TO_ARENA"",18],[""PTR_TO_BUF"",19],[""PTR_TO_FUNC"",20],[""PTR_TO_INSN"",21],[""CONST_PTR_TO_DYNPTR"",22],[""__BPF_REG_TYPE_MAX"",23],[""PTR_TO_MAP_VALUE_OR_NULL"",260],[""PTR_TO_SOCKET_OR_NULL"",267],[""PTR_TO_SOCK_COMMON_OR_NULL"",268],[""PTR_TO_TCP_SOCK_OR_NULL"",269],[""PTR_TO_BTF_ID_OR_NULL"",272],[""__BPF_REG_TYPE_LIMIT"",536870911]]]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[1][0],is_ldsx
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[1][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[1][2],32
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[2].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[2][0],(anon)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[2][1],union (anon) layout=07558c2f1c8db45fa37c600076989e69ee6db8928f699d94ca43c0b4099c98e2
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[2][2],64
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[2][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[3].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[3][0],log
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[3][1],ptr(struct bpf_verifier_log)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[3][2],192
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[3][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[4].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[4][0],is_retval
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[4][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[4][2],256
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].fields[4][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].size,40
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_access_aux[0].version,91e270a8bcefacdd4a4e765779214b85f39b7d67cbc094c1742cdb010f009d4e
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].btf_id,29874
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].canonical_field_types.length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].canonical_field_types[0],struct bpf_map layout=a27fbb9eb227897eca80403a8fd9b3c3bf4cbb738c1ff26085c4b8eaa453e0cb
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].canonical_field_types[1],typedef atomic_t(struct (anon) layout=79c46a040be84ae182750b2e26c456ce8a79d36003b746b4b831ec9a42351210)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].canonical_field_types[2],"ptr([""INT"",""long"",8,""SIGNED"",0,64])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].canonical_field_types[3],struct (anon) layout=2201724706db9d9aa0ca73fcae42fa56a8b0a1cebfb744c4b37c998c6f8e54d9
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields.length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[0][0],map
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[0][1],struct bpf_map layout=449be26bfd68485a9de385225966cba20cbb679e8557762ed444bbe08cb94460
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[1][0],used
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[1][1],typedef atomic_t(struct (anon) layout=79c46a040be84ae182750b2e26c456ce8a79d36003b746b4b831ec9a42351210)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[1][2],2560
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[2].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[2][0],ips
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[2][1],"ptr([""INT"",""long"",8,""SIGNED"",0,64])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[2][2],2624
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[2][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[3].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[3][0],(anon)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[3][1],struct (anon) layout=1a83ab6fa64fad54f4cd60faf586e0212a05e5a5a8ab8762ec59cffa27a77a7a
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[3][2],2688
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].fields[3][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].size,336
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array[0].version,c1f1e56dc05530185ed37aa5e01f019d4730452e8bf2675d9358253d47afb4b5
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].btf_id,29880
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].canonical_field_types.length,3
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].canonical_field_types[0],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].canonical_field_types[1],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].canonical_field_types[2],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields.length,3
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[0][0],orig_off
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[0][1],"typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[1][0],xlated_off
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[1][1],"typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[1][2],32
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[2].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[2][0],jitted_off
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[2][1],"typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[2][2],64
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].fields[2][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].size,16
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_array_value[0].version,15f2f352537a1e1b6bff1c67daff796eb83146f3d516506b91756e48b0b0162d
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].btf_id,29881
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types.length,31
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[0],union (anon) layout=4a5937dbc8f7ed42d9bfba92d0075e6d7bd3e75fb4c34770e46d259269b1f43a
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[1],union (anon) layout=a863d935cac893bd35ca39fcdee8d7daeff50ddcb6b9f46264f858a402d12ec0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[2],ptr(struct bpf_iarray)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[3],ptr(struct btf_struct_meta)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[4],"[""INT"",""unsigned long long"",8,""(none)"",0,64]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[5],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[6],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[7],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[8],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[9],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[10],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[11],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[12],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[13],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[14],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[15],"[""INT"",""unsigned char"",1,""(none)"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[16],"[""INT"",""unsigned char"",1,""(none)"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[17],"[""INT"",""unsigned char"",1,""(none)"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[18],"[""INT"",""unsigned char"",1,""(none)"",0,8]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[19],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[20],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[21],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[22],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[23],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[24],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[25],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[26],"[""INT"",""unsigned short"",2,""(none)"",0,16]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[27],"[""INT"",""unsigned short"",2,""(none)"",0,16]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[28],"[""INT"",""unsigned short"",2,""(none)"",0,16]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[29],"[""INT"",""unsigned short"",2,""(none)"",0,16]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].canonical_field_types[30],"array[10]([""INT"",""unsigned int"",4,""(none)"",0,32])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields.length,31
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[0][0],(anon)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[0][1],union (anon) layout=4259c6bf93d7162f1d9c20edea66463a17b9977dc4fc10fdaa2eae37046d54fc
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[1][0],(anon)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[1][1],union (anon) layout=8dcfb5c8c93beef6ab8107d7b073e8b41036c209b8c7b9119e1261ff118e5852
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[1][2],192
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[1][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[2].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[2][0],jt
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[2][1],ptr(struct bpf_iarray)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[2][2],256
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[2][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[3].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[3][0],kptr_struct_meta
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[3][1],ptr(struct btf_struct_meta)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[3][2],320
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[3][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[4].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[4][0],map_key_state
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[4][1],"typedef u64(typedef __u64([""INT"",""unsigned long long"",8,""(none)"",0,64]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[4][2],384
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[4][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[5].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[5][0],ctx_field_size
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[5][1],"[""INT"",""int"",4,""SIGNED"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[5][2],448
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[5][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[6].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[6][0],seen
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[6][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[6][2],480
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[6][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[7].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[7][0],nospec
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[7][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[7][2],512
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[7][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[8].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[8][0],nospec_result
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[8][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[8][2],520
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[8][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[9].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[9][0],zext_dst
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[9][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[9][2],528
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[9][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[10].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[10][0],needs_zext
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[10][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[10][2],536
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[10][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[11].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[11][0],non_sleepable
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[11][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[11][2],544
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[11][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[12].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[12][0],is_iter_next
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[12][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[12][2],552
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[12][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[13].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[13][0],is_noreturn
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[13][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[13][2],560
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[13][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[14].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[14][0],call_with_percpu_alloc_ptr
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[14][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[14][2],568
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[14][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[15].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[15][0],alu_state
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[15][1],"typedef u8(typedef __u8([""INT"",""unsigned char"",1,""(none)"",0,8]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[15][2],576
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[15][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[16].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[16][0],fastcall_pattern
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[16][1],"typedef u8(typedef __u8([""INT"",""unsigned char"",1,""(none)"",0,8]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[16][2],584
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[16][3],1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[17].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[17][0],fastcall_spills_num
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[17][1],"typedef u8(typedef __u8([""INT"",""unsigned char"",1,""(none)"",0,8]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[17][2],585
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[17][3],3
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[18].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[18][0],arg_prog
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[18][1],"typedef u8(typedef __u8([""INT"",""unsigned char"",1,""(none)"",0,8]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[18][2],588
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[18][3],4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[19].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[19][0],orig_idx
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[19][1],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[19][2],608
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[19][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[20].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[20][0],jmp_point
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[20][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[20][2],640
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[20][3],1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[21].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[21][0],prune_point
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[21][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[21][2],641
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[21][3],1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[22].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[22][0],force_checkpoint
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[22][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[22][2],642
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[22][3],1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[23].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[23][0],calls_callback
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[23][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[23][2],643
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[23][3],1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[24].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[24][0],indirect_target
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[24][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[24][2],644
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[24][3],1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[25].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[25][0],scc
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[25][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[25][2],672
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[25][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[26].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[26][0],live_regs_before
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[26][1],"typedef u16(typedef __u16([""INT"",""unsigned short"",2,""(none)"",0,16]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[26][2],704
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[26][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[27].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[27][0],const_reg_mask
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[27][1],"typedef u16(typedef __u16([""INT"",""unsigned short"",2,""(none)"",0,16]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[27][2],720
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[27][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[28].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[28][0],const_reg_map_mask
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[28][1],"typedef u16(typedef __u16([""INT"",""unsigned short"",2,""(none)"",0,16]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[28][2],736
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[28][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[29].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[29][0],const_reg_subprog_mask
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[29][1],"typedef u16(typedef __u16([""INT"",""unsigned short"",2,""(none)"",0,16]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[29][2],752
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[29][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[30].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[30][0],const_reg_vals
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[30][1],"array[10](typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32])))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[30][2],768
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].fields[30][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].size,136
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_aux_data[0].version,58e27c462864489cb794eed4bed4867b00e77dfcbf9fec0626c1b9416aa2b98a
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs.length,1
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].btf_id,29882
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].canonical_field_types.length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].canonical_field_types[0],"ptr([""fn"",""void"",[""ptr(void)"",""ptr(const([\""INT\"",\""char\"",1,\""(none)\"",0,8]))"",""void""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].canonical_field_types[1],"ptr([""fn"",""ptr(const([\""INT\"",\""char\"",1,\""(none)\"",0,8]))"",[""ptr(void)"",""ptr(const (anon)(struct bpf_insn))""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].canonical_field_types[2],"ptr([""fn"",""ptr(const([\""INT\"",\""char\"",1,\""(none)\"",0,8]))"",[""ptr(void)"",""ptr(const (anon)(struct bpf_insn))"",""[\""INT\"",\""unsigned long long\"",8,\""(none)\"",0,64]""]])"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].canonical_field_types[3],ptr(void)
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].fields.length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].fields[0].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].fields[0][0],cb_print
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].fields[0][1],"typedef bpf_insn_print_t(ptr([""fn"",""void"",[""ptr(void)"",""ptr(const([\""INT\"",\""char\"",1,\""(none)\"",0,8]))"",""void""]]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].fields[0][2],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].fields[0][3],0
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].fields[1].length,4
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].fields[1][0],cb_call
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].fields[1][1],"typedef bpf_insn_revmap_call_t(ptr([""fn"",""ptr(const([\""INT\"",\""char\"",1,\""(none)\"",0,8]))"",[""ptr(void)"",""ptr(const (anon)(struct bpf_insn))""]]))"
-m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].fields[1][2],64
 m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].fields[1][3],0
 m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].fields[2].length,4
 m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_insn_cbs[0].fields[2][0],cb_imm
@@ -7052,3 +6684,376 @@ m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state
 m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[0],"[""ENUM"",""bpf_reg_type"",4,""UNSIGNED"",[[""NOT_INIT"",0],[""SCALAR_VALUE"",1],[""PTR_TO_CTX"",2],[""CONST_PTR_TO_MAP"",3],[""PTR_TO_MAP_VALUE"",4],[""PTR_TO_MAP_KEY"",5],[""PTR_TO_STACK"",6],[""PTR_TO_PACKET_META"",7],[""PTR_TO_PACKET"",8],[""PTR_TO_PACKET_END"",9],[""PTR_TO_FLOW_KEYS"",10],[""PTR_TO_SOCKET"",11],[""PTR_TO_SOCK_COMMON"",12],[""PTR_TO_TCP_SOCK"",13],[""PTR_TO_TP_BUFFER"",14],[""PTR_TO_XDP_SOCK"",15],[""PTR_TO_BTF_ID"",16],[""PTR_TO_MEM"",17],[""PTR_TO_ARENA"",18],[""PTR_TO_BUF"",19],[""PTR_TO_FUNC"",20],[""PTR_TO_INSN"",21],[""CONST_PTR_TO_DYNPTR"",22],[""__BPF_REG_TYPE_MAX"",23],[""PTR_TO_MAP_VALUE_OR_NULL"",260],[""PTR_TO_SOCKET_OR_NULL"",267],[""PTR_TO_SOCK_COMMON_OR_NULL"",268],[""PTR_TO_TCP_SOCK_OR_NULL"",269],[""PTR_TO_BTF_ID_OR_NULL"",272],[""__BPF_REG_TYPE_LIMIT"",536870911]]]"
 m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[1],"[""INT"",""int"",4,""SIGNED"",0,32]"
 m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[2],union (anon) layout=982da7b012fbe58c7ad27d15b85dc5e083d9690fd5a03fc8afadf290f977ec2b
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[3],struct tnum layout=2217ebe9dae4c071edd9a67aa667e3bcf92e854d41ec89819a03a0aabc9a2f1d
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[4],"[""INT"",""long long"",8,""SIGNED"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[5],"[""INT"",""long long"",8,""SIGNED"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[6],"[""INT"",""unsigned long long"",8,""(none)"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[7],"[""INT"",""unsigned long long"",8,""(none)"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[8],"[""INT"",""int"",4,""SIGNED"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[9],"[""INT"",""int"",4,""SIGNED"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[10],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[11],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[12],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[13],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[14],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[15],"[""INT"",""int"",4,""SIGNED"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].canonical_field_types[16],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields.length,17
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[0][0],type
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[0][1],"[""ENUM"",""bpf_reg_type"",4,""UNSIGNED"",[[""NOT_INIT"",0],[""SCALAR_VALUE"",1],[""PTR_TO_CTX"",2],[""CONST_PTR_TO_MAP"",3],[""PTR_TO_MAP_VALUE"",4],[""PTR_TO_MAP_KEY"",5],[""PTR_TO_STACK"",6],[""PTR_TO_PACKET_META"",7],[""PTR_TO_PACKET"",8],[""PTR_TO_PACKET_END"",9],[""PTR_TO_FLOW_KEYS"",10],[""PTR_TO_SOCKET"",11],[""PTR_TO_SOCK_COMMON"",12],[""PTR_TO_TCP_SOCK"",13],[""PTR_TO_TP_BUFFER"",14],[""PTR_TO_XDP_SOCK"",15],[""PTR_TO_BTF_ID"",16],[""PTR_TO_MEM"",17],[""PTR_TO_ARENA"",18],[""PTR_TO_BUF"",19],[""PTR_TO_FUNC"",20],[""PTR_TO_INSN"",21],[""CONST_PTR_TO_DYNPTR"",22],[""__BPF_REG_TYPE_MAX"",23],[""PTR_TO_MAP_VALUE_OR_NULL"",260],[""PTR_TO_SOCKET_OR_NULL"",267],[""PTR_TO_SOCK_COMMON_OR_NULL"",268],[""PTR_TO_TCP_SOCK_OR_NULL"",269],[""PTR_TO_BTF_ID_OR_NULL"",272],[""__BPF_REG_TYPE_LIMIT"",536870911]]]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[1][0],delta
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[1][1],"typedef s32(typedef __s32([""INT"",""int"",4,""SIGNED"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[1][2],32
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[2].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[2][0],(anon)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[2][1],union (anon) layout=9b8c5c2c670b9bcfa4ac09de618ff14731c5417ce43aa4e22cd3ea7ab77a20a1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[2][2],64
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[2][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[3].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[3][0],var_off
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[3][1],struct tnum layout=e3e6508bdb52cdba463d7de60a5aaa284373c7aa347aca6815589458b862f17f
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[3][2],192
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[3][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[4].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[4][0],smin_value
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[4][1],"typedef s64(typedef __s64([""INT"",""long long"",8,""SIGNED"",0,64]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[4][2],320
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[4][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[5].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[5][0],smax_value
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[5][1],"typedef s64(typedef __s64([""INT"",""long long"",8,""SIGNED"",0,64]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[5][2],384
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[5][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[6].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[6][0],umin_value
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[6][1],"typedef u64(typedef __u64([""INT"",""unsigned long long"",8,""(none)"",0,64]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[6][2],448
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[6][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[7].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[7][0],umax_value
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[7][1],"typedef u64(typedef __u64([""INT"",""unsigned long long"",8,""(none)"",0,64]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[7][2],512
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[7][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[8].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[8][0],s32_min_value
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[8][1],"typedef s32(typedef __s32([""INT"",""int"",4,""SIGNED"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[8][2],576
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[8][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[9].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[9][0],s32_max_value
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[9][1],"typedef s32(typedef __s32([""INT"",""int"",4,""SIGNED"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[9][2],608
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[9][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[10].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[10][0],u32_min_value
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[10][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[10][2],640
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[10][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[11].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[11][0],u32_max_value
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[11][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[11][2],672
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[11][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[12].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[12][0],id
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[12][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[12][2],704
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[12][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[13].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[13][0],ref_obj_id
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[13][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[13][2],736
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[13][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[14].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[14][0],frameno
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[14][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[14][2],768
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[14][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[15].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[15][0],subreg_def
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[15][1],"typedef s32(typedef __s32([""INT"",""int"",4,""SIGNED"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[15][2],800
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[15][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[16].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[16][0],precise
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[16][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[16][2],832
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].fields[16][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].size,112
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_state[0].version,8ac6563d31b39c86018f1225bec538b4800355469f1db22884ce4331aa053f7f
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].btf_id,30490
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].canonical_field_types.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].canonical_field_types[0],"array[10](const([""ENUM"",""bpf_reg_type"",4,""UNSIGNED"",[[""NOT_INIT"",0],[""SCALAR_VALUE"",1],[""PTR_TO_CTX"",2],[""CONST_PTR_TO_MAP"",3],[""PTR_TO_MAP_VALUE"",4],[""PTR_TO_MAP_KEY"",5],[""PTR_TO_STACK"",6],[""PTR_TO_PACKET_META"",7],[""PTR_TO_PACKET"",8],[""PTR_TO_PACKET_END"",9],[""PTR_TO_FLOW_KEYS"",10],[""PTR_TO_SOCKET"",11],[""PTR_TO_SOCK_COMMON"",12],[""PTR_TO_TCP_SOCK"",13],[""PTR_TO_TP_BUFFER"",14],[""PTR_TO_XDP_SOCK"",15],[""PTR_TO_BTF_ID"",16],[""PTR_TO_MEM"",17],[""PTR_TO_ARENA"",18],[""PTR_TO_BUF"",19],[""PTR_TO_FUNC"",20],[""PTR_TO_INSN"",21],[""CONST_PTR_TO_DYNPTR"",22],[""__BPF_REG_TYPE_MAX"",23],[""PTR_TO_MAP_VALUE_OR_NULL"",260],[""PTR_TO_SOCKET_OR_NULL"",267],[""PTR_TO_SOCK_COMMON_OR_NULL"",268],[""PTR_TO_TCP_SOCK_OR_NULL"",269],[""PTR_TO_BTF_ID_OR_NULL"",272],[""__BPF_REG_TYPE_LIMIT"",536870911]]]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].canonical_field_types[1],"ptr([""INT"",""unsigned int"",4,""(none)"",0,32])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].fields.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].fields[0][0],types
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].fields[0][1],"array[10](const([""ENUM"",""bpf_reg_type"",4,""UNSIGNED"",[[""NOT_INIT"",0],[""SCALAR_VALUE"",1],[""PTR_TO_CTX"",2],[""CONST_PTR_TO_MAP"",3],[""PTR_TO_MAP_VALUE"",4],[""PTR_TO_MAP_KEY"",5],[""PTR_TO_STACK"",6],[""PTR_TO_PACKET_META"",7],[""PTR_TO_PACKET"",8],[""PTR_TO_PACKET_END"",9],[""PTR_TO_FLOW_KEYS"",10],[""PTR_TO_SOCKET"",11],[""PTR_TO_SOCK_COMMON"",12],[""PTR_TO_TCP_SOCK"",13],[""PTR_TO_TP_BUFFER"",14],[""PTR_TO_XDP_SOCK"",15],[""PTR_TO_BTF_ID"",16],[""PTR_TO_MEM"",17],[""PTR_TO_ARENA"",18],[""PTR_TO_BUF"",19],[""PTR_TO_FUNC"",20],[""PTR_TO_INSN"",21],[""CONST_PTR_TO_DYNPTR"",22],[""__BPF_REG_TYPE_MAX"",23],[""PTR_TO_MAP_VALUE_OR_NULL"",260],[""PTR_TO_SOCKET_OR_NULL"",267],[""PTR_TO_SOCK_COMMON_OR_NULL"",268],[""PTR_TO_TCP_SOCK_OR_NULL"",269],[""PTR_TO_BTF_ID_OR_NULL"",272],[""__BPF_REG_TYPE_LIMIT"",536870911]]]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].fields[1][0],btf_id
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].fields[1][1],"ptr(typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32])))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].fields[1][2],320
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].size,48
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_reg_types[0].version,d5fe111eb42355b92be13a6a13a17f64d7ae4c5c2bedce153ae71ea8204952d3
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_res_spin_lock.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_res_spin_lock[0].btf_id,30493
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_res_spin_lock[0].canonical_field_types.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_res_spin_lock[0].canonical_field_types[0],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_res_spin_lock[0].fields.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_res_spin_lock[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_res_spin_lock[0].fields[0][0],val
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_res_spin_lock[0].fields[0][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_res_spin_lock[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_res_spin_lock[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_res_spin_lock[0].size,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_res_spin_lock[0].version,3813f64be4c7cc77e9b9797f2ac3acea0bd7f315a9255d7ea172ec270e1fe710
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].btf_id,30500
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].canonical_field_types.length,3
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].canonical_field_types[0],"[""INT"",""int"",4,""SIGNED"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].canonical_field_types[1],"[""INT"",""int"",4,""SIGNED"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].canonical_field_types[2],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields.length,3
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[0][0],minval
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[0][1],"typedef s32(typedef __s32([""INT"",""int"",4,""SIGNED"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[1][0],maxval
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[1][1],"typedef s32(typedef __s32([""INT"",""int"",4,""SIGNED"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[1][2],32
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[2].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[2][0],return_32bit
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[2][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[2][2],64
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].fields[2][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].size,12
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_retval_range[0].version,004930aa4daf4e5522f89d75df33a2ec654e66cad129b288edae1b9fae4d70cf
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].btf_id,30501
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types.length,13
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types[0],struct wait_queue_head layout=7abc8cbfe0b76a1e0773b98a1373419bfed64e54ee59fb61b7dd509e5e61516b
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types[1],struct irq_work layout=2e9db825c671a2a35331590ca00175fe8e4e8d305901c9777350736f94e3fbe6
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types[2],"[""INT"",""unsigned long long"",8,""(none)"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types[3],ptr(ptr(struct page))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types[4],"[""INT"",""int"",4,""SIGNED"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types[5],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types[6],struct qspinlock layout=0eda6ccee2f90e99c388c2c2cc14694e80f77e2d7e348fe337aa110ef0e57383
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types[7],typedef atomic_t(struct (anon) layout=79c46a040be84ae182750b2e26c456ce8a79d36003b746b4b831ec9a42351210)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types[8],"[""INT"",""unsigned long"",8,""(none)"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types[9],"[""INT"",""unsigned long"",8,""(none)"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types[10],"[""INT"",""unsigned long"",8,""(none)"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types[11],"[""INT"",""unsigned long"",8,""(none)"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].canonical_field_types[12],"array[0]([""INT"",""char"",1,""(none)"",0,8])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields.length,13
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[0][0],waitq
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[0][1],typedef wait_queue_head_t(struct wait_queue_head layout=7a64704cc9780fd3f46b2270d2c17f398d849779aea4bdb6f2fb1dbebb13c74c)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[1][0],work
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[1][1],struct irq_work layout=0478061770084653b96c70ba6101fc9de6fcc3f47c5346eb57651b5aece6812f
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[1][2],192
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[2].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[2][0],mask
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[2][1],"typedef u64(typedef __u64([""INT"",""unsigned long long"",8,""(none)"",0,64]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[2][2],448
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[2][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[3].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[3][0],pages
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[3][1],ptr(ptr(struct page))
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[3][2],512
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[3][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[4].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[4][0],nr_pages
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[4][1],"[""INT"",""int"",4,""SIGNED"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[4][2],576
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[4][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[5].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[5][0],overwrite_mode
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[5][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[5][2],608
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[5][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[6].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[6][0],spinlock
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[6][1],typedef rqspinlock_t(struct qspinlock layout=b36d6184b040c15a2dcf4ebe00961f3ce7c3c2d6f704e4b6df7b40d7661f30d1)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[6][2],1024
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[6][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[7].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[7][0],busy
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[7][1],typedef atomic_t(struct (anon) layout=79c46a040be84ae182750b2e26c456ce8a79d36003b746b4b831ec9a42351210)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[7][2],1536
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[7][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[8].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[8][0],consumer_pos
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[8][1],"[""INT"",""unsigned long"",8,""(none)"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[8][2],32768
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[8][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[9].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[9][0],producer_pos
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[9][1],"[""INT"",""unsigned long"",8,""(none)"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[9][2],65536
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[9][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[10].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[10][0],pending_pos
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[10][1],"[""INT"",""unsigned long"",8,""(none)"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[10][2],65600
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[10][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[11].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[11][0],overwrite_pos
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[11][1],"[""INT"",""unsigned long"",8,""(none)"",0,64]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[11][2],65664
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[11][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[12].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[12][0],data
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[12][1],"array[0]([""INT"",""char"",1,""(none)"",0,8])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[12][2],98304
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].fields[12][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].size,12288
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf[0].version,3dceb58493087196c016b46f3c1224054f346e42dffc3aa1ab22c755c82d5cee
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].btf_id,30506
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].canonical_field_types.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].canonical_field_types[0],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].canonical_field_types[1],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].fields.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].fields[0][0],len
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].fields[0][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].fields[1][0],pg_off
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].fields[1][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].fields[1][2],32
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].size,8
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_hdr[0].version,c9389e77f62d80064aeadc8a5a2ab32cdfd6b31de94c43d506dfe1b1d9967a03
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].btf_id,30507
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].canonical_field_types.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].canonical_field_types[0],struct bpf_map layout=a27fbb9eb227897eca80403a8fd9b3c3bf4cbb738c1ff26085c4b8eaa453e0cb
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].canonical_field_types[1],ptr(struct bpf_ringbuf)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].fields.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].fields[0][0],map
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].fields[0][1],struct bpf_map layout=449be26bfd68485a9de385225966cba20cbb679e8557762ed444bbe08cb94460
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].fields[1][0],rb
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].fields[1][1],ptr(struct bpf_ringbuf)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].fields[1][2],2560
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].size,328
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_ringbuf_map[0].version,9b7b4b90d3f2830af102375b988d0db7983ceffb2ad6fa79109a0f819389042d
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_run_ctx.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_run_ctx[0].btf_id,30515
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_run_ctx[0].canonical_field_types.length,0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_run_ctx[0].fields.length,0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_run_ctx[0].size,0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_run_ctx[0].version,9efd8bdec9df2d7a42aa0834697e9b26e79aab9ef1c810fc7ecca0f349ea2738
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].btf_id,30516
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].canonical_field_types.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].canonical_field_types[0],struct bpf_insn_aux_data layout=89570a8e281e04ecb15ed1d576955e774d7b665ba5cb717ce3eb96386d2af8e6
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].canonical_field_types[1],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].fields.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].fields[0][0],aux
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].fields[0][1],struct bpf_insn_aux_data layout=e222e28ec0e4f21178ac24914c447adc73472ec7199facc4f7b46ccbddaf85b8
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].fields[1][0],mask_to_left
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].fields[1][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].fields[1][2],1088
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].size,144
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_sanitize_info[0].version,987a4961bdd8f12484a0fd14d84794ef52a4208c35e335c5f11a464979798eb1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].btf_id,30517
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].canonical_field_types.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].canonical_field_types[0],ptr(struct bpf_scc_backedge)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].canonical_field_types[1],struct bpf_verifier_state layout=92aacd7d55bfa71ff247eb3048beb841ade404ba4c9ffe71d89ff0c3261d32f3
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].fields.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].fields[0][0],next
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].fields[0][1],ptr(struct bpf_scc_backedge)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].fields[1][0],state
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].fields[1][1],struct bpf_verifier_state layout=de2e5c10cba39d1879946ec7dfcda3877c7fee3c3abd1b305eb08f838fcb6102
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].fields[1][2],64
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].size,176
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_backedge[0].version,aee7d457a25bb66f968a17e1857a4cde32ae60853a22969bc02e91b95b3bf7b0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].btf_id,30518
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].canonical_field_types.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].canonical_field_types[0],"array[7]([""INT"",""unsigned int"",4,""(none)"",0,32])"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].canonical_field_types[1],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].fields.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].fields[0][0],callsites
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].fields[0][1],"array[7](typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32])))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].fields[1][0],scc
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].fields[1][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].fields[1][2],224
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].size,32
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_callchain[0].version,22fa80d0fc3e36091a179b1e23a7e2fc32ccdd0216ce9ebda98749409920fe90
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].btf_id,30519
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].canonical_field_types.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].canonical_field_types[0],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].canonical_field_types[1],array[0](struct bpf_scc_visit layout=1642fa57065f780c231c92b48bad9ac950d7236f56d2abe90ff07cfbc5ec5e5a)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].fields.length,2
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].fields[0][0],num_visits
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].fields[0][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].fields[1][0],visits
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].fields[1][1],array[0](struct bpf_scc_visit layout=95f6e0a174074877b6317f874a958abb964b013c0208c9cc2d0961820d6a2e90)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].fields[1][2],64
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].size,8
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_info[0].version,a011bd9cb4bf1dd1ce5fc5c10ad94081ab9103b92abd60d96dfe8d39c1f1c8b9
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit.length,1
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].btf_id,30520
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].canonical_field_types.length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].canonical_field_types[0],struct bpf_scc_callchain layout=5ca9537346b193b3ec961691ad242ab009ec00acf12dd1762c018c7349fc431f
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].canonical_field_types[1],ptr(struct bpf_verifier_state)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].canonical_field_types[2],ptr(struct bpf_scc_backedge)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].canonical_field_types[3],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].fields.length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].fields[0].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].fields[0][0],callchain
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].fields[0][1],struct bpf_scc_callchain layout=dfe7cbd78665514eb502286abfe7fcc0f2aa948051e367e4c6fcdfbae0acb983
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].fields[0][2],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].fields[0][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].fields[1].length,4
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].fields[1][0],entry_state
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].fields[1][1],ptr(struct bpf_verifier_state)
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].fields[1][2],256
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].fields[1][3],0
+m3-exact-forwarding-20261004/manifest.json.gz,0,json,type_versions.bpf_scc_visit[0].fields[2].length,4

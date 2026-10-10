@@ -14,6 +14,7 @@ q-candidate-source-proof-20261004/opcode-manifest.tsv,0,json,columns[9],source_r
 q-candidate-source-proof-20261004/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-candidate-source-proof-20261004/opcode-manifest.tsv,0,json,malformed_rows,0
 q-candidate-source-proof-20261004/opcode-manifest.tsv,0,json,header_recognized,true
+q-candidate-source-proof-20261004/opcode-manifest.tsv,0,json,preface.length,0
 q-candidate-source-proof-20261004/opcode-manifest.tsv,0,json,schema_known,true
 q-candidate-source-proof-20261004/opcode-manifest.tsv,0,json,schema_source,named header
 q-candidate-source-proof-20261004/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -288,6 +289,7 @@ q-candidate-source-proof-20261004/candidate-opcodes.tsv,0,json,columns[7],column
 q-candidate-source-proof-20261004/candidate-opcodes.tsv,0,json,columns[8],column_9
 q-candidate-source-proof-20261004/candidate-opcodes.tsv,0,json,malformed_rows,0
 q-candidate-source-proof-20261004/candidate-opcodes.tsv,0,json,header_recognized,false
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,0,json,preface.length,0
 q-candidate-source-proof-20261004/candidate-opcodes.tsv,0,json,schema_known,false
 q-candidate-source-proof-20261004/candidate-opcodes.tsv,0,json,schema_source,unknown
 q-candidate-source-proof-20261004/candidate-opcodes.tsv,0,json,outcomes.length,0
