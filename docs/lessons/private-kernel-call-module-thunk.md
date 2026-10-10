@@ -1,6 +1,10 @@
 # A private native call referenced an unavailable module thunk
 
-The first build of the [nofault store prototype](../../experiments/proto/nofault-store-prefix/README.md)
+A callable native address is not sufficient for a module call: generated mitigation thunks must also be available through the configured module interface. Matching the image's compiler version does not supply an unexported dependency.
+
+## What happened
+
+On 2026-10-10 [363b5e11](https://github.com/eunomia-bpf/ebpfos/commit/363b5e11), the first build of the [nofault store prototype](../../experiments/proto/nofault-store-prefix/README.md)
 attempted a private call to unexported `copy_to_kernel_nofault`, with temporary
 kprobe address discovery and a non-ENDBR indirect-call declaration. Module
 modpost failed on `__x86_indirect_thunk_nt_rax`, which this configured image's
@@ -9,7 +13,7 @@ modpost failed on `__x86_indirect_thunk_nt_rax`, which this configured image's
 execution occurred in that attempt. Matching GCC 13.3 to the image did not
 make this private call site linkable.
 
-## Cause, options and decision
+## Root cause
 
 The generated call site's thunk dependency was outside the image's exported
 module interface. The recorded failure establishes the missing symbol, not
@@ -18,6 +22,8 @@ failure. Address discovery alone cannot supply a linkable native call ABI.
 Adding an export or changing mitigation settings would enlarge this test
 kernel's interface merely to study store effects.
 
+## Options and trade-offs
+
 The successful control instead compiled the small C store body locally using
 Linux's existing exception-table macros. This avoided the private call while
 retaining the store sequence being studied, at the cost of narrowing the
@@ -25,7 +31,9 @@ claim: it measures the local source body, not execution of the core function.
 No kernel export, mitigation setting or product code was changed. Other
 private-call prototypes must assess their own actual module dependencies.
 
-## Evidence and rule location
+Keeping the private call preserves a direct core-function observation only if its whole native module ABI is linkable. Adding an export or changing mitigations takes kernel effort and changes the diagnostic environment. The local-body control is smaller and preserves the studied store sequence, but narrows fidelity evidence to that source body rather than executing the original core function. Stock BPF verification is unaffected; no product import or native coexistence mechanism follows under [Design P1/P4](../design.md), and runtime cost was unmeasured.
+
+## Decision and rule location
 
 `results/px3-nofault-store-prefix-20261010-01/` retains commands and compressed
 host build failure. `results/px3-nofault-store-prefix-20261010-02/` retains the
@@ -36,7 +44,13 @@ includes the explicit modpost failure row as well as measured guest results.
 [Design P1/P4](../design.md) owns product architecture and source semantics.
 This is a native test-carrier fact, not a new product bootstrap mechanism.
 
+## Notice it early
+
 Notice this before launching a guest: complete the actual module link and
 inspect the emitted relocation's availability in the configured image's
 export table. A usable target address and a matching compiler version do not
 establish that the generated module call can be linked.
+
+## Related lessons
+
+[Store-prefix effects](nofault-store-prefix-effects.md), [native instrumentation](native-instrumentation-on-bpf-target.md), [native oracle stack alignment](native-oracle-module-stack-alignment.md), [JIT return bindings](jit-return-thunk-binding.md).
