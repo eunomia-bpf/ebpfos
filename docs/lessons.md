@@ -433,6 +433,8 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 
 ## Measurement
 
+- [Historical workload reproduction and oracle limits](lessons/historical-workload-oracles.md) — External workload setup, adapters, subsets and expected-state observations summarized with their original evidence.
+- [Historical evaluation harnesses and measurement limits](lessons/historical-evaluation-harnesses.md) — Old timing, accounting and reporting problems summarized without reviving their evaluation harnesses.
 - [Global hook enablement affected cgroups without a policy](lessons/global-hook-enable-versus-cgroup-scope.md) — A globally enabled pathname hook can impose work on tasks with no effective policy when it changes lookup mode before checking the task’s cgroup.
 - [Estimated capacity was presented as a system limit](lessons/capacity-extrapolation-versus-observed-limit.md) — Multiplying a measured per-object cost by a chosen memory budget does not establish the point where a concurrent system becomes unusable.
 - [A flush Boolean did not say whether the work completed](lessons/flush-return-versus-work-completion.md) — A source-based oracle correction separated the API's waited flag from actual joined completion.
@@ -857,6 +859,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 
 ## Process
 
+- [Historical test-patch and trajectory replay limits](lessons/historical-test-patches-and-trajectories.md) — Missing replay actions, environments, concrete patches and evaluator contracts summarized with their original evidence.
 - [A review judged an extension interface as a different research goal](lessons/review-criteria-versus-declared-goal.md) — A review can reject an OS extension interface for failing to be a unique application or an end-to-end acceleration, even though those are different proposed goals.
 - [A failed review generator was treated as a weak design direction](lessons/generation-failure-versus-research-evidence.md) — Failure to obtain a generated design review is missing evidence about that direction, rather than evidence that the direction is weak.
 - [Bibliography metadata disagreed with the primary sources](lessons/bibliography-metadata-versus-primary-source.md) — A reachable URL or a compiling citation does not establish correct authors, publication identity or support for the cited claim.
