@@ -5,7 +5,8 @@ native register return coercion.
 
 ## What happened
 
-The [fragment analysis and CSV](../../experiments/v-verifier/INTEGER-RECORD-FRAGMENTS-20261010.md)
+On 2026-10-10, [2f4a6c4d](https://github.com/eunomia-bpf/ebpfos/commit/2f4a6c4d94ccb9ac95eb5d0cc478c9c3b55b5d21)
+published the [fragment analysis and CSV](../../experiments/v-verifier/INTEGER-RECORD-FRAGMENTS-20261010.md), which
 retain WK `132432`'s real `arg_merge_offsets` and `__arg_track_join` inputs.
 Both return `{i64,i16}`: ten payload bytes in a sixteen-byte allocated LLVM
 aggregate. Their ten-byte source record contains a numeric union and two
@@ -26,7 +27,16 @@ differences. Host controls reject changed extents, gaps, widths and encodings,
 plus altered real entry stores and shifts. All failures and final output are
 retained in `results/v-record-fragments-20261010.tar.gz`.
 
-## Decision and trade-offs
+## Root cause
+
+The source description ends at the last payload byte, while the native LLVM
+aggregate includes trailing allocation padding. Register fragments also retain
+their full physical widths after source fields become SSA or debug slices.
+Inference: equating these different extents rejects a complete integer ABI
+description; accepting any smaller description would conceal missing payload.
+The preceding report retains both original failure and repaired controls.
+
+## Options and trade-offs
 
 The compiler preserves physical words and the logical source type separately.
 Only exact trailing allocation padding is allowed; arbitrary undersized
@@ -37,9 +47,30 @@ values. Pointer payloads would need the held memory model. The private result
 storage follows [the ABI idiom](../idioms/unions-bitfields.md); these integer
 rules do not add a kernel memory contract.
 
+Keeping the exact-allocation restriction is simpler and conservative but leaves
+the two observed Linux returns unsupported. Exact payload-end recognition costs
+layout and fragment analysis while preserving the allocated private slot. Blind
+repacking could reduce storage but changes native field/union observations.
+Pointer-bearing extensions require a separate safety argument. More accepted
+ABI shapes do not predict runtime speed or whole-image verifier gains; P2–P4
+in [design](../design.md) require generic faithful lowering and actual admission.
+
+## Decision and rule location
+
+The C++ integer-result lowering retains physical allocation and complete logical
+link types; [unions/bitfields](../idioms/unions-bitfields.md) states the exact
+padding and fragment rule. The containing WK admission comparison remains
+pending in the cited report. No source-object write authority follows.
+
 ## Notice it early
 
 Compare source extent, physical payload end and physical allocation size.
 Inspect debug expressions as well as SSA values and declarations. Keep a
 separate-unit link control and compare every record byte in KVM; emission
 alone does not establish admission.
+
+## Related lessons
+
+[Complete debug descriptions](debug-fragment-whole-variable.md),
+[integer record arguments](scalarized-integer-record-arguments.md),
+[source versus physical signatures](signature-btf-records.md).
