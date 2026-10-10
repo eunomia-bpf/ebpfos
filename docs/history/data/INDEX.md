@@ -1387,26 +1387,26 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-asm-blake-avx-folded-20261007.tar.gz | 2,482,176 | 2026-10-07 | P: p-asm-blake-avx-folded-20261007 | [analysis](p-asm-blake-avx-folded-20261007.tar.gz.md) | [CSV](p-asm-blake-avx-folded-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-asm-blake-counted-20261007.tar.gz | 3,428,352 | 2026-10-07 | P: p-asm-blake-counted-20261007 | [analysis](p-asm-blake-counted-20261007.tar.gz.md) | [CSV](p-asm-blake-counted-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-asm-blake-sse-folded-20261007.tar.gz | 2,953,216 | 2026-10-07 | P: p-asm-blake-sse-folded-20261007 | [analysis](p-asm-blake-sse-folded-20261007.tar.gz.md) | [CSV](p-asm-blake-sse-folded-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| p-asm-blake-stack-control-20261007.tar.gz | 4,096 | 2026-10-07 | P: p-asm-blake-stack-control-20261007 |  |  | retained archive |
-| p-asm-copy-chain-20261007.tar.gz | 282,624 | 2026-10-07 | P: p-asm-copy-chain-20261007 |  |  | retained archive |
-| p-asm-copy-entry-20261007.tar.gz | 278,528 | 2026-10-07 | P: p-asm-copy-entry-20261007 |  |  | retained archive |
-| p-asm-copy-family-20261007.tar.gz | 290,816 | 2026-10-07 | P: p-asm-copy-family-20261007 |  |  | retained archive |
-| p-asm-copy-tail-20261007.tar.gz | 31,322,112 | 2026-10-07 | P: p-asm-copy-tail-20261007 |  |  | retained archive |
-| p-asm-files-20261007.tar.gz | 10,514,432 | 2026-10-07 | P: p-asm-files-20261007 |  |  | retained archive |
-| p-asm-induction-alignment-20261007.tar.gz | 77,824 | 2026-10-07 | P: p-asm-induction-alignment-20261007 |  |  | retained archive |
-| p-asm-memory-count-addresses-20261007.tar.gz | 282,624 | 2026-10-07 | P: p-asm-memory-count-addresses-20261007 |  |  | retained archive |
-| p-asm-memory-identities-20261007.tar.gz | 282,624 | 2026-10-07 | P: p-asm-memory-identities-20261007 |  |  | retained archive |
-| p-asm-memory-induction-20261007.tar.gz | 282,624 | 2026-10-07 | P: p-asm-memory-induction-20261007 |  |  | retained archive |
-| p-asm-memory-narrow-count-20261007.tar.gz | 1,032,192 | 2026-10-07 | P: p-asm-memory-narrow-count-20261007 |  |  | retained archive |
-| p-asm-memory-projections-20261007.tar.gz | 282,624 | 2026-10-07 | P: p-asm-memory-projections-20261007 |  |  | retained archive |
-| p-asm-memory-roundtrips-20261007.tar.gz | 282,624 | 2026-10-07 | P: p-asm-memory-roundtrips-20261007 |  |  | retained archive |
-| p-asm-module-helper-20261007.tar.gz | 4,096 | 2026-10-07 | P: p-asm-module-helper-20261007 |  |  | retained archive |
-| p-asm-module-store-20261007.tar.gz | 778,240 | 2026-10-07 | P: p-asm-module-store-20261007 |  |  | retained archive |
-| p-asm-page-20261007.tar.gz | 22,155,264 | 2026-10-07 | P: p-asm-page-20261007 |  |  | retained archive |
-| p-asm-private-frame-kvm-20261007.tar.gz | 1,429,504 | 2026-10-07 | P: p-asm-private-frame-kvm-20261007 |  |  | retained archive |
-| p-asm-private-frames-20261007.tar.gz | 65,536 | 2026-10-07 | P: p-asm-private-frames-20261007 |  |  | retained archive |
-| p-asm-private-frames-admission-20261007.tar.gz | 159,744 | 2026-10-07 | P: p-asm-private-frames-admission-20261007 |  |  | retained archive |
-| p-asm-projection-admission-20261007.tar.gz | 131,072 | 2026-10-07 | P: p-asm-projection-admission-20261007 |  |  | retained archive |
+| p-asm-blake-stack-control-20261007.tar.gz | 4,096 | 2026-10-07 | P: p-asm-blake-stack-control-20261007 | [analysis](p-asm-blake-stack-control-20261007.tar.gz.md) | [CSV](p-asm-blake-stack-control-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-copy-chain-20261007.tar.gz | 282,624 | 2026-10-07 | P: p-asm-copy-chain-20261007 | [analysis](p-asm-copy-chain-20261007.tar.gz.md) | [CSV](p-asm-copy-chain-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-copy-entry-20261007.tar.gz | 278,528 | 2026-10-07 | P: p-asm-copy-entry-20261007 | [analysis](p-asm-copy-entry-20261007.tar.gz.md) | [CSV](p-asm-copy-entry-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-copy-family-20261007.tar.gz | 290,816 | 2026-10-07 | P: p-asm-copy-family-20261007 | [analysis](p-asm-copy-family-20261007.tar.gz.md) | [CSV](p-asm-copy-family-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-copy-tail-20261007.tar.gz | 31,322,112 | 2026-10-07 | P: p-asm-copy-tail-20261007 | [analysis](p-asm-copy-tail-20261007.tar.gz.md) | [CSV](p-asm-copy-tail-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-files-20261007.tar.gz | 10,514,432 | 2026-10-07 | P: p-asm-files-20261007 | [analysis](p-asm-files-20261007.tar.gz.md) | [CSV](p-asm-files-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-asm-induction-alignment-20261007.tar.gz | 77,824 | 2026-10-07 | P: p-asm-induction-alignment-20261007 | [analysis](p-asm-induction-alignment-20261007.tar.gz.md) | [CSV](p-asm-induction-alignment-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-memory-count-addresses-20261007.tar.gz | 282,624 | 2026-10-07 | P: p-asm-memory-count-addresses-20261007 | [analysis](p-asm-memory-count-addresses-20261007.tar.gz.md) | [CSV](p-asm-memory-count-addresses-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-memory-identities-20261007.tar.gz | 282,624 | 2026-10-07 | P: p-asm-memory-identities-20261007 | [analysis](p-asm-memory-identities-20261007.tar.gz.md) | [CSV](p-asm-memory-identities-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-memory-induction-20261007.tar.gz | 282,624 | 2026-10-07 | P: p-asm-memory-induction-20261007 | [analysis](p-asm-memory-induction-20261007.tar.gz.md) | [CSV](p-asm-memory-induction-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-memory-narrow-count-20261007.tar.gz | 1,032,192 | 2026-10-07 | P: p-asm-memory-narrow-count-20261007 | [analysis](p-asm-memory-narrow-count-20261007.tar.gz.md) | [CSV](p-asm-memory-narrow-count-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-memory-projections-20261007.tar.gz | 282,624 | 2026-10-07 | P: p-asm-memory-projections-20261007 | [analysis](p-asm-memory-projections-20261007.tar.gz.md) | [CSV](p-asm-memory-projections-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-memory-roundtrips-20261007.tar.gz | 282,624 | 2026-10-07 | P: p-asm-memory-roundtrips-20261007 | [analysis](p-asm-memory-roundtrips-20261007.tar.gz.md) | [CSV](p-asm-memory-roundtrips-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-module-helper-20261007.tar.gz | 4,096 | 2026-10-07 | P: p-asm-module-helper-20261007 | [analysis](p-asm-module-helper-20261007.tar.gz.md) | [CSV](p-asm-module-helper-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-module-store-20261007.tar.gz | 778,240 | 2026-10-07 | P: p-asm-module-store-20261007 | [analysis](p-asm-module-store-20261007.tar.gz.md) | [CSV](p-asm-module-store-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-page-20261007.tar.gz | 22,155,264 | 2026-10-07 | P: p-asm-page-20261007 | [analysis](p-asm-page-20261007.tar.gz.md) | [CSV](p-asm-page-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-private-frame-kvm-20261007.tar.gz | 1,429,504 | 2026-10-07 | P: p-asm-private-frame-kvm-20261007 | [analysis](p-asm-private-frame-kvm-20261007.tar.gz.md) | [CSV](p-asm-private-frame-kvm-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-private-frames-20261007.tar.gz | 65,536 | 2026-10-07 | P: p-asm-private-frames-20261007 | [analysis](p-asm-private-frames-20261007.tar.gz.md) | [CSV](p-asm-private-frames-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-private-frames-admission-20261007.tar.gz | 159,744 | 2026-10-07 | P: p-asm-private-frames-admission-20261007 | [analysis](p-asm-private-frames-admission-20261007.tar.gz.md) | [CSV](p-asm-private-frames-admission-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-projection-admission-20261007.tar.gz | 131,072 | 2026-10-07 | P: p-asm-projection-admission-20261007 | [analysis](p-asm-projection-admission-20261007.tar.gz.md) | [CSV](p-asm-projection-admission-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-asm-projection-batch-20261007.tar.gz | 102,400 | 2026-10-07 | P: p-asm-projection-batch-20261007 |  |  | retained archive |
 | p-asm-register-admission-20261007.tar.gz | 118,784 | 2026-10-07 | P: p-asm-register-admission-20261007 |  |  | retained archive |
 | p-asm-register-batch-20261007.tar.gz | 49,152 | 2026-10-07 | P: p-asm-register-batch-20261007 |  |  | retained archive |
