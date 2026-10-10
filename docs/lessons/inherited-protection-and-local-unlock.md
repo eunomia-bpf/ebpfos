@@ -1,6 +1,10 @@
 # Inherited protection does not own a local unlock
 
-The [inherited IRQ/RCU prototype](../../experiments/proto/inherited-irq-rcu/README.md)
+An entry can supply IRQ or RCU protection without giving its callee ownership of that protection. A local unlock or flags restore must consume the callee's own acquisition, and leave inherited state intact.
+
+## What happened
+
+[8d6e80d3](https://github.com/eunomia-bpf/ebpfos/commit/8d6e80d3), the [inherited IRQ/RCU prototype](../../experiments/proto/inherited-irq-rcu/README.md),
 ran the same three stock-admitted programs from task context and a real hard
 timer interrupt in KVM. On 2026-10-10, all 36,864 calls preserved IRQ state,
 explicit RCU nesting and preemption state, with correct results. Task calls
@@ -14,6 +18,8 @@ The unmatched RCU unlock rejected even though the non-sleepable program type
 assumes RCU protection. The source's `in_rcu_cs()` and explicit-lock tracking
 use separate tests. Actual interrupt-side protection does not require a
 positive task RCU nesting counter.
+
+## Root cause
 
 The trap is treating “entry already protects this access” as “this function
 may release the entry's protection.” A native carrier must provide the
@@ -29,6 +35,20 @@ This tests balanced scopes, not arbitrary entry contracts or RCU pointer
 lifetimes. Hard interrupts over nonzero explicit nesting remain unmeasured.
 No new verifier policy or repository rule follows from this control.
 
-Related: [IRQ tokens](koperation-scalar-and-irq-token.md),
+## Options and trade-offs
+
+Treating inherited protection as an owned token avoids an acquisition but permits an unmatched release and is rejected in these controls. Keeping local balanced pairs preserves the tested Linux entry state with existing stock semantics; it costs emitted operations and compiler scope tracking. The reported times include clock overhead and VM noise, use fixed invocation order, and are not isolated cycle costs. Propagating context through verified compiled callers requires more analysis and real entry contracts; the native carrier has not established those. This fits [Design P3/P4/P7](../design.md).
+
+## Decision and rule location
+
+Context typing and balanced local operations remain in [Design Execution and P7](../design.md). This bounded control confirms existing token/scope behavior; it adds no verifier extension or general RCU lifetime proof.
+
+## Notice it early
+
+Test the same admitted program under both enabled and inherited-disabled IRQ state. Record explicit nesting separately from RCU watching and program-type protection, and use rejected unmatched releases as load-only controls.
+
+## Related lessons
+
+[IRQ tokens](koperation-scalar-and-irq-token.md),
 [nested interrupt context](hardirq-nests-over-softirq.md),
 [execution context](execution-context.md).
