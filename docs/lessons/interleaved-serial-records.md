@@ -135,6 +135,15 @@ archive whose full gzip checksum passes. The README and 583-row CSV retain
 all cases, the exact notice and recovery metadata. Recovery reran no guest
 and adds no broader filtering rule.
 
+The [divide-error register control](../../experiments/proto/divide-error-results/README.md)
+completed 768 cases / 384 hard timers and exited zero before the exact
+`[    2.642518] reboot: Power down` insertion broke base64 decoding. Raw
+`results/px3-divide-error-results-20261010-01/` retains unchanged console,
+original decoder error and a separate recovered archive whose full gzip
+checksum passes. The README and 775-row CSV retain all cases, the exact
+notice and recovery metadata. No original decoded archive existed; recovery
+reran no guest and adds no broader filtering rule.
+
 ## Related lessons
 
 [Guest output attribution](guest-output-attribution.md), [report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).
@@ -142,3 +151,5 @@ and adds no broader filtering rule.
 The [two sleeping copy-fault control](../history/data/px1-mapping-copy-double-fault-20261010a.md) has exact serial insertions inside a destination-word name and a fault-entry timestamp. Generic line extraction retains the interrupted observations but does not reconstruct complete cases. The published [experiment CSV](../../experiments/proto/mapping-copy-double-fault/measurements.csv) supplies the complete cases using its [explicit parsing-view joins](../../experiments/proto/mapping-copy-double-fault/extract.py); the data index now links it alongside the original observations. The unchanged compressed console retains both notices, including the clock-watchdog message. This repairs reporting completeness without another guest run or a broad message filter.
 
 The [third sleeping copy-fault record](../history/data/px1-mapping-copy-third-fault-20261010a.md) repeats the same transport defect: kernel stack/shutdown output interrupts some destination-word fields in the serial summary. Its generic extracts retain original fragments and the reported native client/guest verdicts, but this data review reconstructs no missing field. Raw stays held for a published exact parsing view before retirement; the pass marker alone cannot supply complete machine-readable cases. No guest was rerun and no broad notice filter was introduced.
+
+The [native division record](../history/data/px3-divide-error-results-20261010-01.md) supplies another observed shutdown-notice insertion inside base64 transport. The original decoder error remains in saved recovery metadata; only a separate recovered archive exists. Its full gzip checksum passes, and parsed case aggregates agree with the saved result. This data review checks the recovered records without rerunning the guest or describing the original failed decode as successful.

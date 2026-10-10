@@ -1,49 +1,15 @@
-# sc-core-prototype-20261010.tar.gz
+# Core callback prototype comparison, completed archive
 
-Recorded 2026-10-10 from `results/sc-core-prototype-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Raw: `results/sc-core-prototype-20261010.tar.gz`. [The source-effects report](../../../experiments/sc-static-calls/effect-prerequisites.md) analyzes this host-only experiment. It reads saved ranked WK field/target pairs and canonical BTF in place, without scanning linked IR or touching active WK raw. Clang/LLVM 18.1.3 builds the comparison reader. The candidate removes completed type pairs from the active recursion set but continues to reject recursive cycles.
 
-The existing committed document records experiment context and inputs:
+The [named comparison CSV](sc-core-prototype-20261010.tar.gz.comparisons.csv) gives record BTF ID, zero-based field index, expected prototype, target, actual prototype and both match verdicts, as defined by archived `probe.cpp`. Baseline and candidate give identical results, including their rejected pairs. The saved checks say no product change, KVM run or whole-image run. This supplies no measured source recovery, verifier gain or authority to invoke a callback.
 
-From [experiments/sc-static-calls/effect-prerequisites.md](../../../experiments/sc-static-calls/effect-prerequisites.md):
+The archive also retains a CRLF CSV attempt and Git whitespace failures. [The published LF experiment CSV](../../../experiments/sc-static-calls/core-prototype-check-20261010.csv) retains its parsed comparisons; the reporting-format repair does not change prototype semantics. Its explicit `record` heading and the archived headerless selection format resolve the earlier extraction hold. The [original extract](sc-core-prototype-20261010.tar.gz.001.csv) keeps these failed reporting checks and other saved facts. This archive adds that evidence to the [earlier directory snapshot](sc-core-prototype-20261010.md); removal of the original directory by its owner is recorded without a DA freed-space claim.
 
-> The prototype check uses the saved WK `110731` preparation's ranked core
-> fields and their observed targets, reading canonical BTF in place. Removing
-> completed pairs from the comparison's recursion set changes none of 54
-> verdicts: **49 compatible / 5 rejected** in both versions. No product change,
-> IR discovery, image batch or admission gain. Comparison CSV;
-> raw: `results/sc-core-prototype-20261010.tar.gz` (`probe.cpp`, `selected.tsv`,
-> `probe.log`, `checks.json`, `build.log`, `command.json`, `compiler.txt`).
-> The same archive retains `csv-crlf.csv` and `csv-crlf-check.log`: default CSV
-> line endings failed Git's whitespace check; explicit LF preserved every parsed
-> record. Existing lesson.
-
-Recorded command/input/tool observations:
-
-- `sc-core-prototype-20261010/compiler.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
-
-Observed results (source statements, including failed attempts):
-
-- `sc-core-prototype-20261010/checks.json`: csv_whitespace_failures=55
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 9 regular files and read 9 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
+The observations still describe this saved input, not today's compiler or a general recursive-type proof. This review ran no compiler or guest and copied no image, IR or BTF. Current storage, age and raw availability are in the [inventory](INDEX.md).
 
 Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- sc-core-prototype-20261010/csv-crlf.csv: no unambiguous named header; cells retained by position, column meanings need review
-- sc-core-prototype-20261010/selected.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-CSV extracts: [sc-core-prototype-20261010.tar.gz.001.csv](sc-core-prototype-20261010.tar.gz.001.csv).
+Key-data format revision: 2.
