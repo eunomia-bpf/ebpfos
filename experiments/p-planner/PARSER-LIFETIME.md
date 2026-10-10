@@ -1,6 +1,8 @@
 # MC symbol lifetime repair (2026-10-06)
 
-## Compiler defect and correction
+This is a retained report snapshot. Current whole-image admission is tracked by [WK](../wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
+
+## Recorded result
 
 AddressSanitizer reproduces a **heap-use-after-free** in `liftUserRead`:
 `parse` destroys its `MCContext`, then the lifter calls `MCExpr::getKind()`
@@ -21,8 +23,6 @@ one exits0. Native comparisons pass100,000 inputs per width (**400,000**),
 including null/fault status, with MC preflight and LLVM/BPF codegen checks.
 These are host diagnostics, not KVM execution claims.
 
-## Main metric and affected roots
-
 Latest completed R unified round remains **824 compiled /25 stock admitted /
 23 composed running**,1,006 roots/106,793 events on `6531fb1b5`, compiler
 `625204a4`, native image `unified-db39f5fc`, Linux7.1.8/LLVM18.1.3.
@@ -41,38 +41,10 @@ under the shared memory lock. The corrected rule recognizes5 sites:
 | `copy_fpstate_to_sigframe` | 2 | BPF stack limit at codegen |
 | `fpu__restore_sig` | 1 | CX register constraint at codegen |
 
-This is an own-body inventory, not a callee-closure coverage proof. None of
-these three roots reached stock load in that completed control. Correcting
-compiler memory safety does not establish that those barriers are removed.
-The repair removes an observed correctness defect; metric credit is zero.
+## Open problems and evidence
 
-## Assigned terminal and loop frontier
+The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-R's complete stock log again has **zero `last insn is not an exit`** messages.
-The store/atomic endpoint labels are not terminal program instructions. An
-artificial return would not establish writable-field authority.
+Recorded raw evidence: `results/r-landed-6531-20261006.tar.gz`, `results/p-loop-frontier-20261006.tar.gz`.
 
-Of13 `bounds_or_loop` roots,3 explicitly reject an infinite loop:
-`__dequeue_entity`, `anon_vma_interval_tree_remove`, `vma_interval_tree_remove`.
-All three traverse/mutate trees. Their saved pointer state requires persistent
-writable authority; the readonly cast in the current continuation pass cannot
-supply it. The remaining10 diagnoses concern pointer bounds, not loop counts.
-The bounded-step compiler must retain a real typed pointer/ownership contract
-through L1 re-entry before these tree programs can be admitted.
-
-| Unlifted opcode in R's codegen diagnostics | Printed sites | Roots |
-|---|---:|---:|
-| CLI | 24 | 23 |
-| STI | 22 | 15 |
-| STAC | 1 | 1 |
-| LFENCE | 1 | 1 |
-| FNINIT | 1 | 1 |
-
-These counts come from printed diagnostic lines, not a whole-tree opcode
-census; roots overlap and an earlier failure may hide later sites. Caller-held
-IRQ scopes need Q/L1's state contract; fault/alternative sections need U. No
-standalone CLI/STI is treated as a scalar operation or silently discarded.
-
-Raw host results, original ASan trace, selected source inventory, and copied
-R control diagnostics: **`results/p-loop-frontier-20261006.tar.gz`**.
-Large IR/images remain in canonical storage. P retains one active build tree.
+[Full technical record and rounds](../../docs/history/2026-10-10-p-planner-rounds.md#parser-lifetime).
