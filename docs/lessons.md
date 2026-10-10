@@ -62,6 +62,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [An overwritten register kept its old pointer alias](lessons/overwritten-register-kept-pointer-alias.md) — Move transfer rules attributed a later dereference to a value that had already been replaced.
 - [A shared callee was analyzed as a single-caller tree](lessons/shared-callee-entry-facts.md) — Common facts must include every entry; a maximum shared-table extent did not justify a shorter caller’s lookup.
 - [A stored callback value was checked as a sized memory argument](lessons/observed-code-value-argument-abi.md) — Exact scalar transport preserved observed code bits and logical types while leaving invocation and field-write proofs separate.
+- [Rewriting a callee hid the caller's original callback uses](lessons/callee-rewrite-invalidated-caller-use-analysis.md) — Computing the closed source-use graph before ABI mutation removed leaf-first module-order dependence.
 
 - [A section call addend selected the preceding function](lessons/section-call-addend-selected-preceding-function.md) — The missing instruction bias and containing-function lookup changed the real callee and misdirected the verifier diagnosis.
 - [A loaded numeric offset was mistaken for a pointer value](lessons/loaded-offset-versus-pointer-value.md) — Downstream address use did not distinguish scalar displacement from an independently known pointer base.
@@ -756,6 +757,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [The summary omitted newly executed policy tests](lessons/summary-omits-executed-tests.md) — Adding tests to an execution target does not automatically update its report.
 - [Candidate trace hits were named as redirected-operation coverage](lessons/candidate-trace-hits-versus-policy-engagement.md) — Counting substring matches for hand-selected names in a host trace does not measure how often an attached policy redirected the workload.
 - [An old failure row predicted a gain the current baseline already had](lessons/current-baseline-before-candidate.md) — A table-view candidate targeted a function already admitted by the existing scalar-extension repair.
+- [Candidate preparation made the old compiler appear repaired](lessons/candidate-preparation-changed-baseline.md) — Sharing candidate-generated argument descriptions hid the baseline's actual stack-argument failure.
 - [Exported loop labels changed the native branch encodings](lessons/px2-exported-loop-branch-encoding.md) — Relocatable reporting labels retained wide native branches until local targets separated encoding from address reporting.
 - [More recovery calls did not remove native timing history monotonically](lessons/px2-history-recovery-nonmonotonic.md) — Longer warmup changed short-batch paired signs rather than establishing history independence.
 - [Native history effects depended on the complete batch call structure](lessons/px2-direct-history-batch-context.md) — Making the measured call direct left surrounding control flow and addresses as timing variables.
