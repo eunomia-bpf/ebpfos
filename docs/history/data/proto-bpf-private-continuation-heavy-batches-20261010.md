@@ -1,34 +1,15 @@
-# proto-bpf-private-continuation-heavy-batches-20261010
+# Timing batch length changes private-step contrasts on retained code
 
-Recorded 2026-10-10 from `results/proto-bpf-private-continuation-heavy-batches-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-private-continuation-heavy-batches-20261010/`. LLVM 18.1.3/BPF v3 and C++ libbpf run one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10, unchanged stock verifier/JIT/budgets. [Admission](proto-bpf-private-continuation-heavy-batches-20261010.admission.csv) preserves successful loads separately from residual errno; [maps](proto-bpf-private-continuation-heavy-batches-20261010.maps.csv) retain shared map ID 3. Pointer-first/last steps at sizes four/sixteen and empty controls remain resident across both cohorts.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf private continuation heavy batches 20261010. The commands, tables and diagnostics below define the recoverable scope.
+Identical shuffled inputs walk 255 records with 112 recurrence iterations per record, five step arguments and private cursor/index/sum state. Both workloads use sixty-four warmups; cohorts differ in sixteen versus sixty-four timed invocations. Trial/group/window directions and precedence alternate; setup, state reset, attachment and final snapshots are outside timing. [Checks](proto-bpf-private-continuation-heavy-batches-20261010.checks.csv) and sample pages retain matching final states. Intermediate effect histories are unobserved.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+[Baselines](proto-bpf-private-continuation-heavy-batches-20261010.baselines.csv) and sample pages retain each actual repetition count and separate unmultiplexed perf cycles/TSC ticks. Adjusted windows divide raw window-minus-control by that window's repetition count. [Paired cycles](proto-bpf-private-continuation-heavy-batches-20261010.paired-cycles.csv) preserve median signs and descriptive quartiles across batch lengths; [paired length changes](proto-bpf-private-continuation-heavy-batches-20261010.paired-length-change.csv) use four actual matched windows rather than differences of summary medians. [Whole-path length costs](proto-bpf-private-continuation-heavy-batches-20261010.length-cycles.csv) retain per-invocation changes without assigning an isolated recurrence/call price.
 
-Observed results (source statements, including failed attempts):
+[Function comparisons](proto-bpf-private-continuation-heavy-batches-20261010.functions.csv) retain identical recurrence functions alongside instance-dependent dispatch and placement. [Group-direction changes](proto-bpf-private-continuation-heavy-batches-20261010.paired-group-order-change.csv) and [native gaps](proto-bpf-private-continuation-heavy-batches-20261010.native-gap.csv) preserve those separate contrasts. Entry/filter/map/state/syscall/controller paths remain in the native/BPF comparison. Warmup and length/group precedence share trial parity, window rotations correlate and predecessor/host scheduling effects remain uncontrolled.
 
-- `proto-bpf-private-continuation-heavy-batches-20261010/results.json.gz`: record.admitted=15
-- `proto-bpf-private-continuation-heavy-batches-20261010/results.json.gz`: verification.load0-first4[0].total_states=3202
-- `proto-bpf-private-continuation-heavy-batches-20261010/results.json.gz`: verification.load0-last4[0].total_states=3202
-- `proto-bpf-private-continuation-heavy-batches-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-private-continuation-heavy-batches-20261010/btf-functions.csv.gz`: numeric.arg_count.max=5.0
-- `proto-bpf-private-continuation-heavy-batches-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=45.0
+Current assessment: the [producer analysis](../../../experiments/proto/bpf-private-continuation-heavy-batches/README.md) and named distributions support a bounded comparison of actual batch lengths. Terminal execution and final-state checks are present; the producer's fuller statistical discussion may follow. Point signs or narrower middle halves do not select a general argument order or prove timing independence. No confidence intervals, effect-history/fault/concurrency/IRQ/RCU safety, independent pointer authority, whole-kernel ratio or WK gain follows.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 377 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-private-continuation-heavy-batches-20261010.001.csv](proto-bpf-private-continuation-heavy-batches-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
