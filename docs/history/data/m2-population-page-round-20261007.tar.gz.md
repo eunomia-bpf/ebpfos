@@ -37,4 +37,4 @@ Adjacent [structured CSV pages](INDEX.md) retain complete JSON parses as scalar 
 
 ## Retention
 
-All original extraction limitations are resolved. Raw can be retired after this analysis and every adjacent extract page are pushed. Historical paths identify the original run; no rerun is claimed.
+Raw removed after this analysis and its CSV were pushed (commit `f87e8b9b`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
