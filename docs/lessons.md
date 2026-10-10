@@ -29,6 +29,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Native call ABIs exceeded BPF registers and return forms](lessons/bpf-call-abi.md) — Wide arguments and aggregate returns needed generic compiler lowering.
 - [Unlifted x86 constraints reached LLVM BPF](lessons/assembly-backend-residue.md) — Register and condition-code errors were lifting failures, not verifier rejections.
 - [LLVM 18 BPF did not emit a plain fence](lessons/llvm-fence.md) — A memory-ordering operation cannot be discarded to get code generation.
+- [Clang 18 BPF v3 could not select acquire/release loads and stores](lessons/llvm18-acquire-release-selection.md) — Retained source ordering still failed backend selection; stronger locked scratch operations were only a diagnostic substitute.
 - [Making shared globals private let O2 erase their behavior](lessons/shared-state-extraction.md) — Extraction changed visibility before verification ever saw the source accesses.
 - [Linking entries collided on compiler-private storage names](lessons/compiler-private-storage-identity.md) — Private result maps needed distinct identity while shared source globals stayed shared.
 - [Exception-table types had different recovery semantics](lessons/exception-table-types.md) — User-copy, padded-word and MSR fixups could not share one generic recovery rule.
@@ -219,6 +220,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Function numbers belong to one prepared module](lessons/px2-prepared-inventory.md) — The numeric inventory described an older prepared module, so extraction selected another body.
 - [Verbose verifier logs can fail a valid timing load](lessons/px2-verifier-log-capacity.md) — The output buffer filled during verbose verification, independently of the instruction/state budgets.
 - [Worker overlap and weak controls matter in an ordering experiment](lessons/litmus-negative-controls-and-start.md) — A clean relaxed control reflected insufficient overlap rather than proof of a barrier.
+- [A clean x86 message-passing control did not distinguish ordering variants](lessons/x86-message-publication-controls.md) — Identical native instructions made zero stale reads unable to demonstrate an added barrier’s effect.
 - [Optional program-BTF fallback changed the verification experiment](lessons/px2-optional-program-btf.md) — Loading after BTF failure tested caller-context checks instead of the intended global contracts.
 - [Syscall-driven re-entry did not establish kernel continuation cost](lessons/bounded-step-context-and-cost.md) — A resumable recurrence matched native values but did not preserve arbitrary kernel contexts.
 - [A 32-bit test-run result could not carry a 64-bit sentinel](lessons/test-run-return-width.md) — The oracle compared the narrow syscall result with a full-width memory word.
