@@ -22,6 +22,7 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 
 ## Compilation and lifting
 
+- [ELF section names were used as relocation identities](lessons/elf-section-name-versus-index.md) — Preserve actual indexed targets when section names repeat.
 - [An encoded Linux error was classified as an unknown pointer](lessons/error-pointer-sentinel-versus-live-object.md) — Encoded Linux errors require preserved value semantics without live-object authority.
 - [A scalar select cannot become a branch without preserving poison semantics](lessons/scalar-select-branch-poison.md) — Freezing the selector avoids introducing immediate undefined behavior when integer choices become branches.
 - [A reduced-content view changed the file contract](lessons/content-abstraction-versus-file-byte-contract.md) — Serving a shortened or transformed file to reduce application input is a new file-content contract.
@@ -196,6 +197,7 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 
 ## Verification model
 
+- [Masked pointer words retained a pointer kind before narrow spills](lessons/masked-pointer-narrow-stack-spill.md) — Source numeric bits and stack width did not remove the verifier pointer kind.
 - [A memory fence left a warmed translation active after the PTE changed](lessons/pte-fence-versus-tlb-invalidation.md) — Native warmed accesses retained old permissions and physical destinations until explicit invalidation, despite an intervening fence.
 - [Catch-up reported success without replaying work](lessons/catchup-success-without-progress.md) — A successful catch-up call can mean either completed work or an empty queue.
 - [An untrusted task supplied its own authorization label](lessons/self-assigned-label-versus-trusted-authorization.md) — A policy cannot obtain a trusted authorization fact merely by accepting a label supplied by the task it is supposed to constrain.
