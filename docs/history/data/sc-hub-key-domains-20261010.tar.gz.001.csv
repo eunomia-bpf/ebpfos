@@ -1,0 +1,696 @@
+member,line_in_preview,record,key,value
+sc-hub-key-domains-20261010/baseline-new-test-exit.json,0,json,exit,1
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment-exit.json,0,json,exit,1
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment-stderr.log,1,observation,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment-stderr.log,1,field,expected,16
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment-stderr.log,1,field,same,16
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment-stderr.log,1,field,frozen,16
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment-stderr.log,1,field,seeded,16
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment-stderr.log,1,field,seedless,0
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment-stderr.log,1,field,different,0
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment-stderr.log,1,field,erased,0
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment-stderr.log,1,field,nullable,0
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment-stderr.log,1,field,links,88
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment-stderr.log,1,field,loaded,88
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment-stderr.log,1,field,mismatched,0
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment.log,1,observation,text,Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment.log,2,observation,text,"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass"
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment.log,3,observation,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment.log,4,observation,text,"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass"
+sc-hub-key-domains-20261010/baseline-new-test-stderr.log,1,observation,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-hub-key-domains-20261010/baseline-new-test-stderr.log,1,field,expected,16
+sc-hub-key-domains-20261010/baseline-new-test-stderr.log,1,field,same,16
+sc-hub-key-domains-20261010/baseline-new-test-stderr.log,1,field,frozen,16
+sc-hub-key-domains-20261010/baseline-new-test-stderr.log,1,field,seeded,16
+sc-hub-key-domains-20261010/baseline-new-test-stderr.log,1,field,seedless,0
+sc-hub-key-domains-20261010/baseline-new-test-stderr.log,1,field,different,0
+sc-hub-key-domains-20261010/baseline-new-test-stderr.log,1,field,erased,0
+sc-hub-key-domains-20261010/baseline-new-test-stderr.log,1,field,nullable,0
+sc-hub-key-domains-20261010/baseline-new-test-stderr.log,1,field,links,88
+sc-hub-key-domains-20261010/baseline-new-test-stderr.log,1,field,loaded,88
+sc-hub-key-domains-20261010/baseline-new-test-stderr.log,1,field,mismatched,0
+sc-hub-key-domains-20261010/baseline-new-test-valid-exit.json,0,json,exit,1
+sc-hub-key-domains-20261010/baseline-new-test-valid-stderr.log,1,observation,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-hub-key-domains-20261010/baseline-new-test-valid-stderr.log,1,field,expected,16
+sc-hub-key-domains-20261010/baseline-new-test-valid-stderr.log,1,field,same,16
+sc-hub-key-domains-20261010/baseline-new-test-valid-stderr.log,1,field,frozen,16
+sc-hub-key-domains-20261010/baseline-new-test-valid-stderr.log,1,field,seeded,16
+sc-hub-key-domains-20261010/baseline-new-test-valid-stderr.log,1,field,seedless,0
+sc-hub-key-domains-20261010/baseline-new-test-valid-stderr.log,1,field,different,0
+sc-hub-key-domains-20261010/baseline-new-test-valid-stderr.log,1,field,erased,0
+sc-hub-key-domains-20261010/baseline-new-test-valid-stderr.log,1,field,nullable,0
+sc-hub-key-domains-20261010/baseline-new-test-valid-stderr.log,1,field,links,88
+sc-hub-key-domains-20261010/baseline-new-test-valid-stderr.log,1,field,loaded,88
+sc-hub-key-domains-20261010/baseline-new-test-valid-stderr.log,1,field,mismatched,0
+sc-hub-key-domains-20261010/baseline-new-test-valid.log,1,observation,text,Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
+sc-hub-key-domains-20261010/baseline-new-test-valid.log,2,observation,text,"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass"
+sc-hub-key-domains-20261010/baseline-new-test-valid.log,3,observation,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-hub-key-domains-20261010/baseline-new-test-valid.log,4,observation,text,"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass"
+sc-hub-key-domains-20261010/baseline-new-test.log,1,observation,text,Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
+sc-hub-key-domains-20261010/baseline-new-test.log,2,observation,text,"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass"
+sc-hub-key-domains-20261010/baseline-new-test.log,3,observation,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-hub-key-domains-20261010/baseline-new-test.log,4,observation,text,"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass"
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,.length,19
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[0],clang++
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[1],-O1
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[3],results/sc-hub-key-domains-20261010/baseline-schema.cpp
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[4],-o
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[5],results/sc-hub-key-domains-20261010/baseline-schema
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[6],-I/usr/lib/llvm-18/include
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[7],-std=c++17
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[8],-fno-exceptions
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[9],-funwind-tables
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[10],-D_GNU_SOURCE
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[11],-D__STDC_CONSTANT_MACROS
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[12],-D__STDC_FORMAT_MACROS
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[13],-D__STDC_LIMIT_MACROS
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[14],-L/usr/lib/llvm-18/lib
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[15],-lLLVM-18
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[16],-l:libbpf.so.1
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[17],-lelf
+sc-hub-key-domains-20261010/baseline-schema-build-command.json,0,json,[18],-lz
+sc-hub-key-domains-20261010/baseline-schema-exit.json,0,json,exit,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases.length,4
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[0].case,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[0].complete,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[0].crossing_data,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[0].data,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[0].effect_views,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[0].fields,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[0].native,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[0].ordinary_views,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[1].case,1
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[1].complete,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[1].crossing_data,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[1].data,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[1].effect_views,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[1].fields,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[1].native,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[1].ordinary_views,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[2].case,2
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[2].complete,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[2].crossing_data,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[2].data,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[2].effect_views,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[2].fields,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[2].native,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[2].ordinary_views,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[3].case,3
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[3].complete,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[3].crossing_data,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[3].data,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[3].effect_views,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[3].fields,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[3].native,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,cases[3].ordinary_views,0
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,code_data,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,code_scoped,false
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,valid_module,true
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,write.function,effect_schema_probe
+sc-hub-key-domains-20261010/baseline-schema.json,0,json,write.instruction,9
+sc-hub-key-domains-20261010/baseline-stores-exit.json,0,json,exit,0
+sc-hub-key-domains-20261010/build-command.json,0,json,.length,19
+sc-hub-key-domains-20261010/build-command.json,0,json,[0],clang++
+sc-hub-key-domains-20261010/build-command.json,0,json,[1],-O1
+sc-hub-key-domains-20261010/build-command.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-hub-key-domains-20261010/build-command.json,0,json,[3],results/sc-hub-key-domains-20261010/keys.cpp
+sc-hub-key-domains-20261010/build-command.json,0,json,[4],-o
+sc-hub-key-domains-20261010/build-command.json,0,json,[5],results/sc-hub-key-domains-20261010/keys
+sc-hub-key-domains-20261010/build-command.json,0,json,[6],-I/usr/lib/llvm-18/include
+sc-hub-key-domains-20261010/build-command.json,0,json,[7],-std=c++17
+sc-hub-key-domains-20261010/build-command.json,0,json,[8],-fno-exceptions
+sc-hub-key-domains-20261010/build-command.json,0,json,[9],-funwind-tables
+sc-hub-key-domains-20261010/build-command.json,0,json,[10],-D_GNU_SOURCE
+sc-hub-key-domains-20261010/build-command.json,0,json,[11],-D__STDC_CONSTANT_MACROS
+sc-hub-key-domains-20261010/build-command.json,0,json,[12],-D__STDC_FORMAT_MACROS
+sc-hub-key-domains-20261010/build-command.json,0,json,[13],-D__STDC_LIMIT_MACROS
+sc-hub-key-domains-20261010/build-command.json,0,json,[14],-L/usr/lib/llvm-18/lib
+sc-hub-key-domains-20261010/build-command.json,0,json,[15],-lLLVM-18
+sc-hub-key-domains-20261010/build-command.json,0,json,[16],-l:libbpf.so.1
+sc-hub-key-domains-20261010/build-command.json,0,json,[17],-lelf
+sc-hub-key-domains-20261010/build-command.json,0,json,[18],-lz
+sc-hub-key-domains-20261010/candidate-new-test-exit.json,0,json,exit,1
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-exit.json,0,json,exit,1
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,1,observation,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,1,field,expected,16
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,1,field,same,16
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,1,field,frozen,16
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,1,field,seeded,16
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,1,field,seedless,0
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,1,field,different,0
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,1,field,erased,0
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,1,field,nullable,0
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,1,field,links,88
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,1,field,loaded,88
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,1,field,mismatched,0
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,13,observation,text,identity_phi_container_effects_and_refusals=pass
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,13,field,identity_phi_container_effects_and_refusals,pass
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,14,observation,text,indexed_record_field_effects_code_transport_and_refusals=pass
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,14,field,indexed_record_field_effects_code_transport_and_refusals,pass
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,15,observation,text,native_array_member_fields_code_transport_and_refusals=pass
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,15,field,native_array_member_fields_code_transport_and_refusals,pass
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,17,observation,text,phi_edge_span_refusals_and_write_overlays=pass
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,17,field,phi_edge_span_refusals_and_write_overlays,pass
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,19,observation,text,nested_phi_intermediate_overlays_refusals=pass
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment-stderr.log,19,field,nested_phi_intermediate_overlays_refusals,pass
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment.log,1,observation,text,Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment.log,2,observation,text,"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass"
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment.log,3,observation,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment.log,4,observation,text,"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass"
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment.log,5,observation,text,"Complete pointer storage declarations retain data/callback effects without call identity; pointer-kind drift, fragments and non-dominating declarations stay unknown: pass"
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment.log,6,observation,text,"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass"
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment.log,7,observation,text,"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass"
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment.log,8,observation,text,Ambiguous native SSA writes retain unknown values on every callback field without selecting callees: pass
+sc-hub-key-domains-20261010/candidate-new-test-invalid-fragment.log,9,observation,text,"Exact code transport retains all native field alternatives; crossing, undominated and incomplete views keep whole storage open: pass"
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,1,observation,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,1,field,expected,16
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,1,field,same,16
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,1,field,frozen,16
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,1,field,seeded,16
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,1,field,seedless,0
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,1,field,different,0
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,1,field,erased,0
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,1,field,nullable,0
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,1,field,links,88
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,1,field,loaded,88
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,1,field,mismatched,0
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,13,observation,text,identity_phi_container_effects_and_refusals=pass
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,13,field,identity_phi_container_effects_and_refusals,pass
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,14,observation,text,indexed_record_field_effects_code_transport_and_refusals=pass
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,14,field,indexed_record_field_effects_code_transport_and_refusals,pass
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,15,observation,text,native_array_member_fields_code_transport_and_refusals=pass
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,15,field,native_array_member_fields_code_transport_and_refusals,pass
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,17,observation,text,phi_edge_span_refusals_and_write_overlays=pass
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,17,field,phi_edge_span_refusals_and_write_overlays,pass
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,19,observation,text,nested_phi_intermediate_overlays_refusals=pass
+sc-hub-key-domains-20261010/candidate-new-test-stderr.log,19,field,nested_phi_intermediate_overlays_refusals,pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-exit.json,0,json,exit,0
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,1,observation,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,1,field,expected,16
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,1,field,same,16
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,1,field,frozen,16
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,1,field,seeded,16
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,1,field,seedless,0
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,1,field,different,0
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,1,field,erased,0
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,1,field,nullable,0
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,1,field,links,88
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,1,field,loaded,88
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,1,field,mismatched,0
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,13,observation,text,identity_phi_container_effects_and_refusals=pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,13,field,identity_phi_container_effects_and_refusals,pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,14,observation,text,indexed_record_field_effects_code_transport_and_refusals=pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,14,field,indexed_record_field_effects_code_transport_and_refusals,pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,15,observation,text,native_array_member_fields_code_transport_and_refusals=pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,15,field,native_array_member_fields_code_transport_and_refusals,pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,17,observation,text,phi_edge_span_refusals_and_write_overlays=pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,17,field,phi_edge_span_refusals_and_write_overlays,pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,19,observation,text,nested_phi_intermediate_overlays_refusals=pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,19,field,nested_phi_intermediate_overlays_refusals,pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,26,observation,text,native_array_member_source_index_bounds_and_adjacent_callbacks=pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,26,field,native_array_member_source_index_bounds_and_adjacent_callbacks,pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,27,observation,text,native_array_member_signed_index_extension_and_source_guards=pass
+sc-hub-key-domains-20261010/candidate-new-test-valid-stderr.log,27,field,native_array_member_signed_index_extension_and_source_guards,pass
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,1,observation,text,Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,2,observation,text,"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,3,observation,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,4,observation,text,"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,5,observation,text,"Complete pointer storage declarations retain data/callback effects without call identity; pointer-kind drift, fragments and non-dominating declarations stay unknown: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,6,observation,text,"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,7,observation,text,"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,8,observation,text,Ambiguous native SSA writes retain unknown values on every callback field without selecting callees: pass
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,9,observation,text,"Exact code transport retains all native field alternatives; crossing, undominated and incomplete views keep whole storage open: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,10,observation,text,"Native containing records retain unknown callback writes before/after a child; ambiguous, smaller, non-dominating parents and overruns refused without partial effects: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,11,observation,text,"Aggregate callback copies preserve both containing domains; full zero clears publish NULL for every prototype overlay, partial/nonzero/overrunning clears publish nothing: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,12,observation,text,"Erased addresses retain unknown effects on complete dominating native views; containing callback overlays preserved, conflicting/missing/non-dominating views and overruns refused: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,13,observation,text,"Unknown code bits retain their bounded native storage field without a guessed prototype or binding; callback overlays preserved, overruns and unknown addresses refused: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,14,observation,text,"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,15,observation,text,Closed private pointer inputs preserve every actual native parent's callback overlays and formal declarations; unknown/cyclic/external inputs remain open: pass
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,16,observation,text,"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,17,observation,text,"Decoded MC writes retain unknown values on every native callback span; multiple operands, union overlays and read effects preserved, mixed overruns/changed addresses remain global: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,18,observation,text,"Bounded partial stores retain unknown producers on every native callback overlay; unrelated ops remain independent, overruns and erased inputs remain global: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,19,observation,text,"Ambiguous native record allocations exclude effects only across every matching source view; callback/erased slots, fragments, physical drift, multiple objects and overruns remain unknown: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,20,observation,text,Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,21,observation,text,Union code stores use the unique overlapping native callback field; data spans check every applicable parent; ambiguous/incompatible/non-dominating/unembedded views refused: pass
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,22,observation,text,Containing native source views combine only at exact embedded offsets; constant/bounded spans preserve callbacks and refuse unrelated views/overruns: pass
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,23,observation,text,"Complete native bitfield storage retains per-CPU data/callback spans; overlapping bits/code, narrow integers and pointer/byte-array replacements refused: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,24,observation,text,"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,25,observation,text,Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,26,observation,text,Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,27,observation,text,"Array/nested data spans and memory intrinsics distinguished; crossing, union callback and unknown-source effects retained: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,28,observation,text,"Bounded variable GEP spans avoid callback slots; crossing, partial code, negative, overrun, unbounded and erased-root accesses refused: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,29,observation,text,"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,30,observation,text,"MC memory operands retain callback reads/writes, actual widths and source identities; native data/per-CPU spans excluded without changing assembly: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,31,observation,text,"Complete zeroed callback slots produce NULL; arrays/nested records resolved, partial/nonzero/unknown/erased/overrun clears leave no partial producer: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,32,observation,text,Named register reads/writes have no addressable callback effect; instructions and conservative LLVM attributes retained: pass
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,33,observation,text,"Complete native stack declarations recover scalar and unnamed record storage; callbacks retained, fragments/size drift/multiple/dynamic/conflicting/erased objects refused: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,34,observation,text,"Private address parameters retain every actual object/span; mixed, unknown, public, address-taken, recursive and crossing flows stay unresolved; callback fields retained: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,35,observation,text,Seeded native record strides preserve nominal types; changed and byte strides refused; erased callee/store slots retain code effects without guessed prototypes: pass
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,36,observation,text,Local callback/key merge backedges retain all finite inputs; undefined seeds and mutable memory remain unresolved: pass
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,37,observation,text,Indexed aggregate fields retain native BTF identity; layout-only producer guesses and changed physical storage refused: pass
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,38,observation,text,"Exact current CPU rebasing retains native fields and spans; unknown selectors, changed GS loads, non-CPU templates and code/crossing spans refused: pass"
+sc-hub-key-domains-20261010/candidate-new-test-valid.log,39,observation,text,"Closed private scalar inputs and guarded unit induction retain bounded native effects; public, address-taken, unknown inputs, endpoint seeds, skipped endpoints and callback crossings refused: pass"
+sc-hub-key-domains-20261010/candidate-new-test.log,1,observation,text,Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
+sc-hub-key-domains-20261010/candidate-new-test.log,2,observation,text,"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass"
+sc-hub-key-domains-20261010/candidate-new-test.log,3,observation,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-hub-key-domains-20261010/candidate-new-test.log,4,observation,text,"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass"
+sc-hub-key-domains-20261010/candidate-new-test.log,5,observation,text,"Complete pointer storage declarations retain data/callback effects without call identity; pointer-kind drift, fragments and non-dominating declarations stay unknown: pass"
+sc-hub-key-domains-20261010/candidate-new-test.log,6,observation,text,"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass"
+sc-hub-key-domains-20261010/candidate-new-test.log,7,observation,text,"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass"
+sc-hub-key-domains-20261010/candidate-new-test.log,8,observation,text,Ambiguous native SSA writes retain unknown values on every callback field without selecting callees: pass
+sc-hub-key-domains-20261010/candidate-new-test.log,9,observation,text,"Exact code transport retains all native field alternatives; crossing, undominated and incomplete views keep whole storage open: pass"
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,.length,19
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[0],clang++
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[1],-O1
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[3],results/sc-hub-key-domains-20261010/candidate-schema.cpp
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[4],-o
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[5],results/sc-hub-key-domains-20261010/candidate-schema
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[6],-I/usr/lib/llvm-18/include
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[7],-std=c++17
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[8],-fno-exceptions
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[9],-funwind-tables
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[10],-D_GNU_SOURCE
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[11],-D__STDC_CONSTANT_MACROS
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[12],-D__STDC_FORMAT_MACROS
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[13],-D__STDC_LIMIT_MACROS
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[14],-L/usr/lib/llvm-18/lib
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[15],-lLLVM-18
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[16],-l:libbpf.so.1
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[17],-lelf
+sc-hub-key-domains-20261010/candidate-schema-build-command.json,0,json,[18],-lz
+sc-hub-key-domains-20261010/candidate-schema-exit.json,0,json,exit,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases.length,4
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[0].case,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[0].complete,true
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[0].crossing_data,false
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[0].data,true
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[0].effect_views,1
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[0].fields,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[0].native,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[0].ordinary_views,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[1].case,1
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[1].complete,false
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[1].crossing_data,false
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[1].data,false
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[1].effect_views,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[1].fields,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[1].native,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[1].ordinary_views,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[2].case,2
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[2].complete,false
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[2].crossing_data,false
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[2].data,false
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[2].effect_views,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[2].fields,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[2].native,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[2].ordinary_views,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[3].case,3
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[3].complete,false
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[3].crossing_data,false
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[3].data,false
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[3].effect_views,1
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[3].fields,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[3].native,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,cases[3].ordinary_views,0
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,code_data,false
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,code_scoped,true
+sc-hub-key-domains-20261010/candidate-schema.json,0,json,valid_module,true
+sc-hub-key-domains-20261010/candidate-stores-exit.json,0,json,exit,0
+sc-hub-key-domains-20261010/checks.json,0,json,core_rows_equal,true
+sc-hub-key-domains-20261010/checks.json,0,json,hub_rows_equal,true
+sc-hub-key-domains-20261010/checks.json,0,json,schema_module_valid,true
+sc-hub-key-domains-20261010/checks.json,0,json,native_identity_absent,true
+sc-hub-key-domains-20261010/checks.json,0,json,unsafe_access_controls_refused,true
+sc-hub-key-domains-20261010/checks.json,0,json,product_candidate_withheld,true
+sc-hub-key-domains-20261010/details-build-command.json,0,json,.length,19
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[0],clang++
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[1],-O0
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[3],results/sc-hub-key-domains-20261010/details.cpp
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[4],-o
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[5],results/sc-hub-key-domains-20261010/details
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[6],-I/usr/lib/llvm-18/include
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[7],-std=c++17
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[8],-fno-exceptions
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[9],-funwind-tables
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[10],-D_GNU_SOURCE
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[11],-D__STDC_CONSTANT_MACROS
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[12],-D__STDC_FORMAT_MACROS
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[13],-D__STDC_LIMIT_MACROS
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[14],-L/usr/lib/llvm-18/lib
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[15],-lLLVM-18
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[16],-l:libbpf.so.1
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[17],-lelf
+sc-hub-key-domains-20261010/details-build-command.json,0,json,[18],-lz
+sc-hub-key-domains-20261010/files.json,0,json,candidate-new-test-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,fixture.o.ambiguous-effect.btf,3017a6d668fd371a7111edeb17fdcb1f48c66805a1197c7f4888bb5d6ff837ee
+sc-hub-key-domains-20261010/files.json,0,json,merge-domains-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,merge-domains.cpp,a72ccc0440d7c73668f9b6af84cd5497772438e1c57853c38209fb1e5330e126
+sc-hub-key-domains-20261010/files.json,0,json,baseline-stores.jsonl,6fbb6ae51c5e6be40451f0c673f2460ee31cbf5d16babdee1609f20a81fbed52
+sc-hub-key-domains-20261010/files.json,0,json,candidate-keys.log,b65fe2c57b68027882bbc12612a73b963a25f2c26170562ac8e41ab5ccd1b68c
+sc-hub-key-domains-20261010/files.json,0,json,baseline-new-test-invalid-fragment-stderr.log,f8b1a60e9a0900032044a6f2ef9809111506c2d3230285b28c8e76c96709822b
+sc-hub-key-domains-20261010/files.json,0,json,stores-delta.json,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+sc-hub-key-domains-20261010/files.json,0,json,baseline-schema.cpp,084c3d173bc9e103e58f4ff68b3a9988e621e7a3dfa272255321a75739ae98ba
+sc-hub-key-domains-20261010/files.json,0,json,candidate-new-test.log,c8d8625c6fdc30b39769d53f575437557b2e8106ffd77feffda6417a540893c0
+sc-hub-key-domains-20261010/files.json,0,json,candidate-new-test-exit.json,3fcf365c70bf262b9592ec1998f4c4609c36c75d846b67c5e86d7c9f03f07176
+sc-hub-key-domains-20261010/files.json,0,json,fixture.o.bitfield-storage.btf,d09668a1da88d43ae16d5f7e4c471cfef7f995e42cc57092625e2e81087961a3
+sc-hub-key-domains-20261010/files.json,0,json,btf-duplicates.txt,1c4d9b89482b4c85d6044a8c6510c1e1250836da49ae29fe5ab89b779ddd7fc5
+sc-hub-key-domains-20261010/files.json,0,json,baseline-stores.cpp,5d3c5dab6f3d1ee37d092ca18521f4fe494c15d2ae446f04920e89f1ddfb4663
+sc-hub-key-domains-20261010/files.json,0,json,baseline-schema.json,7ba53961240826c54951e2f7b3268546b5da68504a836644a3cd5efb8333bb9b
+sc-hub-key-domains-20261010/files.json,0,json,candidate-new-test-valid-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,candidate-stores-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,fixture.o.arrays.btf,ee863ae967ec77e978b5c77ea2d39699534c18fcec87911c476a3d17b5280de0
+sc-hub-key-domains-20261010/files.json,0,json,candidate-schema-build-command.json,65039efa695b27cb9f108550770c6f560f351c0041e4bf5004e2f17e20771475
+sc-hub-key-domains-20261010/files.json,0,json,candidate-new-test.cpp,e9419aa67854b8755cfb0fa9a9386271c1ce37780e4f0f30498d5c1a747f2ed6
+sc-hub-key-domains-20261010/files.json,0,json,candidate-schema-stderr.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,details.jsonl,4bad7a26c78de8a519b78363735e2664c8e69c339d7edb5dbac64d33d1fdca77
+sc-hub-key-domains-20261010/files.json,0,json,baseline-stores-stderr.log,3ccb8930dd363a4ad1d9afb09e199e1b52dce02d88c8cc19170c6bea8af5f6aa
+sc-hub-key-domains-20261010/files.json,0,json,details.log,b65fe2c57b68027882bbc12612a73b963a25f2c26170562ac8e41ab5ccd1b68c
+sc-hub-key-domains-20261010/files.json,0,json,baseline-new-test.cpp,c490da340ee1f6343b091aa79cf46f255cec02a210976ca1c2c26e423b58e15a
+sc-hub-key-domains-20261010/files.json,0,json,btf-duplicates.cpp,0c6557d5139a449e2214236eaaf2af8fdd0a9f416078af2e48259717af2a03ac
+sc-hub-key-domains-20261010/files.json,0,json,candidate-stores-exit.json,bfdedf06596faa2042b0fedd9653ec1023d2e96ed56dc40b607985bc8438c1d5
+sc-hub-key-domains-20261010/files.json,0,json,fixture.o.first-member.btf,9c4b3120811dc8f039a78e27d17dcf302126e959b06b5f050cdeb97f3b511b68
+sc-hub-key-domains-20261010/files.json,0,json,baseline-stores-exit.json,bfdedf06596faa2042b0fedd9653ec1023d2e96ed56dc40b607985bc8438c1d5
+sc-hub-key-domains-20261010/files.json,0,json,baseline-new-test-valid-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,baseline-new-test-invalid-fragment-exit.json,3fcf365c70bf262b9592ec1998f4c4609c36c75d846b67c5e86d7c9f03f07176
+sc-hub-key-domains-20261010/files.json,0,json,candidate-stores.jsonl,6fbb6ae51c5e6be40451f0c673f2460ee31cbf5d16babdee1609f20a81fbed52
+sc-hub-key-domains-20261010/files.json,0,json,candidate-new-test-valid-stderr.log,4f7ca466f03bf59a3a4c5ecc235b14c81d48a29c10b3c14ef3b8016b6b44a875
+sc-hub-key-domains-20261010/files.json,0,json,candidate-new-test-invalid-fragment.log,c8d8625c6fdc30b39769d53f575437557b2e8106ffd77feffda6417a540893c0
+sc-hub-key-domains-20261010/files.json,0,json,details-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,paths.json,e7841f805838d2fbbc35b22e8128ca8da1f3f1c83099f504b4f25b311048a423
+sc-hub-key-domains-20261010/files.json,0,json,candidate-schema-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,keys-delta.json,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+sc-hub-key-domains-20261010/files.json,0,json,build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,baseline-new-test-valid.cpp,7110139fece4390d6f5395e5c3be87f9d2428e813557aa6cf162305e2bb32ef9
+sc-hub-key-domains-20261010/files.json,0,json,keys.cpp,8c66064bbee94e4a0f3e8ba18e055a36c3802b169d451d623d0610f2b8b15b0a
+sc-hub-key-domains-20261010/files.json,0,json,globals.cpp,db4eefde94197302763b132bddaa65210bac8e18fd6f9283f278c6206c1a70d9
+sc-hub-key-domains-20261010/files.json,0,json,fixture.bc,0a1ebce38e77effb048146a079e964214c98b8c72cee1ddf9728c3e60e75c96e
+sc-hub-key-domains-20261010/files.json,0,json,local-uses.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,candidate-new-test-stderr.log,d0a2fab6158870a30613079c5ae28a2dc1dfc43f5e509c0fcace06b04e13192e
+sc-hub-key-domains-20261010/files.json,0,json,checks.json,fb14b9b90f303b9a6a21503719fccb1467da4f4360da31aba33c9309ffef9f0b
+sc-hub-key-domains-20261010/files.json,0,json,candidate-schema.json,9d22b62400e9da0ca18f2a50cc9bbb91ddfeb4e135823fa0d576e293cbe51b11
+sc-hub-key-domains-20261010/files.json,0,json,physical-callers.cpp,6e68ba3036c971ed5999dfa2807bb562202853bb88206504fafdfca19ffbb3fb
+sc-hub-key-domains-20261010/files.json,0,json,candidate-new-test-valid.log,2a61506572085b01171a70dd649250523b3f1cf1a254c67ab3f6a9f8fb0cb0a8
+sc-hub-key-domains-20261010/files.json,0,json,btf-fields.cpp,21d3bf87e007cde48d7bf49bda1326fade4d38745c8adead7ec1bfbd6b57059b
+sc-hub-key-domains-20261010/files.json,0,json,baseline-new-test-valid-stderr.log,f8b1a60e9a0900032044a6f2ef9809111506c2d3230285b28c8e76c96709822b
+sc-hub-key-domains-20261010/files.json,0,json,keys.jsonl,325186512a96b0c16c61bff79665402a96e1439a891412ec203e5eae31b75a5d
+sc-hub-key-domains-20261010/files.json,0,json,globals-build-command.json,c32e140940db55334b4ff77e6e6e3af3f14b51bc618e8f2af3f57e4da635ea31
+sc-hub-key-domains-20261010/files.json,0,json,build-command.json,0495443c5e945b4ebda2f34a5c77df1e43695537bfff939f21d447a6f59afb5d
+sc-hub-key-domains-20261010/files.json,0,json,baseline-schema-stderr.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,baseline-new-test-valid-exit.json,3fcf365c70bf262b9592ec1998f4c4609c36c75d846b67c5e86d7c9f03f07176
+sc-hub-key-domains-20261010/files.json,0,json,candidate-new-test-valid-exit.json,bfdedf06596faa2042b0fedd9653ec1023d2e96ed56dc40b607985bc8438c1d5
+sc-hub-key-domains-20261010/files.json,0,json,candidate-stores.cpp,a6a7656b563ea5cda8b6c585741f567b6393b18508d339833491a59d2c196e5b
+sc-hub-key-domains-20261010/files.json,0,json,candidate-new-test-invalid-fragment-exit.json,3fcf365c70bf262b9592ec1998f4c4609c36c75d846b67c5e86d7c9f03f07176
+sc-hub-key-domains-20261010/files.json,0,json,fixture.o.instances.btf,b41b60b761d4ff5067a7bddff6f5bfc4ad78338afa8ad9ef97a32b2de32eb7b2
+sc-hub-key-domains-20261010/files.json,0,json,initial-keys.cpp,8c66064bbee94e4a0f3e8ba18e055a36c3802b169d451d623d0610f2b8b15b0a
+sc-hub-key-domains-20261010/files.json,0,json,baseline-new-test.log,d3130cf1b1af6693379595e94be7df1c733372fa58e80103277f428ace578477
+sc-hub-key-domains-20261010/files.json,0,json,baseline-schema.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,check.py,d18f48f447d81072b98abdbaf4d51fc944e8ccde228b193d68394bc00350a0f3
+sc-hub-key-domains-20261010/files.json,0,json,fixture.o.producer-controls.btf,ef1b4f25bde9ff57ecc17f4dda432774b309e5b314b6389265acde24e2241ecf
+sc-hub-key-domains-20261010/files.json,0,json,merge-domains.jsonl,0dc5615dc438828f60cdc2a8c5fba400561cd5270729f075f21bbf2d8a4d05f8
+sc-hub-key-domains-20261010/files.json,0,json,baseline-schema-build-command.json,e536c02a72e6afaa3c093bb4a371d66a8ce6eb972e85d885f82456f40e23c4a8
+sc-hub-key-domains-20261010/files.json,0,json,candidate-keys.cpp,78b1580cd73d1dbf3aab2a42e8eea547a3e9da2f8076a5a9e5d5e2e4edea9fde
+sc-hub-key-domains-20261010/files.json,0,json,local-uses.jsonl,a6804b68d83b1bafce31aba8f7c007116c6840498ef2f6ffec49b536267246f2
+sc-hub-key-domains-20261010/files.json,0,json,baseline-new-test-exit.json,3fcf365c70bf262b9592ec1998f4c4609c36c75d846b67c5e86d7c9f03f07176
+sc-hub-key-domains-20261010/files.json,0,json,candidate-schema.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,candidate-keys.jsonl,325186512a96b0c16c61bff79665402a96e1439a891412ec203e5eae31b75a5d
+sc-hub-key-domains-20261010/files.json,0,json,fixture.o.indexed-erasure.btf,fe6c2fe6031b95b69498faba6d0a2a6e86ca90b060473fcb85526ae58540c209
+sc-hub-key-domains-20261010/files.json,0,json,fixture.o.duplicate.btf,e809868ba286919d0b23cd4ac9380ce8a53be106fc31ac025d5c706c9786b168
+sc-hub-key-domains-20261010/files.json,0,json,globals.jsonl,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,baseline-schema-exit.json,bfdedf06596faa2042b0fedd9653ec1023d2e96ed56dc40b607985bc8438c1d5
+sc-hub-key-domains-20261010/files.json,0,json,candidate-new-test-valid.cpp,c55c074fbc4cce98da2b7837e35c2c85c2c1903a7d3228baf252a6190e2322db
+sc-hub-key-domains-20261010/files.json,0,json,summary.json,283deaa3b00a25d3fe11e8d7852e9c2579c2c0f7570bb20d6029f387c1ae7ffc
+sc-hub-key-domains-20261010/files.json,0,json,fixture.o,bd81e3c267684682f43485d7d3f18306904f4dad155deb367ec8328765eb4263
+sc-hub-key-domains-20261010/files.json,0,json,keys.log,b65fe2c57b68027882bbc12612a73b963a25f2c26170562ac8e41ab5ccd1b68c
+sc-hub-key-domains-20261010/files.json,0,json,local-uses.cpp,c53145f7094a35c704a6cf5d9a66bafb3d873c4e6b5b6ccb93004e81980bce4d
+sc-hub-key-domains-20261010/files.json,0,json,candidate-schema-exit.json,bfdedf06596faa2042b0fedd9653ec1023d2e96ed56dc40b607985bc8438c1d5
+sc-hub-key-domains-20261010/files.json,0,json,fixture.o.indexed.btf,b1840150f136c51faf754a45a96354458928905fcd531f9eb9f2678f95a4ed59
+sc-hub-key-domains-20261010/files.json,0,json,fixture.o.array-index.btf,4fc4d3cd70a43e37a6059a16d21a348d8f0ce29d459127d9af076198cc493dd8
+sc-hub-key-domains-20261010/files.json,0,json,details.cpp,0e0a56dfacc2effd60cbbac4cd83ca47d064e43cc5a06d5396b1f58b26634aba
+sc-hub-key-domains-20261010/files.json,0,json,details-build-command.json,a49afda058291221c6716caf7edd9d01e6eadf6e2fe45d9edfe26d72ec8ce934
+sc-hub-key-domains-20261010/files.json,0,json,candidate-keys-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,baseline-new-test-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,globals.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,baseline-stores-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,btf-fields.txt,1430445e9d1645be1fa304b8e947db17604f9d3e18f5210a7e081a54e5ff3889
+sc-hub-key-domains-20261010/files.json,0,json,globals-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,merge-domains.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,candidate-schema.cpp,f228a0ae54e4140dd294572485461d41ed40f825a6a2f0305959d16401890404
+sc-hub-key-domains-20261010/files.json,0,json,baseline-new-test-valid.log,d3130cf1b1af6693379595e94be7df1c733372fa58e80103277f428ace578477
+sc-hub-key-domains-20261010/files.json,0,json,baseline-new-test-stderr.log,f8b1a60e9a0900032044a6f2ef9809111506c2d3230285b28c8e76c96709822b
+sc-hub-key-domains-20261010/files.json,0,json,candidate-stores-stderr.log,3ccb8930dd363a4ad1d9afb09e199e1b52dce02d88c8cc19170c6bea8af5f6aa
+sc-hub-key-domains-20261010/files.json,0,json,local-uses-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,baseline-schema-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-key-domains-20261010/files.json,0,json,physical-callers.json,98a0f269c1185507f91bdfd448c0640171aeaece783a764b4b6503f305b51227
+sc-hub-key-domains-20261010/files.json,0,json,candidate-new-test-invalid-fragment-stderr.log,d0a2fab6158870a30613079c5ae28a2dc1dfc43f5e509c0fcace06b04e13192e
+sc-hub-key-domains-20261010/files.json,0,json,baseline-new-test-invalid-fragment.log,d3130cf1b1af6693379595e94be7df1c733372fa58e80103277f428ace578477
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/btf_image.h,deb67685885950531d373841bb629559adc7d636846f6b9fdf2ddeb63de9080e
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/btf_storage_types.h,03813e1b3ad0273cac6e9190766349f1296a4c3c101d3c1664e57b54614e2994
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/btf_image_types.h,536208eb6406781aa33825ed95cd305ea14d5380d7f2847804145e95d8a4e939
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/debug_linkage.h,8bae43e57f15bdae0917e77f7d4ef2105c0cf3421e30cf40c37826291f8de722
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/component_link/promoted_pointer_debug.h,2237e5824d5a8035207e1512711680ea16260ae0a2db62bd0a9e5839a6cc6418
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/component_link/parameter_debug.h,6fdd414b853765935c4f6b0b2a27c9760d5a408b2e9daf5a1098e51595cf8a76
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/component_link/unit_types.h,0683a0df8ba09d814d9008e5e9b3f6dd4261fe633270a28ba1478ea83e2490db
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/idioms/x86_local_effects.h,7b4f55576c94814650daa33af7b0409534f0dfea70039286fa8197fc3466ec54
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/idioms/percpu_current_offset.h,c6bfba69efb68a1337cb0bdd2fa38951d3e28071109970338d44c64f87e36f16
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/idioms/wide_divide.h,3fdf96b802f4ea347ca2245c4b07489775a1d0572f16935569da6065708bc99c
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/idioms/percpu_effects.h,a24aadcaafce38f5a6e3528d319add2287ea89643e6e98f62252e24002f379ea
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/idioms/percpu_address.h,94779fc7da558807ef2134b3a197251bb960041e1a86cf51b67e83d9f2844f9f
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/idioms/x86_locked_effects.h,81728e7671742b0ccc66fd9f43104bd45cc1918a782a1efb2db8ed63053bcb4f
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/asm_control_effects.h,d9c38705d91734364a8e246614cd195cb1dfa4df33afe88e7b9ab5d02c7c7070
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/argument_fixture.c,838ef94793e4ef3775e2d29dc95271360696b50273216239413b646b2dcedcca
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/test_asm_memory_effects.cpp,c886bf27337b656c7c11d9c54e889f923369c16002c24e82f0ce943623a71794
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/object_copy_fixture.c,db3e3658cd11bd9b5c1a30ac68d5f6a7a87c912f7c9410849b45e7725cc243b0
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/specialize.h,3771a0511b6f74981adeb065622777447bcb8314610875d13344d12d7819ce55
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/asm_body_calls.h,a6c48b5cec05bb79d6e48fd7a2f27bc40f288903e4d984422d3d843cef7aafca
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/open_fixture.c,db66ef2511e124adb5e5606cb2139a62ebd815dba1e974255ad778830ca578a3
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/test.py,54bc6472b317c91fa358c6ba490cef5b40faae833295adff9a6bd28eaf759450
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/masked_store.ll,797dabb705247218ec4b1b96cbc5d8cd5413a12a3f80060a81910a1f539569ea
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/escape_fixture.c,fb31d7068fd65d24fcd6afd0c0ae0947befc85d24cc2e040c3410400f24807e2
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/lower.h,c86e0b725191f3468bd0692c61956b67302e2943aec3346665e5e37db4932275
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/opaque_fixture.c,90aa5757575d01552697d29f1c352d7a745377c9104a84a485319b425266baf9
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/indexed_fixture.c,a93db5d3cbc21775a2f6eeab827e442dded0a575196a2942b3deafbd749a2ba1
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/object_copy_open_fixture.c,f2e5416ede54cd776184864a416ad8e30a6d1bf1bc2b1a32170d036638f7ae9b
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/copy_open_fixture.c,8a200c45afd416b0a5fdce3a8f50211941fb47eeb391abb85cd8f5330119aa21
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/argument_taken_fixture.c,fdca8bef08f27959b92de338da047a6e99357caa13ccc01e2d7657b0a194f96b
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/object_copy_prototype_fixture.c,f0136155ccdc317ddce02d7ed95473fae0ccc522f4ffcfcbb2eb58599cf01875
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/mapping_fixture.c,0b10144e2b2211c55d94ce95b3aaba6ac3388b9a718593c75099dd886aa65233
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/clobber_fixture.c,8bbf611f12fc5dcd446d210e1ff43a61b11d94137775bc3fa96c5803d7ae62a5
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/test_callback_values.cpp,eab39a8e6cd423ae91e1c4c0c84babe09bd63cb828f0efafaae4bf6529aca1d8
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/indirect_effect_fixture.c,9af8b7f32a6c4fba17599f26c7888161d27458daca65f1a204f100a2943c215a
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/partial_store.ll,28c24fcd942698c2ed9f2a519bd8e7181ae4477e44a0852071b0538f9fa69a7a
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/integer_fixture.c,874adb2607e2dc4ec74f4733a73c4bc900113096f26ad94f54e15ccfa73f51c4
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/asm_memory_effects.h,7553c10df888b8bcfeb9faed3d37866dd959c142ea0b74c78eb245d8be8a1bcb
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/argument_escape_fixture.c,7f30a309b5a3cf2264e68fc48141fdc796b875ecca08c8b3822886ef61b6c391
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/cross_field_store.ll,d52d70a3d3a691d284f87f7b2827c8bbe7bd281948e6c1340dd5320839cbdd07
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/indirect_calls/fixture.c,58c2142252f263c87ec564a6611359ea0a348558df3cdb2fd8c9da8096f3a55b
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/static_calls/test_object_types.cpp,4370d6bdcedf405e189c010c5000b59995736266f0c5f5149eb833a0104a3806
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/static_calls/paired_field_fixture.c,51022146b22e8c4a7653cc36594a60d56bbedf948aa6e3a65347fd4dc52100e0
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/static_calls/indirect_calls.h,1ae9008cc8265c8d112af1f9e3bf58c79aac035561f24e4ce045d69c9a8159a8
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/static_calls/test.py,47612d1a977503c795264e05f4e7e4176814abebeff2acf5a326e7cb12f0cf4b
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/static_calls/constant_effect_fixture.c,c54522226f363c13404bc2b56f3e73aa82f35a4ae7b117e3b5e2d99a85768c84
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/static_calls/pass.cpp,fee4885b93f6feaa0b6609dd4b0fc058b075d03996287937117ec70b69c1ae78
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/static_calls/mutable_effect_fixture.c,f68581b2748b7b9427f0f07e00f1ef1142ee5ff1e46ad0b08e6d41df767bbea9
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/static_calls/effect_fixture.c,975c642f8017fe130014df5a4f6aed40db3b462320fe84eb46cef36202e1e3f1
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/static_calls/field_fixture.c,96b2ccc7a9de409b627946f37f357a296723cf756cc13b869761f6f1f29bd19d
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/static_calls/subobject_fixture.c,7858f810d1978ed99bbb27bf72cb17179529a0eb8749400aa8622c74f931a1a8
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/static_calls/binding.h,c05aff3e76d84321a13f2bf0af0d8307fad7347af1533d8d4c0d638ef87bce10
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/static_calls/fixture.c,72aa69dc641da04fb12a177e5a89c256456e296febe93e6b65246f4a7a686578
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/static_calls/build.sh,2e1a0aa81a0be72e95be32e61258a4a1834b2b33eb90b19f926b913f9dfe7723
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/plan/asm_vector_state.h,34b83c3d49e4f5c8420ad94ae8c920354b88f22373890e7009a18470875dbcd0
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/plan/asm_sections.h,7e1beb51c5e5b2a103c0c8445cf057691d9692c8315255e08f900f05f3e2b1bd
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/plan/koperation_binding.h,4f62bb8e6cd043900f92d50be54b96818901a265952f54bab4694854e727c9fe
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/plan/mc_instruction_stream.h,698976531082a08cf5fabf24f1ad30a1d4a024af7e26a7cc92097ff24aa7a1b2
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/plan/asm_object.h,8c0fed5ad4c21161848c3c3eae9da34d467a84af8f69c6a4094985bd65384dfa
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/plan/koperation_result.h,971726a9d7dede6352b45b07f8986cc31cd9be7dac2cdedb7fa560855dcc1346
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/plan/asm_lifter.h,63354ee57f3221c8fd7c6b06e64876a23cc996a05d5e8a7f4a6f20e0b26e5e8e
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/plan/koperation_emitter.h,f452cf72457a3a2843a710aad1eaad6148ee79b42f4c958c576c7914a2bda50c
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/plan/asm_function_lifter.h,dfb88ea95dec728b2fb10a441ca4aa77f15cf099413a8adb74873839b4c43ad9
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/plan/asm_inline_constraints.h,cb7cbcc920c9daede142e2687f555ab96ccb657317cdd5e345d40294f2dadd15
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/plan/asm_immediate_constraints.h,b30d8e459d905a7d05a33889b56fafe93c866af9f5ddcf89726211f4a53ca02f
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/plan/asm_private_frames.h,5f2e437883cc0cc5f590414e30531b6d27b56e30ae3302dd08f0e64f2fbd9f2c
+sc-hub-key-domains-20261010/files.json,0,json,snapshot/tools/componentizer/plan/asm_object_assembler.h,83f4a20de90ffef08768655a66f297a606a2aaa8c8d7c8dabd6743f37d9b6058
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/btf_image.h,deb67685885950531d373841bb629559adc7d636846f6b9fdf2ddeb63de9080e
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/btf_storage_types.h,03813e1b3ad0273cac6e9190766349f1296a4c3c101d3c1664e57b54614e2994
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/btf_image_types.h,536208eb6406781aa33825ed95cd305ea14d5380d7f2847804145e95d8a4e939
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/debug_linkage.h,8bae43e57f15bdae0917e77f7d4ef2105c0cf3421e30cf40c37826291f8de722
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/component_link/promoted_pointer_debug.h,2237e5824d5a8035207e1512711680ea16260ae0a2db62bd0a9e5839a6cc6418
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/component_link/parameter_debug.h,6fdd414b853765935c4f6b0b2a27c9760d5a408b2e9daf5a1098e51595cf8a76
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/component_link/unit_types.h,0683a0df8ba09d814d9008e5e9b3f6dd4261fe633270a28ba1478ea83e2490db
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/idioms/x86_local_effects.h,7b4f55576c94814650daa33af7b0409534f0dfea70039286fa8197fc3466ec54
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/idioms/percpu_current_offset.h,c6bfba69efb68a1337cb0bdd2fa38951d3e28071109970338d44c64f87e36f16
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/idioms/wide_divide.h,3fdf96b802f4ea347ca2245c4b07489775a1d0572f16935569da6065708bc99c
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/idioms/percpu_effects.h,a24aadcaafce38f5a6e3528d319add2287ea89643e6e98f62252e24002f379ea
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/idioms/percpu_address.h,94779fc7da558807ef2134b3a197251bb960041e1a86cf51b67e83d9f2844f9f
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/idioms/x86_locked_effects.h,81728e7671742b0ccc66fd9f43104bd45cc1918a782a1efb2db8ed63053bcb4f
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/asm_control_effects.h,d9c38705d91734364a8e246614cd195cb1dfa4df33afe88e7b9ab5d02c7c7070
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/argument_fixture.c,838ef94793e4ef3775e2d29dc95271360696b50273216239413b646b2dcedcca
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/test_asm_memory_effects.cpp,c886bf27337b656c7c11d9c54e889f923369c16002c24e82f0ce943623a71794
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/object_copy_fixture.c,db3e3658cd11bd9b5c1a30ac68d5f6a7a87c912f7c9410849b45e7725cc243b0
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/specialize.h,3771a0511b6f74981adeb065622777447bcb8314610875d13344d12d7819ce55
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/asm_body_calls.h,a6c48b5cec05bb79d6e48fd7a2f27bc40f288903e4d984422d3d843cef7aafca
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/open_fixture.c,db66ef2511e124adb5e5606cb2139a62ebd815dba1e974255ad778830ca578a3
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/test.py,54bc6472b317c91fa358c6ba490cef5b40faae833295adff9a6bd28eaf759450
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/masked_store.ll,797dabb705247218ec4b1b96cbc5d8cd5413a12a3f80060a81910a1f539569ea
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/escape_fixture.c,fb31d7068fd65d24fcd6afd0c0ae0947befc85d24cc2e040c3410400f24807e2
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/lower.h,c86e0b725191f3468bd0692c61956b67302e2943aec3346665e5e37db4932275
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/opaque_fixture.c,90aa5757575d01552697d29f1c352d7a745377c9104a84a485319b425266baf9
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/indexed_fixture.c,a93db5d3cbc21775a2f6eeab827e442dded0a575196a2942b3deafbd749a2ba1
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/object_copy_open_fixture.c,f2e5416ede54cd776184864a416ad8e30a6d1bf1bc2b1a32170d036638f7ae9b
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/copy_open_fixture.c,8a200c45afd416b0a5fdce3a8f50211941fb47eeb391abb85cd8f5330119aa21
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/argument_taken_fixture.c,fdca8bef08f27959b92de338da047a6e99357caa13ccc01e2d7657b0a194f96b
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/object_copy_prototype_fixture.c,f0136155ccdc317ddce02d7ed95473fae0ccc522f4ffcfcbb2eb58599cf01875
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/mapping_fixture.c,0b10144e2b2211c55d94ce95b3aaba6ac3388b9a718593c75099dd886aa65233
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/clobber_fixture.c,8bbf611f12fc5dcd446d210e1ff43a61b11d94137775bc3fa96c5803d7ae62a5
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/test_callback_values.cpp,eab39a8e6cd423ae91e1c4c0c84babe09bd63cb828f0efafaae4bf6529aca1d8
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/indirect_effect_fixture.c,9af8b7f32a6c4fba17599f26c7888161d27458daca65f1a204f100a2943c215a
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/partial_store.ll,28c24fcd942698c2ed9f2a519bd8e7181ae4477e44a0852071b0538f9fa69a7a
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/integer_fixture.c,874adb2607e2dc4ec74f4733a73c4bc900113096f26ad94f54e15ccfa73f51c4
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/asm_memory_effects.h,7553c10df888b8bcfeb9faed3d37866dd959c142ea0b74c78eb245d8be8a1bcb
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/argument_escape_fixture.c,7f30a309b5a3cf2264e68fc48141fdc796b875ecca08c8b3822886ef61b6c391
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/cross_field_store.ll,d52d70a3d3a691d284f87f7b2827c8bbe7bd281948e6c1340dd5320839cbdd07
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/fixture.c,58c2142252f263c87ec564a6611359ea0a348558df3cdb2fd8c9da8096f3a55b
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/test_object_types.cpp,4370d6bdcedf405e189c010c5000b59995736266f0c5f5149eb833a0104a3806
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/paired_field_fixture.c,51022146b22e8c4a7653cc36594a60d56bbedf948aa6e3a65347fd4dc52100e0
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/indirect_calls.h,1ae9008cc8265c8d112af1f9e3bf58c79aac035561f24e4ce045d69c9a8159a8
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/test.py,47612d1a977503c795264e05f4e7e4176814abebeff2acf5a326e7cb12f0cf4b
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/constant_effect_fixture.c,c54522226f363c13404bc2b56f3e73aa82f35a4ae7b117e3b5e2d99a85768c84
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/pass.cpp,419e0b76d9e2558cd564f14a7c4323bf0b0d877ace17b5ab443a34e14b1e1f49
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/mutable_effect_fixture.c,f68581b2748b7b9427f0f07e00f1ef1142ee5ff1e46ad0b08e6d41df767bbea9
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/effect_fixture.c,975c642f8017fe130014df5a4f6aed40db3b462320fe84eb46cef36202e1e3f1
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/field_fixture.c,96b2ccc7a9de409b627946f37f357a296723cf756cc13b869761f6f1f29bd19d
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/subobject_fixture.c,7858f810d1978ed99bbb27bf72cb17179529a0eb8749400aa8622c74f931a1a8
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/binding.h,c05aff3e76d84321a13f2bf0af0d8307fad7347af1533d8d4c0d638ef87bce10
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/fixture.c,72aa69dc641da04fb12a177e5a89c256456e296febe93e6b65246f4a7a686578
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/build.sh,2e1a0aa81a0be72e95be32e61258a4a1834b2b33eb90b19f926b913f9dfe7723
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_vector_state.h,34b83c3d49e4f5c8420ad94ae8c920354b88f22373890e7009a18470875dbcd0
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_sections.h,7e1beb51c5e5b2a103c0c8445cf057691d9692c8315255e08f900f05f3e2b1bd
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/plan/koperation_binding.h,4f62bb8e6cd043900f92d50be54b96818901a265952f54bab4694854e727c9fe
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/plan/mc_instruction_stream.h,698976531082a08cf5fabf24f1ad30a1d4a024af7e26a7cc92097ff24aa7a1b2
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_object.h,8c0fed5ad4c21161848c3c3eae9da34d467a84af8f69c6a4094985bd65384dfa
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/plan/koperation_result.h,971726a9d7dede6352b45b07f8986cc31cd9be7dac2cdedb7fa560855dcc1346
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_lifter.h,63354ee57f3221c8fd7c6b06e64876a23cc996a05d5e8a7f4a6f20e0b26e5e8e
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/plan/koperation_emitter.h,f452cf72457a3a2843a710aad1eaad6148ee79b42f4c958c576c7914a2bda50c
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_function_lifter.h,dfb88ea95dec728b2fb10a441ca4aa77f15cf099413a8adb74873839b4c43ad9
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_inline_constraints.h,cb7cbcc920c9daede142e2687f555ab96ccb657317cdd5e345d40294f2dadd15
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_immediate_constraints.h,b30d8e459d905a7d05a33889b56fafe93c866af9f5ddcf89726211f4a53ca02f
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_private_frames.h,5f2e437883cc0cc5f590414e30531b6d27b56e30ae3302dd08f0e64f2fbd9f2c
+sc-hub-key-domains-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_object_assembler.h,83f4a20de90ffef08768655a66f297a606a2aaa8c8d7c8dabd6743f37d9b6058
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,.length,19
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[0],clang++
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[1],-O1
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[3],results/sc-hub-key-domains-20261010/globals.cpp
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[4],-o
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[5],results/sc-hub-key-domains-20261010/globals
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[6],-I/usr/lib/llvm-18/include
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[7],-std=c++17
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[8],-fno-exceptions
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[9],-funwind-tables
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[10],-D_GNU_SOURCE
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[11],-D__STDC_CONSTANT_MACROS
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[12],-D__STDC_FORMAT_MACROS
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[13],-D__STDC_LIMIT_MACROS
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[14],-L/usr/lib/llvm-18/lib
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[15],-lLLVM-18
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[16],-l:libbpf.so.1
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[17],-lelf
+sc-hub-key-domains-20261010/globals-build-command.json,0,json,[18],-lz
+sc-hub-key-domains-20261010/keys-delta.json,0,json,.length,0
+sc-hub-key-domains-20261010/paths.json,0,json,.length,66
+sc-hub-key-domains-20261010/paths.json,0,json,[0],tools/componentizer/btf_image.h
+sc-hub-key-domains-20261010/paths.json,0,json,[1],tools/componentizer/component_link/promoted_pointer_debug.h
+sc-hub-key-domains-20261010/paths.json,0,json,[2],tools/componentizer/component_link/parameter_debug.h
+sc-hub-key-domains-20261010/paths.json,0,json,[3],tools/componentizer/component_link/unit_types.h
+sc-hub-key-domains-20261010/paths.json,0,json,[4],tools/componentizer/btf_storage_types.h
+sc-hub-key-domains-20261010/paths.json,0,json,[5],tools/componentizer/idioms/x86_local_effects.h
+sc-hub-key-domains-20261010/paths.json,0,json,[6],tools/componentizer/idioms/percpu_current_offset.h
+sc-hub-key-domains-20261010/paths.json,0,json,[7],tools/componentizer/idioms/wide_divide.h
+sc-hub-key-domains-20261010/paths.json,0,json,[8],tools/componentizer/idioms/percpu_effects.h
+sc-hub-key-domains-20261010/paths.json,0,json,[9],tools/componentizer/idioms/percpu_address.h
+sc-hub-key-domains-20261010/paths.json,0,json,[10],tools/componentizer/idioms/x86_locked_effects.h
+sc-hub-key-domains-20261010/paths.json,0,json,[11],tools/componentizer/indirect_calls/asm_control_effects.h
+sc-hub-key-domains-20261010/paths.json,0,json,[12],tools/componentizer/indirect_calls/argument_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[13],tools/componentizer/indirect_calls/test_asm_memory_effects.cpp
+sc-hub-key-domains-20261010/paths.json,0,json,[14],tools/componentizer/indirect_calls/object_copy_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[15],tools/componentizer/indirect_calls/specialize.h
+sc-hub-key-domains-20261010/paths.json,0,json,[16],tools/componentizer/indirect_calls/asm_body_calls.h
+sc-hub-key-domains-20261010/paths.json,0,json,[17],tools/componentizer/indirect_calls/open_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[18],tools/componentizer/indirect_calls/test.py
+sc-hub-key-domains-20261010/paths.json,0,json,[19],tools/componentizer/indirect_calls/masked_store.ll
+sc-hub-key-domains-20261010/paths.json,0,json,[20],tools/componentizer/indirect_calls/escape_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[21],tools/componentizer/indirect_calls/lower.h
+sc-hub-key-domains-20261010/paths.json,0,json,[22],tools/componentizer/indirect_calls/opaque_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[23],tools/componentizer/indirect_calls/indexed_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[24],tools/componentizer/indirect_calls/object_copy_open_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[25],tools/componentizer/indirect_calls/copy_open_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[26],tools/componentizer/indirect_calls/argument_taken_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[27],tools/componentizer/indirect_calls/object_copy_prototype_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[28],tools/componentizer/indirect_calls/mapping_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[29],tools/componentizer/indirect_calls/clobber_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[30],tools/componentizer/indirect_calls/test_callback_values.cpp
+sc-hub-key-domains-20261010/paths.json,0,json,[31],tools/componentizer/indirect_calls/indirect_effect_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[32],tools/componentizer/indirect_calls/partial_store.ll
+sc-hub-key-domains-20261010/paths.json,0,json,[33],tools/componentizer/indirect_calls/integer_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[34],tools/componentizer/indirect_calls/asm_memory_effects.h
+sc-hub-key-domains-20261010/paths.json,0,json,[35],tools/componentizer/indirect_calls/argument_escape_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[36],tools/componentizer/indirect_calls/cross_field_store.ll
+sc-hub-key-domains-20261010/paths.json,0,json,[37],tools/componentizer/indirect_calls/fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[38],tools/componentizer/static_calls/test_object_types.cpp
+sc-hub-key-domains-20261010/paths.json,0,json,[39],tools/componentizer/static_calls/paired_field_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[40],tools/componentizer/static_calls/indirect_calls.h
+sc-hub-key-domains-20261010/paths.json,0,json,[41],tools/componentizer/static_calls/test.py
+sc-hub-key-domains-20261010/paths.json,0,json,[42],tools/componentizer/static_calls/constant_effect_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[43],tools/componentizer/static_calls/pass.cpp
+sc-hub-key-domains-20261010/paths.json,0,json,[44],tools/componentizer/static_calls/mutable_effect_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[45],tools/componentizer/static_calls/effect_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[46],tools/componentizer/static_calls/field_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[47],tools/componentizer/static_calls/subobject_fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[48],tools/componentizer/static_calls/binding.h
+sc-hub-key-domains-20261010/paths.json,0,json,[49],tools/componentizer/static_calls/fixture.c
+sc-hub-key-domains-20261010/paths.json,0,json,[50],tools/componentizer/static_calls/build.sh
+sc-hub-key-domains-20261010/paths.json,0,json,[51],tools/componentizer/btf_image_types.h
+sc-hub-key-domains-20261010/paths.json,0,json,[52],tools/componentizer/plan/asm_vector_state.h
+sc-hub-key-domains-20261010/paths.json,0,json,[53],tools/componentizer/plan/asm_sections.h
+sc-hub-key-domains-20261010/paths.json,0,json,[54],tools/componentizer/plan/koperation_binding.h
+sc-hub-key-domains-20261010/paths.json,0,json,[55],tools/componentizer/plan/mc_instruction_stream.h
+sc-hub-key-domains-20261010/paths.json,0,json,[56],tools/componentizer/plan/asm_object.h
+sc-hub-key-domains-20261010/paths.json,0,json,[57],tools/componentizer/plan/koperation_result.h
+sc-hub-key-domains-20261010/paths.json,0,json,[58],tools/componentizer/plan/asm_lifter.h
+sc-hub-key-domains-20261010/paths.json,0,json,[59],tools/componentizer/plan/koperation_emitter.h
+sc-hub-key-domains-20261010/paths.json,0,json,[60],tools/componentizer/plan/asm_function_lifter.h
+sc-hub-key-domains-20261010/paths.json,0,json,[61],tools/componentizer/plan/asm_inline_constraints.h
+sc-hub-key-domains-20261010/paths.json,0,json,[62],tools/componentizer/plan/asm_immediate_constraints.h
+sc-hub-key-domains-20261010/paths.json,0,json,[63],tools/componentizer/plan/asm_private_frames.h
+sc-hub-key-domains-20261010/paths.json,0,json,[64],tools/componentizer/plan/asm_object_assembler.h
+sc-hub-key-domains-20261010/paths.json,0,json,[65],tools/componentizer/debug_linkage.h
+sc-hub-key-domains-20261010/physical-callers.json,0,json,address_taken,false
+sc-hub-key-domains-20261010/physical-callers.json,0,json,function,bpf_dispatcher_change_prog
+sc-hub-key-domains-20261010/physical-callers.json,0,json,local_linkage,false
+sc-hub-key-domains-20261010/physical-callers.json,0,json,physical_direct_callers.length,0
+sc-hub-key-domains-20261010/stores-delta.json,0,json,.length,0
+sc-hub-key-domains-20261010/summary.json,0,json,decision,withheld; product edits restored
+sc-hub-key-domains-20261010/summary.json,0,json,canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-hub-key-domains-20261010/summary.json,0,json,canonical_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-hub-key-domains-20261010/summary.json,0,json,compiler,Clang/LLVM 18.1.3
+sc-hub-key-domains-20261010/summary.json,0,json,core_rows,804
+sc-hub-key-domains-20261010/summary.json,0,json,hub_rows,67
+sc-hub-key-domains-20261010/summary.json,0,json,changed_core_rows,0
+sc-hub-key-domains-20261010/summary.json,0,json,changed_hub_rows,0
+sc-hub-key-domains-20261010/summary.json,0,json,whole_image_run,false
+sc-hub-key-domains-20261010/summary.json,0,json,stock_verification,false
+sc-hub-key-domains-20261010/summary.json,0,json,KVM_differential,false
+sc-hub-key-domains-20261010/summary.json,0,json,fixture_origin,generated compiler fixture retained from results/sc-integer-address-erasure-20261010.tar.gz; not canonical inputs
+sc-hub-key-domains-20261010/summary.json,0,json,frozen_product_files,66
+sc-hub-key-domains-20261010/summary.json,0,json,source_effect_candidate,complete native storage descriptions without callable prototype identity; no pointer or call identity recovered
+sc-hub-key-domains-20261010/summary.json,0,json,schema_control,"candidate applies to complete description; pointer-kind mismatch, fragment, non-dominating declaration refuse data access"
+sc-hub-key-domains-20261010/summary.json,0,json,expanded_candidate_unit_exit,0
+sc-hub-key-domains-20261010/summary.json,0,json,expanded_baseline_unit_exit,1
+sc-hub-key-domains-20261010/summary.json,0,json,expanded_baseline_note,stops at earlier joined-span control; not credited as isolated reproduction
+sc-hub-key-domains-20261010/summary.json,0,json,standalone_schema_exits.length,2
+sc-hub-key-domains-20261010/summary.json,0,json,standalone_schema_exits[0],0
+sc-hub-key-domains-20261010/summary.json,0,json,standalone_schema_exits[1],0
+sc-hub-key-domains-20261010/summary.json,0,json,newly_admitted_claimed,0
+sc-hub-key-domains-20261010/summary.json,0,json,demonstrated_closed_target_sets,0

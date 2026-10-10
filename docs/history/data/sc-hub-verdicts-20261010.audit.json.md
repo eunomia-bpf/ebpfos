@@ -1,0 +1,24 @@
+# sc-hub-verdicts-20261010.audit.json
+
+Recorded 2026-10-10 from `results/sc-hub-verdicts-20261010.audit.json`. Run date 2026-10-10 (name); lane SC; stored allocation 4,096 bytes.
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc hub verdicts 20261010.audit.json. The commands, tables and diagnostics below define the recoverable scope.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `sc-hub-verdicts-20261010.audit.json`: files.STATUS.md=bf945b326dbf369900476a9b99bfbb61059f5fc21d6c758ecff35ddfedd5bddf
+- `sc-hub-verdicts-20261010.audit.json`: files.verdicts.json=b3b0f8934f88c40edfba5064334eb8eb5073f2baf8885307eb588cdd11c5213c
+
+The extract contains 13 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 1 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Reader inspection version: 8.
+
+CSV extracts: [sc-hub-verdicts-20261010.audit.json.001.csv](sc-hub-verdicts-20261010.audit.json.001.csv).

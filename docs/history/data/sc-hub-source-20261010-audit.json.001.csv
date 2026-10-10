@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+sc-hub-source-20261010-audit.json,0,json,archive,results/sc-hub-source-20261010.tar.gz
+sc-hub-source-20261010-audit.json,0,json,bytes,548111
+sc-hub-source-20261010-audit.json,0,json,sha256,fe9d5b158a44069ee7910229308a2323e7e132b2a88c1c7796b9273bd2c45ead
+sc-hub-source-20261010-audit.json,0,json,verified_files,185
+sc-hub-source-20261010-audit.json,0,json,canonical_input_copies,false
+sc-hub-source-20261010-audit.json,0,json,wk_full_run,false
+sc-hub-source-20261010-audit.json,0,json,kvm_execution,false

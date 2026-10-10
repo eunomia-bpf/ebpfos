@@ -1,0 +1,668 @@
+member,line_in_preview,record,key,value
+px3-private-stack-entry-20261010-04/commands.json,0,json,.length,12
+px3-private-stack-entry-20261010-04/commands.json,0,json,[0].length,8
+px3-private-stack-entry-20261010-04/commands.json,0,json,[0][0],make
+px3-private-stack-entry-20261010-04/commands.json,0,json,[0][1],-s
+px3-private-stack-entry-20261010-04/commands.json,0,json,[0][2],-C
+px3-private-stack-entry-20261010-04/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px3-private-stack-entry-20261010-04/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px3-private-stack-entry-20261010-04/commands.json,0,json,[0][5],M=/workspaces/repository/results/px3-private-stack-entry-20261010-04/build-uupxewsc/module
+px3-private-stack-entry-20261010-04/commands.json,0,json,[0][6],-j2
+px3-private-stack-entry-20261010-04/commands.json,0,json,[0][7],modules
+px3-private-stack-entry-20261010-04/commands.json,0,json,[1].length,11
+px3-private-stack-entry-20261010-04/commands.json,0,json,[1][0],clang-18
+px3-private-stack-entry-20261010-04/commands.json,0,json,[1][1],-O2
+px3-private-stack-entry-20261010-04/commands.json,0,json,[1][2],-g
+px3-private-stack-entry-20261010-04/commands.json,0,json,[1][3],-target
+px3-private-stack-entry-20261010-04/commands.json,0,json,[1][4],bpf
+px3-private-stack-entry-20261010-04/commands.json,0,json,[1][5],-mcpu=v3
+px3-private-stack-entry-20261010-04/commands.json,0,json,[1][6],-I/usr/include/x86_64-linux-gnu
+px3-private-stack-entry-20261010-04/commands.json,0,json,[1][7],-c
+px3-private-stack-entry-20261010-04/commands.json,0,json,[1][8],/workspaces/repository/experiments/proto/private-stack-entry/component.c
+px3-private-stack-entry-20261010-04/commands.json,0,json,[1][9],-o
+px3-private-stack-entry-20261010-04/commands.json,0,json,[1][10],/workspaces/repository/results/px3-private-stack-entry-20261010-04/build-uupxewsc/component.o
+px3-private-stack-entry-20261010-04/commands.json,0,json,[2].length,12
+px3-private-stack-entry-20261010-04/commands.json,0,json,[2][0],clang-18
+px3-private-stack-entry-20261010-04/commands.json,0,json,[2][1],-O2
+px3-private-stack-entry-20261010-04/commands.json,0,json,[2][2],-g
+px3-private-stack-entry-20261010-04/commands.json,0,json,[2][3],-target
+px3-private-stack-entry-20261010-04/commands.json,0,json,[2][4],bpf
+px3-private-stack-entry-20261010-04/commands.json,0,json,[2][5],-mcpu=v3
+px3-private-stack-entry-20261010-04/commands.json,0,json,[2][6],-I/usr/include/x86_64-linux-gnu
+px3-private-stack-entry-20261010-04/commands.json,0,json,[2][7],-S
+px3-private-stack-entry-20261010-04/commands.json,0,json,[2][8],-emit-llvm
+px3-private-stack-entry-20261010-04/commands.json,0,json,[2][9],/workspaces/repository/experiments/proto/private-stack-entry/component.c
+px3-private-stack-entry-20261010-04/commands.json,0,json,[2][10],-o
+px3-private-stack-entry-20261010-04/commands.json,0,json,[2][11],-
+px3-private-stack-entry-20261010-04/commands.json,0,json,[3].length,3
+px3-private-stack-entry-20261010-04/commands.json,0,json,[3][0],llvm-objdump-18
+px3-private-stack-entry-20261010-04/commands.json,0,json,[3][1],-dr
+px3-private-stack-entry-20261010-04/commands.json,0,json,[3][2],/workspaces/repository/results/px3-private-stack-entry-20261010-04/build-uupxewsc/component.o
+px3-private-stack-entry-20261010-04/commands.json,0,json,[4].length,3
+px3-private-stack-entry-20261010-04/commands.json,0,json,[4][0],llvm-objdump-18
+px3-private-stack-entry-20261010-04/commands.json,0,json,[4][1],-dr
+px3-private-stack-entry-20261010-04/commands.json,0,json,[4][2],/workspaces/repository/results/px3-private-stack-entry-20261010-04/build-uupxewsc/module/probe.o
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5].length,15
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][0],clang++-18
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][1],-O2
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][2],-Wall
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][3],-Wextra
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][4],-Werror
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][5],-static
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][6],-I/workspaces/repository/kernel/tools/lib
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][7],-I/workspaces/repository/kernel/tools/include
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][8],/workspaces/repository/experiments/proto/private-stack-entry/control.cpp
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][9],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][10],-lelf
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][11],-lz
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][12],-lzstd
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][13],-o
+px3-private-stack-entry-20261010-04/commands.json,0,json,[5][14],/workspaces/repository/results/px3-private-stack-entry-20261010-04/build-uupxewsc/control
+px3-private-stack-entry-20261010-04/commands.json,0,json,[6].length,2
+px3-private-stack-entry-20261010-04/commands.json,0,json,[6][0],clang-18
+px3-private-stack-entry-20261010-04/commands.json,0,json,[6][1],--version
+px3-private-stack-entry-20261010-04/commands.json,0,json,[7].length,2
+px3-private-stack-entry-20261010-04/commands.json,0,json,[7][0],g++
+px3-private-stack-entry-20261010-04/commands.json,0,json,[7][1],--version
+px3-private-stack-entry-20261010-04/commands.json,0,json,[8].length,9
+px3-private-stack-entry-20261010-04/commands.json,0,json,[8][0],llvm-objcopy-18
+px3-private-stack-entry-20261010-04/commands.json,0,json,[8][1],-I
+px3-private-stack-entry-20261010-04/commands.json,0,json,[8][2],binary
+px3-private-stack-entry-20261010-04/commands.json,0,json,[8][3],-O
+px3-private-stack-entry-20261010-04/commands.json,0,json,[8][4],elf64-x86-64
+px3-private-stack-entry-20261010-04/commands.json,0,json,[8][5],--rename-section
+px3-private-stack-entry-20261010-04/commands.json,0,json,[8][6],".data=.text,alloc,load,readonly,code"
+px3-private-stack-entry-20261010-04/commands.json,0,json,[8][7],/workspaces/repository/results/px3-private-stack-entry-20261010-04/build-uupxewsc/jit.bin
+px3-private-stack-entry-20261010-04/commands.json,0,json,[8][8],/workspaces/repository/results/px3-private-stack-entry-20261010-04/build-uupxewsc/jit.elf
+px3-private-stack-entry-20261010-04/commands.json,0,json,[9].length,3
+px3-private-stack-entry-20261010-04/commands.json,0,json,[9][0],llvm-objdump-18
+px3-private-stack-entry-20261010-04/commands.json,0,json,[9][1],-d
+px3-private-stack-entry-20261010-04/commands.json,0,json,[9][2],/workspaces/repository/results/px3-private-stack-entry-20261010-04/build-uupxewsc/jit.elf
+px3-private-stack-entry-20261010-04/commands.json,0,json,[10].length,9
+px3-private-stack-entry-20261010-04/commands.json,0,json,[10][0],llvm-objcopy-18
+px3-private-stack-entry-20261010-04/commands.json,0,json,[10][1],-I
+px3-private-stack-entry-20261010-04/commands.json,0,json,[10][2],binary
+px3-private-stack-entry-20261010-04/commands.json,0,json,[10][3],-O
+px3-private-stack-entry-20261010-04/commands.json,0,json,[10][4],elf64-x86-64
+px3-private-stack-entry-20261010-04/commands.json,0,json,[10][5],--rename-section
+px3-private-stack-entry-20261010-04/commands.json,0,json,[10][6],".data=.text,alloc,load,readonly,code"
+px3-private-stack-entry-20261010-04/commands.json,0,json,[10][7],/workspaces/repository/results/px3-private-stack-entry-20261010-04/build-uupxewsc/jit.bin
+px3-private-stack-entry-20261010-04/commands.json,0,json,[10][8],/workspaces/repository/results/px3-private-stack-entry-20261010-04/build-uupxewsc/jit.elf
+px3-private-stack-entry-20261010-04/commands.json,0,json,[11].length,3
+px3-private-stack-entry-20261010-04/commands.json,0,json,[11][0],llvm-objdump-18
+px3-private-stack-entry-20261010-04/commands.json,0,json,[11][1],-d
+px3-private-stack-entry-20261010-04/commands.json,0,json,[11][2],/workspaces/repository/results/px3-private-stack-entry-20261010-04/build-uupxewsc/jit.elf
+px3-private-stack-entry-20261010-04/build.log.gz,1193,repeated_observation,occurrences,2
+px3-private-stack-entry-20261010-04/build.log.gz,1193,repeated_observation,last_source_line,1324
+px3-private-stack-entry-20261010-04/build.log.gz,1238,repeated_observation,occurrences,2
+px3-private-stack-entry-20261010-04/build.log.gz,1238,repeated_observation,last_source_line,1369
+px3-private-stack-entry-20261010-04/build.log.gz,1254,repeated_observation,occurrences,2
+px3-private-stack-entry-20261010-04/build.log.gz,1254,repeated_observation,last_source_line,1385
+px3-private-stack-entry-20261010-04/build.log.gz,1259,repeated_observation,occurrences,2
+px3-private-stack-entry-20261010-04/build.log.gz,1259,repeated_observation,last_source_line,1390
+px3-private-stack-entry-20261010-04/build.log.gz,1265,repeated_observation,occurrences,2
+px3-private-stack-entry-20261010-04/build.log.gz,1265,repeated_observation,last_source_line,1396
+px3-private-stack-entry-20261010-04/build.log.gz,1270,repeated_observation,occurrences,2
+px3-private-stack-entry-20261010-04/build.log.gz,1270,repeated_observation,last_source_line,1401
+px3-private-stack-entry-20261010-04/build.log.gz,1275,repeated_observation,occurrences,2
+px3-private-stack-entry-20261010-04/build.log.gz,1275,repeated_observation,last_source_line,1406
+px3-private-stack-entry-20261010-04/build.log.gz,1280,repeated_observation,occurrences,2
+px3-private-stack-entry-20261010-04/build.log.gz,1280,repeated_observation,last_source_line,1411
+px3-private-stack-entry-20261010-04/build.log.gz,1286,repeated_observation,occurrences,2
+px3-private-stack-entry-20261010-04/build.log.gz,1286,repeated_observation,last_source_line,1417
+px3-private-stack-entry-20261010-04/build.log.gz,1290,repeated_observation,occurrences,2
+px3-private-stack-entry-20261010-04/build.log.gz,1290,repeated_observation,last_source_line,1421
+px3-private-stack-entry-20261010-04/build.log.gz,170,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+px3-private-stack-entry-20261010-04/build.log.gz,196,observation,text,"!28 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+px3-private-stack-entry-20261010-04/build.log.gz,578,observation,text,0000000000000192:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-private-stack-entry-20261010-04/build.log.gz,671,observation,text,000000000000025e:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-private-stack-entry-20261010-04/build.log.gz,1179,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+px3-private-stack-entry-20261010-04/build.log.gz,1193,observation,text,0000000000000000 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start>:
+px3-private-stack-entry-20261010-04/build.log.gz,1238,observation,text,9d: 75 f2                        	jne	0x91 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x91>
+px3-private-stack-entry-20261010-04/build.log.gz,1254,observation,text,db: 75 06                        	jne	0xe3 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0xe3>
+px3-private-stack-entry-20261010-04/build.log.gz,1259,observation,text,ec: 75 03                        	jne	0xf1 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0xf1>
+px3-private-stack-entry-20261010-04/build.log.gz,1265,observation,text,102: 75 02                        	jne	0x106 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x106>
+px3-private-stack-entry-20261010-04/build.log.gz,1270,observation,text,113: 75 03                        	jne	0x118 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x118>
+px3-private-stack-entry-20261010-04/build.log.gz,1275,observation,text,125: 75 03                        	jne	0x12a <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x12a>
+px3-private-stack-entry-20261010-04/build.log.gz,1280,observation,text,136: 75 02                        	jne	0x13a <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x13a>
+px3-private-stack-entry-20261010-04/build.log.gz,1286,observation,text,14a: 75 02                        	jne	0x14e <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x14e>
+px3-private-stack-entry-20261010-04/build.log.gz,1290,observation,text,155: 75 02                        	jne	0x159 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x159>
+px3-private-stack-entry-20261010-04/build.log.gz,1318,observation,text,1ac: e9 07 43 f6 c5               	jmp	0xffffffffc5f644b8 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_end+0xffffffffc5f64307>
+px3-private-stack-entry-20261010-04/build.log.gz,1449,observation,text,1ac: e9 ff 40 f6 c5               	jmp	0xffffffffc5f642b0 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_end+0xffffffffc5f640ff>
+px3-private-stack-entry-20261010-04/native-disassembly.log.gz,196,observation,text,0000000000000192:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-private-stack-entry-20261010-04/native-disassembly.log.gz,289,observation,text,000000000000025e:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-private-stack-entry-20261010-04/summary.json,0,json,.length,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].implementation,native
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results.length,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].mode,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].cpu,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].task_attempts,100000
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].reported_task_calls,100000
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].reported_task_errors,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].timer_attempts,2124
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].reported_timer_calls,2124
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].reported_timer_errors,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].recursion_misses,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].text_hits,2111
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].missing_regs,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].not_hard,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].irq_enabled,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].changed_state,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].text_bytes,22
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].results[0].elapsed_ns,217247750
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].offsets.length,3
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].offsets[0].mode,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].offsets[0].offset,11
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].offsets[0].hits,1046
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].offsets[1].mode,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].offsets[1].offset,17
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].offsets[1].hits,1063
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].offsets[2].mode,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].offsets[2].offset,20
+px3-private-stack-entry-20261010-04/summary.json,0,json,[0].offsets[2].hits,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].implementation,bpf
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results.length,3
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].cpu,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].task_attempts,100000
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].reported_task_calls,100000
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].reported_task_errors,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].timer_attempts,2176
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].reported_timer_calls,17
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].reported_timer_errors,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].recursion_misses,2159
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].text_hits,2151
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].missing_regs,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].not_hard,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].irq_enabled,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].changed_state,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].text_bytes,433
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[0].elapsed_ns,217775800
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].mode,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].cpu,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].task_attempts,100000
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].reported_task_calls,100000
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].reported_task_errors,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].timer_attempts,2058
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].reported_timer_calls,2058
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].reported_timer_errors,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].recursion_misses,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].text_hits,2045
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].missing_regs,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].not_hard,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].irq_enabled,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].changed_state,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].text_bytes,433
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[1].elapsed_ns,206065090
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].mode,3
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].cpu,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].task_attempts,100000
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].reported_task_calls,97885
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].reported_task_errors,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].timer_attempts,2119
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].reported_timer_calls,4234
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].reported_timer_errors,2115
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].recursion_misses,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].text_hits,2113
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].missing_regs,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].not_hard,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].irq_enabled,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].changed_state,0
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].text_bytes,433
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].results[2].elapsed_ns,211950970
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets.length,33
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[0].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[0].offset,9
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[0].hits,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[1].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[1].offset,13
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[1].hits,8
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[2].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[2].offset,21
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[2].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[3].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[3].offset,25
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[3].hits,4
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[4].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[4].offset,56
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[4].hits,5
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[5].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[5].offset,75
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[5].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[6].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[6].offset,152
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[6].hits,2120
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[7].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[7].offset,155
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[7].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[8].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[8].offset,163
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[8].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[9].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[9].offset,195
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[9].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[10].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[10].offset,227
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[10].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[11].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[11].offset,262
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[11].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[12].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[12].offset,327
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[12].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[13].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[13].offset,353
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[13].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[14].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[14].offset,386
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[14].hits,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[15].mode,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[15].offset,414
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[15].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[16].mode,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[16].offset,13
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[16].hits,3
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[17].mode,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[17].offset,25
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[17].hits,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[18].mode,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[18].offset,43
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[18].hits,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[19].mode,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[19].offset,56
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[19].hits,6
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[20].mode,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[20].offset,75
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[20].hits,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[21].mode,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[21].offset,101
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[21].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[22].mode,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[22].offset,152
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[22].hits,2021
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[23].mode,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[23].offset,155
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[23].hits,5
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[24].mode,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[24].offset,195
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[24].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[25].mode,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[25].offset,353
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[25].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[26].mode,2
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[26].offset,386
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[26].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[27].mode,3
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[27].offset,93
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[27].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[28].mode,3
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[28].offset,152
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[28].hits,2102
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[29].mode,3
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[29].offset,155
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[29].hits,7
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[30].mode,3
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[30].offset,227
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[30].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[31].mode,3
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[31].offset,327
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[31].hits,1
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[32].mode,3
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[32].offset,414
+px3-private-stack-entry-20261010-04/summary.json,0,json,[1].offsets[32].hits,1
+px3-private-stack-entry-20261010-04/bpf/jit0-disassembly.log.gz,6,observation,text,0000000000000000 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start>:
+px3-private-stack-entry-20261010-04/bpf/jit0-disassembly.log.gz,51,observation,text,9d: 75 f2                        	jne	0x91 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x91>
+px3-private-stack-entry-20261010-04/bpf/jit0-disassembly.log.gz,67,observation,text,db: 75 06                        	jne	0xe3 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0xe3>
+px3-private-stack-entry-20261010-04/bpf/jit0-disassembly.log.gz,72,observation,text,ec: 75 03                        	jne	0xf1 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0xf1>
+px3-private-stack-entry-20261010-04/bpf/jit0-disassembly.log.gz,78,observation,text,102: 75 02                        	jne	0x106 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x106>
+px3-private-stack-entry-20261010-04/bpf/jit0-disassembly.log.gz,83,observation,text,113: 75 03                        	jne	0x118 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x118>
+px3-private-stack-entry-20261010-04/bpf/jit0-disassembly.log.gz,88,observation,text,125: 75 03                        	jne	0x12a <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x12a>
+px3-private-stack-entry-20261010-04/bpf/jit0-disassembly.log.gz,93,observation,text,136: 75 02                        	jne	0x13a <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x13a>
+px3-private-stack-entry-20261010-04/bpf/jit0-disassembly.log.gz,99,observation,text,14a: 75 02                        	jne	0x14e <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x14e>
+px3-private-stack-entry-20261010-04/bpf/jit0-disassembly.log.gz,103,observation,text,155: 75 02                        	jne	0x159 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x159>
+px3-private-stack-entry-20261010-04/bpf/jit0-disassembly.log.gz,131,observation,text,1ac: e9 07 43 f6 c5               	jmp	0xffffffffc5f644b8 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_end+0xffffffffc5f64307>
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,observation,text,PX3_PRIVATE_RESULT mode=1 cpu=0 task_attempts=100000 reported_task_calls=100000 reported_task_errors=0 timer_attempts=2176 reported_timer_calls=17 reported_timer_errors=0 recursion_misses=2159 text_hits=2151 missing_regs=0 not_hard=0 irq_enabled=0 changed_state=0 text_bytes=433 elapsed_ns=217775800
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,cpu,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,task_attempts,100000
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,reported_task_calls,100000
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,reported_task_errors,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,timer_attempts,2176
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,reported_timer_calls,17
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,reported_timer_errors,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,recursion_misses,2159
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,text_hits,2151
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,missing_regs,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,not_hard,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,irq_enabled,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,changed_state,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,text_bytes,433
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,33,field,elapsed_ns,217775800
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,observation,text,PX3_PRIVATE_RESULT mode=2 cpu=0 task_attempts=100000 reported_task_calls=100000 reported_task_errors=0 timer_attempts=2058 reported_timer_calls=2058 reported_timer_errors=0 recursion_misses=0 text_hits=2045 missing_regs=0 not_hard=0 irq_enabled=0 changed_state=0 text_bytes=433 elapsed_ns=206065090
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,mode,2
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,cpu,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,task_attempts,100000
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,reported_task_calls,100000
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,reported_task_errors,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,timer_attempts,2058
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,reported_timer_calls,2058
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,reported_timer_errors,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,recursion_misses,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,text_hits,2045
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,missing_regs,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,not_hard,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,irq_enabled,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,changed_state,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,text_bytes,433
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,50,field,elapsed_ns,206065090
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,observation,text,PX3_PRIVATE_RESULT mode=3 cpu=0 task_attempts=100000 reported_task_calls=97885 reported_task_errors=0 timer_attempts=2119 reported_timer_calls=4234 reported_timer_errors=2115 recursion_misses=0 text_hits=2113 missing_regs=0 not_hard=0 irq_enabled=0 changed_state=0 text_bytes=433 elapsed_ns=211950970
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,mode,3
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,cpu,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,task_attempts,100000
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,reported_task_calls,97885
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,reported_task_errors,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,timer_attempts,2119
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,reported_timer_calls,4234
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,reported_timer_errors,2115
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,recursion_misses,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,text_hits,2113
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,missing_regs,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,not_hard,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,irq_enabled,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,changed_state,0
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,text_bytes,433
+px3-private-stack-entry-20261010-04/bpf/linux-console.log.gz,62,field,elapsed_ns,211950970
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,1,observation,text,PX3_PRIVATE_PROGRAM instance=0 insns=99 jit_bytes=433
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,1,field,instance,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,1,field,insns,99
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,1,field,jit_bytes,433
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,2,observation,text,PX3_PRIVATE_PROGRAM instance=1 insns=99 jit_bytes=433
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,2,field,instance,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,2,field,insns,99
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,2,field,jit_bytes,433
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,observation,text,PX3_PRIVATE_RESULT mode=1 cpu=0 task_attempts=100000 reported_task_calls=100000 reported_task_errors=0 timer_attempts=2176 reported_timer_calls=17 reported_timer_errors=0 recursion_misses=2159 text_hits=2151 missing_regs=0 not_hard=0 irq_enabled=0 changed_state=0 text_bytes=433 elapsed_ns=217775800
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,cpu,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,task_attempts,100000
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,reported_task_calls,100000
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,reported_task_errors,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,timer_attempts,2176
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,reported_timer_calls,17
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,reported_timer_errors,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,recursion_misses,2159
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,text_hits,2151
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,missing_regs,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,not_hard,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,irq_enabled,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,changed_state,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,text_bytes,433
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,3,field,elapsed_ns,217775800
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,4,observation,text,PX3_PRIVATE_IP mode=1 offset=9 hits=2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,4,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,4,field,offset,9
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,4,field,hits,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,5,observation,text,PX3_PRIVATE_IP mode=1 offset=13 hits=8
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,5,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,5,field,offset,13
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,5,field,hits,8
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,6,observation,text,PX3_PRIVATE_IP mode=1 offset=21 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,6,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,6,field,offset,21
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,6,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,7,observation,text,PX3_PRIVATE_IP mode=1 offset=25 hits=4
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,7,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,7,field,offset,25
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,7,field,hits,4
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,8,observation,text,PX3_PRIVATE_IP mode=1 offset=56 hits=5
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,8,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,8,field,offset,56
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,8,field,hits,5
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,9,observation,text,PX3_PRIVATE_IP mode=1 offset=75 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,9,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,9,field,offset,75
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,9,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,10,observation,text,PX3_PRIVATE_IP mode=1 offset=152 hits=2120
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,10,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,10,field,offset,152
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,10,field,hits,2120
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,11,observation,text,PX3_PRIVATE_IP mode=1 offset=155 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,11,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,11,field,offset,155
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,11,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,12,observation,text,PX3_PRIVATE_IP mode=1 offset=163 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,12,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,12,field,offset,163
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,12,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,13,observation,text,PX3_PRIVATE_IP mode=1 offset=195 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,13,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,13,field,offset,195
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,13,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,14,observation,text,PX3_PRIVATE_IP mode=1 offset=227 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,14,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,14,field,offset,227
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,14,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,15,observation,text,PX3_PRIVATE_IP mode=1 offset=262 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,15,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,15,field,offset,262
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,15,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,16,observation,text,PX3_PRIVATE_IP mode=1 offset=327 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,16,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,16,field,offset,327
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,16,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,17,observation,text,PX3_PRIVATE_IP mode=1 offset=353 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,17,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,17,field,offset,353
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,17,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,18,observation,text,PX3_PRIVATE_IP mode=1 offset=386 hits=2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,18,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,18,field,offset,386
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,18,field,hits,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,19,observation,text,PX3_PRIVATE_IP mode=1 offset=414 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,19,field,mode,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,19,field,offset,414
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,19,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,observation,text,PX3_PRIVATE_RESULT mode=2 cpu=0 task_attempts=100000 reported_task_calls=100000 reported_task_errors=0 timer_attempts=2058 reported_timer_calls=2058 reported_timer_errors=0 recursion_misses=0 text_hits=2045 missing_regs=0 not_hard=0 irq_enabled=0 changed_state=0 text_bytes=433 elapsed_ns=206065090
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,mode,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,cpu,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,task_attempts,100000
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,reported_task_calls,100000
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,reported_task_errors,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,timer_attempts,2058
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,reported_timer_calls,2058
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,reported_timer_errors,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,recursion_misses,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,text_hits,2045
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,missing_regs,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,not_hard,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,irq_enabled,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,changed_state,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,text_bytes,433
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,20,field,elapsed_ns,206065090
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,21,observation,text,PX3_PRIVATE_IP mode=2 offset=13 hits=3
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,21,field,mode,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,21,field,offset,13
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,21,field,hits,3
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,22,observation,text,PX3_PRIVATE_IP mode=2 offset=25 hits=2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,22,field,mode,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,22,field,offset,25
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,22,field,hits,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,23,observation,text,PX3_PRIVATE_IP mode=2 offset=43 hits=2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,23,field,mode,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,23,field,offset,43
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,23,field,hits,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,24,observation,text,PX3_PRIVATE_IP mode=2 offset=56 hits=6
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,24,field,mode,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,24,field,offset,56
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,24,field,hits,6
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,25,observation,text,PX3_PRIVATE_IP mode=2 offset=75 hits=2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,25,field,mode,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,25,field,offset,75
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,25,field,hits,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,26,observation,text,PX3_PRIVATE_IP mode=2 offset=101 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,26,field,mode,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,26,field,offset,101
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,26,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,27,observation,text,PX3_PRIVATE_IP mode=2 offset=152 hits=2021
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,27,field,mode,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,27,field,offset,152
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,27,field,hits,2021
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,28,observation,text,PX3_PRIVATE_IP mode=2 offset=155 hits=5
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,28,field,mode,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,28,field,offset,155
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,28,field,hits,5
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,29,observation,text,PX3_PRIVATE_IP mode=2 offset=195 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,29,field,mode,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,29,field,offset,195
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,29,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,30,observation,text,PX3_PRIVATE_IP mode=2 offset=353 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,30,field,mode,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,30,field,offset,353
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,30,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,31,observation,text,PX3_PRIVATE_IP mode=2 offset=386 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,31,field,mode,2
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,31,field,offset,386
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,31,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,observation,text,PX3_PRIVATE_RESULT mode=3 cpu=0 task_attempts=100000 reported_task_calls=97885 reported_task_errors=0 timer_attempts=2119 reported_timer_calls=4234 reported_timer_errors=2115 recursion_misses=0 text_hits=2113 missing_regs=0 not_hard=0 irq_enabled=0 changed_state=0 text_bytes=433 elapsed_ns=211950970
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,mode,3
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,cpu,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,task_attempts,100000
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,reported_task_calls,97885
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,reported_task_errors,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,timer_attempts,2119
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,reported_timer_calls,4234
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,reported_timer_errors,2115
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,recursion_misses,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,text_hits,2113
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,missing_regs,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,not_hard,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,irq_enabled,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,changed_state,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,text_bytes,433
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,32,field,elapsed_ns,211950970
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,33,observation,text,PX3_PRIVATE_IP mode=3 offset=93 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,33,field,mode,3
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,33,field,offset,93
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,33,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,34,observation,text,PX3_PRIVATE_IP mode=3 offset=152 hits=2102
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,34,field,mode,3
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,34,field,offset,152
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,34,field,hits,2102
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,35,observation,text,PX3_PRIVATE_IP mode=3 offset=155 hits=7
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,35,field,mode,3
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,35,field,offset,155
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,35,field,hits,7
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,36,observation,text,PX3_PRIVATE_IP mode=3 offset=227 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,36,field,mode,3
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,36,field,offset,227
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,36,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,37,observation,text,PX3_PRIVATE_IP mode=3 offset=327 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,37,field,mode,3
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,37,field,offset,327
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,37,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,38,observation,text,PX3_PRIVATE_IP mode=3 offset=414 hits=1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,38,field,mode,3
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,38,field,offset,414
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,38,field,hits,1
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,39,observation,text,PX3_PRIVATE_DONE implementation=bpf failures=0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,39,field,implementation,bpf
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,39,field,failures,0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,40,observation,text,PX3_EXIT=0
+px3-private-stack-entry-20261010-04/bpf/linux-summary.txt.gz,40,field,PX3_EXIT,0
+px3-private-stack-entry-20261010-04/bpf/jit1-disassembly.log.gz,6,observation,text,0000000000000000 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start>:
+px3-private-stack-entry-20261010-04/bpf/jit1-disassembly.log.gz,51,observation,text,9d: 75 f2                        	jne	0x91 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x91>
+px3-private-stack-entry-20261010-04/bpf/jit1-disassembly.log.gz,67,observation,text,db: 75 06                        	jne	0xe3 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0xe3>
+px3-private-stack-entry-20261010-04/bpf/jit1-disassembly.log.gz,72,observation,text,ec: 75 03                        	jne	0xf1 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0xf1>
+px3-private-stack-entry-20261010-04/bpf/jit1-disassembly.log.gz,78,observation,text,102: 75 02                        	jne	0x106 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x106>
+px3-private-stack-entry-20261010-04/bpf/jit1-disassembly.log.gz,83,observation,text,113: 75 03                        	jne	0x118 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x118>
+px3-private-stack-entry-20261010-04/bpf/jit1-disassembly.log.gz,88,observation,text,125: 75 03                        	jne	0x12a <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x12a>
+px3-private-stack-entry-20261010-04/bpf/jit1-disassembly.log.gz,93,observation,text,136: 75 02                        	jne	0x13a <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x13a>
+px3-private-stack-entry-20261010-04/bpf/jit1-disassembly.log.gz,99,observation,text,14a: 75 02                        	jne	0x14e <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x14e>
+px3-private-stack-entry-20261010-04/bpf/jit1-disassembly.log.gz,103,observation,text,155: 75 02                        	jne	0x159 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_start+0x159>
+px3-private-stack-entry-20261010-04/bpf/jit1-disassembly.log.gz,131,observation,text,1ac: e9 ff 40 f6 c5               	jmp	0xffffffffc5f642b0 <_binary__workspaces_repository_results_px3_private_stack_entry_20261010_04_build_uupxewsc_jit_bin_end+0xffffffffc5f640ff>
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,.length,16
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[1],-enable-kvm
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[2],-cpu
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[3],host
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[4],-smp
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[5],4
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[6],-m
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[7],512
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[8],-kernel
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[10],-initrd
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[11],/workspaces/repository/results/px3-private-stack-entry-20261010-04/bpf/px3-z4m2fu4q/initrd.gz
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[12],-append
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[14],-nographic
+px3-private-stack-entry-20261010-04/bpf/linux-command.json,0,json,[15],-no-reboot
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,observation,text,PX3_PRIVATE_RESULT mode=0 cpu=0 task_attempts=100000 reported_task_calls=100000 reported_task_errors=0 timer_attempts=2124 reported_timer_calls=2124 reported_timer_errors=0 recursion_misses=0 text_hits=2111 missing_regs=0 not_hard=0 irq_enabled=0 changed_state=0 text_bytes=22 elapsed_ns=217247750
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,mode,0
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,cpu,0
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,task_attempts,100000
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,reported_task_calls,100000
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,reported_task_errors,0
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,timer_attempts,2124
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,reported_timer_calls,2124
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,reported_timer_errors,0
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,recursion_misses,0
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,text_hits,2111
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,missing_regs,0
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,not_hard,0
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,irq_enabled,0
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,changed_state,0
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,text_bytes,22
+px3-private-stack-entry-20261010-04/native/linux-console.log.gz,30,field,elapsed_ns,217247750
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,observation,text,PX3_PRIVATE_RESULT mode=0 cpu=0 task_attempts=100000 reported_task_calls=100000 reported_task_errors=0 timer_attempts=2124 reported_timer_calls=2124 reported_timer_errors=0 recursion_misses=0 text_hits=2111 missing_regs=0 not_hard=0 irq_enabled=0 changed_state=0 text_bytes=22 elapsed_ns=217247750
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,mode,0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,cpu,0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,task_attempts,100000
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,reported_task_calls,100000
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,reported_task_errors,0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,timer_attempts,2124
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,reported_timer_calls,2124
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,reported_timer_errors,0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,recursion_misses,0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,text_hits,2111
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,missing_regs,0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,not_hard,0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,irq_enabled,0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,changed_state,0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,text_bytes,22
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,1,field,elapsed_ns,217247750
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,2,observation,text,PX3_PRIVATE_IP mode=0 offset=11 hits=1046
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,2,field,mode,0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,2,field,offset,11
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,2,field,hits,1046
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,3,observation,text,PX3_PRIVATE_IP mode=0 offset=17 hits=1063
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,3,field,mode,0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,3,field,offset,17
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,3,field,hits,1063
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,4,observation,text,PX3_PRIVATE_IP mode=0 offset=20 hits=2
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,4,field,mode,0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,4,field,offset,20
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,4,field,hits,2
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,5,observation,text,PX3_PRIVATE_DONE implementation=native failures=0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,5,field,implementation,native
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,5,field,failures,0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,6,observation,text,PX3_EXIT=0
+px3-private-stack-entry-20261010-04/native/linux-summary.txt.gz,6,field,PX3_EXIT,0
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,.length,16
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[1],-enable-kvm
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[2],-cpu
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[3],host
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[4],-smp
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[5],4
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[6],-m
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[7],512
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[8],-kernel
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[10],-initrd
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[11],/workspaces/repository/results/px3-private-stack-entry-20261010-04/native/px3-kezcrkzt/initrd.gz
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[12],-append
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[14],-nographic
+px3-private-stack-entry-20261010-04/native/linux-command.json,0,json,[15],-no-reboot

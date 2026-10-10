@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+px3-stack-barrier-20261010-02/commands.json,0,json,.length,1
+px3-stack-barrier-20261010-02/commands.json,0,json,[0].length,8
+px3-stack-barrier-20261010-02/commands.json,0,json,[0][0],make
+px3-stack-barrier-20261010-02/commands.json,0,json,[0][1],-s
+px3-stack-barrier-20261010-02/commands.json,0,json,[0][2],-C
+px3-stack-barrier-20261010-02/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px3-stack-barrier-20261010-02/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px3-stack-barrier-20261010-02/commands.json,0,json,[0][5],M=/workspaces/repository/results/px3-stack-barrier-20261010-02/build-a5an5vr5/module
+px3-stack-barrier-20261010-02/commands.json,0,json,[0][6],-j2
+px3-stack-barrier-20261010-02/commands.json,0,json,[0][7],modules
+px3-stack-barrier-20261010-02/build.log.gz,1,observation,text,probe.c:27:23: error: expected ‘)’ before ‘__attribute__’
+px3-stack-barrier-20261010-02/build.log.gz,5,observation,text,probe.c:27:41: error: expected identifier or ‘(’ before ‘)’ token
+px3-stack-barrier-20261010-02/build.log.gz,9,observation,text,probe.c:53:50: error: implicit declaration of function ‘native_long’; did you mean ‘native_short’? [-Werror=implicit-function-declaration]
+px3-stack-barrier-20261010-02/build.log.gz,9,field,Werror,implicit-function-declaration]
+px3-stack-barrier-20261010-02/build.log.gz,14,observation,text,probe.c:24:12: error: ‘native_shared’ defined but not used [-Werror=unused-variable]
+px3-stack-barrier-20261010-02/build.log.gz,14,field,Werror,unused-variable]
+px3-stack-barrier-20261010-02/build.log.gz,18,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
+px3-stack-barrier-20261010-02/build.log.gz,19,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+px3-stack-barrier-20261010-02/build.log.gz,20,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+px3-stack-barrier-20261010-02/build.log.gz,21,observation,text,make: *** [Makefile:248: __sub-make] Error 2

@@ -1,0 +1,1163 @@
+member,line_in_preview,record,key,value
+px3-stack-barrier-20261010-05/commands.json,0,json,.length,37
+px3-stack-barrier-20261010-05/commands.json,0,json,[0].length,8
+px3-stack-barrier-20261010-05/commands.json,0,json,[0][0],make
+px3-stack-barrier-20261010-05/commands.json,0,json,[0][1],-s
+px3-stack-barrier-20261010-05/commands.json,0,json,[0][2],-C
+px3-stack-barrier-20261010-05/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px3-stack-barrier-20261010-05/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px3-stack-barrier-20261010-05/commands.json,0,json,[0][5],M=/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/module
+px3-stack-barrier-20261010-05/commands.json,0,json,[0][6],-j2
+px3-stack-barrier-20261010-05/commands.json,0,json,[0][7],modules
+px3-stack-barrier-20261010-05/commands.json,0,json,[1].length,12
+px3-stack-barrier-20261010-05/commands.json,0,json,[1][0],clang-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[1][1],-O2
+px3-stack-barrier-20261010-05/commands.json,0,json,[1][2],-g
+px3-stack-barrier-20261010-05/commands.json,0,json,[1][3],-target
+px3-stack-barrier-20261010-05/commands.json,0,json,[1][4],bpf
+px3-stack-barrier-20261010-05/commands.json,0,json,[1][5],-mcpu=v3
+px3-stack-barrier-20261010-05/commands.json,0,json,[1][6],-I/usr/include/x86_64-linux-gnu
+px3-stack-barrier-20261010-05/commands.json,0,json,[1][7],-DVARIANT=0
+px3-stack-barrier-20261010-05/commands.json,0,json,[1][8],-c
+px3-stack-barrier-20261010-05/commands.json,0,json,[1][9],/workspaces/repository/experiments/proto/stack-barrier-entry/component.c
+px3-stack-barrier-20261010-05/commands.json,0,json,[1][10],-o
+px3-stack-barrier-20261010-05/commands.json,0,json,[1][11],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/v0.o
+px3-stack-barrier-20261010-05/commands.json,0,json,[2].length,13
+px3-stack-barrier-20261010-05/commands.json,0,json,[2][0],clang-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[2][1],-O2
+px3-stack-barrier-20261010-05/commands.json,0,json,[2][2],-g
+px3-stack-barrier-20261010-05/commands.json,0,json,[2][3],-target
+px3-stack-barrier-20261010-05/commands.json,0,json,[2][4],bpf
+px3-stack-barrier-20261010-05/commands.json,0,json,[2][5],-mcpu=v3
+px3-stack-barrier-20261010-05/commands.json,0,json,[2][6],-I/usr/include/x86_64-linux-gnu
+px3-stack-barrier-20261010-05/commands.json,0,json,[2][7],-DVARIANT=0
+px3-stack-barrier-20261010-05/commands.json,0,json,[2][8],-S
+px3-stack-barrier-20261010-05/commands.json,0,json,[2][9],-emit-llvm
+px3-stack-barrier-20261010-05/commands.json,0,json,[2][10],/workspaces/repository/experiments/proto/stack-barrier-entry/component.c
+px3-stack-barrier-20261010-05/commands.json,0,json,[2][11],-o
+px3-stack-barrier-20261010-05/commands.json,0,json,[2][12],-
+px3-stack-barrier-20261010-05/commands.json,0,json,[3].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[3][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[3][1],-dr
+px3-stack-barrier-20261010-05/commands.json,0,json,[3][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/v0.o
+px3-stack-barrier-20261010-05/commands.json,0,json,[4].length,12
+px3-stack-barrier-20261010-05/commands.json,0,json,[4][0],clang-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[4][1],-O2
+px3-stack-barrier-20261010-05/commands.json,0,json,[4][2],-g
+px3-stack-barrier-20261010-05/commands.json,0,json,[4][3],-target
+px3-stack-barrier-20261010-05/commands.json,0,json,[4][4],bpf
+px3-stack-barrier-20261010-05/commands.json,0,json,[4][5],-mcpu=v3
+px3-stack-barrier-20261010-05/commands.json,0,json,[4][6],-I/usr/include/x86_64-linux-gnu
+px3-stack-barrier-20261010-05/commands.json,0,json,[4][7],-DVARIANT=1
+px3-stack-barrier-20261010-05/commands.json,0,json,[4][8],-c
+px3-stack-barrier-20261010-05/commands.json,0,json,[4][9],/workspaces/repository/experiments/proto/stack-barrier-entry/component.c
+px3-stack-barrier-20261010-05/commands.json,0,json,[4][10],-o
+px3-stack-barrier-20261010-05/commands.json,0,json,[4][11],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/v1.o
+px3-stack-barrier-20261010-05/commands.json,0,json,[5].length,13
+px3-stack-barrier-20261010-05/commands.json,0,json,[5][0],clang-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[5][1],-O2
+px3-stack-barrier-20261010-05/commands.json,0,json,[5][2],-g
+px3-stack-barrier-20261010-05/commands.json,0,json,[5][3],-target
+px3-stack-barrier-20261010-05/commands.json,0,json,[5][4],bpf
+px3-stack-barrier-20261010-05/commands.json,0,json,[5][5],-mcpu=v3
+px3-stack-barrier-20261010-05/commands.json,0,json,[5][6],-I/usr/include/x86_64-linux-gnu
+px3-stack-barrier-20261010-05/commands.json,0,json,[5][7],-DVARIANT=1
+px3-stack-barrier-20261010-05/commands.json,0,json,[5][8],-S
+px3-stack-barrier-20261010-05/commands.json,0,json,[5][9],-emit-llvm
+px3-stack-barrier-20261010-05/commands.json,0,json,[5][10],/workspaces/repository/experiments/proto/stack-barrier-entry/component.c
+px3-stack-barrier-20261010-05/commands.json,0,json,[5][11],-o
+px3-stack-barrier-20261010-05/commands.json,0,json,[5][12],-
+px3-stack-barrier-20261010-05/commands.json,0,json,[6].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[6][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[6][1],-dr
+px3-stack-barrier-20261010-05/commands.json,0,json,[6][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/v1.o
+px3-stack-barrier-20261010-05/commands.json,0,json,[7].length,12
+px3-stack-barrier-20261010-05/commands.json,0,json,[7][0],clang-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[7][1],-O2
+px3-stack-barrier-20261010-05/commands.json,0,json,[7][2],-g
+px3-stack-barrier-20261010-05/commands.json,0,json,[7][3],-target
+px3-stack-barrier-20261010-05/commands.json,0,json,[7][4],bpf
+px3-stack-barrier-20261010-05/commands.json,0,json,[7][5],-mcpu=v3
+px3-stack-barrier-20261010-05/commands.json,0,json,[7][6],-I/usr/include/x86_64-linux-gnu
+px3-stack-barrier-20261010-05/commands.json,0,json,[7][7],-DVARIANT=2
+px3-stack-barrier-20261010-05/commands.json,0,json,[7][8],-c
+px3-stack-barrier-20261010-05/commands.json,0,json,[7][9],/workspaces/repository/experiments/proto/stack-barrier-entry/component.c
+px3-stack-barrier-20261010-05/commands.json,0,json,[7][10],-o
+px3-stack-barrier-20261010-05/commands.json,0,json,[7][11],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/v2.o
+px3-stack-barrier-20261010-05/commands.json,0,json,[8].length,13
+px3-stack-barrier-20261010-05/commands.json,0,json,[8][0],clang-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[8][1],-O2
+px3-stack-barrier-20261010-05/commands.json,0,json,[8][2],-g
+px3-stack-barrier-20261010-05/commands.json,0,json,[8][3],-target
+px3-stack-barrier-20261010-05/commands.json,0,json,[8][4],bpf
+px3-stack-barrier-20261010-05/commands.json,0,json,[8][5],-mcpu=v3
+px3-stack-barrier-20261010-05/commands.json,0,json,[8][6],-I/usr/include/x86_64-linux-gnu
+px3-stack-barrier-20261010-05/commands.json,0,json,[8][7],-DVARIANT=2
+px3-stack-barrier-20261010-05/commands.json,0,json,[8][8],-S
+px3-stack-barrier-20261010-05/commands.json,0,json,[8][9],-emit-llvm
+px3-stack-barrier-20261010-05/commands.json,0,json,[8][10],/workspaces/repository/experiments/proto/stack-barrier-entry/component.c
+px3-stack-barrier-20261010-05/commands.json,0,json,[8][11],-o
+px3-stack-barrier-20261010-05/commands.json,0,json,[8][12],-
+px3-stack-barrier-20261010-05/commands.json,0,json,[9].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[9][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[9][1],-dr
+px3-stack-barrier-20261010-05/commands.json,0,json,[9][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/v2.o
+px3-stack-barrier-20261010-05/commands.json,0,json,[10].length,12
+px3-stack-barrier-20261010-05/commands.json,0,json,[10][0],clang-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[10][1],-O2
+px3-stack-barrier-20261010-05/commands.json,0,json,[10][2],-g
+px3-stack-barrier-20261010-05/commands.json,0,json,[10][3],-target
+px3-stack-barrier-20261010-05/commands.json,0,json,[10][4],bpf
+px3-stack-barrier-20261010-05/commands.json,0,json,[10][5],-mcpu=v3
+px3-stack-barrier-20261010-05/commands.json,0,json,[10][6],-I/usr/include/x86_64-linux-gnu
+px3-stack-barrier-20261010-05/commands.json,0,json,[10][7],-DVARIANT=3
+px3-stack-barrier-20261010-05/commands.json,0,json,[10][8],-c
+px3-stack-barrier-20261010-05/commands.json,0,json,[10][9],/workspaces/repository/experiments/proto/stack-barrier-entry/component.c
+px3-stack-barrier-20261010-05/commands.json,0,json,[10][10],-o
+px3-stack-barrier-20261010-05/commands.json,0,json,[10][11],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/v3.o
+px3-stack-barrier-20261010-05/commands.json,0,json,[11].length,13
+px3-stack-barrier-20261010-05/commands.json,0,json,[11][0],clang-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[11][1],-O2
+px3-stack-barrier-20261010-05/commands.json,0,json,[11][2],-g
+px3-stack-barrier-20261010-05/commands.json,0,json,[11][3],-target
+px3-stack-barrier-20261010-05/commands.json,0,json,[11][4],bpf
+px3-stack-barrier-20261010-05/commands.json,0,json,[11][5],-mcpu=v3
+px3-stack-barrier-20261010-05/commands.json,0,json,[11][6],-I/usr/include/x86_64-linux-gnu
+px3-stack-barrier-20261010-05/commands.json,0,json,[11][7],-DVARIANT=3
+px3-stack-barrier-20261010-05/commands.json,0,json,[11][8],-S
+px3-stack-barrier-20261010-05/commands.json,0,json,[11][9],-emit-llvm
+px3-stack-barrier-20261010-05/commands.json,0,json,[11][10],/workspaces/repository/experiments/proto/stack-barrier-entry/component.c
+px3-stack-barrier-20261010-05/commands.json,0,json,[11][11],-o
+px3-stack-barrier-20261010-05/commands.json,0,json,[11][12],-
+px3-stack-barrier-20261010-05/commands.json,0,json,[12].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[12][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[12][1],-dr
+px3-stack-barrier-20261010-05/commands.json,0,json,[12][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/v3.o
+px3-stack-barrier-20261010-05/commands.json,0,json,[13].length,12
+px3-stack-barrier-20261010-05/commands.json,0,json,[13][0],clang-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[13][1],-O2
+px3-stack-barrier-20261010-05/commands.json,0,json,[13][2],-g
+px3-stack-barrier-20261010-05/commands.json,0,json,[13][3],-target
+px3-stack-barrier-20261010-05/commands.json,0,json,[13][4],bpf
+px3-stack-barrier-20261010-05/commands.json,0,json,[13][5],-mcpu=v3
+px3-stack-barrier-20261010-05/commands.json,0,json,[13][6],-I/usr/include/x86_64-linux-gnu
+px3-stack-barrier-20261010-05/commands.json,0,json,[13][7],-DWITH_ATOMIC=0
+px3-stack-barrier-20261010-05/commands.json,0,json,[13][8],-c
+px3-stack-barrier-20261010-05/commands.json,0,json,[13][9],/workspaces/repository/experiments/proto/stack-barrier-entry/range.c
+px3-stack-barrier-20261010-05/commands.json,0,json,[13][10],-o
+px3-stack-barrier-20261010-05/commands.json,0,json,[13][11],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/range0.o
+px3-stack-barrier-20261010-05/commands.json,0,json,[14].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[14][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[14][1],-dr
+px3-stack-barrier-20261010-05/commands.json,0,json,[14][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/range0.o
+px3-stack-barrier-20261010-05/commands.json,0,json,[15].length,12
+px3-stack-barrier-20261010-05/commands.json,0,json,[15][0],clang-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[15][1],-O2
+px3-stack-barrier-20261010-05/commands.json,0,json,[15][2],-g
+px3-stack-barrier-20261010-05/commands.json,0,json,[15][3],-target
+px3-stack-barrier-20261010-05/commands.json,0,json,[15][4],bpf
+px3-stack-barrier-20261010-05/commands.json,0,json,[15][5],-mcpu=v3
+px3-stack-barrier-20261010-05/commands.json,0,json,[15][6],-I/usr/include/x86_64-linux-gnu
+px3-stack-barrier-20261010-05/commands.json,0,json,[15][7],-DWITH_ATOMIC=1
+px3-stack-barrier-20261010-05/commands.json,0,json,[15][8],-c
+px3-stack-barrier-20261010-05/commands.json,0,json,[15][9],/workspaces/repository/experiments/proto/stack-barrier-entry/range.c
+px3-stack-barrier-20261010-05/commands.json,0,json,[15][10],-o
+px3-stack-barrier-20261010-05/commands.json,0,json,[15][11],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/range1.o
+px3-stack-barrier-20261010-05/commands.json,0,json,[16].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[16][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[16][1],-dr
+px3-stack-barrier-20261010-05/commands.json,0,json,[16][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/range1.o
+px3-stack-barrier-20261010-05/commands.json,0,json,[17].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[17][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[17][1],-dr
+px3-stack-barrier-20261010-05/commands.json,0,json,[17][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/module/probe.o
+px3-stack-barrier-20261010-05/commands.json,0,json,[18].length,15
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][0],clang++-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][1],-O2
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][2],-Wall
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][3],-Wextra
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][4],-Werror
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][5],-static
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][6],-I/workspaces/repository/kernel/tools/lib
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][7],-I/workspaces/repository/kernel/tools/include
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][8],/workspaces/repository/experiments/proto/stack-barrier-entry/control.cpp
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][9],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][10],-lelf
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][11],-lz
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][12],-lzstd
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][13],-o
+px3-stack-barrier-20261010-05/commands.json,0,json,[18][14],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/control
+px3-stack-barrier-20261010-05/commands.json,0,json,[19].length,2
+px3-stack-barrier-20261010-05/commands.json,0,json,[19][0],clang-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[19][1],--version
+px3-stack-barrier-20261010-05/commands.json,0,json,[20].length,2
+px3-stack-barrier-20261010-05/commands.json,0,json,[20][0],g++
+px3-stack-barrier-20261010-05/commands.json,0,json,[20][1],--version
+px3-stack-barrier-20261010-05/commands.json,0,json,[21].length,9
+px3-stack-barrier-20261010-05/commands.json,0,json,[21][0],llvm-objcopy-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[21][1],-I
+px3-stack-barrier-20261010-05/commands.json,0,json,[21][2],binary
+px3-stack-barrier-20261010-05/commands.json,0,json,[21][3],-O
+px3-stack-barrier-20261010-05/commands.json,0,json,[21][4],elf64-x86-64
+px3-stack-barrier-20261010-05/commands.json,0,json,[21][5],--rename-section
+px3-stack-barrier-20261010-05/commands.json,0,json,[21][6],".data=.text,alloc,load,readonly,code"
+px3-stack-barrier-20261010-05/commands.json,0,json,[21][7],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.bin
+px3-stack-barrier-20261010-05/commands.json,0,json,[21][8],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[22].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[22][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[22][1],-d
+px3-stack-barrier-20261010-05/commands.json,0,json,[22][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[23].length,9
+px3-stack-barrier-20261010-05/commands.json,0,json,[23][0],llvm-objcopy-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[23][1],-I
+px3-stack-barrier-20261010-05/commands.json,0,json,[23][2],binary
+px3-stack-barrier-20261010-05/commands.json,0,json,[23][3],-O
+px3-stack-barrier-20261010-05/commands.json,0,json,[23][4],elf64-x86-64
+px3-stack-barrier-20261010-05/commands.json,0,json,[23][5],--rename-section
+px3-stack-barrier-20261010-05/commands.json,0,json,[23][6],".data=.text,alloc,load,readonly,code"
+px3-stack-barrier-20261010-05/commands.json,0,json,[23][7],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.bin
+px3-stack-barrier-20261010-05/commands.json,0,json,[23][8],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[24].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[24][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[24][1],-d
+px3-stack-barrier-20261010-05/commands.json,0,json,[24][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[25].length,9
+px3-stack-barrier-20261010-05/commands.json,0,json,[25][0],llvm-objcopy-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[25][1],-I
+px3-stack-barrier-20261010-05/commands.json,0,json,[25][2],binary
+px3-stack-barrier-20261010-05/commands.json,0,json,[25][3],-O
+px3-stack-barrier-20261010-05/commands.json,0,json,[25][4],elf64-x86-64
+px3-stack-barrier-20261010-05/commands.json,0,json,[25][5],--rename-section
+px3-stack-barrier-20261010-05/commands.json,0,json,[25][6],".data=.text,alloc,load,readonly,code"
+px3-stack-barrier-20261010-05/commands.json,0,json,[25][7],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.bin
+px3-stack-barrier-20261010-05/commands.json,0,json,[25][8],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[26].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[26][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[26][1],-d
+px3-stack-barrier-20261010-05/commands.json,0,json,[26][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[27].length,9
+px3-stack-barrier-20261010-05/commands.json,0,json,[27][0],llvm-objcopy-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[27][1],-I
+px3-stack-barrier-20261010-05/commands.json,0,json,[27][2],binary
+px3-stack-barrier-20261010-05/commands.json,0,json,[27][3],-O
+px3-stack-barrier-20261010-05/commands.json,0,json,[27][4],elf64-x86-64
+px3-stack-barrier-20261010-05/commands.json,0,json,[27][5],--rename-section
+px3-stack-barrier-20261010-05/commands.json,0,json,[27][6],".data=.text,alloc,load,readonly,code"
+px3-stack-barrier-20261010-05/commands.json,0,json,[27][7],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.bin
+px3-stack-barrier-20261010-05/commands.json,0,json,[27][8],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[28].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[28][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[28][1],-d
+px3-stack-barrier-20261010-05/commands.json,0,json,[28][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[29].length,9
+px3-stack-barrier-20261010-05/commands.json,0,json,[29][0],llvm-objcopy-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[29][1],-I
+px3-stack-barrier-20261010-05/commands.json,0,json,[29][2],binary
+px3-stack-barrier-20261010-05/commands.json,0,json,[29][3],-O
+px3-stack-barrier-20261010-05/commands.json,0,json,[29][4],elf64-x86-64
+px3-stack-barrier-20261010-05/commands.json,0,json,[29][5],--rename-section
+px3-stack-barrier-20261010-05/commands.json,0,json,[29][6],".data=.text,alloc,load,readonly,code"
+px3-stack-barrier-20261010-05/commands.json,0,json,[29][7],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.bin
+px3-stack-barrier-20261010-05/commands.json,0,json,[29][8],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[30].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[30][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[30][1],-d
+px3-stack-barrier-20261010-05/commands.json,0,json,[30][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[31].length,9
+px3-stack-barrier-20261010-05/commands.json,0,json,[31][0],llvm-objcopy-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[31][1],-I
+px3-stack-barrier-20261010-05/commands.json,0,json,[31][2],binary
+px3-stack-barrier-20261010-05/commands.json,0,json,[31][3],-O
+px3-stack-barrier-20261010-05/commands.json,0,json,[31][4],elf64-x86-64
+px3-stack-barrier-20261010-05/commands.json,0,json,[31][5],--rename-section
+px3-stack-barrier-20261010-05/commands.json,0,json,[31][6],".data=.text,alloc,load,readonly,code"
+px3-stack-barrier-20261010-05/commands.json,0,json,[31][7],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.bin
+px3-stack-barrier-20261010-05/commands.json,0,json,[31][8],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[32].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[32][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[32][1],-d
+px3-stack-barrier-20261010-05/commands.json,0,json,[32][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[33].length,9
+px3-stack-barrier-20261010-05/commands.json,0,json,[33][0],llvm-objcopy-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[33][1],-I
+px3-stack-barrier-20261010-05/commands.json,0,json,[33][2],binary
+px3-stack-barrier-20261010-05/commands.json,0,json,[33][3],-O
+px3-stack-barrier-20261010-05/commands.json,0,json,[33][4],elf64-x86-64
+px3-stack-barrier-20261010-05/commands.json,0,json,[33][5],--rename-section
+px3-stack-barrier-20261010-05/commands.json,0,json,[33][6],".data=.text,alloc,load,readonly,code"
+px3-stack-barrier-20261010-05/commands.json,0,json,[33][7],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.bin
+px3-stack-barrier-20261010-05/commands.json,0,json,[33][8],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[34].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[34][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[34][1],-d
+px3-stack-barrier-20261010-05/commands.json,0,json,[34][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[35].length,9
+px3-stack-barrier-20261010-05/commands.json,0,json,[35][0],llvm-objcopy-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[35][1],-I
+px3-stack-barrier-20261010-05/commands.json,0,json,[35][2],binary
+px3-stack-barrier-20261010-05/commands.json,0,json,[35][3],-O
+px3-stack-barrier-20261010-05/commands.json,0,json,[35][4],elf64-x86-64
+px3-stack-barrier-20261010-05/commands.json,0,json,[35][5],--rename-section
+px3-stack-barrier-20261010-05/commands.json,0,json,[35][6],".data=.text,alloc,load,readonly,code"
+px3-stack-barrier-20261010-05/commands.json,0,json,[35][7],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.bin
+px3-stack-barrier-20261010-05/commands.json,0,json,[35][8],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/commands.json,0,json,[36].length,3
+px3-stack-barrier-20261010-05/commands.json,0,json,[36][0],llvm-objdump-18
+px3-stack-barrier-20261010-05/commands.json,0,json,[36][1],-d
+px3-stack-barrier-20261010-05/commands.json,0,json,[36][2],/workspaces/repository/results/px3-stack-barrier-20261010-05/build-4h1j91m3/jit.elf
+px3-stack-barrier-20261010-05/build.log.gz,52,repeated_observation,occurrences,4
+px3-stack-barrier-20261010-05/build.log.gz,52,repeated_observation,last_source_line,699
+px3-stack-barrier-20261010-05/build.log.gz,65,repeated_observation,occurrences,3
+px3-stack-barrier-20261010-05/build.log.gz,65,repeated_observation,last_source_line,490
+px3-stack-barrier-20261010-05/build.log.gz,1574,repeated_observation,occurrences,8
+px3-stack-barrier-20261010-05/build.log.gz,1574,repeated_observation,last_source_line,1737
+px3-stack-barrier-20261010-05/build.log.gz,1632,repeated_observation,occurrences,2
+px3-stack-barrier-20261010-05/build.log.gz,1632,repeated_observation,last_source_line,1727
+px3-stack-barrier-20261010-05/build.log.gz,1633,repeated_observation,occurrences,2
+px3-stack-barrier-20261010-05/build.log.gz,1633,repeated_observation,last_source_line,1728
+px3-stack-barrier-20261010-05/build.log.gz,1658,repeated_observation,occurrences,2
+px3-stack-barrier-20261010-05/build.log.gz,1658,repeated_observation,last_source_line,1753
+px3-stack-barrier-20261010-05/build.log.gz,1659,repeated_observation,occurrences,2
+px3-stack-barrier-20261010-05/build.log.gz,1659,repeated_observation,last_source_line,1754
+px3-stack-barrier-20261010-05/build.log.gz,52,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+px3-stack-barrier-20261010-05/build.log.gz,65,observation,text,"!15 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+px3-stack-barrier-20261010-05/build.log.gz,716,observation,text,"!19 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+px3-stack-barrier-20261010-05/build.log.gz,964,observation,text,000000000000006d:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-stack-barrier-20261010-05/build.log.gz,1010,observation,text,00000000000000d8:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-stack-barrier-20261010-05/build.log.gz,1105,observation,text,00000000000001d9:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-stack-barrier-20261010-05/build.log.gz,1560,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+px3-stack-barrier-20261010-05/build.log.gz,1574,observation,text,0000000000000000 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start>:
+px3-stack-barrier-20261010-05/build.log.gz,1589,observation,text,2e: e9 d1 54 c9 df               	jmp	0xffffffffdfc95504 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xffffffffdfc954d1>
+px3-stack-barrier-20261010-05/build.log.gz,1610,observation,text,2e: e9 15 54 c9 df               	jmp	0xffffffffdfc95448 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xffffffffdfc95415>
+px3-stack-barrier-20261010-05/build.log.gz,1632,observation,text,33: 74 02                        	je	0x37 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x37>
+px3-stack-barrier-20261010-05/build.log.gz,1633,observation,text,35: eb f0                        	jmp	0x27 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x27>
+px3-stack-barrier-20261010-05/build.log.gz,1636,observation,text,3c: e9 67 53 c9 df               	jmp	0xffffffffdfc953a8 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xffffffffdfc95367>
+px3-stack-barrier-20261010-05/build.log.gz,1658,observation,text,36: 74 02                        	je	0x3a <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x3a>
+px3-stack-barrier-20261010-05/build.log.gz,1659,observation,text,38: eb f0                        	jmp	0x2a <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x2a>
+px3-stack-barrier-20261010-05/build.log.gz,1663,observation,text,49: e9 1a 56 c9 df               	jmp	0xffffffffdfc95668 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xffffffffdfc9561a>
+px3-stack-barrier-20261010-05/build.log.gz,1684,observation,text,2e: e9 ed 34 05 fa               	jmp	0xfffffffffa053520 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xfffffffffa0534ed>
+px3-stack-barrier-20261010-05/build.log.gz,1705,observation,text,2e: e9 45 34 05 fa               	jmp	0xfffffffffa053478 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xfffffffffa053445>
+px3-stack-barrier-20261010-05/build.log.gz,1731,observation,text,3c: e9 63 33 05 fa               	jmp	0xfffffffffa0533a4 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xfffffffffa053363>
+px3-stack-barrier-20261010-05/build.log.gz,1758,observation,text,49: e9 0a 36 05 fa               	jmp	0xfffffffffa053658 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xfffffffffa05360a>
+px3-stack-barrier-20261010-05/native-disassembly.log.gz,58,observation,text,000000000000006d:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-stack-barrier-20261010-05/native-disassembly.log.gz,104,observation,text,00000000000000d8:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-stack-barrier-20261010-05/native-disassembly.log.gz,199,observation,text,00000000000001d9:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-stack-barrier-20261010-05/summary.json,0,json,runs.length,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].implementation,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].groups.length,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].groups[0].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].groups[0].median_ns,20.853
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].groups[0].minimum_ns,20.458
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].groups[0].maximum_ns,30.363
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].groups[1].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].groups[1].median_ns,20.11
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].groups[1].minimum_ns,20.028
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].groups[1].maximum_ns,20.973
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples.length,14
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[0].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[0].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[0].round,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[0].elapsed_ns,2085280
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[0].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[0].ns_per_call,20.853
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[1].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[1].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[1].round,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[1].elapsed_ns,2027930
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[1].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[1].ns_per_call,20.279
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[2].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[2].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[2].round,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[2].elapsed_ns,2011050
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[2].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[2].ns_per_call,20.110
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[3].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[3].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[3].round,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[3].elapsed_ns,2126140
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[3].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[3].ns_per_call,21.261
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[4].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[4].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[4].round,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[4].elapsed_ns,2052890
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[4].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[4].ns_per_call,20.529
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[5].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[5].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[5].round,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[5].elapsed_ns,2097250
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[5].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[5].ns_per_call,20.973
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[6].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[6].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[6].round,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[6].elapsed_ns,2008850
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[6].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[6].ns_per_call,20.088
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[7].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[7].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[7].round,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[7].elapsed_ns,2107110
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[7].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[7].ns_per_call,21.071
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[8].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[8].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[8].round,4
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[8].elapsed_ns,3036330
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[8].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[8].ns_per_call,30.363
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[9].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[9].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[9].round,4
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[9].elapsed_ns,2002800
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[9].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[9].ns_per_call,20.028
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[10].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[10].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[10].round,5
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[10].elapsed_ns,2039360
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[10].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[10].ns_per_call,20.394
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[11].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[11].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[11].round,5
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[11].elapsed_ns,2067940
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[11].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[11].ns_per_call,20.679
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[12].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[12].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[12].round,6
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[12].elapsed_ns,2045820
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[12].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[12].ns_per_call,20.458
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[13].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[13].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[13].round,6
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[13].elapsed_ns,2008040
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[13].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].samples[13].ns_per_call,20.080
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested.length,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[0].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[0].variant,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[0].cpu,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[0].task_calls,100000
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[0].task_errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[0].timer_calls,2217
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[0].timer_errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[0].not_hard,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[0].irq_enabled,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[0].changed_state,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[0].missing_regs,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[0].text_hits,2209
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[0].text_bytes,20
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[1].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[1].variant,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[1].cpu,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[1].task_calls,100000
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[1].task_errors,2169
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[1].timer_calls,2181
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[1].timer_errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[1].not_hard,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[1].irq_enabled,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[1].changed_state,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[1].missing_regs,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[1].text_hits,2171
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].nested[1].text_bytes,20
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets.length,5
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[0].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[0].variant,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[0].offset,10
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[0].hits,1133
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[1].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[1].variant,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[1].offset,15
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[1].hits,1074
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[2].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[2].variant,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[2].offset,18
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[2].hits,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[3].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[3].variant,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[3].offset,10
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[3].hits,1063
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[4].mode,native
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[4].variant,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[4].offset,15
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[0].interrupted_offsets[4].hits,1108
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].implementation,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].groups.length,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].groups[0].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].groups[0].median_ns,32.367
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].groups[0].minimum_ns,31.619
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].groups[0].maximum_ns,38.384
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].groups[1].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].groups[1].median_ns,31.292
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].groups[1].minimum_ns,30.748
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].groups[1].maximum_ns,31.596
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples.length,14
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[0].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[0].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[0].round,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[0].elapsed_ns,3398940
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[0].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[0].ns_per_call,33.989
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[1].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[1].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[1].round,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[1].elapsed_ns,3141290
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[1].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[1].ns_per_call,31.413
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[2].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[2].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[2].round,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[2].elapsed_ns,3093440
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[2].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[2].ns_per_call,30.934
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[3].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[3].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[3].round,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[3].elapsed_ns,3236650
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[3].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[3].ns_per_call,32.367
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[4].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[4].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[4].round,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[4].elapsed_ns,3237730
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[4].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[4].ns_per_call,32.377
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[5].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[5].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[5].round,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[5].elapsed_ns,3151540
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[5].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[5].ns_per_call,31.515
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[6].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[6].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[6].round,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[6].elapsed_ns,3159550
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[6].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[6].ns_per_call,31.596
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[7].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[7].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[7].round,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[7].elapsed_ns,3167950
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[7].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[7].ns_per_call,31.680
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[8].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[8].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[8].round,4
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[8].elapsed_ns,3838380
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[8].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[8].ns_per_call,38.384
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[9].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[9].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[9].round,4
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[9].elapsed_ns,3107550
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[9].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[9].ns_per_call,31.076
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[10].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[10].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[10].round,5
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[10].elapsed_ns,3074820
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[10].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[10].ns_per_call,30.748
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[11].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[11].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[11].round,5
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[11].elapsed_ns,3205290
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[11].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[11].ns_per_call,32.053
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[12].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[12].variant,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[12].round,6
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[12].elapsed_ns,3161850
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[12].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[12].ns_per_call,31.619
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[13].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[13].variant,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[13].round,6
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[13].elapsed_ns,3129220
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[13].errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].samples[13].ns_per_call,31.292
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested.length,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[0].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[0].variant,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[0].cpu,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[0].task_calls,100000
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[0].task_errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[0].timer_calls,2083
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[0].timer_errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[0].not_hard,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[0].irq_enabled,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[0].changed_state,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[0].missing_regs,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[0].text_hits,2076
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[0].text_bytes,65
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[1].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[1].variant,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[1].cpu,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[1].task_calls,100000
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[1].task_errors,2104
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[1].timer_calls,2125
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[1].timer_errors,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[1].not_hard,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[1].irq_enabled,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[1].changed_state,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[1].missing_regs,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[1].text_hits,2106
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].nested[1].text_bytes,78
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets.length,10
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[0].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[0].variant,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[0].offset,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[0].hits,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[1].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[1].variant,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[1].offset,46
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[1].hits,2066
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[2].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[2].variant,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[2].offset,49
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[2].hits,8
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[3].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[3].variant,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[3].offset,59
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[3].hits,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[4].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[4].variant,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[4].offset,0
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[4].hits,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[5].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[5].variant,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[5].offset,13
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[5].hits,1
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[6].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[6].variant,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[6].offset,37
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[6].hits,2
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[7].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[7].variant,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[7].offset,49
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[7].hits,2094
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[8].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[8].variant,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[8].offset,52
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[8].hits,6
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[9].mode,bpf
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[9].variant,3
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[9].offset,68
+px3-stack-barrier-20261010-05/summary.json,0,json,runs[1].interrupted_offsets[9].hits,1
+px3-stack-barrier-20261010-05/summary.json,0,json,scope,x86 stack barrier code and real hard-timer nesting; no memory-model proof
+px3-stack-barrier-20261010-05/bpf/jit3-disassembly.log.gz,6,observation,text,0000000000000000 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start>:
+px3-stack-barrier-20261010-05/bpf/jit3-disassembly.log.gz,22,observation,text,36: 74 02                        	je	0x3a <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x3a>
+px3-stack-barrier-20261010-05/bpf/jit3-disassembly.log.gz,23,observation,text,38: eb f0                        	jmp	0x2a <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x2a>
+px3-stack-barrier-20261010-05/bpf/jit3-disassembly.log.gz,27,observation,text,49: e9 0a 36 05 fa               	jmp	0xfffffffffa053658 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xfffffffffa05360a>
+px3-stack-barrier-20261010-05/bpf/jit0-disassembly.log.gz,6,observation,text,0000000000000000 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start>:
+px3-stack-barrier-20261010-05/bpf/jit0-disassembly.log.gz,21,observation,text,2e: e9 ed 34 05 fa               	jmp	0xfffffffffa053520 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xfffffffffa0534ed>
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,31,observation,text,PX3_STACK_LOAD variant=0 result=0
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,31,field,variant,0
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,31,field,result,0
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,33,observation,text,PX3_STACK_LOAD variant=1 result=0
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,33,field,variant,1
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,33,field,result,0
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,35,observation,text,PX3_STACK_LOAD variant=2 result=0
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,35,field,variant,2
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,35,field,result,0
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,37,observation,text,PX3_STACK_LOAD variant=3 result=0
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,37,field,variant,3
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,37,field,result,0
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,39,observation,text,PX3_STACK_RANGE atomic=0 result=0
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,39,field,atomic,0
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,39,field,result,0
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,40,observation,text,libbpf: prog 'range_control': BPF program load failed: -EINVAL
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,41,observation,text,libbpf: prog 'range_control': failed to load: -EINVAL
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,42,observation,text,libbpf: failed to load object '/range1.o'
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,43,observation,text,PX3_STACK_RANGE atomic=1 result=-22
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,43,field,atomic,1
+px3-stack-barrier-20261010-05/bpf/linux-console.log.gz,43,field,result,-22
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,1,observation,text,PX3_STACK_LOAD variant=0 result=0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,1,field,variant,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,1,field,result,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,2,observation,text,PX3_STACK_PROGRAM variant=0 insns=6 jit_bytes=51
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,2,field,variant,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,2,field,insns,6
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,2,field,jit_bytes,51
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,3,observation,text,PX3_STACK_LOAD variant=1 result=0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,3,field,variant,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,3,field,result,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,4,observation,text,PX3_STACK_PROGRAM variant=1 insns=6 jit_bytes=51
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,4,field,variant,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,4,field,insns,6
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,4,field,jit_bytes,51
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,5,observation,text,PX3_STACK_LOAD variant=2 result=0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,5,field,variant,2
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,5,field,result,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,6,observation,text,PX3_STACK_PROGRAM variant=2 insns=10 jit_bytes=65
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,6,field,variant,2
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,6,field,insns,10
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,6,field,jit_bytes,65
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,7,observation,text,PX3_STACK_LOAD variant=3 result=0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,7,field,variant,3
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,7,field,result,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,8,observation,text,PX3_STACK_PROGRAM variant=3 insns=14 jit_bytes=78
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,8,field,variant,3
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,8,field,insns,14
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,8,field,jit_bytes,78
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,9,observation,text,PX3_STACK_RANGE atomic=0 result=0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,9,field,atomic,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,9,field,result,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,10,observation,text,PX3_STACK_RANGE atomic=1 result=-22
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,10,field,atomic,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,10,field,result,-22
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,11,observation,text,PX3_STACK_SAMPLE mode=bpf variant=0 round=0 elapsed_ns=3398940 errors=0 ns_per_call=33.989
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,11,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,11,field,variant,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,11,field,round,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,11,field,elapsed_ns,3398940
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,11,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,11,field,ns_per_call,33.989
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,12,observation,text,PX3_STACK_SAMPLE mode=bpf variant=1 round=0 elapsed_ns=3141290 errors=0 ns_per_call=31.413
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,12,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,12,field,variant,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,12,field,round,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,12,field,elapsed_ns,3141290
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,12,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,12,field,ns_per_call,31.413
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,13,observation,text,PX3_STACK_SAMPLE mode=bpf variant=1 round=1 elapsed_ns=3093440 errors=0 ns_per_call=30.934
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,13,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,13,field,variant,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,13,field,round,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,13,field,elapsed_ns,3093440
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,13,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,13,field,ns_per_call,30.934
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,14,observation,text,PX3_STACK_SAMPLE mode=bpf variant=0 round=1 elapsed_ns=3236650 errors=0 ns_per_call=32.367
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,14,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,14,field,variant,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,14,field,round,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,14,field,elapsed_ns,3236650
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,14,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,14,field,ns_per_call,32.367
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,15,observation,text,PX3_STACK_SAMPLE mode=bpf variant=0 round=2 elapsed_ns=3237730 errors=0 ns_per_call=32.377
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,15,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,15,field,variant,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,15,field,round,2
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,15,field,elapsed_ns,3237730
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,15,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,15,field,ns_per_call,32.377
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,16,observation,text,PX3_STACK_SAMPLE mode=bpf variant=1 round=2 elapsed_ns=3151540 errors=0 ns_per_call=31.515
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,16,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,16,field,variant,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,16,field,round,2
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,16,field,elapsed_ns,3151540
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,16,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,16,field,ns_per_call,31.515
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,17,observation,text,PX3_STACK_SAMPLE mode=bpf variant=1 round=3 elapsed_ns=3159550 errors=0 ns_per_call=31.596
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,17,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,17,field,variant,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,17,field,round,3
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,17,field,elapsed_ns,3159550
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,17,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,17,field,ns_per_call,31.596
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,18,observation,text,PX3_STACK_SAMPLE mode=bpf variant=0 round=3 elapsed_ns=3167950 errors=0 ns_per_call=31.680
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,18,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,18,field,variant,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,18,field,round,3
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,18,field,elapsed_ns,3167950
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,18,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,18,field,ns_per_call,31.680
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,19,observation,text,PX3_STACK_SAMPLE mode=bpf variant=0 round=4 elapsed_ns=3838380 errors=0 ns_per_call=38.384
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,19,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,19,field,variant,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,19,field,round,4
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,19,field,elapsed_ns,3838380
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,19,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,19,field,ns_per_call,38.384
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,20,observation,text,PX3_STACK_SAMPLE mode=bpf variant=1 round=4 elapsed_ns=3107550 errors=0 ns_per_call=31.076
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,20,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,20,field,variant,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,20,field,round,4
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,20,field,elapsed_ns,3107550
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,20,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,20,field,ns_per_call,31.076
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,21,observation,text,PX3_STACK_SAMPLE mode=bpf variant=1 round=5 elapsed_ns=3074820 errors=0 ns_per_call=30.748
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,21,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,21,field,variant,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,21,field,round,5
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,21,field,elapsed_ns,3074820
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,21,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,21,field,ns_per_call,30.748
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,22,observation,text,PX3_STACK_SAMPLE mode=bpf variant=0 round=5 elapsed_ns=3205290 errors=0 ns_per_call=32.053
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,22,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,22,field,variant,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,22,field,round,5
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,22,field,elapsed_ns,3205290
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,22,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,22,field,ns_per_call,32.053
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,23,observation,text,PX3_STACK_SAMPLE mode=bpf variant=0 round=6 elapsed_ns=3161850 errors=0 ns_per_call=31.619
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,23,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,23,field,variant,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,23,field,round,6
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,23,field,elapsed_ns,3161850
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,23,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,23,field,ns_per_call,31.619
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,24,observation,text,PX3_STACK_SAMPLE mode=bpf variant=1 round=6 elapsed_ns=3129220 errors=0 ns_per_call=31.292
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,24,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,24,field,variant,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,24,field,round,6
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,24,field,elapsed_ns,3129220
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,24,field,errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,24,field,ns_per_call,31.292
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,observation,text,PX3_STACK_NESTED mode=bpf variant=2 cpu=0 task_calls=100000 task_errors=0 timer_calls=2083 timer_errors=0 not_hard=0 irq_enabled=0 changed_state=0 missing_regs=0 text_hits=2076 text_bytes=65
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,field,variant,2
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,field,cpu,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,field,task_calls,100000
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,field,task_errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,field,timer_calls,2083
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,field,timer_errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,field,not_hard,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,field,irq_enabled,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,field,changed_state,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,field,missing_regs,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,field,text_hits,2076
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,25,field,text_bytes,65
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,26,observation,text,PX3_STACK_IP mode=bpf variant=2 offset=0 hits=1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,26,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,26,field,variant,2
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,26,field,offset,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,26,field,hits,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,27,observation,text,PX3_STACK_IP mode=bpf variant=2 offset=46 hits=2066
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,27,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,27,field,variant,2
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,27,field,offset,46
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,27,field,hits,2066
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,28,observation,text,PX3_STACK_IP mode=bpf variant=2 offset=49 hits=8
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,28,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,28,field,variant,2
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,28,field,offset,49
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,28,field,hits,8
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,29,observation,text,PX3_STACK_IP mode=bpf variant=2 offset=59 hits=1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,29,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,29,field,variant,2
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,29,field,offset,59
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,29,field,hits,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,observation,text,PX3_STACK_NESTED mode=bpf variant=3 cpu=0 task_calls=100000 task_errors=2104 timer_calls=2125 timer_errors=0 not_hard=0 irq_enabled=0 changed_state=0 missing_regs=0 text_hits=2106 text_bytes=78
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,field,variant,3
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,field,cpu,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,field,task_calls,100000
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,field,task_errors,2104
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,field,timer_calls,2125
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,field,timer_errors,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,field,not_hard,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,field,irq_enabled,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,field,changed_state,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,field,missing_regs,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,field,text_hits,2106
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,30,field,text_bytes,78
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,31,observation,text,PX3_STACK_IP mode=bpf variant=3 offset=0 hits=2
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,31,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,31,field,variant,3
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,31,field,offset,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,31,field,hits,2
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,32,observation,text,PX3_STACK_IP mode=bpf variant=3 offset=13 hits=1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,32,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,32,field,variant,3
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,32,field,offset,13
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,32,field,hits,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,33,observation,text,PX3_STACK_IP mode=bpf variant=3 offset=37 hits=2
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,33,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,33,field,variant,3
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,33,field,offset,37
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,33,field,hits,2
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,34,observation,text,PX3_STACK_IP mode=bpf variant=3 offset=49 hits=2094
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,34,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,34,field,variant,3
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,34,field,offset,49
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,34,field,hits,2094
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,35,observation,text,PX3_STACK_IP mode=bpf variant=3 offset=52 hits=6
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,35,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,35,field,variant,3
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,35,field,offset,52
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,35,field,hits,6
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,36,observation,text,PX3_STACK_IP mode=bpf variant=3 offset=68 hits=1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,36,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,36,field,variant,3
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,36,field,offset,68
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,36,field,hits,1
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,37,observation,text,PX3_STACK_DONE mode=bpf failures=0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,37,field,mode,bpf
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,37,field,failures,0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,38,observation,text,PX3_EXIT=0
+px3-stack-barrier-20261010-05/bpf/linux-summary.txt.gz,38,field,PX3_EXIT,0
+px3-stack-barrier-20261010-05/bpf/jit1-disassembly.log.gz,6,observation,text,0000000000000000 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start>:
+px3-stack-barrier-20261010-05/bpf/jit1-disassembly.log.gz,21,observation,text,2e: e9 45 34 05 fa               	jmp	0xfffffffffa053478 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xfffffffffa053445>
+px3-stack-barrier-20261010-05/bpf/range-negative.log.gz,51,observation,text,math between map_value pointer and register with unbounded min value is not allowed
+px3-stack-barrier-20261010-05/bpf/range-negative.log.gz,52,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,.length,16
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[1],-enable-kvm
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[2],-cpu
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[3],host
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[4],-smp
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[5],4
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[6],-m
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[7],512
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[8],-kernel
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[10],-initrd
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[11],/workspaces/repository/results/px3-stack-barrier-20261010-05/bpf/px3-gced5x8n/initrd.gz
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[12],-append
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[14],-nographic
+px3-stack-barrier-20261010-05/bpf/linux-command.json,0,json,[15],-no-reboot
+px3-stack-barrier-20261010-05/bpf/jit2-disassembly.log.gz,6,observation,text,0000000000000000 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start>:
+px3-stack-barrier-20261010-05/bpf/jit2-disassembly.log.gz,22,observation,text,33: 74 02                        	je	0x37 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x37>
+px3-stack-barrier-20261010-05/bpf/jit2-disassembly.log.gz,23,observation,text,35: eb f0                        	jmp	0x27 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x27>
+px3-stack-barrier-20261010-05/bpf/jit2-disassembly.log.gz,26,observation,text,3c: e9 63 33 05 fa               	jmp	0xfffffffffa0533a4 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xfffffffffa053363>
+px3-stack-barrier-20261010-05/native/jit3-disassembly.log.gz,6,observation,text,0000000000000000 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start>:
+px3-stack-barrier-20261010-05/native/jit3-disassembly.log.gz,22,observation,text,36: 74 02                        	je	0x3a <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x3a>
+px3-stack-barrier-20261010-05/native/jit3-disassembly.log.gz,23,observation,text,38: eb f0                        	jmp	0x2a <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x2a>
+px3-stack-barrier-20261010-05/native/jit3-disassembly.log.gz,27,observation,text,49: e9 1a 56 c9 df               	jmp	0xffffffffdfc95668 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xffffffffdfc9561a>
+px3-stack-barrier-20261010-05/native/jit0-disassembly.log.gz,6,observation,text,0000000000000000 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start>:
+px3-stack-barrier-20261010-05/native/jit0-disassembly.log.gz,21,observation,text,2e: e9 d1 54 c9 df               	jmp	0xffffffffdfc95504 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xffffffffdfc954d1>
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,31,observation,text,PX3_STACK_LOAD variant=0 result=0
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,31,field,variant,0
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,31,field,result,0
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,33,observation,text,PX3_STACK_LOAD variant=1 result=0
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,33,field,variant,1
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,33,field,result,0
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,35,observation,text,PX3_STACK_LOAD variant=2 result=0
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,35,field,variant,2
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,35,field,result,0
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,37,observation,text,PX3_STACK_LOAD variant=3 result=0
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,37,field,variant,3
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,37,field,result,0
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,39,observation,text,PX3_STACK_RANGE atomic=0 result=0
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,39,field,atomic,0
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,39,field,result,0
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,40,observation,text,libbpf: prog 'range_control': BPF program load failed: -EINVAL
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,41,observation,text,libbpf: prog 'range_control': failed to load: -EINVAL
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,42,observation,text,libbpf: failed to load object '/range1.o'
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,43,observation,text,PX3_STACK_RANGE atomic=1 result=-22
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,43,field,atomic,1
+px3-stack-barrier-20261010-05/native/linux-console.log.gz,43,field,result,-22
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,1,observation,text,PX3_STACK_LOAD variant=0 result=0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,1,field,variant,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,1,field,result,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,2,observation,text,PX3_STACK_PROGRAM variant=0 insns=6 jit_bytes=51
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,2,field,variant,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,2,field,insns,6
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,2,field,jit_bytes,51
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,3,observation,text,PX3_STACK_LOAD variant=1 result=0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,3,field,variant,1
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,3,field,result,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,4,observation,text,PX3_STACK_PROGRAM variant=1 insns=6 jit_bytes=51
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,4,field,variant,1
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,4,field,insns,6
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,4,field,jit_bytes,51
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,5,observation,text,PX3_STACK_LOAD variant=2 result=0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,5,field,variant,2
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,5,field,result,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,6,observation,text,PX3_STACK_PROGRAM variant=2 insns=10 jit_bytes=65
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,6,field,variant,2
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,6,field,insns,10
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,6,field,jit_bytes,65
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,7,observation,text,PX3_STACK_LOAD variant=3 result=0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,7,field,variant,3
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,7,field,result,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,8,observation,text,PX3_STACK_PROGRAM variant=3 insns=14 jit_bytes=78
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,8,field,variant,3
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,8,field,insns,14
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,8,field,jit_bytes,78
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,9,observation,text,PX3_STACK_RANGE atomic=0 result=0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,9,field,atomic,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,9,field,result,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,10,observation,text,PX3_STACK_RANGE atomic=1 result=-22
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,10,field,atomic,1
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,10,field,result,-22
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,11,observation,text,PX3_STACK_SAMPLE mode=native variant=0 round=0 elapsed_ns=2085280 errors=0 ns_per_call=20.853
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,11,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,11,field,variant,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,11,field,round,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,11,field,elapsed_ns,2085280
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,11,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,11,field,ns_per_call,20.853
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,12,observation,text,PX3_STACK_SAMPLE mode=native variant=1 round=0 elapsed_ns=2027930 errors=0 ns_per_call=20.279
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,12,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,12,field,variant,1
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,12,field,round,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,12,field,elapsed_ns,2027930
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,12,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,12,field,ns_per_call,20.279
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,13,observation,text,PX3_STACK_SAMPLE mode=native variant=1 round=1 elapsed_ns=2011050 errors=0 ns_per_call=20.110
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,13,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,13,field,variant,1
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,13,field,round,1
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,13,field,elapsed_ns,2011050
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,13,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,13,field,ns_per_call,20.110
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,14,observation,text,PX3_STACK_SAMPLE mode=native variant=0 round=1 elapsed_ns=2126140 errors=0 ns_per_call=21.261
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,14,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,14,field,variant,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,14,field,round,1
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,14,field,elapsed_ns,2126140
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,14,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,14,field,ns_per_call,21.261
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,15,observation,text,PX3_STACK_SAMPLE mode=native variant=0 round=2 elapsed_ns=2052890 errors=0 ns_per_call=20.529
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,15,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,15,field,variant,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,15,field,round,2
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,15,field,elapsed_ns,2052890
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,15,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,15,field,ns_per_call,20.529
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,16,observation,text,PX3_STACK_SAMPLE mode=native variant=1 round=2 elapsed_ns=2097250 errors=0 ns_per_call=20.973
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,16,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,16,field,variant,1
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,16,field,round,2
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,16,field,elapsed_ns,2097250
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,16,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,16,field,ns_per_call,20.973
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,17,observation,text,PX3_STACK_SAMPLE mode=native variant=1 round=3 elapsed_ns=2008850 errors=0 ns_per_call=20.088
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,17,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,17,field,variant,1
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,17,field,round,3
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,17,field,elapsed_ns,2008850
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,17,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,17,field,ns_per_call,20.088
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,18,observation,text,PX3_STACK_SAMPLE mode=native variant=0 round=3 elapsed_ns=2107110 errors=0 ns_per_call=21.071
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,18,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,18,field,variant,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,18,field,round,3
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,18,field,elapsed_ns,2107110
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,18,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,18,field,ns_per_call,21.071
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,19,observation,text,PX3_STACK_SAMPLE mode=native variant=0 round=4 elapsed_ns=3036330 errors=0 ns_per_call=30.363
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,19,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,19,field,variant,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,19,field,round,4
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,19,field,elapsed_ns,3036330
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,19,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,19,field,ns_per_call,30.363
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,20,observation,text,PX3_STACK_SAMPLE mode=native variant=1 round=4 elapsed_ns=2002800 errors=0 ns_per_call=20.028
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,20,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,20,field,variant,1
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,20,field,round,4
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,20,field,elapsed_ns,2002800
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,20,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,20,field,ns_per_call,20.028
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,21,observation,text,PX3_STACK_SAMPLE mode=native variant=1 round=5 elapsed_ns=2039360 errors=0 ns_per_call=20.394
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,21,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,21,field,variant,1
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,21,field,round,5
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,21,field,elapsed_ns,2039360
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,21,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,21,field,ns_per_call,20.394
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,22,observation,text,PX3_STACK_SAMPLE mode=native variant=0 round=5 elapsed_ns=2067940 errors=0 ns_per_call=20.679
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,22,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,22,field,variant,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,22,field,round,5
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,22,field,elapsed_ns,2067940
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,22,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,22,field,ns_per_call,20.679
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,23,observation,text,PX3_STACK_SAMPLE mode=native variant=0 round=6 elapsed_ns=2045820 errors=0 ns_per_call=20.458
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,23,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,23,field,variant,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,23,field,round,6
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,23,field,elapsed_ns,2045820
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,23,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,23,field,ns_per_call,20.458
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,24,observation,text,PX3_STACK_SAMPLE mode=native variant=1 round=6 elapsed_ns=2008040 errors=0 ns_per_call=20.080
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,24,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,24,field,variant,1
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,24,field,round,6
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,24,field,elapsed_ns,2008040
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,24,field,errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,24,field,ns_per_call,20.080
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,observation,text,PX3_STACK_NESTED mode=native variant=2 cpu=0 task_calls=100000 task_errors=0 timer_calls=2217 timer_errors=0 not_hard=0 irq_enabled=0 changed_state=0 missing_regs=0 text_hits=2209 text_bytes=20
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,field,variant,2
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,field,cpu,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,field,task_calls,100000
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,field,task_errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,field,timer_calls,2217
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,field,timer_errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,field,not_hard,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,field,irq_enabled,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,field,changed_state,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,field,missing_regs,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,field,text_hits,2209
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,25,field,text_bytes,20
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,26,observation,text,PX3_STACK_IP mode=native variant=2 offset=10 hits=1133
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,26,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,26,field,variant,2
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,26,field,offset,10
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,26,field,hits,1133
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,27,observation,text,PX3_STACK_IP mode=native variant=2 offset=15 hits=1074
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,27,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,27,field,variant,2
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,27,field,offset,15
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,27,field,hits,1074
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,28,observation,text,PX3_STACK_IP mode=native variant=2 offset=18 hits=2
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,28,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,28,field,variant,2
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,28,field,offset,18
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,28,field,hits,2
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,observation,text,PX3_STACK_NESTED mode=native variant=3 cpu=0 task_calls=100000 task_errors=2169 timer_calls=2181 timer_errors=0 not_hard=0 irq_enabled=0 changed_state=0 missing_regs=0 text_hits=2171 text_bytes=20
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,field,variant,3
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,field,cpu,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,field,task_calls,100000
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,field,task_errors,2169
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,field,timer_calls,2181
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,field,timer_errors,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,field,not_hard,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,field,irq_enabled,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,field,changed_state,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,field,missing_regs,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,field,text_hits,2171
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,29,field,text_bytes,20
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,30,observation,text,PX3_STACK_IP mode=native variant=3 offset=10 hits=1063
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,30,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,30,field,variant,3
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,30,field,offset,10
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,30,field,hits,1063
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,31,observation,text,PX3_STACK_IP mode=native variant=3 offset=15 hits=1108
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,31,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,31,field,variant,3
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,31,field,offset,15
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,31,field,hits,1108
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,32,observation,text,PX3_STACK_DONE mode=native failures=0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,32,field,mode,native
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,32,field,failures,0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,33,observation,text,PX3_EXIT=0
+px3-stack-barrier-20261010-05/native/linux-summary.txt.gz,33,field,PX3_EXIT,0
+px3-stack-barrier-20261010-05/native/jit1-disassembly.log.gz,6,observation,text,0000000000000000 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start>:
+px3-stack-barrier-20261010-05/native/jit1-disassembly.log.gz,21,observation,text,2e: e9 15 54 c9 df               	jmp	0xffffffffdfc95448 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xffffffffdfc95415>
+px3-stack-barrier-20261010-05/native/range-negative.log.gz,51,observation,text,math between map_value pointer and register with unbounded min value is not allowed
+px3-stack-barrier-20261010-05/native/range-negative.log.gz,52,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,.length,16
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[1],-enable-kvm
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[2],-cpu
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[3],host
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[4],-smp
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[5],4
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[6],-m
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[7],512
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[8],-kernel
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[10],-initrd
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[11],/workspaces/repository/results/px3-stack-barrier-20261010-05/native/px3-abtxs8gn/initrd.gz
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[12],-append
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[14],-nographic
+px3-stack-barrier-20261010-05/native/linux-command.json,0,json,[15],-no-reboot
+px3-stack-barrier-20261010-05/native/jit2-disassembly.log.gz,6,observation,text,0000000000000000 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start>:
+px3-stack-barrier-20261010-05/native/jit2-disassembly.log.gz,22,observation,text,33: 74 02                        	je	0x37 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x37>
+px3-stack-barrier-20261010-05/native/jit2-disassembly.log.gz,23,observation,text,35: eb f0                        	jmp	0x27 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x27>
+px3-stack-barrier-20261010-05/native/jit2-disassembly.log.gz,26,observation,text,3c: e9 67 53 c9 df               	jmp	0xffffffffdfc953a8 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xffffffffdfc95367>

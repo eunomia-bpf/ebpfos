@@ -1,0 +1,245 @@
+member,line_in_preview,record,key,value
+px3-syscall-20261010-05/commands.json,0,json,.length,3
+px3-syscall-20261010-05/commands.json,0,json,[0].length,8
+px3-syscall-20261010-05/commands.json,0,json,[0][0],make
+px3-syscall-20261010-05/commands.json,0,json,[0][1],-s
+px3-syscall-20261010-05/commands.json,0,json,[0][2],-C
+px3-syscall-20261010-05/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px3-syscall-20261010-05/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px3-syscall-20261010-05/commands.json,0,json,[0][5],M=/workspaces/repository/results/px3-syscall-20261010-05/build-uos3e0xq/module
+px3-syscall-20261010-05/commands.json,0,json,[0][6],-j2
+px3-syscall-20261010-05/commands.json,0,json,[0][7],modules
+px3-syscall-20261010-05/commands.json,0,json,[1].length,11
+px3-syscall-20261010-05/commands.json,0,json,[1][0],clang-18
+px3-syscall-20261010-05/commands.json,0,json,[1][1],-O2
+px3-syscall-20261010-05/commands.json,0,json,[1][2],-g
+px3-syscall-20261010-05/commands.json,0,json,[1][3],-target
+px3-syscall-20261010-05/commands.json,0,json,[1][4],bpf
+px3-syscall-20261010-05/commands.json,0,json,[1][5],-mcpu=v3
+px3-syscall-20261010-05/commands.json,0,json,[1][6],-I/usr/include/x86_64-linux-gnu
+px3-syscall-20261010-05/commands.json,0,json,[1][7],-c
+px3-syscall-20261010-05/commands.json,0,json,[1][8],/workspaces/repository/experiments/proto/syscall-component/component.c
+px3-syscall-20261010-05/commands.json,0,json,[1][9],-o
+px3-syscall-20261010-05/commands.json,0,json,[1][10],/workspaces/repository/results/px3-syscall-20261010-05/build-uos3e0xq/component.o
+px3-syscall-20261010-05/commands.json,0,json,[2].length,12
+px3-syscall-20261010-05/commands.json,0,json,[2][0],clang++-18
+px3-syscall-20261010-05/commands.json,0,json,[2][1],-O2
+px3-syscall-20261010-05/commands.json,0,json,[2][2],-static
+px3-syscall-20261010-05/commands.json,0,json,[2][3],-I/workspaces/repository/kernel/tools/lib
+px3-syscall-20261010-05/commands.json,0,json,[2][4],-I/workspaces/repository/kernel/tools/include
+px3-syscall-20261010-05/commands.json,0,json,[2][5],/workspaces/repository/experiments/proto/syscall-component/control.cpp
+px3-syscall-20261010-05/commands.json,0,json,[2][6],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+px3-syscall-20261010-05/commands.json,0,json,[2][7],-lelf
+px3-syscall-20261010-05/commands.json,0,json,[2][8],-lz
+px3-syscall-20261010-05/commands.json,0,json,[2][9],-lzstd
+px3-syscall-20261010-05/commands.json,0,json,[2][10],-o
+px3-syscall-20261010-05/commands.json,0,json,[2][11],/workspaces/repository/results/px3-syscall-20261010-05/build-uos3e0xq/control
+px3-syscall-20261010-05/linux-console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px3-syscall-20261010-05/linux-console.log.gz,34,observation,text,PX3_CONTEXT case=ctx_outside admitted=0 errno=13
+px3-syscall-20261010-05/linux-console.log.gz,34,field,case,ctx_outside
+px3-syscall-20261010-05/linux-console.log.gz,34,field,admitted,0
+px3-syscall-20261010-05/linux-console.log.gz,34,field,errno,13
+px3-syscall-20261010-05/linux-console.log.gz,35,observation,text,PX3_CONTEXT case=scalar_ptr admitted=0 errno=13
+px3-syscall-20261010-05/linux-console.log.gz,35,field,case,scalar_ptr
+px3-syscall-20261010-05/linux-console.log.gz,35,field,admitted,0
+px3-syscall-20261010-05/linux-console.log.gz,35,field,errno,13
+px3-syscall-20261010-05/linux-summary.txt,1,observation,text,PX3_COMPONENT insns=5 jit_bytes=40 prog_type=1
+px3-syscall-20261010-05/linux-summary.txt,1,field,insns,5
+px3-syscall-20261010-05/linux-summary.txt,1,field,jit_bytes,40
+px3-syscall-20261010-05/linux-summary.txt,1,field,prog_type,1
+px3-syscall-20261010-05/linux-summary.txt,2,observation,text,PX3_BOUND fd=5 cpus=4
+px3-syscall-20261010-05/linux-summary.txt,2,field,fd,5
+px3-syscall-20261010-05/linux-summary.txt,2,field,cpus,4
+px3-syscall-20261010-05/linux-summary.txt,3,observation,text,PX3_CONTEXT case=ctx_outside admitted=0 errno=13
+px3-syscall-20261010-05/linux-summary.txt,3,field,case,ctx_outside
+px3-syscall-20261010-05/linux-summary.txt,3,field,admitted,0
+px3-syscall-20261010-05/linux-summary.txt,3,field,errno,13
+px3-syscall-20261010-05/linux-summary.txt,4,observation,text,PX3_CONTEXT case=scalar_ptr admitted=0 errno=13
+px3-syscall-20261010-05/linux-summary.txt,4,field,case,scalar_ptr
+px3-syscall-20261010-05/linux-summary.txt,4,field,admitted,0
+px3-syscall-20261010-05/linux-summary.txt,4,field,errno,13
+px3-syscall-20261010-05/linux-summary.txt,5,observation,text,PX3_ENTRY round=0 mode=0 calls=20000 ns=15804990 tsc_ticks=34764708 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,5,field,round,0
+px3-syscall-20261010-05/linux-summary.txt,5,field,mode,0
+px3-syscall-20261010-05/linux-summary.txt,5,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,5,field,ns,15804990
+px3-syscall-20261010-05/linux-summary.txt,5,field,tsc_ticks,34764708
+px3-syscall-20261010-05/linux-summary.txt,5,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,6,observation,text,PX3_ENTRY round=0 mode=1 calls=20000 ns=27905560 tsc_ticks=61385016 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,6,field,round,0
+px3-syscall-20261010-05/linux-summary.txt,6,field,mode,1
+px3-syscall-20261010-05/linux-summary.txt,6,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,6,field,ns,27905560
+px3-syscall-20261010-05/linux-summary.txt,6,field,tsc_ticks,61385016
+px3-syscall-20261010-05/linux-summary.txt,6,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,7,observation,text,PX3_ENTRY round=1 mode=0 calls=20000 ns=16503210 tsc_ticks=36301056 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,7,field,round,1
+px3-syscall-20261010-05/linux-summary.txt,7,field,mode,0
+px3-syscall-20261010-05/linux-summary.txt,7,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,7,field,ns,16503210
+px3-syscall-20261010-05/linux-summary.txt,7,field,tsc_ticks,36301056
+px3-syscall-20261010-05/linux-summary.txt,7,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,8,observation,text,PX3_ENTRY round=1 mode=1 calls=20000 ns=18893990 tsc_ticks=41563192 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,8,field,round,1
+px3-syscall-20261010-05/linux-summary.txt,8,field,mode,1
+px3-syscall-20261010-05/linux-summary.txt,8,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,8,field,ns,18893990
+px3-syscall-20261010-05/linux-summary.txt,8,field,tsc_ticks,41563192
+px3-syscall-20261010-05/linux-summary.txt,8,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,9,observation,text,PX3_ENTRY round=2 mode=0 calls=20000 ns=12616740 tsc_ticks=27753748 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,9,field,round,2
+px3-syscall-20261010-05/linux-summary.txt,9,field,mode,0
+px3-syscall-20261010-05/linux-summary.txt,9,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,9,field,ns,12616740
+px3-syscall-20261010-05/linux-summary.txt,9,field,tsc_ticks,27753748
+px3-syscall-20261010-05/linux-summary.txt,9,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,10,observation,text,PX3_ENTRY round=2 mode=1 calls=20000 ns=10371700 tsc_ticks=22815166 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,10,field,round,2
+px3-syscall-20261010-05/linux-summary.txt,10,field,mode,1
+px3-syscall-20261010-05/linux-summary.txt,10,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,10,field,ns,10371700
+px3-syscall-20261010-05/linux-summary.txt,10,field,tsc_ticks,22815166
+px3-syscall-20261010-05/linux-summary.txt,10,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,11,observation,text,PX3_ENTRY round=3 mode=0 calls=20000 ns=12647770 tsc_ticks=27822366 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,11,field,round,3
+px3-syscall-20261010-05/linux-summary.txt,11,field,mode,0
+px3-syscall-20261010-05/linux-summary.txt,11,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,11,field,ns,12647770
+px3-syscall-20261010-05/linux-summary.txt,11,field,tsc_ticks,27822366
+px3-syscall-20261010-05/linux-summary.txt,11,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,12,observation,text,PX3_ENTRY round=3 mode=1 calls=20000 ns=6517340 tsc_ticks=14333726 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,12,field,round,3
+px3-syscall-20261010-05/linux-summary.txt,12,field,mode,1
+px3-syscall-20261010-05/linux-summary.txt,12,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,12,field,ns,6517340
+px3-syscall-20261010-05/linux-summary.txt,12,field,tsc_ticks,14333726
+px3-syscall-20261010-05/linux-summary.txt,12,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,13,observation,text,PX3_ENTRY round=4 mode=0 calls=20000 ns=12417870 tsc_ticks=27315662 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,13,field,round,4
+px3-syscall-20261010-05/linux-summary.txt,13,field,mode,0
+px3-syscall-20261010-05/linux-summary.txt,13,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,13,field,ns,12417870
+px3-syscall-20261010-05/linux-summary.txt,13,field,tsc_ticks,27315662
+px3-syscall-20261010-05/linux-summary.txt,13,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,14,observation,text,PX3_ENTRY round=4 mode=1 calls=20000 ns=11196390 tsc_ticks=24629902 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,14,field,round,4
+px3-syscall-20261010-05/linux-summary.txt,14,field,mode,1
+px3-syscall-20261010-05/linux-summary.txt,14,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,14,field,ns,11196390
+px3-syscall-20261010-05/linux-summary.txt,14,field,tsc_ticks,24629902
+px3-syscall-20261010-05/linux-summary.txt,14,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,15,observation,text,PX3_ENTRY round=5 mode=0 calls=20000 ns=11456100 tsc_ticks=25200340 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,15,field,round,5
+px3-syscall-20261010-05/linux-summary.txt,15,field,mode,0
+px3-syscall-20261010-05/linux-summary.txt,15,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,15,field,ns,11456100
+px3-syscall-20261010-05/linux-summary.txt,15,field,tsc_ticks,25200340
+px3-syscall-20261010-05/linux-summary.txt,15,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,16,observation,text,PX3_ENTRY round=5 mode=1 calls=20000 ns=9802290 tsc_ticks=21479920 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,16,field,round,5
+px3-syscall-20261010-05/linux-summary.txt,16,field,mode,1
+px3-syscall-20261010-05/linux-summary.txt,16,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,16,field,ns,9802290
+px3-syscall-20261010-05/linux-summary.txt,16,field,tsc_ticks,21479920
+px3-syscall-20261010-05/linux-summary.txt,16,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,17,observation,text,PX3_ENTRY round=6 mode=0 calls=20000 ns=9513820 tsc_ticks=20927698 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,17,field,round,6
+px3-syscall-20261010-05/linux-summary.txt,17,field,mode,0
+px3-syscall-20261010-05/linux-summary.txt,17,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,17,field,ns,9513820
+px3-syscall-20261010-05/linux-summary.txt,17,field,tsc_ticks,20927698
+px3-syscall-20261010-05/linux-summary.txt,17,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,18,observation,text,PX3_ENTRY round=6 mode=1 calls=20000 ns=4855110 tsc_ticks=10678668 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,18,field,round,6
+px3-syscall-20261010-05/linux-summary.txt,18,field,mode,1
+px3-syscall-20261010-05/linux-summary.txt,18,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,18,field,ns,4855110
+px3-syscall-20261010-05/linux-summary.txt,18,field,tsc_ticks,10678668
+px3-syscall-20261010-05/linux-summary.txt,18,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,19,observation,text,PX3_ENTRY round=7 mode=0 calls=20000 ns=6127320 tsc_ticks=13477772 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,19,field,round,7
+px3-syscall-20261010-05/linux-summary.txt,19,field,mode,0
+px3-syscall-20261010-05/linux-summary.txt,19,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,19,field,ns,6127320
+px3-syscall-20261010-05/linux-summary.txt,19,field,tsc_ticks,13477772
+px3-syscall-20261010-05/linux-summary.txt,19,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,20,observation,text,PX3_ENTRY round=7 mode=1 calls=20000 ns=9455660 tsc_ticks=20800450 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,20,field,round,7
+px3-syscall-20261010-05/linux-summary.txt,20,field,mode,1
+px3-syscall-20261010-05/linux-summary.txt,20,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,20,field,ns,9455660
+px3-syscall-20261010-05/linux-summary.txt,20,field,tsc_ticks,20800450
+px3-syscall-20261010-05/linux-summary.txt,20,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,21,observation,text,PX3_ENTRY round=8 mode=0 calls=20000 ns=12968750 tsc_ticks=28528808 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,21,field,round,8
+px3-syscall-20261010-05/linux-summary.txt,21,field,mode,0
+px3-syscall-20261010-05/linux-summary.txt,21,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,21,field,ns,12968750
+px3-syscall-20261010-05/linux-summary.txt,21,field,tsc_ticks,28528808
+px3-syscall-20261010-05/linux-summary.txt,21,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,22,observation,text,PX3_ENTRY round=8 mode=1 calls=20000 ns=13788250 tsc_ticks=30332192 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,22,field,round,8
+px3-syscall-20261010-05/linux-summary.txt,22,field,mode,1
+px3-syscall-20261010-05/linux-summary.txt,22,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,22,field,ns,13788250
+px3-syscall-20261010-05/linux-summary.txt,22,field,tsc_ticks,30332192
+px3-syscall-20261010-05/linux-summary.txt,22,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,23,observation,text,PX3_ENTRY round=9 mode=0 calls=20000 ns=9890900 tsc_ticks=21757384 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,23,field,round,9
+px3-syscall-20261010-05/linux-summary.txt,23,field,mode,0
+px3-syscall-20261010-05/linux-summary.txt,23,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,23,field,ns,9890900
+px3-syscall-20261010-05/linux-summary.txt,23,field,tsc_ticks,21757384
+px3-syscall-20261010-05/linux-summary.txt,23,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,24,observation,text,PX3_ENTRY round=9 mode=1 calls=20000 ns=9866660 tsc_ticks=21704650 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,24,field,round,9
+px3-syscall-20261010-05/linux-summary.txt,24,field,mode,1
+px3-syscall-20261010-05/linux-summary.txt,24,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,24,field,ns,9866660
+px3-syscall-20261010-05/linux-summary.txt,24,field,tsc_ticks,21704650
+px3-syscall-20261010-05/linux-summary.txt,24,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,25,observation,text,PX3_ENTRY round=10 mode=0 calls=20000 ns=9758750 tsc_ticks=21466874 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,25,field,round,10
+px3-syscall-20261010-05/linux-summary.txt,25,field,mode,0
+px3-syscall-20261010-05/linux-summary.txt,25,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,25,field,ns,9758750
+px3-syscall-20261010-05/linux-summary.txt,25,field,tsc_ticks,21466874
+px3-syscall-20261010-05/linux-summary.txt,25,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,26,observation,text,PX3_ENTRY round=10 mode=1 calls=20000 ns=14496130 tsc_ticks=31889154 checksum=6599670000
+px3-syscall-20261010-05/linux-summary.txt,26,field,round,10
+px3-syscall-20261010-05/linux-summary.txt,26,field,mode,1
+px3-syscall-20261010-05/linux-summary.txt,26,field,calls,20000
+px3-syscall-20261010-05/linux-summary.txt,26,field,ns,14496130
+px3-syscall-20261010-05/linux-summary.txt,26,field,tsc_ticks,31889154
+px3-syscall-20261010-05/linux-summary.txt,26,field,checksum,6599670000
+px3-syscall-20261010-05/linux-summary.txt,27,observation,text,PX3_SYSCALL_DONE inputs=4096 mismatches=0
+px3-syscall-20261010-05/linux-summary.txt,27,field,inputs,4096
+px3-syscall-20261010-05/linux-summary.txt,27,field,mismatches,0
+px3-syscall-20261010-05/linux-summary.txt,28,observation,text,PX3_EXIT=0
+px3-syscall-20261010-05/linux-summary.txt,28,field,PX3_EXIT,0
+px3-syscall-20261010-05/linux-command.json,0,json,.length,16
+px3-syscall-20261010-05/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-syscall-20261010-05/linux-command.json,0,json,[1],-enable-kvm
+px3-syscall-20261010-05/linux-command.json,0,json,[2],-cpu
+px3-syscall-20261010-05/linux-command.json,0,json,[3],host
+px3-syscall-20261010-05/linux-command.json,0,json,[4],-smp
+px3-syscall-20261010-05/linux-command.json,0,json,[5],4
+px3-syscall-20261010-05/linux-command.json,0,json,[6],-m
+px3-syscall-20261010-05/linux-command.json,0,json,[7],512
+px3-syscall-20261010-05/linux-command.json,0,json,[8],-kernel
+px3-syscall-20261010-05/linux-command.json,0,json,[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px3-syscall-20261010-05/linux-command.json,0,json,[10],-initrd
+px3-syscall-20261010-05/linux-command.json,0,json,[11],/workspaces/repository/results/px3-syscall-20261010-05/px3-5ey2vdla/initrd.gz
+px3-syscall-20261010-05/linux-command.json,0,json,[12],-append
+px3-syscall-20261010-05/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
+px3-syscall-20261010-05/linux-command.json,0,json,[14],-nographic
+px3-syscall-20261010-05/linux-command.json,0,json,[15],-no-reboot
+px3-syscall-20261010-05/summary.json,0,json,0.median_ns,620.8935
+px3-syscall-20261010-05/summary.json,0,json,0.min_ns,306.366
+px3-syscall-20261010-05/summary.json,0,json,0.max_ns,825.1605
+px3-syscall-20261010-05/summary.json,0,json,0.median_tsc_ticks,1365.7831
+px3-syscall-20261010-05/summary.json,0,json,1.median_ns,518.585
+px3-syscall-20261010-05/summary.json,0,json,1.min_ns,242.7555
+px3-syscall-20261010-05/summary.json,0,json,1.max_ns,1395.278
+px3-syscall-20261010-05/summary.json,0,json,1.median_tsc_ticks,1140.7583
+px3-syscall-20261010-05/summary.json,0,json,added_median_ns,-102.30849999999998

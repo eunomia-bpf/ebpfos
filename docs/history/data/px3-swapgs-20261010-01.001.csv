@@ -1,0 +1,91 @@
+member,line_in_preview,record,key,value
+px3-swapgs-20261010-01/commands.json,0,json,.length,5
+px3-swapgs-20261010-01/commands.json,0,json,[0].length,17
+px3-swapgs-20261010-01/commands.json,0,json,[0][0],clang++-18
+px3-swapgs-20261010-01/commands.json,0,json,[0][1],-O2
+px3-swapgs-20261010-01/commands.json,0,json,[0][2],-ffreestanding
+px3-swapgs-20261010-01/commands.json,0,json,[0][3],-fno-exceptions
+px3-swapgs-20261010-01/commands.json,0,json,[0][4],-fno-rtti
+px3-swapgs-20261010-01/commands.json,0,json,[0][5],-fno-stack-protector
+px3-swapgs-20261010-01/commands.json,0,json,[0][6],-fno-pic
+px3-swapgs-20261010-01/commands.json,0,json,[0][7],-no-pie
+px3-swapgs-20261010-01/commands.json,0,json,[0][8],-mno-red-zone
+px3-swapgs-20261010-01/commands.json,0,json,[0][9],-mno-sse
+px3-swapgs-20261010-01/commands.json,0,json,[0][10],-mno-mmx
+px3-swapgs-20261010-01/commands.json,0,json,[0][11],-nostdlib
+px3-swapgs-20261010-01/commands.json,0,json,[0][12],"-Wl,-T,/workspaces/repository/experiments/proto/koperation-instructions/guest.ld"
+px3-swapgs-20261010-01/commands.json,0,json,[0][13],"-Wl,--build-id=none"
+px3-swapgs-20261010-01/commands.json,0,json,[0][14],/workspaces/repository/experiments/proto/swapgs-entry-state/guest.cpp
+px3-swapgs-20261010-01/commands.json,0,json,[0][15],-o
+px3-swapgs-20261010-01/commands.json,0,json,[0][16],/workspaces/repository/results/px3-swapgs-20261010-01/build-1syflbnn/guest.elf
+px3-swapgs-20261010-01/commands.json,0,json,[1].length,5
+px3-swapgs-20261010-01/commands.json,0,json,[1][0],llvm-objcopy-18
+px3-swapgs-20261010-01/commands.json,0,json,[1][1],-O
+px3-swapgs-20261010-01/commands.json,0,json,[1][2],binary
+px3-swapgs-20261010-01/commands.json,0,json,[1][3],/workspaces/repository/results/px3-swapgs-20261010-01/build-1syflbnn/guest.elf
+px3-swapgs-20261010-01/commands.json,0,json,[1][4],/workspaces/repository/results/px3-swapgs-20261010-01/build-1syflbnn/guest.bin
+px3-swapgs-20261010-01/commands.json,0,json,[2].length,8
+px3-swapgs-20261010-01/commands.json,0,json,[2][0],clang++-18
+px3-swapgs-20261010-01/commands.json,0,json,[2][1],-O2
+px3-swapgs-20261010-01/commands.json,0,json,[2][2],-Wall
+px3-swapgs-20261010-01/commands.json,0,json,[2][3],-Wextra
+px3-swapgs-20261010-01/commands.json,0,json,[2][4],-Werror
+px3-swapgs-20261010-01/commands.json,0,json,[2][5],/workspaces/repository/experiments/proto/koperation-instructions/kvm.cpp
+px3-swapgs-20261010-01/commands.json,0,json,[2][6],-o
+px3-swapgs-20261010-01/commands.json,0,json,[2][7],/workspaces/repository/results/px3-swapgs-20261010-01/build-1syflbnn/kvm
+px3-swapgs-20261010-01/commands.json,0,json,[3].length,3
+px3-swapgs-20261010-01/commands.json,0,json,[3][0],llvm-objdump-18
+px3-swapgs-20261010-01/commands.json,0,json,[3][1],-d
+px3-swapgs-20261010-01/commands.json,0,json,[3][2],/workspaces/repository/results/px3-swapgs-20261010-01/build-1syflbnn/guest.elf
+px3-swapgs-20261010-01/commands.json,0,json,[4].length,2
+px3-swapgs-20261010-01/commands.json,0,json,[4][0],/workspaces/repository/results/px3-swapgs-20261010-01/build-1syflbnn/kvm
+px3-swapgs-20261010-01/commands.json,0,json,[4][1],/workspaces/repository/results/px3-swapgs-20261010-01/build-1syflbnn/guest.bin
+px3-swapgs-20261010-01/instruction.log.gz,7,observation,text,PX3_GS step=1 cpl=0 value=393216 expected=393216
+px3-swapgs-20261010-01/instruction.log.gz,7,field,step,1
+px3-swapgs-20261010-01/instruction.log.gz,7,field,cpl,0
+px3-swapgs-20261010-01/instruction.log.gz,7,field,value,393216
+px3-swapgs-20261010-01/instruction.log.gz,7,field,expected,393216
+px3-swapgs-20261010-01/instruction.log.gz,8,observation,text,PX3_GS step=2 cpl=0 value=196608 expected=196608
+px3-swapgs-20261010-01/instruction.log.gz,8,field,step,2
+px3-swapgs-20261010-01/instruction.log.gz,8,field,cpl,0
+px3-swapgs-20261010-01/instruction.log.gz,8,field,value,196608
+px3-swapgs-20261010-01/instruction.log.gz,8,field,expected,196608
+px3-swapgs-20261010-01/instruction.log.gz,9,observation,text,PX3_GS step=3 cpl=0 value=393216 expected=393216
+px3-swapgs-20261010-01/instruction.log.gz,9,field,step,3
+px3-swapgs-20261010-01/instruction.log.gz,9,field,cpl,0
+px3-swapgs-20261010-01/instruction.log.gz,9,field,value,393216
+px3-swapgs-20261010-01/instruction.log.gz,9,field,expected,393216
+px3-swapgs-20261010-01/instruction.log.gz,10,observation,text,PX3_GS step=4 cpl=0 value=196608 expected=196608
+px3-swapgs-20261010-01/instruction.log.gz,10,field,step,4
+px3-swapgs-20261010-01/instruction.log.gz,10,field,cpl,0
+px3-swapgs-20261010-01/instruction.log.gz,10,field,value,196608
+px3-swapgs-20261010-01/instruction.log.gz,10,field,expected,196608
+px3-swapgs-20261010-01/build.log.gz,624,observation,text,PX3_GS step=1 cpl=0 value=393216 expected=393216
+px3-swapgs-20261010-01/build.log.gz,624,field,step,1
+px3-swapgs-20261010-01/build.log.gz,624,field,cpl,0
+px3-swapgs-20261010-01/build.log.gz,624,field,value,393216
+px3-swapgs-20261010-01/build.log.gz,624,field,expected,393216
+px3-swapgs-20261010-01/build.log.gz,625,observation,text,PX3_GS step=2 cpl=0 value=196608 expected=196608
+px3-swapgs-20261010-01/build.log.gz,625,field,step,2
+px3-swapgs-20261010-01/build.log.gz,625,field,cpl,0
+px3-swapgs-20261010-01/build.log.gz,625,field,value,196608
+px3-swapgs-20261010-01/build.log.gz,625,field,expected,196608
+px3-swapgs-20261010-01/build.log.gz,626,observation,text,PX3_GS step=3 cpl=0 value=393216 expected=393216
+px3-swapgs-20261010-01/build.log.gz,626,field,step,3
+px3-swapgs-20261010-01/build.log.gz,626,field,cpl,0
+px3-swapgs-20261010-01/build.log.gz,626,field,value,393216
+px3-swapgs-20261010-01/build.log.gz,626,field,expected,393216
+px3-swapgs-20261010-01/build.log.gz,627,observation,text,PX3_GS step=4 cpl=0 value=196608 expected=196608
+px3-swapgs-20261010-01/build.log.gz,627,field,step,4
+px3-swapgs-20261010-01/build.log.gz,627,field,cpl,0
+px3-swapgs-20261010-01/build.log.gz,627,field,value,196608
+px3-swapgs-20261010-01/build.log.gz,627,field,expected,196608
+px3-swapgs-20261010-01/summary.json,0,json,swaps,64
+px3-swapgs-20261010-01/summary.json,0,json,mismatches,0
+px3-swapgs-20261010-01/summary.json,0,json,cpl,0
+px3-swapgs-20261010-01/summary.json,0,json,pairs_per_batch,20000
+px3-swapgs-20261010-01/summary.json,0,json,batches,9
+px3-swapgs-20261010-01/summary.json,0,json,minimum_tsc_ticks_per_pair,47.1625
+px3-swapgs-20261010-01/summary.json,0,json,median_tsc_ticks_per_pair,48.807
+px3-swapgs-20261010-01/summary.json,0,json,maximum_tsc_ticks_per_pair,380.6968
+px3-swapgs-20261010-01/summary.json,0,json,scope,"two mapped bases, no NMI or actual nested interrupt injection"

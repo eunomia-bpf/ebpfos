@@ -1,0 +1,165 @@
+member,line_in_preview,record,key,value
+px3-private-stack-entry-20261010-02/commands.json,0,json,.length,8
+px3-private-stack-entry-20261010-02/commands.json,0,json,[0].length,8
+px3-private-stack-entry-20261010-02/commands.json,0,json,[0][0],make
+px3-private-stack-entry-20261010-02/commands.json,0,json,[0][1],-s
+px3-private-stack-entry-20261010-02/commands.json,0,json,[0][2],-C
+px3-private-stack-entry-20261010-02/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px3-private-stack-entry-20261010-02/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px3-private-stack-entry-20261010-02/commands.json,0,json,[0][5],M=/workspaces/repository/results/px3-private-stack-entry-20261010-02/build-uospz0_x/module
+px3-private-stack-entry-20261010-02/commands.json,0,json,[0][6],-j2
+px3-private-stack-entry-20261010-02/commands.json,0,json,[0][7],modules
+px3-private-stack-entry-20261010-02/commands.json,0,json,[1].length,11
+px3-private-stack-entry-20261010-02/commands.json,0,json,[1][0],clang-18
+px3-private-stack-entry-20261010-02/commands.json,0,json,[1][1],-O2
+px3-private-stack-entry-20261010-02/commands.json,0,json,[1][2],-g
+px3-private-stack-entry-20261010-02/commands.json,0,json,[1][3],-target
+px3-private-stack-entry-20261010-02/commands.json,0,json,[1][4],bpf
+px3-private-stack-entry-20261010-02/commands.json,0,json,[1][5],-mcpu=v3
+px3-private-stack-entry-20261010-02/commands.json,0,json,[1][6],-I/usr/include/x86_64-linux-gnu
+px3-private-stack-entry-20261010-02/commands.json,0,json,[1][7],-c
+px3-private-stack-entry-20261010-02/commands.json,0,json,[1][8],/workspaces/repository/experiments/proto/private-stack-entry/component.c
+px3-private-stack-entry-20261010-02/commands.json,0,json,[1][9],-o
+px3-private-stack-entry-20261010-02/commands.json,0,json,[1][10],/workspaces/repository/results/px3-private-stack-entry-20261010-02/build-uospz0_x/component.o
+px3-private-stack-entry-20261010-02/commands.json,0,json,[2].length,12
+px3-private-stack-entry-20261010-02/commands.json,0,json,[2][0],clang-18
+px3-private-stack-entry-20261010-02/commands.json,0,json,[2][1],-O2
+px3-private-stack-entry-20261010-02/commands.json,0,json,[2][2],-g
+px3-private-stack-entry-20261010-02/commands.json,0,json,[2][3],-target
+px3-private-stack-entry-20261010-02/commands.json,0,json,[2][4],bpf
+px3-private-stack-entry-20261010-02/commands.json,0,json,[2][5],-mcpu=v3
+px3-private-stack-entry-20261010-02/commands.json,0,json,[2][6],-I/usr/include/x86_64-linux-gnu
+px3-private-stack-entry-20261010-02/commands.json,0,json,[2][7],-S
+px3-private-stack-entry-20261010-02/commands.json,0,json,[2][8],-emit-llvm
+px3-private-stack-entry-20261010-02/commands.json,0,json,[2][9],/workspaces/repository/experiments/proto/private-stack-entry/component.c
+px3-private-stack-entry-20261010-02/commands.json,0,json,[2][10],-o
+px3-private-stack-entry-20261010-02/commands.json,0,json,[2][11],-
+px3-private-stack-entry-20261010-02/commands.json,0,json,[3].length,3
+px3-private-stack-entry-20261010-02/commands.json,0,json,[3][0],llvm-objdump-18
+px3-private-stack-entry-20261010-02/commands.json,0,json,[3][1],-dr
+px3-private-stack-entry-20261010-02/commands.json,0,json,[3][2],/workspaces/repository/results/px3-private-stack-entry-20261010-02/build-uospz0_x/component.o
+px3-private-stack-entry-20261010-02/commands.json,0,json,[4].length,3
+px3-private-stack-entry-20261010-02/commands.json,0,json,[4][0],llvm-objdump-18
+px3-private-stack-entry-20261010-02/commands.json,0,json,[4][1],-dr
+px3-private-stack-entry-20261010-02/commands.json,0,json,[4][2],/workspaces/repository/results/px3-private-stack-entry-20261010-02/build-uospz0_x/module/probe.o
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5].length,15
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][0],clang++-18
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][1],-O2
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][2],-Wall
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][3],-Wextra
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][4],-Werror
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][5],-static
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][6],-I/workspaces/repository/kernel/tools/lib
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][7],-I/workspaces/repository/kernel/tools/include
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][8],/workspaces/repository/experiments/proto/private-stack-entry/control.cpp
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][9],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][10],-lelf
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][11],-lz
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][12],-lzstd
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][13],-o
+px3-private-stack-entry-20261010-02/commands.json,0,json,[5][14],/workspaces/repository/results/px3-private-stack-entry-20261010-02/build-uospz0_x/control
+px3-private-stack-entry-20261010-02/commands.json,0,json,[6].length,2
+px3-private-stack-entry-20261010-02/commands.json,0,json,[6][0],clang-18
+px3-private-stack-entry-20261010-02/commands.json,0,json,[6][1],--version
+px3-private-stack-entry-20261010-02/commands.json,0,json,[7].length,2
+px3-private-stack-entry-20261010-02/commands.json,0,json,[7][0],g++
+px3-private-stack-entry-20261010-02/commands.json,0,json,[7][1],--version
+px3-private-stack-entry-20261010-02/build.log.gz,170,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+px3-private-stack-entry-20261010-02/build.log.gz,196,observation,text,"!28 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+px3-private-stack-entry-20261010-02/build.log.gz,578,observation,text,0000000000000192:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-private-stack-entry-20261010-02/build.log.gz,671,observation,text,000000000000025e:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-private-stack-entry-20261010-02/build.log.gz,1179,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+px3-private-stack-entry-20261010-02/native-disassembly.log.gz,196,observation,text,0000000000000192:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-private-stack-entry-20261010-02/native-disassembly.log.gz,289,observation,text,000000000000025e:  R_X86_64_PLT32	__stack_chk_fail-0x4
+px3-private-stack-entry-20261010-02/bpf/linux-console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px3-private-stack-entry-20261010-02/bpf/linux-console.log.gz,31,observation,text,libbpf: prog 'component': BPF program load failed: -ENOSPC
+px3-private-stack-entry-20261010-02/bpf/linux-console.log.gz,32,observation,text,libbpf: prog 'component': failed to load: -ENOSPC
+px3-private-stack-entry-20261010-02/bpf/linux-console.log.gz,33,observation,text,libbpf: failed to load object '/component.o'
+px3-private-stack-entry-20261010-02/bpf/linux-summary.txt.gz,1,observation,text,PX3_EXIT=1
+px3-private-stack-entry-20261010-02/bpf/linux-summary.txt.gz,1,field,PX3_EXIT,1
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,.length,16
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[1],-enable-kvm
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[2],-cpu
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[3],host
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[4],-smp
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[5],4
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[6],-m
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[7],512
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[8],-kernel
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[10],-initrd
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[11],/workspaces/repository/results/px3-private-stack-entry-20261010-02/bpf/px3-naj5eypd/initrd.gz
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[12],-append
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[14],-nographic
+px3-private-stack-entry-20261010-02/bpf/linux-command.json,0,json,[15],-no-reboot
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,observation,text,PX3_PRIVATE_RESULT mode=0 cpu=0 task_attempts=100000 task_calls=100000 task_errors=0 timer_attempts=2226 timer_calls=2226 timer_errors=0 recursion_misses=0 text_hits=2214 missing_regs=0 not_hard=0 irq_enabled=0 changed_state=0 text_bytes=22 elapsed_ns=229596570
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,mode,0
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,cpu,0
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,task_attempts,100000
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,task_calls,100000
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,task_errors,0
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,timer_attempts,2226
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,timer_calls,2226
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,timer_errors,0
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,recursion_misses,0
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,text_hits,2214
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,missing_regs,0
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,not_hard,0
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,irq_enabled,0
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,changed_state,0
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,text_bytes,22
+px3-private-stack-entry-20261010-02/native/linux-console.log.gz,31,field,elapsed_ns,229596570
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,observation,text,PX3_PRIVATE_RESULT mode=0 cpu=0 task_attempts=100000 task_calls=100000 task_errors=0 timer_attempts=2226 timer_calls=2226 timer_errors=0 recursion_misses=0 text_hits=2214 missing_regs=0 not_hard=0 irq_enabled=0 changed_state=0 text_bytes=22 elapsed_ns=229596570
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,mode,0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,cpu,0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,task_attempts,100000
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,task_calls,100000
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,task_errors,0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,timer_attempts,2226
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,timer_calls,2226
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,timer_errors,0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,recursion_misses,0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,text_hits,2214
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,missing_regs,0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,not_hard,0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,irq_enabled,0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,changed_state,0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,text_bytes,22
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,1,field,elapsed_ns,229596570
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,2,observation,text,PX3_PRIVATE_IP mode=0 offset=11 hits=1084
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,2,field,mode,0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,2,field,offset,11
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,2,field,hits,1084
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,3,observation,text,PX3_PRIVATE_IP mode=0 offset=17 hits=1129
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,3,field,mode,0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,3,field,offset,17
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,3,field,hits,1129
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,4,observation,text,PX3_PRIVATE_IP mode=0 offset=20 hits=1
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,4,field,mode,0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,4,field,offset,20
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,4,field,hits,1
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,5,observation,text,PX3_PRIVATE_DONE implementation=native failures=0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,5,field,implementation,native
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,5,field,failures,0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,6,observation,text,PX3_EXIT=0
+px3-private-stack-entry-20261010-02/native/linux-summary.txt.gz,6,field,PX3_EXIT,0
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,.length,16
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[1],-enable-kvm
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[2],-cpu
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[3],host
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[4],-smp
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[5],4
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[6],-m
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[7],512
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[8],-kernel
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[10],-initrd
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[11],/workspaces/repository/results/px3-private-stack-entry-20261010-02/native/px3-09v8s3vv/initrd.gz
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[12],-append
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[14],-nographic
+px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[15],-no-reboot

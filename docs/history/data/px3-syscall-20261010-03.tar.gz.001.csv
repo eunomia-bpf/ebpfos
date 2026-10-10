@@ -1,0 +1,76 @@
+member,line_in_preview,record,key,value
+px3-syscall-20261010-03/commands.json,0,json,.length,3
+px3-syscall-20261010-03/commands.json,0,json,[0].length,8
+px3-syscall-20261010-03/commands.json,0,json,[0][0],make
+px3-syscall-20261010-03/commands.json,0,json,[0][1],-s
+px3-syscall-20261010-03/commands.json,0,json,[0][2],-C
+px3-syscall-20261010-03/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px3-syscall-20261010-03/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px3-syscall-20261010-03/commands.json,0,json,[0][5],M=/workspaces/repository/results/px3-syscall-20261010-03/build-pplbzv4b/module
+px3-syscall-20261010-03/commands.json,0,json,[0][6],-j2
+px3-syscall-20261010-03/commands.json,0,json,[0][7],modules
+px3-syscall-20261010-03/commands.json,0,json,[1].length,11
+px3-syscall-20261010-03/commands.json,0,json,[1][0],clang-18
+px3-syscall-20261010-03/commands.json,0,json,[1][1],-O2
+px3-syscall-20261010-03/commands.json,0,json,[1][2],-g
+px3-syscall-20261010-03/commands.json,0,json,[1][3],-target
+px3-syscall-20261010-03/commands.json,0,json,[1][4],bpf
+px3-syscall-20261010-03/commands.json,0,json,[1][5],-mcpu=v3
+px3-syscall-20261010-03/commands.json,0,json,[1][6],-I/usr/include/x86_64-linux-gnu
+px3-syscall-20261010-03/commands.json,0,json,[1][7],-c
+px3-syscall-20261010-03/commands.json,0,json,[1][8],/workspaces/repository/experiments/proto/syscall-component/component.c
+px3-syscall-20261010-03/commands.json,0,json,[1][9],-o
+px3-syscall-20261010-03/commands.json,0,json,[1][10],/workspaces/repository/results/px3-syscall-20261010-03/build-pplbzv4b/component.o
+px3-syscall-20261010-03/commands.json,0,json,[2].length,12
+px3-syscall-20261010-03/commands.json,0,json,[2][0],clang++-18
+px3-syscall-20261010-03/commands.json,0,json,[2][1],-O2
+px3-syscall-20261010-03/commands.json,0,json,[2][2],-static
+px3-syscall-20261010-03/commands.json,0,json,[2][3],-I/workspaces/repository/kernel/tools/lib
+px3-syscall-20261010-03/commands.json,0,json,[2][4],-I/workspaces/repository/kernel/tools/include
+px3-syscall-20261010-03/commands.json,0,json,[2][5],/workspaces/repository/experiments/proto/syscall-component/control.cpp
+px3-syscall-20261010-03/commands.json,0,json,[2][6],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+px3-syscall-20261010-03/commands.json,0,json,[2][7],-lelf
+px3-syscall-20261010-03/commands.json,0,json,[2][8],-lz
+px3-syscall-20261010-03/commands.json,0,json,[2][9],-lzstd
+px3-syscall-20261010-03/commands.json,0,json,[2][10],-o
+px3-syscall-20261010-03/commands.json,0,json,[2][11],/workspaces/repository/results/px3-syscall-20261010-03/build-pplbzv4b/control
+px3-syscall-20261010-03/linux-console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px3-syscall-20261010-03/linux-console.log.gz,33,observation,text,PX3_CONTEXT case=ctx_outside admitted=0 errno=13
+px3-syscall-20261010-03/linux-console.log.gz,33,field,case,ctx_outside
+px3-syscall-20261010-03/linux-console.log.gz,33,field,admitted,0
+px3-syscall-20261010-03/linux-console.log.gz,33,field,errno,13
+px3-syscall-20261010-03/linux-console.log.gz,34,observation,text,PX3_CONTEXT case=scalar_ptr admitted=0 errno=13
+px3-syscall-20261010-03/linux-console.log.gz,34,field,case,scalar_ptr
+px3-syscall-20261010-03/linux-console.log.gz,34,field,admitted,0
+px3-syscall-20261010-03/linux-console.log.gz,34,field,errno,13
+px3-syscall-20261010-03/linux-summary.txt,1,observation,text,PX3_COMPONENT insns=5 jit_bytes=40 prog_type=1
+px3-syscall-20261010-03/linux-summary.txt,1,field,insns,5
+px3-syscall-20261010-03/linux-summary.txt,1,field,jit_bytes,40
+px3-syscall-20261010-03/linux-summary.txt,1,field,prog_type,1
+px3-syscall-20261010-03/linux-summary.txt,2,observation,text,PX3_CONTEXT case=ctx_outside admitted=0 errno=13
+px3-syscall-20261010-03/linux-summary.txt,2,field,case,ctx_outside
+px3-syscall-20261010-03/linux-summary.txt,2,field,admitted,0
+px3-syscall-20261010-03/linux-summary.txt,2,field,errno,13
+px3-syscall-20261010-03/linux-summary.txt,3,observation,text,PX3_CONTEXT case=scalar_ptr admitted=0 errno=13
+px3-syscall-20261010-03/linux-summary.txt,3,field,case,scalar_ptr
+px3-syscall-20261010-03/linux-summary.txt,3,field,admitted,0
+px3-syscall-20261010-03/linux-summary.txt,3,field,errno,13
+px3-syscall-20261010-03/linux-summary.txt,4,observation,text,PX3_EXIT=2
+px3-syscall-20261010-03/linux-summary.txt,4,field,PX3_EXIT,2
+px3-syscall-20261010-03/linux-command.json,0,json,.length,16
+px3-syscall-20261010-03/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-syscall-20261010-03/linux-command.json,0,json,[1],-enable-kvm
+px3-syscall-20261010-03/linux-command.json,0,json,[2],-cpu
+px3-syscall-20261010-03/linux-command.json,0,json,[3],host
+px3-syscall-20261010-03/linux-command.json,0,json,[4],-smp
+px3-syscall-20261010-03/linux-command.json,0,json,[5],4
+px3-syscall-20261010-03/linux-command.json,0,json,[6],-m
+px3-syscall-20261010-03/linux-command.json,0,json,[7],512
+px3-syscall-20261010-03/linux-command.json,0,json,[8],-kernel
+px3-syscall-20261010-03/linux-command.json,0,json,[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px3-syscall-20261010-03/linux-command.json,0,json,[10],-initrd
+px3-syscall-20261010-03/linux-command.json,0,json,[11],/workspaces/repository/results/px3-syscall-20261010-03/px3-5iz39zco/initrd.gz
+px3-syscall-20261010-03/linux-command.json,0,json,[12],-append
+px3-syscall-20261010-03/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
+px3-syscall-20261010-03/linux-command.json,0,json,[14],-nographic
+px3-syscall-20261010-03/linux-command.json,0,json,[15],-no-reboot

@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+sc-hub-verdicts-20261010.audit.json,0,json,archive,results/sc-hub-verdicts-20261010.tar.gz
+sc-hub-verdicts-20261010.audit.json,0,json,canonical_assets_copied,false
+sc-hub-verdicts-20261010.audit.json,0,json,files.PRIORITY.md,0bdf550c60a9a1847ae9a21326eb81360bc7a7802afdca559ff2c48b6af89b14
+sc-hub-verdicts-20261010.audit.json,0,json,files.STATUS.md,bf945b326dbf369900476a9b99bfbb61059f5fc21d6c758ecff35ddfedd5bddf
+sc-hub-verdicts-20261010.audit.json,0,json,files.barrier-dependency-closure.md,c32d6e82f8aa73b591afe0780a6e806aae19f753ca664123a9a569e3b929291f
+sc-hub-verdicts-20261010.audit.json,0,json,files.bindings.json,976d2b0308a078f8a5db886e0169ed014a34f0968d1d15ff69999a45e54a7404
+sc-hub-verdicts-20261010.audit.json,0,json,files.check.py,5533206be03180ac6df17872c5e1c76c66795d67633de77d2864c23b3ffa7e9c
+sc-hub-verdicts-20261010.audit.json,0,json,files.checks.json,dfd3106cb56d18657960e998e8b9eaad021ec3107839830fa752181726754bf9
+sc-hub-verdicts-20261010.audit.json,0,json,files.hubs.json,1e91eb101cf685e5a39ca6dec9acaa0357ad282e809c0f9206824d98bea47cf7
+sc-hub-verdicts-20261010.audit.json,0,json,files.summary.json,9cb55d71f94c5c611b13d5e21d5cc664515403681b46039a1d1e3feac30bdd47
+sc-hub-verdicts-20261010.audit.json,0,json,files.verdicts.json,b3b0f8934f88c40edfba5064334eb8eb5073f2baf8885307eb588cdd11c5213c
+sc-hub-verdicts-20261010.audit.json,0,json,sha256,e6ce0962b14f019def77e74991a4562ca819549a556ffcfdad8f2dee5117f942
+sc-hub-verdicts-20261010.audit.json,0,json,size,7484

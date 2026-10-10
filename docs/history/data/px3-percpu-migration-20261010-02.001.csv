@@ -1,0 +1,98 @@
+member,line_in_preview,record,key,value
+px3-percpu-migration-20261010-02/commands.json,0,json,.length,1
+px3-percpu-migration-20261010-02/commands.json,0,json,[0].length,8
+px3-percpu-migration-20261010-02/commands.json,0,json,[0][0],make
+px3-percpu-migration-20261010-02/commands.json,0,json,[0][1],-s
+px3-percpu-migration-20261010-02/commands.json,0,json,[0][2],-C
+px3-percpu-migration-20261010-02/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px3-percpu-migration-20261010-02/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px3-percpu-migration-20261010-02/commands.json,0,json,[0][5],M=/workspaces/repository/results/px3-percpu-migration-20261010-02/build-kabgx4vi
+px3-percpu-migration-20261010-02/commands.json,0,json,[0][6],-j2
+px3-percpu-migration-20261010-02/commands.json,0,json,[0][7],modules
+px3-percpu-migration-20261010-02/linux-console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px3-percpu-migration-20261010-02/linux-console.log.gz,42,observation,text,[    1.307166] busybox (73) used greatest stack depth: 13752 bytes left
+px3-percpu-migration-20261010-02/linux-console.log.gz,45,observation,text,[    1.318981] busybox (76) used greatest stack depth: 13688 bytes left
+px3-percpu-migration-20261010-02/linux-summary.txt,1,observation,text,[    1.281248] PX3_CPU_POINTER round=0 from=0 to=1 retained_before=100 live=101 retained_after=1000
+px3-percpu-migration-20261010-02/linux-summary.txt,1,field,round,0
+px3-percpu-migration-20261010-02/linux-summary.txt,1,field,from,0
+px3-percpu-migration-20261010-02/linux-summary.txt,1,field,to,1
+px3-percpu-migration-20261010-02/linux-summary.txt,1,field,retained_before,100
+px3-percpu-migration-20261010-02/linux-summary.txt,1,field,live,101
+px3-percpu-migration-20261010-02/linux-summary.txt,1,field,retained_after,1000
+px3-percpu-migration-20261010-02/linux-summary.txt,2,observation,text,[    1.284050] PX3_CPU_POINTER round=1 from=1 to=2 retained_before=101 live=102 retained_after=1001
+px3-percpu-migration-20261010-02/linux-summary.txt,2,field,round,1
+px3-percpu-migration-20261010-02/linux-summary.txt,2,field,from,1
+px3-percpu-migration-20261010-02/linux-summary.txt,2,field,to,2
+px3-percpu-migration-20261010-02/linux-summary.txt,2,field,retained_before,101
+px3-percpu-migration-20261010-02/linux-summary.txt,2,field,live,102
+px3-percpu-migration-20261010-02/linux-summary.txt,2,field,retained_after,1001
+px3-percpu-migration-20261010-02/linux-summary.txt,3,observation,text,[    1.286763] PX3_CPU_POINTER round=2 from=2 to=3 retained_before=102 live=103 retained_after=1002
+px3-percpu-migration-20261010-02/linux-summary.txt,3,field,round,2
+px3-percpu-migration-20261010-02/linux-summary.txt,3,field,from,2
+px3-percpu-migration-20261010-02/linux-summary.txt,3,field,to,3
+px3-percpu-migration-20261010-02/linux-summary.txt,3,field,retained_before,102
+px3-percpu-migration-20261010-02/linux-summary.txt,3,field,live,103
+px3-percpu-migration-20261010-02/linux-summary.txt,3,field,retained_after,1002
+px3-percpu-migration-20261010-02/linux-summary.txt,4,observation,text,[    1.289486] PX3_CPU_POINTER round=3 from=3 to=0 retained_before=103 live=100 retained_after=1003
+px3-percpu-migration-20261010-02/linux-summary.txt,4,field,round,3
+px3-percpu-migration-20261010-02/linux-summary.txt,4,field,from,3
+px3-percpu-migration-20261010-02/linux-summary.txt,4,field,to,0
+px3-percpu-migration-20261010-02/linux-summary.txt,4,field,retained_before,103
+px3-percpu-migration-20261010-02/linux-summary.txt,4,field,live,100
+px3-percpu-migration-20261010-02/linux-summary.txt,4,field,retained_after,1003
+px3-percpu-migration-20261010-02/linux-summary.txt,5,observation,text,[    1.292116] PX3_CPU_POINTER round=4 from=0 to=1 retained_before=100 live=101 retained_after=1004
+px3-percpu-migration-20261010-02/linux-summary.txt,5,field,round,4
+px3-percpu-migration-20261010-02/linux-summary.txt,5,field,from,0
+px3-percpu-migration-20261010-02/linux-summary.txt,5,field,to,1
+px3-percpu-migration-20261010-02/linux-summary.txt,5,field,retained_before,100
+px3-percpu-migration-20261010-02/linux-summary.txt,5,field,live,101
+px3-percpu-migration-20261010-02/linux-summary.txt,5,field,retained_after,1004
+px3-percpu-migration-20261010-02/linux-summary.txt,6,observation,text,[    1.294807] PX3_CPU_POINTER round=5 from=1 to=2 retained_before=101 live=102 retained_after=1005
+px3-percpu-migration-20261010-02/linux-summary.txt,6,field,round,5
+px3-percpu-migration-20261010-02/linux-summary.txt,6,field,from,1
+px3-percpu-migration-20261010-02/linux-summary.txt,6,field,to,2
+px3-percpu-migration-20261010-02/linux-summary.txt,6,field,retained_before,101
+px3-percpu-migration-20261010-02/linux-summary.txt,6,field,live,102
+px3-percpu-migration-20261010-02/linux-summary.txt,6,field,retained_after,1005
+px3-percpu-migration-20261010-02/linux-summary.txt,7,observation,text,[    1.297395] PX3_CPU_POINTER round=6 from=2 to=3 retained_before=102 live=103 retained_after=1006
+px3-percpu-migration-20261010-02/linux-summary.txt,7,field,round,6
+px3-percpu-migration-20261010-02/linux-summary.txt,7,field,from,2
+px3-percpu-migration-20261010-02/linux-summary.txt,7,field,to,3
+px3-percpu-migration-20261010-02/linux-summary.txt,7,field,retained_before,102
+px3-percpu-migration-20261010-02/linux-summary.txt,7,field,live,103
+px3-percpu-migration-20261010-02/linux-summary.txt,7,field,retained_after,1006
+px3-percpu-migration-20261010-02/linux-summary.txt,8,observation,text,[    1.299970] PX3_CPU_POINTER round=7 from=3 to=0 retained_before=103 live=100 retained_after=1007
+px3-percpu-migration-20261010-02/linux-summary.txt,8,field,round,7
+px3-percpu-migration-20261010-02/linux-summary.txt,8,field,from,3
+px3-percpu-migration-20261010-02/linux-summary.txt,8,field,to,0
+px3-percpu-migration-20261010-02/linux-summary.txt,8,field,retained_before,103
+px3-percpu-migration-20261010-02/linux-summary.txt,8,field,live,100
+px3-percpu-migration-20261010-02/linux-summary.txt,8,field,retained_after,1007
+px3-percpu-migration-20261010-02/linux-summary.txt,9,observation,text,[    1.304385] PX3_MIGRATION_DONE transitions=64 cpus=4 mismatches=0 elapsed_ns=23328590
+px3-percpu-migration-20261010-02/linux-summary.txt,9,field,transitions,64
+px3-percpu-migration-20261010-02/linux-summary.txt,9,field,cpus,4
+px3-percpu-migration-20261010-02/linux-summary.txt,9,field,mismatches,0
+px3-percpu-migration-20261010-02/linux-summary.txt,9,field,elapsed_ns,23328590
+px3-percpu-migration-20261010-02/linux-summary.txt,10,observation,text,PX3_EXIT=0
+px3-percpu-migration-20261010-02/linux-summary.txt,10,field,PX3_EXIT,0
+px3-percpu-migration-20261010-02/linux-command.json,0,json,.length,16
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[1],-enable-kvm
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[2],-cpu
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[3],host
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[4],-smp
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[5],4
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[6],-m
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[7],512
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[8],-kernel
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[10],-initrd
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[11],/workspaces/repository/results/px3-percpu-migration-20261010-02/px3-0_s_xikt/initrd.gz
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[12],-append
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[14],-nographic
+px3-percpu-migration-20261010-02/linux-command.json,0,json,[15],-no-reboot
+px3-percpu-migration-20261010-02/summary.json,0,json,transitions,64
+px3-percpu-migration-20261010-02/summary.json,0,json,cpus,4
+px3-percpu-migration-20261010-02/summary.json,0,json,mismatches,0
+px3-percpu-migration-20261010-02/summary.json,0,json,elapsed_ns,23328590

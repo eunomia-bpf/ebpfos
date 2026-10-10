@@ -1,0 +1,660 @@
+member,line_in_preview,record,key,value
+sc-hub-source-20261010/baseline-build-exit.json,0,json,exit_code,0
+sc-hub-source-20261010/delta.json,0,json,.length,2
+sc-hub-source-20261010/delta.json,0,json,[0].before.address,tracepoint_add_func:instruction:311
+sc-hub-source-20261010/delta.json,0,json,[0].before.data,false
+sc-hub-source-20261010/delta.json,0,json,[0].before.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-hub-source-20261010/delta.json,0,json,[0].before.field,
+sc-hub-source-20261010/delta.json,0,json,[0].before.fields.length,0
+sc-hub-source-20261010/delta.json,0,json,[0].before.file,kernel-src/kernel/rcu/srcutree.c
+sc-hub-source-20261010/delta.json,0,json,[0].before.function,tracepoint_add_func
+sc-hub-source-20261010/delta.json,0,json,[0].before.instruction,312
+sc-hub-source-20261010/delta.json,0,json,[0].before.line,1442
+sc-hub-source-20261010/delta.json,0,json,[0].before.native,56706
+sc-hub-source-20261010/delta.json,0,json,[0].before.scope_complete,false
+sc-hub-source-20261010/delta.json,0,json,[0].before.value,@rcu_free_old_probes
+sc-hub-source-20261010/delta.json,0,json,[0].before.views.length,1
+sc-hub-source-20261010/delta.json,0,json,[0].before.views[0].name,tracepoint_func
+sc-hub-source-20261010/delta.json,0,json,[0].before.views[0].offset,0
+sc-hub-source-20261010/delta.json,0,json,[0].before.views[0].record,56706
+sc-hub-source-20261010/delta.json,0,json,[0].after.address,tracepoint_add_func:instruction:311
+sc-hub-source-20261010/delta.json,0,json,[0].after.compatible,true
+sc-hub-source-20261010/delta.json,0,json,[0].after.data,false
+sc-hub-source-20261010/delta.json,0,json,[0].after.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-hub-source-20261010/delta.json,0,json,[0].after.field,struct callback_head.func
+sc-hub-source-20261010/delta.json,0,json,[0].after.fields.length,1
+sc-hub-source-20261010/delta.json,0,json,[0].after.fields[0],struct callback_head.func
+sc-hub-source-20261010/delta.json,0,json,[0].after.file,kernel-src/kernel/rcu/srcutree.c
+sc-hub-source-20261010/delta.json,0,json,[0].after.function,tracepoint_add_func
+sc-hub-source-20261010/delta.json,0,json,[0].after.instruction,312
+sc-hub-source-20261010/delta.json,0,json,[0].after.line,1442
+sc-hub-source-20261010/delta.json,0,json,[0].after.native,56706
+sc-hub-source-20261010/delta.json,0,json,[0].after.scope_complete,true
+sc-hub-source-20261010/delta.json,0,json,[0].after.value,@rcu_free_old_probes
+sc-hub-source-20261010/delta.json,0,json,[0].after.views.length,2
+sc-hub-source-20261010/delta.json,0,json,[0].after.views[0].name,tracepoint_func
+sc-hub-source-20261010/delta.json,0,json,[0].after.views[0].offset,0
+sc-hub-source-20261010/delta.json,0,json,[0].after.views[0].record,56706
+sc-hub-source-20261010/delta.json,0,json,[0].after.views[1].name,tp_probes
+sc-hub-source-20261010/delta.json,0,json,[0].after.views[1].offset,-16
+sc-hub-source-20261010/delta.json,0,json,[0].after.views[1].record,54973
+sc-hub-source-20261010/delta.json,0,json,[1].before.address,tracepoint_add_func:instruction:322
+sc-hub-source-20261010/delta.json,0,json,[1].before.data,false
+sc-hub-source-20261010/delta.json,0,json,[1].before.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-hub-source-20261010/delta.json,0,json,[1].before.field,
+sc-hub-source-20261010/delta.json,0,json,[1].before.fields.length,0
+sc-hub-source-20261010/delta.json,0,json,[1].before.file,kernel-src/kernel/rcu/srcutree.c
+sc-hub-source-20261010/delta.json,0,json,[1].before.function,tracepoint_add_func
+sc-hub-source-20261010/delta.json,0,json,[1].before.instruction,323
+sc-hub-source-20261010/delta.json,0,json,[1].before.line,1442
+sc-hub-source-20261010/delta.json,0,json,[1].before.native,56706
+sc-hub-source-20261010/delta.json,0,json,[1].before.scope_complete,false
+sc-hub-source-20261010/delta.json,0,json,[1].before.value,@rcu_free_old_probes
+sc-hub-source-20261010/delta.json,0,json,[1].before.views.length,1
+sc-hub-source-20261010/delta.json,0,json,[1].before.views[0].name,tracepoint_func
+sc-hub-source-20261010/delta.json,0,json,[1].before.views[0].offset,0
+sc-hub-source-20261010/delta.json,0,json,[1].before.views[0].record,56706
+sc-hub-source-20261010/delta.json,0,json,[1].after.address,tracepoint_add_func:instruction:322
+sc-hub-source-20261010/delta.json,0,json,[1].after.compatible,true
+sc-hub-source-20261010/delta.json,0,json,[1].after.data,false
+sc-hub-source-20261010/delta.json,0,json,[1].after.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-hub-source-20261010/delta.json,0,json,[1].after.field,struct callback_head.func
+sc-hub-source-20261010/delta.json,0,json,[1].after.fields.length,1
+sc-hub-source-20261010/delta.json,0,json,[1].after.fields[0],struct callback_head.func
+sc-hub-source-20261010/delta.json,0,json,[1].after.file,kernel-src/kernel/rcu/srcutree.c
+sc-hub-source-20261010/delta.json,0,json,[1].after.function,tracepoint_add_func
+sc-hub-source-20261010/delta.json,0,json,[1].after.instruction,323
+sc-hub-source-20261010/delta.json,0,json,[1].after.line,1442
+sc-hub-source-20261010/delta.json,0,json,[1].after.native,56706
+sc-hub-source-20261010/delta.json,0,json,[1].after.scope_complete,true
+sc-hub-source-20261010/delta.json,0,json,[1].after.value,@rcu_free_old_probes
+sc-hub-source-20261010/delta.json,0,json,[1].after.views.length,2
+sc-hub-source-20261010/delta.json,0,json,[1].after.views[0].name,tracepoint_func
+sc-hub-source-20261010/delta.json,0,json,[1].after.views[0].offset,0
+sc-hub-source-20261010/delta.json,0,json,[1].after.views[0].record,56706
+sc-hub-source-20261010/delta.json,0,json,[1].after.views[1].name,tp_probes
+sc-hub-source-20261010/delta.json,0,json,[1].after.views[1].offset,-16
+sc-hub-source-20261010/delta.json,0,json,[1].after.views[1].record,54973
+sc-hub-source-20261010/candidate-build.json,0,json,.length,19
+sc-hub-source-20261010/candidate-build.json,0,json,[0],clang++
+sc-hub-source-20261010/candidate-build.json,0,json,[1],-O1
+sc-hub-source-20261010/candidate-build.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-hub-source-20261010/candidate-build.json,0,json,[3],results/sc-hub-source-20261010/candidate-probe.cpp
+sc-hub-source-20261010/candidate-build.json,0,json,[4],-o
+sc-hub-source-20261010/candidate-build.json,0,json,[5],results/sc-hub-source-20261010/candidate-probe
+sc-hub-source-20261010/candidate-build.json,0,json,[6],-I/usr/lib/llvm-18/include
+sc-hub-source-20261010/candidate-build.json,0,json,[7],-std=c++17
+sc-hub-source-20261010/candidate-build.json,0,json,[8],-fno-exceptions
+sc-hub-source-20261010/candidate-build.json,0,json,[9],-funwind-tables
+sc-hub-source-20261010/candidate-build.json,0,json,[10],-D_GNU_SOURCE
+sc-hub-source-20261010/candidate-build.json,0,json,[11],-D__STDC_CONSTANT_MACROS
+sc-hub-source-20261010/candidate-build.json,0,json,[12],-D__STDC_FORMAT_MACROS
+sc-hub-source-20261010/candidate-build.json,0,json,[13],-D__STDC_LIMIT_MACROS
+sc-hub-source-20261010/candidate-build.json,0,json,[14],-L/usr/lib/llvm-18/lib
+sc-hub-source-20261010/candidate-build.json,0,json,[15],-lLLVM-18
+sc-hub-source-20261010/candidate-build.json,0,json,[16],-l:libbpf.so.1
+sc-hub-source-20261010/candidate-build.json,0,json,[17],-lelf
+sc-hub-source-20261010/candidate-build.json,0,json,[18],-lz
+sc-hub-source-20261010/baseline-probe-exit.json,0,json,exit_code,0
+sc-hub-source-20261010/candidate-probe-exit.json,0,json,exit_code,0
+sc-hub-source-20261010/controls-build.json,0,json,.length,19
+sc-hub-source-20261010/controls-build.json,0,json,[0],clang++
+sc-hub-source-20261010/controls-build.json,0,json,[1],-O1
+sc-hub-source-20261010/controls-build.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-hub-source-20261010/controls-build.json,0,json,[3],results/sc-hub-source-20261010/candidate/tools/componentizer/static_calls/test_object_types.cpp
+sc-hub-source-20261010/controls-build.json,0,json,[4],-o
+sc-hub-source-20261010/controls-build.json,0,json,[5],results/sc-hub-source-20261010/compiler-controls
+sc-hub-source-20261010/controls-build.json,0,json,[6],-I/usr/lib/llvm-18/include
+sc-hub-source-20261010/controls-build.json,0,json,[7],-std=c++17
+sc-hub-source-20261010/controls-build.json,0,json,[8],-fno-exceptions
+sc-hub-source-20261010/controls-build.json,0,json,[9],-funwind-tables
+sc-hub-source-20261010/controls-build.json,0,json,[10],-D_GNU_SOURCE
+sc-hub-source-20261010/controls-build.json,0,json,[11],-D__STDC_CONSTANT_MACROS
+sc-hub-source-20261010/controls-build.json,0,json,[12],-D__STDC_FORMAT_MACROS
+sc-hub-source-20261010/controls-build.json,0,json,[13],-D__STDC_LIMIT_MACROS
+sc-hub-source-20261010/controls-build.json,0,json,[14],-L/usr/lib/llvm-18/lib
+sc-hub-source-20261010/controls-build.json,0,json,[15],-lLLVM-18
+sc-hub-source-20261010/controls-build.json,0,json,[16],-l:libbpf.so.1
+sc-hub-source-20261010/controls-build.json,0,json,[17],-lelf
+sc-hub-source-20261010/controls-build.json,0,json,[18],-lz
+sc-hub-source-20261010/files.json,0,json,apic.ll.bytes,8930
+sc-hub-source-20261010/files.json,0,json,apic.ll.sha256,00a43af43d330dd8707a7459a56c2fe6e10c691d50b67d9e92d1ebb2e18a5411
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/btf_image.h.bytes,1970
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/btf_image.h.sha256,deb67685885950531d373841bb629559adc7d636846f6b9fdf2ddeb63de9080e
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/btf_image_types.h.bytes,25568
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/btf_image_types.h.sha256,536208eb6406781aa33825ed95cd305ea14d5380d7f2847804145e95d8a4e939
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/btf_storage_types.h.bytes,9322
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/btf_storage_types.h.sha256,03813e1b3ad0273cac6e9190766349f1296a4c3c101d3c1664e57b54614e2994
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/component_link/parameter_debug.h.bytes,9055
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/component_link/parameter_debug.h.sha256,6fdd414b853765935c4f6b0b2a27c9760d5a408b2e9daf5a1098e51595cf8a76
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/component_link/promoted_pointer_debug.h.bytes,13200
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/component_link/promoted_pointer_debug.h.sha256,2237e5824d5a8035207e1512711680ea16260ae0a2db62bd0a9e5839a6cc6418
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/component_link/unit_types.h.bytes,6170
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/component_link/unit_types.h.sha256,0683a0df8ba09d814d9008e5e9b3f6dd4261fe633270a28ba1478ea83e2490db
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/debug_linkage.h.bytes,5657
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/debug_linkage.h.sha256,8bae43e57f15bdae0917e77f7d4ef2105c0cf3421e30cf40c37826291f8de722
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/idioms/percpu_address.h.bytes,2919
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/idioms/percpu_address.h.sha256,94779fc7da558807ef2134b3a197251bb960041e1a86cf51b67e83d9f2844f9f
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/idioms/percpu_current_offset.h.bytes,3782
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/idioms/percpu_current_offset.h.sha256,2bce7992994f3401807d5d05d1d29f5d8b73adea4795d57d539ea1c473846db9
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/idioms/percpu_effects.h.bytes,3098
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/idioms/percpu_effects.h.sha256,a24aadcaafce38f5a6e3528d319add2287ea89643e6e98f62252e24002f379ea
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/idioms/wide_divide.h.bytes,1866
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/idioms/wide_divide.h.sha256,3fdf96b802f4ea347ca2245c4b07489775a1d0572f16935569da6065708bc99c
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/idioms/x86_local_effects.h.bytes,1942
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/idioms/x86_local_effects.h.sha256,7b4f55576c94814650daa33af7b0409534f0dfea70039286fa8197fc3466ec54
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/idioms/x86_locked_effects.h.bytes,1801
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/idioms/x86_locked_effects.h.sha256,81728e7671742b0ccc66fd9f43104bd45cc1918a782a1efb2db8ed63053bcb4f
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/argument_escape_fixture.c.bytes,2143
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/argument_escape_fixture.c.sha256,7f30a309b5a3cf2264e68fc48141fdc796b875ecca08c8b3822886ef61b6c391
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/argument_fixture.c.bytes,411
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/argument_fixture.c.sha256,838ef94793e4ef3775e2d29dc95271360696b50273216239413b646b2dcedcca
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/argument_taken_fixture.c.bytes,4891
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/argument_taken_fixture.c.sha256,fdca8bef08f27959b92de338da047a6e99357caa13ccc01e2d7657b0a194f96b
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/asm_body_calls.h.bytes,2979
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/asm_body_calls.h.sha256,a6c48b5cec05bb79d6e48fd7a2f27bc40f288903e4d984422d3d843cef7aafca
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/asm_control_effects.h.bytes,14164
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/asm_control_effects.h.sha256,d9c38705d91734364a8e246614cd195cb1dfa4df33afe88e7b9ab5d02c7c7070
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/asm_memory_effects.h.bytes,23549
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/asm_memory_effects.h.sha256,7553c10df888b8bcfeb9faed3d37866dd959c142ea0b74c78eb245d8be8a1bcb
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/clobber_fixture.c.bytes,598
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/clobber_fixture.c.sha256,8bbf611f12fc5dcd446d210e1ff43a61b11d94137775bc3fa96c5803d7ae62a5
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/copy_open_fixture.c.bytes,428
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/copy_open_fixture.c.sha256,8a200c45afd416b0a5fdce3a8f50211941fb47eeb391abb85cd8f5330119aa21
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/cross_field_store.ll.bytes,3658
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/cross_field_store.ll.sha256,d52d70a3d3a691d284f87f7b2827c8bbe7bd281948e6c1340dd5320839cbdd07
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/escape_fixture.c.bytes,582
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/escape_fixture.c.sha256,fb31d7068fd65d24fcd6afd0c0ae0947befc85d24cc2e040c3410400f24807e2
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/fixture.c.bytes,6743
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/fixture.c.sha256,58c2142252f263c87ec564a6611359ea0a348558df3cdb2fd8c9da8096f3a55b
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/indexed_fixture.c.bytes,399
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/indexed_fixture.c.sha256,a93db5d3cbc21775a2f6eeab827e442dded0a575196a2942b3deafbd749a2ba1
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/indirect_effect_fixture.c.bytes,244
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/indirect_effect_fixture.c.sha256,9af8b7f32a6c4fba17599f26c7888161d27458daca65f1a204f100a2943c215a
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/integer_fixture.c.bytes,286
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/integer_fixture.c.sha256,874adb2607e2dc4ec74f4733a73c4bc900113096f26ad94f54e15ccfa73f51c4
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/lower.h.bytes,46327
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/lower.h.sha256,c86e0b725191f3468bd0692c61956b67302e2943aec3346665e5e37db4932275
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/mapping_fixture.c.bytes,482
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/mapping_fixture.c.sha256,0b10144e2b2211c55d94ce95b3aaba6ac3388b9a718593c75099dd886aa65233
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/masked_store.ll.bytes,396
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/masked_store.ll.sha256,797dabb705247218ec4b1b96cbc5d8cd5413a12a3f80060a81910a1f539569ea
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/object_copy_fixture.c.bytes,790
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/object_copy_fixture.c.sha256,db3e3658cd11bd9b5c1a30ac68d5f6a7a87c912f7c9410849b45e7725cc243b0
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/object_copy_open_fixture.c.bytes,470
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/object_copy_open_fixture.c.sha256,f2e5416ede54cd776184864a416ad8e30a6d1bf1bc2b1a32170d036638f7ae9b
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/object_copy_prototype_fixture.c.bytes,547
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/object_copy_prototype_fixture.c.sha256,f0136155ccdc317ddce02d7ed95473fae0ccc522f4ffcfcbb2eb58599cf01875
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/opaque_fixture.c.bytes,289
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/opaque_fixture.c.sha256,90aa5757575d01552697d29f1c352d7a745377c9104a84a485319b425266baf9
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/open_fixture.c.bytes,1077
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/open_fixture.c.sha256,db66ef2511e124adb5e5606cb2139a62ebd815dba1e974255ad778830ca578a3
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/partial_store.ll.bytes,423
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/partial_store.ll.sha256,28c24fcd942698c2ed9f2a519bd8e7181ae4477e44a0852071b0538f9fa69a7a
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/specialize.h.bytes,29428
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/specialize.h.sha256,3771a0511b6f74981adeb065622777447bcb8314610875d13344d12d7819ce55
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/test.py.bytes,51860
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/test.py.sha256,54bc6472b317c91fa358c6ba490cef5b40faae833295adff9a6bd28eaf759450
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/test_asm_memory_effects.cpp.bytes,18472
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/test_asm_memory_effects.cpp.sha256,c886bf27337b656c7c11d9c54e889f923369c16002c24e82f0ce943623a71794
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/test_callback_values.cpp.bytes,7233
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/indirect_calls/test_callback_values.cpp.sha256,eab39a8e6cd423ae91e1c4c0c84babe09bd63cb828f0efafaae4bf6529aca1d8
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_function_lifter.h.bytes,100016
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_function_lifter.h.sha256,efb2f54a240b1c99b880c7b69db399b9bbec1d42740837a0a76cf28625473486
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_immediate_constraints.h.bytes,667
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_immediate_constraints.h.sha256,b30d8e459d905a7d05a33889b56fafe93c866af9f5ddcf89726211f4a53ca02f
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_inline_constraints.h.bytes,8032
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_inline_constraints.h.sha256,cb7cbcc920c9daede142e2687f555ab96ccb657317cdd5e345d40294f2dadd15
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_lifter.h.bytes,104058
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_lifter.h.sha256,d0ac22ec6c486710dbb774ffbee89d5e0efaa5e9d07ff7732b4a2523df1fdcbc
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_object.h.bytes,6367
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_object.h.sha256,8c0fed5ad4c21161848c3c3eae9da34d467a84af8f69c6a4094985bd65384dfa
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_object_assembler.h.bytes,2805
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_object_assembler.h.sha256,83f4a20de90ffef08768655a66f297a606a2aaa8c8d7c8dabd6743f37d9b6058
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_private_frames.h.bytes,23392
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_private_frames.h.sha256,5f2e437883cc0cc5f590414e30531b6d27b56e30ae3302dd08f0e64f2fbd9f2c
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_sections.h.bytes,7880
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_sections.h.sha256,7e1beb51c5e5b2a103c0c8445cf057691d9692c8315255e08f900f05f3e2b1bd
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_vector_state.h.bytes,31596
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/asm_vector_state.h.sha256,34b83c3d49e4f5c8420ad94ae8c920354b88f22373890e7009a18470875dbcd0
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/koperation_binding.h.bytes,1267
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/koperation_binding.h.sha256,4f62bb8e6cd043900f92d50be54b96818901a265952f54bab4694854e727c9fe
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/koperation_emitter.h.bytes,7032
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/koperation_emitter.h.sha256,2be4c0461664c9a02779b41f062d4002f27be236b9cdb3541bf6c43549b1f30b
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/koperation_result.h.bytes,3662
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/koperation_result.h.sha256,971726a9d7dede6352b45b07f8986cc31cd9be7dac2cdedb7fa560855dcc1346
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/mc_instruction_stream.h.bytes,4516
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/plan/mc_instruction_stream.h.sha256,698976531082a08cf5fabf24f1ad30a1d4a024af7e26a7cc92097ff24aa7a1b2
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/binding.h.bytes,969
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/binding.h.sha256,c05aff3e76d84321a13f2bf0af0d8307fad7347af1533d8d4c0d638ef87bce10
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/build.sh.bytes,396
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/build.sh.sha256,2e1a0aa81a0be72e95be32e61258a4a1834b2b33eb90b19f926b913f9dfe7723
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/constant_effect_fixture.c.bytes,2271
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/constant_effect_fixture.c.sha256,c54522226f363c13404bc2b56f3e73aa82f35a4ae7b117e3b5e2d99a85768c84
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/effect_fixture.c.bytes,2787
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/effect_fixture.c.sha256,975c642f8017fe130014df5a4f6aed40db3b462320fe84eb46cef36202e1e3f1
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/field_fixture.c.bytes,1544
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/field_fixture.c.sha256,96b2ccc7a9de409b627946f37f357a296723cf756cc13b869761f6f1f29bd19d
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/fixture.c.bytes,883
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/fixture.c.sha256,72aa69dc641da04fb12a177e5a89c256456e296febe93e6b65246f4a7a686578
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/indirect_calls.h.bytes,116337
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/indirect_calls.h.sha256,fe549c83790f14316a957188229f170f9317834859ea5e4878408d56c4a23b0c
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/mutable_effect_fixture.c.bytes,1094
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/mutable_effect_fixture.c.sha256,f68581b2748b7b9427f0f07e00f1ef1142ee5ff1e46ad0b08e6d41df767bbea9
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/paired_field_fixture.c.bytes,3016
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/paired_field_fixture.c.sha256,51022146b22e8c4a7653cc36594a60d56bbedf948aa6e3a65347fd4dc52100e0
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/pass.cpp.bytes,115515
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/pass.cpp.sha256,fee4885b93f6feaa0b6609dd4b0fc058b075d03996287937117ec70b69c1ae78
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/subobject_fixture.c.bytes,958
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/subobject_fixture.c.sha256,7858f810d1978ed99bbb27bf72cb17179529a0eb8749400aa8622c74f931a1a8
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/test.py.bytes,21939
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/test.py.sha256,47612d1a977503c795264e05f4e7e4176814abebeff2acf5a326e7cb12f0cf4b
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/test_object_types.cpp.bytes,209499
+sc-hub-source-20261010/files.json,0,json,baseline/tools/componentizer/static_calls/test_object_types.cpp.sha256,0571fbfb6b8e1cbc0708df131d8c4dfc9dc7bf5196b201de8ce536b61bf21b8c
+sc-hub-source-20261010/files.json,0,json,baseline-build-exit.json.bytes,16
+sc-hub-source-20261010/files.json,0,json,baseline-build-exit.json.sha256,124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01
+sc-hub-source-20261010/files.json,0,json,baseline-build.json.bytes,422
+sc-hub-source-20261010/files.json,0,json,baseline-build.json.sha256,ebc9ecfa7c45929b314cf9b844ce090b0bf0ed24e0a446092de18692693cffc0
+sc-hub-source-20261010/files.json,0,json,baseline-build.log.bytes,0
+sc-hub-source-20261010/files.json,0,json,baseline-build.log.sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-source-20261010/files.json,0,json,baseline-probe-exit.json.bytes,16
+sc-hub-source-20261010/files.json,0,json,baseline-probe-exit.json.sha256,124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01
+sc-hub-source-20261010/files.json,0,json,baseline-probe.cpp.bytes,1749
+sc-hub-source-20261010/files.json,0,json,baseline-probe.cpp.sha256,6ca1c9339b71f036d04a436c72b568a3aadec568e8a24560e844bcfc3807124f
+sc-hub-source-20261010/files.json,0,json,baseline-probe.log.bytes,0
+sc-hub-source-20261010/files.json,0,json,baseline-probe.log.sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-source-20261010/files.json,0,json,baseline-run.json.bytes,162
+sc-hub-source-20261010/files.json,0,json,baseline-run.json.sha256,5d59fd2e0462c637b62498d459e863d369e05c5c3e9b0128db578dfe434c11c5
+sc-hub-source-20261010/files.json,0,json,baseline.jsonl.bytes,3658
+sc-hub-source-20261010/files.json,0,json,baseline.jsonl.sha256,0440ae7e51e0182400f866007899c5e71243534b4e65f11cf115e466e6f6da16
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/btf_image.h.bytes,1970
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/btf_image.h.sha256,deb67685885950531d373841bb629559adc7d636846f6b9fdf2ddeb63de9080e
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/btf_image_types.h.bytes,25568
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/btf_image_types.h.sha256,536208eb6406781aa33825ed95cd305ea14d5380d7f2847804145e95d8a4e939
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/btf_storage_types.h.bytes,9322
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/btf_storage_types.h.sha256,03813e1b3ad0273cac6e9190766349f1296a4c3c101d3c1664e57b54614e2994
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/component_link/parameter_debug.h.bytes,9055
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/component_link/parameter_debug.h.sha256,6fdd414b853765935c4f6b0b2a27c9760d5a408b2e9daf5a1098e51595cf8a76
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/component_link/promoted_pointer_debug.h.bytes,13200
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/component_link/promoted_pointer_debug.h.sha256,2237e5824d5a8035207e1512711680ea16260ae0a2db62bd0a9e5839a6cc6418
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/component_link/unit_types.h.bytes,6170
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/component_link/unit_types.h.sha256,0683a0df8ba09d814d9008e5e9b3f6dd4261fe633270a28ba1478ea83e2490db
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/debug_linkage.h.bytes,5657
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/debug_linkage.h.sha256,8bae43e57f15bdae0917e77f7d4ef2105c0cf3421e30cf40c37826291f8de722
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/idioms/percpu_address.h.bytes,2919
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/idioms/percpu_address.h.sha256,94779fc7da558807ef2134b3a197251bb960041e1a86cf51b67e83d9f2844f9f
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/idioms/percpu_current_offset.h.bytes,3782
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/idioms/percpu_current_offset.h.sha256,2bce7992994f3401807d5d05d1d29f5d8b73adea4795d57d539ea1c473846db9
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/idioms/percpu_effects.h.bytes,3098
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/idioms/percpu_effects.h.sha256,a24aadcaafce38f5a6e3528d319add2287ea89643e6e98f62252e24002f379ea
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/idioms/wide_divide.h.bytes,1866
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/idioms/wide_divide.h.sha256,3fdf96b802f4ea347ca2245c4b07489775a1d0572f16935569da6065708bc99c
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/idioms/x86_local_effects.h.bytes,1942
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/idioms/x86_local_effects.h.sha256,7b4f55576c94814650daa33af7b0409534f0dfea70039286fa8197fc3466ec54
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/idioms/x86_locked_effects.h.bytes,1801
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/idioms/x86_locked_effects.h.sha256,81728e7671742b0ccc66fd9f43104bd45cc1918a782a1efb2db8ed63053bcb4f
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/argument_escape_fixture.c.bytes,2143
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/argument_escape_fixture.c.sha256,7f30a309b5a3cf2264e68fc48141fdc796b875ecca08c8b3822886ef61b6c391
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/argument_fixture.c.bytes,411
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/argument_fixture.c.sha256,838ef94793e4ef3775e2d29dc95271360696b50273216239413b646b2dcedcca
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/argument_taken_fixture.c.bytes,4891
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/argument_taken_fixture.c.sha256,fdca8bef08f27959b92de338da047a6e99357caa13ccc01e2d7657b0a194f96b
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/asm_body_calls.h.bytes,2979
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/asm_body_calls.h.sha256,a6c48b5cec05bb79d6e48fd7a2f27bc40f288903e4d984422d3d843cef7aafca
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/asm_control_effects.h.bytes,14164
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/asm_control_effects.h.sha256,d9c38705d91734364a8e246614cd195cb1dfa4df33afe88e7b9ab5d02c7c7070
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/asm_memory_effects.h.bytes,23549
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/asm_memory_effects.h.sha256,7553c10df888b8bcfeb9faed3d37866dd959c142ea0b74c78eb245d8be8a1bcb
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/clobber_fixture.c.bytes,598
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/clobber_fixture.c.sha256,8bbf611f12fc5dcd446d210e1ff43a61b11d94137775bc3fa96c5803d7ae62a5
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/copy_open_fixture.c.bytes,428
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/copy_open_fixture.c.sha256,8a200c45afd416b0a5fdce3a8f50211941fb47eeb391abb85cd8f5330119aa21
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/cross_field_store.ll.bytes,3658
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/cross_field_store.ll.sha256,d52d70a3d3a691d284f87f7b2827c8bbe7bd281948e6c1340dd5320839cbdd07
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/escape_fixture.c.bytes,582
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/escape_fixture.c.sha256,fb31d7068fd65d24fcd6afd0c0ae0947befc85d24cc2e040c3410400f24807e2
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/fixture.c.bytes,6743
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/fixture.c.sha256,58c2142252f263c87ec564a6611359ea0a348558df3cdb2fd8c9da8096f3a55b
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/indexed_fixture.c.bytes,399
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/indexed_fixture.c.sha256,a93db5d3cbc21775a2f6eeab827e442dded0a575196a2942b3deafbd749a2ba1
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/indirect_effect_fixture.c.bytes,244
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/indirect_effect_fixture.c.sha256,9af8b7f32a6c4fba17599f26c7888161d27458daca65f1a204f100a2943c215a
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/integer_fixture.c.bytes,286
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/integer_fixture.c.sha256,874adb2607e2dc4ec74f4733a73c4bc900113096f26ad94f54e15ccfa73f51c4
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/lower.h.bytes,46327
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/lower.h.sha256,c86e0b725191f3468bd0692c61956b67302e2943aec3346665e5e37db4932275
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/mapping_fixture.c.bytes,482
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/mapping_fixture.c.sha256,0b10144e2b2211c55d94ce95b3aaba6ac3388b9a718593c75099dd886aa65233
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/masked_store.ll.bytes,396
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/masked_store.ll.sha256,797dabb705247218ec4b1b96cbc5d8cd5413a12a3f80060a81910a1f539569ea
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/object_copy_fixture.c.bytes,790
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/object_copy_fixture.c.sha256,db3e3658cd11bd9b5c1a30ac68d5f6a7a87c912f7c9410849b45e7725cc243b0
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/object_copy_open_fixture.c.bytes,470
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/object_copy_open_fixture.c.sha256,f2e5416ede54cd776184864a416ad8e30a6d1bf1bc2b1a32170d036638f7ae9b
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/object_copy_prototype_fixture.c.bytes,547
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/object_copy_prototype_fixture.c.sha256,f0136155ccdc317ddce02d7ed95473fae0ccc522f4ffcfcbb2eb58599cf01875
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/opaque_fixture.c.bytes,289
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/opaque_fixture.c.sha256,90aa5757575d01552697d29f1c352d7a745377c9104a84a485319b425266baf9
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/open_fixture.c.bytes,1077
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/open_fixture.c.sha256,db66ef2511e124adb5e5606cb2139a62ebd815dba1e974255ad778830ca578a3
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/partial_store.ll.bytes,423
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/partial_store.ll.sha256,28c24fcd942698c2ed9f2a519bd8e7181ae4477e44a0852071b0538f9fa69a7a
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/specialize.h.bytes,29428
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/specialize.h.sha256,3771a0511b6f74981adeb065622777447bcb8314610875d13344d12d7819ce55
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/test.py.bytes,51860
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/test.py.sha256,54bc6472b317c91fa358c6ba490cef5b40faae833295adff9a6bd28eaf759450
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/test_asm_memory_effects.cpp.bytes,18472
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/test_asm_memory_effects.cpp.sha256,c886bf27337b656c7c11d9c54e889f923369c16002c24e82f0ce943623a71794
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/test_callback_values.cpp.bytes,7233
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/indirect_calls/test_callback_values.cpp.sha256,eab39a8e6cd423ae91e1c4c0c84babe09bd63cb828f0efafaae4bf6529aca1d8
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_function_lifter.h.bytes,100016
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_function_lifter.h.sha256,efb2f54a240b1c99b880c7b69db399b9bbec1d42740837a0a76cf28625473486
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_immediate_constraints.h.bytes,667
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_immediate_constraints.h.sha256,b30d8e459d905a7d05a33889b56fafe93c866af9f5ddcf89726211f4a53ca02f
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_inline_constraints.h.bytes,8032
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_inline_constraints.h.sha256,cb7cbcc920c9daede142e2687f555ab96ccb657317cdd5e345d40294f2dadd15
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_lifter.h.bytes,104058
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_lifter.h.sha256,d0ac22ec6c486710dbb774ffbee89d5e0efaa5e9d07ff7732b4a2523df1fdcbc
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_object.h.bytes,6367
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_object.h.sha256,8c0fed5ad4c21161848c3c3eae9da34d467a84af8f69c6a4094985bd65384dfa
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_object_assembler.h.bytes,2805
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_object_assembler.h.sha256,83f4a20de90ffef08768655a66f297a606a2aaa8c8d7c8dabd6743f37d9b6058
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_private_frames.h.bytes,23392
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_private_frames.h.sha256,5f2e437883cc0cc5f590414e30531b6d27b56e30ae3302dd08f0e64f2fbd9f2c
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_sections.h.bytes,7880
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_sections.h.sha256,7e1beb51c5e5b2a103c0c8445cf057691d9692c8315255e08f900f05f3e2b1bd
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_vector_state.h.bytes,31596
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/asm_vector_state.h.sha256,34b83c3d49e4f5c8420ad94ae8c920354b88f22373890e7009a18470875dbcd0
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/koperation_binding.h.bytes,1267
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/koperation_binding.h.sha256,4f62bb8e6cd043900f92d50be54b96818901a265952f54bab4694854e727c9fe
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/koperation_emitter.h.bytes,7032
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/koperation_emitter.h.sha256,2be4c0461664c9a02779b41f062d4002f27be236b9cdb3541bf6c43549b1f30b
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/koperation_result.h.bytes,3662
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/koperation_result.h.sha256,971726a9d7dede6352b45b07f8986cc31cd9be7dac2cdedb7fa560855dcc1346
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/mc_instruction_stream.h.bytes,4516
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/plan/mc_instruction_stream.h.sha256,698976531082a08cf5fabf24f1ad30a1d4a024af7e26a7cc92097ff24aa7a1b2
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/binding.h.bytes,969
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/binding.h.sha256,c05aff3e76d84321a13f2bf0af0d8307fad7347af1533d8d4c0d638ef87bce10
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/build.sh.bytes,396
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/build.sh.sha256,2e1a0aa81a0be72e95be32e61258a4a1834b2b33eb90b19f926b913f9dfe7723
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/constant_effect_fixture.c.bytes,2271
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/constant_effect_fixture.c.sha256,c54522226f363c13404bc2b56f3e73aa82f35a4ae7b117e3b5e2d99a85768c84
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/effect_fixture.c.bytes,2787
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/effect_fixture.c.sha256,975c642f8017fe130014df5a4f6aed40db3b462320fe84eb46cef36202e1e3f1
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/field_fixture.c.bytes,1544
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/field_fixture.c.sha256,96b2ccc7a9de409b627946f37f357a296723cf756cc13b869761f6f1f29bd19d
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/fixture.c.bytes,883
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/fixture.c.sha256,72aa69dc641da04fb12a177e5a89c256456e296febe93e6b65246f4a7a686578
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/indirect_calls.h.bytes,116337
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/indirect_calls.h.sha256,fe549c83790f14316a957188229f170f9317834859ea5e4878408d56c4a23b0c
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/mutable_effect_fixture.c.bytes,1094
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/mutable_effect_fixture.c.sha256,f68581b2748b7b9427f0f07e00f1ef1142ee5ff1e46ad0b08e6d41df767bbea9
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/paired_field_fixture.c.bytes,3016
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/paired_field_fixture.c.sha256,51022146b22e8c4a7653cc36594a60d56bbedf948aa6e3a65347fd4dc52100e0
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/pass.cpp.bytes,116561
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/pass.cpp.sha256,0906a4b825425707e8c94870900aed83d78a18a3bd847ba5ea3fb62bacda7886
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/subobject_fixture.c.bytes,958
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/subobject_fixture.c.sha256,7858f810d1978ed99bbb27bf72cb17179529a0eb8749400aa8622c74f931a1a8
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/test.py.bytes,21939
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/test.py.sha256,47612d1a977503c795264e05f4e7e4176814abebeff2acf5a326e7cb12f0cf4b
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/test_object_types.cpp.bytes,211985
+sc-hub-source-20261010/files.json,0,json,candidate/tools/componentizer/static_calls/test_object_types.cpp.sha256,1f44e4545d3ab72ff39c0388664d90528ad7529a0ead67bb7ae53bed67e04642
+sc-hub-source-20261010/files.json,0,json,candidate-build-exit.json.bytes,16
+sc-hub-source-20261010/files.json,0,json,candidate-build-exit.json.sha256,124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01
+sc-hub-source-20261010/files.json,0,json,candidate-build.json.bytes,424
+sc-hub-source-20261010/files.json,0,json,candidate-build.json.sha256,08f5df820fcd040b7c3a892c6b1b4f33fd05b70d7af1f0894584982d21681c27
+sc-hub-source-20261010/files.json,0,json,candidate-build.log.bytes,0
+sc-hub-source-20261010/files.json,0,json,candidate-build.log.sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-source-20261010/files.json,0,json,candidate-probe-exit.json.bytes,16
+sc-hub-source-20261010/files.json,0,json,candidate-probe-exit.json.sha256,124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01
+sc-hub-source-20261010/files.json,0,json,candidate-probe.cpp.bytes,1750
+sc-hub-source-20261010/files.json,0,json,candidate-probe.cpp.sha256,26290f7e489802c1c20410d5525c2293477f821121b59389492a7b732f02320a
+sc-hub-source-20261010/files.json,0,json,candidate-probe.log.bytes,0
+sc-hub-source-20261010/files.json,0,json,candidate-probe.log.sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-source-20261010/files.json,0,json,candidate-run.json.bytes,163
+sc-hub-source-20261010/files.json,0,json,candidate-run.json.sha256,9c44897370880ff076a72237c9bd582f2d06231950713e83e066b3e6e3bbca6d
+sc-hub-source-20261010/files.json,0,json,candidate.jsonl.bytes,3894
+sc-hub-source-20261010/files.json,0,json,candidate.jsonl.sha256,4becbedd95937bb4c434a54274a155ac9007b00008d1fd69580cd342a702e10d
+sc-hub-source-20261010/files.json,0,json,canonical-references.json.bytes,342
+sc-hub-source-20261010/files.json,0,json,canonical-references.json.sha256,d29ad24b97b0c61c4dad367c96f0f3ff03404c2580e44ab8c485d05991174475
+sc-hub-source-20261010/files.json,0,json,check.py.bytes,2287
+sc-hub-source-20261010/files.json,0,json,check.py.sha256,0501ff97ee4297569a075e7bfd42cfef02aca9cc21f18761ef696ff4e2616752
+sc-hub-source-20261010/files.json,0,json,controls-build-exit.json.bytes,16
+sc-hub-source-20261010/files.json,0,json,controls-build-exit.json.sha256,124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01
+sc-hub-source-20261010/files.json,0,json,controls-build.json.bytes,471
+sc-hub-source-20261010/files.json,0,json,controls-build.json.sha256,34807836771718ca9acdbbf7ab474b20aa58bf423bf2ff61f696be6a5ce3d523
+sc-hub-source-20261010/files.json,0,json,controls-build.log.bytes,0
+sc-hub-source-20261010/files.json,0,json,controls-build.log.sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-source-20261010/files.json,0,json,controls-exit.json.bytes,16
+sc-hub-source-20261010/files.json,0,json,controls-exit.json.sha256,124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01
+sc-hub-source-20261010/files.json,0,json,controls-run.json.bytes,141
+sc-hub-source-20261010/files.json,0,json,controls-run.json.sha256,6ca6525f463c02849f01d8fb15d2eb2286f4c50f745678201fb5fa8a64493313
+sc-hub-source-20261010/files.json,0,json,controls-stderr.log.bytes,1751
+sc-hub-source-20261010/files.json,0,json,controls-stderr.log.sha256,01e1f6aa7174cb38f145804be50d24babeaf0f46b5325e6b0051da3b63c77bd7
+sc-hub-source-20261010/files.json,0,json,controls.log.bytes,6138
+sc-hub-source-20261010/files.json,0,json,controls.log.sha256,be70a8f276fe4e3288a4acbd69955d54ce8b921b79cd11359a7c1c9a7e0309d2
+sc-hub-source-20261010/files.json,0,json,delta.json.bytes,2693
+sc-hub-source-20261010/files.json,0,json,delta.json.sha256,a8e2ecb7a467497468620d676813f09268f4c4fbb1891ba15ff773bf1d64ccfd
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-build-exit.json.bytes,16
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-build-exit.json.sha256,124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-build.json.bytes,422
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-build.json.sha256,ebc9ecfa7c45929b314cf9b844ce090b0bf0ed24e0a446092de18692693cffc0
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-build.log.bytes,0
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-build.log.sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-probe-exit.json.bytes,16
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-probe-exit.json.sha256,d26b0745a1a2f3d452def2624b3b0bcc425124b18690dbf694f4de0ff91cb07e
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-probe.cpp.bytes,1842
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-probe.cpp.sha256,20afb1867ea9258385efe3483fbd35bfc0f0505cfe4b86c86ca6237994277bb2
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-probe.log.bytes,31
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-probe.log.sha256,d5a9e3dc42c76d7c3346c9ab8844bac3a3c9a6bc17cb2fbf3d72654818b47cc9
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-run.json.bytes,162
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline-run.json.sha256,5d59fd2e0462c637b62498d459e863d369e05c5c3e9b0128db578dfe434c11c5
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline.jsonl.bytes,3658
+sc-hub-source-20261010/files.json,0,json,first-attempt/baseline.jsonl.sha256,0440ae7e51e0182400f866007899c5e71243534b4e65f11cf115e466e6f6da16
+sc-hub-source-20261010/files.json,0,json,fixture.bc.bytes,22032
+sc-hub-source-20261010/files.json,0,json,fixture.bc.sha256,60c3103e91bc66753c74f1ad01f6010a1e1c0b0d08cc960afd6fc7a628b48e58
+sc-hub-source-20261010/files.json,0,json,fixture.o.bytes,32520
+sc-hub-source-20261010/files.json,0,json,fixture.o.sha256,f58239d920768f3c9c3446ca62a7222dfe70a48fa460a5155427c9661e257ed1
+sc-hub-source-20261010/files.json,0,json,fixture.o.ambiguous-effect.btf.bytes,9298
+sc-hub-source-20261010/files.json,0,json,fixture.o.ambiguous-effect.btf.sha256,9788eddb04e52454361c9468790e125dcccada1b360205e4a9e7eb7e120de671
+sc-hub-source-20261010/files.json,0,json,fixture.o.array-index.btf.bytes,7161
+sc-hub-source-20261010/files.json,0,json,fixture.o.array-index.btf.sha256,ecbadf0f866ae1f273a18d0262eea08e65be132ba0724a7afc2ba9da73d6d3a3
+sc-hub-source-20261010/files.json,0,json,fixture.o.arrays.btf.bytes,9763
+sc-hub-source-20261010/files.json,0,json,fixture.o.arrays.btf.sha256,13b2ad059d5aec2e3d3510767ba4c6bce9b045de7994e5aea34cb5ae8304a731
+sc-hub-source-20261010/files.json,0,json,fixture.o.bitfield-storage.btf.bytes,9163
+sc-hub-source-20261010/files.json,0,json,fixture.o.bitfield-storage.btf.sha256,4a28071015884acd15b499a19a8ecea9058ad9ad33a8eb8f5e5beb06c038de85
+sc-hub-source-20261010/files.json,0,json,fixture.o.duplicate.btf.bytes,7663
+sc-hub-source-20261010/files.json,0,json,fixture.o.duplicate.btf.sha256,a6c6d164254d5345e70fc8be478c46d0ee58775b70221fd02c0f8dfcaf8b2050
+sc-hub-source-20261010/files.json,0,json,fixture.o.first-member.btf.bytes,9250
+sc-hub-source-20261010/files.json,0,json,fixture.o.first-member.btf.sha256,ecf2a42cadd38d2239db24dd78bdc8209dbdf08ce758869889a14d8960d9118f
+sc-hub-source-20261010/files.json,0,json,fixture.o.indexed-erasure.btf.bytes,7047
+sc-hub-source-20261010/files.json,0,json,fixture.o.indexed-erasure.btf.sha256,d97ce4b338f0510f9dccbf7663dc9401d4e2be0430e9e9162399fc8bf37bbb7a
+sc-hub-source-20261010/files.json,0,json,fixture.o.indexed.btf.bytes,7153
+sc-hub-source-20261010/files.json,0,json,fixture.o.indexed.btf.sha256,666b3d8c29a93604f27ac0d3536242e0bc43d43e0b270f54397289bb8fd5ddff
+sc-hub-source-20261010/files.json,0,json,fixture.o.instances.btf.bytes,9560
+sc-hub-source-20261010/files.json,0,json,fixture.o.instances.btf.sha256,45fdb93935c4fccffc89fb02f6c53a7aac4b1d82976e8d7bc29e5cae72ec373a
+sc-hub-source-20261010/files.json,0,json,fixture.o.producer-controls.btf.bytes,7615
+sc-hub-source-20261010/files.json,0,json,fixture.o.producer-controls.btf.sha256,92b8f26c9e919d088e852f135c1c9272f85df056a117602a5aacb46cc1fc2cae
+sc-hub-source-20261010/files.json,0,json,source-change.patch.bytes,5698
+sc-hub-source-20261010/files.json,0,json,source-change.patch.sha256,a7e0548edf6b1df77a9896d74c7c37eae3ec671533beda5cde932c34bebe49cd
+sc-hub-source-20261010/files.json,0,json,summary.json.bytes,756
+sc-hub-source-20261010/files.json,0,json,summary.json.sha256,cf393dd0bb0cc3f552dd9260a71b98f84673420a0154a16ef9d48ede18cfe7bf
+sc-hub-source-20261010/files.json,0,json,toolchain.json.bytes,214
+sc-hub-source-20261010/files.json,0,json,toolchain.json.sha256,2d198f06d3468709428071d00b716f648a7a0121b85e0c687134c6924d1af473
+sc-hub-source-20261010/files.json,0,json,tracepoint.ll.bytes,30144
+sc-hub-source-20261010/files.json,0,json,tracepoint.ll.sha256,4530a4777dd1e7ae0b1884e36954c7a6419fdca60c6944f3dabf06f31ebd65ce
+sc-hub-source-20261010/files.json,0,json,uses.cpp.bytes,1121
+sc-hub-source-20261010/files.json,0,json,uses.cpp.sha256,de3ea5b48b20dcfbc7715473adfc7ca3da67fc03b0cffd752d30c3c8cc63eae2
+sc-hub-source-20261010/files.json,0,json,wk-status.md.bytes,3767
+sc-hub-source-20261010/files.json,0,json,wk-status.md.sha256,6c709f01572f2f6b7696c88eaf6d1a3c51a9fc53ef3e76f0e46b3b7a59ffdde4
+sc-hub-source-20261010/baseline-build.json,0,json,.length,19
+sc-hub-source-20261010/baseline-build.json,0,json,[0],clang++
+sc-hub-source-20261010/baseline-build.json,0,json,[1],-O1
+sc-hub-source-20261010/baseline-build.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-hub-source-20261010/baseline-build.json,0,json,[3],results/sc-hub-source-20261010/baseline-probe.cpp
+sc-hub-source-20261010/baseline-build.json,0,json,[4],-o
+sc-hub-source-20261010/baseline-build.json,0,json,[5],results/sc-hub-source-20261010/baseline-probe
+sc-hub-source-20261010/baseline-build.json,0,json,[6],-I/usr/lib/llvm-18/include
+sc-hub-source-20261010/baseline-build.json,0,json,[7],-std=c++17
+sc-hub-source-20261010/baseline-build.json,0,json,[8],-fno-exceptions
+sc-hub-source-20261010/baseline-build.json,0,json,[9],-funwind-tables
+sc-hub-source-20261010/baseline-build.json,0,json,[10],-D_GNU_SOURCE
+sc-hub-source-20261010/baseline-build.json,0,json,[11],-D__STDC_CONSTANT_MACROS
+sc-hub-source-20261010/baseline-build.json,0,json,[12],-D__STDC_FORMAT_MACROS
+sc-hub-source-20261010/baseline-build.json,0,json,[13],-D__STDC_LIMIT_MACROS
+sc-hub-source-20261010/baseline-build.json,0,json,[14],-L/usr/lib/llvm-18/lib
+sc-hub-source-20261010/baseline-build.json,0,json,[15],-lLLVM-18
+sc-hub-source-20261010/baseline-build.json,0,json,[16],-l:libbpf.so.1
+sc-hub-source-20261010/baseline-build.json,0,json,[17],-lelf
+sc-hub-source-20261010/baseline-build.json,0,json,[18],-lz
+sc-hub-source-20261010/controls-run.json,0,json,.length,3
+sc-hub-source-20261010/controls-run.json,0,json,[0],results/sc-hub-source-20261010/compiler-controls
+sc-hub-source-20261010/controls-run.json,0,json,[1],results/sc-hub-source-20261010/fixture.bc
+sc-hub-source-20261010/controls-run.json,0,json,[2],results/sc-hub-source-20261010/fixture.o
+sc-hub-source-20261010/baseline-run.json,0,json,.length,3
+sc-hub-source-20261010/baseline-run.json,0,json,[0],results/sc-hub-source-20261010/baseline-probe
+sc-hub-source-20261010/baseline-run.json,0,json,[1],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-hub-source-20261010/baseline-run.json,0,json,[2],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-hub-source-20261010/toolchain.json,0,json,clang,"Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+"
+sc-hub-source-20261010/toolchain.json,0,json,llvm,"18.1.3
+"
+sc-hub-source-20261010/toolchain.json,0,json,git_head,"f92f280fdde589a0e36f599a953ed81af6644dde
+"
+sc-hub-source-20261010/candidate-build-exit.json,0,json,exit_code,0
+sc-hub-source-20261010/controls-exit.json,0,json,exit_code,0
+sc-hub-source-20261010/first-attempt/baseline-build-exit.json,0,json,exit_code,0
+sc-hub-source-20261010/first-attempt/baseline-probe-exit.json,0,json,exit_code,2
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,.length,19
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[0],clang++
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[1],-O1
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[3],results/sc-hub-source-20261010/baseline-probe.cpp
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[4],-o
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[5],results/sc-hub-source-20261010/baseline-probe
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[6],-I/usr/lib/llvm-18/include
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[7],-std=c++17
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[8],-fno-exceptions
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[9],-funwind-tables
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[10],-D_GNU_SOURCE
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[11],-D__STDC_CONSTANT_MACROS
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[12],-D__STDC_FORMAT_MACROS
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[13],-D__STDC_LIMIT_MACROS
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[14],-L/usr/lib/llvm-18/lib
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[15],-lLLVM-18
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[16],-l:libbpf.so.1
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[17],-lelf
+sc-hub-source-20261010/first-attempt/baseline-build.json,0,json,[18],-lz
+sc-hub-source-20261010/first-attempt/baseline-run.json,0,json,.length,3
+sc-hub-source-20261010/first-attempt/baseline-run.json,0,json,[0],results/sc-hub-source-20261010/baseline-probe
+sc-hub-source-20261010/first-attempt/baseline-run.json,0,json,[1],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-hub-source-20261010/first-attempt/baseline-run.json,0,json,[2],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-hub-source-20261010/controls-stderr.log,1,observation,text,Native fixed-array elements and first flexible-tail element identify containers; bounds and nominal identity remain separate: pass
+sc-hub-source-20261010/controls-stderr.log,2,observation,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-hub-source-20261010/controls-stderr.log,2,field,expected,16
+sc-hub-source-20261010/controls-stderr.log,2,field,same,16
+sc-hub-source-20261010/controls-stderr.log,2,field,frozen,16
+sc-hub-source-20261010/controls-stderr.log,2,field,seeded,16
+sc-hub-source-20261010/controls-stderr.log,2,field,seedless,0
+sc-hub-source-20261010/controls-stderr.log,2,field,different,0
+sc-hub-source-20261010/controls-stderr.log,2,field,erased,0
+sc-hub-source-20261010/controls-stderr.log,2,field,nullable,0
+sc-hub-source-20261010/controls-stderr.log,2,field,links,88
+sc-hub-source-20261010/controls-stderr.log,2,field,loaded,88
+sc-hub-source-20261010/controls-stderr.log,2,field,mismatched,0
+sc-hub-source-20261010/controls-stderr.log,14,observation,text,identity_phi_container_effects_and_refusals=pass
+sc-hub-source-20261010/controls-stderr.log,14,field,identity_phi_container_effects_and_refusals,pass
+sc-hub-source-20261010/controls-stderr.log,15,observation,text,indexed_record_field_effects_code_transport_and_refusals=pass
+sc-hub-source-20261010/controls-stderr.log,15,field,indexed_record_field_effects_code_transport_and_refusals,pass
+sc-hub-source-20261010/controls-stderr.log,16,observation,text,native_array_member_fields_code_transport_and_refusals=pass
+sc-hub-source-20261010/controls-stderr.log,16,field,native_array_member_fields_code_transport_and_refusals,pass
+sc-hub-source-20261010/controls-stderr.log,18,observation,text,phi_edge_span_refusals_and_write_overlays=pass
+sc-hub-source-20261010/controls-stderr.log,18,field,phi_edge_span_refusals_and_write_overlays,pass
+sc-hub-source-20261010/controls-stderr.log,20,observation,text,nested_phi_intermediate_overlays_refusals=pass
+sc-hub-source-20261010/controls-stderr.log,20,field,nested_phi_intermediate_overlays_refusals,pass
+sc-hub-source-20261010/controls-stderr.log,27,observation,text,native_array_member_source_index_bounds_and_adjacent_callbacks=pass
+sc-hub-source-20261010/controls-stderr.log,27,field,native_array_member_source_index_bounds_and_adjacent_callbacks,pass
+sc-hub-source-20261010/controls-stderr.log,28,observation,text,native_array_member_signed_index_extension_and_source_guards=pass
+sc-hub-source-20261010/controls-stderr.log,28,field,native_array_member_signed_index_extension_and_source_guards,pass
+sc-hub-source-20261010/controls.log,1,observation,text,Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
+sc-hub-source-20261010/controls.log,2,observation,text,"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass"
+sc-hub-source-20261010/controls.log,3,observation,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-hub-source-20261010/controls.log,4,observation,text,"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass"
+sc-hub-source-20261010/controls.log,5,observation,text,"Private addresses selected by bounded load/readonly observers stay confined; foreign storage, writes, capture, overruns, code views and advancing cycles stay unresolved: pass"
+sc-hub-source-20261010/controls.log,6,observation,text,"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass"
+sc-hub-source-20261010/controls.log,7,observation,text,"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass"
+sc-hub-source-20261010/controls.log,8,observation,text,Ambiguous native SSA writes retain unknown values on every callback field without selecting callees: pass
+sc-hub-source-20261010/controls.log,9,observation,text,"Exact code transport retains all native field alternatives; crossing, undominated and incomplete views keep whole storage open: pass"
+sc-hub-source-20261010/controls.log,10,observation,text,"Native containing records retain unknown callback writes before/after a child; ambiguous, smaller, non-dominating parents and overruns refused without partial effects: pass"
+sc-hub-source-20261010/controls.log,11,observation,text,"Aggregate callback copies preserve both containing domains; full zero clears publish NULL for every prototype overlay, partial/nonzero/overrunning clears publish nothing: pass"
+sc-hub-source-20261010/controls.log,12,observation,text,"Erased addresses retain unknown effects on complete dominating native views; containing callback overlays preserved, conflicting/missing/non-dominating views and overruns refused: pass"
+sc-hub-source-20261010/controls.log,13,observation,text,"Unknown code bits retain their bounded native storage field without a guessed prototype or binding; callback overlays preserved, overruns and unknown addresses refused: pass"
+sc-hub-source-20261010/controls.log,14,observation,text,"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass"
+sc-hub-source-20261010/controls.log,15,observation,text,Closed private pointer inputs preserve every actual native parent's callback overlays and formal declarations; unknown/cyclic/external inputs remain open: pass
+sc-hub-source-20261010/controls.log,16,observation,text,"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass"
+sc-hub-source-20261010/controls.log,17,observation,text,"Decoded MC writes retain unknown values on every native callback span; multiple operands, union overlays and read effects preserved, mixed overruns/changed addresses remain global: pass"
+sc-hub-source-20261010/controls.log,18,observation,text,"Bounded partial stores retain unknown producers on every native callback overlay; unrelated ops remain independent, overruns and erased inputs remain global: pass"
+sc-hub-source-20261010/controls.log,19,observation,text,"Ambiguous native record allocations exclude effects only across every matching source view; callback/erased slots, fragments, physical drift, multiple objects and overruns remain unknown: pass"
+sc-hub-source-20261010/controls.log,20,observation,text,Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass
+sc-hub-source-20261010/controls.log,21,observation,text,Union code stores use the unique overlapping native callback field; data spans check every applicable parent; ambiguous/incompatible/non-dominating/unembedded views refused: pass
+sc-hub-source-20261010/controls.log,22,observation,text,Containing native source views combine only at exact embedded offsets; constant/bounded spans preserve callbacks and refuse unrelated views/overruns: pass
+sc-hub-source-20261010/controls.log,23,observation,text,"Complete native bitfield storage retains per-CPU data/callback spans; overlapping bits/code, narrow integers and pointer/byte-array replacements refused: pass"
+sc-hub-source-20261010/controls.log,24,observation,text,"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass"
+sc-hub-source-20261010/controls.log,25,observation,text,Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass
+sc-hub-source-20261010/controls.log,26,observation,text,Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass
+sc-hub-source-20261010/controls.log,27,observation,text,"Array/nested data spans and memory intrinsics distinguished; crossing, union callback and unknown-source effects retained: pass"
+sc-hub-source-20261010/controls.log,28,observation,text,"Bounded variable GEP spans avoid callback slots; crossing, partial code, negative, overrun, unbounded and erased-root accesses refused: pass"
+sc-hub-source-20261010/controls.log,29,observation,text,"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass"
+sc-hub-source-20261010/controls.log,30,observation,text,"MC memory operands retain callback reads/writes, actual widths and source identities; native data/per-CPU spans excluded without changing assembly: pass"
+sc-hub-source-20261010/controls.log,31,observation,text,"Complete zeroed callback slots produce NULL; arrays/nested records resolved, partial/nonzero/unknown/erased/overrun clears leave no partial producer: pass"
+sc-hub-source-20261010/controls.log,32,observation,text,Named register reads/writes have no addressable callback effect; instructions and conservative LLVM attributes retained: pass
+sc-hub-source-20261010/controls.log,33,observation,text,"Complete native stack declarations recover scalar and unnamed record storage; callbacks retained, fragments/size drift/multiple/dynamic/conflicting/erased objects refused: pass"
+sc-hub-source-20261010/controls.log,34,observation,text,"Private address parameters retain every actual object/span; mixed, unknown, public, address-taken, recursive and crossing flows stay unresolved; callback fields retained: pass"
+sc-hub-source-20261010/controls.log,35,observation,text,Seeded native record strides preserve nominal types; changed and byte strides refused; erased callee/store slots retain code effects without guessed prototypes: pass
+sc-hub-source-20261010/controls.log,36,observation,text,Local callback/key merge backedges retain all finite inputs; undefined seeds and mutable memory remain unresolved: pass
+sc-hub-source-20261010/controls.log,37,observation,text,Indexed aggregate fields retain native BTF identity; layout-only producer guesses and changed physical storage refused: pass
+sc-hub-source-20261010/controls.log,38,observation,text,"Exact current CPU rebasing retains native fields and spans; unknown selectors, changed GS loads, non-CPU templates and code/crossing spans refused: pass"
+sc-hub-source-20261010/controls.log,39,observation,text,"Closed private scalar inputs and guarded unit induction retain bounded native effects; public, address-taken, unknown inputs, endpoint seeds, skipped endpoints and callback crossings refused: pass"
+sc-hub-source-20261010/wk-status.md,3,observation,text,"Last completed run: compiled **13851/20,965**; own-body admitted **2813/20,965**; closure-complete **2605/20,965**. All-eBPF boot/BusyBox untested."
+sc-hub-source-20261010/wk-status.md,5,observation,text,Delta from previous full run on the same IR/BTF/guest image: compiled -42 (17 gained/59 lost); own-body admitted -16 (37 gained/53 lost); closure-complete +3 (23 gained/20 lost). No per-rule attribution.
+sc-hub-source-20261010/wk-status.md,15,observation,text,| types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC |
+sc-hub-source-20261010/wk-status.md,18,observation,text,| loop_bound: infinite loop detected at insn # | 185 | U |
+sc-hub-source-20261010/wk-status.md,19,observation,text,| pointer_provenance: # invalid mem access 'mem_or_null' | 171 | V |
+sc-hub-source-20261010/wk-status.md,22,observation,text,| pointer_provenance: # invalid mem access 'scalar' | 119 | V |
+sc-hub-source-20261010/wk-status.md,23,observation,text,| offset_bounds: math between map_value pointer and register with unbounded min value is not allowed | 110 | V |
+sc-hub-source-20261010/wk-status.md,26,observation,text,| codegen: unsupported argument ABI | 90 | V |
+sc-hub-source-20261010/wk-status.md,29,observation,text,"| pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first | 69 | V |"
+sc-hub-source-20261010/wk-status.md,31,observation,text,| verifier_limit: BPF program is too large. Processed # insn | 64 | U |
+sc-hub-source-20261010/wk-status.md,32,observation,text,| linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object | 63 | V |
+sc-hub-source-20261010/wk-status.md,36,observation,text,"U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261010T001808Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained."
+sc-hub-source-20261010/wk-status.md,38,observation,text,Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). Single-pass loop-rule timing queued after initial cache population.
+sc-hub-source-20261010/summary.json,0,json,scope,tracepoint_add_func source effects; compiler controls only
+sc-hub-source-20261010/summary.json,0,json,stores,10
+sc-hub-source-20261010/summary.json,0,json,changed_stores,2
+sc-hub-source-20261010/summary.json,0,json,unchanged_stores,8
+sc-hub-source-20261010/summary.json,0,json,recovered_field,struct callback_head.func
+sc-hub-source-20261010/summary.json,0,json,target,rcu_free_old_probes
+sc-hub-source-20261010/summary.json,0,json,prototype_compatible,true
+sc-hub-source-20261010/summary.json,0,json,native_ids_unchanged,true
+sc-hub-source-20261010/summary.json,0,json,whole_image_run,false
+sc-hub-source-20261010/summary.json,0,json,stock_verifier_load,false
+sc-hub-source-20261010/summary.json,0,json,kvm_differential,not executed
+sc-hub-source-20261010/summary.json,0,json,wk_acceptance,pending
+sc-hub-source-20261010/summary.json,0,json,predicted_immediate_closure_gain,0
+sc-hub-source-20261010/summary.json,0,json,remaining_hub_obligations.length,3
+sc-hub-source-20261010/summary.json,0,json,remaining_hub_obligations[0],unassociated update sites
+sc-hub-source-20261010/summary.json,0,json,remaining_hub_obligations[1],unattributed memory writes
+sc-hub-source-20261010/summary.json,0,json,remaining_hub_obligations[2],source NULL behavior
+sc-hub-source-20261010/summary.json,0,json,first_attempt,Probe named an inlined/absent function after emitting the registration rows; exit 2 retained; successful retry scopes only the affected writer.
+sc-hub-source-20261010/candidate-run.json,0,json,.length,3
+sc-hub-source-20261010/candidate-run.json,0,json,[0],results/sc-hub-source-20261010/candidate-probe
+sc-hub-source-20261010/candidate-run.json,0,json,[1],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-hub-source-20261010/candidate-run.json,0,json,[2],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-hub-source-20261010/canonical-references.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc.bytes,140173176
+sc-hub-source-20261010/canonical-references.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc.sha256,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+sc-hub-source-20261010/canonical-references.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf.bytes,2573062
+sc-hub-source-20261010/canonical-references.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf.sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+sc-hub-source-20261010/controls-build-exit.json,0,json,exit_code,0

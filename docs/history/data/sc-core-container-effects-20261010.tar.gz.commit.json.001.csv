@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+sc-core-container-effects-20261010.tar.gz.commit.json,0,json,commit,2fdc4057a60ca99c682ccdce0ac538abc7014491
+sc-core-container-effects-20261010.tar.gz.commit.json,0,json,pushed,true
+sc-core-container-effects-20261010.tar.gz.commit.json,0,json,remote,origin/main
+sc-core-container-effects-20261010.tar.gz.commit.json,0,json,paths.length,2
+sc-core-container-effects-20261010.tar.gz.commit.json,0,json,paths[0],experiments/sc-static-calls/STATUS.md
+sc-core-container-effects-20261010.tar.gz.commit.json,0,json,paths[1],experiments/sc-static-calls/PRIORITY.md
+sc-core-container-effects-20261010.tar.gz.commit.json,0,json,product_changed,false
+sc-core-container-effects-20261010.tar.gz.commit.json,0,json,rank_membership_checks,68370
+sc-core-container-effects-20261010.tar.gz.commit.json,0,json,compiler_source_queries,"six core writers; no code generation, verifier load or differential execution"
