@@ -6,6 +6,8 @@ A shared main checkout can have another lane’s paths staged or its push in fli
 
 On 2026-10-10 this lane first observed foreign staged archive paths and `.git/index.lock` while preparing its initial lessons. It waited and committed only its own explicit pathspec in [6e50a83f](https://github.com/eunomia-bpf/ebpfos/commit/6e50a83f). Later push attempts around [e6a07e02](https://github.com/eunomia-bpf/ebpfos/commit/e6a07e02) and [1bfa285e](https://github.com/eunomia-bpf/ebpfos/commit/1bfa285e) returned remote “cannot lock ref … expected …” races; normal push retry succeeded/was up to date. No foreign files were reset, stashed or committed by these steps.
 
+An earlier dependency race occurred on 2026-09-20: [17befd35](https://github.com/eunomia-bpf/ebpfos/commit/17befd35) reverted five tests committed against another lane’s uncommitted traversal detector. The shared working checkout passed locally while a clean main lacked the function and raised AttributeError. The revert preserved the other lane’s uncommitted implementation. A verified commit must contain its actual test dependencies; seeing them in the shared worktree is not enough. This lesson applies independently of today’s index-lock/push races.
+
 ## Root cause
 
 The index and remote main ref are shared mutable state. Inference: rechecking status alone does not prevent a race after inspection; committing an explicit pathspec limits which staged changes enter the commit.

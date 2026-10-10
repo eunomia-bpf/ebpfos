@@ -17,6 +17,8 @@ per-function attribution. Admission still requires the actual syscall result.
 
 WK subsequently executed 512 already prepared originals with the frozen canonical loader: all 18 `ENOSPC` records retained exactly 8,388,607 bytes from its 8-MiB level-2 buffer. Two still contain valid own-body successes; missing earlier checks remain unmeasured. The cache excludes all 18 instead of preserving them as deterministic rejections. [Raw lengths/tails](../../results/wk-early-stock-20261010T0144/uncached-records.json.gz) and the compressed KVM archives alongside them retain the observation. A visible instruction/jump-limit diagnostic can coexist with saturated logging, so errno or that diagnostic alone does not establish a complete log. No verifier budget or logging recipe was changed.
 
+On 2026-09-20 [120d3fd1](https://github.com/eunomia-bpf/ebpfos/commit/120d3fd1) already identified ENOSPC from a fixed four-megabyte verifier log while loading a 142,473-instruction request. Log capacity is separate from program/state proof budgets. This historical diagnostic supports growing or reducing diagnostic output as needed; it does not justify raising verifier admission budgets or claiming the original Linux request was accepted.
+
 ## Root cause
 
 The output buffer filled during verbose verification, independently of the instruction/state budgets.

@@ -8,6 +8,8 @@ On 2026-09-19 [9bb94a2b](https://github.com/eunomia-bpf/ebpfos/commit/9bb94a2b) 
 
 Raw historical paths are `results/maygoto-probe-backedge-fix-v2-kvm-20260919/`, `results/maygoto-walkprobe-fixed-kvm-20260919/` and failed `results/maygoto-walkprobe-repro1-kvm-20260919/`. These used the then-modified arena-storage kernel, not current stock admission. This lane reran none of them.
 
+The 2026-09-19 pointer/lifetime battery [56b28ddc](https://github.com/eunomia-bpf/ebpfos/commit/56b28ddc) retained v1–v3 as failed probe iterations: an unsequenced offset put loop initialization inside the loop, so two intended negatives were correctly admitted for the bytes actually sent. Only v4 supplied the declared ten-case result. The raw negative controls therefore cannot establish a verifier weakness; target calculation and emitted bytes must be checked before attributing a verdict.
+
 ## Root cause
 
 The instruction index read was unsequenced against its increment. The emitted branch landed before the loop body and reset the observation counter.
