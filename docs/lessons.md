@@ -630,6 +630,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [The model's write-return state differed from the guest](lessons/model-write-return-versus-guest-acknowledgement.md) — Replica synchronization and syscall acknowledgement differed; the abstract append/read history omitted return events.
 - [End-of-test summaries were mistaken for execution order](lessons/end-of-test-summary-versus-event-timeline.md) — Final printed order and a reused successful reply did not describe earlier conversion events.
 - [A return value did not identify the relocated callee](lessons/return-value-versus-relocated-call-target.md) — Identical old and moved bodies could produce the same scalar; the target-selection oracle limit is inferred.
 - [A provider name lookup missed a packed function alias](lessons/provider-symbol-versus-packed-alias.md) — A representative symbol search falsely denied reachability; alias ownership and source-relation availability were separate.
