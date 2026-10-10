@@ -169,6 +169,9 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Verification model
 
+- [An admitted byte-source loop actually used a widened 64-bit counter](lessons/px2-paired-byte-up-counter.md) — Optimized progress width prevented an admitted source-byte loop from answering the retained-byte admission question.
+- [A masked byte equality loop admitted but amplified caller-context work](lessons/px2-paired-byte-equality.md) — Successful loads retained a 40.6-fold static proof-work difference for reversed caller masks.
+
 - [A generic safety comparison lacked a stated property](lessons/safety-label-without-property-scope.md) — Calling one OS mechanism safer does not say whether the claim concerns memory access, policy-output validation, permissions, lifetime or complete filesystem correctness.
 - [A loaded value could not replace the source fault status](lessons/fault-status-store-effects.md) — Valid zero and sentinel values defeated guessed success predicates while explicit status preserved the bounded store protocol.
 - [A 32-bit check bounded a different index copy](lessons/truncated-index-check-copy.md) — The checked copy retained its bound while the actual address register rejected, and a fixture selector was no generic compiler fix.

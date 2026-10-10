@@ -18,7 +18,7 @@ Assuming zero high halves for all narrow operands is cheap and changes Linux ass
 
 ## Decision and rule location
 
-[`bindNativeInlineRegisters`](../../tools/componentizer/plan/asm_file_batch.h) attaches proved banks to source calls; [the inline lifter](../../tools/componentizer/plan/asm_inline_lifter.h) consumes them. [Native caller analysis](../../tools/componentizer/plan/native_caller_registers.h) owns the actual register dataflow. [Design Compilation](../design.md) owns faithful instruction inputs; [AGENTS.md](../../AGENTS.md) owns measured scope and verifier semantics.
+[`bindNativeInlineRegisters`](../../tools/componentizer/plan/asm_file_batch.h) attaches proved banks to source calls; [the inline lifter](../../tools/componentizer/plan/asm_inline_lifter.h) consumes them. [Native caller analysis](../../tools/componentizer/plan/asm_caller_registers.h) owns the actual register dataflow. [Design Compilation](../design.md) owns faithful instruction inputs; [AGENTS.md](../../AGENTS.md) owns measured scope and verifier semantics.
 
 ## Notice it early
 
@@ -26,4 +26,4 @@ Use a configured alternative whose named original body is unavailable, and inspe
 
 ## Related lessons
 
-[Narrow physical registers](narrow-asm-input-upper-register-bits.md), [resolved branch facts](mc-branch-register-facts.md), [configured assembly CFG](configured-assembly-cfg.md), [test-run availability](test-run-not-execution.md).
+[Narrow physical registers](narrow-asm-input-upper-register-bits.md), [resolved branch facts](mc-branch-register-facts.md), [configured machine features](configured-machine-features.md), [test-run availability](test-run-not-execution.md).
