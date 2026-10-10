@@ -18,6 +18,8 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 
 The [delay and permission review](history/2026-10-10-lessons-delay-and-permission-followup.md) extends the source review through `926ae33a`: optional loops, mapped-store faults, mutable aliases, delayed-work state and retained report inputs, with its adjacent CSV and retained compressed checks.
 
+The [effects and context review](history/2026-10-10-lessons-effects-and-context-followup.md) extends the source review through `83659f1e`: scalar frame pressure, loop effects, mapping and callback contexts, exact failed inputs and diagnostic reuse, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [An encoded Linux error was classified as an unknown pointer](lessons/error-pointer-sentinel-versus-live-object.md) — Encoded Linux errors require preserved value semantics without live-object authority.
