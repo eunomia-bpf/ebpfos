@@ -1,5 +1,14 @@
 # A matching native comparison can use an invalid source alias
 
+A differential oracle can match the translated program while violating the C
+source rules that give the native computation its meaning. The 2026-10-10
+recovery of byte-region controls therefore retained matching results as
+diagnostics, with their source limitation explicit.
+[Recovery](https://github.com/eunomia-bpf/ebpfos/commit/22b2f98c),
+[saved analysis](../history/data/p-byte-regions-20261009.tar.gz.md).
+
+## What happened
+
 The saved `alias-fixture-note.txt` in the [byte-region record](../history/data/p-byte-regions-20261009.tar.gz.md)
 says earlier fixtures accessed a 64-bit object through an `unsigned` pointer
 and classifies those native comparisons as diagnostics only. Its adjacent
@@ -12,8 +21,45 @@ The note reports a later fixture using separate `unsigned` and
 later fixture's execution. This review reproduces no compiler behavior and
 runs no guest.
 
+## Root cause
+
+Reading a 64-bit object through an `unsigned` pointer made the saved native
+comparison source-invalid, as the retained fixture note states. Equality of
+CASE bytes is an observation, rather than evidence that the oracle preserved
+C semantics. The [schema extract](../history/data/p-byte-regions-20261009.tar.gz.schema.csv)
+preserves the complete note and the analysis distinguishes the two attempts.
+
+## Options and trade-offs
+
+- Keep the original comparison as a control: no rerun effort and useful saved
+  diagnostic observations, but no source-valid differential claim.
+- Use separate correctly typed `unsigned` and `unsigned long` arrays: the
+  note's chosen revision directly expresses narrow and full-word domains,
+  at the cost of changing the fixture and requiring new execution evidence.
+- Use byte storage with explicit value copies: a possible source-valid way to
+  express shared bytes, but additional copying and compiler transformations
+  must be understood before timing or code-shape comparisons. This is a design
+  option, not a reported run. None of these repairs establishes stock admission
+  or atomic concurrency by itself; the [design](../design.md) requires faithful
+  source lowering and a native differential oracle, rather than matching an
+  invalid source test. Timing costs were not measured by this recovery.
+
+## Decision and rule location
+
 Use source-valid typed storage in the native oracle and retain an invalid
 earlier control separately when repairing it. Stock admission and matching
 bytes cannot establish C source validity. The current control lives in
 [narrow_bits_driver.c](../../experiments/p-inline-asm/narrow_bits_driver.c);
 the [design's measurement section](../design.md) owns differential evidence.
+
+## Notice it early
+
+Review the native object's declared type and each access type before counting
+matched cases. Keep corrected-source evidence separate from older attempt logs;
+a note reporting a repair is not evidence that its revised fixture ran.
+This follows the [recovery analysis](../history/data/p-byte-regions-20261009.tar.gz.md).
+
+## Related lessons
+
+- [Narrow assembly inputs retain upper register bits](narrow-asm-input-upper-register-bits.md).
+- [Nested guest logs need a separate archive review](nested-guest-log-archives.md).
