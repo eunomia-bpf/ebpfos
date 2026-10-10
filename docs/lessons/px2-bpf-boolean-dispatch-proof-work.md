@@ -1,5 +1,11 @@
 # Boolean dispatch weights changed stock proof work at equal instruction count
 
+Equal emitted instruction counts do not predict equal verifier work. A source likelihood hint changed dispatch order and stock state exploration in a bounded fixture, while preserving all targets; treating native text size or source probability as a verifier or runtime guarantee would misread that result. [Measured control](../../experiments/proto/bpf-boolean-dispatch-hint/README.md).
+
+## What happened
+
+On 2026-10-10 [7cde3078](https://github.com/eunomia-bpf/ebpfos/commit/7cde30780b7143cbeb3f8f9a041c504b574cc193) published this six-entry control and its ten extracts.
+
 The PX2 [BPF Boolean dispatch control](../../experiments/proto/bpf-boolean-dispatch-hint/README.md)
 used Clang 18.1.3, the ordinary LLVM 18 BPF v3 backend and the unchanged
 canonical Linux 7.1.8 verifier/JIT in one real KVM guest. It answers whether
@@ -39,6 +45,8 @@ per instruction decrease 37→31, but peak live states increase 232→240. The
 Thus instruction count, total explored states and peak live states are
 different measurements. No verification time was measured.
 
+## Root cause
+
 The backend moves target 0 from three dispatch conditions to one, and target
 7 from three to four. The emitted logs name `rec2` as the last safe global
 for tree/guard and `rec6` for hint. This supports a change in verification
@@ -48,11 +56,17 @@ weights are not passed as a safety claim to the verifier: it proves the
 emitted program's actual bounds and paths. Source probability does not
 justify deleting a target, assuming an input range or relaxing a budget.
 
+## Options and trade-offs
+
+Keeping the switch preserves the original complete dispatch cheaply. An unhinted guard adds source complexity without changing this optimized entry. A likelihood hint preserves every target and changes code/proof order, but requires separate backend, stock-admission and workload measurements; it made peak states larger here and has no demonstrated cycle benefit. Specializing away a target would require a valid source assumption, not its low frequency. Changing verifier pruning or budgets is outside this experiment and the approved architecture. [Actual code, proof counters and limits](../../experiments/proto/bpf-boolean-dispatch-hint/README.md), [Design Compilation and Measurement](../design.md).
+
 Each entry was loaded separately and owns separate JIT body copies. Equal
 body IR and body byte lengths do not mean shared machine text or equal call
 displacements. Zero reported BPF stack bytes also coexist with machine
 register saves and return frames. No cycle saving, general hint policy,
 Linux-function gain or WK admission gain follows from these counts.
+
+## Decision and rule location
 
 Evidence is in the prototype's adjacent `results.csv`, `functions.csv`,
 `code.csv`, `ir.csv`, `shape.csv`, `stack.csv` and complete check/input extracts
@@ -63,3 +77,11 @@ compressed under
 saved post-run static analysis. The existing no-private-verifier/no-budget-
 increase and execution-evidence rules remain in [AGENTS.md](../../AGENTS.md).
 This adds a finding, not a compiler transformation or product rule.
+
+## Notice it early
+
+Compare frontend weights, optimized IR, relocated BPF and public JIT text before projecting a native result onto BPF. Record processed instructions, total states and peak states separately, with actual syscall return and complete logs. A saved nonzero errno after `rc=0` is not a failed load; [the report](../../experiments/proto/bpf-boolean-dispatch-hint/README.md) preserves this library-result distinction. Demand separately executed cycle controls and WK function deltas before claiming either performance or project admission gain.
+
+## Related lessons
+
+[Native Boolean hints](px2-native-boolean-dispatch-hint.md), [lost numeric hints](px2-native-dispatch-probability-loss.md), [performance attribution](performance-attribution.md), [verifier log capacity](px2-verifier-log-capacity.md), [named global attribution](global-verification-attribution.md).
