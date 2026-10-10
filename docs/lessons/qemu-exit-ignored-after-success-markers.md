@@ -8,9 +8,13 @@ The 2026-09-09 [runner-outcome record](https://github.com/eunomia-bpf/ebpfos/blo
 
 The opposite mistake appeared on 2026-09-22. [ee2f6662](https://github.com/eunomia-bpf/ebpfos/commit/ee2f6662d5c15a9ea933a369add498ed98796554) replaced reboot-as-completion with the guest debug-exit device: an odd QEMU status encodes `(status - 1) / 2`, so status one represents guest success, alongside the actual guest token. [e39ba9fc](https://github.com/eunomia-bpf/ebpfos/commit/e39ba9fc14) added kernel configuration support. [1d46971e](https://github.com/eunomia-bpf/ebpfos/commit/1d46971e0a171357e42e63469f710247ad61bd05) then found that requiring this odd status also made the non-returning successor path unsatisfiable: the donor never resumed, and the monitor quit QEMU over QMP with status zero. That path instead required the monitor's exact UART workload observation and the successor task's observed exit status. Its commit body reports four-vCPU KVM positives for the returning stage, compiler and default/noop/nontail fixtures, plus exit-fail, absent-channel and incapable-kernel negatives. It names no raw run directory for those controls; this is attribution to the historical report, not a new run or current stock-kernel/compiled-BusyBox result.
 
+An October 6 PUSHF registration attempt supplies the converse numeric counterexample: `no-net-fixture-probe/qemu-exit-code.txt` contains `0`, while its real guest log records `calling kernel function bpf_ebpfos_x86_pushf64 is not allowed` at source line 479 and `PUSHF64_COMPONENT_RESULT=FAIL` at line 487. The original [registration report](../../experiments/p-planner/PUSHF-COMPONENT.md) retained failed harness attempts and scoped the final paired fixtures to admission/emission, with BusyBox movement unmeasured. The recovered record does not establish that any report incorrectly called this attempt successful; it establishes why a zero emulator exit cannot stand for a passing guest. Raw: `results/p-pushf-component-20261006.tar.gz`. [Recovery analysis](../history/data/p-pushf-component-20261006.tar.gz.md), [exact marker and exit CSV](../history/data/p-pushf-component-20261006.tar.gz.001.csv).
+
 ## Root cause
 
 The verdict merged positive stage observations with overall process completion and failed to account for contradictory outcomes. This is the reported runner defect, not a diagnosed QEMU failure cause.
+
+In the October counterexample the guest's explicit outcome and the emulator's process outcome describe different events. Inferring success from zero would discard an observed load refusal; neither the exit nor this single refusal identifies why QEMU terminated normally. [Retained guest and emulator records](../history/data/p-pushf-component-20261006.tar.gz.001.csv).
 
 ## Options and trade-offs
 
@@ -20,8 +24,12 @@ The exit channel must be interpreted according to its actual producer. Rejecting
 
 ## Decision and rule location
 
+Retaining the failed guest alongside final controls costs a small analysis/extract and makes the registration result reviewable. Accepting zero as the workload verdict is simpler but would misclassify this observed case; rerunning on another image costs build time and creates separately scoped evidence. These reporting choices preserve Linux behavior and stock checks and supply no runtime speedup. The original report chose load/emission scope and retained the failure, consistent with [Design Measurement](../design.md); its native registration route remains historical. [Original report](../../experiments/p-planner/PUSHF-COMPONENT.md), [recovery analysis](../history/data/p-pushf-component-20261006.tar.gz.md).
+
 The historical runner was corrected. [AGENTS.md Execution evidence](../../AGENTS.md) and [Design Measurement](../design.md) own real KVM observations and honest stage limits. The reporting defect is repaired; compiled BusyBox execution remains open.
 
 ## Notice it early
 
 Use a controlled run that emits PASS and then exits nonzero, and one that emits both PASS and FAIL. Preserve guest, emulator and host-runner outcomes separately; do not promote a stage marker to application completion. Exercise guest success and failure through the chosen exit channel, a missing channel, and a monitor-driven shutdown; the same numeric QEMU status cannot stand for all three producers. [September 22 controls](https://github.com/eunomia-bpf/ebpfos/commit/1d46971e0a171357e42e63469f710247ad61bd05).
+
+Also inspect an explicit guest FAIL when the emulator exits zero, as in the retained October 6 attempt. The failure marker must remain visible even when independent stages passed. This review read committed observations and ran no guest control. [Observed zero/FAIL pair](../history/data/p-pushf-component-20261006.tar.gz.001.csv).
