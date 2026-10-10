@@ -1,0 +1,4 @@
+role,elf_helper_definitions,loaded_programs,unique_helper_addresses,helper_regions_disjoint,helper_bytes_equal,unique_data_maps,translated_slots,jit_bytes,entry_jit_bytes,recurrence_jit_bytes,helper_jit_bytes,processed,total_states
+combined,1,1,1,1,1,1,736,4389,234,3800,355,37007,2407
+separate,1,8,8,1,1,1,1248,7639,999,3800,2840,68464,2520
+all_loaded,1,9,9,1,1,1,1984,12028,1233,7600,3195,105471,4927
