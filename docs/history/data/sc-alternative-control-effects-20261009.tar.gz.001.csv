@@ -7731,3 +7731,5 @@ docs/history/data/sc-alternative-control-effects-20261009.tar.gz.md,33,prior_ana
 docs/history/data/sc-alternative-control-effects-20261009.tar.gz.md,34,prior_analysis,text,
 docs/history/data/sc-alternative-control-effects-20261009.tar.gz.md,35,prior_analysis,text,"Raw retained: 4 extraction limitations. sc-alternative-control-effects-20261009/before-discovery.json: 120028465 sc-alternative-control-effects-20261009/guarded-discovery.json: 118463348 Key extract exceeded 900,000 bytes; raw retained. Full limitation fields are in the CSV."
 docs/history/data/sc-alternative-control-effects-20261009.tar.gz.md,36,prior_analysis,text,
+sc-alternative-control-effects-20261009.tar.gz,0,retention,freed_allocated_bytes,27471872
+sc-alternative-control-effects-20261009.tar.gz,0,retention,deleted_after_pushed_commit,fce8ab11660a56b01dbf0fac0f4120ebd45f2535

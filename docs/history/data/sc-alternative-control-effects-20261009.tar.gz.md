@@ -16,4 +16,4 @@ The original technical report and its recorded diagnostics remain in the recover
 
 ## Retention
 
-The earlier reader-size and capped-extract holds are resolved. Raw can be retired after this short analysis and every companion CSV are pushed and indexed. Historical raw paths identify the original run.
+Raw removed after this analysis and its CSV were pushed (commit `fce8ab11`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
