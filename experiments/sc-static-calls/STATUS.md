@@ -36,20 +36,19 @@ closure gain is predicted. [Ranking](PRIORITY.md); no SC-owned regression.
 
 [Source-effect prerequisites](effect-prerequisites.md): WK already lifts assembly before SC, but `__switch_to_asm` still lacks its stack-register binding (8,639 closures blocked). Its unavailable effects cannot be discarded. APIC/clock remain open; no product or admission change.
 
-Latest completed WK `073245`: **2,856 own-body / 2,650 closure-complete**
-(net **+16 / +11**, no per-rule attribution). The **2,168 indirect / 134
-binding** barrier members are identical to `035509`. No SC-owned admission
-losses; `init_scattered_cpuid_features` loses admission to a pointer bitwise
-operation (V). APIC blocks **8,922** compiled closures; clock read **8,917**.
-This run predates `71bd6151c`'s memory-domain correction; its acceptance is pending.
+Latest completed WK `110731`: **2,866 own-body / 2,659 closure-complete**
+(net **+10 / +9**, no per-rule attribution or admission losses). The **2,168
+indirect** members are unchanged. **134 → 125 binding** barriers: all nine
+exits now reach an uncompiled callee, with no new admission or complete closure.
+The leading SC hubs are `bpf_trace_run1` (**8,592** compiled closures), APIC
+read (**8,563**) and clock read (**8,543**). [Current ranking](PRIORITY.md).
 
-Saved-table review with WK's cause/owner classifier:
-[counts, named-set comparison, hubs and loss](wk-073245-summary.csv).
-Raw: `results/wk-history/wk-20261010T035509Z.tar.gz` and
-`results/wk-20261010T073245Z/{summary.json,per-function.jsonl}.gz`;
-WK's [audit and delta](../../docs/history/wk-runs/wk-20261010T073245Z-delta.md).
-Earlier [target verdicts](wk-035509-targets.csv) retain their stated scope.
-No new results directory, compilation or KVM run.
+[Producer-site retention and stable publication](PRODUCER-SITES-20261010.md)
+pass three existing compiler controls: 28 source rows, unchanged target-set
+and dispatch decisions; report on/off IR is byte-identical. The canonical
+query covers only seven hub writers. No closed target set or admission gain
+is claimed; WK acceptance and differential execution remain pending.
+Earlier [073245 comparison](wk-073245-summary.csv) keeps its stated scope.
 
 Raw: `results/sc-hub-source-20261010.tar.gz` (`delta.json`, `summary.json`,
 `check.py`, paired canonical store rows, compiler-control logs, frozen sources).

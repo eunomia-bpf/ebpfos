@@ -227,6 +227,9 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     CallbackSpecialize specialization;specialization.run(m,path);
     Analysis a(m,path,false);IndirectAnalysis analysis(a);analysis.discover();
     sourceAnalysis=&analysis;
+    std::map<Field,json::Array> producerSites;
+    if(std::getenv("EBPFOS_FIELD_BINDINGS_OUT"))
+      for(auto &[field,info]:analysis.fields)producerSites.emplace(field,analysis.producerSites(info));
     std::map<Field,std::set<Function *>> readers,dispatchers;
     for(auto &[copy,pairs]:analysis.transfers)for(auto [output,input]:pairs)
       readers[input].insert(copy->getFunction());
@@ -500,7 +503,11 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       for(auto &source:r.sources)if(source.global)globals.insert(source.global);
       for(auto *g:globals){owners.push_back(g);ownerMetadata.push_back(ValueAsMetadata::get(g));ownerNames.insert(g->getName().str());}
       for(auto *f:readers[field]){readerValues.push_back(f);readerMetadata.push_back(ValueAsMetadata::get(f));readerNames.insert(f->getName().str());}
-      for(auto *f:dispatchers[field]){dispatcherValues.push_back(f);dispatcherMetadata.push_back(ValueAsMetadata::get(f));dispatcherNames.insert(f->getName().str());}
+      // Generated function addresses depend on allocator history, including
+      // report construction. Keep publication and cache inputs deterministic.
+      SmallVector<Function *> orderedDispatchers(dispatchers[field].begin(),dispatchers[field].end());
+      llvm::sort(orderedDispatchers,[](Function *left,Function *right){return left->getName()<right->getName();});
+      for(auto *f:orderedDispatchers){dispatcherValues.push_back(f);dispatcherMetadata.push_back(ValueAsMetadata::get(f));dispatcherNames.insert(f->getName().str());}
       for(auto input:r.dependencies) {
         sourceValues.push_back(ConstantStruct::get(sourceType,{integer(input.first),integer(input.second)}));
         sourceMetadata.push_back(MDNode::get(c,{ConstantAsMetadata::get(integer(input.first)),ConstantAsMetadata::get(integer(input.second))}));
@@ -519,7 +526,8 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         {"prototype",r.prototype},{"closed",r.unknown.empty()},{"encoded",bool(selected.count(field))},
         {"unknown",strings(r.unknown)},{"nullable",r.nullable},
         {"targets",strings(targetNames)},{"writers",strings(writerNames)},{"initializer_objects",strings(ownerNames)},
-        {"readers",strings(readerNames)},{"dispatchers",strings(dispatcherNames)},{"source_fields",std::move(sourceFields)}});
+        {"readers",strings(readerNames)},{"dispatchers",strings(dispatcherNames)},{"source_fields",std::move(sourceFields)},
+        {"producer_sites",std::move(producerSites[field])}});
     }
     auto *tableType=ArrayType::get(rowType,rows.size());auto *table=new GlobalVariable(m,tableType,true,GlobalValue::ExternalLinkage,
       ConstantArray::get(tableType,rows),"__ebpfos_field_binding_table");table->setSection(".ebpfos.bindings.fields");appendToCompilerUsed(m,{table});

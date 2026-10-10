@@ -27,3 +27,25 @@ Compare discovery rows with the published report, including unassociated stores,
 ## Related lessons
 
 [Cached binding reports](cached-source-binding-reports.md), [static-call bindings](static-call-bindings.md), [cause-first clustering](failure-cause-clustering.md), [source census authority](source-census-authority.md).
+
+## Producer statements and publication order
+
+WK `110731` retains uncertain writer sites but drops the initializer/store/copy
+statements behind each nominal field. The scoped [producer-site follow-up](../../experiments/sc-static-calls/PRODUCER-SITES-20261010.md)
+therefore freezes those statements before lowering mutates or erases their values.
+Three existing controls retain 28 producer rows without changing target-set or
+representation decisions. Raw `results/sc-producer-sites-20261010.tar.gz` retains
+`checks.json`, reports, commands and the original failed comparison.
+
+That comparison exposed two reordered entries in the dispatcher array and its
+metadata. They were iterated from `std::set<Function *>`; report allocations
+preceded creation of the dispatchers. Inference: allocation history changed their
+host-address order. Publication now sorts generated dispatchers by function name.
+Reporting on/off emits byte-identical IR in all three controls; comparison with
+the previous compiler normalizes only the observed dispatcher membership order.
+This is an ordering repair and source evidence, with no admission or execution gain.
+
+The comparison helper also initially tried to assign through `MDNode::operands()`.
+LLVM 18 supplies const operands; `replaceOperandWith` is the mutation API.
+`build-compare-failure.log` retains the actual error. The repaired comparison uses
+separate LLVM contexts and leaves every other instruction and metadata unchanged.

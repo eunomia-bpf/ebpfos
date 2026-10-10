@@ -1,44 +1,38 @@
 # SC call barriers, ranked against CORE.md
 
-WK `035509` preparation graph: **1,928 CORE.md image members / 21,462 image roots**.
-M2's existing reachability tool counts distinct roots reaching actual unresolved
-call sites or incomplete static binding entries. Mixed field flows stay grouped;
-fieldless flows are grouped by their caller. Sets overlap; these are priorities,
-not predicted admissions. The twelve counts below are unchanged from the earlier
-graph, although its 2,081-member core is no longer the current CORE.md set.
-
-| Rule | Functions newly admitted | Differential test |
-| --- | ---: | --- |
-| Refresh priorities from saved WK call sites using M2's graph tool | 0; compiler unchanged | Four independent graph traversals; no execution |
-
-[All 2,182 groups, sites and source reasons](priority-035509.csv) cover 3,514
-unresolved indirect sites and 374 incomplete static bindings. Raw analysis:
-`results/sc-call-priority-035509-20261010/summary.json`, retained as
-`results/sc-call-priority-035509-20261010.tar.gz` after publication.
-[Report script](rank-call-barriers.py) imports M2's `reachability` and `brute`;
-all 22,128 saved M2 node counts match. Inputs are
-`results/wk-20261010T035509Z/{functions.tsv,field-bindings.json,static-bindings.json}.gz`,
-`results/m2-core-wk-035509-20261010.tar.gz`, and [CORE-035509.csv](../m2-busybox-set/CORE-035509.csv).
-No IR/BTF/image copy, compiler or verifier batch.
+Completed WK `110731`: **1,923 CORE.md image members / 21,462 image roots**.
+M2's `reachability` and `brute` count distinct roots reaching saved unresolved
+calls or incomplete bindings. Sets overlap; these are priorities, not admissions.
+All **2,046 current core rows** match M2's saved counts; four independent
+traversals agree. [All 2,194 groups](priority-110731.csv): 3,514 unresolved
+sites and 374 incomplete static bindings. [Analysis and checks](PRODUCER-SITES-20261010.md).
 
 | Binding / value source | Core roots | Image roots |
 | --- | ---: | ---: |
-| `struct clocksource.read` | 1,491 | 14,389 |
-| `struct fwnode_operations.get_parent` | 1,490 | 14,367 |
-| `struct fwnode_operations.put` | 1,490 | 14,364 |
-| `struct pmu.pmu_enable` | 1,489 | 14,353 |
-| `struct pmu.pmu_disable` | 1,489 | 14,352 |
-| `struct regex.match` | 1,489 | 14,349 |
-| `struct fwnode_operations.get` | 1,488 | 14,352 |
-| `struct event_command.count_func` | 1,488 | 14,348 |
-| `struct event_command.trigger` | 1,488 | 14,348 |
-| `struct pmu.del` | 1,488 | 14,348 |
-| `struct wait_queue_entry.func` | 1,486 | 14,349 |
-| `__SCK__apic_call_read` | 1,485 | 14,368 |
+| `struct bpf_prog.bpf_func` | 1,414 | 13,921 |
+| `__SCK__apic_call_read` | 1,185 | 13,720 |
+| `struct clocksource.read` | 1,184 | 13,729 |
+| `struct fwnode_operations.get_parent` | 1,183 | 13,700 |
+| `struct fwnode_operations.put` | 1,183 | 13,697 |
+| `struct pmu.pmu_enable` | 1,183 | 13,688 |
+| `struct pmu.pmu_disable` | 1,183 | 13,687 |
+| `struct pmu.del` | 1,182 | 13,683 |
+| `struct regex.match` | 1,182 | 13,682 |
+| `struct fwnode_operations.get` | 1,181 | 13,685 |
+| `struct event_command.count_func` | 1,181 | 13,681 |
+| `struct event_command.trigger` | 1,181 | 13,681 |
 
-**First priority:** completed WK `073245` ranks APIC read at **8,922 compiled
-closures**; `ktime_get_with_offset` at **8,917** through open clock read.
-No SC-owned admission regressions. [Current counts and named barriers](wk-073245-summary.csv).
+**Priority:** `bpf_prog.bpf_func`, then APIC read and clock read. WK's
+compiled-closure counts are **8,592** for `bpf_trace_run1`, **8,563** for
+APIC read and **8,543** for `ktime_get_with_offset`. The BPF program field
+has unresolved executable-address producers; its two literal functions do
+not close the set. APIC and clock retain unknown updates/writes. No SC-owned
+admission losses; nine binding-barrier exits instead hit an uncompiled callee.
+
+Raw: `results/sc-producer-sites-20261010.tar.gz` (`priority.json`,
+`rank_saved.py`, `wk-barrier-exits.json`), reading WK `110731` in place and
+[CORE-110731.csv](../m2-busybox-set/CORE-110731.csv). Earlier
+[035509 ranking](priority-035509.csv) retains its historical graph scope.
 
 | Observed target | WK 035509 next barrier |
 | --- | --- |
@@ -65,11 +59,9 @@ alternatives, source bounds and empty intervals constrain effects; unknown
 inputs, changed layouts/strides, overruns and unguarded NULL arms supply no
 pointer authority. Both leading target sets remain open.
 
-Completed WK `073245`: **2,856 own-body / 2,650 closure-complete**. The
-2,168 indirect and 134 binding barrier members are identical to `035509`;
-the one admission loss belongs to V. [Counts and loss](wk-073245-summary.csv),
-earlier [target verdicts](wk-035509-targets.csv), and [analysis](STATUS.md).
-Earlier replay: `results/sc-wk-hubs-20261010.tar.gz` (`001808` summary, losses, targets).
+Earlier WK comparisons: [073245](wk-073245-summary.csv),
+[035509 targets](wk-035509-targets.csv); historical replay:
+`results/sc-wk-hubs-20261010.tar.gz`.
 
 Two RCU callback stores in the tracepoint registration writer now resolve to
 `struct callback_head.func`, with compatible target prototypes; eight other

@@ -1886,6 +1886,34 @@ struct IndirectAnalysis {
     });
     return out;
   }
+  json::Array producerSites(const FieldInfo &field) {
+    // Freeze source statements before lowering changes stores, initializer
+    // leaves or callback calls. This is evidence, not another target proof.
+    json::Array rows;
+    for(auto &source:field.sources) {
+      auto row=source.instruction ? a.site(source.instruction) :
+        json::Object{{"global",source.global->getName()},{"byte_offset",source.offset}};
+      row["kind"]=source.copied.first ? "memory_transfer" :
+        isa_and_nonnull<MemSetInst>(source.instruction) ? "memory_clear" :
+        source.instruction ? "store" : "initializer";
+      if(source.copied.first)row["source_field"]=json::Object{
+        {"record",source.copied.first},{"member",source.copied.second},{"field",name(source.copied)}};
+      if(source.destinationAddress)row["destination_address"]=a.operand(source.destinationAddress);
+      if(source.copyAddress)row["source_address"]=a.operand(source.copyAddress);
+      if(source.value) {
+        row["value"]=a.operand(source.value);
+        if(auto *definition=dyn_cast<Instruction>(source.value)) {
+          auto origin=a.site(definition);origin["opcode"]=definition->getOpcodeName();
+          if(auto *call=dyn_cast<CallBase>(definition))origin["callee"]=a.operand(call->getCalledOperand());
+          json::Array inputs;
+          for(auto &input:definition->operands())inputs.push_back(a.operand(input));
+          origin["operands"]=std::move(inputs);row["value_definition"]=std::move(origin);
+        }
+      }
+      rows.push_back(std::move(row));
+    }
+    return rows;
+  }
   Flow sourceValues(Source &source,std::set<Residence> *dependencies,
                     const Analysis::CallContext *context) {
     if(!source.copied.first)return sourceFlow(source.value,dependencies,context);
