@@ -30,22 +30,13 @@ WK run owns admission/closure attribution. [Primary report](../../experiments/p-
 
 ## Root cause
 
-The [retained-input follow-up](../../experiments/p-asm-files/BATCH.md)
-(`results/p-assembly-inputs-20261010/`, archived alongside its cited CSV)
-finds a second lifetime defect: linked bytes recover instructions but lose
-local literal relocations and sized recovery labels. Restoring only 29
-retained `.o` files recovers 10 definitions, all 66 attributed functions matching
-their original instruction extents. The old rebind tool compared against the
-rebuilt `vmlinux` beside the linker map; it now reads the original ELF through
-stdin. A host control places different instructions in that rebuilt file:
-the archived original matches, changed original bytes reject, and missing
-source archives keep the linked fallback. All-120 changes 19/47/54 to
-29/47/44 with none lost. Eight of ten bodies compile; zero original admissions,
-with stack, pointer and binding requirements retained. A supported literal
-family matches 1,024 native/BPF KVM pairs after its original object is deleted
-and restored through the same preparation path. These are input/metadata
-repairs, not new instruction semantics or original-body execution. WK now
-watches the preparation source and active object archive as compiler inputs.
+The retained-input follow-up has two distinct traps with separate records:
+[linked instructions lack some relocation context](linked-instructions-lost-relocation-context.md)
+and [rebinding selected a rebuilt neighboring image](assembly-rebind-used-rebuilt-image.md).
+Their original [report and key data](../../experiments/p-asm-files/BATCH.md)
+retain input/metadata recovery, zero scoped original admissions and separate
+family execution. Exact linked body recovery here does not solve either
+additional input obligation.
 
 The census held paths whose build lifetime ended before the consuming lane.
 The recorded linked address/size and retained image supplied an alternative

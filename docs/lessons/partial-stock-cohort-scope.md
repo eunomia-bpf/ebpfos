@@ -120,6 +120,21 @@ source `7399801f`, that replay has no execution or timing result. The earlier
 checkpoint cannot fill that missing measurement. A requested rerun is a plan,
 even when its inputs and cache recipe are already specified.
 
+On 2026-10-10, [57c26836](https://github.com/eunomia-bpf/ebpfos/commit/57c268366f17425eeb237814e5c80ed2824d2a13)
+published the [complete 132432 compilation checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-compiler-checkpoint.md):
+13,932 of 20,965 originals compiled, plus 217 of 344 auxiliaries, with 36
+original compilation gains and no losses. Twenty-eight gains have the selected
+leaf admissions above; the remaining eight and the full stock delta remain
+pending at source `e12f6f9a`. The 1,864.085743-second clock ends at compilation
+and setup. Zero prior original input-bitcode hashes match after changed
+serialization/source contracts; 21,308 terminal misses and one hit therefore
+do not measure warmed incremental behavior. Multiple artifacts changed, so
+neither gains nor hash differences have one-rule attribution. The initial
+saved-log audit was interrupted with exit 130 after repeating inventory work
+per row; its corrected 1.971111-second audit ran no compiler or guest. Retain
+that interrupted attempt separately rather than presenting an unmeasured
+speedup or stock result.
+
 Waiting for every verdict gives the complete metric but delays useful blocker feedback. A scoped checkpoint provides earlier evidence and can reuse actual complete verdicts, at additional reporting and cache bookkeeping effort. Extrapolating its fraction or combining it with an old completed denominator is easy and unsupported. Retaining separate completed and active reports preserves [Design P9 and Measurement](../design.md), with unchanged Linux semantics and stock limits. Elapsed checkpoint time measures that recipe, not compiler-rule speed or runtime performance.
 
 ## Decision and rule location
