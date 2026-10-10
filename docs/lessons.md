@@ -499,6 +499,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [The persistent vmlinux no longer matched the saved image](lessons/changed-vmlinux.md) — A changed ELF could not redefine the canonical function denominator.
 - [One process OOM killed the whole Workspace](lessons/workspace-group-oom.md) — cgroup group-kill policy enlarged the impact of competing compiler jobs.
 - [A guest memory panic did not increment the host OOM counter](lessons/guest-memory-without-host-oom.md) — QEMU returned zero after incomplete stock output and a guest memory deadlock; host counters stayed unchanged.
+- [Raising the virtual UART clock did not speed up result transport](lessons/uart-clock-transport-control.md) — Exact KVM payload transfers slowed in the higher-clock control; automatic serial routing first produced only monitor output.
 - [Deleting the devcontainer broke the Workspace bootstrap](lessons/workspace-dev-image.md) — Repository cleanup removed an external Workspace configuration dependency.
 - [Shared disk filled with duplicate inputs and raw runs](lessons/disk-pressure.md) — Canonical copies and small-file overhead exhausted the 125 GB volume.
 - [Repinning copied a retained library onto itself](lessons/same-library-copy.md) — SameFileError stopped orchestration before the intended measurement.
