@@ -1,14 +1,28 @@
 # Assembly batch
 
-Completed WK `110731`: **13,896/20,965 compiled; 2,866 own-body admitted;
-2,659 closure-complete**. Scoped results below have no attributed full-run gain.
+Completed WK `132432`: **13,932/20,965 compiled; 2,904 own-body admitted;
+2,696 closure-complete**. Scoped results below have no attributed full-run gain.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Withheld VPSHUFB trials: shared IR helper; constant-mask byte selection/BSWAP | **0 gains.** SHA RORX still exceeds 512 bytes; spills 66 → 106/97/95. All-120 MC counts unchanged: 29 definitions/47 aliases/44 unavailable | No execution or retained rule; scoped scheduling checks also fail (65–67 spills) |
 | Withheld SIMD representation trials: packed XOR/OR; paired memory words | **0 compiled or admitted gains.** SHA RORX still exceeds the 512-byte stack limit; spill slots 66 → 78 and 66 → 72. Both all-120 MC runs retain 29 definitions/47 aliases/44 unavailable, no lost definitions | No execution: neither trial is published as a product rule |
 | Residual diagnostics retain the object decoder's refusal when assembler byte directives produce no recording-parser instructions | **0.** Two original failures now name `TPAUSE` and `XSHA256`; their instruction effects still need lowerings. The TPAUSE hub blocks 8,565 compiled closures in WK `110731` (overlapping count) | Diagnostic-only: seven host methods pass, including encoded opcodes, truncated bytes and unknown entry state. Both originals' intermediate IR is byte-identical; no new instruction semantics or KVM execution |
+
+[Shuffle-pressure CSV](shuffle-pressure-20261010.csv) cites
+[`results/p-shuffle-pressure-20261010.tar.gz`](../../results/p-shuffle-pressure-20261010.tar.gz)
+(expanded `results/p-shuffle-pressure-20261010/`). LLVM 18.1.3, frozen WK
+`110731` backend; only SHA RORX receives backend checks. Four retained all-120
+MC reports preserve image definitions; the outlined trial adds one private
+IR helper. No stock load, differential execution or whole-image compile run.
+Constant propagation queries masks with arguments and architectural unknowns
+overdefined; it does not rewrite native branches. Raw retains failed builds,
+the erased-builder-anchor crash and corrected candidates. Latest WK `132432`
+has no admission losses. Its core hubs still fail at protected MOV64/type 20
+(`sized_strscpy`, missing configured instruction binding), GS MOV64
+(`copy_from_kernel_nofault`, U), and GS MOV32 (`_prb_read_valid`, U).
 
 [Vector-pressure CSV](vector-pressure-20261010.csv) cites
 [`results/p-vector-pressure-20261010.tar.gz`](../../results/p-vector-pressure-20261010.tar.gz)

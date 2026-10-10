@@ -1,0 +1,515 @@
+kind,rule,function,outcome,value,detail,raw
+assembly_body,baseline,copy_mc_enhanced_fast_string,unavailable,0,REP MOVSB exception recovery requires its image descriptor,diagnostics/baseline-all.json
+assembly_body,baseline,__switch_to_asm,unavailable,0,function reads incoming state not bound by its caller ABI: unbound.register.4,diagnostics/baseline-all.json
+assembly_body,baseline,blake2s_compress_avx512,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,blake2s_compress_ssse3,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,asm_load_gs_index,unavailable,0,"exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196",diagnostics/baseline-all.json
+assembly_body,baseline,ibt_selftest,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/baseline-all.json
+assembly_body,baseline,int3_selftest_asm,unavailable,0,unsupported opcode (semantics or KOperation required): INT3,diagnostics/baseline-all.json
+assembly_body,baseline,copy_to_nontemporal,unavailable,0,fault MOV requires its image descriptor,diagnostics/baseline-all.json
+assembly_body,baseline,csum_partial_copy_generic,unavailable,0,fault MOV requires its image descriptor,diagnostics/baseline-all.json
+assembly_body,baseline,asm_acpi_mp_play_dead,unavailable,0,unresolved external/indirect branch: ,diagnostics/baseline-all.json
+assembly_body,baseline,rdmsr_safe_regs,unavailable,0,safe RDMSR requires its image descriptor,diagnostics/baseline-all.json
+assembly_body,baseline,wrmsr_safe_regs,unavailable,0,safe WRMSR requires its image descriptor,diagnostics/baseline-all.json
+assembly_body,baseline,__memcpy,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,__pi_startup_64_load_idt,unavailable,0,non-general-purpose memory base requires typed data binding,diagnostics/baseline-all.json
+assembly_body,baseline,copy_page,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,sha256_ni_finup2x,unavailable,0,indexed local memory access lacks a proved frame bound at pc.2042,diagnostics/baseline-all.json
+assembly_body,baseline,sha256_ni_transform,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,sha256_transform_avx,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,sha256_transform_rorx,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,sha256_transform_ssse3,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,write_ibpb,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/baseline-all.json
+assembly_body,baseline,__WARN_trap,unavailable,0,unsupported declared ABI,diagnostics/baseline-all.json
+assembly_body,baseline,__clear_pages_unrolled,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,__fentry__,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,__get_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json
+assembly_body,baseline,__get_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json
+assembly_body,baseline,__get_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json
+assembly_body,baseline,__get_user_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json
+assembly_body,baseline,__get_user_nocheck_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json
+assembly_body,baseline,__get_user_nocheck_2,unavailable,0,no observed caller ABI,diagnostics/baseline-all.json
+assembly_body,baseline,__get_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json
+assembly_body,baseline,__get_user_nocheck_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json
+assembly_body,baseline,__memmove,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,__memset,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,__pi___startup_64,unavailable,0,no observed caller ABI,diagnostics/baseline-all.json
+assembly_body,baseline,__pi_memcpy,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,__pi_memset,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,__pi_startup_64_setup_gdt_idt,unavailable,0,no observed caller ABI,diagnostics/baseline-all.json
+assembly_body,baseline,__put_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json
+assembly_body,baseline,__put_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json
+assembly_body,baseline,__put_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json
+assembly_body,baseline,__put_user_8,unavailable,0,incompatible single-call register ABIs,diagnostics/baseline-all.json
+assembly_body,baseline,__put_user_nocheck_1,unavailable,0,no observed caller ABI,diagnostics/baseline-all.json
+assembly_body,baseline,__put_user_nocheck_2,unavailable,0,no observed caller ABI,diagnostics/baseline-all.json
+assembly_body,baseline,__put_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json
+assembly_body,baseline,__put_user_nocheck_8,unavailable,0,incompatible single-call register ABIs,diagnostics/baseline-all.json
+assembly_body,baseline,__static_call_return,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,__sw_hweight32,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,__sw_hweight64,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,arch_bpf_timed_may_goto,unavailable,0,local frame call requires stack argument and escape analysis,diagnostics/baseline-all.json
+assembly_body,baseline,clear_bhb_loop,unavailable,0,call requires a linked scalar C register ABI,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_epoll_pwait,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_epoll_pwait2,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_fadvise64_64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_fanotify_mark,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_get_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_getitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_getsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_io_pgetevents,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_io_pgetevents_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_io_setup,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_io_submit,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_kexec_load,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_keyctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_mq_getsetattr,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_mq_notify,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_mq_open,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_msgrcv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_msgsnd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_old_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_old_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_old_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_open_by_handle_at,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_ppoll_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_process_vm_readv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_process_vm_writev,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_pselect6_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_recv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_recvfrom,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_recvmmsg_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_recvmmsg_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_recvmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_rt_sigtimedwait_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_s390_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_sendmmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_sendmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_set_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_setitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_setsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_shmat,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_signalfd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_signalfd4,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_socketcall,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,compat_sys_timer_create,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/baseline-all.json
+assembly_body,baseline,copy_page_regs,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,ftrace_caller,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/baseline-all.json
+assembly_body,baseline,ftrace_regs_caller,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/baseline-all.json
+assembly_body,baseline,ftrace_stub,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,ftrace_stub_direct_tramp,unavailable,0,no observed caller ABI,diagnostics/baseline-all.json
+assembly_body,baseline,ftrace_stub_graph,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,int3_selftest_callee,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,memcpy,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,memcpy_orig,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,memmove,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,memset,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,memset_orig,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,native_save_fl,unavailable,0,no observed caller ABI,diagnostics/baseline-all.json
+assembly_body,baseline,nop_func,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,preempt_schedule_notrace_thunk,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,preempt_schedule_thunk,lifted,1,,diagnostics/baseline-all.json
+assembly_body,baseline,rep_movs_alternative,unavailable,0,fault MOV requires its image descriptor,diagnostics/baseline-all.json
+assembly_body,baseline,rep_stos_alternative,unavailable,0,fault MOV requires its image descriptor,diagnostics/baseline-all.json
+assembly_body,baseline,sev_verify_cbit,unavailable,0,no observed caller ABI,diagnostics/baseline-all.json
+assembly_body,baseline,this_cpu_cmpxchg16b_emu,unavailable,0,no observed caller ABI,diagnostics/baseline-all.json
+assembly_body,baseline,verify_cpu,unavailable,0,no observed caller ABI,diagnostics/baseline-all.json
+assembly_body,baseline,warn_thunk_thunk,unavailable,0,no observed caller ABI,diagnostics/baseline-all.json
+assembly_count,baseline,,lifted,29,All 120 real bodies; no full IR compilation,diagnostics/baseline-all.json
+assembly_count,baseline,,assembly_aliases,47,All 120 real bodies; no full IR compilation,diagnostics/baseline-all.json
+assembly_count,baseline,,unavailable,44,All 120 real bodies; no full IR compilation,diagnostics/baseline-all.json
+assembly_count,baseline,,native_inline_register_sites,79,All 120 real bodies; no full IR compilation,diagnostics/baseline-all.json
+assembly_count,baseline,,auxiliary_definitions,['__ebpfos_mc_sha256rnds2'],All 120 real bodies; no full IR compilation,diagnostics/baseline-all.json
+assembly_body,outlined-shuffle,copy_mc_enhanced_fast_string,unavailable,0,REP MOVSB exception recovery requires its image descriptor,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__switch_to_asm,unavailable,0,function reads incoming state not bound by its caller ABI: unbound.register.4,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,blake2s_compress_avx512,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,blake2s_compress_ssse3,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,asm_load_gs_index,unavailable,0,"exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196",diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,ibt_selftest,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,int3_selftest_asm,unavailable,0,unsupported opcode (semantics or KOperation required): INT3,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,copy_to_nontemporal,unavailable,0,fault MOV requires its image descriptor,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,csum_partial_copy_generic,unavailable,0,fault MOV requires its image descriptor,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,asm_acpi_mp_play_dead,unavailable,0,unresolved external/indirect branch: ,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,rdmsr_safe_regs,unavailable,0,safe RDMSR requires its image descriptor,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,wrmsr_safe_regs,unavailable,0,safe WRMSR requires its image descriptor,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__memcpy,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__pi_startup_64_load_idt,unavailable,0,non-general-purpose memory base requires typed data binding,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,copy_page,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,sha256_ni_finup2x,unavailable,0,indexed local memory access lacks a proved frame bound at pc.2042,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,sha256_ni_transform,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,sha256_transform_avx,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,sha256_transform_rorx,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,sha256_transform_ssse3,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,write_ibpb,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__WARN_trap,unavailable,0,unsupported declared ABI,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__clear_pages_unrolled,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__fentry__,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__get_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__get_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__get_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__get_user_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__get_user_nocheck_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__get_user_nocheck_2,unavailable,0,no observed caller ABI,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__get_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__get_user_nocheck_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__memmove,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__memset,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__pi___startup_64,unavailable,0,no observed caller ABI,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__pi_memcpy,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__pi_memset,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__pi_startup_64_setup_gdt_idt,unavailable,0,no observed caller ABI,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__put_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__put_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__put_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__put_user_8,unavailable,0,incompatible single-call register ABIs,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__put_user_nocheck_1,unavailable,0,no observed caller ABI,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__put_user_nocheck_2,unavailable,0,no observed caller ABI,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__put_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__put_user_nocheck_8,unavailable,0,incompatible single-call register ABIs,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__static_call_return,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__sw_hweight32,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,__sw_hweight64,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,arch_bpf_timed_may_goto,unavailable,0,local frame call requires stack argument and escape analysis,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,clear_bhb_loop,unavailable,0,call requires a linked scalar C register ABI,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_epoll_pwait,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_epoll_pwait2,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_fadvise64_64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_fanotify_mark,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_get_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_getitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_getsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_io_pgetevents,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_io_pgetevents_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_io_setup,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_io_submit,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_kexec_load,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_keyctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_mq_getsetattr,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_mq_notify,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_mq_open,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_msgrcv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_msgsnd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_old_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_old_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_old_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_open_by_handle_at,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_ppoll_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_process_vm_readv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_process_vm_writev,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_pselect6_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_recv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_recvfrom,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_recvmmsg_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_recvmmsg_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_recvmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_rt_sigtimedwait_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_s390_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_sendmmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_sendmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_set_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_setitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_setsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_shmat,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_signalfd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_signalfd4,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_socketcall,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,compat_sys_timer_create,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,copy_page_regs,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,ftrace_caller,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,ftrace_regs_caller,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,ftrace_stub,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,ftrace_stub_direct_tramp,unavailable,0,no observed caller ABI,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,ftrace_stub_graph,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,int3_selftest_callee,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,memcpy,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,memcpy_orig,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,memmove,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,memset,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,memset_orig,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,native_save_fl,unavailable,0,no observed caller ABI,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,nop_func,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,preempt_schedule_notrace_thunk,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,preempt_schedule_thunk,lifted,1,,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,rep_movs_alternative,unavailable,0,fault MOV requires its image descriptor,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,rep_stos_alternative,unavailable,0,fault MOV requires its image descriptor,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,sev_verify_cbit,unavailable,0,no observed caller ABI,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,this_cpu_cmpxchg16b_emu,unavailable,0,no observed caller ABI,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,verify_cpu,unavailable,0,no observed caller ABI,diagnostics/candidate-all.json
+assembly_body,outlined-shuffle,warn_thunk_thunk,unavailable,0,no observed caller ABI,diagnostics/candidate-all.json
+assembly_count,outlined-shuffle,,lifted,29,All 120 real bodies; no full IR compilation,diagnostics/candidate-all.json
+assembly_count,outlined-shuffle,,assembly_aliases,47,All 120 real bodies; no full IR compilation,diagnostics/candidate-all.json
+assembly_count,outlined-shuffle,,unavailable,44,All 120 real bodies; no full IR compilation,diagnostics/candidate-all.json
+assembly_count,outlined-shuffle,,native_inline_register_sites,79,All 120 real bodies; no full IR compilation,diagnostics/candidate-all.json
+assembly_count,outlined-shuffle,,auxiliary_definitions,"['__ebpfos_mc_sha256rnds2', '__ebpfos_mc_pshufb256']",All 120 real bodies; no full IR compilation,diagnostics/candidate-all.json
+assembly_body,constant-local-fold,copy_mc_enhanced_fast_string,unavailable,0,REP MOVSB exception recovery requires its image descriptor,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__switch_to_asm,unavailable,0,function reads incoming state not bound by its caller ABI: unbound.register.4,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,blake2s_compress_avx512,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,blake2s_compress_ssse3,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,asm_load_gs_index,unavailable,0,"exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196",diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,ibt_selftest,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,int3_selftest_asm,unavailable,0,unsupported opcode (semantics or KOperation required): INT3,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,copy_to_nontemporal,unavailable,0,fault MOV requires its image descriptor,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,csum_partial_copy_generic,unavailable,0,fault MOV requires its image descriptor,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,asm_acpi_mp_play_dead,unavailable,0,unresolved external/indirect branch: ,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,rdmsr_safe_regs,unavailable,0,safe RDMSR requires its image descriptor,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,wrmsr_safe_regs,unavailable,0,safe WRMSR requires its image descriptor,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__memcpy,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__pi_startup_64_load_idt,unavailable,0,non-general-purpose memory base requires typed data binding,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,copy_page,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,sha256_ni_finup2x,unavailable,0,indexed local memory access lacks a proved frame bound at pc.2042,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,sha256_ni_transform,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,sha256_transform_avx,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,sha256_transform_rorx,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,sha256_transform_ssse3,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,write_ibpb,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__WARN_trap,unavailable,0,unsupported declared ABI,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__clear_pages_unrolled,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__fentry__,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__get_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__get_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__get_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__get_user_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__get_user_nocheck_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__get_user_nocheck_2,unavailable,0,no observed caller ABI,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__get_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__get_user_nocheck_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__memmove,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__memset,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__pi___startup_64,unavailable,0,no observed caller ABI,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__pi_memcpy,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__pi_memset,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__pi_startup_64_setup_gdt_idt,unavailable,0,no observed caller ABI,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__put_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__put_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__put_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__put_user_8,unavailable,0,incompatible single-call register ABIs,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__put_user_nocheck_1,unavailable,0,no observed caller ABI,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__put_user_nocheck_2,unavailable,0,no observed caller ABI,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__put_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__put_user_nocheck_8,unavailable,0,incompatible single-call register ABIs,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__static_call_return,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__sw_hweight32,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,__sw_hweight64,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,arch_bpf_timed_may_goto,unavailable,0,local frame call requires stack argument and escape analysis,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,clear_bhb_loop,unavailable,0,call requires a linked scalar C register ABI,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_epoll_pwait,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_epoll_pwait2,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_fadvise64_64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_fanotify_mark,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_get_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_getitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_getsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_io_pgetevents,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_io_pgetevents_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_io_setup,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_io_submit,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_kexec_load,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_keyctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_mq_getsetattr,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_mq_notify,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_mq_open,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_msgrcv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_msgsnd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_old_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_old_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_old_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_open_by_handle_at,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_ppoll_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_process_vm_readv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_process_vm_writev,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_pselect6_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_recv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_recvfrom,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_recvmmsg_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_recvmmsg_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_recvmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_rt_sigtimedwait_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_s390_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_sendmmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_sendmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_set_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_setitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_setsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_shmat,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_signalfd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_signalfd4,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_socketcall,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,compat_sys_timer_create,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,copy_page_regs,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,ftrace_caller,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,ftrace_regs_caller,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,ftrace_stub,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,ftrace_stub_direct_tramp,unavailable,0,no observed caller ABI,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,ftrace_stub_graph,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,int3_selftest_callee,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,memcpy,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,memcpy_orig,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,memmove,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,memset,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,memset_orig,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,native_save_fl,unavailable,0,no observed caller ABI,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,nop_func,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,preempt_schedule_notrace_thunk,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,preempt_schedule_thunk,lifted,1,,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,rep_movs_alternative,unavailable,0,fault MOV requires its image descriptor,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,rep_stos_alternative,unavailable,0,fault MOV requires its image descriptor,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,sev_verify_cbit,unavailable,0,no observed caller ABI,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,this_cpu_cmpxchg16b_emu,unavailable,0,no observed caller ABI,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,verify_cpu,unavailable,0,no observed caller ABI,diagnostics/constant-literal-all.json
+assembly_body,constant-local-fold,warn_thunk_thunk,unavailable,0,no observed caller ABI,diagnostics/constant-literal-all.json
+assembly_count,constant-local-fold,,lifted,29,All 120 real bodies; no full IR compilation,diagnostics/constant-literal-all.json
+assembly_count,constant-local-fold,,assembly_aliases,47,All 120 real bodies; no full IR compilation,diagnostics/constant-literal-all.json
+assembly_count,constant-local-fold,,unavailable,44,All 120 real bodies; no full IR compilation,diagnostics/constant-literal-all.json
+assembly_count,constant-local-fold,,native_inline_register_sites,79,All 120 real bodies; no full IR compilation,diagnostics/constant-literal-all.json
+assembly_count,constant-local-fold,,auxiliary_definitions,['__ebpfos_mc_sha256rnds2'],All 120 real bodies; no full IR compilation,diagnostics/constant-literal-all.json
+assembly_body,constant-bswap,copy_mc_enhanced_fast_string,unavailable,0,REP MOVSB exception recovery requires its image descriptor,diagnostics/constant-all.json
+assembly_body,constant-bswap,__switch_to_asm,unavailable,0,function reads incoming state not bound by its caller ABI: unbound.register.4,diagnostics/constant-all.json
+assembly_body,constant-bswap,blake2s_compress_avx512,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,blake2s_compress_ssse3,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,asm_load_gs_index,unavailable,0,"exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196",diagnostics/constant-all.json
+assembly_body,constant-bswap,ibt_selftest,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/constant-all.json
+assembly_body,constant-bswap,int3_selftest_asm,unavailable,0,unsupported opcode (semantics or KOperation required): INT3,diagnostics/constant-all.json
+assembly_body,constant-bswap,copy_to_nontemporal,unavailable,0,fault MOV requires its image descriptor,diagnostics/constant-all.json
+assembly_body,constant-bswap,csum_partial_copy_generic,unavailable,0,fault MOV requires its image descriptor,diagnostics/constant-all.json
+assembly_body,constant-bswap,asm_acpi_mp_play_dead,unavailable,0,unresolved external/indirect branch: ,diagnostics/constant-all.json
+assembly_body,constant-bswap,rdmsr_safe_regs,unavailable,0,safe RDMSR requires its image descriptor,diagnostics/constant-all.json
+assembly_body,constant-bswap,wrmsr_safe_regs,unavailable,0,safe WRMSR requires its image descriptor,diagnostics/constant-all.json
+assembly_body,constant-bswap,__memcpy,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,__pi_startup_64_load_idt,unavailable,0,non-general-purpose memory base requires typed data binding,diagnostics/constant-all.json
+assembly_body,constant-bswap,copy_page,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,sha256_ni_finup2x,unavailable,0,indexed local memory access lacks a proved frame bound at pc.2042,diagnostics/constant-all.json
+assembly_body,constant-bswap,sha256_ni_transform,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,sha256_transform_avx,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,sha256_transform_rorx,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,sha256_transform_ssse3,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,write_ibpb,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/constant-all.json
+assembly_body,constant-bswap,__WARN_trap,unavailable,0,unsupported declared ABI,diagnostics/constant-all.json
+assembly_body,constant-bswap,__clear_pages_unrolled,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,__fentry__,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,__get_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json
+assembly_body,constant-bswap,__get_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json
+assembly_body,constant-bswap,__get_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json
+assembly_body,constant-bswap,__get_user_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json
+assembly_body,constant-bswap,__get_user_nocheck_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json
+assembly_body,constant-bswap,__get_user_nocheck_2,unavailable,0,no observed caller ABI,diagnostics/constant-all.json
+assembly_body,constant-bswap,__get_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json
+assembly_body,constant-bswap,__get_user_nocheck_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json
+assembly_body,constant-bswap,__memmove,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,__memset,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,__pi___startup_64,unavailable,0,no observed caller ABI,diagnostics/constant-all.json
+assembly_body,constant-bswap,__pi_memcpy,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,__pi_memset,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,__pi_startup_64_setup_gdt_idt,unavailable,0,no observed caller ABI,diagnostics/constant-all.json
+assembly_body,constant-bswap,__put_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json
+assembly_body,constant-bswap,__put_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json
+assembly_body,constant-bswap,__put_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json
+assembly_body,constant-bswap,__put_user_8,unavailable,0,incompatible single-call register ABIs,diagnostics/constant-all.json
+assembly_body,constant-bswap,__put_user_nocheck_1,unavailable,0,no observed caller ABI,diagnostics/constant-all.json
+assembly_body,constant-bswap,__put_user_nocheck_2,unavailable,0,no observed caller ABI,diagnostics/constant-all.json
+assembly_body,constant-bswap,__put_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json
+assembly_body,constant-bswap,__put_user_nocheck_8,unavailable,0,incompatible single-call register ABIs,diagnostics/constant-all.json
+assembly_body,constant-bswap,__static_call_return,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,__sw_hweight32,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,__sw_hweight64,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,arch_bpf_timed_may_goto,unavailable,0,local frame call requires stack argument and escape analysis,diagnostics/constant-all.json
+assembly_body,constant-bswap,clear_bhb_loop,unavailable,0,call requires a linked scalar C register ABI,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_epoll_pwait,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_epoll_pwait2,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_fadvise64_64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_fanotify_mark,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_get_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_getitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_getsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_io_pgetevents,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_io_pgetevents_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_io_setup,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_io_submit,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_kexec_load,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_keyctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_mq_getsetattr,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_mq_notify,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_mq_open,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_msgrcv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_msgsnd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_old_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_old_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_old_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_open_by_handle_at,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_ppoll_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_process_vm_readv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_process_vm_writev,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_pselect6_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_recv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_recvfrom,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_recvmmsg_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_recvmmsg_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_recvmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_rt_sigtimedwait_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_s390_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_sendmmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_sendmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_set_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_setitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_setsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_shmat,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_signalfd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_signalfd4,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_socketcall,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,compat_sys_timer_create,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/constant-all.json
+assembly_body,constant-bswap,copy_page_regs,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,ftrace_caller,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/constant-all.json
+assembly_body,constant-bswap,ftrace_regs_caller,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/constant-all.json
+assembly_body,constant-bswap,ftrace_stub,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,ftrace_stub_direct_tramp,unavailable,0,no observed caller ABI,diagnostics/constant-all.json
+assembly_body,constant-bswap,ftrace_stub_graph,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,int3_selftest_callee,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,memcpy,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,memcpy_orig,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,memmove,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,memset,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,memset_orig,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,native_save_fl,unavailable,0,no observed caller ABI,diagnostics/constant-all.json
+assembly_body,constant-bswap,nop_func,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,preempt_schedule_notrace_thunk,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,preempt_schedule_thunk,lifted,1,,diagnostics/constant-all.json
+assembly_body,constant-bswap,rep_movs_alternative,unavailable,0,fault MOV requires its image descriptor,diagnostics/constant-all.json
+assembly_body,constant-bswap,rep_stos_alternative,unavailable,0,fault MOV requires its image descriptor,diagnostics/constant-all.json
+assembly_body,constant-bswap,sev_verify_cbit,unavailable,0,no observed caller ABI,diagnostics/constant-all.json
+assembly_body,constant-bswap,this_cpu_cmpxchg16b_emu,unavailable,0,no observed caller ABI,diagnostics/constant-all.json
+assembly_body,constant-bswap,verify_cpu,unavailable,0,no observed caller ABI,diagnostics/constant-all.json
+assembly_body,constant-bswap,warn_thunk_thunk,unavailable,0,no observed caller ABI,diagnostics/constant-all.json
+assembly_count,constant-bswap,,lifted,29,All 120 real bodies; no full IR compilation,diagnostics/constant-all.json
+assembly_count,constant-bswap,,assembly_aliases,47,All 120 real bodies; no full IR compilation,diagnostics/constant-all.json
+assembly_count,constant-bswap,,unavailable,44,All 120 real bodies; no full IR compilation,diagnostics/constant-all.json
+assembly_count,constant-bswap,,native_inline_register_sites,79,All 120 real bodies; no full IR compilation,diagnostics/constant-all.json
+assembly_count,constant-bswap,,auxiliary_definitions,['__ebpfos_mc_sha256rnds2'],All 120 real bodies; no full IR compilation,diagnostics/constant-all.json
+scoped_compile,baseline,sha256_transform_rorx,codegen,66,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",diagnostics/rejected-helper-scope.json
+scoped_compile,outlined-shuffle,sha256_transform_rorx,codegen,106,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",diagnostics/rejected-helper-scope.json
+scoped_compile,constant-local-fold,sha256_transform_rorx,codegen,66,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",diagnostics/constant-literal-scope.json
+scoped_compile,constant-bytewise,sha256_transform_rorx,codegen,97,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",diagnostics/rejected-constant-scope.json
+scoped_compile,constant-bswap,sha256_transform_rorx,codegen,95,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",diagnostics/scope.json
+scoped_compile,schedule,sha256_transform_rorx,codegen,67,-enable-misched,diagnostics/schedule.json
+scoped_compile,basic,sha256_transform_rorx,codegen,65,-regalloc=basic,diagnostics/schedule.json
+scoped_compile,optimized,sha256_transform_rorx,codegen,67,-O3 -enable-misched,diagnostics/schedule.json
+scoped_compile,small,sha256_transform_rorx,codegen,66,-O1,diagnostics/schedule.json
+core_hub,WK132432,_prb_read_valid,assembly-requirements,0,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681,results/wk-20261010T132432Z/per-function.jsonl.gz
+core_hub,WK132432,copy_from_kernel_nofault,assembly-requirements,0,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault,results/wk-20261010T132432Z/per-function.jsonl.gz
+core_hub,WK132432,sized_strscpy,assembly-requirements,0,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962,results/wk-20261010T132432Z/per-function.jsonl.gz
+trial_failure,IRBuilder anchor,,segmentation_fault,1,Builder insertion point retained erased first result load; fresh builder per live result fixes it,diagnostics/erased-anchor-crash.log
+trial_failure,SmallVector capacity,,compile_failure,1,LLVM 18 rejects default inline capacity for a 648-byte record; explicit zero capacity builds,diagnostics/constant-build.log

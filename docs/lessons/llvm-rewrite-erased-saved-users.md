@@ -29,3 +29,7 @@ The historical pass moved PHI rebuilding after saved-user replacement. The local
 ## Notice it early
 
 Before retaining instruction pointers across a rewrite, inspect every called helper for erase, replacement and block deletion. A proposed control should make a loaded value feed a PHI in a successor whose predecessor is redirected, include a second root successor PHI and check the resulting incoming values after LLVM verification. Host memory diagnostics can help expose stale handles; a valid module alone need not catch an access made during construction. These are proposed compiler controls, not tests run by the August commit or this history review. [Functions defining the control](https://github.com/eunomia-bpf/ebpfos/blob/a263319edf252ca4af62dbf05747d87459d24991/tools/component-gen/ebpfos_pointer_provenance_pass.cpp).
+
+## October 10 MC shuffle rewrite
+
+The withheld [shuffle trial/CSV](../../experiments/p-asm-files/shuffle-pressure-20261010.csv), raw `results/p-shuffle-pressure-20261010.tar.gz`, observed an LLVM 18.1.3 crash in `Instruction::insertBefore`: an IRBuilder kept its insertion point at the first result load after that load was erased. Constructing a fresh builder for each still-live load lets the all-120 MC batch finish. Constant-mask proofs are collected before deleting blocks or querying tracked values again. The corrected candidate still fails SHA code generation and is withheld; this is host compiler evidence, not KVM execution.
