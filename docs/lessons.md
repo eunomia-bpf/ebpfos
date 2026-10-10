@@ -4,19 +4,6 @@ One file per trap or learned fact. Read after [the design](design.md) and [the i
 
 Add a new finding with its implementation commit; update the existing lesson when the same trap recurs. Rules remain in AGENTS.md, design.md or implementation.md; detailed idiom arguments remain in docs/idioms/. The [first history review](history/2026-10-10-lessons-review.md) and [its continuation](history/2026-10-10-lessons-review-continuation.md) record scope and coverage.
 
-## Process
-
-- [Pilots and documents displaced the whole-image compiler](lessons/whole-image-course-correction.md) — Local closures and extensive design work provided little whole-kernel progress.
-- [Adding kernel views before the core was admitted](lessons/scope-before-core.md) — Per-process kernel design widened scope before shared kernel dependencies compiled.
-- [Splitting an idiom’s design and implementation delayed correction](lessons/split-idiom-ownership.md) — Per-CPU design and code needed one owner able to change both.
-- [Competing whole-image batches caused memory pressure](lessons/duplicate-image-batches.md) — Independent full runs duplicated parsing and guests on the shared host.
-- [Testing rules with no expected admission gain](lessons/zero-gain-probes.md) — A plausible idiom fix could not move functions with other unresolved barriers.
-- [New rules accumulated while old admissions regressed](lessons/regressions-before-new-rules.md) — Broad pass cleanup and changed contracts could invalidate formerly admitted bodies.
-- [Removing an architecture required removing its consumers](lessons/transitional-removal.md) — Retired recipes and adapters could restore deleted transitional mechanisms.
-- [Checks without a safety property obstructed delivery](lessons/unnecessary-admission-gates.md) — Signed admission and identity machinery repeated a retired gating pattern.
-- [Concurrent Git operations needed explicit-path commits and retries](lessons/shared-checkout-commits.md) — Index locks and remote ref races occurred during this documentation lane.
-- [Adding timing overflowed the compact cause-ranked report](lessons/report-timing-page-budget.md) — Appending another section exceeded the existing one-page publication limit.
-
 ## Compilation and lifting
 
 - [Moving the verifier frontier did not compile Linux](lessons/successor-verifier-frontier.md) — The execve successor accumulated bytecode repairs and verifier changes without passing BusyBox.
@@ -56,6 +43,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [LLVM’s stack diagnostic included the valid 512-byte boundary](lessons/px2-stack-diagnostic-boundary.md) — Three diagnosed frames equalled the stock limit rather than exceeding it.
 - [Native extension promises did not bound independent global inputs](lessons/scalar-entry-extension.md) — LLVM relied on zeroext callers while independent stock verification supplied an unconstrained scalar.
 - [The same UD2 assembly form represented warnings and terminal BUGs](lessons/warning-versus-terminal-traps.md) — Callsite exception metadata determined whether the trap could resume.
+- [Linked MC branches needed virtual instruction addresses](lessons/linked-mc-pcs.md) — Section-relative branch evaluation lost cross-section targets once object relocations were resolved.
+
 
 ## Verification model
 
@@ -86,6 +75,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Kernel privilege did not identify the active GS base](lessons/swapgs-active-base-state.md) — SWAPGS changed the mapped owner without changing CPL, so bounds alone missed the wrong owner.
 - [Folding a signed-index bias lost the verifier’s address bounds](lessons/signed-index-bounds-folding.md) — A control for scalar extension also introduced a separate signed table-address failure.
 - [Stock call-chain stack limits depended on private-stack eligibility](lessons/px2-private-stack-call-chains.md) — A possible tail call disabled the mode that admitted separate 320-byte frames.
+
 
 ## Components and switching
 
@@ -120,6 +110,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Rollback preserved state but lost a suppressed work invocation](lessons/px1-rollback-pending-work.md) — Enabling the drained old item did not recreate its rejected tail enqueue.
 - [A work enqueue result did not account for source requests](lessons/px1-work-enqueue-not-request.md) — False scheduling returns covered both pending and disabled work while distinct requests still needed retention.
 
+
 ## Measurement
 
 - [A successful callee was mistaken for the named root](lessons/global-verification-attribution.md) — Own-body admission needs the stock verifier’s success for that function.
@@ -143,6 +134,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A 32-bit test-run result could not carry a 64-bit sentinel](lessons/test-run-return-width.md) — The oracle compared the narrow syscall result with a full-width memory word.
 - [An ext4 mount could still have memory-backed or shared-host storage](lessons/benchmark-storage-backing.md) — The visible filesystem type concealed the actual timed I/O substrate.
 - [A page cutoff hid required low-frequency failure causes](lessons/cause-table-mandatory-blockers.md) — A correct full ranking could still publish a misleading truncated cause table.
+
 
 ## Infrastructure
 
@@ -172,3 +164,17 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A store-only BPF probe still needed a defined return register](lessons/probe-defined-return-register.md) — An unwritten R0 rejected the second arena probe after the first defect was fixed.
 - [Compiler progress reached a missing state-map setup](lessons/loader-skipped-state-map.md) — A newly emitted jiffies user failed in guest loading because its component .bss map was absent.
 - [Clang and llc used different stack-metadata option spellings](lessons/stack-metadata-tool-options.md) — An initial diagnostic failed before measuring frames because it passed the wrong tool option.
+
+
+## Process
+
+- [Pilots and documents displaced the whole-image compiler](lessons/whole-image-course-correction.md) — Local closures and extensive design work provided little whole-kernel progress.
+- [Adding kernel views before the core was admitted](lessons/scope-before-core.md) — Per-process kernel design widened scope before shared kernel dependencies compiled.
+- [Splitting an idiom’s design and implementation delayed correction](lessons/split-idiom-ownership.md) — Per-CPU design and code needed one owner able to change both.
+- [Competing whole-image batches caused memory pressure](lessons/duplicate-image-batches.md) — Independent full runs duplicated parsing and guests on the shared host.
+- [Testing rules with no expected admission gain](lessons/zero-gain-probes.md) — A plausible idiom fix could not move functions with other unresolved barriers.
+- [New rules accumulated while old admissions regressed](lessons/regressions-before-new-rules.md) — Broad pass cleanup and changed contracts could invalidate formerly admitted bodies.
+- [Removing an architecture required removing its consumers](lessons/transitional-removal.md) — Retired recipes and adapters could restore deleted transitional mechanisms.
+- [Checks without a safety property obstructed delivery](lessons/unnecessary-admission-gates.md) — Signed admission and identity machinery repeated a retired gating pattern.
+- [Concurrent Git operations needed explicit-path commits and retries](lessons/shared-checkout-commits.md) — Index locks and remote ref races occurred during this documentation lane.
+- [Adding timing overflowed the compact cause-ranked report](lessons/report-timing-page-budget.md) — Appending another section exceeded the existing one-page publication limit.
