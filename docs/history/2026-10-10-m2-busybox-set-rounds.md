@@ -12489,3 +12489,27 @@ membership and completed counts unchanged (`31b75ae4a`). Next actual cutoff:
 V pointer-joins at 18:58:05 UTC. No uncovered eligible/unrecorded run remains;
 documented holds and active WK/canonical inputs stay retained. No M2 compiler,
 verifier, whole-image round or guest ran; boot/BusyBox remains untested.
+
+## Older P extraction holds released — 2026-10-10 18:46 UTC
+
+| Rule / record | Functions newly admitted | Differential test / evidence |
+| --- | --- | --- |
+| Historical local exchanges | None in saved family stock check | [Analysis/CSVs](data/p-local-exchanges-20261008.tar.gz.md): three nullable-pointer refusals, one unchecked pointer-return body; family oracle is a separate archive. |
+| Historical local arithmetic | Admission unmeasured | [Analysis/CSVs](data/p-local-arithmetic-20261008.tar.gz.md): saved compiler observations and unresolved call/exception obligations; no new execution. |
+| Historical DF/carry/relocation reporting | Admission unmeasured | [Analysis/CSVs](data/p-proof-df-20261008.tar.gz.md): original compiler counts/contracts retained; catalog proof labels confer no authority. |
+
+All four tables in each archive match historical schemas and archived
+writers/consumers. Original key extracts remain within the repository limit;
+the older extractor's lower threshold no longer justifies retention. Prior
+technical narratives, complete small summaries/source and saved stock logs
+are preserved in adjacent recovery CSVs. Local-exchange recovery/index:
+`0ccb2c8d5` / `1aeb91470`; arithmetic/DF: `0b6bb5439` / `3949833c1`.
+M2 deleted these raw only after every companion was pushed/indexed, actual
+age passed and no active consumer/open file was found. Published retirements:
+`dfb0580a3` and `098c37561`. Other extraction/input holds remain documented.
+
+WK's latest completed result remains `162136`, with active `181917` contributing
+no joined verdicts. Switching and CORE membership stay frozen; STATUS/CORE
+remain one page. No newly aged uncovered or unrecorded run remains. Next actual
+cutoff is V pointer-joins, 18:58:05 UTC. No M2 compiler/verifier/KVM or whole-image
+round ran, and no canonical IR/BTF/image was copied; boot/BusyBox is untested.
