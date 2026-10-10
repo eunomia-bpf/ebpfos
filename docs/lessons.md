@@ -1236,7 +1236,6 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Compiler fixtures lagged the committed call contract](lessons/compiler-fixtures-lagged-call-contract.md) — Positional arguments and required metadata lagged the actual tool before its pointer controls ran.
 - [A Boolean control read the whole return byte instead of the declared bit](lessons/boolean-ffi-result-width.md) — Matching the LLVM result declaration to the C Boolean ABI repaired a host oracle whose meaningful low bits already agreed.
 - [A QMP transport exception masked the guest's reported outcome](lessons/qmp-transport-failure-masked-guest-outcome.md) — A dead diagnostic connection raised a traceback and obscured the original outcome.
-- [Manual additions duplicated existing lesson links](lessons/manual-index-duplicate-insertion.md) — Exact-target checks caught two manual additions to files that already had index entries.
 - [Two unbounded option values produced different cache recipes](lessons/unbounded-option-cache-recipe.md) — Reusing the recorded CLI option repaired a diagnostic cache miss before unchanged restore timing began.
 - [A remote SMP callback ran with IRQs disabled outside hard interrupt context](lessons/smp-callback-task-context.md) — Actual context counters corrected a failed fixture assumption without relaxing source or verifier rules.
 - [A cgroup-wide clear coupled supposedly independent registry tests](lessons/clear-scope-coupled-independent-tests.md) — An operation that clears an entire registry cannot be treated as removing one test object when several independent test cells share that registry.
@@ -1446,7 +1445,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Project prompts stopped already-authorized implementation](lessons/artificial-authorization-stops.md) — A prompt or skill can impose coordinator-only roles, repeated preflights or blanket dirty-tree stops after the operator has authorized useful work.
 - [Supervisor activity and retry timing did not track real work](lessons/automation-activity-and-retry.md) — Stale process evidence, threshold equality and an observation-based retry clock could obstruct authorized continuation.
 - [Archiving a document removed a live orchestration input](lessons/cleanup-external-document-consumers.md) — Document cleanup can break a tool that still expects a canonical path.
-- [Regenerating a shared index removed concurrent lessons](lessons/shared-document-rewrite-lost-entries.md) — A stale scratch catalog erased another lane’s index entries despite retaining the lesson files.
+- [Shared index edits lost or duplicated lesson entries](lessons/shared-document-rewrite-lost-entries.md) — Hand-edit the live index, search the exact target first and check both missing entries and duplicate occurrences.
 - [Pilots and documents displaced the whole-image compiler](lessons/whole-image-course-correction.md) — Local closures and extensive design work provided little whole-kernel progress.
 - [Adding kernel views before the core was admitted](lessons/scope-before-core.md) — Per-process kernel design widened scope before shared kernel dependencies compiled.
 - [Splitting an idiom’s design and implementation delayed correction](lessons/split-idiom-ownership.md) — Per-CPU design and code needed one owner able to change both.

@@ -140,7 +140,7 @@ Publication membership is frozen separately at
 One new lesson, seven completed lessons and six related updates are committed
 in small steps. Nine index additions were individual hand edits; one duplicated
 an already present extraction entry and was removed, leaving eight new targets.
-The existing [manual-index lesson](../lessons/manual-index-duplicate-insertion.md)
+The existing [manual-index lesson](../lessons/shared-document-rewrite-lost-entries.md#manual-index-duplicate-insertion)
 records this sixth update. Commit `1f97c558e` added the duplicate, while the
 producer's `439f16f41` line was already in the fixed-source index. The failed
 uniqueness check and blame evidence are retained; this was a missed exact-target
