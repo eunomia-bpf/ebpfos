@@ -639,7 +639,7 @@ def verify_all(build, run, indices, rows, jobs, batch_size):
     pending = list(indices)
     keys = {}; reused = {}; objects = {}
     if CACHE is not None:
-        from cache import verdict_key, write_records
+        from cache import verdict_key, write_packed_records
         context = (CACHE.context['image'], CACHE.context['btf'], CACHE.file(build/'loader'),
                    dict(verifier_log_level=2,section_layout='ordinary BPF sections'))
         for index in pending:
@@ -647,10 +647,10 @@ def verify_all(build, run, indices, rows, jobs, batch_size):
             identity = verdict_key(obj,*context); keys[index] = identity
             from cache import content
             objects[str(index)] = content(obj)
-            saved = CACHE.read(identity)
+            saved = CACHE.read_packed_record(identity)
             if saved:
-                record, payload = saved
-                reused[index] = payload
+                record, payload, packed_record = saved
+                reused[index] = packed_record
                 measured = json.loads(payload['json'])
                 apply_verdict(rows[index],measured,payload['verifier'].decode(errors='replace'),
                               payload['libbpf'].decode(errors='replace'))
@@ -660,7 +660,7 @@ def verify_all(build, run, indices, rows, jobs, batch_size):
                     rows[index]['verdict_cache_measurement_limit'] = record['measurement_limit']
                     CACHE.count('stock_load_limited', True)
             CACHE.count('stock_load',saved is not None)
-        if reused: write_records(run/'kvm/cached.tar.gz',reused)
+        if reused: write_packed_records(run/'kvm/cached.tar.gz',reused)
         packed(run/'verdict-cache-inputs.json.gz',json.dumps(dict(objects=objects,
             image=context[0],btf=context[1],loader=context[2],protocol=context[3])).encode())
         pending = [index for index in pending if index not in reused]

@@ -925,6 +925,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Dividing a wrapped checksum lost the function’s return bits](lessons/wrapped-checksum-return-oracle.md) — A modular sum could not recover an arbitrary full-width return by division.
 - [Resident copies of one BPF object reversed the timing comparison](lessons/px2-resident-jit-timing-spread.md) — Narrow timing spreads within each unchanged code copy missed a larger variation between loaded copies.
 - [Experiment caches had to retain the actual stock evidence](lessons/offline-cache-validity.md) — Unchanged source labels were insufficient for safe verdict reuse.
+- [Cached verdict logs were recompressed for each audit archive](lessons/cached-log-recompression.md) — Exact compressed-stream reuse reduced selected writes and queued bytes; whole-input and production-reader costs were measured separately.
 - [New stock loads included unchanged objects excluded from verdict reuse](lessons/new-stock-loads-versus-changed-objects.md) — Transient-result exclusions sent unchanged objects back to KVM, separating new-load work from compiler output changes.
 - [Direct binding and retirement are different performance questions](lessons/px1-direct-binding-retirement-cost.md) — cheap ordinary direct dispatch and expensive patch/drain work are separate performance properties.
 - [A direct-call baseline can include different tail-call optimization](lessons/px2-native-tailcall-comparison.md) — The compared compilers used different call/return structures despite similar C dispatch.

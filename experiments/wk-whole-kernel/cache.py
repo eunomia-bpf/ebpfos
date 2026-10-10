@@ -7,6 +7,7 @@ import io
 import json
 import os
 from pathlib import Path
+import struct
 import tarfile
 import threading
 import time
@@ -119,16 +120,24 @@ class Cache:
         return data, compressed
 
     def read(self, identity):
+        saved = self._read_record(identity, False)
+        return saved[:2] if saved else None
+
+    def read_packed_record(self, identity):
+        return self._read_record(identity, True)
+
+    def _read_record(self, identity, packed):
         path = self.path('records', identity, '.zip')
         if not path.exists(): return None
-        with ZipFile(path) as archive:
+        data = path.read_bytes() if packed else None
+        with ZipFile(io.BytesIO(data) if packed else path) as archive:
             result = json.loads(archive.read('record.json'))
             payload = {name: archive.read(name) for name in archive.namelist() if name != 'record.json'}
         references = [*result.get('outputs', {}).values(), *result.get('units', {}).values()]
         if any(not self.path('blobs', value, '.gz').exists() for value in references):
             return None
         with self.lock: self.used.add(identity)
-        return result, payload
+        return result, payload, data
 
     def put(self, identity, record, payload=None):
         def write(path):
@@ -234,3 +243,35 @@ def write_records(path, records):
             for kind, raw in saved.items():
                 member = tarfile.TarInfo(f'{index}.{kind}'); member.size = len(raw)
                 archive.addfile(member, io.BytesIO(raw))
+
+
+def write_packed_records(path, records):
+    """Reuse validated ZIP deflate streams in the ordinary gzip-tar archive."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    size = 0
+    with path.open('wb') as stream:
+        for index, packed in records.items():
+            with ZipFile(io.BytesIO(packed)) as archive:
+                for info in archive.infolist():
+                    if info.filename == 'record.json': continue
+                    member = tarfile.TarInfo(f'{index}.{info.filename}')
+                    member.size = info.file_size
+                    header = member.tobuf()
+                    stream.write(gzip.compress(header, compresslevel=1, mtime=0))
+                    if info.compress_type == ZIP_DEFLATED:
+                        # ZIP and gzip both contain raw deflate. read_packed_record
+                        # already decoded every member and checked its ZIP CRC.
+                        name, extra = struct.unpack_from('<HH', packed, info.header_offset + 26)
+                        start = info.header_offset + 30 + name + extra
+                        stream.write(b'\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\xff')
+                        stream.write(packed[start:start + info.compress_size])
+                        stream.write(struct.pack('<II', info.CRC, info.file_size & 0xffffffff))
+                    else:
+                        stream.write(gzip.compress(archive.read(info), compresslevel=1, mtime=0))
+                    padding = -info.file_size % tarfile.BLOCKSIZE
+                    if padding:
+                        stream.write(gzip.compress(bytes(padding), compresslevel=1, mtime=0))
+                    size += len(header) + info.file_size + padding
+        ending = 2 * tarfile.BLOCKSIZE
+        ending += -(size + ending) % tarfile.RECORDSIZE
+        stream.write(gzip.compress(bytes(ending), compresslevel=1, mtime=0))

@@ -77,6 +77,14 @@ typed IR. [Alternating host control and CSV](../../docs/history/wk-runs/wk-20261
 retain exact parent-body/log equality and the larger compressed-storage
 trade-off; this scope supplies no whole-rerun speedup or admission delta.
 
+Verdict restores validate and attribute the original raw ZIP members, then
+queue compressed records for the audit archive. Their deflate streams become
+gzip members inside the same ordinary tar, preserving complete tar/member
+bytes without another compression pass. Stored ZIP members use gzip fallback.
+[Host archive control and CSV](../../docs/history/wk-runs/wk-20261010T110731Z-packed-verdict-archive.md)
+record smaller queued bytes, exact stock evidence and reader trade-offs;
+full changed-rule latency remains separately measured.
+
 Terminal per-function compilation records reuse the actual object, typed unit,
 instruction count and original stage logs without restoring each intermediate
 stage or repeating symbol inspection. Keys include the input IR and reached

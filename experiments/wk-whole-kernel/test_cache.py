@@ -13,7 +13,7 @@ from unittest.mock import patch
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 
-from cache import Cache, content, key, verdict_key
+from cache import Cache, content, key, verdict_key, write_packed_records, write_records
 import run
 
 
@@ -204,6 +204,32 @@ class Caching(unittest.TestCase):
         self.assertEqual(rows[7]['rc'],-13)
         self.assertTrue(rows[7]['verdict_cached'])
         self.assertTrue((result/'kvm/cached.tar.gz').exists())
+        with tarfile.open(result/'kvm/cached.tar.gz') as archive:
+            self.assertEqual({member.name:archive.extractfile(member).read() for member in archive},
+                             {f'7.{kind}':data for kind,data in payload.items()})
+
+    def test_packed_verdict_archive_preserves_empty_binary_and_saturated_logs(self):
+        from zipfile import ZipFile, ZIP_STORED
+        payload = {'json':b'{"rc":-28,"errno":28,"stage":"load"}',
+                   'verifier':bytes(range(256)) * 32768 + b'\x00', 'libbpf':b''}
+        self.cache.put('archive',dict(kind='verdict'),payload)
+        record, saved, packed = self.cache.read_packed_record('archive')
+        self.assertEqual(saved,payload)
+        compressed = self.root/'packed.tar.gz'; original = self.root/'original.tar.gz'
+        # A validated deflate member needs no second decode or compression.
+        with patch.object(ZipFile,'read',side_effect=AssertionError('repeated decode')):
+            write_packed_records(compressed,{17:packed})
+        write_records(original,{17:payload})
+        self.assertEqual(gzip.decompress(compressed.read_bytes()),gzip.decompress(original.read_bytes()))
+        with tarfile.open(compressed) as archive:
+            self.assertEqual({m.name:archive.extractfile(m).read() for m in archive},
+                             {f'17.{kind}':data for kind,data in payload.items()})
+        stored = io.BytesIO()
+        with ZipFile(stored,'w',compression=ZIP_STORED) as archive:
+            archive.writestr('record.json','{}')
+            for name,data in payload.items():archive.writestr(name,data)
+        write_packed_records(compressed,{17:stored.getvalue()})
+        self.assertEqual(gzip.decompress(compressed.read_bytes()),gzip.decompress(original.read_bytes()))
 
     def test_no_complete_verdict_on_allocation_failure(self):
         payload={'json':b'{"rc":-12,"errno":12}', 'verifier':b'', 'libbpf':b'allocation failed'}
