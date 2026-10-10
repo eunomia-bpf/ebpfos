@@ -8,7 +8,7 @@ Four-vCPU KVM runs unchanged GCC 13.3.0/GNU ld 2.42 Linux 7.1.8-00303-g48cdc9785
 
 The [attempts](lk-caller-context-cpp-20261005.tar.gz.attempts.csv) retain failed shared-oracle preparation and stale-feedback controls separately. The expanded [PIC lesson](../../lessons/pic-libbpf-shared-llvm-plugin.md) explains the host binding choice; the [global-caller lesson](../../lessons/btf-global-caller-range-loss.md) explains why independent global verification and checking with genuine caller bounds differ.
 
-Current assessment: the [producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md#rpum3s-compiled-cut-handoff-2026-10-05) records a real bounded fixture retry, not a cohort improvement. Its general compiled linking/publication and per-call costs remain unmeasured; independent historical R totals belong to other runs. Native coexistence is retired today. This run establishes neither complete Linux closure admission nor eBPF BusyBox boot or WK gain.
+Current assessment: the [producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) records a real bounded fixture retry, not a cohort improvement. Its general compiled linking/publication and per-call costs remain unmeasured; independent historical R totals belong to other runs. Native coexistence is retired today. This run establishes neither complete Linux closure admission nor eBPF BusyBox boot or WK gain.
 
 Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 
