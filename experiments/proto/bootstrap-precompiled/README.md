@@ -46,6 +46,7 @@ verifier log in `guest-logs.tar.gz`, `early-boot.log.gz`, compiler/disassembly
 in `build.log.gz`, `summary.json`). Export image read in place:
 `.build/p-rdmsr-admission-20261009/arch/x86/boot/bzImage`, Linux `7.1.8+`,
 Clang/LLD 18.1.3, build #1, 2026-10-09. No canonical inputs copied.
+The updated exporter was rechecked in `results/px3-bootstrap-20261010-03/`: the same 27 bytes again returned 74565 at first init.
 Failed setup `-01/` reused an info struct with a nonzero translated-code
 length and no translated-code buffer; querying JIT bytes needs a fresh struct.
 

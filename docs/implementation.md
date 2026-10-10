@@ -68,7 +68,36 @@ raw outputs compressed.
 | LS | assistant (assistant model) | Historical review delivered: 120 lessons with trade-offs and evidence in [the index](lessons.md), through commit `144d5fc8`; subsequent lane findings extend the relevant lesson or add a file | [Review scope and document checks](history/2026-10-10-lessons-review.md); all 34 starting entries preserved |
 | PX1 | assistant (assistant model) | Prototypes: components, switching and the runtime (live replacement, layout migration, effect ledger, waits, rollback, per-process views) | `experiments/proto/<name>/README.md` per prototype; lessons when they teach one |
 | PX2 | assistant (assistant model) | Prototypes: verification and code generation (largest core functions, code quality, dispatch cost, typed-pointer model gap, loops, stack) | Same |
-| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap (KOperations, system-call entry, interrupt context, boot, faulting loads, memory ordering) | Same |
+| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; ten measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
 | RW1–RW3, OM1, OM2 | — | Stopped; their documents stay as written | — |
 | Q, I, R, S, M3, LK | — | Stopped | — |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests of compiled closures against native Linux run separately | Mismatches reported as defects with the failing input |
+
+## PX3 prototypes
+
+Ten controls measured and published individually on 2026-10-10. Native code
+and entry carriers are confined to the experiments; these are prototype
+observations, not WK admission gains or whole-kernel execution claims.
+Every README gives its exact scope, image/compiler identity and compressed
+raw path. The total retained PX3 raw output is under 1 MiB; inputs and images
+were read in place.
+
+| Prototype | Measured answer |
+|---|---|
+| [KOperation instructions](../experiments/proto/koperation-instructions/README.md) | IRQ save/restore preserves IF; stock tokens enforce pairing; MSR and per-CPU delta values stay scalars. Emitted-call medians 18.72/127.63/5.38 virtual TSC ticks, including ABI glue. |
+| [System-call component](../experiments/proto/syscall-component/README.md) | Five BPF instructions/40 JIT bytes, 4,096 matching inputs. Local invocation adds 9.790 ns in this run; full syscall timing is noisy. The actual verifier context representation is required. |
+| [Interrupt component](../experiments/proto/interrupt-component/README.md) | 1,024 matching hard-timer calls, IRQs disabled; four interrupted softirq processing. The accepted non-sleepable type does not establish inherited IRQ state. |
+| [Pre-admitted bootstrap](../experiments/proto/bootstrap-precompiled/README.md) | Exact 27-byte JIT function executes before in-guest runtime services. Native test init is 472 bytes plus host loader setup; earliest Linux verifier/JIT boot remains unmeasured. |
+| [Faulting load](../experiments/proto/faulting-load/README.md) | 56 native exception-table cases match, including actual unmapped and page-crossing addresses. Type 3 retains the initialized destination; type 20 reconstructs readable bytes. |
+| [Memory ordering](../experiments/proto/memory-ordering/README.md) | Separate four-vCPU native/BPF guests reach 200,000 atomic increments. Weak store buffering occurs 46/22 times; barrier variants show zero in 10,000 trials each. No memory-model proof. |
+| [Per-CPU migration](../experiments/proto/percpu-migration/README.md) | 64 migrations: retained pointers remain valid but name the original CPU. |
+| [MSR fault status](../experiments/proto/msr-fault-status/README.md) | Eight native comparisons match; invalid MSR returns zero and -EIO on four CPUs, with much higher VM cost than valid reads. |
+| [JIT return linking](../experiments/proto/bootstrap-jit-linking/README.md) | Mitigation-enabled constant-return JIT text depends on measured `retbleed_return_thunk`; moving exact text without the binding causes KVM shutdown. |
+| [SWAPGS entry state](../experiments/proto/swapgs-entry-state/README.md) | 64 native swaps alternate mapped bases at CPL 0. Privilege does not identify active GS ownership. |
+
+Next prototype questions: the earliest *in-kernel* verifier/JIT load after
+allocator and executable-memory setup; task-register and user-pointer typing
+for a syscall with real user-memory effects; inherited IRQ/RCU state at a hard
+interrupt entry; actual NMI arrival during a GS entry sequence; acquire/release
+message passing and contention costs of the locked-atomic barrier. These are
+still open and should remain small controls, with the raw limitations stated.
