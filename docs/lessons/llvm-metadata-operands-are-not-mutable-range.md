@@ -30,6 +30,17 @@ relationship. Casting away constness bypasses that contract; deleting metadata
 would hide real output differences. No Linux runtime or verifier cost was
 measured. Precise host comparison fits [design's C++ LLVM compiler](../design.md).
 
+The alias recurrence has the same API choice: public per-node erasure with an
+early-increment iterator keeps traversal valid; clearing the inspection range
+is unavailable, and reaching into a private list couples the diagnostic to
+LLVM internals. Refusing a retained use preserves the native extraction's
+real dependencies. Replacing a used alias with an empty declaration would
+change Linux behavior merely to make the host object link. These inferred
+alternatives cost host analysis, not a measured kernel hot-path operation;
+none supplies stock pointer authority or admission. The source-preserving
+C++ compiler in [Design Compilation](../design.md#architecture) remains the
+fit. [Failed attempts and corrected extraction](../history/data/proto-list-tree-writer-phases-20261010.md).
+
 ## Decision and rule location
 
 The retained comparison source uses `replaceOperandWith` and separate contexts.
@@ -40,6 +51,11 @@ or verifier extension is needed.
 
 Read the actual LLVM declaration before mutating a range. Keep the failed build
 and state which metadata the repaired helper changes for comparison.
+
+For collection removal, check both the public mutation API and retained users
+before erasing the current node; use a traversal that remains valid after
+erasure. This follows the observed alias failures, not a need for another
+compiler gate. [Alias diagnostics](../history/data/proto-list-tree-writer-phases-20261010.host-failures.csv).
 
 ## Related lessons
 
