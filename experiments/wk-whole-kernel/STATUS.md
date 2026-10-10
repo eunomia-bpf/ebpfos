@@ -2,11 +2,11 @@
 
 Last completed run: compiled **13885/20,965**; own-body admitted **2856/20,965**; closure-complete **2650/20,965**. All-eBPF boot/BusyBox untested.
 
-Delta from previous full run on the same IR/BTF/guest image: compiled +10 (10 gained/0 lost); own-body admitted +16 (17 gained/1 lost); closure-complete +11 (12 gained/1 lost). No per-rule attribution. `init_scattered_cpuid_features` loses admission/closure: its own body rejects pointer bitwise OR. All ten new compilations remain unadmitted. [Named delta/CSV](../../docs/history/wk-runs/wk-20261010T073245Z-delta.md).
+Delta from previous full run on the same IR/BTF/guest image: compiled +10 (10 gained/0 lost); own-body admitted +16 (17 gained/1 lost); closure-complete +11 (12 gained/1 lost). No per-rule attribution.
 
 Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Initial compile-cache population: 10474.7s before reporting/audit; 9912 reused stock loads, 4125 new KVM loads. Cached raw logs undergo the same named-body/closure audit. Single-pass whole-image replay of the prior `loop-counts.so`: 40.71 minutes including reporting/audit; compiled/admitted/closure deltas +0/+6/+0; 13397 reused stock loads, 631 new KVM loads. Raw timing: `results/wk-cache/single-pass-timing.json.gz`.
+Initial compile-cache population: 10474.7s before reporting/audit; 9912 reused stock loads, 4125 new KVM loads. Cached raw logs undergo the same named-body/closure audit. Single-pass whole-image replay of the prior `loop-counts.so`: 35.10 minutes including reporting/audit; compiled/admitted/closure deltas +0/+5/-1; 13701 reused stock loads, 336 new KVM loads. Raw timing: `results/wk-cache/single-pass-timing.json.gz`.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -35,4 +35,4 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261010T073245Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). Post-cache one-plugin replay running in `results/wk-20261010T103220Z/`; new timing pending. Future completed-run handoffs also refresh the cache module ([27-test host control/CSV](../../docs/history/wk-runs/wk-20261010T103220Z-cache-reload.md)); active timing is unchanged. Stock retained: U's typed-store rule has not landed; frozen-compiler stock/L1 comparison is ready when it does. [Full analysis/CSV](../../docs/history/wk-runs/wk-20261010T073245Z.md).
+Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
