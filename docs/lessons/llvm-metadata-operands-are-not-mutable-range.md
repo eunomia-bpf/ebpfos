@@ -1,0 +1,48 @@
+# LLVM metadata operands needed the explicit mutation API
+
+LLVM's metadata inspection range is not a writable collection. Assigning
+through `MDNode::operands()` stopped a host comparison helper before it could
+validate a compiler publication change.
+
+## What happened
+
+On 2026-10-10, [4fd78d20](https://github.com/eunomia-bpf/ebpfos/commit/4fd78d20bf7d03a15f287bb3f110cdf3ac58f3d1)
+retained `build-compare-failure.log`: LLVM 18 exposes const operands, rejecting
+assignment through iteration. `replaceOperandWith` repairs the helper.
+Separate LLVM contexts then compare old/new output, normalizing only generated
+dispatcher membership order. [Source finding](field-binding-write-site-publication.md),
+[report](../../experiments/sc-static-calls/PRODUCER-SITES-20261010.md) and
+[CSV](../../experiments/sc-static-calls/producer-sites-20261010.csv) cite
+`results/sc-producer-sites-20261010.tar.gz`. Final three reporting controls
+pass; these are host diagnostics, not stock admissions or KVM execution.
+
+## Root cause
+
+The helper assumed inspection iterators exposed mutable metadata slots. The
+explicit API owns replacement. Its build failure established no defect in an
+executed BPF program.
+
+## Options and trade-offs
+
+Using the declared replacement API costs a small edit and retains LLVM's
+metadata bookkeeping. Rebuilding nodes needs preservation of every unaffected
+relationship. Casting away constness bypasses that contract; deleting metadata
+would hide real output differences. No Linux runtime or verifier cost was
+measured. Precise host comparison fits [design's C++ LLVM compiler](../design.md).
+
+## Decision and rule location
+
+The retained comparison source uses `replaceOperandWith` and separate contexts.
+[AGENTS.md](../../AGENTS.md) owns honest failure retention; no new product rule
+or verifier extension is needed.
+
+## Notice it early
+
+Read the actual LLVM declaration before mutating a range. Keep the failed build
+and state which metadata the repaired helper changes for comparison.
+
+## Related lessons
+
+[Debug-array iterator copy](llvm-debug-arrays-need-iterator-copy.md),
+[dispatcher ordering](dispatcher-publication-order-used-host-addresses.md),
+[producer reports](field-binding-write-site-publication.md).

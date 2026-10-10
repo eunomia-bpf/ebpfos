@@ -85,6 +85,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A negative control used a proven-dead select arm](lessons/negative-control-used-a-proven-dead-arm.md) — An independent input keeps the oversized length feasible; the proven-small path is checked separately.
 - [A control used an unavailable ElementType constructor](lessons/llvm-elementtype-attribute-construction.md) — The LLVM 18 typed-attribute API repaired a failed host control without removing its assembly operand contract.
 - [LLVM debug arrays need an iterator copy into SmallVector](lessons/llvm-debug-arrays-need-iterator-copy.md) — The retained-node wrapper rejected a direct constructor; copying its iterator range kept existing parameter facts.
+- [Dispatcher publication depended on host allocation order](lessons/dispatcher-publication-order-used-host-addresses.md) — Sorting generated function entries by name kept report allocations from changing dispatcher-array and metadata order.
 - [One auto declaration tried to deduce two LLVM pointer types](lessons/mixed-auto-declarator-types.md) — Separate declarations repaired a host control whose IntegerType and PointerType results could not share auto deduction.
 - [STI's following instruction is part of its interrupt effect](lessons/sti-delay-versus-enabled-if.md) — Native pending-timer windows distinguish enabled IF from the instruction boundary that permits entry.
 - [Mixed plugins can select an older inline helper](lessons/mixed-plugin-inline-helper-interposition.md) — Inferred weak-helper interposition hid one scoped change and later crashed a mixed build; isolated consumers or an explicitly coherent replay kept the comparisons meaningful.
@@ -1019,6 +1020,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [An unused no_llseek initializer blocked a native control build](lessons/removed-no-llseek-fixture.md) — Removing an unused obsolete file-operation initializer repaired a host build without changing the release experiment.
 - [A fixture helper collided with Linux's process-entry declaration](lessons/fixture-helper-collided-with-linux-entry.md) — Renaming a private helper repaired a real-header build failure before any notifier guest execution.
 - [The libbpf BTF reader exposes function linkage through vlen](lessons/px2-btf-function-linkage-is-vlen.md) — A userspace reader needed the public kind-specific accessor after a kernel-style helper name failed to compile.
+- [LLVM metadata operands needed the explicit mutation API](lessons/llvm-metadata-operands-are-not-mutable-range.md) — A host comparison helper needed replaceOperandWith after const operand iteration rejected assignment.
 - [A void pointer has no concrete BTF pointee to resolve](lessons/px2-btf-void-pointee-is-type-zero.md) — The host reader had to recognize BTF type zero as void before concrete pointee resolution.
 - [A switch break on an else line stopped the native build](lessons/kbuild-misleading-switch-break.md) — Misleading switch indentation failed Kbuild before any guest execution, and the corrected attempt retained separate evidence.
 
