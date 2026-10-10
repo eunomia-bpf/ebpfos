@@ -4940,3 +4940,14 @@ own-body verdict,not_compiled,,,7033,,originals
 own-body verdict,not_checked,,,9951,,originals
 own-body verdict,rejected,,,1077,,originals
 host delta extraction,elapsed_seconds,,,12.585357806645334,,zero compiler/KVM calls
+post-push private cleanup,pushed_analysis_commit,,,,88b2261f379c417c9e12cf00b6c1f37c70673220,delta-private-cleanup.json.gz
+post-push private cleanup,pushed_before_cleanup,,,,1,delta-private-cleanup.json.gz
+post-push private cleanup,private_files_removed,,,,4,delta-private-cleanup.json.gz
+post-push private cleanup,private_bytes_removed,,,,28209,delta-private-cleanup.json.gz
+post-push private cleanup,canonical_assets_removed,,,,0,delta-private-cleanup.json.gz
+post-push private cleanup,compiled_units_or_objects_removed,,,,0,delta-private-cleanup.json.gz
+post-push private cleanup,compiler_calls,,,,0,delta-private-cleanup.json.gz
+post-push private cleanup,new_kvm_calls,,,,0,delta-private-cleanup.json.gz
+post-push private cleanup,compressed_raw_retained,,,,1,delta-private-cleanup.json.gz
+post-push private cleanup,parent_alive_before,,,,1,delta-private-cleanup.json.gz
+post-push private cleanup,parent_alive_after,,,,1,delta-private-cleanup.json.gz
