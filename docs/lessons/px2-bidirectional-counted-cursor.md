@@ -1,5 +1,11 @@
 # Counted backward movement admitted; fewer processed instructions meant more states
 
+Backward data movement need not prevent termination when the source has an independent visit count and explicit index bounds. Equivalent index forms can also reduce processed work while increasing state population, and equal sums can conceal different visit order. The [bidirectional control](../../experiments/proto/bpf-loop-bidirectional-cursor/README.md) keeps these three questions separate.
+
+## What happened
+
+On 2026-10-10, [2c13d1a5](https://github.com/eunomia-bpf/ebpfos/commit/2c13d1a5976694f31f8d2bab92cc81325e6e9016) published the following paired control.
+
 The [PX2 bidirectional-cursor prototype](../../experiments/proto/bpf-loop-bidirectional-cursor/README.md)
 captures a visit count masked to 0–255 and a forward/backward direction.
 One loop starts at zero or 255 and updates a signed index by +1 or -1;
@@ -45,6 +51,8 @@ ordering difference. Both forms are checked against the requested direction's
 sum and observed value; equal complete-block sums do not establish equal
 ordered effects.
 
+## Root cause
+
 The stock verifier handles this captured backward movement with a separate
 termination counter and explicit index bounds. Generated index/spill forms
 change proof work differently from state population. This is no general
@@ -59,3 +67,21 @@ retaining compressed KVM output, stock logs, compiler IR, executed sources,
 public code dumps and generated work. Its adjacent 16 CSVs total 396,398
 bytes, including verdicts, pair differences and every bounded match/input/order.
 All seven executed sources match the published snapshots.
+
+## Options and trade-offs
+
+- **Increment a signed cursor under the source count:** retains the source order and admits here, with one index and a signed-step spill. Relative to ordinal indexing it processes more work but retains fewer total/peak states. [Paired data](../../experiments/proto/bpf-loop-bidirectional-cursor/proof-delta.csv).
+- **Derive the forward/backward index from the ordinal:** retains the same bounded order and saves two slots, six JIT bytes and 25,466 processed instructions; its two indices/direction select still need an eight-byte frame and increase states. Generic application needs proved source bounds and effort; no runtime or verifier-time saving was measured. [README](../../experiments/proto/bpf-loop-bidirectional-cursor/README.md).
+- **Reverse the traversal or compare only its sum:** can look equivalent on complete blocks while changing the final observed value and ordered volatile effects. The [oracle](../../experiments/proto/bpf-loop-bidirectional-cursor/oracle.csv) demonstrates this discriminator; preserving source order fits [design P4](../design.md#required-properties).
+
+## Decision and rule location
+
+This remains a stock-verifier/code-generation prototype, not a generic kernel rewrite or WK gain. [Design.md](../design.md#measurement-and-testing) owns admission and fidelity evidence, [AGENTS.md](../../AGENTS.md) owns unchanged budgets, and the [prototype README](../../experiments/proto/bpf-loop-bidirectional-cursor/README.md) owns the finite control. No individual pruning explanation is established by aggregate counters.
+
+## Notice it early
+
+Separate the visit counter from the cursor, check the final update's range, and compare direction-sensitive observations as well as sums. Record processed work and all state counters rather than assigning a speed benefit from one number. These are proposed review checks grounded in the [bounded matrix and scope](../../experiments/proto/bpf-loop-bidirectional-cursor/README.md).
+
+## Related lessons
+
+[Zero-stride traversal](px2-zero-stride-counted-traversal.md), [positive stride specialization](px2-runtime-stride-versus-specialized-loops.md), [loop scalar ranges](loop-scalar-range.md), and [store events versus final values](store-event-versus-final-value.md).
