@@ -134,6 +134,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 - [Redirect treated a positive VFS hash return as failure](lessons/vfs-hash-negative-error-convention.md) — A filesystem callback’s nonzero return is not necessarily an error.
 - [Moving a loop mask across the call did not remove caller-context work](lessons/px2-loop-mask-call-placement.md) — Equivalent arithmetic placement changed arguments and instruction widths while leaving the static proof-work gap.
 - [Narrow loop counters reduced JIT size without reducing proof work](lessons/px2-loop-counter-width.md) — Proven local 32-bit arithmetic saved four native bytes while BPF slots and measured verifier work stayed unchanged.
+- [Countdown proof cost depends on verification context](lessons/px2-loop-counter-direction.md) — Counting down reduced measured static work while increasing independent-global work with unchanged code size.
 - [Hiding backing names in readdir did not deny direct access](lessons/directory-hiding-versus-access-control.md) — A directory listing can omit a file while direct lookup still opens it.
 - [The suffix rule redirected its own backing name](lessons/redirect-rule-also-selected-backing.md) — A broad pathname transformation can apply to its own target names.
 - [Parsed BTF does not make a kernel call available](lessons/bootstrap-btf-call-registration.md) — Resolved RCU call IDs still rejected before stock registration, which remained separate from scope ownership checks.
@@ -195,6 +196,8 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Components and switching
 
+- [A list-wide robust offset could not describe two lock layouts](lessons/px1-robust-futex-mixed-offsets.md) — One head offset stranded a mixed-layout lock or changed an unrelated owner-matching field.
+- [A bad earlier robust node suppressed later cleanup](lessons/px1-robust-futex-traversal-fault.md) — Inaccessible or unwritable preceding nodes prevented cleanup of an accessible later lock and its pending root.
 - [Selecting a generation root pinned old directory descriptors](lessons/generation-root-selection-pinned-directory-descriptor.md) — Replacing a logical root with an entire generation directory changes what later openat calls through an old directory descriptor see.
 - [Publishing configuration did not validate the consumer configuration](lessons/publication-versus-service-validation.md) — Atomic file publication and application configuration validation are different operations.
 - [Moving a futex wait did not move its owner-death registration](lessons/px1-robust-futex-exit-registration.md) — Copied words and requeued waiters left the robust owner's exit cleanup tied to the original address.
@@ -446,6 +449,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Infrastructure
 
+- [A shared helper search path selected the wrong audit module](lessons/px2-prototype-helper-import-shadowing.md) — Changing import order redirected postprocessing to WK's audit after the prototype's guest results were complete.
 - [A suite passed direct boot files as the nested-evidence count](lessons/direct-files-passed-as-nested-evidence-count.md) — A shared validator parameter can be misused when its meaning is unclear: the total number of boot observations is not the count of additional nested observation files.
 - [An upstream test command skipped the required filesystem tests](lessons/skipped-upstream-feature-tests.md) — A successful upstream test invocation can skip every relevant subtest when a device or privilege dependency is unavailable.
 - [The declared-input map could not hold the planned workload](lessons/policy-map-capacity-versus-workload-scale.md) — A workload can be correct at small scale while its policy representation cannot encode the full planned input set.

@@ -1,6 +1,10 @@
 # A list-wide robust offset could not describe two lock layouts
 
-## Evidence
+A layout migration can keep every robust-list pointer valid while making owner-exit cleanup select the wrong word. Linux's registered head supplies one link-to-word offset for the whole list, so mixed old/new node layouts cannot be described independently by that ABI. [Control](../../experiments/proto/robust-futex-mixed-layouts/README.md).
+
+## What happened
+
+On 2026-10-10 commit `67965a1f` records the mixed-layout diagnostic; [the history](../history/2026-10-10-proto-robust-futex-mixed-layouts-rounds.md) preserves its full report.
 
 The [native KVM prototype](../../experiments/proto/robust-futex-mixed-layouts/README.md)
 completed 30 cases, six per policy, with
@@ -20,7 +24,7 @@ first-node field at offset 16 contained the held owner value: cleanup changed
 that field to owner-death state while the actual first lock stayed held.
 All references cleaned up both locks; 60 owners and 120 threads were drained.
 
-## Cause and choices
+## Root cause
 
 The inspected [ABI head](../../kernel/include/uapi/linux/futex.h) carries one
 `futex_offset`, not one per node. The inspected
@@ -39,14 +43,22 @@ studied moving addresses while keeping this offset fixed; here even correct
 list pointers and still-live storage could not make one offset describe both
 layouts.
 
+## Options and trade-offs
+
 A migration can keep the relative link/word offset stable even when other
 fields move. If that offset changes, all nodes in the registered list must
 obey the new convention before owner-exit cleanup can run. A per-object tag
 does not make the existing traversal understand different offsets; a stable
 registration representation would need its own faithful ownership/lifetime
 argument. These are constraints and options, not implemented product fixes.
+Stable offsets restrict layout freedom; changing every node together requires
+owner quiescence and more migration effort. Per-object tags are insufficient
+for the existing Linux traversal. Neither native option establishes a stock
+pointer contract or compiled switching performance; the design's shared-type
+epochs must preserve the real registration ABI. [Design](../design.md),
+[measured control](../../experiments/proto/robust-futex-mixed-layouts/README.md).
 
-## Rule location and limits
+## Decision and rule location
 
 [Design P4/P5, type epochs and Safety](../design.md) own faithful behavior,
 layout agreement, retained abstract state and retirement. This adds evidence
@@ -59,3 +71,14 @@ The offset store and clocks took 0.170–0.780 us; natural candidate returns
 0.039–5.145 ms. Neither measures a complete migration pause. Boot TSC skew,
 the selected `kvm-clock`, all scheduling outliers and raw output are retained.
 All records parsed without serial repair; timings establish no bounds.
+
+## Notice it early
+
+Inventory head-wide offset conventions as well as per-object fields. Test two
+layouts in the same registered list and place an owner-matching value in an
+unrelated field at the alternative offset. That negative control exposed a
+real write to the wrong field in `67965a1f`; inspect both words and both wakes.
+
+## Related lessons
+
+[Owner-exit registrations](px1-robust-futex-exit-registration.md), [pending roots](px1-robust-futex-pending-state.md), [traversal faults](px1-robust-futex-traversal-fault.md), [type safety units](function-type-safety-units.md).
