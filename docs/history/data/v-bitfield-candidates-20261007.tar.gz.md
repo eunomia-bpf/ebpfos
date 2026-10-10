@@ -33,4 +33,4 @@ Inspection streamed 11 regular members; 8 selected text observations. Images, IR
 
 ## Retention
 
-Schema hold resolved; eligible for raw retirement after this repaired analysis and extract are pushed.
+Raw removed after this analysis and its CSV were pushed (commit `f708fc26`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
