@@ -1487,26 +1487,26 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | u-perf-route-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-perf-route-removal-20261007 | [analysis](u-perf-route-removal-20261007.tar.gz.md) | [CSV](u-perf-route-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | u-planner-cohort-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-planner-cohort-removal-20261007 | [analysis](u-planner-cohort-removal-20261007.tar.gz.md) | [CSV](u-planner-cohort-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | u-population-closures-20261007.tar.gz | 233,472 | 2026-10-07 | U: u-population-closures-20261007 | [analysis](u-population-closures-20261007.tar.gz.md) | [CSV](u-population-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| u-postcodegen-route-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-postcodegen-route-removal-20261007 |  |  | retained archive |
-| u-queue-init-closures-20261007.tar.gz | 126,976 | 2026-10-07 | U: u-queue-init-closures-20261007 |  |  | retained archive |
-| u-raw-loader-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-raw-loader-removal-20261007 |  |  | retained archive |
-| u-refcount-inc-closures-20261007.tar.gz | 53,248 | 2026-10-07 | U: u-refcount-inc-closures-20261007 |  |  | retained archive |
-| u-refcount32-closures-20261007.tar.gz | 159,744 | 2026-10-07 | U: u-refcount32-closures-20261007 |  |  | retained archive |
-| u-reference-closures-20261007.tar.gz | 28,672 | 2026-10-07 | U: u-reference-closures-20261007 |  |  | retained archive |
-| u-removal-reports-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-removal-reports-20261007 |  |  | retained archive |
-| u-rtc-return-closures-20261007.tar.gz | 118,784 | 2026-10-07 | U: u-rtc-return-closures-20261007 |  |  | retained archive |
-| u-rtc-write-closures-20261007.tar.gz | 393,216 | 2026-10-07 | U: u-rtc-write-closures-20261007 |  |  | retained archive |
-| u-takeover-fixture-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-takeover-fixture-removal-20261007 |  |  | retained archive |
-| u-time-write-closures-20261007.tar.gz | 32,768 | 2026-10-07 | U: u-time-write-closures-20261007 |  |  | retained archive |
-| u-timespec-arithmetic-closures-20261007.tar.gz | 339,968 | 2026-10-07 | U: u-timespec-arithmetic-closures-20261007 |  |  | retained archive |
-| u-vma-protection-closures-20261007.tar.gz | 61,440 | 2026-10-07 | U: u-vma-protection-closures-20261007 |  |  | retained archive |
-| v-alps-alias-updates-2d3e88d-20261007.tar.gz | 26,308,608 | 2026-10-07 | V: v-alps-alias-updates-2d3e88d-20261007 |  |  | retained archive |
-| v-alps-alias-updates-canonical-20261007.tar.gz | 2,473,984 | 2026-10-07 | V: v-alps-alias-updates-canonical-20261007 |  |  | retained archive |
-| v-alps-updates-2d3e88d-20261007.tar.gz | 26,288,128 | 2026-10-07 | V: v-alps-updates-2d3e88d-20261007 |  |  | retained archive |
-| v-alps-updates-canonical-20261007.tar.gz | 2,473,984 | 2026-10-07 | V: v-alps-updates-canonical-20261007 |  |  | retained archive |
-| v-asm-calls-20261007.tar.gz | 140,677,120 | 2026-10-07 | V: v-asm-calls-20261007 |  |  | retained archive |
-| v-asm-calls-archive-readback-20261007.json | 4,096 | 2026-10-07 | V: v-asm-calls-archive-readback-20261007.json |  |  | retained file |
-| v-asm-calls-kvm-20261007.tar.gz | 3,219,456 | 2026-10-07 | V: v-asm-calls-kvm-20261007 |  |  | retained archive |
+| u-postcodegen-route-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-postcodegen-route-removal-20261007 | [analysis](u-postcodegen-route-removal-20261007.tar.gz.md) | [CSV](u-postcodegen-route-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-queue-init-closures-20261007.tar.gz | 126,976 | 2026-10-07 | U: u-queue-init-closures-20261007 | [analysis](u-queue-init-closures-20261007.tar.gz.md) | [CSV](u-queue-init-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-raw-loader-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-raw-loader-removal-20261007 | [analysis](u-raw-loader-removal-20261007.tar.gz.md) | [CSV](u-raw-loader-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-refcount-inc-closures-20261007.tar.gz | 53,248 | 2026-10-07 | U: u-refcount-inc-closures-20261007 | [analysis](u-refcount-inc-closures-20261007.tar.gz.md) | [CSV](u-refcount-inc-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-refcount32-closures-20261007.tar.gz | 159,744 | 2026-10-07 | U: u-refcount32-closures-20261007 | [analysis](u-refcount32-closures-20261007.tar.gz.md) | [CSV](u-refcount32-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-reference-closures-20261007.tar.gz | 28,672 | 2026-10-07 | U: u-reference-closures-20261007 | [analysis](u-reference-closures-20261007.tar.gz.md) | [CSV](u-reference-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-removal-reports-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-removal-reports-20261007 | [analysis](u-removal-reports-20261007.tar.gz.md) | [CSV](u-removal-reports-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-rtc-return-closures-20261007.tar.gz | 118,784 | 2026-10-07 | U: u-rtc-return-closures-20261007 | [analysis](u-rtc-return-closures-20261007.tar.gz.md) | [CSV](u-rtc-return-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-rtc-write-closures-20261007.tar.gz | 393,216 | 2026-10-07 | U: u-rtc-write-closures-20261007 | [analysis](u-rtc-write-closures-20261007.tar.gz.md) | [CSV](u-rtc-write-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-takeover-fixture-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-takeover-fixture-removal-20261007 | [analysis](u-takeover-fixture-removal-20261007.tar.gz.md) | [CSV](u-takeover-fixture-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-time-write-closures-20261007.tar.gz | 32,768 | 2026-10-07 | U: u-time-write-closures-20261007 | [analysis](u-time-write-closures-20261007.tar.gz.md) | [CSV](u-time-write-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-timespec-arithmetic-closures-20261007.tar.gz | 339,968 | 2026-10-07 | U: u-timespec-arithmetic-closures-20261007 | [analysis](u-timespec-arithmetic-closures-20261007.tar.gz.md) | [CSV](u-timespec-arithmetic-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-vma-protection-closures-20261007.tar.gz | 61,440 | 2026-10-07 | U: u-vma-protection-closures-20261007 | [analysis](u-vma-protection-closures-20261007.tar.gz.md) | [CSV](u-vma-protection-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-alps-alias-updates-2d3e88d-20261007.tar.gz | 26,308,608 | 2026-10-07 | V: v-alps-alias-updates-2d3e88d-20261007 | [analysis](v-alps-alias-updates-2d3e88d-20261007.tar.gz.md) | [CSV](v-alps-alias-updates-2d3e88d-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-alps-alias-updates-canonical-20261007.tar.gz | 2,473,984 | 2026-10-07 | V: v-alps-alias-updates-canonical-20261007 | [analysis](v-alps-alias-updates-canonical-20261007.tar.gz.md) | [CSV](v-alps-alias-updates-canonical-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-alps-updates-2d3e88d-20261007.tar.gz | 26,288,128 | 2026-10-07 | V: v-alps-updates-2d3e88d-20261007 | [analysis](v-alps-updates-2d3e88d-20261007.tar.gz.md) | [CSV](v-alps-updates-2d3e88d-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-alps-updates-canonical-20261007.tar.gz | 2,473,984 | 2026-10-07 | V: v-alps-updates-canonical-20261007 | [analysis](v-alps-updates-canonical-20261007.tar.gz.md) | [CSV](v-alps-updates-canonical-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-asm-calls-20261007.tar.gz | 140,677,120 | 2026-10-07 | V: v-asm-calls-20261007 | [analysis](v-asm-calls-20261007.tar.gz.md) | [CSV](v-asm-calls-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-asm-calls-archive-readback-20261007.json | 4,096 | 2026-10-07 | V: v-asm-calls-archive-readback-20261007.json | [analysis](v-asm-calls-archive-readback-20261007.json.md) | [CSV](v-asm-calls-archive-readback-20261007.json.key.csv) | retained; M2 reviewed; removal review |
+| v-asm-calls-kvm-20261007.tar.gz | 3,219,456 | 2026-10-07 | V: v-asm-calls-kvm-20261007 | [analysis](v-asm-calls-kvm-20261007.tar.gz.md) | [CSV](v-asm-calls-kvm-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | v-assembly-closure-20261007.tar.gz | 43,139,072 | 2026-10-07 | V: v-assembly-closure-20261007 |  |  | retained archive |
 | v-assembly-deps-archives-20261007.json | 4,096 | 2026-10-07 | V: v-assembly-deps-archives-20261007.json |  |  | retained file |
 | v-bitfield-candidates-20261007.tar.gz | 1,196,032 | 2026-10-07 | V: v-bitfield-candidates-20261007 |  |  | retained archive |
