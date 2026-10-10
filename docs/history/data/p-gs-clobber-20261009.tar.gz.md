@@ -9,3 +9,6 @@ The CSV preserves baseline/candidate MC observations, deltas, removed-trial outc
 CSV: [p-gs-clobber-20261009.tar.gz.001.csv](p-gs-clobber-20261009.tar.gz.001.csv), [p-gs-clobber-20261009.tar.gz.002.csv](p-gs-clobber-20261009.tar.gz.002.csv), [p-gs-clobber-20261009.tar.gz.003.csv](p-gs-clobber-20261009.tar.gz.003.csv).
 
 The published extraction streams selected logs in full, retains source coordinates and repetition counts, and stores structured fields alongside artifact diagnostics. Identical repetitions are aggregated; their order is not retained. Images, IR, BTF and objects were not copied. Missing observations remain missing. No whole-kernel boot, universal interleaving or equivalence proof is established.
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `ce6ae58c`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

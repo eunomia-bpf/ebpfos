@@ -9882,3 +9882,5 @@ p-gs-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[659],ro
 p-gs-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[660],round_jiffies_up
 p-gs-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[661],round_jiffies_up_relative
 p-gs-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[662],rto_next_cpu
+p-gs-clobber-20261009.tar.gz,0,retention,freed_allocated_bytes,4530176
+p-gs-clobber-20261009.tar.gz,0,retention,deleted_after_pushed_commit,ce6ae58c86d257cfbd2e5c07bf24d1973417c180
