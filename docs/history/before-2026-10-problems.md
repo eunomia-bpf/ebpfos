@@ -21,16 +21,16 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-16:** [Mounting a FUSE view could hide its own backing files](../lessons/mount-hides-fuse-backing.md) — Hazard avoided in the historical backing/mount layout; no failed recursive run claimed.
 - **06-16:** [The cache-hit parser assumed a log form disabled by its run mode](../lessons/cache-log-mode-dependent-success.md) — Mode-aware cached-result parser repaired the recorded smoke.
 - **06-16:** [Several compile jobs were one experiment, not several repetitions](../lessons/compile-jobs-versus-experiment-repetitions.md) — Job/repetition accounting corrected; neither count implies independent boots.
+- **06-16:** [Checks without a safety property obstructed delivery](../lessons/unnecessary-admission-gates.md) — Removed; retain checks for real safety properties or observed bugs.
+- **06-16:** [Call-shape and noisy timings did not establish product speed](../lessons/performance-attribution.md) — Invalid comparisons withheld; faithful native performance remains **open**.
 - **06-30:** [Available dependencies were incompatible with the historical workload](../lessons/third-party-dependency-abi-drift.md) — Compatibility scoped; original IndexFS remained unavailable, retired workload.
 - **06-30:** [Unmounting before watcher convergence lost a recent edit](../lessons/watcher-convergence-before-unmount.md) — Wait repaired one external smoke; no convergence deadline established.
 - **06-30:** [A volume fork used the checkpoint rather than the dirty live state](../lessons/checkpoint-fork-versus-live-state.md) — Checkpoint frontier corrected the fork oracle; no faulty fork claimed.
 - **06-30:** [A long retained mount path overflowed an old filesystem buffer](../lessons/fixed-mount-path-buffer.md) — Short-path workaround passed; original long-path defect unresolved in the retired workload.
 - **06-30:** [The observer opened a database still owned by the mounted writer](../lessons/sqlite-mounted-writer-observation.md) — Post-unmount database inspection repaired the final-state smoke.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
-- **07-25:** [Checks without a safety property obstructed delivery](../lessons/unnecessary-admission-gates.md) — Removed; retain checks for real safety properties or observed bugs.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.
-- **07-27:** [Call-shape and noisy timings did not establish product speed](../lessons/performance-attribution.md) — Invalid comparisons withheld; faithful native performance remains **open**.
 - **07-27:** [Pretty-printed JSON objects violated the line-record format](../lessons/pretty-json-in-jsonl.md) — Fixed in the recorded scope.
 - **07-27:** [A regular-file mknod reached FUSE create rather than mknod](../lessons/regular-file-create-callback.md) — Fixed in the recorded scope.
 - **07-28:** [A context field address was not an allowed map-key pointer](../lessons/context-field-as-helper-key.md) — Fixed in the recorded scope.

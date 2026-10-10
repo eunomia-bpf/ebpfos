@@ -6,6 +6,8 @@ An admission or release check can consume large effort and block experiments wit
 
 [0f6b7313](https://github.com/eunomia-bpf/ebpfos/commit/0f6b7313), 2026-07-25, removed retired C1–C8 claim/release gates still failing every run. On 2026-10-01 [648f44a1](https://github.com/eunomia-bpf/ebpfos/commit/648f44a1) removed unnecessary signed admission, measurement digests and restrictions. [Abandoned paths](../history/2026-10-01-abandoned-paths.md) and the [L1 restriction audit](../history/runtime-before-end-state/RESTRICTIONS.md) distinguish typed bounds/epoch protections from removed policy metadata. Those historical keep rows are not automatically today’s design.
 
+The June 16 [W1 implementation](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-16-w1-build-macrobench-implementation.md) records an earlier concrete cost: editing the design document changed the declared input hash of an otherwise passed KVM smoke, forcing a third run. Raw: `results/phase1/20260616T-w1-build-macrobench-smoke-v2/` and `...-v3/`. The June 17 [claim verdict](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-17-claim-verdict-ledger-implementation.md) documents repeated upstream digest refreshes as the shared evaluation Makefile changed. Inference: binding unrelated documentation or shared runner text to every report caused maintenance work beyond checking the actual tested implementation. These records do not imply that checking a wrong source, layout or experiment subject is unnecessary.
+
 ## Root cause
 
 Inference: procedural completeness and self-declared identity became substitutes for the actual safety invariant. Repetition across two architectures shows this was a process trap as well as implementation overhead.
