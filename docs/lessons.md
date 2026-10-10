@@ -604,7 +604,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Kernel privilege did not identify the active GS base](lessons/swapgs-active-base-state.md) — SWAPGS changed the mapped owner without changing CPL, so bounds alone missed the wrong owner.
 - [Folding a signed-index bias lost the verifier’s address bounds](lessons/signed-index-bounds-folding.md) — A control for scalar extension also introduced a separate signed table-address failure.
 - [Stock call-chain stack limits depended on private-stack eligibility](lessons/px2-private-stack-call-chains.md) — A possible tail call disabled the mode that admitted separate 320-byte frames.
-- [A context field address was not an allowed map-key pointer](lessons/context-field-as-helper-key.md) — The policy needed a scalar copy whose stack address the helper contract permitted.
+- [A context field address was not an allowed map-key pointer](lessons/context-field-as-helper-key.md) — The local eight-byte key repaired a reported custom-hook load; readable field access did not authorize a modified context helper argument or establish service execution.
 - [A user-copy helper lost the native partial prefix and byte count](lessons/user-copy-partial-prefix.md) — Normalizing errors concealed observable differences in partially completed copies.
 - [The copy adapter consumed bytes without advancing the iterator count](lessons/iterator-copy-progress.md) — Byte delivery and iterator progress must describe the same source operation.
 - [A valid user mapping still failed a nofault read](lessons/user-memory-residency-and-sleeping.md) — Faulting access populated an untouched page while nofault access returned EFAULT.

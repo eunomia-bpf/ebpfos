@@ -98,7 +98,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **07-27:** [Sequence publication needed a non-sleeping writer on PREEMPT_RT](../lessons/rcu-sequence-writer-preemption.md) — Review hazard repaired by short raw-lock publication; PREEMPT_RT guest stress remains open historical evidence.
 - **07-27:** [A registry counter error could bypass required dispatch](../lessons/negative-filter-counter-fail-open.md) — Saturation and conservative publication repaired; exceptional arithmetic and OOM-purge controls remain open historical evidence.
 - **07-27:** [Inherited execution did not make the child the policy owner](../lessons/cgroup-registration-owner-order.md) — Fixed in the recorded scope.
-- **07-28:** [A context field address was not an allowed map-key pointer](../lessons/context-field-as-helper-key.md) — Fixed in the recorded scope.
+- **07-28:** [A context field address was not an allowed map-key pointer](../lessons/context-field-as-helper-key.md) — Local scalar key repaired reported load/attachment; later service timeout and current stock closure remain separate.
 - **07-28:** [A passing unchanged-mapping test missed DMTCP’s restart scan bug](../lessons/dmtcp-restart-buffer-scan.md) — Fixed in the recorded scope.
 - **07-28:** [The guest PATH selected a wrapper instead of the tested executable](../lessons/runtime-path-resolved-wrapper.md) — Fixed in the recorded scope.
 - **07-28:** [An unused post-destroy lookup had disabled the baseline’s normal cache](../lessons/sandboxfs-baseline-cache-ttl.md) — Fixed in the recorded scope.
