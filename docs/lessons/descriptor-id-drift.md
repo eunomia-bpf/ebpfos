@@ -8,7 +8,9 @@ The [unified round history](../history/m2-busybox-unified-rounds.md) and [M2 arc
 
 The same failure was observed before October. On 2026-09-19 [e947950b](https://github.com/eunomia-bpf/ebpfos/commit/e947950b) records a rebuilt kernel turning old ID 23563 into bpf_dynptr_write instead of the intended KOperation. On 09-20 [68a16395](https://github.com/eunomia-bpf/ebpfos/commit/68a16395) found the request’s recorded kernel hash matched while its header still carried a stale ID naming a FUNC_PROTO. [4be1e33b](https://github.com/eunomia-bpf/ebpfos/commit/4be1e33b) found another stale ID that named a valid FUNC with the wrong semantics. Resolving the actual name/type and header-to-call binding addressed these observed defects; a matching identity label or merely any FUNC did not. Historical preflight audits do not authorize today’s retired provenance gate machinery.
 
-The 2026-10-10 U control also separates missing image descriptors from an
+The 2026-10-10 U control,
+[6e1e4d20](https://github.com/eunomia-bpf/ebpfos/commit/6e1e4d20),
+also separates missing image descriptors from an
 unimplemented lowering. WK's canonical image lacks the frame descriptors;
 104 frozen rows stop at RETURNADDR. With the same frozen passes and clean
 L1 image #32 (`c8da94d59`, canonical configuration), three core bodies emit.

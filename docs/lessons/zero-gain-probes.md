@@ -8,7 +8,8 @@ The 2026-10-09 original lessons list U [252a3441](https://github.com/eunomia-bpf
 
 The [2026-10-06 pointer-join trial](../history/toolchain-before-end-state/v-native-read-trials/BTF-POINTER-JOINS.md), [7c3965fe](https://github.com/eunomia-bpf/ebpfos/commit/7c3965fe), propagated agreeing native pointer descriptions through PHI/select joins. None of the 84 scalar-failure targets gained an eligible read; every paired object was byte-identical and every target still rejected. Full paired KVM stayed 790 emitted/22 admitted; the unchanged admitted providers' 20→21 observed executions were workload variation. One freshly extracted unit differed for an uncharacterized reason, so both arms explicitly used the retained unit. Raw: `results/v-pointer-merges-6531-20261006.tar.gz`. This earlier example shows why a successful host rule needs an applicable measured target before rollout, and why reused versus fresh source must be reported honestly.
 
-On 2026-10-10 SC withheld a candidate that retained complete source storage
+On 2026-10-10 [fa215f46](https://github.com/eunomia-bpf/ebpfos/commit/fa215f46)
+records SC withholding a candidate that retained complete source storage
 layouts independently of callback prototype identity. Its isolated compiler
 control worked, but all 804 core writer/pointer rows and 67 APIC, clock and
 registration rows matched baseline; the ranked bindings remained open.
