@@ -26,6 +26,7 @@ The [entry and transport review](history/2026-10-10-lessons-entry-and-transport-
 
 ## Compilation and lifting
 
+- [A component call was modeled as an exact forwarding wrapper](lessons/caller-callee-contracts-are-distinct.md) — Preserve the caller's computations while checking the actual callee ABI.
 - [An i32 return type did not authorize a new errno path](lessons/return-width-is-not-error-contract.md) — A pointer pass invented -EFAULT without the source error and cleanup contract.
 - [An unused pointer still imposed a stock global prototype check](lessons/unused-pointer-prototype-checks.md) — Proved unobserved pointer inputs became zero scalar words while source linking types and argument-producing effects remained intact.
 - [A register-only opcode did not describe its exception handler's storage effects](lessons/safe-msr-callback-effects.md) — Actual safe MSR recovery metadata narrowed source-storage effects while unchecked logging handlers stayed visible.
