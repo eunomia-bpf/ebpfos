@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [context and loop-exit follow-up](2026-10-10-lessons-context-and-loop-exits-followup.md) continues through source `fd3f3ebf`: two new individual traps, nine completed records and one related update, with its adjacent CSV and a separate later-publication membership check. It preserves earlier source scopes and restores index lines by hand.
+
 The [publication, source domains and remaining owners follow-up](2026-10-10-lessons-publication-and-owners-followup.md) continues through source `27bc0e18`: five new individual traps, seven completed records and five related updates, with its adjacent CSV and separate later-publication index check. It preserves earlier source and execution scopes.
 
 The [stored values, source calls and surviving owners follow-up](2026-10-10-lessons-store-and-source-values-followup.md) continues through source `a9022fc1`: four new individual traps, five completed current records and five related updates, with its CSV and separate later-publication index check. It preserves earlier source and execution scopes.

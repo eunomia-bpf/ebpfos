@@ -2,6 +2,8 @@
 
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
+The [context and loop-exit review](history/2026-10-10-lessons-context-and-loop-exits-followup.md) extends the source review through `fd3f3ebf`, adding two individual lessons, completing nine records and updating one related lesson; its CSV and compressed checks retain source and later publication boundaries, with ten missing committed-file index lines restored by hand.
+
 The [publication, source domains and remaining owners review](history/2026-10-10-lessons-publication-and-owners-followup.md) extends the source review through `27bc0e18`, adding five individual lessons, completing seven records and updating five related lessons; its CSV and compressed checks retain source and later publication boundaries. The [preceding stored-values review](history/2026-10-10-lessons-store-and-source-values-followup.md) keeps its `a9022fc1` scope.
 
 Add a new finding with its implementation commit; update the existing lesson when the same trap recurs. Rules remain in AGENTS.md, design.md or implementation.md; detailed idiom arguments remain in docs/idioms/. The [first history review](history/2026-10-10-lessons-review.md), [its continuation](history/2026-10-10-lessons-review-continuation.md), [ordered end-state review](history/2026-10-10-lessons-end-state-review.md) and [current continuation](history/2026-10-10-lessons-current-continuation.md) record prior scope and coverage. History ownership is [H1 through September](history/before-2026-10-problems.md), [H2 October 1–6](history/2026-10-01-to-06-problems.md), and [LS October 6–10](history/2026-10-06-to-now-problems.md), extended through `e9c50b04` by [the current-era follow-up](history/2026-10-10-lessons-current-era-followup.md), through `051ba581` by [the entry, proof and restart review](history/2026-10-10-lessons-entry-and-proof-followup.md), and through source `92a1b225` by [the registration/storage review](history/2026-10-10-lessons-registration-and-storage-followup.md). Current compiler/runtime findings were completed first; pre-October workload/oracle, evaluation-harness and test-patch/trajectory problems now use three topic summaries with their dated [source mapping](history/before-2026-10-consolidation.csv). Later lanes’ additions remain in this shared index. Edit single lines by hand; do not regenerate the index.
@@ -258,6 +260,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 ## Verification model
 
 - [A typed store must preserve the verifier's read-side nonnull facts](lessons/typed-store-read-facts.md) — Sharing stock reader facts rejects the earlier wrong NULL but leaves persistent publication unmodeled and rollout held.
+- [Union pointers and expired RCU pointers share a trust modifier](lessons/union-pointers-and-expired-rcu-share-trust.md) — Ordinary insertion admits, but the actual LRU writer and expired RCU store both carry PTR_UNTRUSTED; accepting the modifier indiscriminately breaks the lifetime negative.
 - [An absent configured field was not a verifier rejection](lessons/missing-fixture-prerequisite-not-verdict.md) — A missing source or BTF prerequisite supplied no verifier verdict and required an explicit untested row.
 
 - [An inserted offset ceiling lacked its source range argument](lessons/constant-ceiling-without-source-range.md) — A slab offset guard moved the reported verifier frontier without establishing the source bound that made its new condition redundant.
@@ -825,6 +828,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [A prepared retry reused an obsolete native oracle](lessons/prepared-native-oracle.md) — Rebuilding the changed native initializer restored 64/64 insertion snapshots; cached preparation had retained an earlier executable.
 - [Linking a few functions still read every image body](lessons/eager-image-reading-for-selected-functions.md) — Lazy body materialization reduced selected host link time while preserving actual prototypes, storage and output bytes.
 - [Report workers need an importable module](lessons/report-worker-module-import.md) — A dynamic module alias failed multiprocessing lookup after inventory publication; the normal CLI completed the report batch.
 - [A scoped compiler replay omitted the stage's BTF input](lessons/scoped-compiler-stage-environment.md) — Replaying command text without its required BTF environment stopped preparation before the intended compiler comparison.
@@ -1058,6 +1062,3 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Checks without a safety property obstructed delivery](lessons/unnecessary-admission-gates.md) — Retired signatures, unrelated digests and a byte-distinct role rule exceeded the actual safety properties their controls checked.
 - [Concurrent Git operations needed explicit-path commits and retries](lessons/shared-checkout-commits.md) — Index locks and remote ref races occurred during this documentation lane.
 - [Adding timing overflowed the compact cause-ranked report](lessons/report-timing-page-budget.md) — Appending another section exceeded the existing one-page publication limit.
-
-- [Union pointers and expired RCU pointers share a trust modifier](lessons/union-pointers-and-expired-rcu-share-trust.md) — Ordinary insertion admits, but the actual LRU writer and expired RCU store both carry PTR_UNTRUSTED; accepting the modifier indiscriminately breaks the lifetime negative.
-- [A prepared retry reused an obsolete native oracle](lessons/prepared-native-oracle.md) — Rebuilding the changed native initializer restored 64/64 insertion snapshots; cached preparation had retained an earlier executable.
