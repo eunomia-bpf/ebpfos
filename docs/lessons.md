@@ -238,6 +238,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Canonicalizing unselected loops broke a later field proof](lessons/unselected-loop-canonicalization.md) — LCSSA introduced pointer PHIs even when the effect pass unrolled nothing.
 - [An undefined LLVM integer argument still needed a BPF scalar](lessons/undefined-integer-call-operands.md) — Optimization left a literal undefined operand while the call prototype still required a scalar register.
 - [Nested table indices describe one modular address](lessons/nested-table-modular-addresses.md) — Preserve row-crossing and wrapped addresses; a 24-byte record stride can wrap onto another field.
+- [Known bits do not retain the exact remainder interval](lessons/known-bits-remainder-interval.md) — A modulo-ten result needed divisor recognition to keep the bounds pass stable on repeated runs.
 - [Source alignment and verifier storage rules are different obligations](lessons/source-alignment-versus-verifier-storage.md) — Unlocked x86 word instructions allow addresses that the stock BPF stack rules can still reject.
 - [Kernel module flags misaligned the separate userspace oracle](lessons/native-oracle-module-stack-alignment.md) — The kernel’s eight-byte stack override was incompatible with the wrapper’s libc calls.
 - [Weak alignment split a full-width per-CPU read](lessons/source-load-width-and-alignment.md) — Alignment one changed a source eight-byte GS read into byte loads.
@@ -407,6 +408,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Machine instruction results need different verifier contracts](lessons/koperation-scalar-and-irq-token.md) — integer machine results, pointer capabilities and saved IRQ-state tokens cannot share one abstract contract.
 - [Context conversion remains part of a compiled entry's ABI](lessons/syscall-prototype-context.md) — The verifier rewrote source context accesses to the socket-filter runtime context layout.
 - [Per-CPU object lifetime does not imply current-CPU identity](lessons/percpu-pointer-cpu-identity.md) — A valid per-CPU pointer can keep naming the old CPU after its holder migrates.
+- [CPU pinning does not exclude another task or a hard interrupt](lessons/percpu-pinning-versus-exclusion.md) — Keeping a per-CPU pointer on its selected CPU did not prevent same-CPU tasks or hard timers from changing its contents.
 - [Field permission did not establish stored-value safety](lessons/px2-field-authority-value-type.md) — An experimental destination-field table admitted an invalid integer value into a pointer field.
 - [Small loops can exhaust stock verifier proof work](lessons/px2-loop-proof-work.md) — Ten-to-fifteen-instruction fixtures reached the processed-instruction limit despite tiny static code.
 - [Kernel privilege did not identify the active GS base](lessons/swapgs-active-base-state.md) — SWAPGS changed the mapped owner without changing CPL, so bounds alone missed the wrong owner.
@@ -434,6 +436,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Removing a middle range can increase surviving mapping owners](lessons/px1-mapping-dontunmap-partial.md) — Unmapping the source middle split its surviving fragments while the moved destination retained another original-method owner.
 - [Source rollback did not restore the previous fixed destination](lessons/px1-mapping-move-rollback.md) — A failed driver callback restored source translations but left the previous destination mapping and its reader removed.
 - [Failed callback cleanup did not reverse its workqueue effect](lessons/px1-mapping-failed-work.md) — Pending original work survived remap failure and final reader release unless its separate inverse canceled it.
+- [Synchronous cancellation joined a later write without undoing it](lessons/px1-mapping-running-work.md) — Cancellation joined an already executing callback's later write while its return value separately reported pending-item removal.
 - [Receive shutdown reports readability without a queued datagram](lessons/receive-shutdown-readiness-with-empty-queue.md) — Shutdown readiness survived queue consumption while actual nonblocking receive returned EAGAIN.
 - [A truncated MSG_PEEK does not discard the queued file suffix](lessons/px1-scm-rights-partial-peek.md) — Partial peek installation destroyed only the copied list, leaving both original queued owners for a later receive.
 - [Read shutdown does not release queued file owners](lessons/px1-scm-rights-read-shutdown.md) — Receive shutdown retained existing datagrams and their file references until consumption or final socket release.
@@ -811,6 +814,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [A scoped compiler replay omitted the stage's BTF input](lessons/scoped-compiler-stage-environment.md) — Replaying command text without its required BTF environment stopped preparation before the intended compiler comparison.
 - [Package member order did not establish the declared file](lessons/package-member-order-versus-declared-section.md) — Section lookup removed positional selection but left an inferred producer/loader prefix mismatch.
 - [A fixed boot reservation did not follow generated image size](lessons/fixed-boot-reservation-versus-generated-image.md) — Both QEMU paths now derive reservation capacity from actual image bytes; no overflow execution was recorded.
 - [A string parameter attribute used the enum-only LLVM query](lessons/llvm-string-parameter-attribute-query.md) — Two host builds failed on the attribute API before the separately recorded source-width admission and execution controls.
