@@ -173,9 +173,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-29:** [Selected-target traversal skipped completed symlink cleanup](../lessons/selected-target-skipped-symlink-stack-cleanup.md) — Historical lifetime branch repaired and bounded functional cases passed.
 - **07-29:** [Inherited pipe ends prevented a barrier from seeing child failure](../lessons/inherited-barrier-pipe-writers-hid-child-failure.md) — Historical controller repaired; paired start is not measured overlap.
 - **07-29:** [Cleanup success lacked the planned per-operation observations](../lessons/cleanup-summary-without-operation-records.md) — Historical raw cleanup gap repaired; formal 02 recorded both removals in each boot.
-- **07-29:** [A copied testsuite was mistaken for a Spindle cache](../lessons/copied-test-tree-versus-source-created-cache.md) — Rejected fixture replaced by source-created cache plan; completed guest staging remained open.
-- **07-29:** [The staged-object inventory omitted twenty TLS libraries](../lessons/staged-object-inventory-omitted-loader-dependencies.md) — Inventory corrected to 47; planned groups are not completed guest selections.
-- **07-29:** [Runtime packaging did not preserve compiled absolute paths](../lessons/embedded-build-paths-in-runtime-bundle.md) — Historical packaging contract repaired; failed preflights supplied no completed staging result.
+- **07-29:** [A copied testsuite was mistaken for a Spindle cache](../lessons/copied-test-tree-versus-source-created-cache.md) — Source-created cache engagement validated in the August 2 three-boot loader slice; broader staging remains outside its scope.
+- **07-29:** [The staged-object inventory omitted twenty TLS libraries](../lessons/staged-object-inventory-omitted-loader-dependencies.md) — All 47 payloads observed in three August 2 boots; production loader breadth remains outside the result.
+- **07-29:** [Runtime packaging did not preserve compiled absolute paths](../lessons/embedded-build-paths-in-runtime-bundle.md) — Repaired pinned bundle executed in three August 2 boots with temporary mounts cleaned.
 - **07-30:** [Delaying verification did not repair asynchronous vCPU pinning](../lessons/vcpu-affinity-control.md) — Replacement pinning/read-back observed; original QMP server-close cause remains open historically.
 - **07-30:** [One read did not establish complete payload contents](../lessons/single-read-versus-complete-payload.md) — Both historical controllers repaired and bounded complete-byte source comparison passed.
 - **07-30:** [mdtest could report a rate after failed stat operations](../lessons/mdtest-warnings-counted-as-work.md) — Historical protocol repaired; initial guest attempts executed no mdtest phases.
@@ -200,7 +200,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-01:** [Recording teardown did not establish when it happened](../lessons/continuation-teardown-event-order.md) — Fixed in the recorded scope.
 - **08-01:** [Internal device numbers did not match the userspace map-key ABI](../lessons/device-number-abi-encoding.md) — Fixed in the recorded scope.
 - **08-01:** [The guest root did not provide a writable mountpoint parent](../lessons/guest-mountpoint-parent.md) — Fixed in the recorded scope.
-- **08-01:** [Portal thread membership changed across resource snapshots](../lessons/changing-thread-set-resource-delta.md) — Open historical accounting failure; closed preflight supplied no formal portal comparison.
+- **08-01:** [Portal thread membership changed across resource snapshots](../lessons/changing-thread-set-resource-delta.md) — Open historical resource accounting; portal preflight failed and Spindle secondary thread totals were excluded.
 - **08-01:** [A variable-length directory record used the wrong header size](../lessons/variable-dirent-header-size.md) — Historical parser repaired in host smoke; no performance result for that repair.
 - **08-01:** [The first-after-update sample followed an earlier state probe](../lessons/first-after-acknowledgement-was-already-probed.md) — Historical observation order repaired; later paired run remained invalid for resources.
 - **08-01:** [Success/error normalization erased syscall return values](../lessons/success-class-erased-numeric-syscall-results.md) — Historical comparator repaired in fresh V2; V1 retains its narrower claim.
@@ -217,15 +217,15 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-02:** [Successful printing masked a failed report expression](../lessons/command-substitution-error-masked-by-output.md) — Derived report failure propagated; original completed raw root preserved.
 - **08-02:** [Child polling could quantize short loader timing](../lessons/polling-process-completion-quantized-loader-time.md) — Event-driven completion replaced the reviewed coarse-polling hazard.
 - **08-07:** [The FUSE baseline cached more than the focal policy objects](../lessons/fuse-cache-scope-confound.md) — Performance credit withdrawn; matched cache scope required.
-- **08-07:** [An invalidation reply did not establish pathname withdrawal](../lessons/fuse-invalidation-visible-state.md) — Fixed in the recorded scope.
-- **08-07:** [The phase sum was reported as complete lifecycle time](../lessons/active-phase-sum-versus-lifecycle-wall-time.md) — Primary metric corrected to wall span before KVM admission.
+- **08-07:** [An invalidation reply did not establish pathname withdrawal](../lessons/fuse-invalidation-visible-state.md) — Bounded withdrawal validated with epoch fallback in fresh preflight and ten FUSE formal boots.
+- **08-07:** [The phase sum was reported as complete lifecycle time](../lessons/active-phase-sum-versus-lifecycle-wall-time.md) — Wall-span metric validated across 800 lifecycles; preloaded-policy scope retained.
 - **08-07:** [An untimed correctness audit perturbed later timed samples](../lessons/correctness-audit-perturbed-later-timing.md) — Audits deferred beyond all timed conditions; no quantified perturbation claimed.
-- **08-07:** [Live directory snapshots were counted as cumulative object creation](../lessons/live-namespace-inventory-versus-cumulative-object-churn.md) — Live counts distinguished from unmeasured cumulative creation history.
+- **08-07:** [Live directory snapshots were counted as cumulative object creation](../lessons/live-namespace-inventory-versus-cumulative-object-churn.md) — Live inventory and audited creation separated; fewer payload bytes did not imply fewer regular objects.
 - **08-07:** [Deleting a selection rule exposed the ordinary lower file](../lessons/removed-selection-rule-exposed-lower-file.md) — Explicit HIDE repaired recorded withdrawal; no macro speedup established.
 - **08-07:** [A probe setup error could satisfy the expected syscall errno](../lessons/probe-setup-error-masqueraded-as-operation-errno.md) — Probe stage domains separated before fresh KVM validation.
 - **08-07:** [A cached FUSE open could finish after withdrawal acknowledgement](../lessons/cached-open-revocation-linearization.md) — Historical open/update ordering repaired; pathname withdrawal required separate invalidation.
 - **08-07:** [An uncollected counter was emitted as zero](../lessons/uncollected-counter-reported-as-zero.md) — Post-failure counter capture repaired; unmeasured zero received no credit.
-- **08-08:** [An ext4 mount could still have memory-backed or shared-host storage](../lessons/benchmark-storage-backing.md) — Backing ambiguity identified; mount type alone supplied no performance control.
+- **08-08:** [An ext4 mount could still have memory-backed or shared-host storage](../lessons/benchmark-storage-backing.md) — Raw-virtio/ext4 repair validated in 20 August 8 boots; earlier 9p timings remain excluded.
 - **08-08:** [A fresh ext4 filesystem was not an empty directory](../lessons/ext4-lost-found-cleanup.md) — Fixed in the recorded scope.
 - **08-08:** [Unmount success was rejected by the wrong mountpoint exit code](../lessons/mountpoint-exit-status-contract.md) — Fixed in the recorded scope.
 - **08-08:** [A preloaded-policy lifecycle was not a cold-start result](../lessons/preloaded-policy-lifecycle-versus-cold-start.md) — Valid preloaded 256-path crossover; cold-start and universal advantages withheld.

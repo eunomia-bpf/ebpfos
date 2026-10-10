@@ -8,6 +8,8 @@ On 2026-08-08 [0b2f127a](https://github.com/eunomia-bpf/ebpfos/commit/0b2f127a) 
 
 The record retains correctness credit separately from inadmissible local-filesystem timing. This lane ran no benchmark and created no disk image.
 
+The August 8 [formal ConfigMap review](https://github.com/eunomia-bpf/ebpfos/blob/94f21a66/docs/tmp/2026-08-08-kubernetes-configmap-quantitative-formal01-result-review.md) subsequently validates the repaired raw-virtio/ext4 substrate across 20 modified-kernel KVM boots, with successful guest unmount and host image removal. Raw: results/experiments/kubernetes-configmap-quantitative/20260808T142207Z-w4-quantitative-formal01/. The reported crossover remains scoped to that backing, known-generation payload and preloaded policy; successful substrate repair does not validate the earlier 9p timing.
+
 ## Root cause
 
 The timed path’s backing filesystem differed from the source workload, despite its nominal guest location or ext4 label.
