@@ -157,6 +157,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-29:** [Multiline Make arguments gained leading whitespace](../lessons/multiline-make-call-leading-whitespace.md) — Historical helper repaired with host rendering controls; no new KVM result.
 - **07-29:** [Read probes changed access time in a preservation oracle](../lessons/read-access-time-versus-object-preservation.md) — Preservation oracle corrected; full compiled timestamp fidelity remains open.
 - **07-29:** [The declared-input map could not hold the planned workload](../lessons/policy-map-capacity-versus-workload-scale.md) — Historical plan capacity repaired; full-scale execution must be observed separately.
+- **07-29:** [Repeated Bazel samples could reuse a cached action](../lessons/cached-build-versus-repeated-action-execution.md) — Historical protocol repaired; every later action sample still needs actual execution evidence.
+- **07-29:** [The FUSE baseline imposed an extra write-denial policy](../lessons/baseline-added-write-denial.md) — Historical feature-equivalence contract corrected before the comparison.
+- **07-29:** [An upstream test command skipped the required filesystem tests](../lessons/skipped-upstream-feature-tests.md) — Dependency tests executed after setup repair; matched source grant/revoke evidence is separate.
 - **07-30:** [Delaying affinity verification did not repair malformed QMP requests](../lessons/vcpu-affinity-control.md) — Fixed in the recorded scope.
 - **07-31:** [Concurrent lookup did not demonstrate survival of an old borrowed path](../lessons/borrowed-target-overlap-oracle.md) — Oracle repaired in scope; the full sanitizer matrix remained negative.
 - **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.

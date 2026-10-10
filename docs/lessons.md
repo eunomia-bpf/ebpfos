@@ -294,6 +294,8 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Measurement
 
+- [The FUSE baseline imposed an extra write-denial policy](lessons/baseline-added-write-denial.md) — A read-only test command does not make read-only and writable views feature-equivalent.
+- [Repeated Bazel samples could reuse a cached action](lessons/cached-build-versus-repeated-action-execution.md) — A repeated build command need not execute its action again.
 - [Read probes changed access time in a preservation oracle](lessons/read-access-time-versus-object-preservation.md) — Requiring every timestamp to remain unchanged after reading files or enumerating directories can mistake normal Linux access-time updates for mutation by the mechanism under test.
 - [Publisher-private files were included in the common payload oracle](lessons/private-publication-files-versus-payload-namespace.md) — A filesystem publisher’s private generation directories and control symlinks need not appear in another mechanism’s user-visible payload view.
 - [Rolling back payload bytes did not restore the original inode](lessons/rollback-payload-versus-object-identity.md) — Two mechanisms can restore identical payload bytes, modes and membership while allocating different objects.
@@ -440,6 +442,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Infrastructure
 
+- [An upstream test command skipped the required filesystem tests](lessons/skipped-upstream-feature-tests.md) — A successful upstream test invocation can skip every relevant subtest when a device or privilege dependency is unavailable.
 - [The declared-input map could not hold the planned workload](lessons/policy-map-capacity-versus-workload-scale.md) — A workload can be correct at small scale while its policy representation cannot encode the full planned input set.
 - [Multiline Make arguments gained leading whitespace](lessons/multiline-make-call-leading-whitespace.md) — A multiline Make call can pass indentation as literal argument bytes.
 - [Recursive evidence counts escaped direct-boot validation](lessons/recursive-evidence-count-versus-direct-validation.md) — A validator can count recursively discovered files while checking only direct boot directories.
