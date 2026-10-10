@@ -1,6 +1,9 @@
-# BTF still required a result that the compiled function no longer returned
+# BTF retained the source result instead of the physical result
 
-Dead-result elimination can leave an LLVM function returning void while its retained source debug prototype still says int. Emitting that original result as the physical BPF signature makes the stock verifier require a register that the actual function need not define.
+Dead-result elimination can remove all or part of a function's return while
+debug information retains the original source result. Using that logical
+description as the physical BPF signature can require an undefined register
+or describe a scalar register as an aggregate.
 
 ## What happened
 
@@ -12,11 +15,32 @@ The combined retained-comparison/seven-argument discarded-result control admits 
 
 The source result description survived an optimization that legitimately removed the physical result. Source linking metadata and the actual emitted calling convention therefore described different contracts. Requiring an integer result from the latter created the rejection; merely having a recognizable source type did not make that description correct.
 
-The [pruned integer-result follow-up](../../experiments/v-verifier/PRUNED-INTEGER-RESULT-20261010.md) records the same producer/description mismatch with a partially retained record. LLVM's `DW_CC_nocall` prototype still returned the 80-bit `arg_track`, while `arg_join_imprecise` physically returned one `i64`. That stale result also blocked complete four-register argument recovery. Describing the live scalar before fragment recovery preserves the original logical signature and every executable instruction. Canonical stock KVM changes rc −22 to rc 0 at 39 processed instructions; 4,096 separately booted native/eBPF pairs match under the recorded valid frame-input domain. Pointer and float payloads, ordinary/unoptimized descriptions and the native target remain excluded; containing WK credit is pending. Its adjacent CSVs retain the source equality, binary section equality, failures, guest identities and compressed member audit.
+On 2026-10-10 [4907f340b](https://github.com/eunomia-bpf/ebpfos/commit/4907f340bbc033239c9f291bd7bff7cb1835d1d9)
+published the [pruned integer-result follow-up](../../experiments/v-verifier/PRUNED-INTEGER-RESULT-20261010.md).
+LLVM's `DW_CC_nocall` prototype still returned the 80-bit `arg_track`, while
+`arg_join_imprecise` physically returned one `i64`. That stale result also blocked
+complete four-register argument recovery. Describing the live scalar before
+fragment recovery preserves the logical signature and every executable
+instruction. Canonical stock KVM changes rc −22 to rc 0 at 39 processed
+instructions; 4,096 separate native/BPF pairs match in the stated valid frame
+domain. Pointer/float payloads, ordinary/unoptimized descriptions and the native
+target remain excluded; containing WK credit is pending. Its CSVs retain source
+and section equality, failures and guest identities. Partial retention extends
+the same physical-versus-logical contract trap rather than another ABI rule.
 
 ## Options and trade-offs
 
 Keeping the stale result requires an undefined register and correctly fails stock checking. Synthesizing a zero return adds executable behavior and conceals the ABI mismatch. Preventing all dead-result elimination retains unnecessary work. Describing the actual void result while retaining the original signature as `ebpfos.source.value-abi` costs metadata handling and scope rebasing, with no changed call, return or runtime instructions. It preserves Linux semantics and source linking information, fits [Design P2–P4/P9](../design.md), and requires no verifier change. Performance and whole-image credit were not measured separately.
+
+For a pruned record, reconstructing eliminated fields invents a physical
+aggregate that LLVM no longer returns and adds work. Describing every debug
+record as scalar would misdescribe ordinary records or pointer payloads.
+The supported optimized, noncallable, integer-only subset costs eligibility
+and fragment analysis, retains logical linking information and changes no
+executable instruction. [260 host pairs and exclusions](../../experiments/v-verifier/PRUNED-INTEGER-RESULT-20261010.md)
+support that scope, without extra guest execution or a universal ABI proof.
+Unrestricted independent scalar admission remains separate from diagnostic
+caller masks; neither repair measures an isolated runtime cost.
 
 ## Decision and rule location
 
@@ -25,6 +49,9 @@ Keeping the stale result requires an undefined register and correctly fails stoc
 ## Notice it early
 
 Compare optimized LLVM return types with binary BTF after extraction and argument packing. Include discarded source results, nullable packet exits, declarations and repeat-pass controls. Keep the logical source prototype available without presenting it as an executable return requirement.
+
+Check partially retained records as well as void results, and keep effective
+caller inputs separate from raw request words. [Input-reporting lesson](differential-request-words-versus-call-arguments.md).
 
 ## Related lessons
 

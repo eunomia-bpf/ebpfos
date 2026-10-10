@@ -184,7 +184,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Removing an absence action left whiteout semantics unexpressed](lessons/positioning-removed-required-absence-action.md) — Reducing an interface to emphasize its distinguishing feature can remove an operation required by the real workload.
 - [A configured inline alternative lost the native caller's register facts](lessons/inline-alternative-input-facts.md) — Binding proved physical register facts at the source site made them available independently of assembly-body lifting.
 
-- [BTF still required a result that the compiled function no longer returned](lessons/physical-void-result-btf.md) — Physical void-result metadata restored the actual callable ABI while retaining the logical source prototype.
+- [BTF retained the source result instead of the physical result](lessons/physical-void-result-btf.md) — Removed and partially pruned results needed physical BTF contracts while logical linking types and executable instructions stayed intact.
 
 - [A separately merged adapter bypassed source analysis](lessons/launch-adapter-outside-source-analysis.md) — Link executable roots before shared LLVM analysis, expose only their imports and read combined definitions once; host closure repair still left the guest rejected.
 - [A late builtin introduced reads after the address ABI changed](lessons/late-builtin-address-reads.md) — LLVM expanded a retained defined comparison into direct reads after source reads had been outlined.
@@ -855,6 +855,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [Differential request words were mislabeled as call arguments](lessons/differential-request-words-versus-call-arguments.md) — An extract shifted names across transport words and omitted caller masks, misdescribing the domain of a matching four-argument comparison.
 - [Argument-order cycles vary despite equal verifier work](lessons/px2-argument-order-cycles-vary-with-work.md) — Equal stock counters and frames accompanied cycle differences whose signs changed with work and step size.
 - [Reversing timing windows did not select an argument order](lessons/px2-window-reversal-does-not-select-argument-order.md) — Fixed-code window reversal retained some signs that opposed the preceding guest, without isolating a cause or selecting a universal layout.
 - [Native continuation cost depends on work and loop organization](lessons/px2-native-continuation-size-and-cost.md) — Direct-call steps amortized state work differently across workloads, and fewer entries did not always reduce cycles.
