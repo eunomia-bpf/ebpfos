@@ -1,41 +1,15 @@
-# v-record-sentinel-20261010.tar.gz
+# Sentinel archive separates one independent body from a still-rejected complete object
 
-Recorded 2026-10-10 from `results/v-record-sentinel-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/v-record-sentinel-20261010.tar.gz`, the producer's archive of the [earlier active directory](v-record-sentinel-20261010.md). The pushed [V assessment](../../../experiments/v-verifier/RECORD-ZERO-SENTINELS-20261010.md) explains integer-zero and NULL predicates for immutable record walks, preserving a load that also supplies payload. [Key data](v-record-sentinel-20261010.tar.gz.key-data.csv) retain actual source/rule/tool identities, stock work, host controls and remaining boundaries; canonical IR/BTF/images are referenced in place, not copied.
 
-The existing committed document records experiment context and inputs:
+[Guest boundaries](v-record-sentinel-20261010.tar.gz.guest-boundaries.csv) distinguish scoped stock checking from actual invocation. `regs_query_register_offset` is explicitly safe for any arguments matching its prototype after the extension; the complete object still rejects its real `strcmp` callee as an infinite loop. Before/after object sizes and processed work end at different functions, so they are neither complete-load gains nor a direct performance comparison. The containing WK delta remains pending, with unchanged verifier budgets and no new pointer/write contract.
 
-From [experiments/v-verifier/RECORD-ZERO-SENTINELS-20261010.md](../../../experiments/v-verifier/RECORD-ZERO-SENTINELS-20261010.md):
+The corrected generic immutable-record control has separately verified full/short reader exports. [Paired results](v-record-sentinel-20261010.tar.gz.paired-results.csv) show matching separate native/eBPF KVM outputs, including first/last/missing keys and keys beyond actual interior terminators. This data review matches the supplied argument observations and reader/combined outcomes against both archived guest consoles using the producer's source-defined record interpretation. Native Linux #10 and BPF execution image #108 are separate guests, with LLVM 18.1.3/BPF v3. These bounded fixture inputs are not execution of the actual Linux register lookup or a proof across faults/concurrent mutation.
 
-> Raw `results/v-record-sentinel-20261010/`, compressed as
-> `results/v-record-sentinel-20261010.tar.gz`, retains frozen compilers, derived
-> units/objects, commands and all guest logs. Canonical IR/BTF/images are
-> referenced in place. Only this affected Linux body received scoped loads;
-> WK alone measures the image. Key CSV,
-> effective inputs and paired outputs.
+[Assessment fields](v-record-sentinel-20261010.tar.gz.assessment.csv) preserve effective input range, image/compiler identities, source contexts and host exclusions. The first unrolled control remains separately retained: its object loads, the runner queries the wrong BTF name and reports a missing global root, and no BPF cases execute. That initial guest status 1 is not replaced by the later success. Native/host preservation and idempotence checks remain diagnostics. Only the corrected control supplies paired execution.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: the source body gains independent stock verification while closure through `strcmp` still fails; complete admission, WK attribution, boot and BusyBox remain open. The [source-completion lesson](../../lessons/loop-caps-short-io.md) still forbids replacing an unproven source termination condition with an arbitrary work cap. The pushed producer analysis and small extracts resolve the earlier active assessment; the producer's directory archival receives no DA freed-space credit. Raw remains younger than a day.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-- `v-record-sentinel-20261010/differential/bpf-kvm.log`: ADMITTED btf=13 functions=3 globals=3 instructions=203
-- `v-record-sentinel-20261010/differential/stock-verifier.log`: processed 3051 insns (limit 1000000) max_states_per_insn 4 total_states 243 peak_states 119 mark_read 0
-- `v-record-sentinel-20261010/first-unrolled/bpf-kvm.log`: ADMITTED btf=13 functions=3 globals=3 instructions=138
-- `v-record-sentinel-20261010/first-unrolled/stock-verifier.log`: processed 192 insns (limit 1000000) max_states_per_insn 4 total_states 20 peak_states 18 mark_read 0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 154 regular files and read 57 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [v-record-sentinel-20261010.tar.gz.001.csv](v-record-sentinel-20261010.tar.gz.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

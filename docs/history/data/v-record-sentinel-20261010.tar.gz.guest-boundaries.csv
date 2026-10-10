@@ -1,0 +1,21 @@
+source,line,text
+differential/native-kvm.log,10,c[?7l[2JLinux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+differential/native-kvm.log,11,V_CPUS=4
+differential/native-kvm.log,4109,V_SCALAR_RC=0
+differential/bpf-kvm.log,10,c[?7l[2JLinux (none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux
+differential/bpf-kvm.log,11,V_CPUS=4
+differential/bpf-kvm.log,13,ADMITTED btf=13 functions=3 globals=3 instructions=203
+differential/bpf-kvm.log,5122,V_SCALAR_RC=0
+first-unrolled/native-kvm.log,10,c[?7l[2JLinux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+first-unrolled/native-kvm.log,11,V_CPUS=4
+first-unrolled/native-kvm.log,4109,V_SCALAR_RC=0
+first-unrolled/bpf-kvm.log,10,c[?7l[2JLinux (none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux
+first-unrolled/bpf-kvm.log,11,V_CPUS=4
+first-unrolled/bpf-kvm.log,13,ADMITTED btf=13 functions=3 globals=3 instructions=138
+first-unrolled/bpf-kvm.log,14,MISSING_GLOBAL_ROOT zero_record_lookup
+first-unrolled/bpf-kvm.log,94,V_SCALAR_RC=1
+scoped.json:0,861,"invalid access to map value, value_size=352 off=352 size=8"
+scoped.json:0,863,processed 312 insns (limit 1000000) max_states_per_insn 4 total_states 9 peak_states 9 mark_read 0
+scoped.json:1,1738,Func#1 ('__wk_btf_726567735f71756572795f72656769737465725f6f6666736574') is safe for any args that match its prototype
+scoped.json:1,1925,infinite loop detected at insn 56
+scoped.json:1,1928,processed 453 insns (limit 1000000) max_states_per_insn 4 total_states 19 peak_states 19 mark_read 0
