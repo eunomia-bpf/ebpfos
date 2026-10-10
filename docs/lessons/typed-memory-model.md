@@ -6,6 +6,8 @@ If each new source record needs another narrow write or pointer contract, the co
 
 The 2026-10-09 [kernel-write design](../idioms/kernel-writes.md) and [U archive](../history/2026-10-10-u-imports-rounds.md) record optional writers, constructors, pointer markers, record links and targeted stock controls. The archive freezes new narrow contracts while testing the operator-approved typed-object memory model; the `init_rt_rq` pilot had a native run but zero eBPF cases after a wrong BTF name. [Implementation U](../implementation.md) assigns BTF-typed pointers, pointer-chain reads and L1 field authority as the deciding control. The original lessons explicitly calls this a model question.
 
+The earlier [2026-10-06 scalar-write pilots](../history/toolchain-before-end-state/m2-native-field-routes/WRITE-PILOTS.md) already separated field permission from pointer facts: exact five scalar-field declarations admitted both complete source bodies only with the retired borrowed native-context entry. The independently checked global `linux_binprm` argument still rejected as untrusted despite its exact field grant; absent declarations and wrong-width declarations also rejected. Paired KVM executed 46 compiled calls across the two pilots with matching BusyBox output. The declarations were explicit reviewed input, not inferred ownership; source synchronization and lifetime remained native. Raw: `results/m2-write-pilots-20261006.tar.gz`. This preserves the negative control without importing the retired entry mode into today's compiled-kernel design.
+
 ## Stock control added on 2026-10-10
 
 The [typed-memory control](../../tests/typed-kernel-memory/README.md) admits

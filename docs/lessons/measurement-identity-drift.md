@@ -6,6 +6,8 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 The [999-cohort archive](../history/m2-busybox-set-999-cohort.md) explicitly says typed-dispatch 276/109 is not a delta against standard 260/101. [Canonical round notes](../history/m2-busybox-set-canonical-round-notes.md) preserve concurrently landing pass changes. [Unified history](../history/m2-busybox-unified-rounds.md) records a same-count/same-kernel cohort collision; [native cohort history](../history/runtime-before-end-state/NATIVE-COHORT.md) distinguishes uncalled providers and scheduling variation from compiler regressions. Dates span 2026-10-03–06.
 
+The [2026-10-05 collision repair](../history/m2-busybox-unified-rounds.md) identifies two different 994-root cohorts on kernel `6dffecb30`: one had 107,116 events, the older one 106,494. Publication previously selected by count/kernel; naming archives by the actual cohort preserved both. The unchanged-object control still admitted the same 19/747 objects despite nine first-failure classifications moving after numeric KOperation IDs changed. The 981-root name projection was expressly not a matching-source rebuild or an executed result. Raw: `results/m2-repin-39fdd-20261005.tar.gz`. This is an observed collision, rather than a reason to add a product identity gate.
+
 ## Root cause
 
 Inference: shared names and totals concealed changed experiment inputs. More observed calls can come from a different measurement window, not improved code.
