@@ -125,6 +125,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Retained requests were stranded by a stale reopening check](lessons/px1-work-reopen-empty-check.md) — Preserving a request FIFO did not resume work whose scheduling decision used an obsolete empty check.
 - [Re-adding a wake entry did not wake its already sleeping task](lessons/px1-wait-rebind-wakeup-gap.md) — A readiness condition survived replacement while its absent notification entry lost the wakeup.
 - [Inherited execution did not make the child the policy owner](lessons/cgroup-registration-owner-order.md) — Exact-parent registration needed the attached program and registry to share an owner.
+- [Re-adding an exclusive wait entry changed the next resource recipient](lessons/px1-exclusive-wait-order.md) — Preserving membership and exclusivity did not preserve the entry’s queue position.
+- [Default wait-entry flags changed how many tasks a wake released](lessons/px1-exclusive-wait-flags.md) — An initializer cleared exclusivity, so the first wake did not spend the exclusive budget.
 
 
 ## Measurement

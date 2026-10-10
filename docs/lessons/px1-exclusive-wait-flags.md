@@ -1,38 +1,27 @@
 # Default wait-entry flags changed how many tasks a wake released
 
-The native KVM [exclusive-wait-flags prototype](../../experiments/proto/exclusive-wait-flags/README.md)
-replaced the first of three already sleeping tasks' registrations with a
-new entry at exactly the same queue position. Default flags made the first
-entry non-exclusive. A wake limited to one exclusive waiter then successfully
-woke tasks 0 and 1 in all eight cases, although its return value was 1.
-Unchanged entries and flags-preserving replacement woke only task 0 in all
-eight cases each. All 72 tasks eventually resumed once and emptied the queue.
-Evidence: `results/px1-exclusive-wait-flags-20261010a/console.log.gz`.
+Position, callback and task identity do not fully specify a wait registration. Rebuilding it with default flags can change wake traversal while preserving its place in the queue.
 
-## Cause and trade-off
+## What happened
 
-`init_waitqueue_func_entry` clears flags. Linux's wake traversal charges its
-exclusive budget only for a successful callback on an entry carrying
-`WQ_FLAG_EXCLUSIVE`. With the rebuilt entry's default flags, task 0's wake
-did not spend that budget; task 1's did. The returned count described
-exclusive wakes, while the independently counted successful callback returns
-and task completions exposed two tasks released.
+On 2026-10-10 [187c9bf2](https://github.com/eunomia-bpf/ebpfos/commit/187c9bf2) replaced the first of three sleeping native KVM tasks’ entries at the same position. Default flags woke tasks 0 and 1 in all eight cases despite `wake_up` returning 1. Unchanged and flags-preserving replacements woke only task 0 in eight cases each. All 72 tasks eventually resumed once and queues emptied. See [the report](../../experiments/proto/exclusive-wait-flags/README.md), `results/px1-exclusive-wait-flags-20261010a/console.log.gz`. Readiness stayed true; no contested resource, code unloading, frame migration or eBPF admission was tested.
 
-Holding the queue lock and preserving position avoided the earlier
-[notification gap](px1-wait-rebind-wakeup-gap.md) and
-[order change](px1-exclusive-wait-order.md), but did not retain the complete
-registration semantics. Retaining the exclusive flag preserved selection
-here. This is not a rule to copy arbitrary transient wait flags without
-understanding their lifecycle: this setup used only default wake callbacks
-and one exclusive flag on descheduled tasks.
+## Root cause
 
-Readiness remained true and either awakened task could finish. The extra
-wake is an observed scheduling change, not evidence of resource corruption
-or a general Linux promise that a wake releases at most one task. Both code
-bodies remained mapped; no executing callback or sleeping frame was moved.
+`init_waitqueue_func_entry` clears flags. A successful callback spends the wake budget only with WQ_FLAG_EXCLUSIVE; the rebuilt task’s first wake was uncharged, so traversal also woke the next exclusive task. The return value counts exclusive wakes rather than all released tasks.
 
-## Existing rule
+## Options and trade-offs
 
-[Design Safety](../design.md) owns faithful waiting behavior and effect
-rebinding. This supplies a native control for retaining registration state;
-it adds no product runtime or admission rule. LS owns the lesson index.
+Preserving the understood exclusive flag under the queue lock restored selection here with small migration effort. Copying arbitrary transient flags without lifecycle analysis could be wrong; keeping the old entry avoids reconstruction but still needs code/lifetime ownership. This is an observed scheduling change, not demonstrated resource corruption or a universal one-task wake guarantee. P4/P5 require complete source registration semantics; stock verification is unchanged and native timing supplies no compiled-call price.
+
+## Decision and rule location
+
+[Design Safety](../design.md) owns effect rebinding and faithful waiting. The diagnostic adds no runtime/admission rule.
+
+## Notice it early
+
+Count successful callback returns and task completions alongside wake’s return value. Compare flags independently of queue position and notification timing.
+
+## Related lessons
+
+[px1 exclusive wait order](px1-exclusive-wait-order.md), [px1 wait entry initialization](px1-wait-entry-initialization.md), [px1 wait rebind wakeup gap](px1-wait-rebind-wakeup-gap.md).
