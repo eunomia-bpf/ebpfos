@@ -305,6 +305,8 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Measurement
 
+- [Unrelated summary rows overwrote the selected operation rate](lessons/nonmatching-summary-row-overwrote-match.md) — A summary parser can find the requested benchmark row and then overwrite its value while parsing another row.
+- [A process-count threshold did not identify every MPI rank](lessons/process-count-versus-rank-membership.md) — Counting descendants in a workload cgroup cannot establish that the actual requested worker ranks entered that cgroup.
 - [Exported bytecode normalizes fault-protected load modes](lessons/translated-bytecode-load-modes.md) — The public instruction dump rewrote internal probe modes, so ordinary exported loads did not settle native fault behavior.
 - [The FUSE daemon was assigned slower host cores](lessons/heterogeneous-core-baseline-placement.md) — Equal CPU counts do not give equal processing capacity on a host with different core classes.
 - [The reported Mean was not the mean of rank rates](lessons/slowest-rank-throughput-aggregate.md) — A benchmark’s Mean column can summarize its own aggregate statistic rather than average individual worker rates.
@@ -461,6 +463,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Infrastructure
 
+- [MPI placement options contradicted each other](lessons/conflicting-mpi-placement-options.md) — Individually plausible launcher options can request incompatible placement policies and prevent the workload from starting.
 - [Inherited pipe ends prevented a barrier from seeing child failure](lessons/inherited-barrier-pipe-writers-hid-child-failure.md) — A parent waiting for a child’s ready byte can block after that child exits if another process retains an unused write end of the pipe.
 - [A shared helper search path selected the wrong audit module](lessons/px2-prototype-helper-import-shadowing.md) — Changing import order redirected postprocessing to WK's audit after the prototype's guest results were complete.
 - [A suite passed direct boot files as the nested-evidence count](lessons/direct-files-passed-as-nested-evidence-count.md) — A shared validator parameter can be misused when its meaning is unclear: the total number of boot observations is not the count of additional nested observation files.

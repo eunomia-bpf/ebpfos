@@ -171,6 +171,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-30:** [mdtest could report a rate after failed stat operations](../lessons/mdtest-warnings-counted-as-work.md) — Historical protocol repaired; initial guest attempts executed no mdtest phases.
 - **07-30:** [The reported Mean was not the mean of rank rates](../lessons/slowest-rank-throughput-aggregate.md) — Historical statistic/parser corrected; host feasibility is not a guest rate result.
 - **07-30:** [The FUSE daemon was assigned slower host cores](../lessons/heterogeneous-core-baseline-placement.md) — Placement plan corrected; actual affinity and workload performance remain separately required.
+- **07-30:** [A process-count threshold did not identify every MPI rank](../lessons/process-count-versus-rank-membership.md) — Historical role oracle repaired; guest rank placement remained separately required.
+- **07-30:** [MPI placement options contradicted each other](../lessons/conflicting-mpi-placement-options.md) — Host command repaired and rank bindings observed; no guest throughput result implied.
+- **07-30:** [Unrelated summary rows overwrote the selected operation rate](../lessons/nonmatching-summary-row-overwrote-match.md) — Historical parser repaired and host summaries parsed; no new performance result.
 - **07-31:** [Concurrent lookup did not demonstrate survival of an old borrowed path](../lessons/borrowed-target-overlap-oracle.md) — Oracle repaired in scope; the full sanitizer matrix remained negative.
 - **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.
 - **07-31:** [A clean workload oracle coexisted with unresolved sanitizer races](../lessons/sanitizer-window-versus-report-attribution.md) — **Open historical diagnosis**; strict-KCSAN races unresolved, route retired.
