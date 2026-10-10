@@ -1,0 +1,256 @@
+member,line_in_preview,record,key,value
+px1-rcu-20261010c/commands.json,0,json,.length,3
+px1-rcu-20261010c/commands.json,0,json,[0].length,8
+px1-rcu-20261010c/commands.json,0,json,[0][0],make
+px1-rcu-20261010c/commands.json,0,json,[0][1],-s
+px1-rcu-20261010c/commands.json,0,json,[0][2],-C
+px1-rcu-20261010c/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px1-rcu-20261010c/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px1-rcu-20261010c/commands.json,0,json,[0][5],M=/workspaces/repository/results/px1-rcu-20261010c/px1-6n12duau/module
+px1-rcu-20261010c/commands.json,0,json,[0][6],-j2
+px1-rcu-20261010c/commands.json,0,json,[0][7],modules
+px1-rcu-20261010c/commands.json,0,json,[1].length,6
+px1-rcu-20261010c/commands.json,0,json,[1][0],cpio
+px1-rcu-20261010c/commands.json,0,json,[1][1],--null
+px1-rcu-20261010c/commands.json,0,json,[1][2],-o
+px1-rcu-20261010c/commands.json,0,json,[1][3],-H
+px1-rcu-20261010c/commands.json,0,json,[1][4],newc
+px1-rcu-20261010c/commands.json,0,json,[1][5],--quiet
+px1-rcu-20261010c/commands.json,0,json,[2].length,16
+px1-rcu-20261010c/commands.json,0,json,[2][0],qemu-system-x86_64
+px1-rcu-20261010c/commands.json,0,json,[2][1],-enable-kvm
+px1-rcu-20261010c/commands.json,0,json,[2][2],-cpu
+px1-rcu-20261010c/commands.json,0,json,[2][3],host
+px1-rcu-20261010c/commands.json,0,json,[2][4],-smp
+px1-rcu-20261010c/commands.json,0,json,[2][5],4
+px1-rcu-20261010c/commands.json,0,json,[2][6],-m
+px1-rcu-20261010c/commands.json,0,json,[2][7],512
+px1-rcu-20261010c/commands.json,0,json,[2][8],-kernel
+px1-rcu-20261010c/commands.json,0,json,[2][9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px1-rcu-20261010c/commands.json,0,json,[2][10],-initrd
+px1-rcu-20261010c/commands.json,0,json,[2][11],/workspaces/repository/results/px1-rcu-20261010c/px1-6n12duau/initrd.gz
+px1-rcu-20261010c/commands.json,0,json,[2][12],-append
+px1-rcu-20261010c/commands.json,0,json,[2][13],console=ttyS0 loglevel=7 panic=-1 kunit.enable=0
+px1-rcu-20261010c/commands.json,0,json,[2][14],-nographic
+px1-rcu-20261010c/commands.json,0,json,[2][15],-no-reboot
+px1-rcu-20261010c/summary.txt,1,observation,text,[    4.167191] PX1_BENCH repeat=0 mode=0 calls=1000000 elapsed_ns=145078190
+px1-rcu-20261010c/summary.txt,1,field,repeat,0
+px1-rcu-20261010c/summary.txt,1,field,mode,0
+px1-rcu-20261010c/summary.txt,1,field,calls,1000000
+px1-rcu-20261010c/summary.txt,1,field,elapsed_ns,145078190
+px1-rcu-20261010c/summary.txt,2,observation,text,[    4.366900] PX1_BENCH repeat=0 mode=1 calls=1000000 elapsed_ns=192811630
+px1-rcu-20261010c/summary.txt,2,field,repeat,0
+px1-rcu-20261010c/summary.txt,2,field,mode,1
+px1-rcu-20261010c/summary.txt,2,field,calls,1000000
+px1-rcu-20261010c/summary.txt,2,field,elapsed_ns,192811630
+px1-rcu-20261010c/summary.txt,3,observation,text,[    4.577560] PX1_BENCH repeat=0 mode=2 calls=1000000 elapsed_ns=208650760
+px1-rcu-20261010c/summary.txt,3,field,repeat,0
+px1-rcu-20261010c/summary.txt,3,field,mode,2
+px1-rcu-20261010c/summary.txt,3,field,calls,1000000
+px1-rcu-20261010c/summary.txt,3,field,elapsed_ns,208650760
+px1-rcu-20261010c/summary.txt,4,observation,text,[    4.757726] PX1_BENCH repeat=1 mode=0 calls=1000000 elapsed_ns=178296670
+px1-rcu-20261010c/summary.txt,4,field,repeat,1
+px1-rcu-20261010c/summary.txt,4,field,mode,0
+px1-rcu-20261010c/summary.txt,4,field,calls,1000000
+px1-rcu-20261010c/summary.txt,4,field,elapsed_ns,178296670
+px1-rcu-20261010c/summary.txt,5,observation,text,[    4.854879] PX1_BENCH repeat=1 mode=1 calls=1000000 elapsed_ns=95351660
+px1-rcu-20261010c/summary.txt,5,field,repeat,1
+px1-rcu-20261010c/summary.txt,5,field,mode,1
+px1-rcu-20261010c/summary.txt,5,field,calls,1000000
+px1-rcu-20261010c/summary.txt,5,field,elapsed_ns,95351660
+px1-rcu-20261010c/summary.txt,6,observation,text,[    4.948204] PX1_BENCH repeat=1 mode=2 calls=1000000 elapsed_ns=90891820
+px1-rcu-20261010c/summary.txt,6,field,repeat,1
+px1-rcu-20261010c/summary.txt,6,field,mode,2
+px1-rcu-20261010c/summary.txt,6,field,calls,1000000
+px1-rcu-20261010c/summary.txt,6,field,elapsed_ns,90891820
+px1-rcu-20261010c/summary.txt,7,observation,text,[    5.040823] PX1_BENCH repeat=2 mode=0 calls=1000000 elapsed_ns=85566720
+px1-rcu-20261010c/summary.txt,7,field,repeat,2
+px1-rcu-20261010c/summary.txt,7,field,mode,0
+px1-rcu-20261010c/summary.txt,7,field,calls,1000000
+px1-rcu-20261010c/summary.txt,7,field,elapsed_ns,85566720
+px1-rcu-20261010c/summary.txt,8,observation,text,[    5.120076] PX1_BENCH repeat=2 mode=1 calls=1000000 elapsed_ns=73404630
+px1-rcu-20261010c/summary.txt,8,field,repeat,2
+px1-rcu-20261010c/summary.txt,8,field,mode,1
+px1-rcu-20261010c/summary.txt,8,field,calls,1000000
+px1-rcu-20261010c/summary.txt,8,field,elapsed_ns,73404630
+px1-rcu-20261010c/summary.txt,9,observation,text,[    5.209363] PX1_BENCH repeat=2 mode=2 calls=1000000 elapsed_ns=86531470
+px1-rcu-20261010c/summary.txt,9,field,repeat,2
+px1-rcu-20261010c/summary.txt,9,field,mode,2
+px1-rcu-20261010c/summary.txt,9,field,calls,1000000
+px1-rcu-20261010c/summary.txt,9,field,elapsed_ns,86531470
+px1-rcu-20261010c/summary.txt,10,observation,text,[    5.265170] PX1_BENCH repeat=3 mode=0 calls=1000000 elapsed_ns=53387220
+px1-rcu-20261010c/summary.txt,10,field,repeat,3
+px1-rcu-20261010c/summary.txt,10,field,mode,0
+px1-rcu-20261010c/summary.txt,10,field,calls,1000000
+px1-rcu-20261010c/summary.txt,10,field,elapsed_ns,53387220
+px1-rcu-20261010c/summary.txt,11,observation,text,[    5.313233] PX1_BENCH repeat=3 mode=1 calls=1000000 elapsed_ns=45328840
+px1-rcu-20261010c/summary.txt,11,field,repeat,3
+px1-rcu-20261010c/summary.txt,11,field,mode,1
+px1-rcu-20261010c/summary.txt,11,field,calls,1000000
+px1-rcu-20261010c/summary.txt,11,field,elapsed_ns,45328840
+px1-rcu-20261010c/summary.txt,12,observation,text,[    5.358430] PX1_BENCH repeat=3 mode=2 calls=1000000 elapsed_ns=43222400
+px1-rcu-20261010c/summary.txt,12,field,repeat,3
+px1-rcu-20261010c/summary.txt,12,field,mode,2
+px1-rcu-20261010c/summary.txt,12,field,calls,1000000
+px1-rcu-20261010c/summary.txt,12,field,elapsed_ns,43222400
+px1-rcu-20261010c/summary.txt,13,observation,text,[    5.403163] PX1_BENCH repeat=4 mode=0 calls=1000000 elapsed_ns=42813430
+px1-rcu-20261010c/summary.txt,13,field,repeat,4
+px1-rcu-20261010c/summary.txt,13,field,mode,0
+px1-rcu-20261010c/summary.txt,13,field,calls,1000000
+px1-rcu-20261010c/summary.txt,13,field,elapsed_ns,42813430
+px1-rcu-20261010c/summary.txt,14,observation,text,[    5.448383] PX1_BENCH repeat=4 mode=1 calls=1000000 elapsed_ns=43279840
+px1-rcu-20261010c/summary.txt,14,field,repeat,4
+px1-rcu-20261010c/summary.txt,14,field,mode,1
+px1-rcu-20261010c/summary.txt,14,field,calls,1000000
+px1-rcu-20261010c/summary.txt,14,field,elapsed_ns,43279840
+px1-rcu-20261010c/summary.txt,15,observation,text,[    5.499023] PX1_BENCH repeat=4 mode=2 calls=1000000 elapsed_ns=48703950
+px1-rcu-20261010c/summary.txt,15,field,repeat,4
+px1-rcu-20261010c/summary.txt,15,field,mode,2
+px1-rcu-20261010c/summary.txt,15,field,calls,1000000
+px1-rcu-20261010c/summary.txt,15,field,elapsed_ns,48703950
+px1-rcu-20261010c/summary.txt,16,observation,text,[    5.596685] PX1_SWITCH index=0 publish_ns=50 grace_ns=40356520
+px1-rcu-20261010c/summary.txt,16,field,index,0
+px1-rcu-20261010c/summary.txt,16,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,16,field,grace_ns,40356520
+px1-rcu-20261010c/summary.txt,17,observation,text,[    5.705658] PX1_SWITCH index=1 publish_ns=50 grace_ns=88327510
+px1-rcu-20261010c/summary.txt,17,field,index,1
+px1-rcu-20261010c/summary.txt,17,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,17,field,grace_ns,88327510
+px1-rcu-20261010c/summary.txt,18,observation,text,[    5.825654] PX1_SWITCH index=2 publish_ns=40 grace_ns=117187540
+px1-rcu-20261010c/summary.txt,18,field,index,2
+px1-rcu-20261010c/summary.txt,18,field,publish_ns,40
+px1-rcu-20261010c/summary.txt,18,field,grace_ns,117187540
+px1-rcu-20261010c/summary.txt,19,observation,text,[    5.933651] PX1_SWITCH index=3 publish_ns=50 grace_ns=95322450
+px1-rcu-20261010c/summary.txt,19,field,index,3
+px1-rcu-20261010c/summary.txt,19,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,19,field,grace_ns,95322450
+px1-rcu-20261010c/summary.txt,20,observation,text,[    6.007336] PX1_SWITCH index=4 publish_ns=250 grace_ns=61007600
+px1-rcu-20261010c/summary.txt,20,field,index,4
+px1-rcu-20261010c/summary.txt,20,field,publish_ns,250
+px1-rcu-20261010c/summary.txt,20,field,grace_ns,61007600
+px1-rcu-20261010c/summary.txt,21,observation,text,[    6.173633] PX1_SWITCH index=5 publish_ns=50 grace_ns=131307310
+px1-rcu-20261010c/summary.txt,21,field,index,5
+px1-rcu-20261010c/summary.txt,21,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,21,field,grace_ns,131307310
+px1-rcu-20261010c/summary.txt,22,observation,text,[    6.245635] PX1_SWITCH index=6 publish_ns=40 grace_ns=59310170
+px1-rcu-20261010c/summary.txt,22,field,index,6
+px1-rcu-20261010c/summary.txt,22,field,publish_ns,40
+px1-rcu-20261010c/summary.txt,22,field,grace_ns,59310170
+px1-rcu-20261010c/summary.txt,23,observation,text,[    6.357653] PX1_SWITCH index=7 publish_ns=50 grace_ns=99326560
+px1-rcu-20261010c/summary.txt,23,field,index,7
+px1-rcu-20261010c/summary.txt,23,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,23,field,grace_ns,99326560
+px1-rcu-20261010c/summary.txt,24,observation,text,[    6.479335] PX1_SWITCH index=8 publish_ns=50 grace_ns=106008250
+px1-rcu-20261010c/summary.txt,24,field,index,8
+px1-rcu-20261010c/summary.txt,24,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,24,field,grace_ns,106008250
+px1-rcu-20261010c/summary.txt,25,observation,text,[    6.634331] PX1_SWITCH index=9 publish_ns=40 grace_ns=111005020
+px1-rcu-20261010c/summary.txt,25,field,index,9
+px1-rcu-20261010c/summary.txt,25,field,publish_ns,40
+px1-rcu-20261010c/summary.txt,25,field,grace_ns,111005020
+px1-rcu-20261010c/summary.txt,26,observation,text,[    6.796720] PX1_SWITCH index=10 publish_ns=40 grace_ns=118391410
+px1-rcu-20261010c/summary.txt,26,field,index,10
+px1-rcu-20261010c/summary.txt,26,field,publish_ns,40
+px1-rcu-20261010c/summary.txt,26,field,grace_ns,118391410
+px1-rcu-20261010c/summary.txt,27,observation,text,[    6.899592] PX1_SWITCH index=11 publish_ns=50 grace_ns=89267110
+px1-rcu-20261010c/summary.txt,27,field,index,11
+px1-rcu-20261010c/summary.txt,27,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,27,field,grace_ns,89267110
+px1-rcu-20261010c/summary.txt,28,observation,text,[    7.019628] PX1_SWITCH index=12 publish_ns=50 grace_ns=117906550
+px1-rcu-20261010c/summary.txt,28,field,index,12
+px1-rcu-20261010c/summary.txt,28,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,28,field,grace_ns,117906550
+px1-rcu-20261010c/summary.txt,29,observation,text,[    7.109618] PX1_SWITCH index=13 publish_ns=50 grace_ns=74294320
+px1-rcu-20261010c/summary.txt,29,field,index,13
+px1-rcu-20261010c/summary.txt,29,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,29,field,grace_ns,74294320
+px1-rcu-20261010c/summary.txt,30,observation,text,[    7.259610] PX1_SWITCH index=14 publish_ns=40 grace_ns=134287830
+px1-rcu-20261010c/summary.txt,30,field,index,14
+px1-rcu-20261010c/summary.txt,30,field,publish_ns,40
+px1-rcu-20261010c/summary.txt,30,field,grace_ns,134287830
+px1-rcu-20261010c/summary.txt,31,observation,text,[    7.466332] PX1_SWITCH index=15 publish_ns=50 grace_ns=191009040
+px1-rcu-20261010c/summary.txt,31,field,index,15
+px1-rcu-20261010c/summary.txt,31,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,31,field,grace_ns,191009040
+px1-rcu-20261010c/summary.txt,32,observation,text,[    7.678327] PX1_SWITCH index=16 publish_ns=160 grace_ns=205006720
+px1-rcu-20261010c/summary.txt,32,field,index,16
+px1-rcu-20261010c/summary.txt,32,field,publish_ns,160
+px1-rcu-20261010c/summary.txt,32,field,grace_ns,205006720
+px1-rcu-20261010c/summary.txt,33,observation,text,[    7.902329] PX1_SWITCH index=17 publish_ns=30 grace_ns=207745990
+px1-rcu-20261010c/summary.txt,33,field,index,17
+px1-rcu-20261010c/summary.txt,33,field,publish_ns,30
+px1-rcu-20261010c/summary.txt,33,field,grace_ns,207745990
+px1-rcu-20261010c/summary.txt,34,observation,text,[    8.010325] PX1_SWITCH index=18 publish_ns=50 grace_ns=76000790
+px1-rcu-20261010c/summary.txt,34,field,index,18
+px1-rcu-20261010c/summary.txt,34,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,34,field,grace_ns,76000790
+px1-rcu-20261010c/summary.txt,35,observation,text,[    8.087582] PX1_SWITCH index=19 publish_ns=230 grace_ns=71263860
+px1-rcu-20261010c/summary.txt,35,field,index,19
+px1-rcu-20261010c/summary.txt,35,field,publish_ns,230
+px1-rcu-20261010c/summary.txt,35,field,grace_ns,71263860
+px1-rcu-20261010c/summary.txt,36,observation,text,[    8.210578] PX1_SWITCH index=20 publish_ns=40 grace_ns=116255870
+px1-rcu-20261010c/summary.txt,36,field,index,20
+px1-rcu-20261010c/summary.txt,36,field,publish_ns,40
+px1-rcu-20261010c/summary.txt,36,field,grace_ns,116255870
+px1-rcu-20261010c/summary.txt,37,observation,text,[    8.326327] PX1_SWITCH index=21 publish_ns=50 grace_ns=109008150
+px1-rcu-20261010c/summary.txt,37,field,index,21
+px1-rcu-20261010c/summary.txt,37,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,37,field,grace_ns,109008150
+px1-rcu-20261010c/summary.txt,38,observation,text,[    8.446327] PX1_SWITCH index=22 publish_ns=50 grace_ns=110896480
+px1-rcu-20261010c/summary.txt,38,field,index,22
+px1-rcu-20261010c/summary.txt,38,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,38,field,grace_ns,110896480
+px1-rcu-20261010c/summary.txt,39,observation,text,[    8.515383] PX1_SWITCH index=23 publish_ns=50 grace_ns=63964440
+px1-rcu-20261010c/summary.txt,39,field,index,23
+px1-rcu-20261010c/summary.txt,39,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,39,field,grace_ns,63964440
+px1-rcu-20261010c/summary.txt,40,observation,text,[    8.644340] PX1_SWITCH index=24 publish_ns=40 grace_ns=124910260
+px1-rcu-20261010c/summary.txt,40,field,index,24
+px1-rcu-20261010c/summary.txt,40,field,publish_ns,40
+px1-rcu-20261010c/summary.txt,40,field,grace_ns,124910260
+px1-rcu-20261010c/summary.txt,41,observation,text,[    8.767326] PX1_SWITCH index=25 publish_ns=40 grace_ns=119002280
+px1-rcu-20261010c/summary.txt,41,field,index,25
+px1-rcu-20261010c/summary.txt,41,field,publish_ns,40
+px1-rcu-20261010c/summary.txt,41,field,grace_ns,119002280
+px1-rcu-20261010c/summary.txt,42,observation,text,[    8.874546] PX1_SWITCH index=26 publish_ns=40 grace_ns=103145670
+px1-rcu-20261010c/summary.txt,42,field,index,26
+px1-rcu-20261010c/summary.txt,42,field,publish_ns,40
+px1-rcu-20261010c/summary.txt,42,field,grace_ns,103145670
+px1-rcu-20261010c/summary.txt,43,observation,text,[    9.000335] PX1_SWITCH index=27 publish_ns=30 grace_ns=119788620
+px1-rcu-20261010c/summary.txt,43,field,index,27
+px1-rcu-20261010c/summary.txt,43,field,publish_ns,30
+px1-rcu-20261010c/summary.txt,43,field,grace_ns,119788620
+px1-rcu-20261010c/summary.txt,44,observation,text,[    9.080337] PX1_SWITCH index=28 publish_ns=50 grace_ns=74079210
+px1-rcu-20261010c/summary.txt,44,field,index,28
+px1-rcu-20261010c/summary.txt,44,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,44,field,grace_ns,74079210
+px1-rcu-20261010c/summary.txt,45,observation,text,[    9.199559] PX1_SWITCH index=29 publish_ns=210 grace_ns=114239970
+px1-rcu-20261010c/summary.txt,45,field,index,29
+px1-rcu-20261010c/summary.txt,45,field,publish_ns,210
+px1-rcu-20261010c/summary.txt,45,field,grace_ns,114239970
+px1-rcu-20261010c/summary.txt,46,observation,text,[    9.314330] PX1_SWITCH index=30 publish_ns=210 grace_ns=109011480
+px1-rcu-20261010c/summary.txt,46,field,index,30
+px1-rcu-20261010c/summary.txt,46,field,publish_ns,210
+px1-rcu-20261010c/summary.txt,46,field,grace_ns,109011480
+px1-rcu-20261010c/summary.txt,47,observation,text,[    9.354324] PX1_SWITCH index=31 publish_ns=50 grace_ns=35893580
+px1-rcu-20261010c/summary.txt,47,field,index,31
+px1-rcu-20261010c/summary.txt,47,field,publish_ns,50
+px1-rcu-20261010c/summary.txt,47,field,grace_ns,35893580
+px1-rcu-20261010c/summary.txt,48,observation,text,[    9.371664] PX1_RESULT workers=4 old_calls=30472261 new_calls=30178484 mixed=0 late=0
+px1-rcu-20261010c/summary.txt,48,field,workers,4
+px1-rcu-20261010c/summary.txt,48,field,old_calls,30472261
+px1-rcu-20261010c/summary.txt,48,field,new_calls,30178484
+px1-rcu-20261010c/summary.txt,48,field,mixed,0
+px1-rcu-20261010c/summary.txt,48,field,late,0
+px1-rcu-20261010c/summary.txt,49,observation,text,PX1_EXIT=0
+px1-rcu-20261010c/summary.txt,49,field,PX1_EXIT,0
+px1-rcu-20261010c/console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px1-rcu-20261010c/console.log.gz,351,observation,text,"[    3.905170] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+px1-rcu-20261010c/console.log.gz,353,observation,text,[    3.924386] busybox (69) used greatest stack depth: 13848 bytes left
+px1-rcu-20261010c/console.log.gz,407,observation,text,[    9.371664] PX1_RESULT workers=4 old_calls=30472261 new_calls=30178484 mixed=0 late=0
+px1-rcu-20261010c/console.log.gz,407,field,workers,4
+px1-rcu-20261010c/console.log.gz,407,field,old_calls,30472261
+px1-rcu-20261010c/console.log.gz,407,field,new_calls,30178484
+px1-rcu-20261010c/console.log.gz,407,field,mixed,0
+px1-rcu-20261010c/console.log.gz,407,field,late,0
+px1-rcu-20261010c/console.log.gz,408,observation,text,[    9.380511] busybox (73) used greatest stack depth: 13800 bytes left

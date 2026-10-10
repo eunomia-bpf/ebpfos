@@ -1,0 +1,603 @@
+member,line_in_preview,record,key,value
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv.length,16
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[1],-enable-kvm
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[2],-cpu
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[3],host
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[4],-smp
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[5],4
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[6],-m
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[7],1024
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[8],-kernel
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[9],.build/u-endstate-kernel/arch/x86/boot/bzImage
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[10],-initrd
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[11],results/proto-typed-memory-gap-sysfs-20261010/work/initramfs.gz
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[12],-append
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[14],-nographic
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,argv[15],-no-reboot
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,image_sha256,9531d50880e5982ece8103e6144fa98df7b63646718ebe13754c3aa075dc5e5a
+proto-typed-memory-gap-sysfs-20261010/command.json.gz,0,json,scope,"three source functions, load-only, experimental program-type hooks; no whole-image estimate"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,.length,7
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[0].case,chain-trusted
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[0].function,device_is_bound
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[0].load_rc,0
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[0].wk_own_body_verdict,admitted
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[0].wk_admitted,true
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[0].stdout,"libbpf: BTF loading error: -EINVAL
+libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring.
+CASE file=chain-trusted.o rc=0 errno=0 fields=0
+"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[0].verifier_tail,"(55) if r1 != 0x0 goto pc+1
+  9: (b7) r0 = 0
+ 10: (57) r0 &= 1
+ 11: (95) exit
+Live regs before insn:
+      0: .12345.... (79) r1 = *(u64 *)(r1 +0)
+      1: .12345.... (85) call pc+1
+      2: 0......... (95) exit
+      3: .1........ (b7) r0 = 0
+      4: 01........ (79) r1 = *(u64 *)(r1 +72)
+      5: 01........ (15) if r1 == 0x0 goto pc+4
+      6: .1........ (79) r1 = *(u64 *)(r1 +72)
+      7: .1........ (b7) r0 = 1
+      8: 01........ (55) if r1 != 0x0 goto pc+1
+      9: .......... (b7) r0 = 0
+     10: 0......... (57) r0 &= 1
+     11: 0......... (95) exit
+0: R1=ctx() R10=fp0
+0: (79) r1 = *(u64 *)(r1 +0)          ; R1=trusted_ptr_device()
+1: (85) call pc+1
+caller:
+ R10=fp0
+callee:
+ frame1: R1=trusted_ptr_device() R10=fp0
+3: frame1: R1=trusted_ptr_device() R10=fp0
+3: (b7) r0 = 0                        ; frame1: R0=0
+4: (79) r1 = *(u64 *)(r1 +72)         ; frame1: R1=ptr_device_private()
+5: (15) if r1 == 0x0 goto pc+4        ; frame1: R1=ptr_device_private()
+6: (79) r1 = *(u64 *)(r1 +72)         ; frame1: R1=rdonly_untrusted_mem(sz=0)
+7: (b7) r0 = 1                        ; frame1: R0=1
+8: (55) if r1 != 0x0 goto pc+1        ; frame1: R1=rdonly_untrusted_mem(sz=0)
+9: (b7) r0 = 0                        ; frame1: R0=0
+10: (57) r0 &= 1                      ; frame1: R0=0
+11: (95) exit
+returning from callee:
+ frame1: R0=0 R10=fp0
+to caller at 2:
+ R0=0 R10=fp0
+
+from 11 to 2: R0=0 R10=fp0
+2: (95) exit
+
+from 8 to 10: frame1: R0=1 R10=fp0
+10: frame1: R0=1 R10=fp0
+10: (57) r0 &= 1                      ; frame1: R0=1
+11: (95) exit
+returning from callee:
+ frame1: R0=1 R10=fp0
+to caller at 2:
+ R0=1 R10=fp0
+
+from 11 to 2: R0=1 R10=fp0
+2: (95) exit
+
+from 5 to 10: frame1: R0=0 R10=fp0
+10: frame1: R0=0 R10=fp0
+10: (57) r0 &= 1                      ; frame1: R0=0
+11: (95) exit
+returning from callee:
+ frame1: R0=0 R10=fp0
+to caller at 2:
+ R0=0 R10=fp0
+
+from 11 to 2: R0=0 R10=fp0
+2: (95) exit
+processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[1].case,chain-untrusted
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[1].function,device_is_bound
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[1].load_rc,0
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[1].wk_own_body_verdict,admitted
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[1].wk_admitted,true
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[1].stdout,"libbpf: BTF loading error: -EINVAL
+libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring.
+CASE file=chain-untrusted.o rc=0 errno=0 fields=0
+"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[1].verifier_tail,"(55) if r1 != 0x0 goto pc+1
+  9: (b7) r0 = 0
+ 10: (57) r0 &= 1
+ 11: (95) exit
+Live regs before insn:
+      0: .12345.... (79) r1 = *(u64 *)(r1 +0)
+      1: .12345.... (85) call pc+1
+      2: 0......... (95) exit
+      3: .1........ (b7) r0 = 0
+      4: 01........ (79) r1 = *(u64 *)(r1 +72)
+      5: 01........ (15) if r1 == 0x0 goto pc+4
+      6: .1........ (79) r1 = *(u64 *)(r1 +72)
+      7: .1........ (b7) r0 = 1
+      8: 01........ (55) if r1 != 0x0 goto pc+1
+      9: .......... (b7) r0 = 0
+     10: 0......... (57) r0 &= 1
+     11: 0......... (95) exit
+0: R1=ctx() R10=fp0
+0: (79) r1 = *(u64 *)(r1 +0)          ; R1=trusted_ptr_device()
+1: (85) call pc+1
+caller:
+ R10=fp0
+callee:
+ frame1: R1=trusted_ptr_device() R10=fp0
+3: frame1: R1=trusted_ptr_device() R10=fp0
+3: (b7) r0 = 0                        ; frame1: R0=0
+4: (79) r1 = *(u64 *)(r1 +72)         ; frame1: R1=ptr_device_private()
+5: (15) if r1 == 0x0 goto pc+4        ; frame1: R1=ptr_device_private()
+6: (79) r1 = *(u64 *)(r1 +72)         ; frame1: R1=rdonly_untrusted_mem(sz=0)
+7: (b7) r0 = 1                        ; frame1: R0=1
+8: (55) if r1 != 0x0 goto pc+1        ; frame1: R1=rdonly_untrusted_mem(sz=0)
+9: (b7) r0 = 0                        ; frame1: R0=0
+10: (57) r0 &= 1                      ; frame1: R0=0
+11: (95) exit
+returning from callee:
+ frame1: R0=0 R10=fp0
+to caller at 2:
+ R0=0 R10=fp0
+
+from 11 to 2: R0=0 R10=fp0
+2: (95) exit
+
+from 8 to 10: frame1: R0=1 R10=fp0
+10: frame1: R0=1 R10=fp0
+10: (57) r0 &= 1                      ; frame1: R0=1
+11: (95) exit
+returning from callee:
+ frame1: R0=1 R10=fp0
+to caller at 2:
+ R0=1 R10=fp0
+
+from 11 to 2: R0=1 R10=fp0
+2: (95) exit
+
+from 5 to 10: frame1: R0=0 R10=fp0
+10: frame1: R0=0 R10=fp0
+10: (57) r0 &= 1                      ; frame1: R0=0
+11: (95) exit
+returning from callee:
+ frame1: R0=0 R10=fp0
+to caller at 2:
+ R0=0 R10=fp0
+
+from 11 to 2: R0=0 R10=fp0
+2: (95) exit
+processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[2].case,current-task
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[2].function,task_prio
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[2].load_rc,0
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[2].wk_own_body_verdict,admitted
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[2].wk_admitted,true
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[2].stdout,"libbpf: elf: skipping unrecognized data section(19) .eh_frame
+libbpf: elf: skipping relo section(20) .rel.eh_frame for section(19) .eh_frame
+libbpf: BTF loading error: -EINVAL
+libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring.
+CASE file=current-task.o rc=0 errno=0 fields=0
+"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[2].verifier_tail,"ask_btf#158
+  1: (bf) r1 = r0
+  2: (85) call pc+3
+  3: (67) r0 <<= 32
+  4: (77) r0 >>= 32
+  5: (95) exit
+subprog#1: analyzing (depth 0)...
+subprog#1:
+  6: (61) r0 = *(u32 *)(r1 +108)
+  7: (07) r0 += -100
+  8: (95) exit
+stack use/def subprog#0 (d0,cs0):
+  0: (85) call bpf_get_current_task_btf#158
+  1: (bf) r1 = r0
+  2: (85) call pc+3
+  3: (67) r0 <<= 32
+  4: (77) r0 >>= 32
+  5: (95) exit
+stack use/def subprog#1 (d0,cs6):
+  6: (61) r0 = *(u32 *)(r1 +108)
+  7: (07) r0 += -100
+  8: (95) exit
+Live regs before insn:
+      0: .......... (85) call bpf_get_current_task_btf#158
+      1: 0.2345.... (bf) r1 = r0
+      2: .12345.... (85) call pc+3
+      3: 0......... (67) r0 <<= 32
+      4: 0......... (77) r0 >>= 32
+      5: 0......... (95) exit
+      6: .1........ (61) r0 = *(u32 *)(r1 +108)
+      7: 0......... (07) r0 += -100
+      8: 0......... (95) exit
+0: R1=ctx() R10=fp0
+0: (85) call bpf_get_current_task_btf#158     ; R0=trusted_ptr_task_struct()
+1: (bf) r1 = r0                       ; R1=trusted_ptr_task_struct()
+2: (85) call pc+3
+caller:
+ R10=fp0
+callee:
+ frame1: R1=trusted_ptr_task_struct() R10=fp0
+6: frame1: R1=trusted_ptr_task_struct() R10=fp0
+6: (61) r0 = *(u32 *)(r1 +108)        ; frame1: R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R1=trusted_ptr_task_struct()
+7: (07) r0 += -100                    ; frame1: R0=scalar(smin=-100,smax=0xffffff9b)
+8: (95) exit
+returning from callee:
+ frame1: R0=scalar(smin=-100,smax=0xffffff9b) R1=trusted_ptr_task_struct() R10=fp0
+to caller at 3:
+ R0=scalar(smin=-100,smax=0xffffff9b) R10=fp0
+
+from 8 to 3: R0=scalar(smin=-100,smax=0xffffff9b) R10=fp0
+3: (67) r0 <<= 32                     ; R0=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))
+4: (77) r0 >>= 32                     ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+5: (95) exit
+processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[3].case,global-trusted
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[3].function,task_prio
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[3].load_rc,0
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[3].wk_own_body_verdict,admitted
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[3].wk_admitted,true
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[3].stdout,"libbpf: BTF loading error: -EINVAL
+libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring.
+CASE file=global-trusted.o rc=0 errno=0 fields=0
+"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[3].verifier_tail,"= *(u64 *)(r1 +8)
+  1: (79) r1 = *(u64 *)(r1 +1160)
+  2: (85) call pc+3
+  3: (67) r0 <<= 32
+  4: (77) r0 >>= 32
+  5: (95) exit
+subprog#1: analyzing (depth 0)...
+subprog#1:
+  6: (61) r0 = *(u32 *)(r1 +108)
+  7: (07) r0 += -100
+  8: (95) exit
+stack use/def subprog#0 (d0,cs0):
+  0: (79) r1 = *(u64 *)(r1 +8)
+  1: (79) r1 = *(u64 *)(r1 +1160)
+  2: (85) call pc+3
+  3: (67) r0 <<= 32
+  4: (77) r0 >>= 32
+  5: (95) exit
+stack use/def subprog#1 (d0,cs6):
+  6: (61) r0 = *(u32 *)(r1 +108)
+  7: (07) r0 += -100
+  8: (95) exit
+Live regs before insn:
+      0: .12345.... (79) r1 = *(u64 *)(r1 +8)
+      1: .12345.... (79) r1 = *(u64 *)(r1 +1160)
+      2: .12345.... (85) call pc+3
+      3: 0......... (67) r0 <<= 32
+      4: 0......... (77) r0 >>= 32
+      5: 0......... (95) exit
+      6: .1........ (61) r0 = *(u32 *)(r1 +108)
+      7: 0......... (07) r0 += -100
+      8: 0......... (95) exit
+0: R1=ctx() R10=fp0
+0: (79) r1 = *(u64 *)(r1 +8)          ; R1=trusted_ptr_task_struct()
+1: (79) r1 = *(u64 *)(r1 +1160)       ; R1=rcu_ptr_task_struct()
+2: (85) call pc+3
+caller:
+ R10=fp0
+callee:
+ frame1: R1=rcu_ptr_task_struct() R10=fp0
+6: frame1: R1=rcu_ptr_task_struct() R10=fp0
+6: (61) r0 = *(u32 *)(r1 +108)        ; frame1: R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R1=rcu_ptr_task_struct()
+7: (07) r0 += -100                    ; frame1: R0=scalar(smin=-100,smax=0xffffff9b)
+8: (95) exit
+returning from callee:
+ frame1: R0=scalar(smin=-100,smax=0xffffff9b) R1=rcu_ptr_task_struct() R10=fp0
+to caller at 3:
+ R0=scalar(smin=-100,smax=0xffffff9b) R10=fp0
+
+from 8 to 3: R0=scalar(smin=-100,smax=0xffffff9b) R10=fp0
+3: (67) r0 <<= 32                     ; R0=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))
+4: (77) r0 >>= 32                     ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+5: (95) exit
+processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[4].case,global-untrusted
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[4].function,task_prio
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[4].load_rc,0
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[4].wk_own_body_verdict,admitted
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[4].wk_admitted,true
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[4].stdout,"libbpf: BTF loading error: -EINVAL
+libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring.
+CASE file=global-untrusted.o rc=0 errno=0 fields=0
+"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[4].verifier_tail,"= *(u64 *)(r1 +8)
+  1: (79) r1 = *(u64 *)(r1 +1160)
+  2: (85) call pc+3
+  3: (67) r0 <<= 32
+  4: (77) r0 >>= 32
+  5: (95) exit
+subprog#1: analyzing (depth 0)...
+subprog#1:
+  6: (61) r0 = *(u32 *)(r1 +108)
+  7: (07) r0 += -100
+  8: (95) exit
+stack use/def subprog#0 (d0,cs0):
+  0: (79) r1 = *(u64 *)(r1 +8)
+  1: (79) r1 = *(u64 *)(r1 +1160)
+  2: (85) call pc+3
+  3: (67) r0 <<= 32
+  4: (77) r0 >>= 32
+  5: (95) exit
+stack use/def subprog#1 (d0,cs6):
+  6: (61) r0 = *(u32 *)(r1 +108)
+  7: (07) r0 += -100
+  8: (95) exit
+Live regs before insn:
+      0: .12345.... (79) r1 = *(u64 *)(r1 +8)
+      1: .12345.... (79) r1 = *(u64 *)(r1 +1160)
+      2: .12345.... (85) call pc+3
+      3: 0......... (67) r0 <<= 32
+      4: 0......... (77) r0 >>= 32
+      5: 0......... (95) exit
+      6: .1........ (61) r0 = *(u32 *)(r1 +108)
+      7: 0......... (07) r0 += -100
+      8: 0......... (95) exit
+0: R1=ctx() R10=fp0
+0: (79) r1 = *(u64 *)(r1 +8)          ; R1=trusted_ptr_task_struct()
+1: (79) r1 = *(u64 *)(r1 +1160)       ; R1=rcu_ptr_task_struct()
+2: (85) call pc+3
+caller:
+ R10=fp0
+callee:
+ frame1: R1=rcu_ptr_task_struct() R10=fp0
+6: frame1: R1=rcu_ptr_task_struct() R10=fp0
+6: (61) r0 = *(u32 *)(r1 +108)        ; frame1: R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R1=rcu_ptr_task_struct()
+7: (07) r0 += -100                    ; frame1: R0=scalar(smin=-100,smax=0xffffff9b)
+8: (95) exit
+returning from callee:
+ frame1: R0=scalar(smin=-100,smax=0xffffff9b) R1=rcu_ptr_task_struct() R10=fp0
+to caller at 3:
+ R0=scalar(smin=-100,smax=0xffffff9b) R10=fp0
+
+from 8 to 3: R0=scalar(smin=-100,smax=0xffffff9b) R10=fp0
+3: (67) r0 <<= 32                     ; R0=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))
+4: (77) r0 >>= 32                     ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+5: (95) exit
+processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[5].case,list-write
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[5].function,__bpf_lru_node_move_to_free
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[5].load_rc,-13
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[5].wk_own_body_verdict,rejected
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[5].wk_admitted,false
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[5].stdout,"libbpf: BTF loading error: -EINVAL
+libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring.
+libbpf: prog 'control': BPF program load failed: -EACCES
+libbpf: prog 'control': failed to load: -EACCES
+libbpf: failed to load object 'list-write.o'
+CASE file=list-write.o rc=-13 errno=13 fields=8
+"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[5].verifier_tail," +56)
+      6: .12345.... (5d) if r5 != r2 goto pc+3
+      7: .123...... (79) r4 = *(u64 *)(r2 +8)
+      8: .1234..... (7b) *(u64 *)(r1 +56) = r4
+      9: .123...... (71) r4 = *(u8 *)(r2 +18)
+     10: .1234..... (25) if r4 > 0x1 goto pc+5
+     11: .1234..... (67) r4 <<= 2
+     12: .1234..... (0f) r1 += r4
+     13: .123...... (61) r4 = *(u32 *)(r1 +48)
+     14: .1234..... (07) r4 += -1
+     15: .1234..... (63) *(u32 *)(r1 +48) = r4
+     16: ..23...... (b7) r1 = 0
+     17: .123...... (73) *(u8 *)(r2 +20) = r1
+     18: .123...... (73) *(u8 *)(r2 +18) = r1
+     19: ..23...... (79) r1 = *(u64 *)(r2 +8)
+     20: .123...... (79) r4 = *(u64 *)(r2 +0)
+     21: .1234..... (7b) *(u64 *)(r4 +8) = r1
+     22: .1234..... (7b) *(u64 *)(r1 +0) = r4
+     23: ..23...... (79) r1 = *(u64 *)(r3 +0)
+     24: .123...... (7b) *(u64 *)(r1 +8) = r2
+     25: .123...... (7b) *(u64 *)(r2 +0) = r1
+     26: ..23...... (7b) *(u64 *)(r2 +8) = r3
+     27: ..23...... (7b) *(u64 *)(r3 +0) = r2
+     28: .......... (b7) r0 = 0
+     29: 0......... (95) exit
+0: R1=ctx() R10=fp0
+0: (79) r2 = *(u64 *)(r1 +40)         ; R1=ctx() R2=trusted_ptr_bpf_lru_node()
+1: (71) r4 = *(u8 *)(r2 +18)          ; R2=trusted_ptr_bpf_lru_node() R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+2: (25) if r4 > 0x2 goto pc+25        ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3))
+3: (79) r3 = *(u64 *)(r1 +48)         ; R1=ctx() R3=trusted_ptr_list_head()
+4: (79) r1 = *(u64 *)(r1 +32)         ; R1=trusted_ptr_bpf_lru_list()
+5: (79) r5 = *(u64 *)(r1 +56)         ; R1=trusted_ptr_bpf_lru_list() R5=ptr_list_head()
+6: (5d) if r5 != r2 goto pc+3         ; R2=trusted_ptr_bpf_lru_node() R5=ptr_list_head()
+7: (79) r4 = *(u64 *)(r2 +8)          ; R2=trusted_ptr_bpf_lru_node() R4=untrusted_ptr_list_head()
+8: (7b) *(u64 *)(r1 +56) = r4
+memory control: writable function or pointer trust unavailable
+processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[6].case,list-no-authority
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[6].function,__bpf_lru_node_move_to_free
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[6].load_rc,-13
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[6].wk_own_body_verdict,rejected
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[6].wk_admitted,false
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[6].stdout,"libbpf: BTF loading error: -EINVAL
+libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring.
+libbpf: prog 'control': BPF program load failed: -EACCES
+libbpf: prog 'control': failed to load: -EACCES
+libbpf: failed to load object 'list-write.o'
+CASE file=list-write.o rc=-13 errno=13 fields=0
+"
+proto-typed-memory-gap-sysfs-20261010/rows.json.gz,0,json,[6].verifier_tail," +56)
+      6: .12345.... (5d) if r5 != r2 goto pc+3
+      7: .123...... (79) r4 = *(u64 *)(r2 +8)
+      8: .1234..... (7b) *(u64 *)(r1 +56) = r4
+      9: .123...... (71) r4 = *(u8 *)(r2 +18)
+     10: .1234..... (25) if r4 > 0x1 goto pc+5
+     11: .1234..... (67) r4 <<= 2
+     12: .1234..... (0f) r1 += r4
+     13: .123...... (61) r4 = *(u32 *)(r1 +48)
+     14: .1234..... (07) r4 += -1
+     15: .1234..... (63) *(u32 *)(r1 +48) = r4
+     16: ..23...... (b7) r1 = 0
+     17: .123...... (73) *(u8 *)(r2 +20) = r1
+     18: .123...... (73) *(u8 *)(r2 +18) = r1
+     19: ..23...... (79) r1 = *(u64 *)(r2 +8)
+     20: .123...... (79) r4 = *(u64 *)(r2 +0)
+     21: .1234..... (7b) *(u64 *)(r4 +8) = r1
+     22: .1234..... (7b) *(u64 *)(r1 +0) = r4
+     23: ..23...... (79) r1 = *(u64 *)(r3 +0)
+     24: .123...... (7b) *(u64 *)(r1 +8) = r2
+     25: .123...... (7b) *(u64 *)(r2 +0) = r1
+     26: ..23...... (7b) *(u64 *)(r2 +8) = r3
+     27: ..23...... (7b) *(u64 *)(r3 +0) = r2
+     28: .......... (b7) r0 = 0
+     29: 0......... (95) exit
+0: R1=ctx() R10=fp0
+0: (79) r2 = *(u64 *)(r1 +40)         ; R1=ctx() R2=trusted_ptr_bpf_lru_node()
+1: (71) r4 = *(u8 *)(r2 +18)          ; R2=trusted_ptr_bpf_lru_node() R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+2: (25) if r4 > 0x2 goto pc+25        ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3))
+3: (79) r3 = *(u64 *)(r1 +48)         ; R1=ctx() R3=trusted_ptr_list_head()
+4: (79) r1 = *(u64 *)(r1 +32)         ; R1=trusted_ptr_bpf_lru_list()
+5: (79) r5 = *(u64 *)(r1 +56)         ; R1=trusted_ptr_bpf_lru_list() R5=ptr_list_head()
+6: (5d) if r5 != r2 goto pc+3         ; R2=trusted_ptr_bpf_lru_node() R5=ptr_list_head()
+7: (79) r4 = *(u64 *)(r2 +8)          ; R2=trusted_ptr_bpf_lru_node() R4=untrusted_ptr_list_head()
+8: (7b) *(u64 *)(r1 +56) = r4
+memory control: writable function or pointer trust unavailable
+processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.admitted,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.closure_complete,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.compiled,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.compiler_message,
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.compiler_stage,compiled
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.errno,22
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.failed_subprogram,null
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.function,task_prio
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.global_functions,3
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.global_root_verified,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.id,4720
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.idiom_candidates.length,0
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.instructions,4
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.load_instructions,10
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.load_verification,admitted
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.load_verifier_class,null
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.load_verifier_instruction,null
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.load_verifier_message,
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.own_body_admitted,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.own_body_evidence.function,task_prio
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.own_body_evidence.load_id,4720
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.own_body_evidence.raw_function,__wk_btf_7461736b5f7072696f
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.own_body_evidence.subprogram,1
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.own_body_evidence.verdict,admitted
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.own_body_verdict,admitted
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.rc,0
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.shared_state_external,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.stage,load
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.stock_verifier_attempted,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.subprogram_verdicts.length,2
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.subprogram_verdicts[0].function,task_prio
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.subprogram_verdicts[0].raw_function,__wk_btf_7461736b5f7072696f
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.subprogram_verdicts[0].subprogram,1
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.subprogram_verdicts[0].verdict,admitted
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.subprogram_verdicts[1].function,__ebpfos_read_32_a4
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.subprogram_verdicts[1].raw_function,__wk_btf_5f5f656270666f735f726561645f33325f6134
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.subprogram_verdicts[1].subprogram,2
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.subprogram_verdicts[1].verdict,admitted
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.verification,admitted
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.verifier_class,null
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.verifier_instruction,null
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,task_prio.verifier_message,
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.admitted,false
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.blocking_callees.length,0
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.blocking_dependencies.length,0
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.closure_complete,false
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.compiled,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.compiler_message,
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.compiler_stage,compiled
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.errno,13
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.failed_subprogram,__bpf_lru_node_move_to_free
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.function,__bpf_lru_node_move_to_free
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.global_functions,0
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.global_root_verified,false
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.id,9348
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.idiom_candidates.length,2
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.idiom_candidates[0],kernel_field_write
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.idiom_candidates[1],list_or_tree
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.instructions,26
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.load_instructions,38
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.load_verification,verifier_failure
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.load_verifier_class,no_diagnostic_store
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.load_verifier_instruction,26
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.load_verifier_message,
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.load_verifier_note,no terminating verifier diagnostic (last instruction: memory store)
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.own_body_admitted,false
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.own_body_evidence.diagnostic_note,no terminating verifier diagnostic (last instruction: memory store)
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.own_body_evidence.function,__bpf_lru_node_move_to_free
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.own_body_evidence.instruction,26
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.own_body_evidence.load_id,9348
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.own_body_evidence.message,
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.own_body_evidence.raw_function,__wk_btf_5f5f6270665f6c72755f6e6f64655f6d6f76655f746f5f66726565
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.own_body_evidence.subprogram,1
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.own_body_evidence.verdict,rejected
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.own_body_verdict,rejected
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.rc,-13
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.shared_state_external,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.stage,load
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.stock_verifier_attempted,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.subprogram_verdicts.length,1
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.subprogram_verdicts[0].diagnostic_note,no terminating verifier diagnostic (last instruction: memory store)
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.subprogram_verdicts[0].function,__bpf_lru_node_move_to_free
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.subprogram_verdicts[0].instruction,26
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.subprogram_verdicts[0].message,
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.subprogram_verdicts[0].raw_function,__wk_btf_5f5f6270665f6c72755f6e6f64655f6d6f76655f746f5f66726565
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.subprogram_verdicts[0].subprogram,1
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.subprogram_verdicts[0].verdict,rejected
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.unresolved_compiled_callees.length,0
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.unresolved_load_symbols.length,0
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.verification,verifier_failure
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.verifier_class,no_diagnostic_store
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.verifier_instruction,26
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.verifier_message,
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,__bpf_lru_node_move_to_free.verifier_note,no terminating verifier diagnostic (last instruction: memory store)
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.admitted,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.closure_complete,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.compiled,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.compiler_message,
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.compiler_stage,compiled
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.errno,22
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.failed_subprogram,null
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.function,device_is_bound
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.global_functions,3
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.global_root_verified,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.id,18737
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.idiom_candidates.length,0
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.instructions,13
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.load_instructions,19
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.load_verification,admitted
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.load_verifier_class,null
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.load_verifier_instruction,null
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.load_verifier_message,
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.own_body_admitted,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.own_body_evidence.function,device_is_bound
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.own_body_evidence.load_id,18737
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.own_body_evidence.raw_function,__wk_btf_6465766963655f69735f626f756e64
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.own_body_evidence.subprogram,1
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.own_body_evidence.verdict,admitted
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.own_body_verdict,admitted
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.rc,0
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.shared_state_external,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.stage,load
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.stock_verifier_attempted,true
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.subprogram_verdicts.length,2
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.subprogram_verdicts[0].function,device_is_bound
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.subprogram_verdicts[0].raw_function,__wk_btf_6465766963655f69735f626f756e64
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.subprogram_verdicts[0].subprogram,1
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.subprogram_verdicts[0].verdict,admitted
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.subprogram_verdicts[1].function,__ebpfos_read_64_a8
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.subprogram_verdicts[1].raw_function,__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.subprogram_verdicts[1].subprogram,2
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.subprogram_verdicts[1].verdict,admitted
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.verification,admitted
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.verifier_class,null
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.verifier_instruction,null
+proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz,0,json,device_is_bound.verifier_message,

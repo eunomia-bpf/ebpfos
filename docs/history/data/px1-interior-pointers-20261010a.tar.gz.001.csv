@@ -1,0 +1,87 @@
+member,line_in_preview,record,key,value
+px1-interior-pointers-20261010a/commands.json,0,json,.length,4
+px1-interior-pointers-20261010a/commands.json,0,json,[0].length,18
+px1-interior-pointers-20261010a/commands.json,0,json,[0][0],g++
+px1-interior-pointers-20261010a/commands.json,0,json,[0][1],-std=c++17
+px1-interior-pointers-20261010a/commands.json,0,json,[0][2],-O2
+px1-interior-pointers-20261010a/commands.json,0,json,[0][3],-g
+px1-interior-pointers-20261010a/commands.json,0,json,[0][4],-static
+px1-interior-pointers-20261010a/commands.json,0,json,[0][5],-pthread
+px1-interior-pointers-20261010a/commands.json,0,json,[0][6],-Wall
+px1-interior-pointers-20261010a/commands.json,0,json,[0][7],-Wextra
+px1-interior-pointers-20261010a/commands.json,0,json,[0][8],-Werror
+px1-interior-pointers-20261010a/commands.json,0,json,[0][9],/workspaces/repository/experiments/proto/migration-interior-pointers/probe.cpp
+px1-interior-pointers-20261010a/commands.json,0,json,[0][10],-o
+px1-interior-pointers-20261010a/commands.json,0,json,[0][11],/workspaces/repository/results/px1-interior-pointers-20261010a/px1-xtojh5rw/root/probe
+px1-interior-pointers-20261010a/commands.json,0,json,[0][12],-I/workspaces/repository/kernel/tools/lib
+px1-interior-pointers-20261010a/commands.json,0,json,[0][13],-I/workspaces/repository/kernel/tools/include
+px1-interior-pointers-20261010a/commands.json,0,json,[0][14],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+px1-interior-pointers-20261010a/commands.json,0,json,[0][15],-lelf
+px1-interior-pointers-20261010a/commands.json,0,json,[0][16],-lz
+px1-interior-pointers-20261010a/commands.json,0,json,[0][17],-lzstd
+px1-interior-pointers-20261010a/commands.json,0,json,[1].length,9
+px1-interior-pointers-20261010a/commands.json,0,json,[1][0],clang
+px1-interior-pointers-20261010a/commands.json,0,json,[1][1],-target
+px1-interior-pointers-20261010a/commands.json,0,json,[1][2],bpf
+px1-interior-pointers-20261010a/commands.json,0,json,[1][3],-O2
+px1-interior-pointers-20261010a/commands.json,0,json,[1][4],-g
+px1-interior-pointers-20261010a/commands.json,0,json,[1][5],-c
+px1-interior-pointers-20261010a/commands.json,0,json,[1][6],/workspaces/repository/experiments/proto/migration-interior-pointers/layouts.c
+px1-interior-pointers-20261010a/commands.json,0,json,[1][7],-o
+px1-interior-pointers-20261010a/commands.json,0,json,[1][8],/workspaces/repository/results/px1-interior-pointers-20261010a/px1-xtojh5rw/root/layouts.o
+px1-interior-pointers-20261010a/commands.json,0,json,[2].length,6
+px1-interior-pointers-20261010a/commands.json,0,json,[2][0],cpio
+px1-interior-pointers-20261010a/commands.json,0,json,[2][1],--null
+px1-interior-pointers-20261010a/commands.json,0,json,[2][2],-o
+px1-interior-pointers-20261010a/commands.json,0,json,[2][3],-H
+px1-interior-pointers-20261010a/commands.json,0,json,[2][4],newc
+px1-interior-pointers-20261010a/commands.json,0,json,[2][5],--quiet
+px1-interior-pointers-20261010a/commands.json,0,json,[3].length,16
+px1-interior-pointers-20261010a/commands.json,0,json,[3][0],qemu-system-x86_64
+px1-interior-pointers-20261010a/commands.json,0,json,[3][1],-enable-kvm
+px1-interior-pointers-20261010a/commands.json,0,json,[3][2],-cpu
+px1-interior-pointers-20261010a/commands.json,0,json,[3][3],host
+px1-interior-pointers-20261010a/commands.json,0,json,[3][4],-smp
+px1-interior-pointers-20261010a/commands.json,0,json,[3][5],4
+px1-interior-pointers-20261010a/commands.json,0,json,[3][6],-m
+px1-interior-pointers-20261010a/commands.json,0,json,[3][7],512
+px1-interior-pointers-20261010a/commands.json,0,json,[3][8],-kernel
+px1-interior-pointers-20261010a/commands.json,0,json,[3][9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px1-interior-pointers-20261010a/commands.json,0,json,[3][10],-initrd
+px1-interior-pointers-20261010a/commands.json,0,json,[3][11],/workspaces/repository/results/px1-interior-pointers-20261010a/px1-xtojh5rw/initrd.gz
+px1-interior-pointers-20261010a/commands.json,0,json,[3][12],-append
+px1-interior-pointers-20261010a/commands.json,0,json,[3][13],console=ttyS0 loglevel=7 panic=-1 kunit.enable=0
+px1-interior-pointers-20261010a/commands.json,0,json,[3][14],-nographic
+px1-interior-pointers-20261010a/commands.json,0,json,[3][15],-no-reboot
+px1-interior-pointers-20261010a/summary.txt,1,observation,text,PX1_CONTROL retained_aliases=100000 stale_destination_objects=100000
+px1-interior-pointers-20261010a/summary.txt,1,field,retained_aliases,100000
+px1-interior-pointers-20261010a/summary.txt,1,field,stale_destination_objects,100000
+px1-interior-pointers-20261010a/summary.txt,2,observation,text,PX1_REJECT reason=alias field removed
+px1-interior-pointers-20261010a/summary.txt,2,field,reason,alias
+px1-interior-pointers-20261010a/summary.txt,3,observation,text,PX1_REJECT reason=alias pointee width changed
+px1-interior-pointers-20261010a/summary.txt,3,field,reason,alias
+px1-interior-pointers-20261010a/summary.txt,4,observation,text,PX1_RESULT objects=100000 scalar_migrate_ns=4055740 alias_remap_ns=1774590 stale_control=100000 bad=0 unsupported_rejected=2 failed_preflight=1 aliases_intact=1
+px1-interior-pointers-20261010a/summary.txt,4,field,objects,100000
+px1-interior-pointers-20261010a/summary.txt,4,field,scalar_migrate_ns,4055740
+px1-interior-pointers-20261010a/summary.txt,4,field,alias_remap_ns,1774590
+px1-interior-pointers-20261010a/summary.txt,4,field,stale_control,100000
+px1-interior-pointers-20261010a/summary.txt,4,field,bad,0
+px1-interior-pointers-20261010a/summary.txt,4,field,unsupported_rejected,2
+px1-interior-pointers-20261010a/summary.txt,4,field,failed_preflight,1
+px1-interior-pointers-20261010a/summary.txt,4,field,aliases_intact,1
+px1-interior-pointers-20261010a/summary.txt,5,observation,text,PX1_EXIT=0
+px1-interior-pointers-20261010a/summary.txt,5,field,PX1_EXIT,0
+px1-interior-pointers-20261010a/console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px1-interior-pointers-20261010a/console.log.gz,350,observation,text,"[    2.858364] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+px1-interior-pointers-20261010a/console.log.gz,352,observation,text,[    2.866799] busybox (68) used greatest stack depth: 13848 bytes left
+px1-interior-pointers-20261010a/console.log.gz,353,observation,text,[    2.871477] busybox (69) used greatest stack depth: 13840 bytes left
+px1-interior-pointers-20261010a/console.log.gz,358,observation,text,PX1_RESULT objects=100000 scalar_migrate_ns=4055740 alias_remap_ns=1774590 stale_control=100000 bad=0 unsupported_rejected=2 failed_preflight=1 aliases_intact=1
+px1-interior-pointers-20261010a/console.log.gz,358,field,objects,100000
+px1-interior-pointers-20261010a/console.log.gz,358,field,scalar_migrate_ns,4055740
+px1-interior-pointers-20261010a/console.log.gz,358,field,alias_remap_ns,1774590
+px1-interior-pointers-20261010a/console.log.gz,358,field,stale_control,100000
+px1-interior-pointers-20261010a/console.log.gz,358,field,bad,0
+px1-interior-pointers-20261010a/console.log.gz,358,field,unsupported_rejected,2
+px1-interior-pointers-20261010a/console.log.gz,358,field,failed_preflight,1
+px1-interior-pointers-20261010a/console.log.gz,358,field,aliases_intact,1
+px1-interior-pointers-20261010a/console.log.gz,360,observation,text,[    2.922602] probe (72) used greatest stack depth: 13680 bytes left

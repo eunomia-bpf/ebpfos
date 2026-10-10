@@ -1,0 +1,474 @@
+member,line_in_preview,record,key,value
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,total,20965
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,compiled,13893
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,known_overflows,17
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows.length,17
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].compiler_message,"error: kernel-src/lib/string_helpers.c:989:9: in function initcall_blacklisted i1 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].function,initcall_blacklisted
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].id,56
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].idiom_candidates.length,6
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].idiom_candidates[0],list_or_tree
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].idiom_candidates[1],loop_no_static_bound
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].idiom_candidates[2],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].idiom_candidates[3],native_effect:rcu
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].idiom_candidates[4],native_effect:read_only
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].idiom_candidates[5],pointer_traversal_candidate
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[0].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].compiler_message,"error: kernel-src/kernel/kallsyms.c:0:0: in function kallsyms_lookup_names i32 (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].function,kallsyms_lookup_names
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].id,6775
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].idiom_candidates.length,3
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].idiom_candidates[0],loop_no_static_bound
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].idiom_candidates[1],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].idiom_candidates[2],native_effect:read_only
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[1].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].compiler_message,"error: kernel-src/kernel/kallsyms.c:350:11: in function kallsyms_lookup_size_offset i32 (i64, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].function,kallsyms_lookup_size_offset
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].id,6778
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].idiom_candidates.length,2
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].idiom_candidates[0],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].idiom_candidates[1],native_effect:rcu
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[2].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].compiler_message,"error: kernel-src/kernel/trace/ftrace.c:0:0: in function ftrace_match_record i32 (i64, ptr, ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].function,ftrace_match_record
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].id,6889
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].idiom_candidates.length,1
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].idiom_candidates[0],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[3].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].compiler_message,"error: kernel-src/kernel/trace/trace_output.c:0:0: in function trace_seq_print_sym void (ptr, i64, i1): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].function,trace_seq_print_sym
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].id,7426
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].idiom_candidates.length,2
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].idiom_candidates[0],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].idiom_candidates[1],native_effect:rcu
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[4].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].compiler_message,"error: kernel-src/kernel/trace/trace_events.c:4810:3: in function event_trace_init_fields void (): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].function,event_trace_init_fields
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].id,7794
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].idiom_candidates.length,3
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].idiom_candidates[0],native_effect:allocation
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].idiom_candidates[1],native_effect:list_or_tree
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].idiom_candidates[2],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[5].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].compiler_message,"error: kernel-src/kernel/bpf/states.c:1212:41: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].function,bpf_is_state_visited
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].id,9516
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates.length,13
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates[0],allocation
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates[1],allocation_escape
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates[2],container_of_candidate
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates[3],free
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates[4],kernel_field_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates[5],list_or_tree
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates[6],loop_no_static_bound
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates[7],native_effect:allocation
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates[8],native_effect:free
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates[9],native_effect:list_or_tree
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates[10],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates[11],native_effect:read_only
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].idiom_candidates[12],pointer_traversal_candidate
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[6].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].compiler_message,"error: <unknown>:0:0: in function btf_func_null_args i32 (ptr, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].function,btf_func_null_args
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].id,9752
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].idiom_candidates.length,1
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].idiom_candidates[0],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[7].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].compiler_message,"error: kernel-src/kernel/events/core.c:0:0: in function perf_event_ksymbol void (i16, i64, i32, i1, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].function,perf_event_ksymbol
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].id,10609
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].idiom_candidates.length,4
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].idiom_candidates[0],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].idiom_candidates[1],native_effect:rcu
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].idiom_candidates[2],native_effect:read_only
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].idiom_candidates[3],native_effect:unknown
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[8].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].compiler_message,"error: kernel-src/fs/proc/base.c:422:7: in function proc_pid_wchan i32 (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].function,proc_pid_wchan
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].id,14562
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].idiom_candidates.length,8
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].idiom_candidates[0],kernel_field_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].idiom_candidates[1],lock_acquire
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].idiom_candidates[2],lock_release
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].idiom_candidates[3],native_effect:lock_acquire
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].idiom_candidates[4],native_effect:lock_interrupt_state
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].idiom_candidates[5],native_effect:lock_release
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].idiom_candidates[6],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].idiom_candidates[7],native_effect:read_only
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[9].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].compiler_message,"error: kernel-src/lib/zstd/decompress/huf_decompress.c:0:0: in function HUF_decompress4X2_usingDTable_internal_fast i64 (ptr, i64, ptr, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].function,HUF_decompress4X2_usingDTable_internal_fast
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].id,15612
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].idiom_candidates.length,5
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].idiom_candidates[0],container_of_candidate
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].idiom_candidates[1],loop_no_static_bound
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].idiom_candidates[2],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].idiom_candidates[3],pointer_traversal_candidate
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].idiom_candidates[4],tagged_pointer_candidate
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[10].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].compiler_message,"error: kernel-src/include/linux/console.h:0:0: in function vt_disallocate_all void (): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].function,vt_disallocate_all
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].id,17881
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].idiom_candidates.length,7
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].idiom_candidates[0],native_effect:free
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].idiom_candidates[1],native_effect:lock_acquire
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].idiom_candidates[2],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].idiom_candidates[3],native_effect:reference_count
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].idiom_candidates[4],native_effect:unknown
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].idiom_candidates[5],pointer_traversal_candidate
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].idiom_candidates[6],reference_count
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[11].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].compiler_message,"error: kernel-src/drivers/tty/vt/consolemap.c:0:0: in function con_unify_unimap i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].function,con_unify_unimap
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].id,18107
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].idiom_candidates.length,6
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].idiom_candidates[0],free
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].idiom_candidates[1],kernel_field_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].idiom_candidates[2],native_effect:free
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].idiom_candidates[3],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].idiom_candidates[4],native_effect:read_only
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].idiom_candidates[5],pointer_traversal_candidate
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[12].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].compiler_message,"error: kernel-src/drivers/tty/vt/consolemap.c:0:0: in function con_set_trans_new i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].function,con_set_trans_new
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].id,18118
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].idiom_candidates.length,5
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].idiom_candidates[0],kernel_global_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].idiom_candidates[1],native_effect:lock_acquire
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].idiom_candidates[2],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].idiom_candidates[3],native_effect:user_copy
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].idiom_candidates[4],user_copy
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[13].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].compiler_message,"error: kernel-src/drivers/tty/serial/8250/8250_pnp.c:0:0: in function serial_pnp_probe i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].function,serial_pnp_probe
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].id,18289
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].idiom_candidates.length,9
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].idiom_candidates[0],kernel_field_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].idiom_candidates[1],list_or_tree
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].idiom_candidates[2],loop_no_static_bound
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].idiom_candidates[3],native_effect:list_or_tree
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].idiom_candidates[4],native_effect:lock_acquire
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].idiom_candidates[5],native_effect:lock_release
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].idiom_candidates[6],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].idiom_candidates[7],native_effect:read_only
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].idiom_candidates[8],native_effect:unknown
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[14].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].compiler_message,"error: kernel-src/lib/decompress_bunzip2.c:234:2: in function get_next_block i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].function,get_next_block
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].id,20453
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].idiom_candidates.length,6
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].idiom_candidates[0],container_of_candidate
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].idiom_candidates[1],kernel_field_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].idiom_candidates[2],loop_no_static_bound
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].idiom_candidates[3],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].idiom_candidates[4],native_effect:unknown
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].idiom_candidates[5],pointer_traversal_candidate
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[15].verification,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].closure_complete,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].compiled,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].compiler_cause,codegen: BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].compiler_diagnostic,BPF stack limit exceeded
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].compiler_message,"error: kernel-src/lib/vsprintf.c:0:0: in function symbol_string ptr (ptr, ptr, ptr, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].compiler_stage,codegen
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].function,symbol_string
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].id,20796
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].idiom_candidates.length,2
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].idiom_candidates[0],native_effect:may_write
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].idiom_candidates[1],native_effect:rcu
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].instructions,null
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].own_body_admitted,false
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].own_body_verdict,not_compiled
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].shared_state_external,true
+proto-stack-frames-20261010/wk-overflows.json.gz,0,json,rows[16].verification,not_compiled
+proto-stack-frames-20261010/rows.json.gz,0,json,.length,17
+proto-stack-frames-20261010/rows.json.gz,0,json,[0].function,initcall_blacklisted
+proto-stack-frames-20261010/rows.json.gz,0,json,[0].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[0].normal_message,"error: kernel-src/lib/string_helpers.c:989:9: in function initcall_blacklisted i1 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[0].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[0].frames[0].function,initcall_blacklisted
+proto-stack-frames-20261010/rows.json.gz,0,json,[0].frames[0].size,768
+proto-stack-frames-20261010/rows.json.gz,0,json,[1].function,kallsyms_lookup_names
+proto-stack-frames-20261010/rows.json.gz,0,json,[1].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[1].normal_message,"error: kernel-src/kernel/kallsyms.c:0:0: in function kallsyms_lookup_names i32 (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[1].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[1].frames[0].function,kallsyms_lookup_names
+proto-stack-frames-20261010/rows.json.gz,0,json,[1].frames[0].size,624
+proto-stack-frames-20261010/rows.json.gz,0,json,[2].function,kallsyms_lookup_size_offset
+proto-stack-frames-20261010/rows.json.gz,0,json,[2].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[2].normal_message,"error: kernel-src/kernel/kallsyms.c:350:11: in function kallsyms_lookup_size_offset i32 (i64, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[2].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[2].frames[0].function,kallsyms_lookup_size_offset
+proto-stack-frames-20261010/rows.json.gz,0,json,[2].frames[0].size,512
+proto-stack-frames-20261010/rows.json.gz,0,json,[3].function,ftrace_match_record
+proto-stack-frames-20261010/rows.json.gz,0,json,[3].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[3].normal_message,"error: kernel-src/kernel/trace/ftrace.c:0:0: in function ftrace_match_record i32 (i64, ptr, ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[3].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[3].frames[0].function,ftrace_match_record
+proto-stack-frames-20261010/rows.json.gz,0,json,[3].frames[0].size,704
+proto-stack-frames-20261010/rows.json.gz,0,json,[4].function,trace_seq_print_sym
+proto-stack-frames-20261010/rows.json.gz,0,json,[4].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[4].normal_message,"error: kernel-src/kernel/trace/trace_output.c:0:0: in function trace_seq_print_sym void (ptr, i64, i1): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[4].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[4].frames[0].function,trace_seq_print_sym
+proto-stack-frames-20261010/rows.json.gz,0,json,[4].frames[0].size,768
+proto-stack-frames-20261010/rows.json.gz,0,json,[5].function,event_trace_init_fields
+proto-stack-frames-20261010/rows.json.gz,0,json,[5].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[5].normal_message,"error: kernel-src/kernel/trace/trace_events.c:4810:3: in function event_trace_init_fields void (): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[5].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[5].frames[0].function,event_trace_init_fields
+proto-stack-frames-20261010/rows.json.gz,0,json,[5].frames[0].size,520
+proto-stack-frames-20261010/rows.json.gz,0,json,[6].function,bpf_is_state_visited
+proto-stack-frames-20261010/rows.json.gz,0,json,[6].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[6].normal_message,"error: kernel-src/kernel/bpf/states.c:1212:41: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[6].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[6].frames[0].function,bpf_is_state_visited
+proto-stack-frames-20261010/rows.json.gz,0,json,[6].frames[0].size,728
+proto-stack-frames-20261010/rows.json.gz,0,json,[7].function,btf_func_null_args
+proto-stack-frames-20261010/rows.json.gz,0,json,[7].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[7].normal_message,"error: <unknown>:0:0: in function btf_func_null_args i32 (ptr, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[7].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[7].frames[0].function,btf_func_null_args
+proto-stack-frames-20261010/rows.json.gz,0,json,[7].frames[0].size,1144
+proto-stack-frames-20261010/rows.json.gz,0,json,[8].function,perf_event_ksymbol
+proto-stack-frames-20261010/rows.json.gz,0,json,[8].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[8].normal_message,"error: kernel-src/kernel/events/core.c:0:0: in function perf_event_ksymbol void (i16, i64, i32, i1, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[8].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[8].frames[0].function,perf_event_ksymbol
+proto-stack-frames-20261010/rows.json.gz,0,json,[8].frames[0].size,592
+proto-stack-frames-20261010/rows.json.gz,0,json,[9].function,proc_pid_wchan
+proto-stack-frames-20261010/rows.json.gz,0,json,[9].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[9].normal_message,"error: kernel-src/fs/proc/base.c:422:7: in function proc_pid_wchan i32 (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[9].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[9].frames[0].function,proc_pid_wchan
+proto-stack-frames-20261010/rows.json.gz,0,json,[9].frames[0].size,528
+proto-stack-frames-20261010/rows.json.gz,0,json,[10].function,HUF_decompress4X2_usingDTable_internal_fast
+proto-stack-frames-20261010/rows.json.gz,0,json,[10].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[10].normal_message,"error: kernel-src/lib/zstd/decompress/huf_decompress.c:0:0: in function HUF_decompress4X2_usingDTable_internal_fast i64 (ptr, i64, ptr, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[10].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[10].frames[0].function,HUF_decompress4X2_usingDTable_internal_fast
+proto-stack-frames-20261010/rows.json.gz,0,json,[10].frames[0].size,560
+proto-stack-frames-20261010/rows.json.gz,0,json,[11].function,vt_disallocate_all
+proto-stack-frames-20261010/rows.json.gz,0,json,[11].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[11].normal_message,"error: kernel-src/include/linux/console.h:0:0: in function vt_disallocate_all void (): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[11].frames.length,2
+proto-stack-frames-20261010/rows.json.gz,0,json,[11].frames[0].function,vt_disallocate_all
+proto-stack-frames-20261010/rows.json.gz,0,json,[11].frames[0].size,512
+proto-stack-frames-20261010/rows.json.gz,0,json,[11].frames[1].function,__ebpfos_read_32_a4_volatile
+proto-stack-frames-20261010/rows.json.gz,0,json,[11].frames[1].size,0
+proto-stack-frames-20261010/rows.json.gz,0,json,[12].function,con_unify_unimap
+proto-stack-frames-20261010/rows.json.gz,0,json,[12].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[12].normal_message,"error: kernel-src/drivers/tty/vt/consolemap.c:0:0: in function con_unify_unimap i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[12].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[12].frames[0].function,con_unify_unimap
+proto-stack-frames-20261010/rows.json.gz,0,json,[12].frames[0].size,656
+proto-stack-frames-20261010/rows.json.gz,0,json,[13].function,con_set_trans_new
+proto-stack-frames-20261010/rows.json.gz,0,json,[13].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[13].normal_message,"error: kernel-src/drivers/tty/vt/consolemap.c:0:0: in function con_set_trans_new i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[13].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[13].frames[0].function,con_set_trans_new
+proto-stack-frames-20261010/rows.json.gz,0,json,[13].frames[0].size,512
+proto-stack-frames-20261010/rows.json.gz,0,json,[14].function,serial_pnp_probe
+proto-stack-frames-20261010/rows.json.gz,0,json,[14].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[14].normal_message,"error: <unknown>:0:0: in function serial_pnp_probe i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[14].frames.length,3
+proto-stack-frames-20261010/rows.json.gz,0,json,[14].frames[0].function,__ebpfos_read_64_a8
+proto-stack-frames-20261010/rows.json.gz,0,json,[14].frames[0].size,0
+proto-stack-frames-20261010/rows.json.gz,0,json,[14].frames[1].function,__ebpfos_read_32_a4
+proto-stack-frames-20261010/rows.json.gz,0,json,[14].frames[1].size,0
+proto-stack-frames-20261010/rows.json.gz,0,json,[14].frames[2].function,serial_pnp_probe
+proto-stack-frames-20261010/rows.json.gz,0,json,[14].frames[2].size,832
+proto-stack-frames-20261010/rows.json.gz,0,json,[15].function,get_next_block
+proto-stack-frames-20261010/rows.json.gz,0,json,[15].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[15].normal_message,"error: kernel-src/lib/decompress_bunzip2.c:234:2: in function get_next_block i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[15].frames.length,1
+proto-stack-frames-20261010/rows.json.gz,0,json,[15].frames[0].function,get_next_block
+proto-stack-frames-20261010/rows.json.gz,0,json,[15].frames[0].size,528
+proto-stack-frames-20261010/rows.json.gz,0,json,[16].function,symbol_string
+proto-stack-frames-20261010/rows.json.gz,0,json,[16].normal_stage,codegen
+proto-stack-frames-20261010/rows.json.gz,0,json,[16].normal_message,"error: kernel-src/lib/vsprintf.c:0:0: in function symbol_string ptr (ptr, ptr, ptr, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/rows.json.gz,0,json,[16].frames.length,2
+proto-stack-frames-20261010/rows.json.gz,0,json,[16].frames[0].function,__ebpfos_read_8_a1
+proto-stack-frames-20261010/rows.json.gz,0,json,[16].frames[0].size,0
+proto-stack-frames-20261010/rows.json.gz,0,json,[16].frames[1].function,symbol_string
+proto-stack-frames-20261010/rows.json.gz,0,json,[16].frames[1].size,704
+proto-stack-frames-20261010/default-limit512.log.gz,2,observation,text,"experiments/proto/stack-frames/limit.c:2:50: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/default-limit512.log.gz,7,observation,text,"experiments/proto/stack-frames/limit.c:4:11: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,512.rc,0
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,512.errno,22
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,512.stage,load
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,512.load_instructions,10
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,512.global_functions,1
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,512.diagnostic,
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,520.rc,-13
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,520.errno,13
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,520.stage,load
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,520.load_instructions,10
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,520.global_functions,0
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,520.diagnostic,invalid write to stack R10 off=-520 size=1
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,1024.rc,-13
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,1024.errno,13
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,1024.stage,load
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,1024.load_instructions,10
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,1024.global_functions,0
+proto-stack-frames-20261010/stock-limits.json.gz,0,json,1024.diagnostic,invalid write to stack R10 off=-1024 size=1
