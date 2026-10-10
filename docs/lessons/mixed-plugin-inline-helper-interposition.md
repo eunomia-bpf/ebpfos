@@ -5,6 +5,10 @@ helper emitted by an older plugin loaded first. C++ inline functions may
 appear as exported weak ELF symbols; source changes in the later plugin
 therefore need not determine the executed helper.
 
+## What happened
+
+On 2026-10-10, [05f8da2a](https://github.com/eunomia-bpf/ebpfos/commit/05f8da2aa3f0adf9cc0283e2976ae81742e8e004) published the preliminary diagnostic and final isolated argument classifier.
+
 The [integer-field ABI control/CSV](../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md)
 retains this host diagnostic in
 `results/v-integer-observations-20261010.tar.gz: mixed-plugin-diagnostic/`.
@@ -14,6 +18,12 @@ plugin first. `plugin-symbols.json` records the weak helper exports. Symbol
 interposition is the inferred cause of that difference; it was not a stock
 rejection of a converted prototype.
 
+## Root cause
+
+The shared helper's source and the helper selected by a process containing several plugins could differ. Weak exports plus standalone/combined behavior support the interposition diagnosis, but do not directly trace every dynamic symbol lookup. A standalone success therefore cannot establish the combined process's actual rule. [Retained diagnostic](../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md).
+
+## Options and trade-offs
+
 Rebuilding all header consumers would make a coherent candidate but expand
 this rule into pointer-read analysis. The final change instead adds a
 separate terminal consumed only by the argument classifier; the original
@@ -22,8 +32,20 @@ the prototype, and the scoped stock KVM check accepts it. This preserves the
 held memory-model work while retaining source stores and effects. WK alone
 measures the whole-image delta.
 
+Explicit symbol isolation or internal linkage is another possible compiler integration choice, with ABI/build effort and a need to check every consumer. Blindly rebuilding frozen neighbors would also change the experiment's scope. The chosen separate terminal preserves the actual Linux stores and logical types, keeps pointer-read analysis and the held memory-model work unchanged, and changes no stock rule. It fits [Design P2/P4/P9](../design.md); no helper-isolation runtime cost or speedup was measured.
+
+## Decision and rule location
+
+[integer_field_observations.h](../../tools/componentizer/idioms/integer_field_observations.h) and its sole argument-classifier consumer own the separation. [AGENTS.md](../../AGENTS.md) owns accurate source/build/guest attribution; source equality alone does not identify the helper that ran.
+
+## Notice it early
+
 When freezing other passes, inspect their exported helper definitions as
 well as the pass list. A successful standalone pass does not identify which
 helper a combined process called. The compiler rule lives in
 [integer_field_observations.h](../../tools/componentizer/idioms/integer_field_observations.h);
 no verifier or new memory contract was introduced.
+
+## Related lessons
+
+[Integer-field value transport](integer-field-address-bits-versus-pointer-authority.md), [prototype helper shadowing](px2-prototype-helper-import-shadowing.md), [frozen compiler inputs](partial-source-snapshot-mixed-headers.md), [materializer lookup](materializer-method-hid-body-helper.md).
