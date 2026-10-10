@@ -10,7 +10,10 @@ After recorded raw retirement, [8509c584](https://github.com/eunomia-bpf/ebpfos/
 
 The LS link check later found three stale `.key.csv` references. Two pointed to these absent-raw replacements; the third was a changed AVX extract layout. LS now cites the exact earlier published records where its claims were established, preserving dates and original limits. The surrounding data lane's live analyses remain a separate repair scope. [Host-summary lesson](host-test-summary-extraction.md), [header lesson](headerless-result-tables.md), [capped-member lesson](extract-cap-hides-later-members.md).
 
-A later retained-raw refresh, [8116d85a](https://github.com/eunomia-bpf/ebpfos/commit/8116d85ae), deleted `experiments/m2-busybox-set/CORE-035509.csv` and both `STATUS-035509` CSVs while CORE and STATUS still linked them. The reader removed old extract paths whenever they were absent from its replacement set, without preserving report-owned extracts. M2 restored their exact preceding committed bytes while joining the next completed WK run. The reader now retains extracts owned outside its data-record directory and links them relative to the generated analysis, so a refresh preserves the report-owned lists and their resolving references. An isolated refresh reproduces this deletion/link case with the actual reader; no compiler or guest run is involved. Refreshing data records must preserve those still-referenced observations or migrate their consumers together; a generic numbered extract does not replace the common-core member list and named admission/closure changes. The raw archive was available in this case, so it is distinct from an absent-raw reread.
+The distinct [report-owned extract deletion lesson](refresh-deleted-report-owned-extracts.md)
+records the later refresh that removed still-linked M2 core and verdict tables
+while raw remained available. Its restoration and reader ownership/link repair
+are separate from this absent-raw overwrite.
 
 ## Root cause
 
