@@ -4,9 +4,10 @@ Delivering a completion to a replacement request does not redirect result
 stores through an admitted producer's saved old pointer. Synchronization and
 result ownership are separate parts of that operation's behavior.
 
-## Measured evidence
+## What happened
 
-The [native request prototype](../../experiments/proto/completion-result-owner/README.md)
+On 2026-10-10, [af87cb3f](https://github.com/eunomia-bpf/ebpfos/commit/af87cb3ff66d2b3e357c64a40a751d1ba344453d)
+published the [native request prototype](../../experiments/proto/completion-result-owner/README.md), which
 gates a producer that captured the original request before publication. The
 request carries a native completion, result, sequence and status. After copying
 semantic state, one method leaves producer stores on the original but reloads
@@ -25,7 +26,7 @@ cases, including stale-data cases; both queues were empty after every join.
 retain 50 records, 15,582 bytes. Locked copy/publication measured 80–500 ns;
 this is not an ordinary-call benchmark or general switching bound.
 
-## Cause and replacement boundary
+## Root cause
 
 The [previous saved-producer lesson](px1-completion-old-producer.md) showed a
 notification stranded on the old completion. Redirecting that notification
@@ -49,9 +50,35 @@ effects, consumer retries, rollback, reclamation, BTF migration and compiled
 eBPF remain untested. The experiment adds no forwarding or coexistence path
 to the product.
 
-## Discriminating control
+## Options and trade-offs
+
+Redirecting only completion is cheap and delivers the event here, but separates
+the signal from its produced fields. Selecting one request for stores and signal
+preserves these outcomes while changing explicit native addressing and requiring
+the selected object to remain stable. Quiescing the entire operation before
+migration avoids split ownership at a potential waiting cost. Forwarding or
+copying after production would need ordering, failure and side-effect arguments;
+neither is measured. Keeping the original object alive alone prevents expired
+access but cannot make replacement fields current. These choices must satisfy
+P4/P5 in [design](../design.md), and instrumented timings do not choose among
+them for performance.
+
+## Decision and rule location
+
+[Design Safety](../design.md) owns whole-call versions and abstract-state
+preservation. This diagnostic records result ownership separately from wait
+delivery; it adds no forwarding, consumer retry or compiled migration policy.
+The stronger runtime protocol remains unimplemented and untested here.
+
+## Notice it early
 
 Check notification delivery and payload values separately. Record which object
 receives each store and which queue receives the signal, then read both objects
 after the consumer's wait. Include success and error statuses: a completed wait
 can still leave the selected request reporting that work is in progress.
+
+## Related lessons
+
+[Saved producer targets](px1-completion-old-producer.md),
+[counted completion state](px1-completion-state-transfer.md),
+[stores versus final values](store-event-versus-final-value.md).
