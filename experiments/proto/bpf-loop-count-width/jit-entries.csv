@@ -1,0 +1,3 @@
+entry,bytes,conditional_branches,direct_calls,pushes,pops,leaves
+w31_guard_inline,328,11,8,5,4,1
+w32_guard_inline,328,11,8,5,4,1
