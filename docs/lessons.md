@@ -136,6 +136,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Verification model
 
+- [SMAP can reject an access before exception-table lookup](lessons/smap-before-exception-fixup.md) — A native NULL access oopsed before fixup lookup, so address class and entry flags belong to the access contract.
 - [A zero branch weight did not make the continuation unreachable](lessons/zero-weight-not-unreachable.md) — Valid countdown inputs traversed a continuation with zero predicted weight, so frequency metadata cannot remove source paths.
 - [Paired recurrence steps reduced proof work but enlarged code](lessons/px2-loop-pairing.md) — Pairing a pure bounded recurrence reduced measured stock proof work while increasing BPF and JIT size.
 - [Moving the odd recurrence step changed proof work without changing code size](lessons/px2-paired-odd-placement.md) — Equal-size placements helped one static caller arrangement and hurt another.
@@ -316,6 +317,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Measurement
 
+- [Signed probe-load modes survived exported bytecode](lessons/signed-probe-dump-modes.md) — Signed fault-protected modes survived export while unsigned modes normalized, and actual faults still lost native status.
 - [A preloaded-policy lifecycle was not a cold-start result](lessons/preloaded-policy-lifecycle-versus-cold-start.md) — A lifecycle measurement that excludes one-time policy load and attach can be valid for many volumes sharing an existing policy.
 - [Child polling could quantize short loader timing](lessons/polling-process-completion-quantized-loader-time.md) — A coarse polling loop measures the delay before the parent notices child exit as well as the child workload.
 - [Retained likelihood weights did not change this BPF loop](lessons/px2-loop-branch-likelihood.md) — Likelihood metadata survived in IR while emitted loop bytes and measured verifier work stayed identical across hints.

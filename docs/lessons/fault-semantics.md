@@ -20,6 +20,8 @@ control is documented separately in [SMAP before fixup](smap-before-exception-fi
 
 ## Root cause
 
+On 2026-10-10 [0a827ae8](https://github.com/eunomia-bpf/ebpfos/commit/0a827ae8) extended the control to signed/unsigned narrow loads and BPF v3/v4: sixteen admitted components, 6,656 compiled reads including 2,432 actual faults. Signed v4 saved two instructions for mapped sign extension but still returned zero on faults without the native sentinel or flag. [Signed-load analysis and extracts](../../experiments/proto/narrow-signed-faults/README.md) retain the separate contracts; [the dump-mode lesson](signed-probe-dump-modes.md) covers their representation difference. These are kernel guard/crossing fixtures, not reclamation evidence.
+
 Inference: stock memory safety and Linux semantic fidelity were being conflated. The recorded JIT recovery mechanism and the source’s exception/fatal behavior are different contracts.
 
 ## Options and trade-offs
