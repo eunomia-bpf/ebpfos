@@ -4,7 +4,7 @@ Completed `212020`: **13,893/20,965 compiled; 2,829 own-body admitted; 2,602 clo
 
 Active `wk-20261010T001808Z`: **13,851 compiled**, -42 (17 gained/59 lost). Losses: 58 typed CPU/context storage, one BPF stack (U). Eight formerly admitted/five closed fail compilation; full admission/closure pending. [Causes](../../results/wk-20261010T001808Z/compiler-clusters.json.gz), [names/delta](../../results/wk-20261010T001808Z/compiler-function-delta.json.gz), [ELF audit](../../results/wk-20261010T001808Z/compiled-object-audit.json.gz).
 
-Early checkpoint: **115/512 selected originals own-body admitted** in 248.930s; six gained/nine lost versus `212020` in this cohort (six own CPU-offset rejections; three unmeasured). 494 raw verdicts reusable; 18 saturated 8-MiB logs stay uncached. Full delta pending. [Checkpoint](../../results/wk-early-stock-20261010T0144/summary.json.gz).
+Checkpoint: **115/512 selected originals own-body admitted** in 248.930s; six gained/nine lost versus `212020` here (six own CPU-offset rejections; three unmeasured). 494 raw verdicts reusable; 18 saturated 8-MiB logs stay uncached. Full delta pending. [Checkpoint](../../results/wk-early-stock-20261010T0144/summary.json.gz).
 
 Of 17 compilation gains, **13 load attempts: one own body admitted; 12 unmeasured**. Nine hit dependencies in 9.554s; verdicts reusable. `mod_node_page_state` blocks six and `down_write` one (U); two loads name compiled callees absent from open groups. [Coverage](../../results/wk-compile-gains-stock-20261010/compilation-gain-coverage.json.gz), [observed callees](../../results/wk-compile-gains-stock-20261010/observed-load-symbols.json.gz). [Earlier three](../../results/wk-newly-compiled-stock-20261010/summary.json.gz) remain unmeasured after open groups/callee ABI stop (one saturated log).
 
@@ -18,7 +18,7 @@ Active graph: 9,072 compiled roots reach uncompiled callees; 9,098 reach missing
 | assembly: Linux exception recovery (MOVSB, type 3) | 129 | P |
 | codegen: unimplemented opcode | 106 | U |
 
-Canonical LLVM 18.1.3 IR/BTF; stock `2d3e88d9f` KVM, unchanged limits. Named-global success counts before later callee rejection; static helpers use caller context. Missing bodies/bindings/interrupted checks unmeasured; no placeholders or entry execution.
+Canonical LLVM 18.1.3 IR/BTF; stock `2d3e88d9f` KVM, unchanged limits. Named-global success counts before later callee rejection; statics use caller context. Missing bodies/bindings/interrupted checks unmeasured; no placeholders/entry execution.
 
 | Completed-run cause | Functions | Owner |
 |---|---:|---|
@@ -34,6 +34,6 @@ Canonical LLVM 18.1.3 IR/BTF; stock `2d3e88d9f` KVM, unchanged limits. Named-glo
 
 Completed loss: `bpf_prog_ksym_find` unmeasured: driver 8,193 jumps before its 15-instruction body (U); no closure loss. Blockers: `sized_strscpy` 8,941 (P); `__ebpfos_bound_apic_call_read` 8,923 (unavailable, SC); `copy_from_kernel_nofault` 8,923 (P); `_prb_read_valid` 8,920 (U); `ktime_get_with_offset` 8,918 (SC); sets overlap.
 
-**Open:** bodies/bindings/edges, all-eBPF execution, timing. [Completed diagnostics](../../results/wk-20261009T212020Z/summary.json.gz). P9: 73 tests pass; scoped deltas join source names ([scope audit](../../results/wk-ready-stock-20261010/cohort-scope-control.json.gz)); preparation active. Ready checkpoint pending: 9,963 originals/11 auxiliaries; 7,305 reused verdicts, 2,669 new KVM loads. Timing: compilation/preparation/verdict/audit. Compressed cache in host scratch; raw on shared disk. Two-function KVM: cold 1.864s, warm 0.009s (bounded). [12 unchanged load preparations](../../results/wk-cache-preparation-controls-20261010/result.json.gz): 1.584s, identical ELF, zero compiler/KVM calls (bounded). WK alone runs full batches.
+**Open:** bodies/bindings/edges, all-eBPF execution, timing. [Completed diagnostics](../../results/wk-20261009T212020Z/summary.json.gz). P9: 73 tests pass; scoped deltas join source names ([scope audit](../../results/wk-ready-stock-20261010/cohort-scope-control.json.gz)); preparation active. Ready checkpoint pending: 9,963 originals/11 auxiliaries; 7,305 reused verdicts, 2,669 new KVM loads. Timing: compilation/preparation/verdict/audit. Compressed cache: host scratch; raw: shared disk. Two-function KVM: cold 1.864s, warm 0.009s (bounded). [12 unchanged load preparations](../../results/wk-cache-preparation-controls-20261010/result.json.gz): 1.584s, identical ELF, zero compiler/KVM calls (bounded). WK alone runs full batches.
 
-[Full report and rounds](../../docs/history/2026-10-10-wk-whole-kernel-rounds.md#compilation-gain-stock-report-before-condensation). [Preservation audit](../../results/docs-cleanup-wk-gain-stock-report-20261010.tar.gz).
+[Full report/rounds](../../docs/history/2026-10-10-wk-whole-kernel-rounds.md#compilation-gain-stock-report-before-condensation). [Preservation audit](../../results/docs-cleanup-wk-gain-stock-report-20261010.tar.gz).
