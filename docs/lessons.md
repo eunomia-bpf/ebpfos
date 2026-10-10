@@ -93,6 +93,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [The launch closure exceeded the stock BPF call depth](lessons/stock-call-depth-versus-generated-depth.md) — A source call graph that compiles is not necessarily callable under the stock BPF frame limit.
 - [A basename or broad parent rule selected the wrong sibling](lessons/path-selection-key-scope.md) — A component name alone does not identify a path within multiple directories.
 - [Inherited protection does not own a local unlock](lessons/inherited-protection-and-local-unlock.md) — Entry protection did not authorize an unmatched local RCU release or IRQ restore.
 - [Inlined typed reads did not resolve a canonical global's BTF type](lessons/canonical-global-btf-ambiguity.md) — Single-GS production and inlined execution succeeded while the canonical callee’s typed argument remained ambiguous.
