@@ -2,7 +2,7 @@
 
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
-The [arithmetic-options, divide-error and result-transport review](history/2026-10-10-lessons-overflow-and-transport-followup.md) extends source coverage through `57660c42`, adds one audit trap, completes three records, updates four related lessons and restores four existing-file index lines by hand; its CSV and compressed checks preserve those boundaries. The [preceding register/predicate review](history/2026-10-10-lessons-register-and-predicate-followup.md) retains its `08329749` scope.
+The [source-site, pointer-progress and packed-cache review](history/2026-10-10-lessons-pointer-and-cache-followup.md) extends source coverage through `8d054f2c`, adds three traps, completes two records, updates four related lessons and restores eight existing-file index lines by hand; its CSV and compressed checks preserve source and later publication boundaries. The [preceding arithmetic-options and result-transport review](history/2026-10-10-lessons-overflow-and-transport-followup.md) retains its `57660c42` scope.
 
 The [publication, source domains and remaining owners review](history/2026-10-10-lessons-publication-and-owners-followup.md) extends the source review through `27bc0e18`, adding five individual lessons, completing seven records and updating five related lessons; its CSV and compressed checks retain source and later publication boundaries. The [preceding stored-values review](history/2026-10-10-lessons-store-and-source-values-followup.md) keeps its `a9022fc1` scope.
 
@@ -46,6 +46,10 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [A combined CR3 reload needed the complete assembly-site contract](lessons/combined-cr3-source-site-contract.md) — One LLVM assembly call contained both instructions; operand and section controls separated scoped admission from retained-image family execution.
+- [A repeated store fault retained completed work and register progress](lessons/rep-fault-register-progress.md) — Bounded native REP stores retained their completed prefix, remaining count and next destination after faults.
+- [A faulting repeated copy advanced both pointers and identified one access](lessons/rep-copy-fault-side-and-dual-progress.md) — Native REP copy controls retained coupled progress and actual read/write fault observations without establishing BPF lowering.
+
 - [A nonzero divisor can still raise divide error](lessons/divide-error-is-not-just-zero-divisor.md) — Native DIV/IDIV controls preserve full dividend inputs, quotient-overflow faults and separate quotient/remainder or recovery outputs.
 
 - [Pointer-root records left executable address words unbound](lessons/pointer-root-records-without-bound-operands.md) — Root operands and resource views repaired; offline reverification did not predict real preflight; complete typed boot remains open.
@@ -65,7 +69,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A control used an unavailable ElementType constructor](lessons/llvm-elementtype-attribute-construction.md) — The LLVM 18 typed-attribute API repaired a failed host control without removing its assembly operand contract.
 - [One auto declaration tried to deduce two LLVM pointer types](lessons/mixed-auto-declarator-types.md) — Separate declarations repaired a host control whose IntegerType and PointerType results could not share auto deduction.
 - [STI's following instruction is part of its interrupt effect](lessons/sti-delay-versus-enabled-if.md) — Native pending-timer windows distinguish enabled IF from the instruction boundary that permits entry.
-- [Mixed plugins can select an older inline helper](lessons/mixed-plugin-inline-helper-interposition.md) — Weak helper interposition hid a scoped header change; an ABI-only terminal kept held memory analyses unchanged.
+- [Mixed plugins can select an older inline helper](lessons/mixed-plugin-inline-helper-interposition.md) — Inferred weak-helper interposition hid one scoped change and later crashed a mixed build; isolated consumers or an explicitly coherent replay kept the comparisons meaningful.
 - [A debug typedef's width comes from its underlying type](lessons/debug-typedef-width-follows-base.md) — Resolve permitted aliases before checking an exact integer field; retain const, annotation and representation exclusions.
 - [A struct's DWARF children omitted its referenced container types](lessons/dwarf-child-tree-omitted-referenced-types.md) — The slab reader needed cross-root type references; its byte decoder shared that reader and supplied no independent parser control.
 - [CPU state effects were counted as source-storage writes](lessons/cpu-state-effects-versus-source-storage-writes.md) — Decoded operand direction removed two false writer summaries while preserving machine operations and unresolved effects.
@@ -302,6 +306,9 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 ## Verification model
 
 - [A verifier map binder was treated as an observable runtime dependency](lessons/verifier-map-binder-versus-live-runtime-dependency.md) — Historical placement recognizes a map value overwritten before use; three synthetic controls supply no native execution or general liveness proof; current faithful compilation remains open.
+- [Explicit command-pointer progress survived Linux's overflow flag](lessons/px2-explicit-pointer-keeps-kernel-overflow-flags.md) — Explicit progress saved two BPF slots and modest processed work while retaining the kernel option, frame and spills.
+- [Paired loops reached the processed-work limit at bound 36](lessons/px2-paired-loops-hit-work-limit-at-36.md) — Both bounded pointer and ordinal forms exhausted the unchanged work budget despite small static code and retained finite ranges.
+
 - [Linux's overflow flag reversed signed ordinal pointer promotion](lessons/px2-kernel-overflow-flag-reverses-ordinal-promotion.md) — The measured kernel option restored narrow scalar address formation and increased verifier work without changing stock budgets.
 - [Wide ordinal pointer progress survived the kernel overflow flag](lessons/px2-wide-ordinal-keeps-kernel-overflow-flags.md) — A bounded signed 64-bit ordinal recovered advancing-pointer code while retaining Linux's overflow option and the same spills.
 
@@ -529,6 +536,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A resident but unreadable source prefix still owns its original methods](lessons/px1-mapping-copy-prefix-protection.md) — PROT_NONE changed native recovery without removing the mapped page's original file and method owners.
 - [Copy recovery could enter the original fault method again](lessons/px1-mapping-copy-prefix-refault.md) — Discarding a surviving translation added later original-method entries despite unchanged final copy bytes and counts.
 - [One copy could enter two separately sleeping callbacks](lessons/px1-mapping-copy-double-fault.md) — A second original fault retained its own file pin after its VMA vanished, while the copy still lost source access and preserved earlier effects.
+- [TRIED permits another wait, and final fput can leave release pending](lessons/px1-mapping-copy-third-fault.md) — A third sleeping fault retained its owner while a previous owner's final put still had a deferred release method pending.
 - [A second fault retry can use a new mapping while its callback keeps the old owner](lessons/px1-mapping-copy-second-rebind.md) — Native retry completed a mixed-owner prefix after two sleeps while each entered callback retained its original file.
 - [Native retry keeps a byte address rather than a conceptual field](lessons/retry-byte-address-versus-field-migration.md) — Different-layout replacement mappings changed the bytes read at the saved address without adjusting it to the old field's new offset.
 - [Receive shutdown reports readability without a queued datagram](lessons/receive-shutdown-readiness-with-empty-queue.md) — Shutdown readiness survived queue consumption while actual nonblocking receive returned EAGAIN.
@@ -697,6 +705,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 
 ## Measurement
+
+- [Counting GEP instructions missed inbounds constant expressions](lessons/px2-inbounds-count-omitted-constant-expressions.md) — A correct assigned-instruction count was wrongly extended to absence of constant operands and debug uses.
 
 - [A saved-load audit queried an admission field the report did not contain](lessons/wk-audit-used-nonexistent-admission-field.md) — Correct readback compared actual named-body verdict fields without repeating or redefining the saved KVM load.
 
@@ -945,6 +955,12 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 
 ## Infrastructure
+
+- [A final index check crossed the review's publication snapshot](lessons/index-check-crossed-publication-snapshot.md) — Later pending entries enlarged a fixed review's link scope; explicit publication membership preserved both the evidence boundary and concurrent lines.
+
+- [Restoring terminal cache results recompressed unchanged outputs](lessons/terminal-cache-recompressed-unchanged-outputs.md) — Validated gzip reuse reduced selected host restore work while increasing stored bytes and supplying no new admission or whole-image timing.
+- [Guest power-off cut off a completed export](lessons/serial-poweroff-tail-loss.md) — A zero exit lacked the archive tail; a separately rerun delayed shutdown supplied the complete checksummed export.
+- [Assembly examples added tabs to an unquoted table](lessons/unescaped-tabs-in-assembly-tables.md) — Reading the writer's fixed leading fields preserved trailing assembly text instead of dropping extra cells.
 
 - [Renaming a generated package left its manifest pointing at staging files](lessons/published-manifest-retained-staging-paths.md) — Historical CLI consumer caught stale staged request paths; final-package path resolution remains a build obligation, not an admission result.
 - [A package mismatch inherited an unrelated system-call error](lessons/artifact-mismatch-inherited-stale-errno.md) — Historical loader separates failed fstat from wrong type/size; error attribution remains relevant to compiled-runtime diagnostics.
