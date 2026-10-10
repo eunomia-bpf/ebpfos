@@ -16,9 +16,13 @@ The earlier [September 8 allocation-forwarding control](https://github.com/eunom
 
 Inference: API pairing and counter equality were overbroad stand-ins for the state machine that governs all aliases and effects.
 
+The October 6 21:58 UTC [whole locking design](https://github.com/eunomia-bpf/ebpfos/blob/0c18bf2cb459/docs/idioms/locking.md) also identifies an interface limit for consuming transitions: the proposed `spin_take(preempt_guard, lock)` used a referenced guard and a borrowed lock argument. A second independently owned argument needed a separate protocol. In the [matching kernel verifier](https://github.com/eunomia-bpf/ebpfos-linux/blob/2c61414cb93e23ad476df72c310c63d33e21f6c0/kernel/bpf/verifier.c), `check_kfunc_args` rejects a release kfunc when another argument already supplied `meta->ref_obj_id`, with `more than one arg with ref_obj_id`. This is source-inspected stock behavior, not an executed two-reference rejection by this review. Inference: two live resources cannot be combined into a consuming call merely because its C signature names both pointers.
+
 ## Options and trade-offs
 
 Numeric leaf tests are cheap and useful but do not cover double consume, stale aliases or failed publication. Clearing stale source fields can simplify proof while changing Linux behavior. Compiling producers, consumers and all cleanup paths preserves source protocol at greater closure effort. Static lifetime/refcount facts must be established in the actual context; P3/P4/P5 needs more than a stock-safe integer decrement. Performance must include real ownership operations.
+
+For the proposed transition, a borrowed lock plus one owned guard fits stock release tracking but requires the lock's lifetime from the actual source/caller contract. Splitting an operation that really consumes two owners requires intermediate states and complete failure cleanup, at more compiler effort; it must preserve Linux's ordering and ownership rather than manufacture an unchecked borrowed pointer. These are alternatives inferred from the [one-reference restriction](https://github.com/eunomia-bpf/ebpfos/blob/0c18bf2cb459/docs/idioms/locking.md), with no admission or performance result. Today's [compiled allocation/reference closure](../design.md) replaces the old native services; the approved typed-store rule does not authorize weakening release tracking.
 
 ## Decision and rule location
 
@@ -27,6 +31,8 @@ Numeric leaf tests are cheap and useful but do not cover double consume, stale a
 ## Notice it early
 
 Enumerate successful, failed and warning paths, alias holders and paired cleanup. Count lifetime proof separately from numeric counter execution.
+
+At each proposed consuming call, enumerate actual verifier reference IDs as well as pointer types. Check whether it needs one or multiple owned arguments and whether a nominally borrowed argument remains live through the call. The [October 6 design](https://github.com/eunomia-bpf/ebpfos/blob/0c18bf2cb459/docs/idioms/locking.md) left the multiple-owner protocol unsupported rather than claiming its draft had run.
 
 ## Related lessons
 
