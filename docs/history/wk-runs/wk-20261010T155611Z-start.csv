@@ -1,0 +1,25 @@
+scope,metric,value,unit,raw
+corrected replay invocation,observed_utc,2026-10-10T16:00:51.572023+00:00,record,replay-start.json.gz
+corrected replay invocation,run,results/wk-20261010T155611Z,record,replay-start.json.gz
+corrected replay invocation,baseline,results/wk-20261010T132432Z,record,replay-start.json.gz
+corrected replay invocation,changed_inputs,[],record,replay-start.json.gz
+corrected replay invocation,changed_compilers,"[""loop-counts.so""]",record,replay-start.json.gz
+corrected replay invocation,baseline_plugin,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,record,replay-start.json.gz
+corrected replay invocation,replacement_plugin,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb,record,replay-start.json.gz
+corrected replay invocation,prepared_sha256,0d14a18a61cf4d31a1f698b51e84cb9f5353c50494ff01e1290b5f1634c1f265,record,replay-start.json.gz
+corrected replay invocation,prepared_bytes,141270996,record,replay-start.json.gz
+corrected replay invocation,prepared_restored,True,record,replay-start.json.gz
+corrected replay invocation,inventory_identical,True,record,replay-start.json.gz
+corrected replay invocation,inventory_rows,21309,record,replay-start.json.gz
+corrected replay invocation,inventory_bytes,8173020,record,replay-start.json.gz
+corrected replay invocation,originals,20965,record,replay-start.json.gz
+corrected replay invocation,auxiliaries,344,record,replay-start.json.gz
+corrected replay invocation,pass_order_equal,True,record,replay-start.json.gz
+corrected replay invocation,parent_pid,1002526,record,replay-start.json.gz
+corrected replay invocation,parent_alive,True,record,replay-start.json.gz
+corrected replay invocation,completed_replay,False,record,replay-start.json.gz
+corrected replay invocation,scope,corrected one-plugin whole-inventory invocation; clock and verdicts pending,record,replay-start.json.gz
+completed canonical baseline,compiled,13932,functions,../wk-20261010T132432Z/summary.json.gz
+completed canonical baseline,admitted,2904,functions,../wk-20261010T132432Z/summary.json.gz
+completed canonical baseline,closure_complete,2696,functions,../wk-20261010T132432Z/summary.json.gz
+completed canonical baseline,denominator,20965,functions,../wk-20261010T132432Z/summary.json.gz
