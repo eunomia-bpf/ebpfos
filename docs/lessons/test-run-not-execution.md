@@ -20,6 +20,8 @@ the separately run native IR oracle. Raw before/after verdicts and JIT bytes:
 
 On 2026-09-19 [79ffd64e](https://github.com/eunomia-bpf/ebpfos/commit/79ffd64e) reported a CONFIG_NET-disabled compiler guest admitting every fixture and executing none, with CALL_ORACLE_LOAD_ONLY and a failing execution claim. [6b5d1fcd](https://github.com/eunomia-bpf/ebpfos/commit/6b5d1fcd) separately measured EPERM for component-marked test-run and required the real executor ABI. Its non-component twin returned 42 and distinguished no-op/wrong callees, but the commit explicitly kept that execution separate from the marked-provider load verdict. This earlier separation anticipates the October -524 case; different configured drivers are diagnostics, not interchangeable execution evidence.
 
+The 2026-10-10 P register-alternative control again admitted on canonical Linux, then returned `-524` before its first case. The same source control executed 1,024 pairs with zero differences using the existing test-run-enabled L1 image and a separate native guest. Canonical invocation remains unexecuted; the original `clear_page` load has a separate missing-global failure. Both attempts: `results/p-call-registers-20261010.tar.gz`; [key CSV](../../experiments/p-asm-files/call-registers-20261010.csv).
+
 ## Root cause
 
 The configured test-run facility differed from the admission path. Inference: one success flag could conceal that the body never ran.

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Configured MC control-flow diagnostics; execution evidence is separate KVM."""
+"""Configured MC diagnostics; joined lowering also requires ASM_INLINE_PLUGIN.
+Execution evidence is separate KVM.
+"""
 import json
 import os
 from pathlib import Path
@@ -11,7 +13,7 @@ PLUGIN = Path(os.environ['ASM_FILE_BATCH_PLUGIN']).resolve()
 
 
 class ConfiguredCFG(unittest.TestCase):
-    def run_batch(self, assembly, ir, names, feature=0, native=False):
+    def run_batch(self, assembly, ir, names, feature=0, native=False, inline=False):
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
             (work/'input.S').write_text(assembly)
@@ -31,10 +33,56 @@ class ConfiguredCFG(unittest.TestCase):
                      EBPFOS_ASM_FILES_FEATURES=str(work/'features.tsv'),
                      EBPFOS_ASM_FILES_IMAGE=str(work/'native.elf') if native else 'none',
                      EBPFOS_ASM_FILES_REPORT=str(work/'report.json'))
-            subprocess.run(['opt-18', '-load-pass-plugin='+str(PLUGIN),
-                            '-passes=ebpfos-asm-file-batch,verify', work/'input.ll',
+            inline_options=['-load-pass-plugin='+os.environ['ASM_INLINE_PLUGIN']] if inline else []
+            pipeline='ebpfos-asm-file-batch,'+('p-x86-lower,default<O2>,' if inline else '')+'verify'
+            subprocess.run(['opt-18', '-load-pass-plugin='+str(PLUGIN), *inline_options,
+                            '-passes='+pipeline, work/'input.ll',
                             '-S', '-o', work/'output.ll'], check=True, capture_output=True, env=env)
             return json.loads((work/'report.json').read_text()), (work/'output.ll').read_text()
+
+    def test_replaced_call_carries_only_native_proved_register_bits(self):
+        template='''1: call leaf
+.skip 10,0x90
+2:
+.pushsection .altinstr_replacement,"ax"
+4: addq $17,%rax
+5:
+.popsection
+.pushsection .altinstructions,"a"
+.long 1b-.,4b-.,7
+.byte 2b-1b,5b-4b
+.popsection'''
+        native='''.text
+.globl leaf
+.type leaf,@function
+leaf: addq $17,%rax
+retq
+.size leaf,.-leaf
+.globl caller
+.type caller,@function
+caller:
+movl %edi,%eax
+'''+template+'''
+retq
+.size caller,.-caller
+'''
+        text=template.replace('"','\\22').replace('\n','\\0A').replace('$','$$')
+        ir=f'''define i64 @caller(i32 %v) {{
+%r=call i64 asm sideeffect "{text}", "={{ax}},{{ax}},~{{cc}}"(i32 %v)
+ret i64 %r
+}}
+'''
+        report, lowered=self.run_batch(native,ir,['leaf'],1,native=True,inline=True)
+        self.assertEqual(report['native_inline_register_sites'],1,report)
+        self.assertEqual(report['rebound_callers'],[],report)
+        self.assertNotIn('asm sideeffect',lowered)
+        self.assertIn('zext i32',lowered)
+        for definition in ('movw %di,%ax', 'movabsq $0x100000000,%rax',
+                           'testl %edi,%edi\njz 6f\nmovl %edi,%eax\n6:'):
+            report, lowered=self.run_batch(native.replace('movl %edi,%eax',definition),
+                                           ir,['leaf'],1,native=True)
+            self.assertEqual(report['native_inline_register_sites'],0,report)
+            self.assertNotIn('!ebpfos.asm.zero-high-banks',lowered)
 
     def test_nonfaulting_configured_exception_sites_have_no_recovery_edge(self):
         source='''.text

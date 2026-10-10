@@ -14,6 +14,7 @@
 namespace asm_lifter {
 struct AssemblyBatchResult {
   json::Array functions;
+  unsigned nativeInlineRegisterSites=0;
   SmallVector<Function *,16> definitions;
   SmallVector<Function *,8> auxiliaries;
   SmallVector<std::string,16> reboundCallers;
@@ -165,6 +166,39 @@ struct AssemblyCallIndex {
   }
 };
 
+// A configured alternative can replace a pure assembly CALL with ordinary
+// instructions that consume the same physical input registers. Keep the
+// native caller's proved high halves on that source site, independently of
+// whether the named assembly body itself can be lifted or rebound.
+inline unsigned bindNativeInlineRegisters(AssemblyCallIndex &index,
+    NativeCallerRegisters &facts,const std::map<std::string,ObjectSymbol> &symbols) {
+  unsigned sites=0;
+  for (auto &[call,targets]:index.abiCalls) {
+    if (targets.size()!=1) continue;
+    const auto &name=*targets.begin();auto target=symbols.find(name);
+    FunctionRegisterABI abi;
+    if (target==symbols.end() || !inlineABI(*call,abi)) continue;
+    unsigned sourceCalls=0;
+    for (auto *other:index.calls[name])
+      sourceCalls+=other->getFunction()==call->getFunction();
+    SmallVector<Metadata *> banks;
+    std::set<unsigned> seen;
+    for (unsigned argument=0;argument<call->arg_size();++argument) {
+      if (!call->getArgOperand(argument)->getType()->isIntegerTy(32)) continue;
+      auto reg=machineRegister(abi.inputs[argument]);
+      if (!reg || reg->shift || !seen.insert(reg->index).second) continue;
+      if (facts.zeroHigh(call->getFunction()->getName(),target->second.address,
+                         reg->index,sourceCalls))
+        banks.push_back(ConstantAsMetadata::get(ConstantInt::get(
+            Type::getInt32Ty(call->getContext()),reg->index)));
+    }
+    call->setMetadata("ebpfos.asm.zero-high-banks",banks.empty()?nullptr:
+        MDNode::get(call->getContext(),banks));
+    sites+=!banks.empty();
+  }
+  return sites;
+}
+
 // An original entry tail jump forwards the declared C argument registers
 // unchanged, even when configured alternatives remove that jump. Inspect
 // original object bytes only for ABI discovery; body translation still uses
@@ -258,8 +292,10 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     }
     if (!binding.function && binding.failure.empty()) binding.failure="no observed caller ABI";
   }
+  unsigned nativeInlineRegisterSites=0;
   if (image && nativeSymbols) {
     NativeCallerRegisters facts(*image,*nativeSymbols,&features);
+    nativeInlineRegisterSites=bindNativeInlineRegisters(index,facts,*nativeSymbols);
     for (auto &[name,binding]:bindings) {
       if (!binding.created || !binding.failure.empty() || index.calls[name].empty()) continue;
       auto target=nativeSymbols->find(name);if (target==nativeSymbols->end()) continue;
@@ -289,6 +325,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   std::string moduleFailure;
   std::set<const object::ObjectFile *> indexedOriginalTails;
   AssemblyBatchResult result;
+  result.nativeInlineRegisterSites=nativeInlineRegisterSites;
   std::set<std::string> reboundOwners;
   std::map<std::string,size_t> reportSlots;
   auto record=[&](const std::string &name,json::Object outcome) {

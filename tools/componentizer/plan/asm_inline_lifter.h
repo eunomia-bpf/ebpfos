@@ -37,6 +37,16 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   InlineBindings binding;
   if (!binding.bind(*call,*assembly)) return fail(binding.failure);
   binding.abi.directionFlagClear=directionFlagClear;
+  if (auto *facts=call->getMetadata("ebpfos.asm.zero-high-banks"))
+    for (auto &operand:facts->operands())
+      if (auto *bank=mdconst::dyn_extract<ConstantInt>(operand))
+        for (unsigned input=0;input<binding.arguments.size();++input) {
+          auto reg=machineRegister(binding.abi.inputs[input]);
+          if (binding.arguments[input]->getType()->isIntegerTy(32) && reg &&
+              !reg->shift && bank->getValue()==reg->index)
+            binding.abi.zeroHighInputs.insert(input);
+        }
+
   for (unsigned i=0;i<binding.abi.inputs.size();++i) {
     auto reg=machineRegister(binding.abi.inputs[i]);
     if (reg && reg->index==4 &&

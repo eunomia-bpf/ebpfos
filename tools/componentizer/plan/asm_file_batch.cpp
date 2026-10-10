@@ -14,7 +14,7 @@ Expected<json::Value> readCatalog(StringRef path) {
   if (!buffer) return errorCodeToError(buffer.getError());
   return json::parse((*buffer)->getBuffer());
 }
-Expected<AssemblyBatchResult> run(Module &module,StringRef catalogPath,StringRef featuresPath,StringRef imagePath) {
+Expected<AssemblyBatchResult> run(Module &module,StringRef catalogPath,StringRef featuresPath,StringRef imagePath,bool inputsOnly=false) {
   auto catalog=readCatalog(catalogPath);if (!catalog) return catalog.takeError();
   auto *root=catalog->getAsObject();auto *rows=root?root->getArray("functions"):nullptr;
   if (!rows) return createStringError(inconvertibleErrorCode(),"catalog needs a functions array");
@@ -30,6 +30,19 @@ Expected<AssemblyBatchResult> run(Module &module,StringRef catalogPath,StringRef
   }
   std::map<std::string,ObjectSymbol> symbols;
   if (auto path=root->getString("linker_map")) symbols=readLinkerSymbols(*path);
+  if (inputsOnly) {
+    AssemblyBatchResult result;
+    if (image && !symbols.empty()) {
+      std::set<std::string> selection;
+      for (auto &value:*rows)
+        if (auto *row=value.getAsObject())
+          if (auto name=row->getString("function")) selection.insert(name->str());
+      AssemblyCallIndex index(module,selection,*features);
+      NativeCallerRegisters facts(*image,symbols,&*features);
+      result.nativeInlineRegisterSites=bindNativeInlineRegisters(index,facts,symbols);
+    }
+    return result;
+  }
   return liftAssemblyBatch(module,*rows,*features,image.get(),symbols.empty()?nullptr:&symbols);
 }
 Error writeReport(AssemblyBatchResult &result,StringRef path) {
@@ -51,7 +64,7 @@ Error writeReport(AssemblyBatchResult &result,StringRef path) {
   output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},
       {"selected",int64_t(result.functions.size())},{"lifted",int64_t(result.definitions.size())},
       {"assembly_aliases",aliases},{"unavailable",unavailable},
-      {"existing_ir_bodies",existing},
+      {"existing_ir_bodies",existing},{"native_inline_register_sites",result.nativeInlineRegisterSites},
       {"admission_measured",false},{"definitions",std::move(definitions)},
       {"auxiliary_definitions",std::move(auxiliaries)},
       {"rebound_callers",std::move(callers)},{"failure_clusters",std::move(failures)},
@@ -112,8 +125,9 @@ Error bindImageOperations(Module &module,StringRef pluginPath) {
   return Error::success();
 }
 int main(int argc,char **argv) {
-  if (argc!=7 && (argc!=9 || StringRef(argv[7])!="--kop-bindings-plugin")) {
-    errs()<<"usage: asm-file-batch INPUT.bc CATALOG.json FEATURES.tsv IMAGE.elf|-|none ASSEMBLY.bc REPORT.json [--kop-bindings-plugin PLUGIN.so]\n";
+  bool inputsOnly=argc==8 && StringRef(argv[7])=="--native-inline-registers-only";
+  if (argc!=7 && !inputsOnly && (argc!=9 || StringRef(argv[7])!="--kop-bindings-plugin")) {
+    errs()<<"usage: asm-file-batch INPUT.bc CATALOG.json FEATURES.tsv IMAGE.elf|-|none ASSEMBLY.bc REPORT.json [--kop-bindings-plugin PLUGIN.so | --native-inline-registers-only]\n";
     return 2;
   }
   LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,context);
@@ -122,10 +136,14 @@ int main(int argc,char **argv) {
     if (auto error=bindImageOperations(*module,argv[8])) {
       errs()<<toString(std::move(error))<<'\n';return 1;
     }
-  auto result=run(*module,argv[2],argv[3],argv[4]);
+  auto result=run(*module,argv[2],argv[3],argv[4],inputsOnly);
   if (!result) {errs()<<toString(result.takeError())<<'\n';return 1;}
   if (verifyModule(*module,&errs())) return 1;
-  if (auto error=writeOverlay(*module,*result,argv[5])) {errs()<<toString(std::move(error));return 1;}
+  if (inputsOnly) {
+    std::error_code ec;raw_fd_ostream output(argv[5],ec);
+    if (ec) {errs()<<ec.message();return 1;}
+    WriteBitcodeToFile(*module,output);
+  } else if (auto error=writeOverlay(*module,*result,argv[5])) {errs()<<toString(std::move(error));return 1;}
   if (auto error=writeReport(*result,argv[6])) {errs()<<toString(std::move(error));return 1;}
   // Body failures belong in the batch, rather than aborting the whole image.
   return 0;

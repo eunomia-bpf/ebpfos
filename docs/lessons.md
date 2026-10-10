@@ -48,7 +48,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Product generators reappeared after removal](lessons/product-generators.md) — Python and regex code generation needed replacement by LLVM and BTF compiler passes.
 - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
 - [An opcode list omitted actual fixed-register forms](lessons/fixed-register-operand-coverage.md) — Removing unmapped shift fixtures narrowed the differential without implementing their source forms.
-- [A narrow asm input did not define the whole physical register](lessons/narrow-asm-input-upper-register-bits.md) — A native STOSQ comparison rejected zero-extension of a live i32 AX input.
+- [A narrow asm input did not define the whole physical register](lessons/narrow-asm-input-upper-register-bits.md) — Native STOSQ rejected guessed widening; decoded caller definitions now bind proved upper bits across configured CALL replacements.
 - [LLVM MC named full-width memory immediates differently](lessons/mc-full-width-memory-immediates.md) — An invented mi32 name missed actual ADD32mi/SUB32mi/OR32mi encodings.
 - [Empty assembly was counted as an unmapped machine instruction](lessons/empty-asm-preflight.md) — Correcting 49 excluded closures repaired the original global census.
 - [An empty compiler barrier was implemented as a runtime operation](lessons/compiler-barrier-runtime-call.md) — Preserve compile-time ordering without inventing a machine call.
@@ -499,7 +499,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [The verifier driver exhausted its budget before a small root](lessons/verifier-driver-budget-before-root.md) — A generated entry’s jump-limit failure occurred before the named 15-instruction source body was checked.
 - [Crossing failure causes with idiom sets hid the largest cluster](lessons/failure-cause-clustering.md) — Candidate labels fragmented one compiler cause into many rows.
 - [A resolved name was counted before its targets were followed](lessons/barrier-dependency-closure.md) — Static-call graph correction reduced an apparent 4,998 removals to 53.
-- [A -524 test-run return was not execution](lessons/test-run-not-execution.md) — Stock admission and unsupported syscall test-run needed separate results.
+- [A -524 test-run return was not execution](lessons/test-run-not-execution.md) — Stock admission and unsupported syscall test-run needed separate results, including the register-alternative control.
 - [Admitted objects were offered to a guest without composition devices](lessons/composition-prerequisites.md) — An admission image may lack the runtime needed to invoke its objects.
 - [Synthetic probes were counted as source admission](lessons/source-less-admissions.md) — Specialized or empty entries did not establish the original function body.
 - [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — Substituted pointer values and missing calls invalidated the successor’s claimed verifier progress.

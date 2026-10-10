@@ -1,0 +1,19 @@
+scope,function,metric,value,detail
+WK-001808,clear_page,first_failure,CALL64pcrel32,scope selected before change; one expected compile gain
+WK-001808,,CALL_first_failure_functions,50,overlapping instruction family; other functions not compiled by this lane
+WK-001808,,P_owned_admission_losses,0,prior 53 losses classified U/V; unchanged completed full run
+baseline,clear_page,compiled,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; instruction or operand lowering required in clear_page at line 2149400820
+current,clear_page,compiled,1,17 BPF instructions
+current,clear_page,own_body_admitted,0,not_checked; libbpf lacks init_top_pgt BTF; no stock verifier attempt
+family-KVM,configured register arithmetic,paired_cases,1024,canonical native; test-run-enabled L1 eBPF; separate KVM guests
+family-KVM,configured register arithmetic,differences,0,live i32 inputs; equivalent selected ADD/ROR/XOR; original native CALL
+family-canonical,configured register arithmetic,stock_load,1,40 processed instructions
+family-canonical,configured register arithmetic,executed_cases,0,syscall test-run returned -524
+host-CFG,,passed_tests,12,"includes partial definition, nonzero high half and undefined incoming edge"
+host-register,,passed_tests,2,direction/volatile string memory; unbound incoming registers retained
+all-120-MC,,selected,120,MC/IR only; canonical reference input; matching 62-descriptor L1 BTF
+all-120-MC,,lifted,34,MC/IR only; canonical reference input; matching 62-descriptor L1 BTF
+all-120-MC,,assembly_aliases,47,MC/IR only; canonical reference input; matching 62-descriptor L1 BTF
+all-120-MC,,unavailable,39,MC/IR only; canonical reference input; matching 62-descriptor L1 BTF
+all-120-MC,,native_inline_register_sites,75,MC/IR only; canonical reference input; matching 62-descriptor L1 BTF
+all-120-MC,,lost_lifted,0,relative to BTC matching-L1 report
