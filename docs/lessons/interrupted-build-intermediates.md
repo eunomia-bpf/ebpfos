@@ -14,6 +14,17 @@ On 2026-10-05 the [M2 6dff refresh](../history/m2-busybox-unified-rounds.md) fix
 
 On 2026-10-06 [e7a2882a](https://github.com/eunomia-bpf/ebpfos/commit/e7a2882a) recorded a second stale producer: the native-entry LLVM passes read cohort/ABI inputs from the environment, while Kbuild's unchanged command tracked neither their contents nor the changed pass inputs. `git archive` retained old source timestamps. The [whole pilot report](https://github.com/eunomia-bpf/ebpfos/blob/e7a2882a/experiments/v-verifier/LIST-PREDICATE-PILOTS.md) records **3 stock-admitted / 0 bound / 0 running**, with `ENOENT` and the previous two per-CPU binding records still in the image. The builder included the cohort, source BTF, ABI, pass binaries and supplied authority/context inputs in a content key in `KCFLAGS`, so Kbuild's existing command-change rule rebuilt the objects. Python computed configuration; C++ emitted code. The rebuilt image contained exactly three records; fresh loads and focused composition ran all three with 4,227 compiled calls, zero fallbacks and native-equal output. Raw: `results/v-list-predicates-2d3e88d-20261006.tar.gz`. This repaired the measured native-route build, not whole-kernel compilation; native coexistence is retired today. The key was a build dependency repair, not a runtime admission condition.
 
+The 2026-10-10 [WK clean-image recovery/CSV](../history/wk-runs/wk-typed-store-image-094d11884-recovery.md)
+records a different incomplete-build boundary: the tool-session controller
+disappeared with no exit record, no final image and an unfinished gzip log,
+while its saved state still said `building`. Zero decoded compiler error lines
+and a historical cgroup OOM count do not establish a compiler rejection or a
+process-specific kill. The reason for termination remains unknown. The repair
+preserves the partial attempt and resumes the same committed-source Kbuild
+output in a detached session with explicit stdin/output. A live resumed PID
+is launch evidence only; the image transition remains conditional on completed
+image production. No KVM or whole-image verdict is claimed by this recovery.
+
 ## Root cause
 
 The June report identifies an incomplete intermediate and missing source dependencies. The October records identify restored timestamps and environment-only pass inputs that hid variant changes from Kbuild. Inference: an existing output was treated as evidence of a completed build of the intended inputs.

@@ -5,6 +5,7 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -31,15 +32,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pin', required=True)
     parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--resume', action='store_true', help='continue the same interrupted committed-source build without replacing its evidence')
     args = parser.parse_args()
     pin = subprocess.check_output(['git', '-C', str(ROOT / 'kernel'), 'rev-parse', args.pin], text=True).strip()
     build = ROOT / '.build' / ('wk-typed-store-' + pin[:9])
     source, image = build / 'source', build / 'image'
     raw = ROOT / 'results' / ('wk-typed-store-image-' + pin[:9])
     stem = ROOT / 'docs/history/wk-runs' / ('wk-typed-store-image-' + pin[:9])
-    source.mkdir(parents=True, exist_ok=False)
-    image.mkdir()
-    raw.mkdir()
     started = time.monotonic()
     state = dict(scope='host-only committed-kernel image preparation; no KVM or whole-image verdict',
                  pin=pin, source=str(source), kernel_build=str(image), jobs=args.jobs,
@@ -47,6 +46,28 @@ def main():
                  configuration_delta=None, state='building', queued=False, canonical_assets_copied=False,
                  private_fixture_source=False)
     commands = []
+    if args.resume:
+        with gzip.open(raw / 'state.json.gz', 'rt') as stream:
+            previous = json.load(stream)
+        with gzip.open(raw / 'commands.json.gz', 'rt') as stream:
+            commands = json.load(stream)
+        if previous['pin'] != pin or previous['state'] == 'built':
+            raise RuntimeError('resume requires this same unfinished committed image')
+        state.update(previous)
+        attempt = state.get('resume_count', 0) + 1
+        state.update(state='building', jobs=args.jobs, queued=False, resume_count=attempt)
+        first = raw / ('interrupted-' + str(attempt))
+        first.mkdir()
+        for name in ['state.json.gz', 'commands.json.gz', 'control.py.gz', 'configuration.log.gz', 'image-build.log.gz']:
+            if (raw / name).exists():
+                (raw / name).rename(first / name)
+        if not source.is_dir() or not (image / '.config').is_file():
+            raise RuntimeError('interrupted source/configuration missing; do not reconstruct silently')
+    else:
+        source.mkdir(parents=True, exist_ok=False)
+        image.mkdir()
+        raw.mkdir()
+    state['controller_pid'] = os.getpid()
 
     def report():
         packed(raw / 'state.json.gz', state)
@@ -65,9 +86,10 @@ def main():
             'The shared kernel checkout contains private test fixture changes; the archive excludes those changes '
             'without overwriting another lane. Canonical IR/BTF/images are referenced in place and never copied. '
             'Only canonical configuration is copied. LLVM 18 and the existing upstream-global-function pahole build '
-            'use the usual Kbuild recipes, with four jobs. This is a host build, not execution evidence.\n\n'
+            f"use the usual Kbuild recipes, with {state['jobs']} jobs. This is a host build, not execution evidence.\n\n"
             f"State: **{state['state']}**; queue installed: **{state['queued']}**. "
-            f"Elapsed host control: {state.get('elapsed_seconds',0):.3f}s. "
+            f"Elapsed current host attempt: {state.get('elapsed_seconds',0):.3f}s "
+            '(excluding interruption and any earlier attempt). '
             f"Actual configuration difference: `{json.dumps(state['configuration_delta'],sort_keys=True)}`. "
             f"Failure, if any: `{state.get('failure','none')}`.\n\n"
             'On successful build with unchanged configuration, a request switches the sole WK controller '
@@ -77,7 +99,11 @@ def main():
             'Image-local numeric bindings and exact verdict keys cannot cross images. Limits remain unchanged. '
             'No L1 admission, closure, runtime execution or boot result is available from this build. '
             'The request retains the current complete stock result for the later comparison. '
-            'Compressed build logs, state, commands, configuration comparison and this source retain the recipe.\n')
+            'Compressed build logs, state, commands, configuration comparison and this source retain the recipe.\n\n'
+            f"Resumes: {state.get('resume_count',0)}. Any interrupted attempt's exact partial log and prior state "
+            'remain under `interrupted-N/`; absence of an exit record establishes neither a compiler refusal '
+            'nor an OOM cause. The resumed controller runs detached from tool transport, reusing the same '
+            'committed source/configuration and finished Kbuild objects.\n')
 
     def command(argv, name):
         commands.append([str(arg) for arg in argv])
@@ -94,14 +120,16 @@ def main():
     (raw / 'control.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes()))
     report()
     try:
-        commands.append(['git', '-C', str(ROOT / 'kernel'), 'archive', pin])
-        archive = subprocess.Popen(commands[-1], stdout=subprocess.PIPE)
-        extract = subprocess.run(['tar', '-xf', '-', '-C', str(source)], stdin=archive.stdout)
-        archive.stdout.close()
-        if archive.wait() or extract.returncode:
-            raise RuntimeError('committed source extraction failed')
+        if not args.resume:
+            commands.append(['git', '-C', str(ROOT / 'kernel'), 'archive', pin])
+            archive = subprocess.Popen(commands[-1], stdout=subprocess.PIPE)
+            extract = subprocess.run(['tar', '-xf', '-', '-C', str(source)], stdin=archive.stdout)
+            archive.stdout.close()
+            if archive.wait() or extract.returncode:
+                raise RuntimeError('committed source extraction failed')
         assert not (source / 'kernel/ebpfos/memory_control.c').exists()
-        shutil.copyfile(CANONICAL / 'kernel.config', image / '.config')
+        if not args.resume:
+            shutil.copyfile(CANONICAL / 'kernel.config', image / '.config')
         make = ['make', '-C', str(source), 'O=' + str(image), 'LLVM=-18',
                 'PAHOLE=' + str(ROOT / '.build/pahole-globals-upstream/build/pahole'), '-j' + str(args.jobs)]
         command([*make, 'olddefconfig'], 'configuration')
