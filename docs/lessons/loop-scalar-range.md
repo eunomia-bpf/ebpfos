@@ -6,6 +6,10 @@ A transformation can preserve the number of source iterations while changing the
 
 The 2026-10-07 [exact-count idiom](../idioms/exact-loop-counts.md) records SHA pointer-end normalization and a backward-copy regression: replacing its scalar remaining-count test led to offset -1 rejection in `results/p-asm-copy-chain-20261007/bpf-verifier.log`. The [P iterator archive](../history/2026-10-10-p-planner-rounds.md) records `reusable_anon_vma` losing bounds when an iterator-loaded scalar rebuilt a source PHI. [U history](../history/2026-10-10-u-imports-rounds.md) separately records overbroad LCSSA cleanup.
 
+An earlier 2026-10-03 failure in [29149e2b](https://github.com/eunomia-bpf/ebpfos/commit/29149e2b) and [the staged-output report](../history/runtime-before-end-state/composed-writeback.md) lost a checked scalar bound before calling unchanged `set_normalized_timespec64`: the first bounded entry reloaded the frame scalar rather than passing the checked SSA value. The unbounded trial had exhausted verifier logging. Passing the checked value repaired the recorded bounded entry; `results/r-output-copy-20261003/{bounded-reuse,eleven}/console.log` records real KVM admission and six compiled calls for that provider, with zero fallback in the final run. Its accepted interval was ±4,000,000,000; other inputs went native. This was a historical partial route, not full-domain compilation, and staging/fallback are retired.
+
+Inference: a newly loaded value did not inherit the branch fact about the earlier value. Keeping the checked SSA operand preserves verifier-visible correspondence cheaply; globally inventing a bound would change valid Linux behavior. Today's compiler must preserve full-domain source work through checked scalar relations or faithful compiled continuations, and stock verification still decides acceptance. Short bounded tests cannot establish that all loop inputs compile or predict continuation cost.
+
 ## Root cause
 
 Inference: exact arithmetic equivalence did not preserve verifier-visible correlations between cursor, count and index. The actual verifier facts, not just loop trip count, determined admission.
