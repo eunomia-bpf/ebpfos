@@ -8393,6 +8393,7 @@ p-next-20261006/full-candidate/build.tsv,0,json,columns[4],entry
 p-next-20261006/full-candidate/build.tsv,0,json,columns[5],object
 p-next-20261006/full-candidate/build.tsv,0,json,malformed_rows,0
 p-next-20261006/full-candidate/build.tsv,0,json,header_recognized,true
+p-next-20261006/full-candidate/build.tsv,0,json,preface.length,0
 p-next-20261006/full-candidate/build.tsv,0,json,schema_known,true
 p-next-20261006/full-candidate/build.tsv,0,json,schema_source,named header
 p-next-20261006/full-candidate/build.tsv,0,json,counts.stage.built,778
@@ -8459,946 +8460,797 @@ p-next-20261006/full-candidate/build.tsv,0,json,"counts.reason.error: <unknown>:
 p-next-20261006/full-candidate/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x61143734e8c0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 p-next-20261006/full-candidate/build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x63cc8896cbe0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 p-next-20261006/full-candidate/build.tsv,0,json,outcomes.length,992
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[0].id,12895
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[0].function,____fput
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[0].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[0].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[0].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[1].id,13331
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[1].function,___d_drop
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[1].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[1].reason,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[1].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[2].id,12466
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[2].function,___free_pages
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[2].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[2].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[2].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[3].id,12646
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[3].function,___slab_alloc
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[3].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[3].reason,native_argument_count
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[3].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[4].id,4304
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[4].function,___task_rq_lock
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[4].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[4].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[4].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[5].id,4611
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[5].function,__accumulate_pelt_segments
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[5].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[5].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[5].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[6].id,12438
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[6].function,__alloc_frozen_pages_noprof
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[6].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[6].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[6].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[7].id,11844
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[7].function,__anon_vma_interval_tree_augment_rotate
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[7].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[7].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[7].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[8].id,12224
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[8].function,__anon_vma_prepare
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[8].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[8].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[8].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[9].id,2742
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[9].function,__cleanup_sighand
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[9].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[9].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[9].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[10].id,927
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[10].function,__common_interrupt
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[10].stage,extract
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[10].reason,unavailable_native_import
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[10].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[11].id,13374
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[11].function,__d_alloc
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[11].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[11].reason,<inline asm>:1:2: error: invalid register/token name
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[11].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[12].id,13334
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[12].function,__d_free
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[12].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[12].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[12].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[13].id,13357
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[13].function,__d_instantiate
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[13].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[13].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[13].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[14].id,13383
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[14].function,__d_lookup
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[14].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[14].reason,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[14].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[15].id,13392
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[15].function,__d_lookup_rcu
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[15].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[15].reason,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[15].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[16].id,13364
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[16].function,__d_lookup_unhash
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[16].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[16].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[16].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[17].id,13365
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[17].function,__d_rehash
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[17].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[17].reason,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[17].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[18].id,2087
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[18].function,__default_send_IPI_dest_field
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[18].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[18].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[18].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[19].id,13329
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[19].function,__dentry_kill
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[19].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[19].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[19].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[20].id,4488
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[20].function,__dequeue_entity
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[20].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[20].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[20].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[21].id,3195
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[21].function,__dequeue_signal
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[21].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[21].reason,native_parameter_type
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[21].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[22].id,11997
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[22].function,__do_fault
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[22].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[22].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[22].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[23].id,13105
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[23].function,__do_pipe_flags
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[23].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[23].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[23].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[24].id,2940
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[24].function,__do_wait
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[24].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[24].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[24].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[25].id,4489
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[25].function,__enqueue_entity
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[25].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[25].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[25].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[26].id,13588
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[26].function,__file_ref_put
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[26].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[26].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[26].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[27].id,13129
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[27].function,__filename_parentat
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[27].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[27].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[27].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[28].id,6736
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[28].function,__flush_smp_call_function_queue
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[28].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[28].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[28].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[29].id,11180
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[29].function,__folio_batch_add_and_move
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[29].stage,lower
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[29].reason,opt: /workspaces/repository/.build/m2-unified-c850/unified/units/units/11180.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3')
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[29].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[30].id,13146
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[30].function,__follow_mount_rcu
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[30].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[30].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[30].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[31].id,12897
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[31].function,__fput
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[31].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[31].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[31].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[32].id,12893
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[32].function,__fput_deferred
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[32].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[32].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[32].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[33].id,12470
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[33].function,__free_frozen_pages
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[33].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[33].reason,"error: kernel-src/mm/page_alloc.c:2965:8: in function __free_frozen_pages void (ptr, i32, i32, ptr): 0x5a1c1d6086f0: i64 = GlobalAddress<ptr @free_frozen_page_commit> 0, kernel-src/mm/page_alloc.c:2965:8 too many arguments"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[33].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[34].id,12641
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[34].function,__free_slab
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[34].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[34].reason,native_btf_function_count_0
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[34].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[35].id,14313
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[35].function,__fs_parse
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[35].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[35].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[35].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[36].id,13579
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[36].function,__get_file_rcu
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[36].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[36].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[36].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[37].id,12453
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[37].function,__get_pfnblock_flags_mask
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[37].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[37].reason,native_btf_function_count_0
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[37].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[38].id,12087
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[38].function,__get_unmapped_area
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[38].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[38].reason,"error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x58800ed29c90: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[38].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[39].id,11884
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[39].function,__get_user_pages
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[39].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[39].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[39].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[40].id,12285
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[40].function,__get_vm_area_node
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[40].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[40].reason,"error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5ac6d76fe6b0: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[40].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[41].id,5358
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[41].function,__handle_irq_event_percpu
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[41].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[41].reason,<inline asm>:1:2: error: invalid register/token name
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[41].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[42].id,6348
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[42].function,__hrtimer_get_next_event
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[42].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[42].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[42].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[43].id,6375
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[43].function,__hrtimer_run_queues
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[43].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[43].reason,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/pid.c:0:0: in function __SCT__tp_func_irq_matrix_reserve void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[43].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[44].id,6362
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[44].function,__hrtimer_setup
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[44].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[44].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[44].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[45].id,12854
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[45].function,__kernel_read
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[45].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[45].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[45].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[46].id,12672
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[46].function,__kmalloc_cache_node_noprof
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[46].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[46].reason,LLVM ERROR: publish_entry_nonstruct_pointer_result
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[46].entry,ebpfos_function_entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[47].id,12671
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[47].function,__kmalloc_cache_noprof
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[47].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[47].reason,LLVM ERROR: publish_entry_nonstruct_pointer_result
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[47].entry,ebpfos_function_entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[48].id,12669
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[48].function,__kmalloc_node_noprof
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[48].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[48].reason,LLVM ERROR: publish_entry_nonstruct_pointer_result
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[48].entry,ebpfos_function_entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[49].id,12649
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[49].function,__kmalloc_node_track_caller_noprof
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[49].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[49].reason,LLVM ERROR: publish_entry_nonstruct_pointer_result
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[49].entry,ebpfos_function_entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[50].id,12668
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[50].function,__kmalloc_noprof
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[50].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[50].reason,LLVM ERROR: publish_entry_nonstruct_pointer_result
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[50].entry,ebpfos_function_entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[51].id,12663
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[51].function,__kmem_cache_free_bulk
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[51].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[51].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[51].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[52].id,12631
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[52].function,__kvmalloc_node_noprof
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[52].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[52].reason,LLVM ERROR: publish_entry_nonstruct_pointer_result
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[52].entry,ebpfos_function_entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[53].id,13686
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[53].function,__legitimize_mnt
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[53].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[53].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[53].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[54].id,13139
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[54].function,__legitimize_path
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[54].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[54].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[54].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[55].id,2993
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[55].function,__local_bh_enable_ip
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[55].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[55].reason,error: couldn't allocate output register for constraint '{rsp}' at line 2158891765
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[55].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[56].id,13634
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[56].function,__lookup_mnt
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[56].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[56].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[56].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[57].id,13155
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[57].function,__lookup_slow
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[57].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[57].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[57].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[58].id,14111
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[58].function,__mark_inode_dirty
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[58].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[58].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[58].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[59].id,12418
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[59].function,__mmap_complete
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[59].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[59].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[59].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[60].id,2712
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[60].function,__mmdrop
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[60].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[60].reason,"error: kernel-src/kernel/fork.c:635:4: in function __mmdrop void (ptr, ptr): 0x63f82af39880: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/fork.c:635:4 @[ kernel-src/kernel/fork.c:733:2 ] too many arguments"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[60].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[61].id,11526
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[61].function,__mod_zone_page_state
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[61].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[61].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[61].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[62].id,5826
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[62].function,__note_gp_changes
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[62].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[62].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[62].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[63].id,3934
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[63].function,__ns_ref_active_get
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[63].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[63].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[63].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[64].id,3933
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[64].function,__ns_ref_active_put
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[64].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[64].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[64].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[65].id,11176
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[65].function,__page_cache_release
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[65].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[65].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[65].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[66].id,11969
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[66].function,__pmd_alloc
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[66].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[66].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[66].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[67].id,11965
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[67].function,__pte_alloc
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[67].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[67].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[67].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[68].id,12190
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[68].function,__pte_offset_map
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[68].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[68].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[68].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[69].id,3128
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[69].function,__ptrace_may_access
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[69].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[69].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[69].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[70].id,11968
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[70].function,__pud_alloc
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[70].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[70].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[70].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[71].id,12225
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[71].function,__put_anon_vma
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[71].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[71].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[71].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[72].id,3988
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[72].function,__put_cred
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[72].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[72].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[72].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[73].id,13570
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[73].function,__put_unused_fd
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[73].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[73].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[73].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[74].id,6345
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[74].function,__remove_hrtimer
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[74].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[74].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[74].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[75].id,12386
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[75].function,__remove_shared_vm_struct
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[75].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[75].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[75].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[76].id,4317
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[76].function,__resched_curr
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[76].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[76].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[76].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[77].id,4504
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[77].function,__sched_balance_update_blocked_averages
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[77].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[77].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[77].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[78].id,4394
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[78].function,__sched_fork
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[78].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[78].reason,native_btf_function_count_0
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[78].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[79].id,3172
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[79].function,__send_signal_locked
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[79].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[79].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[79].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[80].id,3161
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[80].function,__set_current_blocked
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[80].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[80].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[80].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[81].id,3162
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[81].function,__set_task_blocked
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[81].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[81].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[81].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[82].id,13053
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[82].function,__set_task_comm
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[82].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[82].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[82].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[83].id,3179
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[83].function,__sigqueue_free
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[83].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[83].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[83].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[84].id,6733
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[84].function,__smp_call_single_queue
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[84].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[84].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[84].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[85].id,12394
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[85].function,__split_vma
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[85].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[85].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[85].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[86].id,13189
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[86].function,__start_dirop
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[86].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[86].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[86].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[87].id,2018
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[87].function,__sysvec_apic_timer_interrupt
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[87].stage,extract
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[87].reason,unavailable_native_import
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[87].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[88].id,1906
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[88].function,__sysvec_call_function_single
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[88].stage,extract
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[88].reason,unavailable_native_import
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[88].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[89].id,3553
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[89].function,__task_pid_nr_ns
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[89].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[89].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[89].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[90].id,6453
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[90].function,__timekeeping_advance
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[90].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[90].reason,native_btf_function_count_0
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[90].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[91].id,12135
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[91].function,__tlb_gather_mmu
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[91].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[91].reason,native_argument_count
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[91].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[92].id,12124
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[92].function,__tlb_remove_folio_pages_size
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[92].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[92].reason,native_argument_count
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[92].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[93].id,13148
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[93].function,__traverse_mounts
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[93].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[93].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[93].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[94].id,6303
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[94].function,__try_to_del_timer_sync
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[94].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[94].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[94].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[95].id,18139
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[95].function,__uart_start
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[95].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[95].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[95].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[96].id,13716
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[96].function,__unlock_mount
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[96].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[96].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[96].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[97].id,4627
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[97].function,__update_load_avg_blocked_se
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[97].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[97].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[97].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[98].id,4630
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[98].function,__update_load_avg_cfs_rq
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[98].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[98].reason,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/sched/build_policy.c:0:0: in function __SCT__tp_func_x86_fpu_regs_deactivated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[98].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[99].id,4629
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[99].function,__update_load_avg_se
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[99].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[99].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[99].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[100].id,13831
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[100].function,__vfs_getxattr
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[100].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[100].reason,"error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5d6a79242290: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[100].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[101].id,11507
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[101].function,__vm_enough_memory
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[101].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[101].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[101].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[102].id,12424
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[102].function,__vm_munmap
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[102].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[102].reason,"error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x61ac096420d0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[102].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[103].id,12387
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[103].function,__vma_link_file
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[103].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[103].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[103].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[104].id,11930
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[104].function,__vma_start_exclude_readers
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[104].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[104].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[104].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[105].id,11929
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[105].function,__vma_start_write
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[105].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[105].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[105].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[106].id,12283
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[106].function,__vmalloc_node_noprof
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[106].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[106].reason,LLVM ERROR: publish_entry_nonstruct_pointer_result
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[106].entry,ebpfos_function_entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[107].id,12284
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[107].function,__vmalloc_node_range_noprof
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[107].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[107].reason,LLVM ERROR: publish_entry_nonstruct_pointer_result
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[107].entry,ebpfos_function_entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[108].id,12287
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[108].function,__vmap_pages_range_noflush
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[108].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[108].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[108].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[109].id,11994
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[109].function,__vmf_anon_prepare
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[109].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[109].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[109].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[110].id,4763
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[110].function,__wake_up_bit
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[110].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[110].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[110].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[111].id,4765
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[111].function,__wake_up_common
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[111].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[111].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[111].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[112].id,4764
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[112].function,__wake_up_common_lock
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[112].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[112].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[112].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[113].id,1320
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[113].function,__x64_sys_arch_prctl
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[113].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[113].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[113].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[114].id,12084
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[114].function,__x64_sys_brk
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[114].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[114].reason,"error: kernel-src/mm/mmap.c:174:7: in function __x64_sys_brk void (ptr, ptr): 0x617bcc4b5060: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/mmap.c:174:7 @[ kernel-src/mm/mmap.c:116:1 @[ kernel-src/mm/mmap.c:116:1 ] ] too many arguments"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[114].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[115].id,2766
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[115].function,__x64_sys_clone
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[115].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[115].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[115].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[116].id,12832
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[116].function,__x64_sys_close
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[116].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[116].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[116].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[117].id,13610
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[117].function,__x64_sys_dup2
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[117].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[117].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[117].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[118].id,13068
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[118].function,__x64_sys_execve
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[118].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[118].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[118].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[119].id,2937
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[119].function,__x64_sys_exit_group
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[119].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[119].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[119].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[120].id,13286
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[120].function,__x64_sys_fcntl
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[120].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[120].reason,error: couldn't allocate output register for constraint '{cx}' at line 5116026
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[120].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[121].id,3299
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[121].function,__x64_sys_getppid
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[121].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[121].reason,native_btf_function_count_0
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[121].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[122].id,18429
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[122].function,__x64_sys_getrandom
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[122].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[122].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[122].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[123].id,1070
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[123].function,__x64_sys_mmap
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[123].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[123].reason,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:89:9: in function __x64_sys_mmap void (ptr, ptr): 0x5badc7760460: i64 = GlobalAddress<ptr @ksys_mmap_pgoff> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:89:9 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 ] ] too many arguments"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[123].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[124].id,13739
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[124].function,__x64_sys_mount
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[124].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[124].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[124].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[125].id,13025
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[125].function,__x64_sys_newfstatat
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[125].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[125].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[125].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[126].id,3312
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[126].function,__x64_sys_newuname
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[126].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[126].reason,error: couldn't allocate output register for constraint '{cx}' at line 5116026
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[126].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[127].id,12829
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[127].function,__x64_sys_openat
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[127].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[127].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[127].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[128].id,3333
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[128].function,__x64_sys_prctl
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[128].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[128].reason,error: couldn't allocate output register for constraint '{cx}' at line 5116026
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[128].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[129].id,3322
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[129].function,__x64_sys_prlimit64
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[129].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[129].reason,error: couldn't allocate output register for constraint '{cx}' at line 5116026
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[129].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[130].id,3901
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[130].function,__x64_sys_rseq
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[130].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[130].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[130].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[131].id,3267
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[131].function,__x64_sys_rt_sigaction
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[131].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[131].reason,error: couldn't allocate output register for constraint '{cx}' at line 5116026
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[131].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[132].id,758
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[132].function,__x64_sys_rt_sigreturn
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[132].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[132].reason,native_btf_function_count_0
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[132].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[133].id,12889
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[133].function,__x64_sys_sendfile64
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[133].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[133].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[133].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[134].id,13264
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[134].function,__x64_sys_symlink
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[134].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[134].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[134].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[135].id,2950
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[135].function,__x64_sys_wait4
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[135].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[135].reason,error: couldn't allocate output register for constraint '{cx}' at line 5116026
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[135].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[136].id,11958
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[136].function,__zap_vma_range
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[136].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[136].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[136].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[137].id,12444
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[137].function,__zone_watermark_ok
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[137].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[137].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[137].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[138].id,18407
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[138].function,_get_random_bytes
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[138].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[138].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[138].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[139].id,12117
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[139].function,_install_special_mapping
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[139].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[139].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[139].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[140].id,5058
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[140].function,_raw_read_lock
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[140].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[140].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[140].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[141].id,5053
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[141].function,_raw_read_unlock
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[141].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[141].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[141].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[142].id,5049
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[142].function,_raw_spin_lock
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[142].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[142].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[142].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[143].id,5047
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[143].function,_raw_spin_lock_irq
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[143].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[143].reason,<inline asm>:1:2: error: invalid register/token name
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[143].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[144].id,5046
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[144].function,_raw_spin_lock_irqsave
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[144].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[144].reason,<inline asm>:1:2: error: invalid register/token name
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[144].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[145].id,5045
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[145].function,_raw_spin_trylock
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[145].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[145].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[145].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[146].id,5043
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[146].function,_raw_spin_unlock
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[146].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[146].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[146].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[147].id,5041
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[147].function,_raw_spin_unlock_irq
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[147].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[147].reason,<inline asm>:1:2: error: invalid register/token name
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[147].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[148].id,5040
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[148].function,_raw_spin_unlock_irqrestore
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[148].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[148].reason,<inline asm>:1:2: error: invalid register/token name
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[148].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[149].id,5037
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[149].function,_raw_write_lock_irq
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[149].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[149].reason,<inline asm>:1:2: error: invalid register/token name
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[149].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[150].id,5031
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[150].function,_raw_write_unlock_irq
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[150].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[150].reason,<inline asm>:1:2: error: invalid register/token name
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[150].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[151].id,4687
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[151].function,account_process_tick
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[151].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[151].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[151].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[152].id,4683
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[152].function,account_system_time
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[152].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[152].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[152].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[153].id,13042
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[153].function,acct_arg_size
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[153].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[153].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[153].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[154].id,4311
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[154].function,activate_task
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[154].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[154].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[154].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[155].id,18418
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[155].function,add_device_randomness
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[155].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[155].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[155].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[156].id,18413
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[156].function,add_interrupt_randomness
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[156].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[156].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[156].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[157].id,4828
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[157].function,add_wait_queue
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[157].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[157].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[157].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[158].id,13061
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[158].function,alloc_bprm
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[158].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[158].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[158].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[159].id,12908
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[159].function,alloc_empty_file
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[159].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[159].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[159].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[160].id,13567
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[160].function,alloc_fd
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[160].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[160].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[160].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[161].id,12907
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[161].function,alloc_file
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[161].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[161].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[161].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[162].id,12913
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[162].function,alloc_file_clone
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[162].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[162].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[162].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[163].id,12906
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[163].function,alloc_file_pseudo
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[163].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[163].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[163].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[164].id,12645
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[164].function,alloc_from_pcs
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[164].stage,entry
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[164].reason,native_argument_count
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[164].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[165].id,14293
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[165].function,alloc_fs_context
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[165].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[165].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[165].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[166].id,13457
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[166].function,alloc_inode
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[166].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[166].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[166].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[167].id,12154
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[167].function,alloc_new_pud
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[167].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[167].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[167].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[168].id,3564
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[168].function,alloc_pid
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[168].stage,lower
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[168].reason,opt: /workspaces/repository/.build/m2-unified-c850/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3')
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[168].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[169].id,13089
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[169].function,alloc_pipe_info
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[169].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[169].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[169].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[170].id,13630
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[170].function,alloc_vfsmnt
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[170].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[170].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[170].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[171].id,12313
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[171].function,alloc_vmap_area
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[171].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[171].reason,"error: kernel-src/include/trace/events/vmalloc.h:23:1: in function alloc_vmap_area void (ptr): 0x62ef128923e0: i64 = GlobalAddress<ptr @__do_trace_alloc_vmap_area> 0, kernel-src/include/trace/events/vmalloc.h:23:1 @[ kernel-src/mm/vmalloc.c:2085:2 ] too many arguments"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[171].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[172].id,13102
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[172].function,anon_pipe_buf_release
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[172].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[172].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[172].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[173].id,13101
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[173].function,anon_pipe_put_page
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[173].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[173].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[173].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[174].id,13093
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[174].function,anon_pipe_read
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[174].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[174].reason,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_cpu_frequency_limits void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[174].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[175].id,13094
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[175].function,anon_pipe_write
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[175].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[175].reason,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_initcall_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[175].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[176].id,12226
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[176].function,anon_vma_clone
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[176].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[176].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[176].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[177].id,12227
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[177].function,anon_vma_fork
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[177].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[177].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[177].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[178].id,11843
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[178].function,anon_vma_interval_tree_insert
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[178].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[178].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[178].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[179].id,11845
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[179].function,anon_vma_interval_tree_remove
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[179].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[179].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[179].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[180].id,2140
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[180].function,apic_ack_edge
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[180].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[180].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[180].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[181].id,2148
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[181].function,apic_ack_irq
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[181].stage,extract
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[181].reason,unavailable_native_import
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[181].entry,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[182].id,1317
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[182].function,arch_align_stack
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[182].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[182].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[182].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[183].id,4558
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[183].function,arch_cpu_idle_exit
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[183].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[183].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[183].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[184].id,754
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[184].function,arch_do_signal_or_restart
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[184].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[184].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[184].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[185].id,1072
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[185].function,arch_get_unmapped_area_topdown
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[185].stage,codegen
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[185].reason,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:239:9: in function arch_get_unmapped_area_topdown void (ptr): 0x63cb9e064c50: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:239:9 too many arguments"
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[185].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[186].id,2471
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[186].function,arch_pick_mmap_layout
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[186].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[186].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[186].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[187].id,1654
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[187].function,arch_scale_freq_tick
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[187].stage,built
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[187].reason,
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[187].entry,ebpfos_program
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[188].id,1299
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[188].function,arch_setup_new_exec
-p-next-20261006/full-candidate/build.tsv,0,json,outcomes[188].stage,built
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.,778
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.native_argument_count,15
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,11
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,28
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/m2-unified-c850/unified/units/units/11180.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.[long values],43
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x58800ed29c90: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5ac6d76fe6b0: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158891765,1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5d6a79242290: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x61ac096420d0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5116026,13
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/m2-unified-c850/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1747534,1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989",1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2392:9: in function ebpfos_program i32 (ptr): only small returns supported,1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151111724,3
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x57af840a01a0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x626a0a12f630: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2149274667,1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158972493,1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5894141,1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x622165db4ac0: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x642bd9368030: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2837:8: in function ebpfos_program i32 (ptr): only small returns supported,1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x593aa5709690: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3848177,1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x62c4eed902e0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/m2-unified-c850/unified/units/units/11188.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x5f4b4dad3550: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x5cb0649f95a0: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3397269,1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149593639,1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158957665,1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151041771,1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x595c6ef93270: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x5ee04be21240: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149122508,1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149605593,1
+p-next-20261006/full-candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2387014,1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x61143734e8c0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x63cc8896cbe0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
+p-next-20261006/full-candidate/build.tsv,0,json,small_rows.length,992
+p-next-20261006/full-candidate/13380-program-entry.json,0,json,d_make_persistent.argument_words,2
+p-next-20261006/full-candidate/13380-program-entry.json,0,json,d_make_persistent.attach_btf_id,37231
+p-next-20261006/full-candidate/13380-program-entry.json,0,json,d_make_persistent.entry,ebpfos_program
+p-next-20261006/full-candidate/13380-program-entry.json,0,json,d_make_persistent.entry_mode,typed-native-context
+p-next-20261006/full-candidate/13380-program-entry.json,0,json,d_make_persistent.expected_attach_type,24
+p-next-20261006/full-candidate/13380-program-entry.json,0,json,d_make_persistent.program_type,26
+p-next-20261006/full-candidate/13380-program-entry.json,0,json,d_make_persistent.role,37231
+p-next-20261006/full-candidate/13380-program-entry.json,0,json,d_make_persistent.source,d_make_persistent
+p-next-20261006/full-candidate/13380-program-entry.json,0,json,d_make_persistent.typed_entry,
+p-next-20261006/full-candidate/13668-program-entry.json,0,json,mnt_drop_write.argument_words,1
+p-next-20261006/full-candidate/13668-program-entry.json,0,json,mnt_drop_write.attach_btf_id,46327
+p-next-20261006/full-candidate/13668-program-entry.json,0,json,mnt_drop_write.entry,ebpfos_program
+p-next-20261006/full-candidate/13668-program-entry.json,0,json,mnt_drop_write.entry_mode,typed-native-context
+p-next-20261006/full-candidate/13668-program-entry.json,0,json,mnt_drop_write.expected_attach_type,24
+p-next-20261006/full-candidate/13668-program-entry.json,0,json,mnt_drop_write.program_type,26
+p-next-20261006/full-candidate/13668-program-entry.json,0,json,mnt_drop_write.role,46327
+p-next-20261006/full-candidate/13668-program-entry.json,0,json,mnt_drop_write.source,mnt_drop_write
+p-next-20261006/full-candidate/13668-program-entry.json,0,json,mnt_drop_write.typed_entry,
+p-next-20261006/full-candidate/12764-program-entry.json,0,json,memfd_check_seals_mmap.argument_words,2
+p-next-20261006/full-candidate/12764-program-entry.json,0,json,memfd_check_seals_mmap.attach_btf_id,46074
+p-next-20261006/full-candidate/12764-program-entry.json,0,json,memfd_check_seals_mmap.entry,ebpfos_program
+p-next-20261006/full-candidate/12764-program-entry.json,0,json,memfd_check_seals_mmap.entry_mode,typed-native-context
+p-next-20261006/full-candidate/12764-program-entry.json,0,json,memfd_check_seals_mmap.expected_attach_type,24
+p-next-20261006/full-candidate/12764-program-entry.json,0,json,memfd_check_seals_mmap.program_type,26
+p-next-20261006/full-candidate/12764-program-entry.json,0,json,memfd_check_seals_mmap.role,46074
+p-next-20261006/full-candidate/12764-program-entry.json,0,json,memfd_check_seals_mmap.source,memfd_check_seals_mmap
+p-next-20261006/full-candidate/12764-program-entry.json,0,json,memfd_check_seals_mmap.typed_entry,
+p-next-20261006/full-candidate/12461-program-entry.json,0,json,prep_new_page.argument_words,4
+p-next-20261006/full-candidate/12461-program-entry.json,0,json,prep_new_page.attach_btf_id,49326
+p-next-20261006/full-candidate/12461-program-entry.json,0,json,prep_new_page.entry,ebpfos_program
+p-next-20261006/full-candidate/12461-program-entry.json,0,json,prep_new_page.entry_mode,typed-native-context
+p-next-20261006/full-candidate/12461-program-entry.json,0,json,prep_new_page.expected_attach_type,24
+p-next-20261006/full-candidate/12461-program-entry.json,0,json,prep_new_page.program_type,26
+p-next-20261006/full-candidate/12461-program-entry.json,0,json,prep_new_page.role,49326
+p-next-20261006/full-candidate/12461-program-entry.json,0,json,prep_new_page.source,prep_new_page
+p-next-20261006/full-candidate/12461-program-entry.json,0,json,prep_new_page.typed_entry,
+p-next-20261006/full-candidate/12633-program-entry.json,0,json,kfree.argument_words,1
+p-next-20261006/full-candidate/12633-program-entry.json,0,json,kfree.attach_btf_id,44829
+p-next-20261006/full-candidate/12633-program-entry.json,0,json,kfree.entry,ebpfos_program
+p-next-20261006/full-candidate/12633-program-entry.json,0,json,kfree.entry_mode,typed-export
+p-next-20261006/full-candidate/12633-program-entry.json,0,json,kfree.expected_attach_type,24
+p-next-20261006/full-candidate/12633-program-entry.json,0,json,kfree.program_type,26
+p-next-20261006/full-candidate/12633-program-entry.json,0,json,kfree.role,44829
+p-next-20261006/full-candidate/12633-program-entry.json,0,json,kfree.source,kfree
+p-next-20261006/full-candidate/12633-program-entry.json,0,json,kfree.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/4629-program-entry.json,0,json,__update_load_avg_se.argument_words,3
+p-next-20261006/full-candidate/4629-program-entry.json,0,json,__update_load_avg_se.attach_btf_id,28469
+p-next-20261006/full-candidate/4629-program-entry.json,0,json,__update_load_avg_se.entry,ebpfos_program
+p-next-20261006/full-candidate/4629-program-entry.json,0,json,__update_load_avg_se.entry_mode,typed-export
+p-next-20261006/full-candidate/4629-program-entry.json,0,json,__update_load_avg_se.expected_attach_type,24
+p-next-20261006/full-candidate/4629-program-entry.json,0,json,__update_load_avg_se.program_type,26
+p-next-20261006/full-candidate/4629-program-entry.json,0,json,__update_load_avg_se.role,28469
+p-next-20261006/full-candidate/4629-program-entry.json,0,json,__update_load_avg_se.source,__update_load_avg_se
+p-next-20261006/full-candidate/4629-program-entry.json,0,json,__update_load_avg_se.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/5841-program-entry.json,0,json,rcu_report_qs_rnp.argument_words,4
+p-next-20261006/full-candidate/5841-program-entry.json,0,json,rcu_report_qs_rnp.attach_btf_id,51019
+p-next-20261006/full-candidate/5841-program-entry.json,0,json,rcu_report_qs_rnp.entry,ebpfos_program
+p-next-20261006/full-candidate/5841-program-entry.json,0,json,rcu_report_qs_rnp.entry_mode,typed-export
+p-next-20261006/full-candidate/5841-program-entry.json,0,json,rcu_report_qs_rnp.expected_attach_type,24
+p-next-20261006/full-candidate/5841-program-entry.json,0,json,rcu_report_qs_rnp.program_type,26
+p-next-20261006/full-candidate/5841-program-entry.json,0,json,rcu_report_qs_rnp.role,51019
+p-next-20261006/full-candidate/5841-program-entry.json,0,json,rcu_report_qs_rnp.source,rcu_report_qs_rnp
+p-next-20261006/full-candidate/5841-program-entry.json,0,json,rcu_report_qs_rnp.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/17606-program-entry.json,0,json,tty_write_lock.argument_words,2
+p-next-20261006/full-candidate/17606-program-entry.json,0,json,tty_write_lock.attach_btf_id,57297
+p-next-20261006/full-candidate/17606-program-entry.json,0,json,tty_write_lock.entry,ebpfos_program
+p-next-20261006/full-candidate/17606-program-entry.json,0,json,tty_write_lock.entry_mode,typed-export
+p-next-20261006/full-candidate/17606-program-entry.json,0,json,tty_write_lock.expected_attach_type,24
+p-next-20261006/full-candidate/17606-program-entry.json,0,json,tty_write_lock.program_type,26
+p-next-20261006/full-candidate/17606-program-entry.json,0,json,tty_write_lock.role,57297
+p-next-20261006/full-candidate/17606-program-entry.json,0,json,tty_write_lock.source,tty_write_lock
+p-next-20261006/full-candidate/17606-program-entry.json,0,json,tty_write_lock.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/12391-program-entry.json,0,json,vms_gather_munmap_vmas.argument_words,2
+p-next-20261006/full-candidate/12391-program-entry.json,0,json,vms_gather_munmap_vmas.attach_btf_id,58495
+p-next-20261006/full-candidate/12391-program-entry.json,0,json,vms_gather_munmap_vmas.entry,ebpfos_program
+p-next-20261006/full-candidate/12391-program-entry.json,0,json,vms_gather_munmap_vmas.entry_mode,typed-export
+p-next-20261006/full-candidate/12391-program-entry.json,0,json,vms_gather_munmap_vmas.expected_attach_type,24
+p-next-20261006/full-candidate/12391-program-entry.json,0,json,vms_gather_munmap_vmas.program_type,26
+p-next-20261006/full-candidate/12391-program-entry.json,0,json,vms_gather_munmap_vmas.role,58495
+p-next-20261006/full-candidate/12391-program-entry.json,0,json,vms_gather_munmap_vmas.source,vms_gather_munmap_vmas
+p-next-20261006/full-candidate/12391-program-entry.json,0,json,vms_gather_munmap_vmas.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/6305-program-entry.json,0,json,detach_if_pending.argument_words,3
+p-next-20261006/full-candidate/6305-program-entry.json,0,json,detach_if_pending.attach_btf_id,37485
+p-next-20261006/full-candidate/6305-program-entry.json,0,json,detach_if_pending.entry,ebpfos_program
+p-next-20261006/full-candidate/6305-program-entry.json,0,json,detach_if_pending.entry_mode,typed-export
+p-next-20261006/full-candidate/6305-program-entry.json,0,json,detach_if_pending.expected_attach_type,24
+p-next-20261006/full-candidate/6305-program-entry.json,0,json,detach_if_pending.program_type,26
+p-next-20261006/full-candidate/6305-program-entry.json,0,json,detach_if_pending.role,37485
+p-next-20261006/full-candidate/6305-program-entry.json,0,json,detach_if_pending.source,detach_if_pending
+p-next-20261006/full-candidate/6305-program-entry.json,0,json,detach_if_pending.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/17734-program-entry.json,0,json,tty_ldisc_ref_wait.argument_words,1
+p-next-20261006/full-candidate/17734-program-entry.json,0,json,tty_ldisc_ref_wait.attach_btf_id,57194
+p-next-20261006/full-candidate/17734-program-entry.json,0,json,tty_ldisc_ref_wait.entry,ebpfos_program
+p-next-20261006/full-candidate/17734-program-entry.json,0,json,tty_ldisc_ref_wait.entry_mode,typed-pointer-context
+p-next-20261006/full-candidate/17734-program-entry.json,0,json,tty_ldisc_ref_wait.expected_attach_type,24
+p-next-20261006/full-candidate/17734-program-entry.json,0,json,tty_ldisc_ref_wait.program_type,26
+p-next-20261006/full-candidate/17734-program-entry.json,0,json,tty_ldisc_ref_wait.role,57194
+p-next-20261006/full-candidate/17734-program-entry.json,0,json,tty_ldisc_ref_wait.source,tty_ldisc_ref_wait
+p-next-20261006/full-candidate/17734-program-entry.json,0,json,tty_ldisc_ref_wait.typed_entry,ebpfos_typed_body
+p-next-20261006/full-candidate/13148-program-entry.json,0,json,__traverse_mounts.argument_words,5
+p-next-20261006/full-candidate/13148-program-entry.json,0,json,__traverse_mounts.attach_btf_id,28436
+p-next-20261006/full-candidate/13148-program-entry.json,0,json,__traverse_mounts.entry,ebpfos_program
+p-next-20261006/full-candidate/13148-program-entry.json,0,json,__traverse_mounts.entry_mode,typed-native-context
+p-next-20261006/full-candidate/13148-program-entry.json,0,json,__traverse_mounts.expected_attach_type,24
+p-next-20261006/full-candidate/13148-program-entry.json,0,json,__traverse_mounts.program_type,26
+p-next-20261006/full-candidate/13148-program-entry.json,0,json,__traverse_mounts.role,28436
+p-next-20261006/full-candidate/13148-program-entry.json,0,json,__traverse_mounts.source,__traverse_mounts
+p-next-20261006/full-candidate/13148-program-entry.json,0,json,__traverse_mounts.typed_entry,
+p-next-20261006/full-candidate/19141-program-entry.json,0,json,devtmpfs_init_fs_context.argument_words,1
+p-next-20261006/full-candidate/19141-program-entry.json,0,json,devtmpfs_init_fs_context.attach_btf_id,38053
+p-next-20261006/full-candidate/19141-program-entry.json,0,json,devtmpfs_init_fs_context.entry,ebpfos_program
+p-next-20261006/full-candidate/19141-program-entry.json,0,json,devtmpfs_init_fs_context.entry_mode,typed-export
+p-next-20261006/full-candidate/19141-program-entry.json,0,json,devtmpfs_init_fs_context.expected_attach_type,24
+p-next-20261006/full-candidate/19141-program-entry.json,0,json,devtmpfs_init_fs_context.program_type,26
+p-next-20261006/full-candidate/19141-program-entry.json,0,json,devtmpfs_init_fs_context.role,38053
+p-next-20261006/full-candidate/19141-program-entry.json,0,json,devtmpfs_init_fs_context.source,devtmpfs_init_fs_context
+p-next-20261006/full-candidate/19141-program-entry.json,0,json,devtmpfs_init_fs_context.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/13028-program-entry.json,0,json,do_readlinkat.argument_words,4
+p-next-20261006/full-candidate/13028-program-entry.json,0,json,do_readlinkat.attach_btf_id,38420
+p-next-20261006/full-candidate/13028-program-entry.json,0,json,do_readlinkat.entry,ebpfos_program
+p-next-20261006/full-candidate/13028-program-entry.json,0,json,do_readlinkat.entry_mode,typed-export
+p-next-20261006/full-candidate/13028-program-entry.json,0,json,do_readlinkat.expected_attach_type,24
+p-next-20261006/full-candidate/13028-program-entry.json,0,json,do_readlinkat.program_type,26
+p-next-20261006/full-candidate/13028-program-entry.json,0,json,do_readlinkat.role,38420
+p-next-20261006/full-candidate/13028-program-entry.json,0,json,do_readlinkat.source,do_readlinkat
+p-next-20261006/full-candidate/13028-program-entry.json,0,json,do_readlinkat.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/4310-program-entry.json,0,json,ttwu_do_activate.argument_words,4
+p-next-20261006/full-candidate/4310-program-entry.json,0,json,ttwu_do_activate.attach_btf_id,57107
+p-next-20261006/full-candidate/4310-program-entry.json,0,json,ttwu_do_activate.entry,ebpfos_program
+p-next-20261006/full-candidate/4310-program-entry.json,0,json,ttwu_do_activate.entry_mode,typed-native-context
+p-next-20261006/full-candidate/4310-program-entry.json,0,json,ttwu_do_activate.expected_attach_type,24
+p-next-20261006/full-candidate/4310-program-entry.json,0,json,ttwu_do_activate.program_type,26
+p-next-20261006/full-candidate/4310-program-entry.json,0,json,ttwu_do_activate.role,57107
+p-next-20261006/full-candidate/4310-program-entry.json,0,json,ttwu_do_activate.source,ttwu_do_activate
+p-next-20261006/full-candidate/4310-program-entry.json,0,json,ttwu_do_activate.typed_entry,
+p-next-20261006/full-candidate/13025-program-entry.json,0,json,__x64_sys_newfstatat.argument_words,1
+p-next-20261006/full-candidate/13025-program-entry.json,0,json,__x64_sys_newfstatat.attach_btf_id,28771
+p-next-20261006/full-candidate/13025-program-entry.json,0,json,__x64_sys_newfstatat.entry,ebpfos_program
+p-next-20261006/full-candidate/13025-program-entry.json,0,json,__x64_sys_newfstatat.entry_mode,typed-export
+p-next-20261006/full-candidate/13025-program-entry.json,0,json,__x64_sys_newfstatat.expected_attach_type,24
+p-next-20261006/full-candidate/13025-program-entry.json,0,json,__x64_sys_newfstatat.program_type,26
+p-next-20261006/full-candidate/13025-program-entry.json,0,json,__x64_sys_newfstatat.role,28771
+p-next-20261006/full-candidate/13025-program-entry.json,0,json,__x64_sys_newfstatat.source,__x64_sys_newfstatat
+p-next-20261006/full-candidate/13025-program-entry.json,0,json,__x64_sys_newfstatat.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/17683-program-entry.json,0,json,do_output_char.argument_words,3
+p-next-20261006/full-candidate/17683-program-entry.json,0,json,do_output_char.attach_btf_id,38392
+p-next-20261006/full-candidate/17683-program-entry.json,0,json,do_output_char.entry,ebpfos_program
+p-next-20261006/full-candidate/17683-program-entry.json,0,json,do_output_char.entry_mode,typed-export
+p-next-20261006/full-candidate/17683-program-entry.json,0,json,do_output_char.expected_attach_type,24
+p-next-20261006/full-candidate/17683-program-entry.json,0,json,do_output_char.program_type,26
+p-next-20261006/full-candidate/17683-program-entry.json,0,json,do_output_char.role,38392
+p-next-20261006/full-candidate/17683-program-entry.json,0,json,do_output_char.source,do_output_char
+p-next-20261006/full-candidate/17683-program-entry.json,0,json,do_output_char.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/6389-program-entry.json,0,json,schedule_timeout.argument_words,1
+p-next-20261006/full-candidate/6389-program-entry.json,0,json,schedule_timeout.attach_btf_id,52119
+p-next-20261006/full-candidate/6389-program-entry.json,0,json,schedule_timeout.entry,ebpfos_program
+p-next-20261006/full-candidate/6389-program-entry.json,0,json,schedule_timeout.entry_mode,typed-export
+p-next-20261006/full-candidate/6389-program-entry.json,0,json,schedule_timeout.expected_attach_type,24
+p-next-20261006/full-candidate/6389-program-entry.json,0,json,schedule_timeout.program_type,26
+p-next-20261006/full-candidate/6389-program-entry.json,0,json,schedule_timeout.role,52119
+p-next-20261006/full-candidate/6389-program-entry.json,0,json,schedule_timeout.source,schedule_timeout
+p-next-20261006/full-candidate/6389-program-entry.json,0,json,schedule_timeout.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/13732-program-entry.json,0,json,mount_too_revealing.argument_words,2
+p-next-20261006/full-candidate/13732-program-entry.json,0,json,mount_too_revealing.attach_btf_id,46425
+p-next-20261006/full-candidate/13732-program-entry.json,0,json,mount_too_revealing.entry,ebpfos_program
+p-next-20261006/full-candidate/13732-program-entry.json,0,json,mount_too_revealing.entry_mode,typed-native-context
+p-next-20261006/full-candidate/13732-program-entry.json,0,json,mount_too_revealing.expected_attach_type,24
+p-next-20261006/full-candidate/13732-program-entry.json,0,json,mount_too_revealing.program_type,26
+p-next-20261006/full-candidate/13732-program-entry.json,0,json,mount_too_revealing.role,46425
+p-next-20261006/full-candidate/13732-program-entry.json,0,json,mount_too_revealing.source,mount_too_revealing
+p-next-20261006/full-candidate/13732-program-entry.json,0,json,mount_too_revealing.typed_entry,
+p-next-20261006/full-candidate/2925-program-entry.json,0,json,put_task_struct_rcu_user.argument_words,1
+p-next-20261006/full-candidate/2925-program-entry.json,0,json,put_task_struct_rcu_user.attach_btf_id,50462
+p-next-20261006/full-candidate/2925-program-entry.json,0,json,put_task_struct_rcu_user.entry,ebpfos_program
+p-next-20261006/full-candidate/2925-program-entry.json,0,json,put_task_struct_rcu_user.entry_mode,typed-native-context
+p-next-20261006/full-candidate/2925-program-entry.json,0,json,put_task_struct_rcu_user.expected_attach_type,24
+p-next-20261006/full-candidate/2925-program-entry.json,0,json,put_task_struct_rcu_user.program_type,26
+p-next-20261006/full-candidate/2925-program-entry.json,0,json,put_task_struct_rcu_user.role,50462
+p-next-20261006/full-candidate/2925-program-entry.json,0,json,put_task_struct_rcu_user.source,put_task_struct_rcu_user
+p-next-20261006/full-candidate/2925-program-entry.json,0,json,put_task_struct_rcu_user.typed_entry,
+p-next-20261006/full-candidate/14534-program-entry.json,0,json,proc_root_lookup.argument_words,3
+p-next-20261006/full-candidate/14534-program-entry.json,0,json,proc_root_lookup.attach_btf_id,49956
+p-next-20261006/full-candidate/14534-program-entry.json,0,json,proc_root_lookup.entry,ebpfos_program
+p-next-20261006/full-candidate/14534-program-entry.json,0,json,proc_root_lookup.entry_mode,typed-native-context
+p-next-20261006/full-candidate/14534-program-entry.json,0,json,proc_root_lookup.expected_attach_type,24
+p-next-20261006/full-candidate/14534-program-entry.json,0,json,proc_root_lookup.program_type,26
+p-next-20261006/full-candidate/14534-program-entry.json,0,json,proc_root_lookup.role,49956
+p-next-20261006/full-candidate/14534-program-entry.json,0,json,proc_root_lookup.source,proc_root_lookup
+p-next-20261006/full-candidate/14534-program-entry.json,0,json,proc_root_lookup.typed_entry,
+p-next-20261006/full-candidate/13686-program-entry.json,0,json,__legitimize_mnt.argument_words,2
+p-next-20261006/full-candidate/13686-program-entry.json,0,json,__legitimize_mnt.attach_btf_id,26265
+p-next-20261006/full-candidate/13686-program-entry.json,0,json,__legitimize_mnt.entry,ebpfos_program
+p-next-20261006/full-candidate/13686-program-entry.json,0,json,__legitimize_mnt.entry_mode,typed-native-context
+p-next-20261006/full-candidate/13686-program-entry.json,0,json,__legitimize_mnt.expected_attach_type,24
+p-next-20261006/full-candidate/13686-program-entry.json,0,json,__legitimize_mnt.program_type,26
+p-next-20261006/full-candidate/13686-program-entry.json,0,json,__legitimize_mnt.role,26265
+p-next-20261006/full-candidate/13686-program-entry.json,0,json,__legitimize_mnt.source,__legitimize_mnt
+p-next-20261006/full-candidate/13686-program-entry.json,0,json,__legitimize_mnt.typed_entry,
+p-next-20261006/full-candidate/13663-program-entry.json,0,json,mnt_get_write_access.argument_words,1
+p-next-20261006/full-candidate/13663-program-entry.json,0,json,mnt_get_write_access.attach_btf_id,46330
+p-next-20261006/full-candidate/13663-program-entry.json,0,json,mnt_get_write_access.entry,ebpfos_program
+p-next-20261006/full-candidate/13663-program-entry.json,0,json,mnt_get_write_access.entry_mode,typed-native-context
+p-next-20261006/full-candidate/13663-program-entry.json,0,json,mnt_get_write_access.expected_attach_type,24
+p-next-20261006/full-candidate/13663-program-entry.json,0,json,mnt_get_write_access.program_type,26
+p-next-20261006/full-candidate/13663-program-entry.json,0,json,mnt_get_write_access.role,46330
+p-next-20261006/full-candidate/13663-program-entry.json,0,json,mnt_get_write_access.source,mnt_get_write_access
+p-next-20261006/full-candidate/13663-program-entry.json,0,json,mnt_get_write_access.typed_entry,
+p-next-20261006/full-candidate/11998-program-entry.json,0,json,finish_fault.argument_words,1
+p-next-20261006/full-candidate/11998-program-entry.json,0,json,finish_fault.attach_btf_id,40748
+p-next-20261006/full-candidate/11998-program-entry.json,0,json,finish_fault.entry,ebpfos_program
+p-next-20261006/full-candidate/11998-program-entry.json,0,json,finish_fault.entry_mode,typed-native-context
+p-next-20261006/full-candidate/11998-program-entry.json,0,json,finish_fault.expected_attach_type,24
+p-next-20261006/full-candidate/11998-program-entry.json,0,json,finish_fault.program_type,26
+p-next-20261006/full-candidate/11998-program-entry.json,0,json,finish_fault.role,40748
+p-next-20261006/full-candidate/11998-program-entry.json,0,json,finish_fault.source,finish_fault
+p-next-20261006/full-candidate/11998-program-entry.json,0,json,finish_fault.typed_entry,
+p-next-20261006/full-candidate/12235-program-entry.json,0,json,flush_tlb_batched_pending.argument_words,1
+p-next-20261006/full-candidate/12235-program-entry.json,0,json,flush_tlb_batched_pending.attach_btf_id,40812
+p-next-20261006/full-candidate/12235-program-entry.json,0,json,flush_tlb_batched_pending.entry,ebpfos_program
+p-next-20261006/full-candidate/12235-program-entry.json,0,json,flush_tlb_batched_pending.entry_mode,typed-native-context
+p-next-20261006/full-candidate/12235-program-entry.json,0,json,flush_tlb_batched_pending.expected_attach_type,24
+p-next-20261006/full-candidate/12235-program-entry.json,0,json,flush_tlb_batched_pending.program_type,26
+p-next-20261006/full-candidate/12235-program-entry.json,0,json,flush_tlb_batched_pending.role,40812
+p-next-20261006/full-candidate/12235-program-entry.json,0,json,flush_tlb_batched_pending.source,flush_tlb_batched_pending
+p-next-20261006/full-candidate/12235-program-entry.json,0,json,flush_tlb_batched_pending.typed_entry,
+p-next-20261006/full-candidate/1299-program-entry.json,0,json,arch_setup_new_exec.argument_words,0
+p-next-20261006/full-candidate/1299-program-entry.json,0,json,arch_setup_new_exec.attach_btf_id,32130
+p-next-20261006/full-candidate/1299-program-entry.json,0,json,arch_setup_new_exec.entry,ebpfos_program
+p-next-20261006/full-candidate/1299-program-entry.json,0,json,arch_setup_new_exec.entry_mode,typed-export
+p-next-20261006/full-candidate/1299-program-entry.json,0,json,arch_setup_new_exec.expected_attach_type,24
+p-next-20261006/full-candidate/1299-program-entry.json,0,json,arch_setup_new_exec.program_type,26
+p-next-20261006/full-candidate/1299-program-entry.json,0,json,arch_setup_new_exec.role,32130
+p-next-20261006/full-candidate/1299-program-entry.json,0,json,arch_setup_new_exec.source,arch_setup_new_exec
+p-next-20261006/full-candidate/1299-program-entry.json,0,json,arch_setup_new_exec.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/2484-program-entry.json,0,json,pgd_free.argument_words,2
+p-next-20261006/full-candidate/2484-program-entry.json,0,json,pgd_free.attach_btf_id,48641
+p-next-20261006/full-candidate/2484-program-entry.json,0,json,pgd_free.entry,ebpfos_program
+p-next-20261006/full-candidate/2484-program-entry.json,0,json,pgd_free.entry_mode,typed-native-context
+p-next-20261006/full-candidate/2484-program-entry.json,0,json,pgd_free.expected_attach_type,24
+p-next-20261006/full-candidate/2484-program-entry.json,0,json,pgd_free.program_type,26
+p-next-20261006/full-candidate/2484-program-entry.json,0,json,pgd_free.role,48641
+p-next-20261006/full-candidate/2484-program-entry.json,0,json,pgd_free.source,pgd_free
+p-next-20261006/full-candidate/2484-program-entry.json,0,json,pgd_free.typed_entry,
+p-next-20261006/full-candidate/13328-program-entry.json,0,json,dentry_free.argument_words,1
+p-next-20261006/full-candidate/13328-program-entry.json,0,json,dentry_free.attach_btf_id,37436
+p-next-20261006/full-candidate/13328-program-entry.json,0,json,dentry_free.entry,ebpfos_program
+p-next-20261006/full-candidate/13328-program-entry.json,0,json,dentry_free.entry_mode,typed-native-context
+p-next-20261006/full-candidate/13328-program-entry.json,0,json,dentry_free.expected_attach_type,24
+p-next-20261006/full-candidate/13328-program-entry.json,0,json,dentry_free.program_type,26
+p-next-20261006/full-candidate/13328-program-entry.json,0,json,dentry_free.role,37436
+p-next-20261006/full-candidate/13328-program-entry.json,0,json,dentry_free.source,dentry_free
+p-next-20261006/full-candidate/13328-program-entry.json,0,json,dentry_free.typed_entry,
+p-next-20261006/full-candidate/13161-program-entry.json,0,json,putname.argument_words,1
+p-next-20261006/full-candidate/13161-program-entry.json,0,json,putname.attach_btf_id,50469
+p-next-20261006/full-candidate/13161-program-entry.json,0,json,putname.entry,ebpfos_program
+p-next-20261006/full-candidate/13161-program-entry.json,0,json,putname.entry_mode,typed-export
+p-next-20261006/full-candidate/13161-program-entry.json,0,json,putname.expected_attach_type,24
+p-next-20261006/full-candidate/13161-program-entry.json,0,json,putname.program_type,26
+p-next-20261006/full-candidate/13161-program-entry.json,0,json,putname.role,50469
+p-next-20261006/full-candidate/13161-program-entry.json,0,json,putname.source,putname
+p-next-20261006/full-candidate/13161-program-entry.json,0,json,putname.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/12024-program-entry.json,0,json,unmap_vmas.argument_words,2
+p-next-20261006/full-candidate/12024-program-entry.json,0,json,unmap_vmas.attach_btf_id,57562
+p-next-20261006/full-candidate/12024-program-entry.json,0,json,unmap_vmas.entry,ebpfos_program
+p-next-20261006/full-candidate/12024-program-entry.json,0,json,unmap_vmas.entry_mode,typed-export
+p-next-20261006/full-candidate/12024-program-entry.json,0,json,unmap_vmas.expected_attach_type,24
+p-next-20261006/full-candidate/12024-program-entry.json,0,json,unmap_vmas.program_type,26
+p-next-20261006/full-candidate/12024-program-entry.json,0,json,unmap_vmas.role,57562
+p-next-20261006/full-candidate/12024-program-entry.json,0,json,unmap_vmas.source,unmap_vmas
+p-next-20261006/full-candidate/12024-program-entry.json,0,json,unmap_vmas.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/2087-program-entry.json,0,json,__default_send_IPI_dest_field.argument_words,3
+p-next-20261006/full-candidate/2087-program-entry.json,0,json,__default_send_IPI_dest_field.attach_btf_id,25036
+p-next-20261006/full-candidate/2087-program-entry.json,0,json,__default_send_IPI_dest_field.entry,ebpfos_program
+p-next-20261006/full-candidate/2087-program-entry.json,0,json,__default_send_IPI_dest_field.entry_mode,typed-export
+p-next-20261006/full-candidate/2087-program-entry.json,0,json,__default_send_IPI_dest_field.expected_attach_type,24
+p-next-20261006/full-candidate/2087-program-entry.json,0,json,__default_send_IPI_dest_field.program_type,26
+p-next-20261006/full-candidate/2087-program-entry.json,0,json,__default_send_IPI_dest_field.role,25036
+p-next-20261006/full-candidate/2087-program-entry.json,0,json,__default_send_IPI_dest_field.source,__default_send_IPI_dest_field
+p-next-20261006/full-candidate/2087-program-entry.json,0,json,__default_send_IPI_dest_field.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/12827-program-entry.json,0,json,do_sys_openat2.argument_words,3
+p-next-20261006/full-candidate/12827-program-entry.json,0,json,do_sys_openat2.attach_btf_id,38457
+p-next-20261006/full-candidate/12827-program-entry.json,0,json,do_sys_openat2.entry,ebpfos_program
+p-next-20261006/full-candidate/12827-program-entry.json,0,json,do_sys_openat2.entry_mode,typed-export
+p-next-20261006/full-candidate/12827-program-entry.json,0,json,do_sys_openat2.expected_attach_type,24
+p-next-20261006/full-candidate/12827-program-entry.json,0,json,do_sys_openat2.program_type,26
+p-next-20261006/full-candidate/12827-program-entry.json,0,json,do_sys_openat2.role,38457
+p-next-20261006/full-candidate/12827-program-entry.json,0,json,do_sys_openat2.source,do_sys_openat2
+p-next-20261006/full-candidate/12827-program-entry.json,0,json,do_sys_openat2.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/12790-program-entry.json,0,json,filp_flush.argument_words,2
+p-next-20261006/full-candidate/12790-program-entry.json,0,json,filp_flush.attach_btf_id,40644
+p-next-20261006/full-candidate/12790-program-entry.json,0,json,filp_flush.entry,ebpfos_program
+p-next-20261006/full-candidate/12790-program-entry.json,0,json,filp_flush.entry_mode,typed-native-context
+p-next-20261006/full-candidate/12790-program-entry.json,0,json,filp_flush.expected_attach_type,24
+p-next-20261006/full-candidate/12790-program-entry.json,0,json,filp_flush.program_type,26
+p-next-20261006/full-candidate/12790-program-entry.json,0,json,filp_flush.role,40644
+p-next-20261006/full-candidate/12790-program-entry.json,0,json,filp_flush.source,filp_flush
+p-next-20261006/full-candidate/12790-program-entry.json,0,json,filp_flush.typed_entry,
+p-next-20261006/full-candidate/6338-program-entry.json,0,json,call_timer_fn.argument_words,3
+p-next-20261006/full-candidate/6338-program-entry.json,0,json,call_timer_fn.attach_btf_id,35476
+p-next-20261006/full-candidate/6338-program-entry.json,0,json,call_timer_fn.entry,ebpfos_program
+p-next-20261006/full-candidate/6338-program-entry.json,0,json,call_timer_fn.entry_mode,typed-export
+p-next-20261006/full-candidate/6338-program-entry.json,0,json,call_timer_fn.expected_attach_type,24
+p-next-20261006/full-candidate/6338-program-entry.json,0,json,call_timer_fn.program_type,26
+p-next-20261006/full-candidate/6338-program-entry.json,0,json,call_timer_fn.role,35476
+p-next-20261006/full-candidate/6338-program-entry.json,0,json,call_timer_fn.source,call_timer_fn
+p-next-20261006/full-candidate/6338-program-entry.json,0,json,call_timer_fn.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/11959-program-entry.json,0,json,vm_normal_page.argument_words,3
+p-next-20261006/full-candidate/11959-program-entry.json,0,json,vm_normal_page.attach_btf_id,58359
+p-next-20261006/full-candidate/11959-program-entry.json,0,json,vm_normal_page.entry,ebpfos_program
+p-next-20261006/full-candidate/11959-program-entry.json,0,json,vm_normal_page.entry_mode,typed-native-context
+p-next-20261006/full-candidate/11959-program-entry.json,0,json,vm_normal_page.expected_attach_type,24
+p-next-20261006/full-candidate/11959-program-entry.json,0,json,vm_normal_page.program_type,26
+p-next-20261006/full-candidate/11959-program-entry.json,0,json,vm_normal_page.role,58359
+p-next-20261006/full-candidate/11959-program-entry.json,0,json,vm_normal_page.source,vm_normal_page
+p-next-20261006/full-candidate/11959-program-entry.json,0,json,vm_normal_page.typed_entry,
+p-next-20261006/full-candidate/4452-program-entry.json,0,json,vruntime_eligible.argument_words,2
+p-next-20261006/full-candidate/4452-program-entry.json,0,json,vruntime_eligible.attach_btf_id,58534
+p-next-20261006/full-candidate/4452-program-entry.json,0,json,vruntime_eligible.entry,ebpfos_program
+p-next-20261006/full-candidate/4452-program-entry.json,0,json,vruntime_eligible.entry_mode,typed-export
+p-next-20261006/full-candidate/4452-program-entry.json,0,json,vruntime_eligible.expected_attach_type,24
+p-next-20261006/full-candidate/4452-program-entry.json,0,json,vruntime_eligible.program_type,26
+p-next-20261006/full-candidate/4452-program-entry.json,0,json,vruntime_eligible.role,58534
+p-next-20261006/full-candidate/4452-program-entry.json,0,json,vruntime_eligible.source,vruntime_eligible
+p-next-20261006/full-candidate/4452-program-entry.json,0,json,vruntime_eligible.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/12098-program-entry.json,0,json,find_extend_vma_locked.argument_words,2
+p-next-20261006/full-candidate/12098-program-entry.json,0,json,find_extend_vma_locked.attach_btf_id,40678
+p-next-20261006/full-candidate/12098-program-entry.json,0,json,find_extend_vma_locked.entry,ebpfos_program
+p-next-20261006/full-candidate/12098-program-entry.json,0,json,find_extend_vma_locked.entry_mode,typed-native-context
+p-next-20261006/full-candidate/12098-program-entry.json,0,json,find_extend_vma_locked.expected_attach_type,24
+p-next-20261006/full-candidate/12098-program-entry.json,0,json,find_extend_vma_locked.program_type,26
+p-next-20261006/full-candidate/12098-program-entry.json,0,json,find_extend_vma_locked.role,40678
+p-next-20261006/full-candidate/12098-program-entry.json,0,json,find_extend_vma_locked.source,find_extend_vma_locked
+p-next-20261006/full-candidate/12098-program-entry.json,0,json,find_extend_vma_locked.typed_entry,
+p-next-20261006/full-candidate/13135-program-entry.json,0,json,terminate_walk.argument_words,1
+p-next-20261006/full-candidate/13135-program-entry.json,0,json,terminate_walk.attach_btf_id,54496
+p-next-20261006/full-candidate/13135-program-entry.json,0,json,terminate_walk.entry,ebpfos_program
+p-next-20261006/full-candidate/13135-program-entry.json,0,json,terminate_walk.entry_mode,typed-export
+p-next-20261006/full-candidate/13135-program-entry.json,0,json,terminate_walk.expected_attach_type,24
+p-next-20261006/full-candidate/13135-program-entry.json,0,json,terminate_walk.program_type,26
+p-next-20261006/full-candidate/13135-program-entry.json,0,json,terminate_walk.role,54496
+p-next-20261006/full-candidate/13135-program-entry.json,0,json,terminate_walk.source,terminate_walk
+p-next-20261006/full-candidate/13135-program-entry.json,0,json,terminate_walk.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/14300-program-entry.json,0,json,lookup_constant.argument_words,3
+p-next-20261006/full-candidate/14300-program-entry.json,0,json,lookup_constant.attach_btf_id,45583
+p-next-20261006/full-candidate/14300-program-entry.json,0,json,lookup_constant.entry,ebpfos_program
+p-next-20261006/full-candidate/14300-program-entry.json,0,json,lookup_constant.entry_mode,typed-export
+p-next-20261006/full-candidate/14300-program-entry.json,0,json,lookup_constant.expected_attach_type,24
+p-next-20261006/full-candidate/14300-program-entry.json,0,json,lookup_constant.program_type,26
+p-next-20261006/full-candidate/14300-program-entry.json,0,json,lookup_constant.role,45583
+p-next-20261006/full-candidate/14300-program-entry.json,0,json,lookup_constant.source,lookup_constant
+p-next-20261006/full-candidate/14300-program-entry.json,0,json,lookup_constant.typed_entry,ebpfos_function_entry
+p-next-20261006/full-candidate/13666-program-entry.json,0,json,mnt_put_write_access.argument_words,1
+p-next-20261006/full-candidate/13666-program-entry.json,0,json,mnt_put_write_access.attach_btf_id,46352
+p-next-20261006/full-candidate/13666-program-entry.json,0,json,mnt_put_write_access.entry,ebpfos_program
+p-next-20261006/full-candidate/13666-program-entry.json,0,json,mnt_put_write_access.entry_mode,typed-native-context
+p-next-20261006/full-candidate/13666-program-entry.json,0,json,mnt_put_write_access.expected_attach_type,24
+p-next-20261006/full-candidate/13666-program-entry.json,0,json,mnt_put_write_access.program_type,26
+p-next-20261006/full-candidate/13666-program-entry.json,0,json,mnt_put_write_access.role,46352
+p-next-20261006/full-candidate/13666-program-entry.json,0,json,mnt_put_write_access.source,mnt_put_write_access
+p-next-20261006/full-candidate/13666-program-entry.json,0,json,mnt_put_write_access.typed_entry,
+p-next-20261006/full-candidate/11216-program-entry.json,0,json,truncate_inode_pages_final.argument_words,1
+p-next-20261006/full-candidate/11216-program-entry.json,0,json,truncate_inode_pages_final.attach_btf_id,57011
+p-next-20261006/full-candidate/11216-program-entry.json,0,json,truncate_inode_pages_final.entry,ebpfos_program
+p-next-20261006/full-candidate/11216-program-entry.json,0,json,truncate_inode_pages_final.entry_mode,typed-native-context
+p-next-20261006/full-candidate/11216-program-entry.json,0,json,truncate_inode_pages_final.expected_attach_type,24
+p-next-20261006/full-candidate/11216-program-entry.json,0,json,truncate_inode_pages_final.program_type,26
+p-next-20261006/full-candidate/11216-program-entry.json,0,json,truncate_inode_pages_final.role,57011
+p-next-20261006/full-candidate/11216-program-entry.json,0,json,truncate_inode_pages_final.source,truncate_inode_pages_final
+p-next-20261006/full-candidate/11216-program-entry.json,0,json,truncate_inode_pages_final.typed_entry,
+p-next-20261006/full-candidate/14544-program-entry.json,0,json,has_pid_permissions.argument_words,3
+p-next-20261006/full-candidate/14544-program-entry.json,0,json,has_pid_permissions.attach_btf_id,42311
+p-next-20261006/full-candidate/14544-program-entry.json,0,json,has_pid_permissions.entry,ebpfos_program
+p-next-20261006/full-candidate/14544-program-entry.json,0,json,has_pid_permissions.entry_mode,typed-native-context
+p-next-20261006/full-candidate/14544-program-entry.json,0,json,has_pid_permissions.expected_attach_type,24
+p-next-20261006/full-candidate/14544-program-entry.json,0,json,has_pid_permissions.program_type,26
+p-next-20261006/full-candidate/14544-program-entry.json,0,json,has_pid_permissions.role,42311
+p-next-20261006/full-candidate/14544-program-entry.json,0,json,has_pid_permissions.source,has_pid_permissions
+p-next-20261006/full-candidate/14544-program-entry.json,0,json,has_pid_permissions.typed_entry,
+p-next-20261006/stock/guest-wire.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Tue Oct  6 09:59:31 UTC 2026"
+p-next-20261006/stock/guest-wire.log,30,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-next-20261006/stock/guest-wire.log,32,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-next-20261006/stock/guest.log,41,repeated_observation,occurrences,8
+p-next-20261006/stock/guest.log,41,repeated_observation,last_source_line,433
+p-next-20261006/stock/guest.log,42,repeated_observation,occurrences,8
+p-next-20261006/stock/guest.log,42,repeated_observation,last_source_line,434
+p-next-20261006/stock/guest.log,76,repeated_observation,occurrences,10
+p-next-20261006/stock/guest.log,76,repeated_observation,last_source_line,484
+p-next-20261006/stock/guest.log,77,repeated_observation,occurrences,8
+p-next-20261006/stock/guest.log,77,repeated_observation,last_source_line,485
+p-next-20261006/stock/guest.log,362,repeated_observation,occurrences,3
+p-next-20261006/stock/guest.log,362,repeated_observation,last_source_line,480
+p-next-20261006/stock/guest.log,363,repeated_observation,occurrences,2
+p-next-20261006/stock/guest.log,363,repeated_observation,last_source_line,422
+p-next-20261006/stock/guest.log,10,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Tue Oct  6 09:59:31 UTC 2026"
+p-next-20261006/stock/guest.log,31,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-next-20261006/stock/guest.log,33,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-next-20261006/stock/guest.log,41,observation,text,libbpf: prog 'ebpfos_program': BPF program load failed: -EACCES
+p-next-20261006/stock/guest.log,42,observation,text,libbpf: prog 'ebpfos_program': failed to load: -EACCES
+p-next-20261006/stock/guest.log,43,observation,text,libbpf: failed to load object '/objects/3011__unit__closure.o'
+p-next-20261006/stock/guest.log,72,observation,text,calling kernel function __do_trace_softirq_raise is not allowed
+p-next-20261006/stock/guest.log,73,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+p-next-20261006/stock/guest.log,76,observation,text,PROGRAM ebpfos_program FAIL fd=-2
+p-next-20261006/stock/guest.log,76,field,fd,-2
+p-next-20261006/stock/guest.log,77,observation,text,LOAD_RESULT -13
+p-next-20261006/stock/guest.log,86,observation,text,libbpf: failed to load object '/objects/5821__unit__closure.o'
+p-next-20261006/stock/guest.log,111,observation,text,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+p-next-20261006/stock/guest.log,111,field,off,"0,"
+p-next-20261006/stock/guest.log,111,field,var_off,(0x0;
+p-next-20261006/stock/guest.log,112,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-next-20261006/stock/guest.log,123,observation,text,libbpf: prog 'ebpfos_program': BPF program load failed: -E2BIG
+p-next-20261006/stock/guest.log,124,observation,text,libbpf: prog 'ebpfos_program': failed to load: -E2BIG
+p-next-20261006/stock/guest.log,125,observation,text,libbpf: failed to load object '/objects/5883__unit__closure.o'
+p-next-20261006/stock/guest.log,127,observation,text,too many different kernel function calls
+p-next-20261006/stock/guest.log,128,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-next-20261006/stock/guest.log,132,observation,text,LOAD_RESULT -7
+p-next-20261006/stock/guest.log,141,observation,text,libbpf: failed to load object '/objects/6751__unit__closure.o'
+p-next-20261006/stock/guest.log,177,observation,text,calling kernel function __flush_smp_call_function_queue is not allowed
+p-next-20261006/stock/guest.log,178,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+p-next-20261006/stock/guest.log,191,observation,text,libbpf: failed to load object '/objects/10594__unit__closure.o'
+p-next-20261006/stock/guest.log,245,observation,text,calling kernel function perf_pin_task_context is not allowed
+p-next-20261006/stock/guest.log,246,observation,text,processed 55 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-next-20261006/stock/guest.log,259,observation,text,libbpf: failed to load object '/objects/11189__unit__closure.o'
+p-next-20261006/stock/guest.log,277,observation,text,R6 invalid mem access 'mem_or_null'
+p-next-20261006/stock/guest.log,278,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-next-20261006/stock/guest.log,289,observation,text,libbpf: prog 'ebpfos_program': BPF program load failed: -EINVAL
+p-next-20261006/stock/guest.log,290,observation,text,libbpf: prog 'ebpfos_program': failed to load: -EINVAL
+p-next-20261006/stock/guest.log,291,observation,text,libbpf: failed to load object '/objects/18406__unit__closure.o'
+p-next-20261006/stock/guest.log,301,observation,text,R2 type=scalar expected=fp
+p-next-20261006/stock/guest.log,301,field,type,scalar
+p-next-20261006/stock/guest.log,301,field,expected,fp
+p-next-20261006/stock/guest.log,302,observation,text,Caller passes invalid args into func#1 ('ebpfos_function_entry')
+p-next-20261006/stock/guest.log,303,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-next-20261006/stock/guest.log,307,observation,text,LOAD_RESULT -22
+p-next-20261006/stock/guest.log,316,observation,text,libbpf: failed to load object '/objects/18409__unit__closure.o'
+p-next-20261006/stock/guest.log,362,observation,text,calling kernel function crng_make_state is not allowed
+p-next-20261006/stock/guest.log,363,observation,text,processed 46 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+p-next-20261006/stock/guest.log,376,observation,text,libbpf: failed to load object '/objects/18410__unit__closure.o'
+p-next-20261006/stock/guest.log,435,observation,text,libbpf: failed to load object '/objects/18411__unit__closure.o'
+p-next-20261006/stock/guest.log,481,observation,text,processed 47 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+p-next-20261006/stock/console-recovery.json,0,json,.length,0
+p-next-20261006/stock/load-summary.json,0,json,cohort,36
+p-next-20261006/stock/load-summary.json,0,json,built,10
+p-next-20261006/stock/load-summary.json,0,json,accepted,0
+p-next-20261006/stock/load-summary.json,0,json,load_attempted,10
+p-next-20261006/stock/load-summary.json,0,json,loaded,0
+p-next-20261006/stock/load-summary.json,0,json,bound,0
+p-next-20261006/stock/load-summary.json,0,json,running,0
+p-next-20261006/stock/load-summary.json,0,json,exercised,0
+p-next-20261006/stock/load-summary.json,0,json,compiled_calls,0
+p-next-20261006/stock/load-summary.json,0,json,fallbacks,0
+p-next-20261006/stock/load-summary.json,0,json,typed_lease_present,true
+p-next-20261006/stock/load-summary.json,0,json,native_control_equal,true
+p-next-20261006/stock/load-summary.json,0,json,component,true
+p-next-20261006/stock/load-summary.json,0,json,note,Stock FENTRY load without attach. No native bindings installed; zero bound calls/fallbacks and native control equality are not composed execution.
+p-next-20261006/stock/stock-loads.tsv,0,json,rows,10
+p-next-20261006/stock/stock-loads.tsv,0,json,columns.length,5
+p-next-20261006/stock/stock-loads.tsv,0,json,columns[0],function
+p-next-20261006/stock/stock-loads.tsv,0,json,columns[1],accepted
+p-next-20261006/stock/stock-loads.tsv,0,json,columns[2],failure
+p-next-20261006/stock/stock-loads.tsv,0,json,columns[3],diagnostic_kind
+p-next-20261006/stock/stock-loads.tsv,0,json,columns[4],detail
+p-next-20261006/stock/stock-loads.tsv,0,json,malformed_rows,0
+p-next-20261006/stock/stock-loads.tsv,0,json,header_recognized,true
+p-next-20261006/stock/stock-loads.tsv,0,json,preface.length,0
+p-next-20261006/stock/stock-loads.tsv,0,json,schema_known,true
+p-next-20261006/stock/stock-loads.tsv,0,json,schema_source,named header
+p-next-20261006/stock/stock-loads.tsv,0,json,counts.failure.native_kfunc_permission,6
+p-next-20261006/stock/stock-loads.tsv,0,json,counts.failure.typed_container_offset,1
+p-next-20261006/stock/stock-loads.tsv,0,json,counts.failure.other_verifier_or_interleaved,3
+p-next-20261006/stock/stock-loads.tsv,0,json,counts.diagnostic_kind.verifier,10
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes.length,10
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[0].function,raise_softirq
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[0].failure,native_kfunc_permission
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[1].function,invoke_rcu_core
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[1].failure,typed_container_offset
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[2].function,rcu_core
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[2].failure,other_verifier_or_interleaved
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[3].function,flush_smp_call_function_queue
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[3].failure,native_kfunc_permission
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[4].function,perf_event_exec
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[4].failure,native_kfunc_permission
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[5].function,lru_add_drain_cpu
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[5].failure,other_verifier_or_interleaved
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[6].function,crng_make_state
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[6].failure,other_verifier_or_interleaved
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[7].function,get_random_u64
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[7].failure,native_kfunc_permission
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[8].function,get_random_u32
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[8].failure,native_kfunc_permission
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[9].function,get_random_u16
+p-next-20261006/stock/stock-loads.tsv,0,json,outcomes[9].failure,native_kfunc_permission
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows.length,10
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[0].length,5
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[0][0],raise_softirq
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[0][1],0
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[0][2],native_kfunc_permission
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[0][3],verifier
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[0][4],calling kernel function __do_trace_softirq_raise is not allowed
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[1].length,5
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[1][0],invoke_rcu_core
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[1][1],0
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[1][2],typed_container_offset
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[1][3],verifier
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[1][4],"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[2].length,5
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[2][0],rcu_core
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[2][1],0
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[2][2],other_verifier_or_interleaved
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[2][3],verifier
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[2][4],too many different kernel function calls
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[3].length,5
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[3][0],flush_smp_call_function_queue
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[3][1],0
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[3][2],native_kfunc_permission
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[3][3],verifier
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[3][4],calling kernel function __flush_smp_call_function_queue is not allowed
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[4].length,5
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[4][0],perf_event_exec
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[4][1],0
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[4][2],native_kfunc_permission
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[4][3],verifier
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[4][4],calling kernel function perf_pin_task_context is not allowed
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[5].length,5
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[5][0],lru_add_drain_cpu
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[5][1],0
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[5][2],other_verifier_or_interleaved
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[5][3],verifier
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[5][4],R6 invalid mem access 'mem_or_null'
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[6].length,5
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[6][0],crng_make_state
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[6][1],0
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[6][2],other_verifier_or_interleaved
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[6][3],verifier
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[6][4],R2 type=scalar expected=fp
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[7].length,5
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[7][0],get_random_u64
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[7][1],0
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[7][2],native_kfunc_permission
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[7][3],verifier
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[7][4],calling kernel function crng_make_state is not allowed
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[8].length,5
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[8][0],get_random_u32
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[8][1],0
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[8][2],native_kfunc_permission
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[8][3],verifier
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[8][4],calling kernel function crng_make_state is not allowed
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[9].length,5
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[9][0],get_random_u16
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[9][1],0
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[9][2],native_kfunc_permission
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[9][3],verifier
+p-next-20261006/stock/stock-loads.tsv,0,json,small_rows[9][4],calling kernel function crng_make_state is not allowed
+p-next-20261006/stock/build.tsv,0,json,rows,36
+p-next-20261006/stock/build.tsv,0,json,columns.length,6
+p-next-20261006/stock/build.tsv,0,json,columns[0],id
+p-next-20261006/stock/build.tsv,0,json,columns[1],function
+p-next-20261006/stock/build.tsv,0,json,columns[2],stage
+p-next-20261006/stock/build.tsv,0,json,columns[3],reason
+p-next-20261006/stock/build.tsv,0,json,columns[4],entry
+p-next-20261006/stock/build.tsv,0,json,columns[5],object
+p-next-20261006/stock/build.tsv,0,json,malformed_rows,0
+p-next-20261006/stock/build.tsv,0,json,header_recognized,true
+p-next-20261006/stock/build.tsv,0,json,preface.length,0
+p-next-20261006/stock/build.tsv,0,json,schema_known,true
+p-next-20261006/stock/build.tsv,0,json,schema_source,named header
+p-next-20261006/stock/build.tsv,0,json,counts.stage.codegen,26
+p-next-20261006/stock/build.tsv,0,json,counts.stage.built,10
+p-next-20261006/stock/build.tsv,0,json,"counts.reason.error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989",1
+p-next-20261006/stock/build.tsv,0,json,counts.reason.<inline asm>:1:2: error: invalid register/token name,25
+p-next-20261006/stock/build.tsv,0,json,counts.reason.,10
+p-next-20261006/stock/build.tsv,0,json,outcomes.length,36
+p-next-20261006/stock/build.tsv,0,json,outcomes[0].id,734
+p-next-20261006/stock/build.tsv,0,json,outcomes[0].function,current_save_fsgs
+p-next-20261006/stock/build.tsv,0,json,outcomes[0].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[0].reason,"error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989"
+p-next-20261006/stock/build.tsv,0,json,outcomes[0].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[1].id,1346
+p-next-20261006/stock/build.tsv,0,json,outcomes[1].function,kernel_fpu_begin_mask
+p-next-20261006/stock/build.tsv,0,json,outcomes[1].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[1].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[1].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[2].id,2088
+p-next-20261006/stock/build.tsv,0,json,outcomes[2].function,default_send_IPI_single_phys
+p-next-20261006/stock/build.tsv,0,json,outcomes[2].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[2].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[2].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[3].id,2523
+p-next-20261006/stock/build.tsv,0,json,outcomes[3].function,flush_tlb_mm_range
+p-next-20261006/stock/build.tsv,0,json,outcomes[3].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[3].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[3].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[4].id,2919
+p-next-20261006/stock/build.tsv,0,json,outcomes[4].function,do_exit
+p-next-20261006/stock/build.tsv,0,json,outcomes[4].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[4].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[4].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[5].id,3007
+p-next-20261006/stock/build.tsv,0,json,outcomes[5].function,irq_exit_rcu
+p-next-20261006/stock/build.tsv,0,json,outcomes[5].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[5].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[5].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[6].id,3011
+p-next-20261006/stock/build.tsv,0,json,outcomes[6].function,raise_softirq
+p-next-20261006/stock/build.tsv,0,json,outcomes[6].stage,built
+p-next-20261006/stock/build.tsv,0,json,outcomes[6].reason,
+p-next-20261006/stock/build.tsv,0,json,outcomes[6].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[7].id,4384
+p-next-20261006/stock/build.tsv,0,json,outcomes[7].function,sched_ttwu_pending
+p-next-20261006/stock/build.tsv,0,json,outcomes[7].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[7].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[7].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[8].id,4554
+p-next-20261006/stock/build.tsv,0,json,outcomes[8].function,do_idle
+p-next-20261006/stock/build.tsv,0,json,outcomes[8].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[8].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[8].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[9].id,5031
+p-next-20261006/stock/build.tsv,0,json,outcomes[9].function,_raw_write_unlock_irq
+p-next-20261006/stock/build.tsv,0,json,outcomes[9].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[9].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[9].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[10].id,5037
+p-next-20261006/stock/build.tsv,0,json,outcomes[10].function,_raw_write_lock_irq
+p-next-20261006/stock/build.tsv,0,json,outcomes[10].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[10].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[10].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[11].id,5040
+p-next-20261006/stock/build.tsv,0,json,outcomes[11].function,_raw_spin_unlock_irqrestore
+p-next-20261006/stock/build.tsv,0,json,outcomes[11].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[11].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[11].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[12].id,5041
+p-next-20261006/stock/build.tsv,0,json,outcomes[12].function,_raw_spin_unlock_irq
+p-next-20261006/stock/build.tsv,0,json,outcomes[12].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[12].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[12].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[13].id,5046
+p-next-20261006/stock/build.tsv,0,json,outcomes[13].function,_raw_spin_lock_irqsave
+p-next-20261006/stock/build.tsv,0,json,outcomes[13].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[13].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[13].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[14].id,5047
+p-next-20261006/stock/build.tsv,0,json,outcomes[14].function,_raw_spin_lock_irq
+p-next-20261006/stock/build.tsv,0,json,outcomes[14].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[14].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[14].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[15].id,5358
+p-next-20261006/stock/build.tsv,0,json,outcomes[15].function,__handle_irq_event_percpu
+p-next-20261006/stock/build.tsv,0,json,outcomes[15].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[15].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[15].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[16].id,5819
+p-next-20261006/stock/build.tsv,0,json,outcomes[16].function,call_rcu
+p-next-20261006/stock/build.tsv,0,json,outcomes[16].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[16].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[16].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[17].id,5821
+p-next-20261006/stock/build.tsv,0,json,outcomes[17].function,invoke_rcu_core
+p-next-20261006/stock/build.tsv,0,json,outcomes[17].stage,built
+p-next-20261006/stock/build.tsv,0,json,outcomes[17].reason,
+p-next-20261006/stock/build.tsv,0,json,outcomes[17].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[18].id,5822
+p-next-20261006/stock/build.tsv,0,json,outcomes[18].function,note_gp_changes
+p-next-20261006/stock/build.tsv,0,json,outcomes[18].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[18].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[18].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[19].id,5883
+p-next-20261006/stock/build.tsv,0,json,outcomes[19].function,rcu_core
+p-next-20261006/stock/build.tsv,0,json,outcomes[19].stage,built
+p-next-20261006/stock/build.tsv,0,json,outcomes[19].reason,
+p-next-20261006/stock/build.tsv,0,json,outcomes[19].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[20].id,5884
+p-next-20261006/stock/build.tsv,0,json,outcomes[20].function,rcu_gp_init
+p-next-20261006/stock/build.tsv,0,json,outcomes[20].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[20].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[20].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[21].id,5885
+p-next-20261006/stock/build.tsv,0,json,outcomes[21].function,rcu_gp_fqs_loop
+p-next-20261006/stock/build.tsv,0,json,outcomes[21].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[21].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[21].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[22].id,6751
+p-next-20261006/stock/build.tsv,0,json,outcomes[22].function,flush_smp_call_function_queue
+p-next-20261006/stock/build.tsv,0,json,outcomes[22].stage,built
+p-next-20261006/stock/build.tsv,0,json,outcomes[22].reason,
+p-next-20261006/stock/build.tsv,0,json,outcomes[22].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[23].id,10537
+p-next-20261006/stock/build.tsv,0,json,outcomes[23].function,perf_lock_task_context
+p-next-20261006/stock/build.tsv,0,json,outcomes[23].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[23].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[23].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[24].id,10594
+p-next-20261006/stock/build.tsv,0,json,outcomes[24].function,perf_event_exec
+p-next-20261006/stock/build.tsv,0,json,outcomes[24].stage,built
+p-next-20261006/stock/build.tsv,0,json,outcomes[24].reason,
+p-next-20261006/stock/build.tsv,0,json,outcomes[24].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[25].id,11189
+p-next-20261006/stock/build.tsv,0,json,outcomes[25].function,lru_add_drain_cpu
+p-next-20261006/stock/build.tsv,0,json,outcomes[25].stage,built
+p-next-20261006/stock/build.tsv,0,json,outcomes[25].reason,
+p-next-20261006/stock/build.tsv,0,json,outcomes[25].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[26].id,13050
+p-next-20261006/stock/build.tsv,0,json,outcomes[26].function,exec_mmap
+p-next-20261006/stock/build.tsv,0,json,outcomes[26].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[26].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[26].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[27].id,13065
+p-next-20261006/stock/build.tsv,0,json,outcomes[27].function,bprm_execve
+p-next-20261006/stock/build.tsv,0,json,outcomes[27].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[27].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[27].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[28].id,13374
+p-next-20261006/stock/build.tsv,0,json,outcomes[28].function,__d_alloc
+p-next-20261006/stock/build.tsv,0,json,outcomes[28].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[28].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[28].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[29].id,14365
+p-next-20261006/stock/build.tsv,0,json,outcomes[29].function,pidfs_add_pid
+p-next-20261006/stock/build.tsv,0,json,outcomes[29].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[29].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[29].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[30].id,14367
+p-next-20261006/stock/build.tsv,0,json,outcomes[30].function,pidfs_remove_pid
+p-next-20261006/stock/build.tsv,0,json,outcomes[30].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[30].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[30].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[31].id,18259
+p-next-20261006/stock/build.tsv,0,json,outcomes[31].function,serial8250_interrupt
+p-next-20261006/stock/build.tsv,0,json,outcomes[31].stage,codegen
+p-next-20261006/stock/build.tsv,0,json,outcomes[31].reason,<inline asm>:1:2: error: invalid register/token name
+p-next-20261006/stock/build.tsv,0,json,outcomes[31].entry,ebpfos_program
+p-next-20261006/stock/build.tsv,0,json,outcomes[32].id,18406
+p-next-20261006/stock/build.tsv,0,json,outcomes[32].function,crng_make_state
+p-next-20261006/stock/build.tsv,0,json,outcomes[32].stage,built

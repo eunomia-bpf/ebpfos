@@ -17,6 +17,7 @@ u-readonly-closure-20261006/final-native-authority.tsv,0,json,columns[5],admitte
 u-readonly-closure-20261006/final-native-authority.tsv,0,json,columns[6],denied_roots
 u-readonly-closure-20261006/final-native-authority.tsv,0,json,malformed_rows,0
 u-readonly-closure-20261006/final-native-authority.tsv,0,json,header_recognized,true
+u-readonly-closure-20261006/final-native-authority.tsv,0,json,preface.length,0
 u-readonly-closure-20261006/final-native-authority.tsv,0,json,schema_known,true
 u-readonly-closure-20261006/final-native-authority.tsv,0,json,schema_source,named header
 u-readonly-closure-20261006/final-native-authority.tsv,0,json,counts.status.mutable_pointer_needs_effect,4027
@@ -8808,4 +8809,3 @@ u-readonly-closure-20261006/final-native-authority.tsv,0,json,outcomes[4386].sta
 u-readonly-closure-20261006/final-native-authority.tsv,0,json,outcomes[4387].symbol,mnt_get_writers
 u-readonly-closure-20261006/final-native-authority.tsv,0,json,outcomes[4387].status,mutable_pointer_needs_effect
 u-readonly-closure-20261006/final-native-authority.tsv,0,json,outcomes[4388].symbol,mnt_ns_loop
-u-readonly-closure-20261006/final-native-authority.tsv,0,json,outcomes[4388].status,mutable_pointer_needs_effect

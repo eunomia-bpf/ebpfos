@@ -329,6 +329,7 @@ v-source-return-containers-2d3e88d-20261006/control-build.tsv,0,json,columns[4],
 v-source-return-containers-2d3e88d-20261006/control-build.tsv,0,json,columns[5],object
 v-source-return-containers-2d3e88d-20261006/control-build.tsv,0,json,malformed_rows,0
 v-source-return-containers-2d3e88d-20261006/control-build.tsv,0,json,header_recognized,true
+v-source-return-containers-2d3e88d-20261006/control-build.tsv,0,json,preface.length,0
 v-source-return-containers-2d3e88d-20261006/control-build.tsv,0,json,schema_known,true
 v-source-return-containers-2d3e88d-20261006/control-build.tsv,0,json,schema_source,named header
 v-source-return-containers-2d3e88d-20261006/control-build.tsv,0,json,counts.stage.built,2
@@ -409,6 +410,7 @@ v-source-return-containers-2d3e88d-20261006/control-load/stock-loads.tsv,0,json,
 v-source-return-containers-2d3e88d-20261006/control-load/stock-loads.tsv,0,json,columns[4],detail
 v-source-return-containers-2d3e88d-20261006/control-load/stock-loads.tsv,0,json,malformed_rows,0
 v-source-return-containers-2d3e88d-20261006/control-load/stock-loads.tsv,0,json,header_recognized,true
+v-source-return-containers-2d3e88d-20261006/control-load/stock-loads.tsv,0,json,preface.length,0
 v-source-return-containers-2d3e88d-20261006/control-load/stock-loads.tsv,0,json,schema_known,true
 v-source-return-containers-2d3e88d-20261006/control-load/stock-loads.tsv,0,json,schema_source,named header
 v-source-return-containers-2d3e88d-20261006/control-load/stock-loads.tsv,0,json,counts.failure.typed_container_offset,1
@@ -442,6 +444,7 @@ v-source-return-containers-2d3e88d-20261006/control-load/build.tsv,0,json,column
 v-source-return-containers-2d3e88d-20261006/control-load/build.tsv,0,json,columns[5],object
 v-source-return-containers-2d3e88d-20261006/control-load/build.tsv,0,json,malformed_rows,0
 v-source-return-containers-2d3e88d-20261006/control-load/build.tsv,0,json,header_recognized,true
+v-source-return-containers-2d3e88d-20261006/control-load/build.tsv,0,json,preface.length,0
 v-source-return-containers-2d3e88d-20261006/control-load/build.tsv,0,json,schema_known,true
 v-source-return-containers-2d3e88d-20261006/control-load/build.tsv,0,json,schema_source,named header
 v-source-return-containers-2d3e88d-20261006/control-load/build.tsv,0,json,counts.stage.built,2
@@ -548,6 +551,7 @@ v-source-return-containers-2d3e88d-20261006/typed-load/stock-loads.tsv,0,json,co
 v-source-return-containers-2d3e88d-20261006/typed-load/stock-loads.tsv,0,json,columns[4],detail
 v-source-return-containers-2d3e88d-20261006/typed-load/stock-loads.tsv,0,json,malformed_rows,0
 v-source-return-containers-2d3e88d-20261006/typed-load/stock-loads.tsv,0,json,header_recognized,true
+v-source-return-containers-2d3e88d-20261006/typed-load/stock-loads.tsv,0,json,preface.length,0
 v-source-return-containers-2d3e88d-20261006/typed-load/stock-loads.tsv,0,json,schema_known,true
 v-source-return-containers-2d3e88d-20261006/typed-load/stock-loads.tsv,0,json,schema_source,named header
 v-source-return-containers-2d3e88d-20261006/typed-load/stock-loads.tsv,0,json,counts.failure.,1
@@ -581,6 +585,7 @@ v-source-return-containers-2d3e88d-20261006/typed-load/build.tsv,0,json,columns[
 v-source-return-containers-2d3e88d-20261006/typed-load/build.tsv,0,json,columns[5],object
 v-source-return-containers-2d3e88d-20261006/typed-load/build.tsv,0,json,malformed_rows,0
 v-source-return-containers-2d3e88d-20261006/typed-load/build.tsv,0,json,header_recognized,true
+v-source-return-containers-2d3e88d-20261006/typed-load/build.tsv,0,json,preface.length,0
 v-source-return-containers-2d3e88d-20261006/typed-load/build.tsv,0,json,schema_known,true
 v-source-return-containers-2d3e88d-20261006/typed-load/build.tsv,0,json,schema_source,named header
 v-source-return-containers-2d3e88d-20261006/typed-load/build.tsv,0,json,counts.stage.built,2
@@ -796,6 +801,7 @@ v-source-return-containers-2d3e88d-20261006/native-identities.tsv,0,json,columns
 v-source-return-containers-2d3e88d-20261006/native-identities.tsv,0,json,columns[1],native_address_hex
 v-source-return-containers-2d3e88d-20261006/native-identities.tsv,0,json,malformed_rows,0
 v-source-return-containers-2d3e88d-20261006/native-identities.tsv,0,json,header_recognized,false
+v-source-return-containers-2d3e88d-20261006/native-identities.tsv,0,json,preface.length,0
 v-source-return-containers-2d3e88d-20261006/native-identities.tsv,0,json,schema_known,true
 v-source-return-containers-2d3e88d-20261006/native-identities.tsv,0,json,schema_source,072b381e:tools/componentizer/indirect/native_identity.cpp output loop (retired native route)
 v-source-return-containers-2d3e88d-20261006/native-identities.tsv,0,json,outcomes.length,0
@@ -927,6 +933,7 @@ v-source-return-containers-2d3e88d-20261006/koperation-data/opcode-manifest.tsv,
 v-source-return-containers-2d3e88d-20261006/koperation-data/opcode-manifest.tsv,0,json,columns[10],host_guard
 v-source-return-containers-2d3e88d-20261006/koperation-data/opcode-manifest.tsv,0,json,malformed_rows,0
 v-source-return-containers-2d3e88d-20261006/koperation-data/opcode-manifest.tsv,0,json,header_recognized,true
+v-source-return-containers-2d3e88d-20261006/koperation-data/opcode-manifest.tsv,0,json,preface.length,0
 v-source-return-containers-2d3e88d-20261006/koperation-data/opcode-manifest.tsv,0,json,schema_known,true
 v-source-return-containers-2d3e88d-20261006/koperation-data/opcode-manifest.tsv,0,json,schema_source,named header
 v-source-return-containers-2d3e88d-20261006/koperation-data/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -1264,6 +1271,7 @@ v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.ts
 v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,header_recognized,true
+v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,preface.length,0
 v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,schema_known,true
 v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,schema_source,named header
 v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4664
@@ -7117,9 +7125,3 @@ v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.ts
 v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2922].lowering_status,not_lowered
 v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2923].function,pagetypeinfo_showblockcount_print
 v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2923].lowering_status,not_lowered
-v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2924].function,pagetypeinfo_showblockcount_print
-v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2924].lowering_status,not_lowered
-v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2925].function,vmstat_shepherd
-v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2925].lowering_status,not_lowered
-v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2926].function,vmstat_shepherd
-v-source-return-containers-2d3e88d-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2926].lowering_status,not_lowered

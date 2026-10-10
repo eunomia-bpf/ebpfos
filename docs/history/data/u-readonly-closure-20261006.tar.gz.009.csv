@@ -1,4 +1,144 @@
 member,line_in_preview,record,key,value
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[363].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[364].function,expand_files
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[364].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[364].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[365].function,f_dupfd
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[365].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[365].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[366].function,fast_mix
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[366].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[366].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[367].function,fault_in_kernel_space
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[367].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[367].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[368].function,fc_mount
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[368].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[368].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[369].function,fd_install
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[369].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[369].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[370].function,fdget
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[370].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[370].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[371].function,fdget_pos
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[371].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[371].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[372].function,fdget_raw
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[372].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[372].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[373].function,file_close_fd
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[373].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[373].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[374].function,file_close_fd_locked
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[374].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[374].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[375].function,file_f_owner_release
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[375].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[375].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[376].function,file_init_path
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[376].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[376].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[377].function,file_tty_write
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[377].first_failure_stage,entry
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[377].first_failure,native_btf_function_count_0
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[378].function,filemap_get_entry
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[378].first_failure_stage,entry
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[378].first_failure,LLVM ERROR: publish_entry_nonstruct_pointer_result
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[379].function,filemap_map_pages
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[379].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[379].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[380].function,filename_create
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[380].first_failure_stage,codegen
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[380].first_failure,"error: kernel-src/fs/namei.c:2898:9: in function filename_create void (i32, ptr, ptr, i32, ptr): 0x59ef384a6270: i64 = GlobalAddress<ptr @__filename_parentat> 0, kernel-src/fs/namei.c:2898:9 @[ kernel-src/fs/namei.c:4935:10 ] too many arguments"
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[381].function,filename_lookup
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[381].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[381].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[382].function,filename_symlinkat
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[382].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[382].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[383].function,filp_flush
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[383].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[383].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[384].function,finalize_exec
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[384].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[384].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[385].function,find_extend_vma_locked
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[385].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[385].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[386].function,find_filesystem
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[386].first_failure_stage,entry
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[386].first_failure,LLVM ERROR: publish_entry_nonstruct_pointer_result
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[387].function,find_mergeable_anon_vma
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[387].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[387].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[388].function,find_submount
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[388].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[388].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[389].function,find_task_by_pid_ns
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[389].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[389].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[390].function,find_unlink_vmap_area
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[390].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[390].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[391].function,find_vmap_area
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[391].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[391].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[392].function,finish_dput
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[392].first_failure_stage,codegen
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[392].first_failure,error: couldn't allocate output register for constraint '{rsp}' at line 2151111724
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[393].function,finish_fault
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[393].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[393].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[394].function,finish_rcuwait
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[394].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[394].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[395].function,finish_swait
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[395].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[395].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[396].function,finish_task_switch
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[396].first_failure_stage,entry
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[396].first_failure,native_return_type
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[397].function,finish_wait
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[397].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[397].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[398].function,flush_sigqueue
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[398].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[398].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[399].function,flush_sigqueue_mask
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[399].first_failure_stage,entry
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[399].first_failure,native_btf_function_count_0
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[400].function,flush_smp_call_function_queue
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[400].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[400].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[401].function,flush_thread
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[401].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[401].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[402].function,flush_tlb_batched_pending
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[402].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[402].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[403].function,flush_tlb_func
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[403].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[403].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[404].function,flush_tlb_mm_range
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[404].first_failure_stage,codegen
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[404].first_failure,<inline asm>:1:2: error: invalid register/token name
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[405].function,flush_tlb_one_user
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[405].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[405].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[406].function,folio_activate
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[406].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[406].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[407].function,folio_add_file_rmap_ptes
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[407].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[407].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[408].function,folio_add_lru_vma
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[408].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[408].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[409].function,folio_add_new_anon_rmap
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[409].first_failure_stage,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[409].first_failure,
+u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[410].function,folio_batch_move_lru
 u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[410].first_failure_stage,
 u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[410].first_failure,
 u-readonly-closure-20261006/candidate/outcomes.tsv,0,json,outcomes[411].function,folio_mark_accessed
@@ -6793,83 +6933,3 @@ u-readonly-closure-20261006/candidate/14169-6.log.gz,48504,observation,text,indi
 u-readonly-closure-20261006/candidate/14169-6.log.gz,48505,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	task_seq_show	native_import
 u-readonly-closure-20261006/candidate/14169-6.log.gz,48506,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	task_vma_seq_show	native_import
 u-readonly-closure-20261006/candidate/14169-6.log.gz,48507,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	test_keyed_super	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48508,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	test_single_super	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48509,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	thermal_get_temp	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48510,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	timer_list_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48511,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	timerslack_ns_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48512,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	timerslack_ns_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48513,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	trace_format_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48514,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	trace_pid_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48515,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	trace_uprobe_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48516,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracefs_fill_super	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48517,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracefs_parse_param	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48518,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracefs_show_options	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48519,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracefs_syscall_rmdir	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48520,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	traceoff_trigger_print	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48521,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	traceon_trigger_print	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48522,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffer_meta_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48523,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_flush	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48524,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_mmap	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48525,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48526,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_poll	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48527,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_release	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48528,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_clock_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48529,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_clock_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48530,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_err_log_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48531,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_err_log_release	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48532,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_err_log_seq_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48533,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_free_buffer_release	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48534,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_last_boot_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48535,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_mark_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48536,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_mark_release	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48537,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48538,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_file_tr	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48539,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_generic	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48540,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_generic_tr	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48541,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_options	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48542,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_pipe	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48543,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_poll_pipe	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48544,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48545,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_file_tr	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48546,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_generic_tr	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48547,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_options	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48548,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_pipe	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48549,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_saved_cmdlines_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48550,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_saved_tgids_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48551,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_seq_release	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48552,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_single_release_tr	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48553,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_stat_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48554,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_stat_release	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48555,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_time_stamp_mode_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48556,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_time_stamp_mode_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48557,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_trace_options_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48558,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_trace_options_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48559,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tramp_mremap	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48560,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	trigger_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48561,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_ldiscs_seq_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48562,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48563,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_poll	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48564,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_release	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48565,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_get_icount	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48566,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_get_info_user	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48567,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_install	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48568,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48569,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_port_activate	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48570,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_proc_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48571,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_set_info_user	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48572,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	umount_check	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48573,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	univ8250_console_setup	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48574,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uptime_proc_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48575,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_open	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48576,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_poll	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48577,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_release	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48578,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vdso_mremap	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48579,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	version_proc_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48580,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vmalloc_info_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48581,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vmstat_show	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48582,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vt_console_setup	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48583,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vt_resize	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48584,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	wq_affn_dfl_get	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48585,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	wq_affn_dfl_set	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48586,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	xol_mremap	native_import
-u-readonly-closure-20261006/candidate/14169-6.log.gz,48587,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	zoneinfo_show	native_import

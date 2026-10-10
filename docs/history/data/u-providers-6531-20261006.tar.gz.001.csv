@@ -1727,6 +1727,7 @@ u-providers-6531-20261006/composed/composed-outcomes.tsv,0,json,columns[3],detai
 u-providers-6531-20261006/composed/composed-outcomes.tsv,0,json,columns[4],compiler_emitted
 u-providers-6531-20261006/composed/composed-outcomes.tsv,0,json,malformed_rows,0
 u-providers-6531-20261006/composed/composed-outcomes.tsv,0,json,header_recognized,true
+u-providers-6531-20261006/composed/composed-outcomes.tsv,0,json,preface.length,0
 u-providers-6531-20261006/composed/composed-outcomes.tsv,0,json,schema_known,true
 u-providers-6531-20261006/composed/composed-outcomes.tsv,0,json,schema_source,named header
 u-providers-6531-20261006/composed/composed-outcomes.tsv,0,json,counts.first_failure_stage.load,767
@@ -5985,6 +5986,7 @@ u-providers-6531-20261006/composed/stock-loads.tsv,0,json,columns[3],diagnostic_
 u-providers-6531-20261006/composed/stock-loads.tsv,0,json,columns[4],detail
 u-providers-6531-20261006/composed/stock-loads.tsv,0,json,malformed_rows,0
 u-providers-6531-20261006/composed/stock-loads.tsv,0,json,header_recognized,true
+u-providers-6531-20261006/composed/stock-loads.tsv,0,json,preface.length,0
 u-providers-6531-20261006/composed/stock-loads.tsv,0,json,schema_known,true
 u-providers-6531-20261006/composed/stock-loads.tsv,0,json,schema_source,named header
 u-providers-6531-20261006/composed/stock-loads.tsv,0,json,counts.failure.,24
@@ -6193,6 +6195,7 @@ u-providers-6531-20261006/composed/build.tsv,0,json,columns[4],entry
 u-providers-6531-20261006/composed/build.tsv,0,json,columns[5],object
 u-providers-6531-20261006/composed/build.tsv,0,json,malformed_rows,0
 u-providers-6531-20261006/composed/build.tsv,0,json,header_recognized,true
+u-providers-6531-20261006/composed/build.tsv,0,json,preface.length,0
 u-providers-6531-20261006/composed/build.tsv,0,json,schema_known,true
 u-providers-6531-20261006/composed/build.tsv,0,json,schema_source,named header
 u-providers-6531-20261006/composed/build.tsv,0,json,counts.stage.built,791
@@ -6260,6 +6263,66 @@ u-providers-6531-20261006/composed/build.tsv,0,json,"counts.reason.error: <unkno
 u-providers-6531-20261006/composed/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x6030e8711c20: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 u-providers-6531-20261006/composed/build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x5767297493a0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.length,1006
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.,791
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.native_argument_count,14
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,11
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,28
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/u-effect-active/current-round/unified/units/units/11181.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.[long values],44
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x602b27dfaa40: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x63430b02c5e0: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158891765,1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150956560,1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5b42c5ca30f0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5e6f9111dcb0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5116026,13
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/u-effect-active/current-round/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1747534,1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989",1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151111724,3
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x647d742c72b0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x5ababbe9fd80: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2149274667,1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158972493,1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5894141,1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5dd03284fda0: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x628ca0c870f0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2841:3: in function ebpfos_program i32 (ptr): only small returns supported,1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x57dfec904590: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3848177,1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x5ccbabee8c70: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/u-effect-active/current-round/unified/units/units/11189.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x6165f5502130: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x5681182e71a0: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.LLVM ERROR: Broken module found, compilation aborted!",1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3397269,1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149593639,1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158957665,1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151041771,1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x60b06ce04a50: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x5e659f8ab5b0: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149122508,1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149605593,1
+u-providers-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2387014,1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x6030e8711c20: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+u-providers-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x5767297493a0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 u-providers-6531-20261006/composed/build.tsv,0,json,small_rows.length,0
 u-providers-6531-20261006/composed/guest-command.json,0,json,.length,18
 u-providers-6531-20261006/composed/guest-command.json,0,json,[0],qemu-system-x86_64
@@ -9244,98 +9307,3 @@ u-providers-6531-20261006/guest.log,6995,observation,text,libbpf: failed to load
 u-providers-6531-20261006/guest.log,7027,observation,text,libbpf: failed to load object '/objects/3993__unit__closure.o'
 u-providers-6531-20261006/guest.log,7072,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
 u-providers-6531-20261006/guest.log,7085,observation,text,libbpf: failed to load object '/objects/12384__unit__closure.o'
-u-providers-6531-20261006/guest.log,7122,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-u-providers-6531-20261006/guest.log,7135,observation,text,libbpf: failed to load object '/objects/13135__unit__closure.o'
-u-providers-6531-20261006/guest.log,7151,observation,text,libbpf: failed to load object '/objects/3997__unit__closure.o'
-u-providers-6531-20261006/guest.log,7195,observation,text,libbpf: failed to load object '/objects/2747__unit__closure.o'
-u-providers-6531-20261006/guest.log,7258,observation,text,libbpf: failed to load object '/objects/11052__unit__closure.o'
-u-providers-6531-20261006/guest.log,7281,observation,text,libbpf: failed to load object '/objects/2542__unit__closure.o'
-u-providers-6531-20261006/guest.log,7303,observation,text,libbpf: failed to load object '/objects/2748__unit__closure.o'
-u-providers-6531-20261006/guest.log,7350,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-u-providers-6531-20261006/guest.log,7363,observation,text,libbpf: failed to load object '/objects/14234__unit__closure.o'
-u-providers-6531-20261006/guest.log,7426,observation,text,libbpf: failed to load object '/objects/2751__unit__closure.o'
-u-providers-6531-20261006/guest.log,7472,observation,text,libbpf: failed to load object '/objects/3904__unit__closure.o'
-u-providers-6531-20261006/guest.log,7532,observation,text,libbpf: failed to load object '/objects/2754__unit__closure.o'
-u-providers-6531-20261006/guest.log,7597,observation,text,libbpf: failed to load object '/objects/2745__unit__closure.o'
-u-providers-6531-20261006/guest.log,7682,observation,text,processed 66 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-u-providers-6531-20261006/guest.log,7695,observation,text,libbpf: failed to load object '/objects/2749__unit__closure.o'
-u-providers-6531-20261006/guest.log,7757,observation,text,libbpf: failed to load object '/objects/2750__unit__closure.o'
-u-providers-6531-20261006/guest.log,7798,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-u-providers-6531-20261006/guest.log,7811,observation,text,libbpf: failed to load object '/objects/13047__unit__closure.o'
-u-providers-6531-20261006/guest.log,7835,observation,text,libbpf: failed to load object '/objects/13072__unit__closure.o'
-u-providers-6531-20261006/guest.log,7845,observation,text,Arg#1 type STRUCT in ebpfos_function_entry() is not supported yet.
-u-providers-6531-20261006/guest.log,7860,observation,text,libbpf: failed to load object '/objects/13710__unit__closure.o'
-u-providers-6531-20261006/guest.log,7910,observation,text,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-u-providers-6531-20261006/guest.log,7923,observation,text,libbpf: failed to load object '/objects/4538__unit__closure.o'
-u-providers-6531-20261006/guest.log,7951,observation,text,libbpf: failed to load object '/objects/12429__unit__closure.o'
-u-providers-6531-20261006/guest.log,8018,observation,text,libbpf: failed to load object '/objects/18407__unit__closure.o'
-u-providers-6531-20261006/guest.log,8041,observation,text,libbpf: BTF loading error: -EINVAL
-u-providers-6531-20261006/guest.log,8577,observation,text,[161] FUNC bpf_ebpfos_component_result_pair type_id=24
-u-providers-6531-20261006/guest.log,8577,field,type_id,24
-u-providers-6531-20261006/guest.log,9021,observation,text,[315] FUNC timestamp_truncate type_id=258 Invalid arg#3
-u-providers-6531-20261006/guest.log,9021,field,type_id,258
-u-providers-6531-20261006/guest.log,9024,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-u-providers-6531-20261006/guest.log,9027,observation,text,libbpf: failed to load object '/objects/13449__unit__closure.o'
-u-providers-6531-20261006/guest.log,9048,observation,text,calling kernel function ktime_get_coarse_real_ts64_mg is not allowed
-u-providers-6531-20261006/guest.log,9049,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-u-providers-6531-20261006/guest.log,9062,observation,text,libbpf: failed to load object '/objects/13401__unit__closure.o'
-u-providers-6531-20261006/guest.log,9104,observation,text,libbpf: failed to load object '/objects/13396__unit__closure.o'
-u-providers-6531-20261006/guest.log,9150,observation,text,calling kernel function __d_alloc is not allowed
-u-providers-6531-20261006/guest.log,9164,observation,text,libbpf: failed to load object '/objects/13374__unit__closure.o'
-u-providers-6531-20261006/guest.log,9210,observation,text,libbpf: failed to load object '/objects/13359__unit__closure.o'
-u-providers-6531-20261006/guest.log,9258,observation,text,libbpf: failed to load object '/objects/13357__unit__closure.o'
-u-providers-6531-20261006/guest.log,9291,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-u-providers-6531-20261006/guest.log,9304,observation,text,libbpf: failed to load object '/objects/13385__unit__closure.o'
-u-providers-6531-20261006/guest.log,9339,observation,text,libbpf: failed to load object '/objects/13383__unit__closure.o'
-u-providers-6531-20261006/guest.log,9399,observation,text,calling kernel function __d_lookup is not allowed
-u-providers-6531-20261006/guest.log,9400,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-u-providers-6531-20261006/guest.log,9413,observation,text,libbpf: failed to load object '/objects/13353__unit__closure.o'
-u-providers-6531-20261006/guest.log,9435,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-u-providers-6531-20261006/guest.log,9448,observation,text,libbpf: failed to load object '/objects/13331__unit__closure.o'
-u-providers-6531-20261006/guest.log,9483,observation,text,libbpf: failed to load object '/objects/13381__unit__closure.o'
-u-providers-6531-20261006/guest.log,9533,observation,text,processed 62 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
-u-providers-6531-20261006/guest.log,9546,observation,text,libbpf: failed to load object '/objects/13367__unit__closure.o'
-u-providers-6531-20261006/guest.log,9594,observation,text,calling kernel function proc_sys_compare is not allowed
-u-providers-6531-20261006/guest.log,9595,observation,text,processed 723 insns (limit 1000000) max_states_per_insn 4 total_states 42 peak_states 49 mark_read 0
-u-providers-6531-20261006/guest.log,9608,observation,text,libbpf: failed to load object '/objects/13410__unit__closure.o'
-u-providers-6531-20261006/guest.log,9643,observation,text,libbpf: failed to load object '/objects/13361__unit__closure.o'
-u-providers-6531-20261006/guest.log,9659,observation,text,libbpf: failed to load object '/objects/12960__unit__closure.o'
-u-providers-6531-20261006/guest.log,9717,observation,text,libbpf: failed to load object '/objects/3562__unit__closure.o'
-u-providers-6531-20261006/guest.log,9746,observation,text,calling kernel function put_pid is not allowed
-u-providers-6531-20261006/guest.log,9760,observation,text,libbpf: failed to load object '/objects/2926__unit__closure.o'
-u-providers-6531-20261006/guest.log,9792,observation,text,calling kernel function __do_trace_sched_process_free is not allowed
-u-providers-6531-20261006/guest.log,9806,observation,text,libbpf: failed to load object '/objects/10761__unit__closure.o'
-u-providers-6531-20261006/guest.log,9829,observation,text,R1 pointer |= pointer prohibited
-u-providers-6531-20261006/guest.log,9843,observation,text,libbpf: failed to load object '/objects/12374__unit__closure.o'
-u-providers-6531-20261006/guest.log,9860,observation,text,R1 is ptr_work_struct invalid negative access: off=-8
-u-providers-6531-20261006/guest.log,9860,field,off,-8
-u-providers-6531-20261006/guest.log,9874,observation,text,libbpf: failed to load object '/objects/13329__unit__closure.o'
-u-providers-6531-20261006/guest.log,9902,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-u-providers-6531-20261006/guest.log,9915,observation,text,libbpf: failed to load object '/objects/13467__unit__closure.o'
-u-providers-6531-20261006/guest.log,9958,observation,text,calling kernel function setattr_should_drop_suidgid is not allowed
-u-providers-6531-20261006/guest.log,9972,observation,text,libbpf: failed to load object '/objects/13333__unit__closure.o'
-u-providers-6531-20261006/guest.log,9988,observation,text,libbpf: failed to load object '/objects/4498__unit__closure.o'
-u-providers-6531-20261006/guest.log,10020,observation,text,libbpf: failed to load object '/objects/3194__unit__closure.o'
-u-providers-6531-20261006/guest.log,10077,observation,text,libbpf: failed to load object '/objects/4460__unit__closure.o'
-u-providers-6531-20261006/guest.log,10137,observation,text,libbpf: failed to load object '/objects/13475__unit__closure.o'
-u-providers-6531-20261006/guest.log,10185,observation,text,libbpf: failed to load object '/objects/6305__unit__closure.o'
-u-providers-6531-20261006/guest.log,10235,observation,text,"R3 is ptr_timer_base invalid variable offset: off=40, var_off=(0x0; 0x78)"
-u-providers-6531-20261006/guest.log,10235,field,off,"40,"
-u-providers-6531-20261006/guest.log,10235,field,var_off,(0x0;
-u-providers-6531-20261006/guest.log,10249,observation,text,libbpf: failed to load object '/objects/10444__unit__closure.o'
-u-providers-6531-20261006/guest.log,10275,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-u-providers-6531-20261006/guest.log,10288,observation,text,libbpf: failed to load object '/objects/19138__unit__closure.o'
-u-providers-6531-20261006/guest.log,10321,observation,text,libbpf: failed to load object '/objects/19142__unit__closure.o'
-u-providers-6531-20261006/guest.log,10348,observation,text,calling kernel function shmem_init_fs_context is not allowed
-u-providers-6531-20261006/guest.log,10362,observation,text,libbpf: failed to load object '/objects/14167__unit__closure.o'
-u-providers-6531-20261006/guest.log,10378,observation,text,libbpf: failed to load object '/objects/14173__unit__closure.o'
-u-providers-6531-20261006/guest.log,10414,observation,text,libbpf: failed to load object '/objects/17828__unit__closure.o'
-u-providers-6531-20261006/guest.log,10463,observation,text,libbpf: failed to load object '/objects/4695__unit__closure.o'
-u-providers-6531-20261006/guest.log,10498,observation,text,libbpf: failed to load object '/objects/4693__unit__closure.o'
-u-providers-6531-20261006/guest.log,10541,observation,text,calling kernel function update_curr_dl_se is not allowed
-u-providers-6531-20261006/guest.log,10555,observation,text,libbpf: failed to load object '/objects/13720__unit__closure.o'
-u-providers-6531-20261006/guest.log,10609,observation,text,processed 53 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-u-providers-6531-20261006/guest.log,10622,observation,text,libbpf: failed to load object '/objects/12420__unit__closure.o'
-u-providers-6531-20261006/guest.log,10691,observation,text,processed 53 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-u-providers-6531-20261006/guest.log,10704,observation,text,libbpf: failed to load object '/objects/13598__unit__closure.o'
-u-providers-6531-20261006/guest.log,10713,observation,text,Caller passes invalid args into func#2 ('do_close_on_exec')

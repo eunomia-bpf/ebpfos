@@ -23,6 +23,7 @@ v-btf-storage-reads-20261006/baseline-form-build.tsv,0,json,columns[4],entry
 v-btf-storage-reads-20261006/baseline-form-build.tsv,0,json,columns[5],object
 v-btf-storage-reads-20261006/baseline-form-build.tsv,0,json,malformed_rows,0
 v-btf-storage-reads-20261006/baseline-form-build.tsv,0,json,header_recognized,true
+v-btf-storage-reads-20261006/baseline-form-build.tsv,0,json,preface.length,0
 v-btf-storage-reads-20261006/baseline-form-build.tsv,0,json,schema_known,true
 v-btf-storage-reads-20261006/baseline-form-build.tsv,0,json,schema_source,named header
 v-btf-storage-reads-20261006/baseline-form-build.tsv,0,json,counts.stage.built,1
@@ -80,6 +81,7 @@ v-btf-storage-reads-20261006/comparison.tsv,0,json,columns[11],column_12
 v-btf-storage-reads-20261006/comparison.tsv,0,json,columns[12],column_13
 v-btf-storage-reads-20261006/comparison.tsv,0,json,malformed_rows,0
 v-btf-storage-reads-20261006/comparison.tsv,0,json,header_recognized,false
+v-btf-storage-reads-20261006/comparison.tsv,0,json,preface.length,0
 v-btf-storage-reads-20261006/comparison.tsv,0,json,schema_known,false
 v-btf-storage-reads-20261006/comparison.tsv,0,json,schema_source,unknown
 v-btf-storage-reads-20261006/comparison.tsv,0,json,outcomes.length,0
@@ -94,6 +96,7 @@ v-btf-storage-reads-20261006/composed/build.tsv,0,json,columns[4],entry
 v-btf-storage-reads-20261006/composed/build.tsv,0,json,columns[5],object
 v-btf-storage-reads-20261006/composed/build.tsv,0,json,malformed_rows,0
 v-btf-storage-reads-20261006/composed/build.tsv,0,json,header_recognized,true
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,preface.length,0
 v-btf-storage-reads-20261006/composed/build.tsv,0,json,schema_known,true
 v-btf-storage-reads-20261006/composed/build.tsv,0,json,schema_source,named header
 v-btf-storage-reads-20261006/composed/build.tsv,0,json,counts.stage.built,791
@@ -180,6 +183,85 @@ v-btf-storage-reads-20261006/composed/build.tsv,0,json,"counts.reason.error: <un
 v-btf-storage-reads-20261006/composed/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x59d67273b170: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 v-btf-storage-reads-20261006/composed/build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x63d6878b0580: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.length,1062
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.,791
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.native_argument_count,18
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,12
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,50
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x000061b7b93cbd95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-array-route/unified/units/units/11177.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.[long values],47
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x600dd8ad3a50: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x584acff4cb10: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,29
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158858397,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x0000621b947ead95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150934800,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x0000653c3b146d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x55a4b9aceb60: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5a9e4ea1b610: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089020,14
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.variadic_native_entry,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-array-route/unified/units/units/3563.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x0000649d0d5aad95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x0000610fa9382d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1746616,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_context_result_abi,4
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,3
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x00005ac0deae4d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x000058d0056c7d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x60a2e1ba84b0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158883489,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x5bb9344946e0: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x00005619ec8b3d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2149273749,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x00005bc8e65afd95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158939125,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5861942,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x00005d43153e6d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5b310f8d8b60: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x56b05cbf6a50: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x00005f60c051cd95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x00005a1b801f1d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x612d23785470: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x5cf1f34536a0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-array-route/unified/units/units/11185.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x5d1470b8a200: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x5e99b4829cf0: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x00005996cc927d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x00005d2195c10d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/kernel/printk/printk.c:2237:4: in function printk_sprint.step void (ptr): A call to built-in function 'memmove' is not supported.,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x00005c67da0b2d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3376852,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149592721,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158924297,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151017354,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x5ce7753a8bb0: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x557ab752f600: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x000060b35f8add95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149121590,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x00005e1a3ef3cd95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x000063ba3f5e2d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149604675,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2386096,1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,outcomes.counts.reason.#13 0x00005879bd78ad95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x59d67273b170: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+v-btf-storage-reads-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x63d6878b0580: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-btf-storage-reads-20261006/composed/build.tsv,0,json,small_rows.length,0
 v-btf-storage-reads-20261006/composed/composed-outcomes.tsv,0,json,rows,1062
 v-btf-storage-reads-20261006/composed/composed-outcomes.tsv,0,json,columns.length,5
@@ -190,6 +272,7 @@ v-btf-storage-reads-20261006/composed/composed-outcomes.tsv,0,json,columns[3],de
 v-btf-storage-reads-20261006/composed/composed-outcomes.tsv,0,json,columns[4],compiler_emitted
 v-btf-storage-reads-20261006/composed/composed-outcomes.tsv,0,json,malformed_rows,0
 v-btf-storage-reads-20261006/composed/composed-outcomes.tsv,0,json,header_recognized,true
+v-btf-storage-reads-20261006/composed/composed-outcomes.tsv,0,json,preface.length,0
 v-btf-storage-reads-20261006/composed/composed-outcomes.tsv,0,json,schema_known,true
 v-btf-storage-reads-20261006/composed/composed-outcomes.tsv,0,json,schema_source,named header
 v-btf-storage-reads-20261006/composed/composed-outcomes.tsv,0,json,counts.first_failure_stage.load,768
@@ -5013,6 +5096,7 @@ v-btf-storage-reads-20261006/composed/stock-loads.tsv,0,json,columns[3],diagnost
 v-btf-storage-reads-20261006/composed/stock-loads.tsv,0,json,columns[4],detail
 v-btf-storage-reads-20261006/composed/stock-loads.tsv,0,json,malformed_rows,0
 v-btf-storage-reads-20261006/composed/stock-loads.tsv,0,json,header_recognized,true
+v-btf-storage-reads-20261006/composed/stock-loads.tsv,0,json,preface.length,0
 v-btf-storage-reads-20261006/composed/stock-loads.tsv,0,json,schema_known,true
 v-btf-storage-reads-20261006/composed/stock-loads.tsv,0,json,schema_source,named header
 v-btf-storage-reads-20261006/composed/stock-loads.tsv,0,json,counts.failure.,21
@@ -7674,109 +7758,3 @@ v-btf-storage-reads-20261006/file-sha256.json,0,json,full/18396-9.log,e3b0c44298
 v-btf-storage-reads-20261006/file-sha256.json,0,json,full/2936-3.log,972a8039d14f884b9798d9c163d746f63fa4e72d96e973b5417a6a59e2ab7fc6
 v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13157-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 v-btf-storage-reads-20261006/file-sha256.json,0,json,full/10576-10.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/5826-entry-0.stdout,a29adf62bd9830e643faf18590fd523c962246ce5e1c71ccf25820ce6cc9b447
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13131-8.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11994-7.stdout,b87d8ea9d7018cc5212fb80f810158341a57ed38b203be2287313bb61a540e05
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/4517-12.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/4451-6.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/4685-before-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/5042-4.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13335-11.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12903-12.stdout,4a8e54a060bc782bd3acfc38fce6adf23951439eaa52c8a37bfe848e0c7adf33
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/14555-entry-0.stdout,c02f54f12ce4e3cad91c5722d0daef317c5380fccb2ce309e5627223b0cf6354
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13259-7.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12223-2.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/18146-entry-0.stdout,53bfa9693b56730872e2a9350b5eae41aa9033ca6417831ee0430b70c21d8170
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12320-3.log,972a8039d14f884b9798d9c163d746f63fa4e72d96e973b5417a6a59e2ab7fc6
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11869-0.log,d547a1fdb6363a4fc574c7b7e14e43f59d6a907869cd70313c321bc4feb763a2
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12681-before-entry-0.stdout,6b0b69fd0b83ca1816a99c2682c2b2fb5fdfd7870acc2b858ed02045be314b72
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13589-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/5362.stdout,c948c57f3a09663553a2b8b5ece04702902b997815793513536932f12f497431
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/3173-1.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12224-entry-abi.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/1347-0.log,d547a1fdb6363a4fc574c7b7e14e43f59d6a907869cd70313c321bc4feb763a2
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/4463-9.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/6325-6.log,e7d8eb235a72e1711ab4886d21c5ea6830f60c35681c39bd410c9d9f90bdca35
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/10899-7.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/6591-1.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12112-5.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13379-before-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12130-12.stdout,b7b1a5e8bc6e304f7a55d122a6748468bb1084ecbf17359048938e84e4b87b76
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13086-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/5303-before-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13126-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/4764-0.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/10779-11.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13048-4.log,c93517eb7e698c1fe5a7df265f32db4bee2c520a6fac236221cc9ce723bbafad
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12894-1.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11955-2.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/15088.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13355-program-entry.json,535b9c8a4dc3f382fd9344e7862438643717a0628a897584a02286e3f0fab7e1
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11176-4.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11948-entry-0.stdout,d8e3502d3d552e2df32d45ed3b968a5e53d997915acfbe631cfb61b93187d2bb
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12911-0.log,d547a1fdb6363a4fc574c7b7e14e43f59d6a907869cd70313c321bc4feb763a2
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/4958-1.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/14816.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11883-11.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/18411-10.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12408-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13013-2.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12246-3.log,9de8e68e83191926f44c6b11c5b161580885f102519ec3bf2b25339ad431cc12
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11840-6.log,318ef704b51a697fcf29a8d05754e6fc45464a21a7fa0977ff63f77b95fb42b0
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13585-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12997-4.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/2725-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/14549-11.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13070-12.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11683-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/2937-before-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13531-5.log,d6c7cf1188b2d3fe5a0599bb7043a1049af63e0843cd24c0897d84ed64c64d5a
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13186-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12956-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13381-0.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13331-7.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13626-3.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12441-codegen.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11963-1.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11393-entry-0.stdout,62f7e66462ddfec73360890c7707fc772033400ff9b6a92c961b627177c88158
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/2518-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13324-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12460-entry-abi.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11842-before-entry-0.stdout,d4192f05034381c90bc753f84f63b92b1f750e7d7ee312d96ecf483a6ab512a5
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/10593-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12905-2.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11927-2.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13718-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12677-entry-abi.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/4748-0.log,d547a1fdb6363a4fc574c7b7e14e43f59d6a907869cd70313c321bc4feb763a2
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/18860-8.log,d9e91f47f41b49d12c053371a4646ebdcc4936fa5b3f01b03c9eda80691ace36
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/5950-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11883-10.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12189-entry-0.stdout,a28f0977e7a845e3360d0e318533641549a69cdc69d9d6ef57b75f998d38b726
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/6331-6.log,025aed2c4afc5a5b64f0d59b848f7442083a62b12eced9917f92ada27c553abe
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/3419-3.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/2765-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/3561-10.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/5060-3.log,e8b0be56f27a24ce9644a5303341a2ee56e4cd5dc421da8e7e015f1411b4370c
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/3193-4.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13327-4.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/3996-8.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/4449-entry-0.stdout,9e701724cf24d02976ec0f2a473e48880f19ad313cd041efeb502da282f7914c
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13466-7.stdout,1cd8d34fbb24aedad7c48ec792af9f68729f358dce127a0cbb997054f7e25c5d
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11962-entry-abi.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13014-4.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/6625-2.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/6660-codegen.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/2512-11.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/2773-7.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12246-7.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13628-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/11171-entry-abi.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/4463-3.log,972a8039d14f884b9798d9c163d746f63fa4e72d96e973b5417a6a59e2ab7fc6
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13095.stdout,23cf41f48645231163ac271e49c2702ec307436b17575d905517d84449170f22
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/3004-codegen.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/10789-5.log,68ca3bc8aedce4e95a5f086b196f43c531e97c8fef2fc9f32ca8d38efaef5691
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12386-entry.json,886d72445959bfb4460a7f8ae9964a09c072e6aa2c7bf5b0107e1206d9c9dd20
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12862-program-entry.json,7e2f1e2a720ea1c20c1528019f9c9e135f20d47e79e79384ca906509e2a660be
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/12389-7.stdout,83a8ac14f5ba1688ace0ff69f14bff8f622e18031da44404951c086eeeeab9d6
-v-btf-storage-reads-20261006/file-sha256.json,0,json,full/13590-before-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

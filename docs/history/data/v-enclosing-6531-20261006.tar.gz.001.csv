@@ -3723,6 +3723,7 @@ v-enclosing-6531-20261006/candidate-build/build.tsv,0,json,columns[4],entry
 v-enclosing-6531-20261006/candidate-build/build.tsv,0,json,columns[5],object
 v-enclosing-6531-20261006/candidate-build/build.tsv,0,json,malformed_rows,0
 v-enclosing-6531-20261006/candidate-build/build.tsv,0,json,header_recognized,true
+v-enclosing-6531-20261006/candidate-build/build.tsv,0,json,preface.length,0
 v-enclosing-6531-20261006/candidate-build/build.tsv,0,json,schema_known,true
 v-enclosing-6531-20261006/candidate-build/build.tsv,0,json,schema_source,named header
 v-enclosing-6531-20261006/candidate-build/build.tsv,0,json,counts.stage.built,47
@@ -4398,6 +4399,7 @@ v-enclosing-6531-20261006/combined-build.tsv,0,json,columns[4],entry
 v-enclosing-6531-20261006/combined-build.tsv,0,json,columns[5],object
 v-enclosing-6531-20261006/combined-build.tsv,0,json,malformed_rows,0
 v-enclosing-6531-20261006/combined-build.tsv,0,json,header_recognized,true
+v-enclosing-6531-20261006/combined-build.tsv,0,json,preface.length,0
 v-enclosing-6531-20261006/combined-build.tsv,0,json,schema_known,true
 v-enclosing-6531-20261006/combined-build.tsv,0,json,schema_source,named header
 v-enclosing-6531-20261006/combined-build.tsv,0,json,counts.stage.built,790
@@ -4466,6 +4468,67 @@ v-enclosing-6531-20261006/combined-build.tsv,0,json,"counts.reason.error: <unkno
 v-enclosing-6531-20261006/combined-build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d2bbbdc1ba0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 v-enclosing-6531-20261006/combined-build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x6352a474b000: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.length,1006
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.,790
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.native_argument_count,14
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,11
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,28
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11181.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.[long values],44
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x58da7d7ff220: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5559d920f7c0: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158891765,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150956560,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x6420afbc66e0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5cf1300b6790: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5116026,13
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1747534,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2392:9: in function ebpfos_program i32 (ptr): only small returns supported,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151111724,3
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x5fb8ff4cade0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x55fd049b2bf0: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2149274667,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158972493,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5894141,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5dfb24710d30: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x5ac965c8a230: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2837:8: in function ebpfos_program i32 (ptr): only small returns supported,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x608e14b636c0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3848177,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x580c6bbe51d0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11189.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x58707e17b5b0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x5eba6b20ae50: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.LLVM ERROR: Broken module found, compilation aborted!",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3397269,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149593639,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158957665,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151041771,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x561fe5cd9d90: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x62f4fd574550: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149122508,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149605593,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2387014,1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d2bbbdc1ba0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+v-enclosing-6531-20261006/combined-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x6352a474b000: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-enclosing-6531-20261006/combined-build.tsv,0,json,small_rows.length,0
 v-enclosing-6531-20261006/compiler/canonical.json,0,json,cohort,20261006-6531fb1b5
 v-enclosing-6531-20261006/compiler/canonical.json,0,json,functions,/workspaces/repository/.build/r-current-compiler/cohort.tsv
@@ -4509,6 +4572,7 @@ v-enclosing-6531-20261006/compiler/cohort.tsv,0,json,columns[4],first_failure
 v-enclosing-6531-20261006/compiler/cohort.tsv,0,json,columns[5],join
 v-enclosing-6531-20261006/compiler/cohort.tsv,0,json,malformed_rows,0
 v-enclosing-6531-20261006/compiler/cohort.tsv,0,json,header_recognized,true
+v-enclosing-6531-20261006/compiler/cohort.tsv,0,json,preface.length,0
 v-enclosing-6531-20261006/compiler/cohort.tsv,0,json,schema_known,true
 v-enclosing-6531-20261006/compiler/cohort.tsv,0,json,schema_source,named header
 v-enclosing-6531-20261006/compiler/cohort.tsv,0,json,counts.first_failure.,1006
@@ -6621,6 +6685,7 @@ v-enclosing-6531-20261006/compiler/native-addresses.tsv,0,json,columns[0],symbol
 v-enclosing-6531-20261006/compiler/native-addresses.tsv,0,json,columns[1],native_address_hex
 v-enclosing-6531-20261006/compiler/native-addresses.tsv,0,json,malformed_rows,0
 v-enclosing-6531-20261006/compiler/native-addresses.tsv,0,json,header_recognized,false
+v-enclosing-6531-20261006/compiler/native-addresses.tsv,0,json,preface.length,0
 v-enclosing-6531-20261006/compiler/native-addresses.tsv,0,json,schema_known,true
 v-enclosing-6531-20261006/compiler/native-addresses.tsv,0,json,schema_source,072b381e:tools/componentizer/indirect/native_identity.cpp input address reader (retired native route)
 v-enclosing-6531-20261006/compiler/native-addresses.tsv,0,json,outcomes.length,0
@@ -6635,6 +6700,7 @@ v-enclosing-6531-20261006/composed/build.tsv,0,json,columns[4],entry
 v-enclosing-6531-20261006/composed/build.tsv,0,json,columns[5],object
 v-enclosing-6531-20261006/composed/build.tsv,0,json,malformed_rows,0
 v-enclosing-6531-20261006/composed/build.tsv,0,json,header_recognized,true
+v-enclosing-6531-20261006/composed/build.tsv,0,json,preface.length,0
 v-enclosing-6531-20261006/composed/build.tsv,0,json,schema_known,true
 v-enclosing-6531-20261006/composed/build.tsv,0,json,schema_source,named header
 v-enclosing-6531-20261006/composed/build.tsv,0,json,counts.stage.built,790
@@ -6703,6 +6769,67 @@ v-enclosing-6531-20261006/composed/build.tsv,0,json,"counts.reason.error: <unkno
 v-enclosing-6531-20261006/composed/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d2bbbdc1ba0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 v-enclosing-6531-20261006/composed/build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x6352a474b000: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.length,1006
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.,790
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.native_argument_count,14
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,11
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,28
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11181.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.[long values],44
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x58da7d7ff220: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5559d920f7c0: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158891765,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150956560,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x6420afbc66e0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5cf1300b6790: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5116026,13
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1747534,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2392:9: in function ebpfos_program i32 (ptr): only small returns supported,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151111724,3
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x5fb8ff4cade0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x55fd049b2bf0: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2149274667,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158972493,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5894141,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5dfb24710d30: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x5ac965c8a230: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2837:8: in function ebpfos_program i32 (ptr): only small returns supported,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x608e14b636c0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3848177,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x580c6bbe51d0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11189.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x58707e17b5b0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x5eba6b20ae50: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.LLVM ERROR: Broken module found, compilation aborted!",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3397269,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149593639,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158957665,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151041771,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x561fe5cd9d90: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x62f4fd574550: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149122508,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149605593,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2387014,1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d2bbbdc1ba0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+v-enclosing-6531-20261006/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x6352a474b000: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-enclosing-6531-20261006/composed/build.tsv,0,json,small_rows.length,0
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,rows,1006
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,columns.length,5
@@ -6713,6 +6840,7 @@ v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,columns[3],detai
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,columns[4],compiler_emitted
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,malformed_rows,0
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,header_recognized,true
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,preface.length,0
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,schema_known,true
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,schema_source,named header
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,counts.first_failure_stage.load,768
@@ -7540,214 +7668,3 @@ v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[183].fi
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[183].compiler_emitted,1
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[184].function,arch_do_signal_or_restart
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[184].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[184].first_failure,native_kfunc_permission
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[184].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[185].function,arch_get_unmapped_area_topdown
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[185].first_failure_stage,codegen
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[185].first_failure,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:239:9: in function arch_get_unmapped_area_topdown void (ptr): 0x57ef9e45fbf0: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:239:9 too many arguments"
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[185].compiler_emitted,0
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[186].function,arch_pick_mmap_layout
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[186].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[186].first_failure,scalar_dereference
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[186].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[187].function,arch_scale_freq_tick
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[187].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[187].first_failure,nullable_pointer_access
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[187].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[188].function,arch_setup_new_exec
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[188].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[188].first_failure,scalar_dereference
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[188].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[189].function,arch_uprobe_clear_state
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[189].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[189].first_failure,native_readonly_access
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[189].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[190].function,assign_work
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[190].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[190].first_failure,scalar_for_pointer_argument
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[190].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[191].function,atime_needs_update
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[191].first_failure_stage,codegen
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[191].first_failure,"error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported"
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[191].compiler_emitted,0
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[192].function,attach_entity_load_avg
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[192].first_failure_stage,codegen
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[192].first_failure,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/sched/fair.c:0:0: in function __SCT__tp_func_sched_process_wait void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[192].compiler_emitted,0
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[193].function,attach_recursive_mnt
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[193].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[193].first_failure,scalar_dereference
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[193].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[194].function,autoremove_wake_function
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[194].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[194].first_failure,btf_argument_type_incomplete
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[194].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[195].function,avg_vruntime
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[195].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[195].first_failure,store_at_verifier_log_end
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[195].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[196].function,begin_new_exec
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[196].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[196].first_failure,typed_container_offset
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[196].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[197].function,blake2s_compress
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[197].first_failure_stage,extract
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[197].first_failure,unavailable_native_import
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[197].compiler_emitted,0
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[198].function,blake2s_update
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[198].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[198].first_failure,scalar_for_pointer_argument
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[198].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[199].function,bprm_execve
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[199].first_failure_stage,codegen
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[199].first_failure,<inline asm>:1:2: error: invalid register/token name
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[199].compiler_emitted,0
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[200].function,bprm_stack_limits
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[200].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[200].first_failure,store_at_verifier_log_end
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[200].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[201].function,calc_global_load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[201].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[201].first_failure,native_readonly_access
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[201].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[202].function,calc_global_load_tick
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[202].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[202].first_failure,store_at_verifier_log_end
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[202].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[203].function,calc_wheel_index
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[203].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[203].first_failure,scalar_for_pointer_argument
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[203].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[204].function,calculate_sigpending
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[204].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[204].first_failure,scalar_dereference
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[204].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[205].function,call_function_single_prep_ipi
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[205].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[205].first_failure,nullable_pointer_access
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[205].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[206].function,call_proc_get_link
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[206].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[206].first_failure,recursive_bpf_call
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[206].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[207].function,call_rcu
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[207].first_failure_stage,codegen
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[207].first_failure,<inline asm>:1:2: error: invalid register/token name
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[207].compiler_emitted,0
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[208].function,call_timer_fn
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[208].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[208].first_failure,kernel_call_limit
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[208].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[209].function,can_vma_merge_left
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[209].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[209].first_failure,native_kfunc_permission
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[209].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[210].function,can_vma_merge_right
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[210].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[210].first_failure,native_kfunc_permission
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[210].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[211].function,cap_bprm_creds_from_file
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[211].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[211].first_failure,unsupported_call_abi
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[211].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[212].function,cap_capable
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[212].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[212].first_failure,native_kfunc_permission
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[212].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[213].function,cap_mmap_addr
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[213].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[213].first_failure,scalar_dereference
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[213].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[214].function,cap_task_prctl
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[214].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[214].first_failure,nullable_pointer_access
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[214].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[215].function,chacha_block_generic
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[215].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[215].first_failure,scalar_for_pointer_argument
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[215].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[216].function,chacha_permute
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[216].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[216].first_failure,store_at_verifier_log_end
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[216].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[217].function,change_protection
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[217].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[217].first_failure,store_at_verifier_log_end
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[217].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[218].function,check_brk_limits
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[218].first_failure_stage,codegen
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[218].first_failure,"error: kernel-src/include/linux/mm.h:4153:9: in function check_brk_limits void (i64, i64, ptr): 0x5b263ef77fd0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/mm/mmap.c:107:16 ] too many arguments"
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[218].compiler_emitted,0
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[219].function,check_vma_flags
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[219].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[219].first_failure,native_kfunc_permission
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[219].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[220].function,child_wait_callback
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[220].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[220].first_failure,btf_argument_type_incomplete
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[220].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[221].function,choose_idle_cpu
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[221].first_failure_stage,
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[221].first_failure,
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[221].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[222].function,choose_new_asid
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[222].first_failure_stage,
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[222].first_failure,
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[222].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[223].function,chrdev_open
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[223].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[223].first_failure,recursive_bpf_call
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[223].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[224].function,clear_inode
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[224].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[224].first_failure,other_verifier_or_interleaved
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[224].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[225].function,clockevents_program_event
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[225].first_failure_stage,codegen
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[225].first_failure,error: couldn't allocate input reg for constraint '{cx}' at line 1747534
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[225].compiler_emitted,0
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[226].function,commit_creds
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[226].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[226].first_failure,scalar_dereference
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[226].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[227].function,commit_merge
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[227].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[227].first_failure,store_at_verifier_log_end
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[227].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[228].function,complete_walk
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[228].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[228].first_failure,recursive_bpf_call
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[228].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[229].function,copy_creds
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[229].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[229].first_failure,store_at_verifier_log_end
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[229].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[230].function,copy_files
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[230].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[230].first_failure,scalar_dereference
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[230].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[231].function,copy_fpstate_to_sigframe
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[231].first_failure_stage,codegen
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[231].first_failure,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/signal.c:0:0: in function __SCT__tp_func_initcall_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[231].compiler_emitted,0
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[232].function,copy_from_kernel_nofault
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[232].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[232].first_failure,btf_argument_type_incomplete
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[232].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[233].function,copy_from_kernel_nofault_allowed
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[233].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[233].first_failure,btf_argument_type_incomplete
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[233].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[234].function,copy_fs
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[234].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[234].first_failure,scalar_dereference
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[234].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[235].function,copy_fs_struct
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[235].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[235].first_failure,native_kfunc_permission
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[235].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[236].function,copy_mm
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[236].first_failure_stage,load
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[236].first_failure,store_at_verifier_log_end
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[236].compiler_emitted,1
-v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[237].function,copy_namespaces

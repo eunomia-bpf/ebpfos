@@ -1,4 +1,215 @@
 member,line_in_preview,record,key,value
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[184].first_failure,native_kfunc_permission
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[184].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[185].function,arch_get_unmapped_area_topdown
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[185].first_failure_stage,codegen
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[185].first_failure,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:239:9: in function arch_get_unmapped_area_topdown void (ptr): 0x57ef9e45fbf0: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:239:9 too many arguments"
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[185].compiler_emitted,0
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[186].function,arch_pick_mmap_layout
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[186].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[186].first_failure,scalar_dereference
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[186].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[187].function,arch_scale_freq_tick
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[187].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[187].first_failure,nullable_pointer_access
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[187].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[188].function,arch_setup_new_exec
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[188].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[188].first_failure,scalar_dereference
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[188].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[189].function,arch_uprobe_clear_state
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[189].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[189].first_failure,native_readonly_access
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[189].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[190].function,assign_work
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[190].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[190].first_failure,scalar_for_pointer_argument
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[190].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[191].function,atime_needs_update
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[191].first_failure_stage,codegen
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[191].first_failure,"error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported"
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[191].compiler_emitted,0
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[192].function,attach_entity_load_avg
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[192].first_failure_stage,codegen
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[192].first_failure,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/sched/fair.c:0:0: in function __SCT__tp_func_sched_process_wait void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[192].compiler_emitted,0
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[193].function,attach_recursive_mnt
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[193].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[193].first_failure,scalar_dereference
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[193].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[194].function,autoremove_wake_function
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[194].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[194].first_failure,btf_argument_type_incomplete
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[194].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[195].function,avg_vruntime
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[195].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[195].first_failure,store_at_verifier_log_end
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[195].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[196].function,begin_new_exec
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[196].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[196].first_failure,typed_container_offset
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[196].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[197].function,blake2s_compress
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[197].first_failure_stage,extract
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[197].first_failure,unavailable_native_import
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[197].compiler_emitted,0
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[198].function,blake2s_update
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[198].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[198].first_failure,scalar_for_pointer_argument
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[198].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[199].function,bprm_execve
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[199].first_failure_stage,codegen
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[199].first_failure,<inline asm>:1:2: error: invalid register/token name
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[199].compiler_emitted,0
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[200].function,bprm_stack_limits
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[200].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[200].first_failure,store_at_verifier_log_end
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[200].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[201].function,calc_global_load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[201].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[201].first_failure,native_readonly_access
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[201].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[202].function,calc_global_load_tick
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[202].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[202].first_failure,store_at_verifier_log_end
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[202].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[203].function,calc_wheel_index
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[203].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[203].first_failure,scalar_for_pointer_argument
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[203].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[204].function,calculate_sigpending
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[204].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[204].first_failure,scalar_dereference
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[204].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[205].function,call_function_single_prep_ipi
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[205].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[205].first_failure,nullable_pointer_access
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[205].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[206].function,call_proc_get_link
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[206].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[206].first_failure,recursive_bpf_call
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[206].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[207].function,call_rcu
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[207].first_failure_stage,codegen
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[207].first_failure,<inline asm>:1:2: error: invalid register/token name
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[207].compiler_emitted,0
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[208].function,call_timer_fn
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[208].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[208].first_failure,kernel_call_limit
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[208].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[209].function,can_vma_merge_left
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[209].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[209].first_failure,native_kfunc_permission
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[209].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[210].function,can_vma_merge_right
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[210].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[210].first_failure,native_kfunc_permission
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[210].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[211].function,cap_bprm_creds_from_file
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[211].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[211].first_failure,unsupported_call_abi
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[211].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[212].function,cap_capable
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[212].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[212].first_failure,native_kfunc_permission
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[212].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[213].function,cap_mmap_addr
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[213].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[213].first_failure,scalar_dereference
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[213].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[214].function,cap_task_prctl
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[214].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[214].first_failure,nullable_pointer_access
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[214].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[215].function,chacha_block_generic
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[215].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[215].first_failure,scalar_for_pointer_argument
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[215].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[216].function,chacha_permute
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[216].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[216].first_failure,store_at_verifier_log_end
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[216].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[217].function,change_protection
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[217].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[217].first_failure,store_at_verifier_log_end
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[217].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[218].function,check_brk_limits
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[218].first_failure_stage,codegen
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[218].first_failure,"error: kernel-src/include/linux/mm.h:4153:9: in function check_brk_limits void (i64, i64, ptr): 0x5b263ef77fd0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/mm/mmap.c:107:16 ] too many arguments"
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[218].compiler_emitted,0
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[219].function,check_vma_flags
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[219].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[219].first_failure,native_kfunc_permission
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[219].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[220].function,child_wait_callback
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[220].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[220].first_failure,btf_argument_type_incomplete
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[220].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[221].function,choose_idle_cpu
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[221].first_failure_stage,
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[221].first_failure,
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[221].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[222].function,choose_new_asid
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[222].first_failure_stage,
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[222].first_failure,
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[222].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[223].function,chrdev_open
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[223].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[223].first_failure,recursive_bpf_call
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[223].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[224].function,clear_inode
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[224].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[224].first_failure,other_verifier_or_interleaved
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[224].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[225].function,clockevents_program_event
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[225].first_failure_stage,codegen
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[225].first_failure,error: couldn't allocate input reg for constraint '{cx}' at line 1747534
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[225].compiler_emitted,0
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[226].function,commit_creds
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[226].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[226].first_failure,scalar_dereference
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[226].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[227].function,commit_merge
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[227].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[227].first_failure,store_at_verifier_log_end
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[227].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[228].function,complete_walk
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[228].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[228].first_failure,recursive_bpf_call
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[228].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[229].function,copy_creds
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[229].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[229].first_failure,store_at_verifier_log_end
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[229].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[230].function,copy_files
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[230].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[230].first_failure,scalar_dereference
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[230].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[231].function,copy_fpstate_to_sigframe
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[231].first_failure_stage,codegen
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[231].first_failure,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/signal.c:0:0: in function __SCT__tp_func_initcall_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[231].compiler_emitted,0
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[232].function,copy_from_kernel_nofault
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[232].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[232].first_failure,btf_argument_type_incomplete
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[232].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[233].function,copy_from_kernel_nofault_allowed
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[233].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[233].first_failure,btf_argument_type_incomplete
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[233].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[234].function,copy_fs
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[234].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[234].first_failure,scalar_dereference
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[234].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[235].function,copy_fs_struct
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[235].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[235].first_failure,native_kfunc_permission
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[235].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[236].function,copy_mm
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[236].first_failure_stage,load
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[236].first_failure,store_at_verifier_log_end
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[236].compiler_emitted,1
+v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[237].function,copy_namespaces
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[237].first_failure_stage,load
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[237].first_failure,atomic_at_verifier_log_end
 v-enclosing-6531-20261006/composed/composed-outcomes.tsv,0,json,outcomes[237].compiler_emitted,1
@@ -3536,6 +3747,7 @@ v-enclosing-6531-20261006/composed/stock-loads.tsv,0,json,columns[3],diagnostic_
 v-enclosing-6531-20261006/composed/stock-loads.tsv,0,json,columns[4],detail
 v-enclosing-6531-20261006/composed/stock-loads.tsv,0,json,malformed_rows,0
 v-enclosing-6531-20261006/composed/stock-loads.tsv,0,json,header_recognized,true
+v-enclosing-6531-20261006/composed/stock-loads.tsv,0,json,preface.length,0
 v-enclosing-6531-20261006/composed/stock-loads.tsv,0,json,schema_known,true
 v-enclosing-6531-20261006/composed/stock-loads.tsv,0,json,schema_source,named header
 v-enclosing-6531-20261006/composed/stock-loads.tsv,0,json,counts.failure.,22
@@ -3899,6 +4111,7 @@ v-enclosing-6531-20261006/enclosing-build.tsv,0,json,columns[4],entry
 v-enclosing-6531-20261006/enclosing-build.tsv,0,json,columns[5],object
 v-enclosing-6531-20261006/enclosing-build.tsv,0,json,malformed_rows,0
 v-enclosing-6531-20261006/enclosing-build.tsv,0,json,header_recognized,true
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,preface.length,0
 v-enclosing-6531-20261006/enclosing-build.tsv,0,json,schema_known,true
 v-enclosing-6531-20261006/enclosing-build.tsv,0,json,schema_source,named header
 v-enclosing-6531-20261006/enclosing-build.tsv,0,json,counts.stage.built,790
@@ -3967,6 +4180,67 @@ v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"counts.reason.error: <unkn
 v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d2bbbdc1ba0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x6352a474b000: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.length,1006
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.,790
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.native_argument_count,14
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,11
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,28
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11181.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.[long values],44
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x58da7d7ff220: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5559d920f7c0: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158891765,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150956560,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x6420afbc66e0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5cf1300b6790: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5116026,13
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1747534,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2392:9: in function ebpfos_program i32 (ptr): only small returns supported,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151111724,3
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x5fb8ff4cade0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x55fd049b2bf0: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2149274667,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158972493,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5894141,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5dfb24710d30: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x5ac965c8a230: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2837:8: in function ebpfos_program i32 (ptr): only small returns supported,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x608e14b636c0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3848177,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x580c6bbe51d0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11189.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x58707e17b5b0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x5eba6b20ae50: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.LLVM ERROR: Broken module found, compilation aborted!",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3397269,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149593639,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158957665,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151041771,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x561fe5cd9d90: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x62f4fd574550: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149122508,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149605593,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2387014,1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d2bbbdc1ba0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+v-enclosing-6531-20261006/enclosing-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x6352a474b000: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-enclosing-6531-20261006/enclosing-build.tsv,0,json,small_rows.length,0
 v-enclosing-6531-20261006/enclosing-config.json,0,json,native_var_plugin,/workspaces/repository/.build/v-container-6531/compiler/native_var_debug.so
 v-enclosing-6531-20261006/enclosing-config.json,0,json,native_identity_tool,null
@@ -8409,320 +8683,3 @@ v-enclosing-6531-20261006/entry-reports/17607-program-entry.json,0,json,tty_writ
 v-enclosing-6531-20261006/entry-reports/17607-program-entry.json,0,json,tty_write_lock.attach_btf_id,57299
 v-enclosing-6531-20261006/entry-reports/17607-program-entry.json,0,json,tty_write_lock.entry,ebpfos_program
 v-enclosing-6531-20261006/entry-reports/17607-program-entry.json,0,json,tty_write_lock.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/17607-program-entry.json,0,json,tty_write_lock.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/17607-program-entry.json,0,json,tty_write_lock.program_type,26
-v-enclosing-6531-20261006/entry-reports/17607-program-entry.json,0,json,tty_write_lock.role,57299
-v-enclosing-6531-20261006/entry-reports/17607-program-entry.json,0,json,tty_write_lock.source,tty_write_lock
-v-enclosing-6531-20261006/entry-reports/17607-program-entry.json,0,json,tty_write_lock.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/17608-program-entry.json,0,json,tty_update_time.argument_words,2
-v-enclosing-6531-20261006/entry-reports/17608-program-entry.json,0,json,tty_update_time.attach_btf_id,57292
-v-enclosing-6531-20261006/entry-reports/17608-program-entry.json,0,json,tty_update_time.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/17608-program-entry.json,0,json,tty_update_time.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/17608-program-entry.json,0,json,tty_update_time.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/17608-program-entry.json,0,json,tty_update_time.program_type,26
-v-enclosing-6531-20261006/entry-reports/17608-program-entry.json,0,json,tty_update_time.role,57292
-v-enclosing-6531-20261006/entry-reports/17608-program-entry.json,0,json,tty_update_time.source,tty_update_time
-v-enclosing-6531-20261006/entry-reports/17608-program-entry.json,0,json,tty_update_time.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/17673-program-entry.json,0,json,n_tty_write.argument_words,4
-v-enclosing-6531-20261006/entry-reports/17673-program-entry.json,0,json,n_tty_write.attach_btf_id,46644
-v-enclosing-6531-20261006/entry-reports/17673-program-entry.json,0,json,n_tty_write.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/17673-program-entry.json,0,json,n_tty_write.entry_mode,typed-native-context
-v-enclosing-6531-20261006/entry-reports/17673-program-entry.json,0,json,n_tty_write.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/17673-program-entry.json,0,json,n_tty_write.program_type,26
-v-enclosing-6531-20261006/entry-reports/17673-program-entry.json,0,json,n_tty_write.role,46644
-v-enclosing-6531-20261006/entry-reports/17673-program-entry.json,0,json,n_tty_write.source,n_tty_write
-v-enclosing-6531-20261006/entry-reports/17673-program-entry.json,0,json,n_tty_write.typed_entry,
-v-enclosing-6531-20261006/entry-reports/17682-program-entry.json,0,json,process_echoes.argument_words,1
-v-enclosing-6531-20261006/entry-reports/17682-program-entry.json,0,json,process_echoes.attach_btf_id,50043
-v-enclosing-6531-20261006/entry-reports/17682-program-entry.json,0,json,process_echoes.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/17682-program-entry.json,0,json,process_echoes.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/17682-program-entry.json,0,json,process_echoes.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/17682-program-entry.json,0,json,process_echoes.program_type,26
-v-enclosing-6531-20261006/entry-reports/17682-program-entry.json,0,json,process_echoes.role,50043
-v-enclosing-6531-20261006/entry-reports/17682-program-entry.json,0,json,process_echoes.source,process_echoes
-v-enclosing-6531-20261006/entry-reports/17682-program-entry.json,0,json,process_echoes.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/17684-program-entry.json,0,json,do_output_char.argument_words,3
-v-enclosing-6531-20261006/entry-reports/17684-program-entry.json,0,json,do_output_char.attach_btf_id,38393
-v-enclosing-6531-20261006/entry-reports/17684-program-entry.json,0,json,do_output_char.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/17684-program-entry.json,0,json,do_output_char.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/17684-program-entry.json,0,json,do_output_char.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/17684-program-entry.json,0,json,do_output_char.program_type,26
-v-enclosing-6531-20261006/entry-reports/17684-program-entry.json,0,json,do_output_char.role,38393
-v-enclosing-6531-20261006/entry-reports/17684-program-entry.json,0,json,do_output_char.source,do_output_char
-v-enclosing-6531-20261006/entry-reports/17684-program-entry.json,0,json,do_output_char.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/17735-program-entry.json,0,json,tty_ldisc_ref_wait.argument_words,1
-v-enclosing-6531-20261006/entry-reports/17735-program-entry.json,0,json,tty_ldisc_ref_wait.attach_btf_id,57196
-v-enclosing-6531-20261006/entry-reports/17735-program-entry.json,0,json,tty_ldisc_ref_wait.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/17735-program-entry.json,0,json,tty_ldisc_ref_wait.entry_mode,typed-pointer-context
-v-enclosing-6531-20261006/entry-reports/17735-program-entry.json,0,json,tty_ldisc_ref_wait.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/17735-program-entry.json,0,json,tty_ldisc_ref_wait.program_type,26
-v-enclosing-6531-20261006/entry-reports/17735-program-entry.json,0,json,tty_ldisc_ref_wait.role,57196
-v-enclosing-6531-20261006/entry-reports/17735-program-entry.json,0,json,tty_ldisc_ref_wait.source,tty_ldisc_ref_wait
-v-enclosing-6531-20261006/entry-reports/17735-program-entry.json,0,json,tty_ldisc_ref_wait.typed_entry,ebpfos_typed_body
-v-enclosing-6531-20261006/entry-reports/17774-program-entry.json,0,json,tty_port_tty_get.argument_words,1
-v-enclosing-6531-20261006/entry-reports/17774-program-entry.json,0,json,tty_port_tty_get.attach_btf_id,57251
-v-enclosing-6531-20261006/entry-reports/17774-program-entry.json,0,json,tty_port_tty_get.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/17774-program-entry.json,0,json,tty_port_tty_get.entry_mode,typed-pointer-context
-v-enclosing-6531-20261006/entry-reports/17774-program-entry.json,0,json,tty_port_tty_get.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/17774-program-entry.json,0,json,tty_port_tty_get.program_type,26
-v-enclosing-6531-20261006/entry-reports/17774-program-entry.json,0,json,tty_port_tty_get.role,57251
-v-enclosing-6531-20261006/entry-reports/17774-program-entry.json,0,json,tty_port_tty_get.source,tty_port_tty_get
-v-enclosing-6531-20261006/entry-reports/17774-program-entry.json,0,json,tty_port_tty_get.typed_entry,ebpfos_typed_body
-v-enclosing-6531-20261006/entry-reports/17789-program-entry.json,0,json,tty_port_default_wakeup.argument_words,1
-v-enclosing-6531-20261006/entry-reports/17789-program-entry.json,0,json,tty_port_default_wakeup.attach_btf_id,57234
-v-enclosing-6531-20261006/entry-reports/17789-program-entry.json,0,json,tty_port_default_wakeup.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/17789-program-entry.json,0,json,tty_port_default_wakeup.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/17789-program-entry.json,0,json,tty_port_default_wakeup.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/17789-program-entry.json,0,json,tty_port_default_wakeup.program_type,26
-v-enclosing-6531-20261006/entry-reports/17789-program-entry.json,0,json,tty_port_default_wakeup.role,57234
-v-enclosing-6531-20261006/entry-reports/17789-program-entry.json,0,json,tty_port_default_wakeup.source,tty_port_default_wakeup
-v-enclosing-6531-20261006/entry-reports/17789-program-entry.json,0,json,tty_port_default_wakeup.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/17807-program-entry.json,0,json,ldsem_down_read.argument_words,2
-v-enclosing-6531-20261006/entry-reports/17807-program-entry.json,0,json,ldsem_down_read.attach_btf_id,45394
-v-enclosing-6531-20261006/entry-reports/17807-program-entry.json,0,json,ldsem_down_read.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/17807-program-entry.json,0,json,ldsem_down_read.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/17807-program-entry.json,0,json,ldsem_down_read.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/17807-program-entry.json,0,json,ldsem_down_read.program_type,26
-v-enclosing-6531-20261006/entry-reports/17807-program-entry.json,0,json,ldsem_down_read.role,45394
-v-enclosing-6531-20261006/entry-reports/17807-program-entry.json,0,json,ldsem_down_read.source,ldsem_down_read
-v-enclosing-6531-20261006/entry-reports/17807-program-entry.json,0,json,ldsem_down_read.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/17828-program-entry.json,0,json,disassociate_ctty.argument_words,1
-v-enclosing-6531-20261006/entry-reports/17828-program-entry.json,0,json,disassociate_ctty.attach_btf_id,38144
-v-enclosing-6531-20261006/entry-reports/17828-program-entry.json,0,json,disassociate_ctty.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/17828-program-entry.json,0,json,disassociate_ctty.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/17828-program-entry.json,0,json,disassociate_ctty.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/17828-program-entry.json,0,json,disassociate_ctty.program_type,26
-v-enclosing-6531-20261006/entry-reports/17828-program-entry.json,0,json,disassociate_ctty.role,38144
-v-enclosing-6531-20261006/entry-reports/17828-program-entry.json,0,json,disassociate_ctty.source,disassociate_ctty
-v-enclosing-6531-20261006/entry-reports/17828-program-entry.json,0,json,disassociate_ctty.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18140-program-entry.json,0,json,__uart_start.argument_words,1
-v-enclosing-6531-20261006/entry-reports/18140-program-entry.json,0,json,__uart_start.attach_btf_id,28455
-v-enclosing-6531-20261006/entry-reports/18140-program-entry.json,0,json,__uart_start.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18140-program-entry.json,0,json,__uart_start.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18140-program-entry.json,0,json,__uart_start.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18140-program-entry.json,0,json,__uart_start.program_type,26
-v-enclosing-6531-20261006/entry-reports/18140-program-entry.json,0,json,__uart_start.role,28455
-v-enclosing-6531-20261006/entry-reports/18140-program-entry.json,0,json,__uart_start.source,__uart_start
-v-enclosing-6531-20261006/entry-reports/18140-program-entry.json,0,json,__uart_start.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18150-program-entry.json,0,json,uart_write.argument_words,3
-v-enclosing-6531-20261006/entry-reports/18150-program-entry.json,0,json,uart_write.attach_btf_id,57412
-v-enclosing-6531-20261006/entry-reports/18150-program-entry.json,0,json,uart_write.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18150-program-entry.json,0,json,uart_write.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18150-program-entry.json,0,json,uart_write.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18150-program-entry.json,0,json,uart_write.program_type,26
-v-enclosing-6531-20261006/entry-reports/18150-program-entry.json,0,json,uart_write.role,57412
-v-enclosing-6531-20261006/entry-reports/18150-program-entry.json,0,json,uart_write.source,uart_write
-v-enclosing-6531-20261006/entry-reports/18150-program-entry.json,0,json,uart_write.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18152-program-entry.json,0,json,uart_flush_chars.argument_words,1
-v-enclosing-6531-20261006/entry-reports/18152-program-entry.json,0,json,uart_flush_chars.attach_btf_id,57340
-v-enclosing-6531-20261006/entry-reports/18152-program-entry.json,0,json,uart_flush_chars.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18152-program-entry.json,0,json,uart_flush_chars.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18152-program-entry.json,0,json,uart_flush_chars.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18152-program-entry.json,0,json,uart_flush_chars.program_type,26
-v-enclosing-6531-20261006/entry-reports/18152-program-entry.json,0,json,uart_flush_chars.role,57340
-v-enclosing-6531-20261006/entry-reports/18152-program-entry.json,0,json,uart_flush_chars.source,uart_flush_chars
-v-enclosing-6531-20261006/entry-reports/18152-program-entry.json,0,json,uart_flush_chars.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18153-program-entry.json,0,json,uart_write_room.argument_words,1
-v-enclosing-6531-20261006/entry-reports/18153-program-entry.json,0,json,uart_write_room.attach_btf_id,57413
-v-enclosing-6531-20261006/entry-reports/18153-program-entry.json,0,json,uart_write_room.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18153-program-entry.json,0,json,uart_write_room.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18153-program-entry.json,0,json,uart_write_room.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18153-program-entry.json,0,json,uart_write_room.program_type,26
-v-enclosing-6531-20261006/entry-reports/18153-program-entry.json,0,json,uart_write_room.role,57413
-v-enclosing-6531-20261006/entry-reports/18153-program-entry.json,0,json,uart_write_room.source,uart_write_room
-v-enclosing-6531-20261006/entry-reports/18153-program-entry.json,0,json,uart_write_room.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18160-program-entry.json,0,json,uart_start.argument_words,1
-v-enclosing-6531-20261006/entry-reports/18160-program-entry.json,0,json,uart_start.attach_btf_id,57398
-v-enclosing-6531-20261006/entry-reports/18160-program-entry.json,0,json,uart_start.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18160-program-entry.json,0,json,uart_start.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18160-program-entry.json,0,json,uart_start.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18160-program-entry.json,0,json,uart_start.program_type,26
-v-enclosing-6531-20261006/entry-reports/18160-program-entry.json,0,json,uart_start.role,57398
-v-enclosing-6531-20261006/entry-reports/18160-program-entry.json,0,json,uart_start.source,uart_start
-v-enclosing-6531-20261006/entry-reports/18160-program-entry.json,0,json,uart_start.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18299-program-entry.json,0,json,io_serial_in.argument_words,2
-v-enclosing-6531-20261006/entry-reports/18299-program-entry.json,0,json,io_serial_in.attach_btf_id,43963
-v-enclosing-6531-20261006/entry-reports/18299-program-entry.json,0,json,io_serial_in.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18299-program-entry.json,0,json,io_serial_in.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18299-program-entry.json,0,json,io_serial_in.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18299-program-entry.json,0,json,io_serial_in.program_type,26
-v-enclosing-6531-20261006/entry-reports/18299-program-entry.json,0,json,io_serial_in.role,43963
-v-enclosing-6531-20261006/entry-reports/18299-program-entry.json,0,json,io_serial_in.source,io_serial_in
-v-enclosing-6531-20261006/entry-reports/18299-program-entry.json,0,json,io_serial_in.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18306-program-entry.json,0,json,io_serial_out.argument_words,3
-v-enclosing-6531-20261006/entry-reports/18306-program-entry.json,0,json,io_serial_out.attach_btf_id,43964
-v-enclosing-6531-20261006/entry-reports/18306-program-entry.json,0,json,io_serial_out.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18306-program-entry.json,0,json,io_serial_out.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18306-program-entry.json,0,json,io_serial_out.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18306-program-entry.json,0,json,io_serial_out.program_type,26
-v-enclosing-6531-20261006/entry-reports/18306-program-entry.json,0,json,io_serial_out.role,43964
-v-enclosing-6531-20261006/entry-reports/18306-program-entry.json,0,json,io_serial_out.source,io_serial_out
-v-enclosing-6531-20261006/entry-reports/18306-program-entry.json,0,json,io_serial_out.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18312-program-entry.json,0,json,serial8250_default_handle_irq.argument_words,1
-v-enclosing-6531-20261006/entry-reports/18312-program-entry.json,0,json,serial8250_default_handle_irq.attach_btf_id,52288
-v-enclosing-6531-20261006/entry-reports/18312-program-entry.json,0,json,serial8250_default_handle_irq.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18312-program-entry.json,0,json,serial8250_default_handle_irq.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18312-program-entry.json,0,json,serial8250_default_handle_irq.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18312-program-entry.json,0,json,serial8250_default_handle_irq.program_type,26
-v-enclosing-6531-20261006/entry-reports/18312-program-entry.json,0,json,serial8250_default_handle_irq.role,52288
-v-enclosing-6531-20261006/entry-reports/18312-program-entry.json,0,json,serial8250_default_handle_irq.source,serial8250_default_handle_irq
-v-enclosing-6531-20261006/entry-reports/18312-program-entry.json,0,json,serial8250_default_handle_irq.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18313-program-entry.json,0,json,serial8250_handle_irq.argument_words,2
-v-enclosing-6531-20261006/entry-reports/18313-program-entry.json,0,json,serial8250_handle_irq.attach_btf_id,52317
-v-enclosing-6531-20261006/entry-reports/18313-program-entry.json,0,json,serial8250_handle_irq.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18313-program-entry.json,0,json,serial8250_handle_irq.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18313-program-entry.json,0,json,serial8250_handle_irq.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18313-program-entry.json,0,json,serial8250_handle_irq.program_type,26
-v-enclosing-6531-20261006/entry-reports/18313-program-entry.json,0,json,serial8250_handle_irq.role,52317
-v-enclosing-6531-20261006/entry-reports/18313-program-entry.json,0,json,serial8250_handle_irq.source,serial8250_handle_irq
-v-enclosing-6531-20261006/entry-reports/18313-program-entry.json,0,json,serial8250_handle_irq.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18314-program-entry.json,0,json,serial8250_handle_irq_locked.argument_words,2
-v-enclosing-6531-20261006/entry-reports/18314-program-entry.json,0,json,serial8250_handle_irq_locked.attach_btf_id,52318
-v-enclosing-6531-20261006/entry-reports/18314-program-entry.json,0,json,serial8250_handle_irq_locked.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18314-program-entry.json,0,json,serial8250_handle_irq_locked.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18314-program-entry.json,0,json,serial8250_handle_irq_locked.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18314-program-entry.json,0,json,serial8250_handle_irq_locked.program_type,26
-v-enclosing-6531-20261006/entry-reports/18314-program-entry.json,0,json,serial8250_handle_irq_locked.role,52318
-v-enclosing-6531-20261006/entry-reports/18314-program-entry.json,0,json,serial8250_handle_irq_locked.source,serial8250_handle_irq_locked
-v-enclosing-6531-20261006/entry-reports/18314-program-entry.json,0,json,serial8250_handle_irq_locked.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18316-program-entry.json,0,json,serial8250_modem_status.argument_words,1
-v-enclosing-6531-20261006/entry-reports/18316-program-entry.json,0,json,serial8250_modem_status.attach_btf_id,52329
-v-enclosing-6531-20261006/entry-reports/18316-program-entry.json,0,json,serial8250_modem_status.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18316-program-entry.json,0,json,serial8250_modem_status.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18316-program-entry.json,0,json,serial8250_modem_status.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18316-program-entry.json,0,json,serial8250_modem_status.program_type,26
-v-enclosing-6531-20261006/entry-reports/18316-program-entry.json,0,json,serial8250_modem_status.role,52329
-v-enclosing-6531-20261006/entry-reports/18316-program-entry.json,0,json,serial8250_modem_status.source,serial8250_modem_status
-v-enclosing-6531-20261006/entry-reports/18316-program-entry.json,0,json,serial8250_modem_status.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18394-program-entry.json,0,json,memory_open.argument_words,2
-v-enclosing-6531-20261006/entry-reports/18394-program-entry.json,0,json,memory_open.attach_btf_id,46100
-v-enclosing-6531-20261006/entry-reports/18394-program-entry.json,0,json,memory_open.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18394-program-entry.json,0,json,memory_open.entry_mode,typed-native-context
-v-enclosing-6531-20261006/entry-reports/18394-program-entry.json,0,json,memory_open.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18394-program-entry.json,0,json,memory_open.program_type,26
-v-enclosing-6531-20261006/entry-reports/18394-program-entry.json,0,json,memory_open.role,46100
-v-enclosing-6531-20261006/entry-reports/18394-program-entry.json,0,json,memory_open.source,memory_open
-v-enclosing-6531-20261006/entry-reports/18394-program-entry.json,0,json,memory_open.typed_entry,
-v-enclosing-6531-20261006/entry-reports/18407-program-entry.json,0,json,crng_make_state.argument_words,3
-v-enclosing-6531-20261006/entry-reports/18407-program-entry.json,0,json,crng_make_state.attach_btf_id,37092
-v-enclosing-6531-20261006/entry-reports/18407-program-entry.json,0,json,crng_make_state.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18407-program-entry.json,0,json,crng_make_state.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18407-program-entry.json,0,json,crng_make_state.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18407-program-entry.json,0,json,crng_make_state.program_type,26
-v-enclosing-6531-20261006/entry-reports/18407-program-entry.json,0,json,crng_make_state.role,37092
-v-enclosing-6531-20261006/entry-reports/18407-program-entry.json,0,json,crng_make_state.source,crng_make_state
-v-enclosing-6531-20261006/entry-reports/18407-program-entry.json,0,json,crng_make_state.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18408-program-entry.json,0,json,_get_random_bytes.argument_words,2
-v-enclosing-6531-20261006/entry-reports/18408-program-entry.json,0,json,_get_random_bytes.attach_btf_id,29067
-v-enclosing-6531-20261006/entry-reports/18408-program-entry.json,0,json,_get_random_bytes.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18408-program-entry.json,0,json,_get_random_bytes.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18408-program-entry.json,0,json,_get_random_bytes.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18408-program-entry.json,0,json,_get_random_bytes.program_type,26
-v-enclosing-6531-20261006/entry-reports/18408-program-entry.json,0,json,_get_random_bytes.role,29067
-v-enclosing-6531-20261006/entry-reports/18408-program-entry.json,0,json,_get_random_bytes.source,_get_random_bytes
-v-enclosing-6531-20261006/entry-reports/18408-program-entry.json,0,json,_get_random_bytes.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18410-program-entry.json,0,json,get_random_u64.argument_words,0
-v-enclosing-6531-20261006/entry-reports/18410-program-entry.json,0,json,get_random_u64.attach_btf_id,42037
-v-enclosing-6531-20261006/entry-reports/18410-program-entry.json,0,json,get_random_u64.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18410-program-entry.json,0,json,get_random_u64.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18410-program-entry.json,0,json,get_random_u64.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18410-program-entry.json,0,json,get_random_u64.program_type,26
-v-enclosing-6531-20261006/entry-reports/18410-program-entry.json,0,json,get_random_u64.role,42037
-v-enclosing-6531-20261006/entry-reports/18410-program-entry.json,0,json,get_random_u64.source,get_random_u64
-v-enclosing-6531-20261006/entry-reports/18410-program-entry.json,0,json,get_random_u64.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18411-program-entry.json,0,json,get_random_u32.argument_words,0
-v-enclosing-6531-20261006/entry-reports/18411-program-entry.json,0,json,get_random_u32.attach_btf_id,42036
-v-enclosing-6531-20261006/entry-reports/18411-program-entry.json,0,json,get_random_u32.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18411-program-entry.json,0,json,get_random_u32.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18411-program-entry.json,0,json,get_random_u32.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18411-program-entry.json,0,json,get_random_u32.program_type,26
-v-enclosing-6531-20261006/entry-reports/18411-program-entry.json,0,json,get_random_u32.role,42036
-v-enclosing-6531-20261006/entry-reports/18411-program-entry.json,0,json,get_random_u32.source,get_random_u32
-v-enclosing-6531-20261006/entry-reports/18411-program-entry.json,0,json,get_random_u32.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18412-program-entry.json,0,json,get_random_u16.argument_words,0
-v-enclosing-6531-20261006/entry-reports/18412-program-entry.json,0,json,get_random_u16.attach_btf_id,42035
-v-enclosing-6531-20261006/entry-reports/18412-program-entry.json,0,json,get_random_u16.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18412-program-entry.json,0,json,get_random_u16.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18412-program-entry.json,0,json,get_random_u16.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18412-program-entry.json,0,json,get_random_u16.program_type,26
-v-enclosing-6531-20261006/entry-reports/18412-program-entry.json,0,json,get_random_u16.role,42035
-v-enclosing-6531-20261006/entry-reports/18412-program-entry.json,0,json,get_random_u16.source,get_random_u16
-v-enclosing-6531-20261006/entry-reports/18412-program-entry.json,0,json,get_random_u16.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18414-program-entry.json,0,json,add_interrupt_randomness.argument_words,1
-v-enclosing-6531-20261006/entry-reports/18414-program-entry.json,0,json,add_interrupt_randomness.attach_btf_id,31429
-v-enclosing-6531-20261006/entry-reports/18414-program-entry.json,0,json,add_interrupt_randomness.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18414-program-entry.json,0,json,add_interrupt_randomness.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18414-program-entry.json,0,json,add_interrupt_randomness.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18414-program-entry.json,0,json,add_interrupt_randomness.program_type,26
-v-enclosing-6531-20261006/entry-reports/18414-program-entry.json,0,json,add_interrupt_randomness.role,31429
-v-enclosing-6531-20261006/entry-reports/18414-program-entry.json,0,json,add_interrupt_randomness.source,add_interrupt_randomness
-v-enclosing-6531-20261006/entry-reports/18414-program-entry.json,0,json,add_interrupt_randomness.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18415-program-entry.json,0,json,fast_mix.argument_words,3
-v-enclosing-6531-20261006/entry-reports/18415-program-entry.json,0,json,fast_mix.attach_btf_id,40378
-v-enclosing-6531-20261006/entry-reports/18415-program-entry.json,0,json,fast_mix.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18415-program-entry.json,0,json,fast_mix.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18415-program-entry.json,0,json,fast_mix.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18415-program-entry.json,0,json,fast_mix.program_type,26
-v-enclosing-6531-20261006/entry-reports/18415-program-entry.json,0,json,fast_mix.role,40378
-v-enclosing-6531-20261006/entry-reports/18415-program-entry.json,0,json,fast_mix.source,fast_mix
-v-enclosing-6531-20261006/entry-reports/18415-program-entry.json,0,json,fast_mix.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18419-program-entry.json,0,json,add_device_randomness.argument_words,2
-v-enclosing-6531-20261006/entry-reports/18419-program-entry.json,0,json,add_device_randomness.attach_btf_id,31419
-v-enclosing-6531-20261006/entry-reports/18419-program-entry.json,0,json,add_device_randomness.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18419-program-entry.json,0,json,add_device_randomness.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18419-program-entry.json,0,json,add_device_randomness.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18419-program-entry.json,0,json,add_device_randomness.program_type,26
-v-enclosing-6531-20261006/entry-reports/18419-program-entry.json,0,json,add_device_randomness.role,31419
-v-enclosing-6531-20261006/entry-reports/18419-program-entry.json,0,json,add_device_randomness.source,add_device_randomness
-v-enclosing-6531-20261006/entry-reports/18419-program-entry.json,0,json,add_device_randomness.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18430-program-entry.json,0,json,__x64_sys_getrandom.argument_words,1
-v-enclosing-6531-20261006/entry-reports/18430-program-entry.json,0,json,__x64_sys_getrandom.attach_btf_id,28666
-v-enclosing-6531-20261006/entry-reports/18430-program-entry.json,0,json,__x64_sys_getrandom.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18430-program-entry.json,0,json,__x64_sys_getrandom.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/18430-program-entry.json,0,json,__x64_sys_getrandom.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18430-program-entry.json,0,json,__x64_sys_getrandom.program_type,26
-v-enclosing-6531-20261006/entry-reports/18430-program-entry.json,0,json,__x64_sys_getrandom.role,28666
-v-enclosing-6531-20261006/entry-reports/18430-program-entry.json,0,json,__x64_sys_getrandom.source,__x64_sys_getrandom
-v-enclosing-6531-20261006/entry-reports/18430-program-entry.json,0,json,__x64_sys_getrandom.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/18431-program-entry.json,0,json,get_random_bytes_user.argument_words,1
-v-enclosing-6531-20261006/entry-reports/18431-program-entry.json,0,json,get_random_bytes_user.attach_btf_id,42034
-v-enclosing-6531-20261006/entry-reports/18431-program-entry.json,0,json,get_random_bytes_user.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18431-program-entry.json,0,json,get_random_bytes_user.entry_mode,typed-native-context
-v-enclosing-6531-20261006/entry-reports/18431-program-entry.json,0,json,get_random_bytes_user.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18431-program-entry.json,0,json,get_random_bytes_user.program_type,26
-v-enclosing-6531-20261006/entry-reports/18431-program-entry.json,0,json,get_random_bytes_user.role,42034
-v-enclosing-6531-20261006/entry-reports/18431-program-entry.json,0,json,get_random_bytes_user.source,get_random_bytes_user
-v-enclosing-6531-20261006/entry-reports/18431-program-entry.json,0,json,get_random_bytes_user.typed_entry,
-v-enclosing-6531-20261006/entry-reports/18864-program-entry.json,0,json,kobj_lookup.argument_words,3
-v-enclosing-6531-20261006/entry-reports/18864-program-entry.json,0,json,kobj_lookup.attach_btf_id,44986
-v-enclosing-6531-20261006/entry-reports/18864-program-entry.json,0,json,kobj_lookup.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/18864-program-entry.json,0,json,kobj_lookup.entry_mode,typed-pointer-context
-v-enclosing-6531-20261006/entry-reports/18864-program-entry.json,0,json,kobj_lookup.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/18864-program-entry.json,0,json,kobj_lookup.program_type,26
-v-enclosing-6531-20261006/entry-reports/18864-program-entry.json,0,json,kobj_lookup.role,44986
-v-enclosing-6531-20261006/entry-reports/18864-program-entry.json,0,json,kobj_lookup.source,kobj_lookup
-v-enclosing-6531-20261006/entry-reports/18864-program-entry.json,0,json,kobj_lookup.typed_entry,ebpfos_typed_body
-v-enclosing-6531-20261006/entry-reports/19138-program-entry.json,0,json,devtmpfs_get_tree.argument_words,1
-v-enclosing-6531-20261006/entry-reports/19138-program-entry.json,0,json,devtmpfs_get_tree.attach_btf_id,38052
-v-enclosing-6531-20261006/entry-reports/19138-program-entry.json,0,json,devtmpfs_get_tree.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/19138-program-entry.json,0,json,devtmpfs_get_tree.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/19138-program-entry.json,0,json,devtmpfs_get_tree.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/19138-program-entry.json,0,json,devtmpfs_get_tree.program_type,26
-v-enclosing-6531-20261006/entry-reports/19138-program-entry.json,0,json,devtmpfs_get_tree.role,38052
-v-enclosing-6531-20261006/entry-reports/19138-program-entry.json,0,json,devtmpfs_get_tree.source,devtmpfs_get_tree
-v-enclosing-6531-20261006/entry-reports/19138-program-entry.json,0,json,devtmpfs_get_tree.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/19142-program-entry.json,0,json,devtmpfs_init_fs_context.argument_words,1
-v-enclosing-6531-20261006/entry-reports/19142-program-entry.json,0,json,devtmpfs_init_fs_context.attach_btf_id,38054
-v-enclosing-6531-20261006/entry-reports/19142-program-entry.json,0,json,devtmpfs_init_fs_context.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/19142-program-entry.json,0,json,devtmpfs_init_fs_context.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/19142-program-entry.json,0,json,devtmpfs_init_fs_context.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/19142-program-entry.json,0,json,devtmpfs_init_fs_context.program_type,26
-v-enclosing-6531-20261006/entry-reports/19142-program-entry.json,0,json,devtmpfs_init_fs_context.role,38054
-v-enclosing-6531-20261006/entry-reports/19142-program-entry.json,0,json,devtmpfs_init_fs_context.source,devtmpfs_init_fs_context
-v-enclosing-6531-20261006/entry-reports/19142-program-entry.json,0,json,devtmpfs_init_fs_context.typed_entry,ebpfos_function_entry
-v-enclosing-6531-20261006/entry-reports/2081-program-entry.json,0,json,native_smp_send_reschedule.argument_words,1
-v-enclosing-6531-20261006/entry-reports/2081-program-entry.json,0,json,native_smp_send_reschedule.attach_btf_id,46689
-v-enclosing-6531-20261006/entry-reports/2081-program-entry.json,0,json,native_smp_send_reschedule.entry,ebpfos_program
-v-enclosing-6531-20261006/entry-reports/2081-program-entry.json,0,json,native_smp_send_reschedule.entry_mode,typed-export
-v-enclosing-6531-20261006/entry-reports/2081-program-entry.json,0,json,native_smp_send_reschedule.expected_attach_type,24
-v-enclosing-6531-20261006/entry-reports/2081-program-entry.json,0,json,native_smp_send_reschedule.program_type,26

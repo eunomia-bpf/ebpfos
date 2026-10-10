@@ -29,6 +29,7 @@ lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,columns[1],c
 lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,columns[2],kind
 lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,schema_known,true
 lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,schema_source,named header
 lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -63,6 +64,7 @@ lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,colu
 lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,columns[4],reachability
 lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,schema_known,true
 lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,schema_source,named header
 lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,outcomes.length,0
@@ -90,6 +92,7 @@ lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,columns.
 lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,columns[0],function
 lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,schema_known,true
 lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,schema_source,named header
 lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,outcomes.length,0
@@ -131,6 +134,7 @@ lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,colum
 lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,columns[0],column_1
 lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,header_recognized,false
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,schema_known,false
 lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,schema_source,unknown
 lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,outcomes.length,0
@@ -689,6 +693,7 @@ lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,colu
 lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,columns[2],kind
 lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,schema_known,true
 lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,schema_source,named header
 lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -730,6 +735,7 @@ lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,c
 lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,columns[2],kind
 lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,schema_known,true
 lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,schema_source,named header
 lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,counts.kind.component_entry_pending,1
@@ -904,6 +910,7 @@ lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,columns.le
 lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,columns[0],function
 lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,schema_known,true
 lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,schema_source,named header
 lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,outcomes.length,0
@@ -951,6 +958,7 @@ lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,columns
 lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,columns[2],kind
 lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,schema_known,true
 lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,schema_source,named header
 lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,counts.kind.import_boundary,1
@@ -983,6 +991,7 @@ lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,columns
 lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,columns[0],column_1
 lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,header_recognized,false
+lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,schema_known,false
 lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,schema_source,unknown
 lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,outcomes.length,0
@@ -1013,6 +1022,7 @@ lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,columns[1],c
 lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,columns[2],kind
 lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,schema_known,true
 lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,schema_source,named header
 lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -1054,6 +1064,7 @@ lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,columns[1
 lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,columns[2],kind
 lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,schema_known,true
 lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,schema_source,named header
 lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,counts.kind.component_entry_pending,1
@@ -1079,6 +1090,7 @@ lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,columns[1],
 lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,columns[2],kind
 lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,schema_known,true
 lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,schema_source,named header
 lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -1104,6 +1116,7 @@ lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,columns[
 lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,columns[2],kind
 lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,schema_known,true
 lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,schema_source,named header
 lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,counts.kind.component_entry_pending,1
@@ -1336,6 +1349,7 @@ lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,columns.length,1
 lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,columns[0],function
 lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,schema_known,true
 lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,schema_source,named header
 lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,outcomes.length,0
@@ -1383,6 +1397,7 @@ lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,columns[1],call
 lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,columns[2],kind
 lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,schema_known,true
 lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,schema_source,named header
 lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,counts.kind.import_boundary,1
@@ -1415,6 +1430,7 @@ lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,columns.length,
 lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,columns[0],column_1
 lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,header_recognized,false
+lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,schema_known,false
 lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,schema_source,unknown
 lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,outcomes.length,0
@@ -1428,6 +1444,7 @@ lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,columns[0],colum
 lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,columns[1],column_2
 lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,malformed_rows,0
 lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,header_recognized,false
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,preface.length,0
 lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,schema_known,false
 lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,schema_source,unknown
 lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,outcomes.length,0

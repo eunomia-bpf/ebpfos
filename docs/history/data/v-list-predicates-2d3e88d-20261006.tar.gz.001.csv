@@ -41,6 +41,7 @@ v-list-predicates-2d3e88d-20261006/artifacts/compiler/cohort.tsv,0,json,columns[
 v-list-predicates-2d3e88d-20261006/artifacts/compiler/cohort.tsv,0,json,columns[5],join
 v-list-predicates-2d3e88d-20261006/artifacts/compiler/cohort.tsv,0,json,malformed_rows,0
 v-list-predicates-2d3e88d-20261006/artifacts/compiler/cohort.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/artifacts/compiler/cohort.tsv,0,json,preface.length,0
 v-list-predicates-2d3e88d-20261006/artifacts/compiler/cohort.tsv,0,json,schema_known,true
 v-list-predicates-2d3e88d-20261006/artifacts/compiler/cohort.tsv,0,json,schema_source,named header
 v-list-predicates-2d3e88d-20261006/artifacts/compiler/cohort.tsv,0,json,counts.first_failure.,1012
@@ -2167,6 +2168,7 @@ v-list-predicates-2d3e88d-20261006/artifacts/compiler/native-addresses.tsv,0,jso
 v-list-predicates-2d3e88d-20261006/artifacts/compiler/native-addresses.tsv,0,json,columns[1],native_address_hex
 v-list-predicates-2d3e88d-20261006/artifacts/compiler/native-addresses.tsv,0,json,malformed_rows,0
 v-list-predicates-2d3e88d-20261006/artifacts/compiler/native-addresses.tsv,0,json,header_recognized,false
+v-list-predicates-2d3e88d-20261006/artifacts/compiler/native-addresses.tsv,0,json,preface.length,0
 v-list-predicates-2d3e88d-20261006/artifacts/compiler/native-addresses.tsv,0,json,schema_known,true
 v-list-predicates-2d3e88d-20261006/artifacts/compiler/native-addresses.tsv,0,json,schema_source,072b381e:tools/componentizer/indirect/native_identity.cpp input address reader (retired native route)
 v-list-predicates-2d3e88d-20261006/artifacts/compiler/native-addresses.tsv,0,json,outcomes.length,0
@@ -2232,6 +2234,7 @@ v-list-predicates-2d3e88d-20261006/artifacts/context-pairs.tsv,0,json,columns[1]
 v-list-predicates-2d3e88d-20261006/artifacts/context-pairs.tsv,0,json,columns[2],column_3
 v-list-predicates-2d3e88d-20261006/artifacts/context-pairs.tsv,0,json,malformed_rows,0
 v-list-predicates-2d3e88d-20261006/artifacts/context-pairs.tsv,0,json,header_recognized,false
+v-list-predicates-2d3e88d-20261006/artifacts/context-pairs.tsv,0,json,preface.length,0
 v-list-predicates-2d3e88d-20261006/artifacts/context-pairs.tsv,0,json,schema_known,false
 v-list-predicates-2d3e88d-20261006/artifacts/context-pairs.tsv,0,json,schema_source,unknown
 v-list-predicates-2d3e88d-20261006/artifacts/context-pairs.tsv,0,json,outcomes.length,0
@@ -2251,6 +2254,7 @@ v-list-predicates-2d3e88d-20261006/artifacts/native-authority.tsv,0,json,columns
 v-list-predicates-2d3e88d-20261006/artifacts/native-authority.tsv,0,json,columns[6],denied_roots
 v-list-predicates-2d3e88d-20261006/artifacts/native-authority.tsv,0,json,malformed_rows,0
 v-list-predicates-2d3e88d-20261006/artifacts/native-authority.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/artifacts/native-authority.tsv,0,json,preface.length,0
 v-list-predicates-2d3e88d-20261006/artifacts/native-authority.tsv,0,json,schema_known,true
 v-list-predicates-2d3e88d-20261006/artifacts/native-authority.tsv,0,json,schema_source,named header
 v-list-predicates-2d3e88d-20261006/artifacts/native-authority.tsv,0,json,outcomes.length,0
@@ -2266,6 +2270,7 @@ v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/btf-
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/btf-bindings.tsv,0,json,columns[6],abi
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/btf-bindings.tsv,0,json,malformed_rows,0
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/btf-bindings.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/btf-bindings.tsv,0,json,preface.length,0
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/btf-bindings.tsv,0,json,schema_known,true
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/btf-bindings.tsv,0,json,schema_source,named header
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -2453,6 +2458,7 @@ v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/core
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/core-btf-bindings.tsv,0,json,columns[1],descriptor
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/core-btf-bindings.tsv,0,json,malformed_rows,0
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/core-btf-bindings.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/core-btf-bindings.tsv,0,json,preface.length,0
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/core-btf-bindings.tsv,0,json,schema_known,true
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/core-btf-bindings.tsv,0,json,schema_source,named header
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/core-btf-bindings.tsv,0,json,outcomes.length,0
@@ -2496,6 +2502,7 @@ v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intr
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,preface.length,0
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,schema_known,true
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,schema_source,named header
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4664
@@ -7007,7 +7014,3 @@ v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intr
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2251].lowering_status,not_lowered
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2252].function,bpf_selem_unlink
 v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2252].lowering_status,not_lowered
-v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2253].function,__bpf_local_storage_insert_cache
-v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2253].lowering_status,not_lowered
-v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2254].function,__bpf_local_storage_insert_cache
-v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2254].lowering_status,not_lowered

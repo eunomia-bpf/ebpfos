@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,outcomes[4325].status,mutable_pointer_needs_effect
+u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,outcomes[4326].symbol,ktime_get_with_offset
 u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,outcomes[4326].status,program_type_not_registered
 u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,outcomes[4327].symbol,l1d_flush_evaluate
 u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,outcomes[4327].status,mutable_pointer_needs_effect
@@ -1645,6 +1647,7 @@ u-intrinsic-authority-20261006/provider-authority.tsv,0,json,columns[5],admitted
 u-intrinsic-authority-20261006/provider-authority.tsv,0,json,columns[6],denied_roots
 u-intrinsic-authority-20261006/provider-authority.tsv,0,json,malformed_rows,0
 u-intrinsic-authority-20261006/provider-authority.tsv,0,json,header_recognized,true
+u-intrinsic-authority-20261006/provider-authority.tsv,0,json,preface.length,0
 u-intrinsic-authority-20261006/provider-authority.tsv,0,json,schema_known,true
 u-intrinsic-authority-20261006/provider-authority.tsv,0,json,schema_source,named header
 u-intrinsic-authority-20261006/provider-authority.tsv,0,json,counts.status.mutable_pointer_needs_effect,4043
@@ -8851,6 +8854,3 @@ u-intrinsic-authority-20261006/provider-authority.tsv,0,json,outcomes[3594].symb
 u-intrinsic-authority-20261006/provider-authority.tsv,0,json,outcomes[3594].status,mutable_pointer_needs_effect
 u-intrinsic-authority-20261006/provider-authority.tsv,0,json,outcomes[3595].symbol,__do_trace_exit_mmap
 u-intrinsic-authority-20261006/provider-authority.tsv,0,json,outcomes[3595].status,mutable_pointer_needs_effect
-u-intrinsic-authority-20261006/provider-authority.tsv,0,json,outcomes[3596].symbol,__do_trace_free_vmap_area_noflush
-u-intrinsic-authority-20261006/provider-authority.tsv,0,json,outcomes[3596].status,void_return_needs_effect
-u-intrinsic-authority-20261006/provider-authority.tsv,0,json,outcomes[3597].symbol,__do_trace_hrtimer_setup

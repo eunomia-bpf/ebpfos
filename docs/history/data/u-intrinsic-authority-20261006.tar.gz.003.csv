@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+u-intrinsic-authority-20261006/provider-authority.tsv,0,json,outcomes[3596].symbol,__do_trace_free_vmap_area_noflush
+u-intrinsic-authority-20261006/provider-authority.tsv,0,json,outcomes[3596].status,void_return_needs_effect
+u-intrinsic-authority-20261006/provider-authority.tsv,0,json,outcomes[3597].symbol,__do_trace_hrtimer_setup
 u-intrinsic-authority-20261006/provider-authority.tsv,0,json,outcomes[3597].status,mutable_pointer_needs_effect
 u-intrinsic-authority-20261006/provider-authority.tsv,0,json,outcomes[3598].symbol,__do_trace_inode_set_ctime_to_ts
 u-intrinsic-authority-20261006/provider-authority.tsv,0,json,outcomes[3598].status,mutable_pointer_needs_effect

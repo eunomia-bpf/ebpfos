@@ -33,6 +33,7 @@ u-intrinsic-authority-20261006/bindings.tsv,0,json,columns[2],binding
 u-intrinsic-authority-20261006/bindings.tsv,0,json,columns[3],native_address
 u-intrinsic-authority-20261006/bindings.tsv,0,json,malformed_rows,0
 u-intrinsic-authority-20261006/bindings.tsv,0,json,header_recognized,true
+u-intrinsic-authority-20261006/bindings.tsv,0,json,preface.length,0
 u-intrinsic-authority-20261006/bindings.tsv,0,json,schema_known,true
 u-intrinsic-authority-20261006/bindings.tsv,0,json,schema_source,named header
 u-intrinsic-authority-20261006/bindings.tsv,0,json,outcomes.length,0
@@ -124,6 +125,7 @@ u-intrinsic-authority-20261006/common-set-counts.tsv,0,json,columns[0],column_1
 u-intrinsic-authority-20261006/common-set-counts.tsv,0,json,columns[1],column_2
 u-intrinsic-authority-20261006/common-set-counts.tsv,0,json,malformed_rows,0
 u-intrinsic-authority-20261006/common-set-counts.tsv,0,json,header_recognized,false
+u-intrinsic-authority-20261006/common-set-counts.tsv,0,json,preface.length,0
 u-intrinsic-authority-20261006/common-set-counts.tsv,0,json,schema_known,false
 u-intrinsic-authority-20261006/common-set-counts.tsv,0,json,schema_source,unknown
 u-intrinsic-authority-20261006/common-set-counts.tsv,0,json,outcomes.length,0
@@ -163,6 +165,7 @@ u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,columns[5],admitte
 u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,columns[6],denied_roots
 u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,malformed_rows,0
 u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,header_recognized,true
+u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,preface.length,0
 u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,schema_known,true
 u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,schema_source,named header
 u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,counts.status.mutable_pointer_needs_effect,4041
@@ -8828,5 +8831,3 @@ u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,outcomes[4323].sta
 u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,outcomes[4324].symbol,ktime_get_real_ts64_mg
 u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,outcomes[4324].status,mutable_pointer_needs_effect
 u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,outcomes[4325].symbol,ktime_get_update_offsets_now
-u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,outcomes[4325].status,mutable_pointer_needs_effect
-u-intrinsic-authority-20261006/intrinsic-authority.tsv,0,json,outcomes[4326].symbol,ktime_get_with_offset

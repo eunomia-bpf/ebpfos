@@ -1,4 +1,36 @@
 member,line_in_preview,record,key,value
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,94117,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_hrtimer_expire_exit void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,98209,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_irq_matrix_reserve void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,102301,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_irq_matrix_online void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,106393,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_oom_score_adj_update void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,110485,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_x86_fpu_regs_deactivated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,114577,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_workqueue_execute_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,118669,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sched_util_est_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,122761,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_pelt_se_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,126853,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_mm_vmscan_write_folio void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,130945,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_writeback_sb_inodes_requeue void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,135037,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_x86_fpu_before_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,139129,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_hrtimer_cancel void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,143221,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_pelt_dl_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,147313,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_bpf_trace_printk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,151405,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_mem_disconnect void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,155497,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_mm_page_free_batched void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,159589,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_timer_expire_exit void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,163681,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_percpu_create_chunk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,167773,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sched_wait_task void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,171865,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_mm_filemap_add_to_page_cache void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,175957,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_writeback_dirty_inode_enqueue void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,180049,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_writeback_wake_background void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,184141,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sched_process_free void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,188233,observation,text,"error: kernel-src/kernel/kallsyms.c:412:12: in function t_show void (ptr, ptr, ptr): 0x5990ecd000c0: i64 = GlobalAddress<ptr @kallsyms_lookup_buildid> 0, kernel-src/kernel/kallsyms.c:412:12 @[ kernel-src/kernel/trace/ftrace.c:4406:8 @[ kernel-src/kernel/trace/ftrace.c:4495:6 ] ] too many arguments"
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,188235,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4505:3: in function t_show void (ptr, ptr, ptr): 0x5990eccfc570: i64 = GlobalAddress<ptr @seq_printf> 0, kernel-src/kernel/trace/ftrace.c:4505:3 too many arguments"
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,188237,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4096:10: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,188267,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4099:25: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,188270,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4098:2: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,188273,observation,text,"error: kernel-src/kernel/trace/ftrace.c:0:0: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,188276,observation,text,"error: <unknown>:0:0: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,188279,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4175:2: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-readonly-closure-20261006/candidate/13732-codegen.log.gz,188285,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4492:6: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 u-readonly-closure-20261006/candidate/13732-codegen.log.gz,188288,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4493:3: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 u-readonly-closure-20261006/candidate/13732-codegen.log.gz,188291,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4495:24: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 u-readonly-closure-20261006/candidate/13732-codegen.log.gz,188297,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4403:8: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
@@ -245,6 +277,7 @@ u-readonly-closure-20261006/candidate/koperation-data/opcode-manifest.tsv,0,json
 u-readonly-closure-20261006/candidate/koperation-data/opcode-manifest.tsv,0,json,columns[10],host_guard
 u-readonly-closure-20261006/candidate/koperation-data/opcode-manifest.tsv,0,json,malformed_rows,0
 u-readonly-closure-20261006/candidate/koperation-data/opcode-manifest.tsv,0,json,header_recognized,true
+u-readonly-closure-20261006/candidate/koperation-data/opcode-manifest.tsv,0,json,preface.length,0
 u-readonly-closure-20261006/candidate/koperation-data/opcode-manifest.tsv,0,json,schema_known,true
 u-readonly-closure-20261006/candidate/koperation-data/opcode-manifest.tsv,0,json,schema_source,named header
 u-readonly-closure-20261006/candidate/koperation-data/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -582,6 +615,7 @@ u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,js
 u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,header_recognized,true
+u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,preface.length,0
 u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,schema_known,true
 u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,schema_source,named header
 u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4660
@@ -7282,111 +7316,3 @@ u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,js
 u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3346].function,__x64_sys_sendfile64
 u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3346].lowering_status,not_lowered
 u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3347].function,__x64_sys_copy_file_range
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3347].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3348].function,__x64_sys_copy_file_range
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3348].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3349].function,__x64_sys_copy_file_range
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3349].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3350].function,__x64_sys_copy_file_range
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3350].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3351].function,fput
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3351].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3352].function,fput
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3352].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3353].function,__fput_sync
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3353].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3354].function,__fput_sync
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3354].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3355].function,fput_close_sync
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3355].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3356].function,fput_close_sync
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3356].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3357].function,fput_close
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3357].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3358].function,fput_close
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3358].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3359].function,thaw_super_locked
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3359].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3360].function,thaw_super_locked
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3360].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3361].function,thaw_super_locked
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3361].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3362].function,thaw_super_locked
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3362].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3363].function,freeze_inc
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3363].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3364].function,freeze_inc
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3364].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3365].function,freeze_super
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3365].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3366].function,freeze_super
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3366].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3367].function,freeze_super
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3367].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3368].function,freeze_super
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3368].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3369].function,freeze_super
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3369].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3370].function,freeze_super
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3370].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3371].function,freeze_super
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3371].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3372].function,freeze_super
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3372].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3373].function,cp_old_stat
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3373].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3374].function,cp_old_stat
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3374].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3375].function,cp_new_stat
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3375].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3376].function,cp_new_stat
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3376].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3377].function,cp_statx
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3377].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3378].function,cp_statx
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3378].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3379].function,begin_new_exec
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3379].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3380].function,begin_new_exec
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3380].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3381].function,bprm_execve
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3381].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3382].function,bprm_execve
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3382].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3383].function,bprm_execve
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3383].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3384].function,bprm_execve
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3384].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3385].function,count
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3385].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3386].function,count
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3386].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3387].function,count
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3387].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3388].function,count
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3388].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3389].function,copy_strings
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3389].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3390].function,copy_strings
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3390].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3391].function,pipe_ioctl
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3391].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3392].function,pipe_ioctl
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3392].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3393].function,do_pipe2
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3393].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3394].function,do_pipe2
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3394].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3395].function,fifo_pipe_write
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3395].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3396].function,fifo_pipe_write
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3396].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3397].function,fifo_pipe_write
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3397].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3398].function,fifo_pipe_write
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3398].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3399].function,vfs_readlink
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3399].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3400].function,vfs_readlink
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3400].lowering_status,not_lowered
-u-readonly-closure-20261006/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3401].function,vfs_readlink

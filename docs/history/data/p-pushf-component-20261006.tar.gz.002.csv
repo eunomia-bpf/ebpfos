@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+p-pushf-component-20261006/control/metadata/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2133].lowering_status,not_lowered
+p-pushf-component-20261006/control/metadata/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2134].function,__htab_map_lookup_and_delete_batch
+p-pushf-component-20261006/control/metadata/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2134].lowering_status,not_lowered
+p-pushf-component-20261006/control/metadata/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2135].function,__htab_map_lookup_and_delete_batch
 p-pushf-component-20261006/control/metadata/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2135].lowering_status,not_lowered
 p-pushf-component-20261006/control/metadata/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2136].function,__htab_map_lookup_and_delete_batch
 p-pushf-component-20261006/control/metadata/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2136].lowering_status,not_lowered
@@ -5064,6 +5068,7 @@ p-pushf-component-20261006/control/metadata/koperation-data/btf-bindings.tsv,0,j
 p-pushf-component-20261006/control/metadata/koperation-data/btf-bindings.tsv,0,json,columns[6],abi
 p-pushf-component-20261006/control/metadata/koperation-data/btf-bindings.tsv,0,json,malformed_rows,0
 p-pushf-component-20261006/control/metadata/koperation-data/btf-bindings.tsv,0,json,header_recognized,true
+p-pushf-component-20261006/control/metadata/koperation-data/btf-bindings.tsv,0,json,preface.length,0
 p-pushf-component-20261006/control/metadata/koperation-data/btf-bindings.tsv,0,json,schema_known,true
 p-pushf-component-20261006/control/metadata/koperation-data/btf-bindings.tsv,0,json,schema_source,named header
 p-pushf-component-20261006/control/metadata/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -5251,6 +5256,7 @@ p-pushf-component-20261006/control/metadata/koperation-data/core-btf-bindings.ts
 p-pushf-component-20261006/control/metadata/koperation-data/core-btf-bindings.tsv,0,json,columns[1],descriptor
 p-pushf-component-20261006/control/metadata/koperation-data/core-btf-bindings.tsv,0,json,malformed_rows,0
 p-pushf-component-20261006/control/metadata/koperation-data/core-btf-bindings.tsv,0,json,header_recognized,true
+p-pushf-component-20261006/control/metadata/koperation-data/core-btf-bindings.tsv,0,json,preface.length,0
 p-pushf-component-20261006/control/metadata/koperation-data/core-btf-bindings.tsv,0,json,schema_known,true
 p-pushf-component-20261006/control/metadata/koperation-data/core-btf-bindings.tsv,0,json,schema_source,named header
 p-pushf-component-20261006/control/metadata/koperation-data/core-btf-bindings.tsv,0,json,outcomes.length,0
@@ -5288,6 +5294,7 @@ p-pushf-component-20261006/control/metadata/native-addresses.tsv,0,json,columns[
 p-pushf-component-20261006/control/metadata/native-addresses.tsv,0,json,columns[1],native_address_hex
 p-pushf-component-20261006/control/metadata/native-addresses.tsv,0,json,malformed_rows,0
 p-pushf-component-20261006/control/metadata/native-addresses.tsv,0,json,header_recognized,false
+p-pushf-component-20261006/control/metadata/native-addresses.tsv,0,json,preface.length,0
 p-pushf-component-20261006/control/metadata/native-addresses.tsv,0,json,schema_known,true
 p-pushf-component-20261006/control/metadata/native-addresses.tsv,0,json,schema_source,072b381e:tools/componentizer/indirect/native_identity.cpp input address reader (retired native route)
 p-pushf-component-20261006/control/metadata/native-addresses.tsv,0,json,outcomes.length,0

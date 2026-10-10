@@ -1,4 +1,21 @@
 member,line_in_preview,record,key,value
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2237].lowering_status,not_lowered
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2238].function,__bpf_ringbuf_reserve
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2238].lowering_status,not_lowered
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2239].function,__bpf_ringbuf_reserve
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2239].lowering_status,not_lowered
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2240].function,__bpf_ringbuf_reserve
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2240].lowering_status,not_lowered
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2241].function,__bpf_ringbuf_reserve
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2241].lowering_status,not_lowered
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2242].function,bpf_selem_link_map
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2242].lowering_status,not_lowered
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2243].function,bpf_selem_link_map
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2243].lowering_status,not_lowered
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2244].function,bpf_selem_link_map
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2244].lowering_status,not_lowered
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2245].function,bpf_selem_unlink
+m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2245].lowering_status,not_lowered
 m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2246].function,bpf_selem_unlink
 m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2246].lowering_status,not_lowered
 m2-write-pilots-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[2247].function,bpf_selem_unlink
@@ -4851,6 +4868,7 @@ m2-write-pilots-20261006/koperation-data/opcode-manifest.tsv,0,json,columns[9],s
 m2-write-pilots-20261006/koperation-data/opcode-manifest.tsv,0,json,columns[10],host_guard
 m2-write-pilots-20261006/koperation-data/opcode-manifest.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/koperation-data/opcode-manifest.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/koperation-data/opcode-manifest.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/koperation-data/opcode-manifest.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/koperation-data/opcode-manifest.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/koperation-data/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -5323,6 +5341,7 @@ m2-write-pilots-20261006/native-identities.tsv,0,json,columns[0],symbol
 m2-write-pilots-20261006/native-identities.tsv,0,json,columns[1],native_address_hex
 m2-write-pilots-20261006/native-identities.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/native-identities.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/native-identities.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/native-identities.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/native-identities.tsv,0,json,schema_source,072b381e:tools/componentizer/indirect/native_identity.cpp output loop (retired native route)
 m2-write-pilots-20261006/native-identities.tsv,0,json,outcomes.length,0
@@ -5337,6 +5356,7 @@ m2-write-pilots-20261006/old-api-no-grants/build.tsv,0,json,columns[4],entry
 m2-write-pilots-20261006/old-api-no-grants/build.tsv,0,json,columns[5],object
 m2-write-pilots-20261006/old-api-no-grants/build.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/old-api-no-grants/build.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/old-api-no-grants/build.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/old-api-no-grants/build.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/old-api-no-grants/build.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/old-api-no-grants/build.tsv,0,json,counts.stage.built,2
@@ -5433,6 +5453,7 @@ m2-write-pilots-20261006/old-api-no-grants/stock-loads.tsv,0,json,columns[3],dia
 m2-write-pilots-20261006/old-api-no-grants/stock-loads.tsv,0,json,columns[4],detail
 m2-write-pilots-20261006/old-api-no-grants/stock-loads.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/old-api-no-grants/stock-loads.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/old-api-no-grants/stock-loads.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/old-api-no-grants/stock-loads.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/old-api-no-grants/stock-loads.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/old-api-no-grants/stock-loads.tsv,0,json,counts.failure.other_verifier_or_interleaved,2
@@ -5463,6 +5484,7 @@ m2-write-pilots-20261006/outcomes.tsv,0,json,columns[2],first_failure
 m2-write-pilots-20261006/outcomes.tsv,0,json,columns[3],detail
 m2-write-pilots-20261006/outcomes.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/outcomes.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/outcomes.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/outcomes.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/outcomes.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/outcomes.tsv,0,json,counts.first_failure_stage.,2
@@ -5495,6 +5517,7 @@ m2-write-pilots-20261006/paired/composed/build.tsv,0,json,columns[4],entry
 m2-write-pilots-20261006/paired/composed/build.tsv,0,json,columns[5],object
 m2-write-pilots-20261006/paired/composed/build.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/composed/build.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired/composed/build.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/composed/build.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired/composed/build.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired/composed/build.tsv,0,json,counts.stage.built,2
@@ -5534,6 +5557,7 @@ m2-write-pilots-20261006/paired/composed/composed-outcomes.tsv,0,json,columns[3]
 m2-write-pilots-20261006/paired/composed/composed-outcomes.tsv,0,json,columns[4],compiler_emitted
 m2-write-pilots-20261006/paired/composed/composed-outcomes.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/composed/composed-outcomes.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired/composed/composed-outcomes.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/composed/composed-outcomes.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired/composed/composed-outcomes.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired/composed/composed-outcomes.tsv,0,json,counts.first_failure_stage.,2
@@ -5584,6 +5608,7 @@ m2-write-pilots-20261006/paired/composed/fields/12113.tsv,0,json,columns[1],colu
 m2-write-pilots-20261006/paired/composed/fields/12113.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired/composed/fields/12113.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/composed/fields/12113.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired/composed/fields/12113.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/composed/fields/12113.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired/composed/fields/12113.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired/composed/fields/12113.tsv,0,json,outcomes.length,0
@@ -5611,6 +5636,7 @@ m2-write-pilots-20261006/paired/composed/fields/13066.tsv,0,json,columns[1],colu
 m2-write-pilots-20261006/paired/composed/fields/13066.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired/composed/fields/13066.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/composed/fields/13066.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired/composed/fields/13066.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/composed/fields/13066.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired/composed/fields/13066.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired/composed/fields/13066.tsv,0,json,outcomes.length,0
@@ -5711,6 +5737,7 @@ m2-write-pilots-20261006/paired/composed/stock-loads.tsv,0,json,columns[3],diagn
 m2-write-pilots-20261006/paired/composed/stock-loads.tsv,0,json,columns[4],detail
 m2-write-pilots-20261006/paired/composed/stock-loads.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/composed/stock-loads.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired/composed/stock-loads.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/composed/stock-loads.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired/composed/stock-loads.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired/composed/stock-loads.tsv,0,json,counts.failure.,2
@@ -5764,6 +5791,7 @@ m2-write-pilots-20261006/paired/exact/build.tsv,0,json,columns[4],entry
 m2-write-pilots-20261006/paired/exact/build.tsv,0,json,columns[5],object
 m2-write-pilots-20261006/paired/exact/build.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/exact/build.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired/exact/build.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/exact/build.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired/exact/build.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired/exact/build.tsv,0,json,counts.stage.built,2
@@ -5802,6 +5830,7 @@ m2-write-pilots-20261006/paired/exact/fields/12113.tsv,0,json,columns[1],column_
 m2-write-pilots-20261006/paired/exact/fields/12113.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired/exact/fields/12113.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/exact/fields/12113.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired/exact/fields/12113.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/exact/fields/12113.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired/exact/fields/12113.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired/exact/fields/12113.tsv,0,json,outcomes.length,0
@@ -5829,6 +5858,7 @@ m2-write-pilots-20261006/paired/exact/fields/13066.tsv,0,json,columns[1],column_
 m2-write-pilots-20261006/paired/exact/fields/13066.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired/exact/fields/13066.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/exact/fields/13066.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired/exact/fields/13066.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/exact/fields/13066.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired/exact/fields/13066.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired/exact/fields/13066.tsv,0,json,outcomes.length,0
@@ -5900,6 +5930,7 @@ m2-write-pilots-20261006/paired/exact/stock-loads.tsv,0,json,columns[3],diagnost
 m2-write-pilots-20261006/paired/exact/stock-loads.tsv,0,json,columns[4],detail
 m2-write-pilots-20261006/paired/exact/stock-loads.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/exact/stock-loads.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired/exact/stock-loads.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/exact/stock-loads.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired/exact/stock-loads.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired/exact/stock-loads.tsv,0,json,counts.failure.,2
@@ -5945,6 +5976,7 @@ m2-write-pilots-20261006/paired/exact-fields/12113.tsv,0,json,columns[1],column_
 m2-write-pilots-20261006/paired/exact-fields/12113.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired/exact-fields/12113.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/exact-fields/12113.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired/exact-fields/12113.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/exact-fields/12113.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired/exact-fields/12113.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired/exact-fields/12113.tsv,0,json,outcomes.length,0
@@ -5972,6 +6004,7 @@ m2-write-pilots-20261006/paired/exact-fields/13066.tsv,0,json,columns[1],column_
 m2-write-pilots-20261006/paired/exact-fields/13066.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired/exact-fields/13066.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/exact-fields/13066.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired/exact-fields/13066.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/exact-fields/13066.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired/exact-fields/13066.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired/exact-fields/13066.tsv,0,json,outcomes.length,0
@@ -5990,6 +6023,7 @@ m2-write-pilots-20261006/paired/exact-fields/resolved.tsv,0,json,columns[4],offs
 m2-write-pilots-20261006/paired/exact-fields/resolved.tsv,0,json,columns[5],size
 m2-write-pilots-20261006/paired/exact-fields/resolved.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/exact-fields/resolved.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired/exact-fields/resolved.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/exact-fields/resolved.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired/exact-fields/resolved.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired/exact-fields/resolved.tsv,0,json,outcomes.length,0
@@ -6039,6 +6073,7 @@ m2-write-pilots-20261006/paired/no-grants/build.tsv,0,json,columns[4],entry
 m2-write-pilots-20261006/paired/no-grants/build.tsv,0,json,columns[5],object
 m2-write-pilots-20261006/paired/no-grants/build.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/no-grants/build.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired/no-grants/build.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/no-grants/build.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired/no-grants/build.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired/no-grants/build.tsv,0,json,counts.stage.built,2
@@ -6135,6 +6170,7 @@ m2-write-pilots-20261006/paired/no-grants/stock-loads.tsv,0,json,columns[3],diag
 m2-write-pilots-20261006/paired/no-grants/stock-loads.tsv,0,json,columns[4],detail
 m2-write-pilots-20261006/paired/no-grants/stock-loads.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/no-grants/stock-loads.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired/no-grants/stock-loads.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/no-grants/stock-loads.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired/no-grants/stock-loads.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired/no-grants/stock-loads.tsv,0,json,counts.failure.other_verifier_or_interleaved,2
@@ -6236,6 +6272,7 @@ m2-write-pilots-20261006/paired/permissions.tsv,0,json,columns[1],argument
 m2-write-pilots-20261006/paired/permissions.tsv,0,json,columns[2],field
 m2-write-pilots-20261006/paired/permissions.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/permissions.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired/permissions.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/permissions.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired/permissions.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired/permissions.tsv,0,json,outcomes.length,0
@@ -6270,6 +6307,7 @@ m2-write-pilots-20261006/paired/wrong-width/build.tsv,0,json,columns[4],entry
 m2-write-pilots-20261006/paired/wrong-width/build.tsv,0,json,columns[5],object
 m2-write-pilots-20261006/paired/wrong-width/build.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/wrong-width/build.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired/wrong-width/build.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/wrong-width/build.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired/wrong-width/build.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired/wrong-width/build.tsv,0,json,counts.stage.built,2
@@ -6308,6 +6346,7 @@ m2-write-pilots-20261006/paired/wrong-width/fields/12113.tsv,0,json,columns[1],c
 m2-write-pilots-20261006/paired/wrong-width/fields/12113.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired/wrong-width/fields/12113.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/wrong-width/fields/12113.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired/wrong-width/fields/12113.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/wrong-width/fields/12113.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired/wrong-width/fields/12113.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired/wrong-width/fields/12113.tsv,0,json,outcomes.length,0
@@ -6335,6 +6374,7 @@ m2-write-pilots-20261006/paired/wrong-width/fields/13066.tsv,0,json,columns[1],c
 m2-write-pilots-20261006/paired/wrong-width/fields/13066.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired/wrong-width/fields/13066.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/wrong-width/fields/13066.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired/wrong-width/fields/13066.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/wrong-width/fields/13066.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired/wrong-width/fields/13066.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired/wrong-width/fields/13066.tsv,0,json,outcomes.length,0
@@ -6414,6 +6454,7 @@ m2-write-pilots-20261006/paired/wrong-width/stock-loads.tsv,0,json,columns[3],di
 m2-write-pilots-20261006/paired/wrong-width/stock-loads.tsv,0,json,columns[4],detail
 m2-write-pilots-20261006/paired/wrong-width/stock-loads.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/wrong-width/stock-loads.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired/wrong-width/stock-loads.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/wrong-width/stock-loads.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired/wrong-width/stock-loads.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired/wrong-width/stock-loads.tsv,0,json,counts.failure.other_verifier_or_interleaved,2
@@ -6459,6 +6500,7 @@ m2-write-pilots-20261006/paired/wrong-width-fields/12113.tsv,0,json,columns[1],c
 m2-write-pilots-20261006/paired/wrong-width-fields/12113.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired/wrong-width-fields/12113.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/wrong-width-fields/12113.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired/wrong-width-fields/12113.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/wrong-width-fields/12113.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired/wrong-width-fields/12113.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired/wrong-width-fields/12113.tsv,0,json,outcomes.length,0
@@ -6486,6 +6528,7 @@ m2-write-pilots-20261006/paired/wrong-width-fields/13066.tsv,0,json,columns[1],c
 m2-write-pilots-20261006/paired/wrong-width-fields/13066.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired/wrong-width-fields/13066.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired/wrong-width-fields/13066.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired/wrong-width-fields/13066.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired/wrong-width-fields/13066.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired/wrong-width-fields/13066.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired/wrong-width-fields/13066.tsv,0,json,outcomes.length,0
@@ -6505,6 +6548,7 @@ m2-write-pilots-20261006/paired-final/composed/build.tsv,0,json,columns[4],entry
 m2-write-pilots-20261006/paired-final/composed/build.tsv,0,json,columns[5],object
 m2-write-pilots-20261006/paired-final/composed/build.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/composed/build.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired-final/composed/build.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/composed/build.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired-final/composed/build.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired-final/composed/build.tsv,0,json,counts.stage.built,2
@@ -6544,6 +6588,7 @@ m2-write-pilots-20261006/paired-final/composed/composed-outcomes.tsv,0,json,colu
 m2-write-pilots-20261006/paired-final/composed/composed-outcomes.tsv,0,json,columns[4],compiler_emitted
 m2-write-pilots-20261006/paired-final/composed/composed-outcomes.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/composed/composed-outcomes.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired-final/composed/composed-outcomes.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/composed/composed-outcomes.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired-final/composed/composed-outcomes.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired-final/composed/composed-outcomes.tsv,0,json,counts.first_failure_stage.,2
@@ -6594,6 +6639,7 @@ m2-write-pilots-20261006/paired-final/composed/fields/12113.tsv,0,json,columns[1
 m2-write-pilots-20261006/paired-final/composed/fields/12113.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired-final/composed/fields/12113.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/composed/fields/12113.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired-final/composed/fields/12113.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/composed/fields/12113.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired-final/composed/fields/12113.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired-final/composed/fields/12113.tsv,0,json,outcomes.length,0
@@ -6621,6 +6667,7 @@ m2-write-pilots-20261006/paired-final/composed/fields/13066.tsv,0,json,columns[1
 m2-write-pilots-20261006/paired-final/composed/fields/13066.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired-final/composed/fields/13066.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/composed/fields/13066.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired-final/composed/fields/13066.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/composed/fields/13066.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired-final/composed/fields/13066.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired-final/composed/fields/13066.tsv,0,json,outcomes.length,0
@@ -6721,6 +6768,7 @@ m2-write-pilots-20261006/paired-final/composed/stock-loads.tsv,0,json,columns[3]
 m2-write-pilots-20261006/paired-final/composed/stock-loads.tsv,0,json,columns[4],detail
 m2-write-pilots-20261006/paired-final/composed/stock-loads.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/composed/stock-loads.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired-final/composed/stock-loads.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/composed/stock-loads.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired-final/composed/stock-loads.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired-final/composed/stock-loads.tsv,0,json,counts.failure.,2
@@ -6774,6 +6822,7 @@ m2-write-pilots-20261006/paired-final/exact/build.tsv,0,json,columns[4],entry
 m2-write-pilots-20261006/paired-final/exact/build.tsv,0,json,columns[5],object
 m2-write-pilots-20261006/paired-final/exact/build.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/exact/build.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired-final/exact/build.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/exact/build.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired-final/exact/build.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired-final/exact/build.tsv,0,json,counts.stage.built,2
@@ -6812,6 +6861,7 @@ m2-write-pilots-20261006/paired-final/exact/fields/12113.tsv,0,json,columns[1],c
 m2-write-pilots-20261006/paired-final/exact/fields/12113.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired-final/exact/fields/12113.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/exact/fields/12113.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired-final/exact/fields/12113.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/exact/fields/12113.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired-final/exact/fields/12113.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired-final/exact/fields/12113.tsv,0,json,outcomes.length,0
@@ -6839,6 +6889,7 @@ m2-write-pilots-20261006/paired-final/exact/fields/13066.tsv,0,json,columns[1],c
 m2-write-pilots-20261006/paired-final/exact/fields/13066.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired-final/exact/fields/13066.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/exact/fields/13066.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired-final/exact/fields/13066.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/exact/fields/13066.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired-final/exact/fields/13066.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired-final/exact/fields/13066.tsv,0,json,outcomes.length,0
@@ -6910,6 +6961,7 @@ m2-write-pilots-20261006/paired-final/exact/stock-loads.tsv,0,json,columns[3],di
 m2-write-pilots-20261006/paired-final/exact/stock-loads.tsv,0,json,columns[4],detail
 m2-write-pilots-20261006/paired-final/exact/stock-loads.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/exact/stock-loads.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired-final/exact/stock-loads.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/exact/stock-loads.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired-final/exact/stock-loads.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired-final/exact/stock-loads.tsv,0,json,counts.failure.,2
@@ -6955,6 +7007,7 @@ m2-write-pilots-20261006/paired-final/exact-fields/12113.tsv,0,json,columns[1],c
 m2-write-pilots-20261006/paired-final/exact-fields/12113.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired-final/exact-fields/12113.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/exact-fields/12113.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired-final/exact-fields/12113.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/exact-fields/12113.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired-final/exact-fields/12113.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired-final/exact-fields/12113.tsv,0,json,outcomes.length,0
@@ -6982,6 +7035,7 @@ m2-write-pilots-20261006/paired-final/exact-fields/13066.tsv,0,json,columns[1],c
 m2-write-pilots-20261006/paired-final/exact-fields/13066.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired-final/exact-fields/13066.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/exact-fields/13066.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired-final/exact-fields/13066.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/exact-fields/13066.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired-final/exact-fields/13066.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired-final/exact-fields/13066.tsv,0,json,outcomes.length,0
@@ -7000,6 +7054,7 @@ m2-write-pilots-20261006/paired-final/exact-fields/resolved.tsv,0,json,columns[4
 m2-write-pilots-20261006/paired-final/exact-fields/resolved.tsv,0,json,columns[5],size
 m2-write-pilots-20261006/paired-final/exact-fields/resolved.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/exact-fields/resolved.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired-final/exact-fields/resolved.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/exact-fields/resolved.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired-final/exact-fields/resolved.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired-final/exact-fields/resolved.tsv,0,json,outcomes.length,0
@@ -7049,6 +7104,7 @@ m2-write-pilots-20261006/paired-final/no-grants/build.tsv,0,json,columns[4],entr
 m2-write-pilots-20261006/paired-final/no-grants/build.tsv,0,json,columns[5],object
 m2-write-pilots-20261006/paired-final/no-grants/build.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/no-grants/build.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired-final/no-grants/build.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/no-grants/build.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired-final/no-grants/build.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired-final/no-grants/build.tsv,0,json,counts.stage.built,2
@@ -7145,6 +7201,7 @@ m2-write-pilots-20261006/paired-final/no-grants/stock-loads.tsv,0,json,columns[3
 m2-write-pilots-20261006/paired-final/no-grants/stock-loads.tsv,0,json,columns[4],detail
 m2-write-pilots-20261006/paired-final/no-grants/stock-loads.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/no-grants/stock-loads.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired-final/no-grants/stock-loads.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/no-grants/stock-loads.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired-final/no-grants/stock-loads.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired-final/no-grants/stock-loads.tsv,0,json,counts.failure.other_verifier_or_interleaved,2
@@ -7246,6 +7303,7 @@ m2-write-pilots-20261006/paired-final/permissions.tsv,0,json,columns[1],argument
 m2-write-pilots-20261006/paired-final/permissions.tsv,0,json,columns[2],field
 m2-write-pilots-20261006/paired-final/permissions.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/permissions.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired-final/permissions.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/permissions.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired-final/permissions.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired-final/permissions.tsv,0,json,outcomes.length,0
@@ -7280,6 +7338,7 @@ m2-write-pilots-20261006/paired-final/wrong-width/build.tsv,0,json,columns[4],en
 m2-write-pilots-20261006/paired-final/wrong-width/build.tsv,0,json,columns[5],object
 m2-write-pilots-20261006/paired-final/wrong-width/build.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/wrong-width/build.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired-final/wrong-width/build.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/wrong-width/build.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired-final/wrong-width/build.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired-final/wrong-width/build.tsv,0,json,counts.stage.built,2
@@ -7318,6 +7377,7 @@ m2-write-pilots-20261006/paired-final/wrong-width/fields/12113.tsv,0,json,column
 m2-write-pilots-20261006/paired-final/wrong-width/fields/12113.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired-final/wrong-width/fields/12113.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/wrong-width/fields/12113.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired-final/wrong-width/fields/12113.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/wrong-width/fields/12113.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired-final/wrong-width/fields/12113.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired-final/wrong-width/fields/12113.tsv,0,json,outcomes.length,0
@@ -7345,6 +7405,7 @@ m2-write-pilots-20261006/paired-final/wrong-width/fields/13066.tsv,0,json,column
 m2-write-pilots-20261006/paired-final/wrong-width/fields/13066.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired-final/wrong-width/fields/13066.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/wrong-width/fields/13066.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired-final/wrong-width/fields/13066.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/wrong-width/fields/13066.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired-final/wrong-width/fields/13066.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired-final/wrong-width/fields/13066.tsv,0,json,outcomes.length,0
@@ -7424,6 +7485,7 @@ m2-write-pilots-20261006/paired-final/wrong-width/stock-loads.tsv,0,json,columns
 m2-write-pilots-20261006/paired-final/wrong-width/stock-loads.tsv,0,json,columns[4],detail
 m2-write-pilots-20261006/paired-final/wrong-width/stock-loads.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/wrong-width/stock-loads.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/paired-final/wrong-width/stock-loads.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/wrong-width/stock-loads.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/paired-final/wrong-width/stock-loads.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/paired-final/wrong-width/stock-loads.tsv,0,json,counts.failure.other_verifier_or_interleaved,2
@@ -7469,6 +7531,7 @@ m2-write-pilots-20261006/paired-final/wrong-width-fields/12113.tsv,0,json,column
 m2-write-pilots-20261006/paired-final/wrong-width-fields/12113.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired-final/wrong-width-fields/12113.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/wrong-width-fields/12113.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired-final/wrong-width-fields/12113.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/wrong-width-fields/12113.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired-final/wrong-width-fields/12113.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired-final/wrong-width-fields/12113.tsv,0,json,outcomes.length,0
@@ -7496,6 +7559,7 @@ m2-write-pilots-20261006/paired-final/wrong-width-fields/13066.tsv,0,json,column
 m2-write-pilots-20261006/paired-final/wrong-width-fields/13066.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/paired-final/wrong-width-fields/13066.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/paired-final/wrong-width-fields/13066.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/paired-final/wrong-width-fields/13066.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/paired-final/wrong-width-fields/13066.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/paired-final/wrong-width-fields/13066.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/paired-final/wrong-width-fields/13066.tsv,0,json,outcomes.length,0
@@ -7512,6 +7576,7 @@ m2-write-pilots-20261006/permission-host-control/fields/0.tsv,0,json,columns[1],
 m2-write-pilots-20261006/permission-host-control/fields/0.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/permission-host-control/fields/0.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/permission-host-control/fields/0.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/permission-host-control/fields/0.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/permission-host-control/fields/0.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/permission-host-control/fields/0.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/permission-host-control/fields/0.tsv,0,json,outcomes.length,0
@@ -7527,6 +7592,7 @@ m2-write-pilots-20261006/permission-host-control/fields/1.tsv,0,json,columns[1],
 m2-write-pilots-20261006/permission-host-control/fields/1.tsv,0,json,columns[2],column_3
 m2-write-pilots-20261006/permission-host-control/fields/1.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/permission-host-control/fields/1.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/permission-host-control/fields/1.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/permission-host-control/fields/1.tsv,0,json,schema_known,false
 m2-write-pilots-20261006/permission-host-control/fields/1.tsv,0,json,schema_source,unknown
 m2-write-pilots-20261006/permission-host-control/fields/1.tsv,0,json,outcomes.length,0
@@ -7557,6 +7623,7 @@ m2-write-pilots-20261006/permission-host-control/fields/resolved.tsv,0,json,colu
 m2-write-pilots-20261006/permission-host-control/fields/resolved.tsv,0,json,columns[5],size
 m2-write-pilots-20261006/permission-host-control/fields/resolved.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/permission-host-control/fields/resolved.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/permission-host-control/fields/resolved.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/permission-host-control/fields/resolved.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/permission-host-control/fields/resolved.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/permission-host-control/fields/resolved.tsv,0,json,outcomes.length,0
@@ -7602,6 +7669,7 @@ m2-write-pilots-20261006/permission-host-control/roots.tsv,0,json,columns[0],id
 m2-write-pilots-20261006/permission-host-control/roots.tsv,0,json,columns[1],function
 m2-write-pilots-20261006/permission-host-control/roots.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/permission-host-control/roots.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/permission-host-control/roots.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/permission-host-control/roots.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/permission-host-control/roots.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/permission-host-control/roots.tsv,0,json,outcomes.length,0
@@ -7661,6 +7729,7 @@ m2-write-pilots-20261006/report/end-to-end.tsv,0,json,columns[3],detail
 m2-write-pilots-20261006/report/end-to-end.tsv,0,json,columns[4],compiler_emitted
 m2-write-pilots-20261006/report/end-to-end.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/report/end-to-end.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/report/end-to-end.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/report/end-to-end.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/report/end-to-end.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/report/end-to-end.tsv,0,json,counts.first_failure_stage.load,1012
@@ -8890,69 +8959,3 @@ m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[304].compiler_emi
 m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[305].function,do_file_open
 m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[305].first_failure_stage,load
 m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[305].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[305].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[306].function,do_getname
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[306].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[306].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[306].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[307].function,do_group_exit
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[307].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[307].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[307].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[308].function,do_idle
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[308].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[308].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[308].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[309].function,do_lock_mount
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[309].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[309].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[309].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[310].function,do_mmap
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[310].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[310].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[310].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[311].function,do_mount
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[311].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[311].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[311].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[312].function,do_mprotect_pkey
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[312].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[312].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[312].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[313].function,do_new_mount
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[313].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[313].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[313].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[314].function,do_notify_parent
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[314].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[314].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[314].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[315].function,do_open_execat
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[315].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[315].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[315].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[316].function,do_output_char
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[316].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[316].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[316].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[317].function,do_pipe2
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[317].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[317].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[317].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[318].function,do_prlimit
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[318].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[318].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[318].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[319].function,do_readlinkat
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[319].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[319].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[319].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[320].function,do_sendfile
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[320].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[320].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[320].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[321].function,do_sigaction
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[321].first_failure_stage,load
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[321].first_failure,no_unified_load_outcome
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[321].compiler_emitted,
-m2-write-pilots-20261006/report/end-to-end.tsv,0,json,outcomes[322].function,do_sigaltstack

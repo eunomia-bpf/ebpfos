@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[17].stage,codegen
+u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[17].failure,register_constraint_output:{cx}
+u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[17].functions,15
+u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[18].stage,entry
 u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[18].failure,native_argument_count
 u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[18].functions,14
 u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[19].stage,load
@@ -73,6 +77,7 @@ u-readonly-closure-20261006/candidate/composed/stock-loads.tsv,0,json,columns[3]
 u-readonly-closure-20261006/candidate/composed/stock-loads.tsv,0,json,columns[4],detail
 u-readonly-closure-20261006/candidate/composed/stock-loads.tsv,0,json,malformed_rows,0
 u-readonly-closure-20261006/candidate/composed/stock-loads.tsv,0,json,header_recognized,true
+u-readonly-closure-20261006/candidate/composed/stock-loads.tsv,0,json,preface.length,0
 u-readonly-closure-20261006/candidate/composed/stock-loads.tsv,0,json,schema_known,true
 u-readonly-closure-20261006/candidate/composed/stock-loads.tsv,0,json,schema_source,named header
 u-readonly-closure-20261006/candidate/composed/stock-loads.tsv,0,json,counts.failure.,22
@@ -265,6 +270,7 @@ u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,columns[4],entry
 u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,columns[5],object
 u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,malformed_rows,0
 u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,header_recognized,true
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,preface.length,0
 u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,schema_known,true
 u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,schema_source,named header
 u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,counts.stage.built,790
@@ -333,6 +339,67 @@ u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"counts.reason.e
 u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x6030e8711c20: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x5767297493a0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.length,1006
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.,790
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.native_argument_count,14
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,11
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,28
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/u-effect-active/current-round/unified/units/units/11181.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.[long values],44
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x602b27dfaa40: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x63430b02c5e0: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158891765,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150956560,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5b42c5ca30f0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5e6f9111dcb0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5116026,13
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/u-effect-active/current-round/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1747534,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2392:9: in function ebpfos_program i32 (ptr): only small returns supported,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151111724,3
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x647d742c72b0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x5ababbe9fd80: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2149274667,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158972493,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5894141,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5dd03284fda0: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x628ca0c870f0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2837:8: in function ebpfos_program i32 (ptr): only small returns supported,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x57dfec904590: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3848177,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x5ccbabee8c70: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/u-effect-active/current-round/unified/units/units/11189.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x6165f5502130: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x5681182e71a0: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.LLVM ERROR: Broken module found, compilation aborted!",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3397269,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149593639,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158957665,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151041771,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x60b06ce04a50: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x5e659f8ab5b0: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149122508,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149605593,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2387014,1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x6030e8711c20: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x5767297493a0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 u-readonly-closure-20261006/candidate/composed/build.tsv,0,json,small_rows.length,0
 u-readonly-closure-20261006/candidate/composed/guest-command.json,0,json,.length,18
 u-readonly-closure-20261006/candidate/composed/guest-command.json,0,json,[0],qemu-system-x86_64
@@ -5989,82 +6056,3 @@ u-readonly-closure-20261006/candidate/13094-6.log.gz,2505,observation,text,indir
 u-readonly-closure-20261006/candidate/13094-6.log.gz,2506,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	proc_sys_poll	native_import
 u-readonly-closure-20261006/candidate/13094-6.log.gz,2507,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	proc_sys_readdir	native_import
 u-readonly-closure-20261006/candidate/13094-6.log.gz,2508,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	proc_task_readdir	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2509,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	proc_tgid_base_readdir	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2510,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	proc_tid_base_readdir	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2511,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	processor_get_cur_state	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2512,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	processor_get_max_state	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2513,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	profile_class_registered	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2514,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	profile_open	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2515,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	prog_array_map_poke_track	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2516,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	propagate_has_child_subreaper	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2517,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	pseudo_fs_fill_super	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2518,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	psmouse_connect	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2519,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	psmouse_get_maxproto	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2520,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	psmouse_set_maxproto	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2521,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	psy_for_each_psy_cb	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2522,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	ptmx_open	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2523,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	pty_install	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2524,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	pty_open	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2525,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	pty_resize	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2526,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	pty_unix98_install	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2527,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	r_show	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2528,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	ramfs_fill_super	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2529,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	ramfs_parse_param	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2530,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	ramfs_show_options	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2531,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	random_poll	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2532,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	rbm_show	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2533,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	regset_fpregs_active	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2534,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	regset_xregset_fpregs_active	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2535,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	ringbuf_map_mmap_kern	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2536,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	ringbuf_map_mmap_user	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2537,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	s_show	compiled_subprogram
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2538,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	s_show.7593	compiled_subprogram
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2539,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	s_show.8200	compiled_subprogram
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2540,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	saved_cmdlines_show	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2541,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	saved_tgids_show	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2542,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	sched_open	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2543,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	sched_show	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2544,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	select_collect	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2545,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	select_collect2	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2546,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	select_collect_umount	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2547,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	seq_fdinfo_open	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2548,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	seq_release	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2549,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	seq_release_private	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2550,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	seq_show	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2551,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	serial8250_verify_port	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2552,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	serial_base_match	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2553,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	serial_match_port	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2554,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	serial_pnp_probe	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2555,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	serio_bus_match	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2556,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	serio_uevent	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2557,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	set_anon_super_fc	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2558,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	set_permissions	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2559,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	setup_slub_max_order	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2560,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	setup_slub_min_order	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2561,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	shmem_error_remove_folio	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2562,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	shmem_file_open	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2563,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	shmem_fill_super	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2564,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	shmem_match	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2565,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	shmem_parse_monolithic	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2566,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	shmem_parse_one	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2567,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	shmem_rmdir	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2568,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	shmem_show_options	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2569,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	shmem_statfs	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2570,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	shmem_unlink	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2571,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_console_dev	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2572,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_cpuinfo	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2573,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_interrupts	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2574,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_map	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2575,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_mountinfo	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2576,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_smap	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2577,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_smaps_rollup	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2578,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_softirqs	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2579,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_stat	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2580,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_traces_open	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2581,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_tty_driver	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2582,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_vfsmnt	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2583,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_vfsstat	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2584,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	simple_open	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2585,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	simple_read_folio	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2586,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	simple_rmdir	native_import
-u-readonly-closure-20261006/candidate/13094-6.log.gz,2587,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	simple_statfs	native_import

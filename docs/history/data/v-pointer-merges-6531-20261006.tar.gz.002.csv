@@ -3530,6 +3530,7 @@ v-pointer-merges-6531-20261006/candidate/build.tsv,0,json,columns[4],entry
 v-pointer-merges-6531-20261006/candidate/build.tsv,0,json,columns[5],object
 v-pointer-merges-6531-20261006/candidate/build.tsv,0,json,malformed_rows,0
 v-pointer-merges-6531-20261006/candidate/build.tsv,0,json,header_recognized,true
+v-pointer-merges-6531-20261006/candidate/build.tsv,0,json,preface.length,0
 v-pointer-merges-6531-20261006/candidate/build.tsv,0,json,schema_known,true
 v-pointer-merges-6531-20261006/candidate/build.tsv,0,json,schema_source,named header
 v-pointer-merges-6531-20261006/candidate/build.tsv,0,json,counts.stage.built,84
@@ -4554,6 +4555,7 @@ v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,columns[4],entry
 v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,columns[5],object
 v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,malformed_rows,0
 v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,header_recognized,true
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,preface.length,0
 v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,schema_known,true
 v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,schema_source,named header
 v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,counts.stage.built,790
@@ -4622,6 +4624,67 @@ v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"counts.reason.error: 
 v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d2bbbdc1ba0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x6352a474b000: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.length,1006
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.,790
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.native_argument_count,14
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,11
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,28
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11181.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.[long values],44
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x58da7d7ff220: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5559d920f7c0: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158891765,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150956560,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x6420afbc66e0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5cf1300b6790: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5116026,13
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1747534,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2392:9: in function ebpfos_program i32 (ptr): only small returns supported,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151111724,3
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x5fb8ff4cade0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x55fd049b2bf0: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2149274667,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158972493,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5894141,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5dfb24710d30: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x5ac965c8a230: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2837:8: in function ebpfos_program i32 (ptr): only small returns supported,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x608e14b636c0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3848177,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x580c6bbe51d0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11189.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x58707e17b5b0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x5eba6b20ae50: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.LLVM ERROR: Broken module found, compilation aborted!",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3397269,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149593639,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158957665,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151041771,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x561fe5cd9d90: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x62f4fd574550: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149122508,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149605593,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2387014,1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d2bbbdc1ba0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x6352a474b000: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-pointer-merges-6531-20261006/candidate-build.tsv,0,json,small_rows.length,0
 v-pointer-merges-6531-20261006/candidate-config.json,0,json,native_var_plugin,/workspaces/repository/.build/v-container-6531/compiler/native_var_debug.so
 v-pointer-merges-6531-20261006/candidate-config.json,0,json,native_identity_tool,null
@@ -5536,6 +5599,7 @@ v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,columns[4],entry
 v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,columns[5],object
 v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,malformed_rows,0
 v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,header_recognized,true
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,preface.length,0
 v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,schema_known,true
 v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,schema_source,named header
 v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,counts.stage.built,790
@@ -5604,6 +5668,67 @@ v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"counts.reason.er
 v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d2bbbdc1ba0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x6352a474b000: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.length,1006
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.,790
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.native_argument_count,14
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,11
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,28
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11181.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.[long values],44
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x58da7d7ff220: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5559d920f7c0: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158891765,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150956560,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x6420afbc66e0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5cf1300b6790: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5116026,13
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1747534,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2392:9: in function ebpfos_program i32 (ptr): only small returns supported,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151111724,3
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x5fb8ff4cade0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x55fd049b2bf0: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2149274667,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158972493,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5894141,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5dfb24710d30: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x5ac965c8a230: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2837:8: in function ebpfos_program i32 (ptr): only small returns supported,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x608e14b636c0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3848177,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x580c6bbe51d0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11189.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x58707e17b5b0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x5eba6b20ae50: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.LLVM ERROR: Broken module found, compilation aborted!",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3397269,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149593639,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158957665,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151041771,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x561fe5cd9d90: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x62f4fd574550: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149122508,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149605593,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2387014,1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d2bbbdc1ba0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x6352a474b000: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-pointer-merges-6531-20261006/candidate-load/build.tsv,0,json,small_rows.length,0
 v-pointer-merges-6531-20261006/candidate-load/console-recovery.json,0,json,.length,0
 v-pointer-merges-6531-20261006/candidate-load/guest-command.json,0,json,.length,18
@@ -7053,175 +7178,3 @@ v-pointer-merges-6531-20261006/candidate-load/guest.log,31065,observation,text,l
 v-pointer-merges-6531-20261006/candidate-load/guest.log,31120,observation,text,libbpf: failed to load object '/objects/4407__unit__closure.o'
 v-pointer-merges-6531-20261006/candidate-load/guest.log,31151,observation,text,calling kernel function finish_task_switch is not allowed
 v-pointer-merges-6531-20261006/candidate-load/guest.log,31165,observation,text,libbpf: failed to load object '/objects/6389__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31181,observation,text,libbpf: failed to load object '/objects/13341__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31217,observation,text,libbpf: failed to load object '/objects/4468__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31284,observation,text,libbpf: failed to load object '/objects/18312__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31300,observation,text,libbpf: failed to load object '/objects/18313__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31349,observation,text,libbpf: failed to load object '/objects/18314__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31365,observation,text,libbpf: failed to load object '/objects/18316__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31381,observation,text,libbpf: failed to load object '/objects/3998__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31423,observation,text,calling kernel function alloc_ucounts is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31437,observation,text,libbpf: failed to load object '/objects/13053__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31489,observation,text,libbpf: failed to load object '/objects/2735__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31538,observation,text,libbpf: failed to load object '/objects/4467__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31601,observation,text,libbpf: failed to load object '/objects/4750__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31640,observation,text,calling kernel function __update_idle_core is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31654,observation,text,libbpf: failed to load object '/objects/6200__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31687,observation,text,libbpf: failed to load object '/objects/747__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31725,observation,text,"arg#0 arg#1 memory, len pair leads to invalid memory access"
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31739,observation,text,libbpf: failed to load object '/objects/12005__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31815,observation,text,libbpf: failed to load object '/objects/4309__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31852,observation,text,"R2 is ptr_cpumask invalid variable offset: off=7, var_off=(0x0; 0x1ffffff8)"
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31852,field,off,"7,"
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31852,field,var_off,(0x0;
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31866,observation,text,libbpf: failed to load object '/objects/4493__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31908,observation,text,libbpf: failed to load object '/objects/15020__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31947,observation,text,libbpf: failed to load object '/objects/13537__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,31997,observation,text,calling kernel function inode_newsize_ok is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32011,observation,text,libbpf: failed to load object '/objects/13536__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32083,observation,text,libbpf: failed to load object '/objects/13535__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32127,observation,text,calling kernel function setattr_should_drop_sgid is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32141,observation,text,libbpf: failed to load object '/objects/13632__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32180,observation,text,libbpf: failed to load object '/objects/13037__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32237,observation,text,libbpf: failed to load object '/objects/11448__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32293,observation,text,libbpf: failed to load object '/objects/11405__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32338,observation,text,calling kernel function shmem_falloc_wait is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32352,observation,text,libbpf: failed to load object '/objects/11399__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32385,observation,text,libbpf: failed to load object '/objects/11397__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32519,observation,text,calling kernel function filemap_get_entry is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32520,observation,text,processed 89 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32533,observation,text,libbpf: failed to load object '/objects/11401__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32619,observation,text,libbpf: failed to load object '/objects/11441__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32663,observation,text,libbpf: failed to load object '/objects/11421__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32734,observation,text,calling kernel function shmem_recalc_inode is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32748,observation,text,libbpf: failed to load object '/objects/11440__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32794,observation,text,libbpf: failed to load object '/objects/11460__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32815,observation,text,libbpf: failed to load object '/objects/11404__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32853,observation,text,calling kernel function touch_atime is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32867,observation,text,libbpf: failed to load object '/objects/11443__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32891,observation,text,libbpf: failed to load object '/objects/11442__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32907,observation,text,libbpf: failed to load object '/objects/11411__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32923,observation,text,libbpf: failed to load object '/objects/13339__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32978,observation,text,calling kernel function d_walk is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,32992,observation,text,libbpf: failed to load object '/objects/13327__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33047,observation,text,libbpf: failed to load object '/objects/2772__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33068,observation,text,libbpf: failed to load object '/objects/3235__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33099,observation,text,calling kernel function force_sigsegv is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33113,observation,text,libbpf: failed to load object '/objects/3166__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33150,observation,text,libbpf: failed to load object '/objects/13913__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33211,observation,text,libbpf: failed to load object '/objects/13899__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33255,observation,text,calling kernel function setattr_prepare is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33268,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33281,observation,text,libbpf: failed to load object '/objects/12116__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33320,observation,text,calling kernel function vdso_fault is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33334,observation,text,libbpf: failed to load object '/objects/14179__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33388,observation,text,calling kernel function pipe_lock is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33402,observation,text,libbpf: failed to load object '/objects/10929__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33495,observation,text,"R8 is ptr_pipe_buffer invalid variable offset: off=24, var_off=(0x0; 0x3ffffffff8)"
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33495,field,off,"24,"
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33495,field,var_off,(0x0;
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33496,observation,text,processed 57 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33509,observation,text,libbpf: failed to load object '/objects/14170__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33525,observation,text,libbpf: failed to load object '/objects/4783__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33578,observation,text,libbpf: failed to load object '/objects/4782__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33622,observation,text,libbpf: failed to load object '/objects/3907__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33657,observation,text,calling kernel function nsproxy_ns_active_get is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33671,observation,text,libbpf: failed to load object '/objects/14107__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33687,observation,text,libbpf: failed to load object '/objects/3174__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33733,observation,text,libbpf: failed to load object '/objects/4475__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33776,observation,text,calling kernel function _task_rq_lock is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33790,observation,text,libbpf: failed to load object '/objects/14541__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33851,observation,text,libbpf: failed to load object '/objects/4474__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33880,observation,text,calling kernel function set_task_max_allowed_capacity is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33894,observation,text,libbpf: failed to load object '/objects/4473__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33944,observation,text,processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-v-pointer-merges-6531-20261006/candidate-load/guest.log,33957,observation,text,libbpf: failed to load object '/objects/4752__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34003,observation,text,libbpf: failed to load object '/objects/3581__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34078,observation,text,libbpf: failed to load object '/objects/3588__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34094,observation,text,libbpf: failed to load object '/objects/12108__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34140,observation,text,libbpf: failed to load object '/objects/13136__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34170,observation,text,calling kernel function drop_links is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34184,observation,text,libbpf: failed to load object '/objects/4686__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34247,observation,text,libbpf: failed to load object '/objects/2725__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34279,observation,text,calling kernel function try_release_thread_stack_to_cache is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34293,observation,text,libbpf: failed to load object '/objects/6592__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34344,observation,text,libbpf: failed to load object '/objects/6593__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34378,observation,text,processed 54 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34391,observation,text,libbpf: failed to load object '/objects/12139__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34428,observation,text,libbpf: failed to load object '/objects/12134__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34502,observation,text,processed 59 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34515,observation,text,libbpf: failed to load object '/objects/12130__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34539,observation,text,libbpf: failed to load object '/objects/12133__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34570,observation,text,libbpf: failed to load object '/objects/12132__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34648,observation,text,processed 62 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34661,observation,text,libbpf: failed to load object '/objects/13344__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34702,observation,text,calling kernel function d_lru_del is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34716,observation,text,libbpf: failed to load object '/objects/13445__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34754,observation,text,calling kernel function atime_needs_update is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34780,observation,text,libbpf: failed to load object '/objects/15017__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34819,observation,text,calling kernel function set_tracefs_inode_owner is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34833,observation,text,libbpf: failed to load object '/objects/15018__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34886,observation,text,libbpf: failed to load object '/objects/11217__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34923,observation,text,libbpf: failed to load object '/objects/11211__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34967,observation,text,calling kernel function unmap_mapping_pages is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,34981,observation,text,libbpf: failed to load object '/objects/11209__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35017,observation,text,libbpf: failed to load object '/objects/11889__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35067,observation,text,libbpf: failed to load object '/objects/2724__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35122,observation,text,libbpf: failed to load object '/objects/13138__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35167,observation,text,libbpf: failed to load object '/objects/4310__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35183,observation,text,libbpf: failed to load object '/objects/4307__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35228,observation,text,"R4 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35228,field,off,"0,"
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35228,field,var_off,(0x0;
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35242,observation,text,libbpf: failed to load object '/objects/17589__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35275,observation,text,libbpf: failed to load object '/objects/17735__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35326,observation,text,calling kernel function ldsem_down_read is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35340,observation,text,libbpf: failed to load object '/objects/17789__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35369,observation,text,calling kernel function tty_port_tty_get is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35383,observation,text,libbpf: failed to load object '/objects/17774__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35447,observation,text,libbpf: failed to load object '/objects/17608__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35482,observation,text,libbpf: failed to load object '/objects/17582__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35515,observation,text,calling kernel function tty_ldisc_ref is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35529,observation,text,libbpf: failed to load object '/objects/17607__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35560,observation,text,calling kernel function mutex_trylock is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35574,observation,text,libbpf: failed to load object '/objects/18152__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35601,observation,text,calling kernel function uart_start is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35615,observation,text,libbpf: failed to load object '/objects/18160__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35655,observation,text,libbpf: failed to load object '/objects/18150__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35680,observation,text,libbpf: failed to load object '/objects/18153__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35722,observation,text,libbpf: failed to load object '/objects/12229__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35779,observation,text,libbpf: failed to load object '/objects/12405__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35822,observation,text,calling kernel function unlink_file_vma_batch_process is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35836,observation,text,libbpf: failed to load object '/objects/12406__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35885,observation,text,libbpf: failed to load object '/objects/11118__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35921,observation,text,libbpf: failed to load object '/objects/11990__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,35981,observation,text,libbpf: failed to load object '/objects/12379__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36033,observation,text,calling kernel function __tlb_gather_mmu is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36047,observation,text,libbpf: failed to load object '/objects/12025__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36104,observation,text,calling kernel function __zap_vma_range is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36118,observation,text,libbpf: failed to load object '/objects/12422__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36174,observation,text,processed 45 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36187,observation,text,libbpf: failed to load object '/objects/2774__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36209,observation,text,libbpf: failed to load object '/objects/2776__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36253,observation,text,calling kernel function unshare_fd is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36267,observation,text,libbpf: failed to load object '/objects/13052__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36324,observation,text,libbpf: failed to load object '/objects/6181__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36382,observation,text,libbpf: failed to load object '/objects/5002__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36415,observation,text,libbpf: failed to load object '/objects/4999__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36448,observation,text,libbpf: failed to load object '/objects/4483__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36484,observation,text,calling kernel function update_se is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36498,observation,text,libbpf: failed to load object '/objects/4657__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36584,observation,text,calling kernel function __do_trace_sched_dl_throttle_tp is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36598,observation,text,libbpf: failed to load object '/objects/4485__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36647,observation,text,libbpf: failed to load object '/objects/4632__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36683,observation,text,libbpf: failed to load object '/objects/4506__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36736,observation,text,libbpf: failed to load object '/objects/4634__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36777,observation,text,calling kernel function update_rt_rq_load_avg is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36791,observation,text,libbpf: failed to load object '/objects/6332__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36850,observation,text,calling kernel function account_process_tick is not allowed
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36864,observation,text,libbpf: failed to load object '/objects/4305__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36900,observation,text,libbpf: failed to load object '/objects/4609__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36936,observation,text,libbpf: failed to load object '/objects/4484__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36974,observation,text,libbpf: failed to load object '/objects/6626__unit__closure.o'
-v-pointer-merges-6531-20261006/candidate-load/guest.log,36980,observation,text,arg#0 type tag is not supported in static functions
-v-pointer-merges-6531-20261006/candidate-load/guest.log,37006,observation,text,libbpf: failed to load object '/objects/6452__unit__closure.o'

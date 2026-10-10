@@ -46,6 +46,7 @@ m2-write-pilots-20261006/authority-bootstrap/native-authority.tsv,0,json,columns
 m2-write-pilots-20261006/authority-bootstrap/native-authority.tsv,0,json,columns[6],denied_roots
 m2-write-pilots-20261006/authority-bootstrap/native-authority.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/authority-bootstrap/native-authority.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/authority-bootstrap/native-authority.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/authority-bootstrap/native-authority.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/authority-bootstrap/native-authority.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/authority-bootstrap/native-authority.tsv,0,json,outcomes.length,0
@@ -56,6 +57,7 @@ m2-write-pilots-20261006/authority-bootstrap/native-identities.tsv,0,json,column
 m2-write-pilots-20261006/authority-bootstrap/native-identities.tsv,0,json,columns[1],native_address_hex
 m2-write-pilots-20261006/authority-bootstrap/native-identities.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/authority-bootstrap/native-identities.tsv,0,json,header_recognized,false
+m2-write-pilots-20261006/authority-bootstrap/native-identities.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/authority-bootstrap/native-identities.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/authority-bootstrap/native-identities.tsv,0,json,schema_source,072b381e:tools/componentizer/indirect/native_identity.cpp output loop (retired native route)
 m2-write-pilots-20261006/authority-bootstrap/native-identities.tsv,0,json,outcomes.length,0
@@ -129,6 +131,7 @@ m2-write-pilots-20261006/borrowed-build/build.tsv,0,json,columns[4],entry
 m2-write-pilots-20261006/borrowed-build/build.tsv,0,json,columns[5],object
 m2-write-pilots-20261006/borrowed-build/build.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/borrowed-build/build.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/borrowed-build/build.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/borrowed-build/build.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/borrowed-build/build.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/borrowed-build/build.tsv,0,json,counts.stage.built,2
@@ -269,6 +272,7 @@ m2-write-pilots-20261006/borrowed-build/koperation-data/btf-bindings.tsv,0,json,
 m2-write-pilots-20261006/borrowed-build/koperation-data/btf-bindings.tsv,0,json,columns[6],abi
 m2-write-pilots-20261006/borrowed-build/koperation-data/btf-bindings.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/borrowed-build/koperation-data/btf-bindings.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/borrowed-build/koperation-data/btf-bindings.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/borrowed-build/koperation-data/btf-bindings.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/borrowed-build/koperation-data/btf-bindings.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/borrowed-build/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -456,6 +460,7 @@ m2-write-pilots-20261006/borrowed-build/koperation-data/core-btf-bindings.tsv,0,
 m2-write-pilots-20261006/borrowed-build/koperation-data/core-btf-bindings.tsv,0,json,columns[1],descriptor
 m2-write-pilots-20261006/borrowed-build/koperation-data/core-btf-bindings.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/borrowed-build/koperation-data/core-btf-bindings.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/borrowed-build/koperation-data/core-btf-bindings.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/borrowed-build/koperation-data/core-btf-bindings.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/borrowed-build/koperation-data/core-btf-bindings.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/borrowed-build/koperation-data/core-btf-bindings.tsv,0,json,outcomes.length,0
@@ -499,6 +504,7 @@ m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,
 m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,header_recognized,true
+m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,preface.length,0
 m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,schema_known,true
 m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,schema_source,named header
 m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4664
@@ -7394,8 +7400,3 @@ m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,
 m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3443].lowering_status,not_lowered
 m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3444].function,__x64_sys_fcntl
 m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3444].lowering_status,not_lowered
-m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3445].function,__x64_sys_fcntl
-m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3445].lowering_status,not_lowered
-m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3446].function,__x64_sys_fcntl
-m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3446].lowering_status,not_lowered
-m2-write-pilots-20261006/borrowed-build/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3447].function,__x64_sys_fcntl

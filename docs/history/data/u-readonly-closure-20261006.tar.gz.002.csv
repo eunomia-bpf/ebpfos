@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+u-readonly-closure-20261006/final-native-authority.tsv,0,json,outcomes[4388].status,mutable_pointer_needs_effect
 u-readonly-closure-20261006/final-native-authority.tsv,0,json,outcomes[4389].symbol,mntput_no_expire_slowpath
 u-readonly-closure-20261006/final-native-authority.tsv,0,json,outcomes[4389].status,mutable_pointer_needs_effect
 u-readonly-closure-20261006/final-native-authority.tsv,0,json,outcomes[4390].symbol,mod_addr_comp
@@ -1758,6 +1759,7 @@ u-readonly-closure-20261006/btf-semantic-comparison.tsv,0,json,columns.length,1
 u-readonly-closure-20261006/btf-semantic-comparison.tsv,0,json,columns[0],column_1
 u-readonly-closure-20261006/btf-semantic-comparison.tsv,0,json,malformed_rows,44967
 u-readonly-closure-20261006/btf-semantic-comparison.tsv,0,json,header_recognized,false
+u-readonly-closure-20261006/btf-semantic-comparison.tsv,0,json,preface.length,0
 u-readonly-closure-20261006/btf-semantic-comparison.tsv,0,json,schema_known,false
 u-readonly-closure-20261006/btf-semantic-comparison.tsv,0,json,schema_source,unknown
 u-readonly-closure-20261006/btf-semantic-comparison.tsv,0,json,outcomes.length,0
@@ -1795,6 +1797,7 @@ u-readonly-closure-20261006/final-context-pairs.tsv,0,json,columns[1],column_2
 u-readonly-closure-20261006/final-context-pairs.tsv,0,json,columns[2],column_3
 u-readonly-closure-20261006/final-context-pairs.tsv,0,json,malformed_rows,0
 u-readonly-closure-20261006/final-context-pairs.tsv,0,json,header_recognized,false
+u-readonly-closure-20261006/final-context-pairs.tsv,0,json,preface.length,0
 u-readonly-closure-20261006/final-context-pairs.tsv,0,json,schema_known,false
 u-readonly-closure-20261006/final-context-pairs.tsv,0,json,schema_source,unknown
 u-readonly-closure-20261006/final-context-pairs.tsv,0,json,outcomes.length,0
@@ -3948,6 +3951,7 @@ u-readonly-closure-20261006/candidate/composed/composed-outcomes.tsv,0,json,colu
 u-readonly-closure-20261006/candidate/composed/composed-outcomes.tsv,0,json,columns[4],compiler_emitted
 u-readonly-closure-20261006/candidate/composed/composed-outcomes.tsv,0,json,malformed_rows,0
 u-readonly-closure-20261006/candidate/composed/composed-outcomes.tsv,0,json,header_recognized,true
+u-readonly-closure-20261006/candidate/composed/composed-outcomes.tsv,0,json,preface.length,0
 u-readonly-closure-20261006/candidate/composed/composed-outcomes.tsv,0,json,schema_known,true
 u-readonly-closure-20261006/candidate/composed/composed-outcomes.tsv,0,json,schema_source,named header
 u-readonly-closure-20261006/candidate/composed/composed-outcomes.tsv,0,json,counts.first_failure_stage.load,768
@@ -8129,7 +8133,3 @@ u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters
 u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[16].stage,load
 u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[16].failure,native_readonly_access
 u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[16].functions,17
-u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[17].stage,codegen
-u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[17].failure,register_constraint_output:{cx}
-u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[17].functions,15
-u-readonly-closure-20261006/candidate/composed/load-summary.json,0,json,clusters[18].stage,entry

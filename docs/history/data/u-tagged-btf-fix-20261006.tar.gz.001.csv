@@ -95,6 +95,7 @@ u-tagged-btf-fix-20261006/pairs.tsv,0,json,columns[1],column_2
 u-tagged-btf-fix-20261006/pairs.tsv,0,json,columns[2],column_3
 u-tagged-btf-fix-20261006/pairs.tsv,0,json,malformed_rows,0
 u-tagged-btf-fix-20261006/pairs.tsv,0,json,header_recognized,false
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,preface.length,0
 u-tagged-btf-fix-20261006/pairs.tsv,0,json,schema_known,false
 u-tagged-btf-fix-20261006/pairs.tsv,0,json,schema_source,unknown
 u-tagged-btf-fix-20261006/pairs.tsv,0,json,outcomes.length,0

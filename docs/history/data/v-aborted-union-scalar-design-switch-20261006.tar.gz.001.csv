@@ -118,6 +118,7 @@ v-union-scalar-reads-6531-20261006/native-noreturn-flags.tsv,0,json,columns[2],c
 v-union-scalar-reads-6531-20261006/native-noreturn-flags.tsv,0,json,columns[3],column_4
 v-union-scalar-reads-6531-20261006/native-noreturn-flags.tsv,0,json,malformed_rows,0
 v-union-scalar-reads-6531-20261006/native-noreturn-flags.tsv,0,json,header_recognized,false
+v-union-scalar-reads-6531-20261006/native-noreturn-flags.tsv,0,json,preface.length,0
 v-union-scalar-reads-6531-20261006/native-noreturn-flags.tsv,0,json,schema_known,false
 v-union-scalar-reads-6531-20261006/native-noreturn-flags.tsv,0,json,schema_source,unknown
 v-union-scalar-reads-6531-20261006/native-noreturn-flags.tsv,0,json,outcomes.length,0
@@ -142,6 +143,7 @@ v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,columns[4],entry
 v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,columns[5],object
 v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,malformed_rows,0
 v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,header_recognized,true
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,preface.length,0
 v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,schema_known,true
 v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,schema_source,named header
 v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,counts.stage.built,790
@@ -210,6 +212,67 @@ v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"counts.reason.erro
 v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d2bbbdc1ba0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x6352a474b000: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.length,1006
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.,790
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.native_argument_count,14
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,11
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,28
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11181.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.[long values],44
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x58da7d7ff220: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5559d920f7c0: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158891765,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150956560,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x6420afbc66e0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5cf1300b6790: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5116026,13
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1747534,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2392:9: in function ebpfos_program i32 (ptr): only small returns supported,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151111724,3
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x5fb8ff4cade0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x55fd049b2bf0: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2149274667,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158972493,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5894141,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5dfb24710d30: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x5ac965c8a230: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/inode.c:2837:8: in function ebpfos_program i32 (ptr): only small returns supported,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x608e14b636c0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3848177,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x580c6bbe51d0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11189.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x58707e17b5b0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x5eba6b20ae50: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.LLVM ERROR: Broken module found, compilation aborted!",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3397269,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149593639,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158957665,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151041771,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x561fe5cd9d90: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x62f4fd574550: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149122508,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149605593,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2387014,1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d2bbbdc1ba0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x6352a474b000: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-union-scalar-reads-6531-20261006/recorded-build.tsv,0,json,small_rows.length,0
 v-union-scalar-reads-6531-20261006/recorded-forms.json,0,json,objects,790
 v-union-scalar-reads-6531-20261006/recorded-forms.json,0,json,functions,2639
@@ -1306,6 +1369,7 @@ v-union-scalar-reads-6531-20261006/targets.tsv,0,json,columns[0],id
 v-union-scalar-reads-6531-20261006/targets.tsv,0,json,columns[1],function
 v-union-scalar-reads-6531-20261006/targets.tsv,0,json,malformed_rows,0
 v-union-scalar-reads-6531-20261006/targets.tsv,0,json,header_recognized,true
+v-union-scalar-reads-6531-20261006/targets.tsv,0,json,preface.length,0
 v-union-scalar-reads-6531-20261006/targets.tsv,0,json,schema_known,true
 v-union-scalar-reads-6531-20261006/targets.tsv,0,json,schema_source,named header
 v-union-scalar-reads-6531-20261006/targets.tsv,0,json,outcomes.length,0
