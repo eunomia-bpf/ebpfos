@@ -51,3 +51,6 @@ independent saved-record audit,audit_compiler_invocations,,,0,,native codec deco
 independent saved-record audit,elapsed_seconds,,,0.7237313259392977,,native codec decode/readback only; no new compiler/KVM runs
 production recipe control,codec matches measured helper,,,True,,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
 body symbol readback,original instructions,4400,to_ratio,8,,"actual original ELF FUNC size=64; llvm-readelf diagnostic, no compiler/KVM"
+after-push generated retirement,published_commit,,,152548ca8,,active and two latest completed full runs retained
+after-push generated retirement,removed_files,,,13,,active and two latest completed full runs retained
+after-push generated retirement,removed_bytes,,,34761741,,active and two latest completed full runs retained
