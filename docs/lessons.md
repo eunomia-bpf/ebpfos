@@ -61,6 +61,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Immutable table bounds lost through quotient arithmetic](lessons/immutable-table-bounds.md) — Packing logical cells removed a table-folding limit without inventing memory authority.
 - [Safe MSR recovery preserves both value and error status](lessons/msr-safe-fault-status.md) — The invalid-MSR exception handler returned zero and -EIO, unlike ordinary MOV recovery.
 - [Derived addresses lost the callable-storage effect](lessons/callable-storage-derived-pointers.md) — A variable record address was classified as data-only after its source object transported code.
+- [Integer address operations erased a callback-storage refusal](lessons/numeric-code-storage-origin.md) — Numeric representation changes dropped an unresolved source effect without establishing pointer identity.
 - [A missing producer write looked like a pointer-verifier failure](lessons/dropped-out-parameter-effects.md) — The caller read a zero-initialized field because the transformed callee never wrote it.
 - [Spills preserved a register class but lost its caller-frame identity](lessons/caller-frame-origin-through-spills.md) — An effect tracker stopped attributing the callee write after a frame pointer was spilled and reloaded.
 - [Widening an unsigned value lost the intended 32-bit sign](lessons/signed-width-after-widening.md) — The retired executor treated signed 32-bit shifts and comparisons as positive 64-bit values.
@@ -285,6 +286,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [An incremental image retained an earlier test-context layout](lessons/px2-context-image-rebuild.md) — The source described 56 bytes while the built guest context still contained 32 bytes.
 - [A remembered MSR helper name did not match the configured header](lessons/msr-safe-helper-name.md) — The first native control failed to build because the actual header exposed rdmsrq_safe.
 - [Test snapshots omitted fixtures opened at runtime](lessons/test-snapshot-runtime-fixtures.md) — Freezing C++ include dependencies missed LLVM IR read by the test runner.
+- [A declaration placed at its own checked use hid the real bug](lessons/dominance-self-use-control.md) — An unrelated LLVM value-availability refusal prevented a compiler control from exercising the intended omission.
 - [Importing the CLI module duplicated its live orchestration state](lessons/python-main-module-state.md) — A second run-module instance had no active cache, so queued replay was silently skipped.
 - [A probe’s unsequenced counter update changed its branch target](lessons/probe-backedge-sequencing.md) — The generated backedge reset the visit counter instead of entering the loop body.
 - [An arena probe cast a map immediate instead of its mapped address](lessons/arena-probe-address-origin.md) — The wrong input address made a coherence failure uninterpretable.
