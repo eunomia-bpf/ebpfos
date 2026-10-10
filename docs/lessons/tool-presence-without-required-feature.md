@@ -6,6 +6,8 @@ Finding a program and accepting its help-command exit status do not prove that t
 
 The 2026-06-15 [Podman/CRIU audit](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-15-w3-podman-criu-capability-audit-implementation.md) found Podman 4.9.3 but no listed checkpoint command and no CRIU. Its help call returned success. The audit reported failure and forced reruns even when a prior failure left capability.jsonl. Raw `results/workloads/runs/20260615T-w3-podman-criu-capability-audit-v1/w3-podman-criu-capability/`. It did not claim a guest restore.
 
+The [2026-07-28 Build Action repair](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-build-action-rq2-bpftool-provenance-repair.md) found a related feature mismatch: the system bpftool predated BPF_CGROUP_NAMEI_EXT and returned an empty attachment tree despite the runner attaching successfully. Building the actual feature-aware tool repaired observation support; a fresh paired KVM run was still required. Raw `results/experiments/build-action-rq2-preflight/20260729T021705Z-build-action-rq2-preflight-v1/`. This is not evidence that an empty external report proves no attachment.
+
 ## Root cause
 
 The available executable and successful generic help were weaker evidence than the required feature. A saved failure output could also be mistaken for a completed Make target.

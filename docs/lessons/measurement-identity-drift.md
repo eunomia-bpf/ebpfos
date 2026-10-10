@@ -8,6 +8,8 @@ The [999-cohort archive](../history/m2-busybox-set-999-cohort.md) explicitly say
 
 The [2026-10-05 collision repair](../history/m2-busybox-unified-rounds.md) identifies two different 994-root cohorts on kernel `6dffecb30`: one had 107,116 events, the older one 106,494. Publication previously selected by count/kernel; naming archives by the actual cohort preserved both. The unchanged-object control still admitted the same 19/747 objects despite nine first-failure classifications moving after numeric KOperation IDs changed. The 981-root name projection was expressly not a matching-source rebuild or an executed result. Raw: `results/m2-repin-39fdd-20261005.tar.gz`. This is an observed collision, rather than a reason to add a product identity gate.
 
+The [2026-07-28 Build Action review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-build-action-rq2-review-repairs.md) already found artifact capture trusting stale build provenance. It checked the actual Bazel and libfuse files being copied and recorded observed values. This repaired the experiment’s identified mismatch; it does not justify a new product provenance gate. The review had not yet run the paired KVM preflight.
+
 ## Root cause
 
 Inference: shared names and totals concealed changed experiment inputs. More observed calls can come from a different measurement window, not improved code.

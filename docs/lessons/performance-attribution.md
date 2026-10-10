@@ -18,6 +18,8 @@ verifier states remain separately observed facts.
 
 The 2026-10-03 [70f9e6ab](https://github.com/eunomia-bpf/ebpfos/commit/70f9e6ab) control rejected an actual mixed-clock comparison. On matched inputs, concurrent per-call timing improved 14.9%, single-CPU timing moved +0.1%, and BusyBox elapsed time moved +7.3%; the commit explicitly claimed no BusyBox speedup. On 2026-10-06, [runtime timing notes](../history/runtime-before-end-state/README.md) retained negative HPET slope estimates and watchdog timeouts even after increasing to 64 sub-batches. Stage costs were non-additive and the historical 13–14 ns body was a different fixture. Raw: `results/s-composed-perf-20261003/canonical-twelve-diagnostics-*/` and the dated HPET sample record linked from that archive. Matching output validates the tested behavior, not the causal attribution of noisy timing or end-state performance.
 
+The [2026-07-28 setup-time review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-build-action-rq2-review-repairs.md) found that the sandboxfs interval omitted the child mount namespace and bind mount. It extended the setup barrier to include that work, replaced a zero-to-ten-millisecond completion polling interval with actual inotify completion, and retained cleanup errors independently. These were host implementation/review repairs before KVM, not demonstrated performance improvements. A matched comparison must include the work each mechanism needs to reach the same usable state.
+
 ## Root cause
 
 Inference: timer identity, ABI glue, compiler optimization and host scheduling can dominate the effect attributed to a lowering.
