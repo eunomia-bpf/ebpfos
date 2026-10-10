@@ -1,0 +1,5 @@
+quantum,fixed_helper_bytes,stop_helper_bytes,helper_bytes_equal,helper_relocations_equal,fixed_entry_slots,stop_entry_slots
+1,512,512,1,1,34,33
+4,664,664,1,1,34,33
+16,664,664,1,1,34,33
+40,664,664,1,1,34,33

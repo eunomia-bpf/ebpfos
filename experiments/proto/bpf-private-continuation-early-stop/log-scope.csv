@@ -1,0 +1,9 @@
+entry,admitted,log_bytes,log_lines,memory_failures,work_limits
+fixed1,1,178,2,,0
+stop1,1,177,2,,0
+fixed4,1,178,2,,0
+stop4,1,178,2,,0
+fixed16,0,60823,809,,1
+stop16,0,128375,1468,,1
+fixed40,0,253202,2831,,1
+stop40,0,305026,3353,,1

@@ -1,0 +1,17 @@
+name,physical_args,definition,btf_args,btf_linkage
+fixed1_step,1,define internal fastcc void @fixed1_step(ptr noundef %0) unnamed_addr #2 !dbg !101 {,1,0
+fixed1_record,1,define internal fastcc i64 @fixed1_record(ptr noundef %0) unnamed_addr #2 !dbg !140 {,1,0
+stop1_step,1,define internal fastcc void @stop1_step(ptr noundef %0) unnamed_addr #2 !dbg !105 {,1,0
+stop1_record,1,define internal fastcc i64 @stop1_record(ptr noundef %0) unnamed_addr #2 !dbg !144 {,1,0
+fixed4_step,1,define internal fastcc void @fixed4_step(ptr noundef %0) unnamed_addr #2 !dbg !101 {,1,0
+fixed4_record,1,define internal fastcc i64 @fixed4_record(ptr noundef %0) unnamed_addr #2 !dbg !144 {,1,0
+stop4_step,1,define internal fastcc void @stop4_step(ptr noundef %0) unnamed_addr #2 !dbg !105 {,1,0
+stop4_record,1,define internal fastcc i64 @stop4_record(ptr noundef %0) unnamed_addr #2 !dbg !148 {,1,0
+fixed16_step,1,define internal fastcc void @fixed16_step(ptr noundef %0) unnamed_addr #2 !dbg !101 {,1,0
+fixed16_record,1,define internal fastcc i64 @fixed16_record(ptr noundef %0) unnamed_addr #2 !dbg !144 {,1,0
+stop16_step,1,define internal fastcc void @stop16_step(ptr noundef %0) unnamed_addr #2 !dbg !105 {,1,0
+stop16_record,1,define internal fastcc i64 @stop16_record(ptr noundef %0) unnamed_addr #2 !dbg !148 {,1,0
+fixed40_step,1,define internal fastcc void @fixed40_step(ptr noundef %0) unnamed_addr #2 !dbg !101 {,1,0
+fixed40_record,1,define internal fastcc i64 @fixed40_record(ptr noundef %0) unnamed_addr #2 !dbg !144 {,1,0
+stop40_step,1,define internal fastcc void @stop40_step(ptr noundef %0) unnamed_addr #2 !dbg !105 {,1,0
+stop40_record,1,define internal fastcc i64 @stop40_record(ptr noundef %0) unnamed_addr #2 !dbg !148 {,1,0
