@@ -1,14 +1,12 @@
 # Prior native call history with fixed loop code and scratch
 
-**Question:** Do calls through other targets immediately before a fixed native fill/fold loop change its measured cost, even with its instructions, address and scratch placement fixed?
+Stock Linux 7.1.8 #10 (`2d3e88d9f`), one-vCPU KVM, host CPU, 2 GiB, AMD EPYC 7R12; Clang/LLVM 18.1.3 static native executable. Fixed measured function fills/folds sixteen eight-byte words, `sum = sum * 33 ^ word`. Loop heads align 64 bytes, short backward `jne`, 36-byte fold. Scratch fixed at offset 1,024 in a page-aligned array; aligned words stay inside 4 KiB.
 
-**Setup:** One stock Linux 7.1.8 #10 KVM guest (canonical source `2d3e88d9f`), one host-model vCPU, 2 GiB, AMD EPYC 7R12; Clang/LLVM 18.1.3, static native executable. The measured function fills/folds sixteen eight-byte words (`sum = sum * 33 ^ word`). Its two loop heads are 64-byte aligned, with short backward `jne` branches and a 36-byte fold. Scratch is fixed at virtual offset 1,024 within a page-aligned array; every word is aligned and stays inside that 4 KiB region.
+Warm measured function 256 calls; then 256 to itself or cyclically to 1/2/8/64 other functions. All 65 bodies have identical 166-byte instructions, same arithmetic/scratch, addresses spaced 192 bytes. One native `jmp *%rdx` from one C++ batch callsite; ordinary native return addresses, no BPF/JIT text. History phase untimed.
 
-Before each measurement, 256 calls warm the measured function, followed by 256 calls either to itself or through a cyclic set of 1, 2, 8 or 64 other functions. Disassembly confirms all 65 loop bodies have identical 166-byte native instruction sequences. Other functions have the same arithmetic and scratch accesses, at distinct addresses spaced 192 bytes apart. All calls use one native assembly `jmp *%rdx` at the same address, reached from one C++ batch callsite. This is ordinary native code, with a native return address, not generated or copied BPF JIT text. The prior-target phase is outside timing. Both history choices touch the same sixteen scratch words.
+Brackets `lfence; rdtsc` / `rdtscp; lfence`, no intervening counter syscall. Elapsed **TSC ticks, not CPU cycles**; timed setup/calls/accumulation/store included. For 1/16/4,096-call batches, 101 rounds rotate fifteen cases/alternate pair order. Zero foreign targets compares identical histories; paired brackets, no empty-bracket subtraction.
 
-Time brackets are `lfence; rdtsc` and `rdtscp; lfence`, with no counter-read syscall between history and timing. Results are elapsed **TSC ticks, not hardware CPU cycles**; batch setup, calls, accumulation and the result store are included. For batch lengths 1/16/4,096, 101 rounds rotate fifteen cases and alternate self/changed-history measurement order. A zero-other-target case compares identical histories. No empty-bracket subtraction: paired differences use identical brackets.
-
-**Result:** All 66,560 varied unsigned input/word/guard-byte checks across 65 functions, 3,030 history sums and 3,030 timed sums matched the C++ oracle in KVM. Paired extra ticks for the *entire measured batch*, median (middle half of 101 pairs):
+**Result:** 66,560 varied unsigned input/word/guard checks, 3,030 history sums and 3,030 timed sums match C++ oracle. Extra ticks per entire batch; median (middle half):
 
 | Other targets in prior history | 1 call | 16 calls | 4,096 calls |
 |---|---:|---:|---:|
@@ -18,18 +16,12 @@ Time brackets are `lfence; rdtsc` and `rdtscp; lfence`, with no counter-read sys
 | 8 | 0 (0 to 22) | 44 (22 to 44) | 44 (-3,234 to 3,300) |
 | 64 | 22 (0 to 22) | 66 (44 to 88) | 2,288 (110 to 4,994) |
 
-Self-history medians were 110–132 ticks for one call, 814 for sixteen, and 191,224 for 4,096. The sixteen-call penalties are 2.750 ticks/call for 1–8 other targets and 4.125 for 64. All recorded elapsed samples were multiples of 22 ticks; this observation does not identify the clock or hardware mechanism. One-call measurements cannot resolve a smaller penalty.
+Self medians: 110–132/814/191,224 ticks for 1/16/4,096 calls. Sixteen-call penalties: 2.750 ticks/call (1–8 targets), 4.125 (64). All elapsed samples multiples of 22; no clock-mechanism inference; smaller one-call penalties unresolved. Long 64-target median 0.559 ticks/call; trial-group medians 1,738/2,332/1,331 ticks, final middle half −1,562–4,972. Long identical-history control also broad: no universal price.
 
-The long 64-target result is 0.559 extra ticks/call overall, with a broad spread. Its three consecutive trial groups had medians 1,738/2,332/1,331 extra ticks; the final group's middle half crossed zero (-1,562 to 4,972). The long identical-history control also had a broad spread. This is not a stable universal per-call price.
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| Retain target history, batch length and paired controls | 0 | Native value/storage/timing controls above |
 
-**What it teaches:** Prior target history changed the sixteen-call measurements while measured code and scratch stayed fixed. A long warm batch can obscure that difference. Retain prior-target sequences, batch length, paired order and identical-history controls in code-quality comparisons. This setup combines indirect-target history, loop-branch history, code-fetch state and temporal effects; it does not isolate a predictor or cache cause, explain the earlier resident JIT timing reversal, or establish BPF performance/admission. No product, kernel, verifier or JIT change. [Lesson](../../../docs/lessons/px2-native-call-history.md).
+**Open:** target history affects short batches; long warm batches can obscure it. Indirect-target/loop-branch history, fetch state and temporal effects mixed; no predictor/cache attribution, resident-JIT reversal explanation or BPF performance/admission. No product/kernel/verifier/JIT change. [Existing lesson](../../../docs/lessons/px2-native-call-history.md).
 
-**Raw:** [results/proto-native-call-history-20261010/](../../../results/proto-native-call-history-20261010/) (~1.6 MiB, compressed): compiler/build commands, frozen measurement sources, object/executable, relocation and linked disassembly, function addresses, KVM identity/serial, every timing sample and summary. The canonical image was read in place; no IR, BTF or image copy and no whole-image batch.
-
-Reproduce from the repository root:
-
-```sh
-python3 experiments/proto/native-call-history/run.py --out results/proto-native-call-history-rerun
-```
-
-Next question: after a foreign-target history, how many calls to the measured function are needed before its short-batch difference disappears?
+[Compressed raw](../../../results/proto-native-call-history-20261010/) (~1.6 MiB): sources/build, object/executable, relocations/disassembly/addresses, KVM identity/serial, every sample/summary. Canonical image read in place; no input copies/full batch. [Full report/reproduction/next question](../../../docs/history/2026-10-10-proto-native-call-history-rounds.md). [Preservation audit](../../../results/docs-cleanup-native-call-history-20261010.tar.gz).
