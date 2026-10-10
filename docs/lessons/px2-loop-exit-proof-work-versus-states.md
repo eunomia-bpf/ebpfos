@@ -1,5 +1,11 @@
 # An extra loop bound reduced processed work while increasing state counts
 
+An extra constant bound can reduce processed verifier instructions while increasing retained states and emitted code. Treating any one of those counts as a general measure of a better loop lowering confuses separate costs. The [source comparison](../../experiments/proto/bpf-loop-bound-exit/README.md) measures them separately.
+
+## What happened
+
+On 2026-10-10, [1910951f](https://github.com/eunomia-bpf/ebpfos/commit/1910951f) published the control and its CSV extracts.
+
 The [PX2 loop-bound/early-exit prototype](../../experiments/proto/bpf-loop-bound-exit/README.md)
 compared `for (i=0; i<records; ++i)` with a constant-bounded 256-iteration
 loop that breaks before the body when `i >= records`. Both use the same
@@ -40,6 +46,8 @@ instruction increase 26→29. With hinted dispatch, processed instructions
 instead increase by 58; total states increase by one, peak by two, maximum
 remains 31. The 1,000,000 processed-instruction limit is unchanged.
 
+## Root cause
+
 These counters measure different aspects of verification and need not move
 together. The observed extra bound trades larger code/state counts for a
 small processed-work reduction only in the unhinted source forms. It does
@@ -57,8 +65,21 @@ parser bug undercounted pushes in the initial report; the
 [separate parser lesson](px2-disassembly-operandless-lines.md) and correction
 CSV preserve the repair. Native and JIT call/branch counts were unchanged.
 No KVM rerun, product lowering rule, runtime speed or WK gain follows.
-Current requirements remain in [AGENTS.md](../../AGENTS.md) and
-[design P3/P4/P6](../design.md). Related:
+
+## Options and trade-offs
+
+The runtime countdown emits smaller code and fewer states here, but processes 620 more instructions for unhinted dispatch. The explicit early exit adds one branch, 32 JIT bytes and a preserved register while reducing that processed work; hinted dispatch instead processes 58 more. Selecting either generically would extrapolate beyond this toy source. Preserving ordinary source optimization and comparing actual whole-program counters requires more analysis effort but fits faithful Linux lowering and stock budgets. Neither runtime performance nor verification time was measured, so no cost ranking follows. [Measured comparison](../../experiments/proto/bpf-loop-bound-exit/README.md).
+
+## Decision and rule location
+
+This remains a prototype, with no product loop rule selected. Current requirements remain in [AGENTS.md](../../AGENTS.md) and [design P3/P4/P6](../design.md); [implementation.md](../implementation.md) requires WK's changed-rule admissions and a representative differential test.
+
+## Notice it early
+
+Compare optimized IR, code size, all verifier counters and actual verdicts for the same captured length and body. Keep all lengths, unchanged input fields and the native oracle in view. A lower processed count alone does not establish lower state storage, cycles or closure gain. For a proposed Linux rule, test its termination and effects independently of this bounded fixture. [Control scope](../../experiments/proto/bpf-loop-bound-exit/README.md).
+
+## Related lessons
+
 [runtime-bound hint reversal](px2-runtime-bound-reversed-dispatch-proof-work.md),
 [retained loop likelihood](px2-loop-branch-likelihood.md),
 [trace counts versus proof work](verifier-trace-count-versus-total-work.md).
