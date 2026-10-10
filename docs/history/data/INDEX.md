@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T05:10:50.520904+00:00. 2484 entries.
+Inventory updated 2026-10-10T05:10:52.972012+00:00. 2484 entries.
 
-Recorded raw storage: 65,682,358,272 allocated bytes (61.171 GiB). Freed by this lane: 9,751,019,520 allocated bytes (9.081 GiB).
+Recorded raw storage: 65,681,555,456 allocated bytes (61.171 GiB). Freed by this lane: 9,751,822,336 allocated bytes (9.082 GiB).
 
 One row per top-level results/ entry, oldest named run first. Dates come from names; mtime is used only when a name has no date. Archive mtime can be the compression date. Sizes use allocated bytes without following links; live sizes can change. The CSV also retains file bytes, mtime and committed reference candidates. A reference candidate is not yet a reviewed analysis. Blank analysis/extract cells mean pending review. WK data and link targets are excluded from cleanup. Raw younger than 24 hours is retained. Deleted rows remain in the inventory. CSV pages: [inventory.csv](inventory.csv).
 
@@ -824,7 +824,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | lk-cpp-entries-20261005.tar.gz | 802,816 | 2026-10-05 | LK: lk-cpp-entries-20261005 | [lk-cpp-entries-20261005.tar.gz.md](../../../docs/history/data/lk-cpp-entries-20261005.tar.gz.md) | [lk-cpp-entries-20261005.tar.gz.001.csv](../../../docs/history/data/lk-cpp-entries-20261005.tar.gz.001.csv), [lk-cpp-entries-20261005.tar.gz.002.csv](../../../docs/history/data/lk-cpp-entries-20261005.tar.gz.002.csv) | deleted after analysis/extract push 3061e803 |
 | lk-cpp-entry-cohort-20261005.tar.gz | 987,136 | 2026-10-05 | LK: lk-cpp-entry-cohort-20261005 | [lk-cpp-entry-cohort-20261005.tar.gz.md](../../../docs/history/data/lk-cpp-entry-cohort-20261005.tar.gz.md) | [lk-cpp-entry-cohort-20261005.tar.gz.001.csv](../../../docs/history/data/lk-cpp-entry-cohort-20261005.tar.gz.001.csv) | deleted after analysis/extract push 3061e803 |
 | lk-cpp-export-owners-20261005.tar.gz | 770,048 | 2026-10-05 | LK: lk-cpp-export-owners-20261005 | [lk-cpp-export-owners-20261005.tar.gz.md](../../../docs/history/data/lk-cpp-export-owners-20261005.tar.gz.md) | [lk-cpp-export-owners-20261005.tar.gz.001.csv](../../../docs/history/data/lk-cpp-export-owners-20261005.tar.gz.001.csv) | deleted after analysis/extract push 3061e803 |
-| lk-cpp-image-20261005.tar.gz | 802,816 | 2026-10-05 | LK: lk-cpp-image-20261005 | [lk-cpp-image-20261005.tar.gz.md](../../../docs/history/data/lk-cpp-image-20261005.tar.gz.md) | [lk-cpp-image-20261005.tar.gz.001.csv](../../../docs/history/data/lk-cpp-image-20261005.tar.gz.001.csv), [lk-cpp-image-20261005.tar.gz.002.csv](../../../docs/history/data/lk-cpp-image-20261005.tar.gz.002.csv) | retained archive |
+| lk-cpp-image-20261005.tar.gz | 802,816 | 2026-10-05 | LK: lk-cpp-image-20261005 | [lk-cpp-image-20261005.tar.gz.md](../../../docs/history/data/lk-cpp-image-20261005.tar.gz.md) | [lk-cpp-image-20261005.tar.gz.001.csv](../../../docs/history/data/lk-cpp-image-20261005.tar.gz.001.csv), [lk-cpp-image-20261005.tar.gz.002.csv](../../../docs/history/data/lk-cpp-image-20261005.tar.gz.002.csv) | deleted after analysis/extract push 3061e803 |
 | lk-cpp-import-abi-20261005.tar.gz | 28,672 | 2026-10-05 | LK: lk-cpp-import-abi-20261005 | [lk-cpp-import-abi-20261005.tar.gz.md](../../../docs/history/data/lk-cpp-import-abi-20261005.tar.gz.md) | [lk-cpp-import-abi-20261005.tar.gz.001.csv](../../../docs/history/data/lk-cpp-import-abi-20261005.tar.gz.001.csv) | retained archive (further review retained) |
 | lk-cpp-import-effects-20261005.tar.gz | 24,576 | 2026-10-05 | LK: lk-cpp-import-effects-20261005 |  |  | retained archive |
 | lk-cpp-load-order-20261005.tar.gz | 778,240 | 2026-10-05 | LK: lk-cpp-load-order-20261005 |  |  | retained archive |
