@@ -52,6 +52,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-15:** [Lookup-rule counts omitted the directory-view writes](../lessons/lookup-rule-count-omitted-readdir-writes.md) — Historical accounting corrected; release-scale update advantage was not established.
 - **06-15:** [Different source directories changed the build oracle](../lessons/differential-build-source-paths.md) — Same-tree oracle repaired; preprocessing scope retained.
 - **06-15:** [New result fields broke formatting and literal-order consumers](../lessons/generated-result-format.md) — Fixed in the recorded scope.
+- **06-15:** [The workload command used an unsupported argument format](../lessons/unsupported-cli-option-syntax.md) — Valid argument formats repaired historical invocations.
 - **06-16:** [Two manifest entries tried to mount the same visible path](../lessons/alias-manifest-duplicate-destinations.md) — Directory/name deduplication repaired the recorded bind-mount harness.
 - **06-16:** [Mounting a FUSE view could hide its own backing files](../lessons/mount-hides-fuse-backing.md) — Hazard avoided in the historical backing/mount layout; no failed recursive run claimed.
 - **06-16:** [The cache-hit parser assumed a log form disabled by its run mode](../lessons/cache-log-mode-dependent-success.md) — Mode-aware cached-result parser repaired the recorded smoke.
@@ -93,7 +94,6 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-01:** [Mounted test inputs were unreadable by the container user](../lessons/mounted-fixture-credentials.md) — Declared fixture access repaired; original and adapted outcomes remain separate.
 - **07-01:** [The booted image lacked tools needed by the guest build](../lessons/guest-image-without-build-tools.md) — Guest build dependencies installed; later compat mounted tests passed.
 - **07-01:** [A zero container exit concealed a failed evaluator result](../lessons/evaluator-failure-not-propagated-to-process-exit.md) — C++ row correctly retained as negative despite zero launcher status.
-- **07-01:** [The workload command used an unsupported argument format](../lessons/unsupported-cli-option-syntax.md) — Valid argument formats repaired both historical invocations.
 - **07-02:** [A published evaluation script contained a test-patch placeholder](../lessons/trajectory-placeholder-test-patch.md) — Declared smoke passed; original fail-to-pass oracle remained unavailable.
 - **07-02:** [A source wildcard compiled generated module files](../lessons/generated-module-source-wildcard.md) — Generated-input pollution repaired; an upstream source-list fix is unestablished.
 - **07-02:** [The evaluator passed a subset while the full test command failed](../lessons/expected-test-subset-versus-whole-run.md) — Subset successes retain full-command failures; clean rows were preferred.

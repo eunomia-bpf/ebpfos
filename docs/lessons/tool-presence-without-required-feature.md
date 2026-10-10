@@ -8,6 +8,8 @@ The 2026-06-15 [Podman/CRIU audit](https://github.com/eunomia-bpf/ebpfos/blob/d8
 
 The [2026-07-28 Build Action repair](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-build-action-rq2-bpftool-provenance-repair.md) found a related feature mismatch: the system bpftool predated BPF_CGROUP_NAMEI_EXT and returned an empty attachment tree despite the runner attaching successfully. Building the actual feature-aware tool repaired observation support; a fresh paired KVM run was still required. Raw `results/experiments/build-action-rq2-preflight/20260729T021705Z-build-action-rq2-preflight-v1/`. This is not evidence that an empty external report proves no attachment.
 
+The [same capability audit](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-15-w3-podman-criu-capability-audit-implementation.md) explicitly tested the repeat invocation: its first failing run wrote capability.jsonl, and the second still returned nonzero and rewrote the failure summary. A FORCE prerequisite prevented the saved output from satisfying Make freshness. This is evidence for a failed-output caching hazard and the tested repair, not evidence that a false-success rerun actually occurred before repair. Atomic success-only target publication is another option when caching is useful; unconditional rerun is simpler for a cheap capability check but repeats work.
+
 ## Root cause
 
 The available executable and successful generic help were weaker evidence than the required feature. A saved failure output could also be mistaken for a completed Make target.
