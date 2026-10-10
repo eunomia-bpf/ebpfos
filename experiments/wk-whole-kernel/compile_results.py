@@ -49,7 +49,7 @@ class CompileResults:
                 continue
             record, logs = saved
             try:
-                outputs = {label: self.cache.read_blob(value)
+                outputs = {label: self.cache.read_packed_blob(value)
                            for label, value in record['outputs'].items()}
             except (InvalidBlob, FileNotFoundError):
                 self.cache.count('function_result_invalid', False)
@@ -64,7 +64,9 @@ class CompileResults:
             for label, folder, suffix in [('object', 'objects', '.o.gz'),
                                           ('unit', 'units', '.bc.gz')]:
                 if label in outputs:
-                    self.runner.packed(result/folder/(str(index)+suffix), outputs[label])
+                    target = result/folder/(str(index)+suffix)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(outputs[label])
             self.cache.count('function_result', True)
             return row
         self.cache.count('function_result', False)

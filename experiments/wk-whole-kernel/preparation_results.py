@@ -46,11 +46,13 @@ class PreparationResults:
         if saved:
             record, logs = saved
             try:
-                obj = self.cache.read_blob(record['outputs']['object'])
+                obj = self.cache.read_packed_blob(record['outputs']['object'])
             except (InvalidBlob, FileNotFoundError):
                 self.cache.count('preparation_result_invalid', False)
             else:
-                self.runner.packed(result/'load-objects'/f'{index}.o.gz', obj)
+                target = result/'load-objects'/f'{index}.o.gz'
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(obj)
                 for name, data in logs.items():
                     target = result/'link'/str(index)/name
                     target.parent.mkdir(parents=True, exist_ok=True)

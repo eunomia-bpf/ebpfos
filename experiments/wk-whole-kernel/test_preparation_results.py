@@ -41,7 +41,8 @@ class TerminalPreparation(unittest.TestCase):
         plan = self.plan(); identity = self.identity(plan)
         self.assertTrue(plan.save(identity, b'real loaded ELF', self.logs()))
         result = self.root/'restored'
-        self.assertTrue(plan.restore(identity, 17, result))
+        with patch.object(self.runner, 'packed', side_effect=AssertionError('unchanged object recompressed')):
+            self.assertTrue(plan.restore(identity, 17, result))
         self.assertEqual(gzip.decompress((result/'load-objects/17.o.gz').read_bytes()), b'real loaded ELF')
         self.assertEqual((result/'link/17/codegen.gz').read_bytes(), self.logs()['codegen.gz'])
         self.assertEqual(sorted(p.name for p in result.iterdir()), ['link', 'load-objects'])

@@ -71,6 +71,12 @@ retain 64 complete-IR comparisons and a real `to_ratio` terminal-cache reuse.
 Old serialized inputs incur a one-time cache migration; no key is relabeled
 without changing the actual compiler input.
 
+Terminal restores retain the generated blob's gzip bytes after complete
+checksum/content validation, avoiding recompression of unchanged bodies and
+typed IR. [Alternating host control and CSV](../../docs/history/wk-runs/wk-20261010T110731Z-packed-cache-restore.md)
+retain exact parent-body/log equality and the larger compressed-storage
+trade-off; this scope supplies no whole-rerun speedup or admission delta.
+
 Terminal per-function compilation records reuse the actual object, typed unit,
 instruction count and original stage logs without restoring each intermediate
 stage or repeating symbol inspection. Keys include the input IR and reached

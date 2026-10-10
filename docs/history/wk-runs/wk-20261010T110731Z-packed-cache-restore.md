@@ -1,0 +1,20 @@
+# WK reuse of validated compressed cache outputs
+
+Terminal compile/preparation restores now reuse the cache blob's gzip bytes after the same decompression, checksum and content-hash validation, instead of recompressing unchanged objects and typed IR. Compilation, prototype/body dependencies, cache keys and verifier evidence are unchanged. Missing/damaged blobs still fall back to the ordinary producer. This is an offline experiment restore, not a runtime code cache.
+
+Raw diagnostic: `results/wk-20261010T110731Z/packed-cache-restore/`; [key data and selected functions](wk-20261010T110731Z-packed-cache-restore.csv) are below 1 MB. `control.py.gz`, `selection.json.gz`, `per-function.jsonl.gz`, `result.json.gz`, old/new source snapshots and original test/audit logs retain the experiment. `restored-logs.zip` retains all 13,472 original gzip stage logs, byte-checked against the restored files with ZIP CRC validation. It references the active frozen `110731` compiler, prepared IR and canonical inputs in place. No canonical asset was copied. This host-only control makes zero compiler or KVM calls and supplies no new admission or whole-image incremental timing.
+
+The cohort restores 320 actual compilation results (256 compiled, 64 nonemitting) and 384 actual prepared load objects (128 image links, 256 direct units). The two cohorts overlap; these are operation counts, not 704 distinct source functions. Selection and key checks took 3.501794 seconds, outside timing. Four sequential arms alternate the old recompression path and validated packed-byte reuse, using six restore workers while the sole whole-image watcher continues. The old classes are the retained pre-change source, using the same blob validation. Each arm reproduces all 4,264 object/unit/log files; decoded output payloads total 159,266,988 bytes. Stage logs match their original compressed bytes.
+
+| Arm | Restore | Compile results, s | Prepared loads, s | Combined, s | Separate readback, s |
+|---|---|---:|---:|---:|---:|
+| 0 | recompress | 1.609162 | 1.300338 | 2.909568 | 0.968629 |
+| 1 | reuse packed | 1.244834 | 1.037084 | 2.281962 | 1.014722 |
+| 2 | recompress | 1.517481 | 1.225544 | 2.743064 | 0.958924 |
+| 3 | reuse packed | 1.331089 | 1.207607 | 2.538737 | 1.003355 |
+
+The selected unchanged restore is faster in both comparisons. Fixed ordering and shared-host activity limit attribution; these short scopes do not establish full-rerun speedup. The reused level-1 cache gzip payloads occupy 74,124,356 bytes per arm versus 69,541,400 bytes after level-6 recompression, a 4,582,956-byte storage trade-off. Preserved decoded bytes include complete BPF ELF bodies and typed source contracts. No lower compression level or cache hit supplies an admission verdict.
+
+All 107 WK host tests pass. Existing successful terminal tests now fail if unchanged outputs are recompressed; changed inputs/binaries/settings, early failures and damaged/missing outputs retain their invalidation controls. Independent `audit.py.gz`/`audit.json.gz` compares all 17,056 files across four arms against actual parent objects, units and original stage logs, with no compiler/KVM calls. The first audit looked for `compile/0/assembly-requirements.gz` on disk after the parent had bundled it in `compile.zip`; `audit-first.py.gz`/`audit-first.log.gz` retain that readback failure. Reading explicit ZIP-relative members repairs the audit without unpacking the archive. [Recurring archive path lesson](../../lessons/archive-member-root-versus-filesystem-path.md), [cache evidence lesson](../../lessons/offline-cache-validity.md).
+
+The active whole-image run keeps its frozen orchestration. The next ordinary snapshot adopts this change. The last measured changed-plugin rerun remains 35.10 minutes; minutes-target timing is pending. Generated restored bodies/units/load objects remain until this analysis and CSV are pushed; original gzip logs, tables, executed scripts and audits will remain compressed. Active whole-image payloads and the newest two completed full raw runs remain untouched.

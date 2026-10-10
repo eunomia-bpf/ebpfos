@@ -47,7 +47,8 @@ class TerminalCompilation(unittest.TestCase):
         plan = self.plan(); row = self.row()
         self.assertTrue(plan.save(row, b'ELF body', b'typed IR', self.logs()))
         result = self.root/'restored'
-        actual = plan.restore(row['input_ir_hash'], 9, 'body', result)
+        with patch.object(self.runner, 'packed', side_effect=AssertionError('unchanged output recompressed')):
+            actual = plan.restore(row['input_ir_hash'], 9, 'body', result)
         self.assertEqual(actual['id'], 9)
         self.assertEqual(actual['instructions'], 4)
         self.assertFalse(actual['admitted'])

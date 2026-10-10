@@ -90,6 +90,15 @@ class Cache:
         return identity
 
     def read_blob(self, identity):
+        return self._read_blob(identity)[0]
+
+    def read_packed_blob(self, identity):
+        # Terminal restores publish gzip payloads too. Validate the original
+        # generated blob exactly as before, then retain its compressed bytes
+        # instead of spending another compression pass on unchanged bodies.
+        return self._read_blob(identity)[1]
+
+    def _read_blob(self, identity):
         compressed = self.path('blobs', identity, '.gz').read_bytes()
         try:
             data = gzip.decompress(compressed)
@@ -107,7 +116,7 @@ class Cache:
             with self.lock: self.invalid_blobs.add(identity)
             raise InvalidBlob('cache blob '+reason+': '+identity)
         with self.lock: self.blobs.add(identity)
-        return data
+        return data, compressed
 
     def read(self, identity):
         path = self.path('records', identity, '.zip')
