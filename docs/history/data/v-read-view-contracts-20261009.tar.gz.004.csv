@@ -1,0 +1,922 @@
+member,line_in_preview,record,key,value
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[257].argv[4],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/members
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[257].argv[5],--out
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[257].argv[6],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/read-good-linked.bc
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[257].argv[7],--graph
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[257].argv[8],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[257].rc,0
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[257].label,read-good-link
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[258].argv.length,9
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[258].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261009T151459Z/linker
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[258].argv[1],--units
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[258].argv[2],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[258].argv[3],--members
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[258].argv[4],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/members
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[258].argv[5],--out
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[258].argv[6],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/read-bad-linked.bc
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[258].argv[7],--graph
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[258].argv[8],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/read-bad-graph.tsv
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[258].rc,1
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[258].label,read-bad-link
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].argv.length,11
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].argv[0],clang-18
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].argv[1],-target
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].argv[2],bpf
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].argv[3],-O1
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].argv[4],-g
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].argv[5],-fno-delete-null-pointer-checks
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].argv[6],-emit-llvm
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].argv[7],-c
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].argv[8],results/v-read-view-contracts-20261009/tests-baseline/returned-source.c
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].argv[9],-o
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].argv[10],results/v-read-view-contracts-20261009/tests-baseline/returned-source.bc
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].rc,0
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[259].label,returned-source
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[260].argv.length,6
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[260].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261009T151459Z/units
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[260].argv[1],--prepare
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[260].argv[2],--input
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[260].argv[3],results/v-read-view-contracts-20261009/tests-baseline/returned-source.bc
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[260].argv[4],--out
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[260].argv[5],results/v-read-view-contracts-20261009/tests-baseline/returned-prepared
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[260].rc,0
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[260].label,returned-prepare
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[261].argv.length,4
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[261].argv[0],llvm-dis-18
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[261].argv[1],results/v-read-view-contracts-20261009/tests-baseline/returned-prepared/linked.bc
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[261].argv[2],-o
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[261].argv[3],-
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[261].rc,0
+v-read-view-contracts-20261009/tests-baseline/commands.json,0,json,[261].label,returned-described
+v-read-view-contracts-20261009/tests-baseline/copy-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-read-view-contracts-20261009/tests-baseline/copy-prepare.log,4,field,functions,0
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,rows,2
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,columns.length,5
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,columns[0],id
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,columns[1],function
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,columns[2],callees
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,columns[3],indirect
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,columns[4],assembly
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,small_rows.length,2
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,small_rows[0].length,5
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,small_rows[0][0],0
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,small_rows[0][1],root
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,small_rows[0][2],forward
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,small_rows[0][3],0
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,small_rows[0][4],0
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,small_rows[1].length,5
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,small_rows[1][0],1
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,small_rows[1][1],forward
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,small_rows[1][2],
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,small_rows[1][3],0
+v-read-view-contracts-20261009/tests-baseline/copy-units/functions-0.tsv,0,json,small_rows[1][4],0
+v-read-view-contracts-20261009/tests-baseline/escaped-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-read-view-contracts-20261009/tests-baseline/escaped-prepare.log,4,field,functions,0
+v-read-view-contracts-20261009/tests-baseline/forward-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-read-view-contracts-20261009/tests-baseline/forward-prepare.log,4,field,functions,0
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,rows,2
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,columns.length,5
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,columns[0],id
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,columns[1],function
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,columns[2],callees
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,columns[3],indirect
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,columns[4],assembly
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,small_rows.length,2
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,small_rows[0].length,5
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,small_rows[0][0],0
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,small_rows[0][1],root
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,small_rows[0][2],forward
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,small_rows[0][3],0
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,small_rows[0][4],0
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,small_rows[1].length,5
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,small_rows[1][0],1
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,small_rows[1][1],forward
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,small_rows[1][2],
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,small_rows[1][3],0
+v-read-view-contracts-20261009/tests-baseline/forward-units/functions-0.tsv,0,json,small_rows[1][4],0
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,rows,1
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,columns.length,3
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,columns[0],caller
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,columns[1],callee
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,columns[2],kind
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,counts.kind.compiled_direct,1
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,small_rows.length,1
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,small_rows[0].length,3
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,small_rows[0][0],caller
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,small_rows[0][1],root
+v-read-view-contracts-20261009/tests-baseline/good-graph.tsv,0,json,small_rows[0][2],compiled_direct
+v-read-view-contracts-20261009/tests-baseline/good-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-read-view-contracts-20261009/tests-baseline/good-prepare.log,4,field,functions,0
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,rows,2
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,columns.length,2
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,columns[0],function
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,columns[1],unit
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,small_rows.length,2
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,small_rows[0].length,2
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,small_rows[0][0],caller
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,small_rows[0][1],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/good-caller-lowered.bc
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,small_rows[1].length,2
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,small_rows[1][0],root
+v-read-view-contracts-20261009/tests-baseline/good-table.tsv,0,json,small_rows[1][1],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/good-root-lowered.bc
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,rows,2
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,columns.length,5
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,columns[0],id
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,columns[1],function
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,columns[2],callees
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,columns[3],indirect
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,columns[4],assembly
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,small_rows.length,2
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,small_rows[0].length,5
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,small_rows[0][0],0
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,small_rows[0][1],root
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,small_rows[0][2],
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,small_rows[0][3],0
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,small_rows[0][4],0
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,small_rows[1].length,5
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,small_rows[1][0],1
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,small_rows[1][1],caller
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,small_rows[1][2],root
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,small_rows[1][3],0
+v-read-view-contracts-20261009/tests-baseline/good-units/functions-0.tsv,0,json,small_rows[1][4],0
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,5,repeated_observation,occurrences,7
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,5,repeated_observation,last_source_line,34
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,2,observation,text,"source_filename = ""results/v-read-view-contracts-20261009/tests-baseline/pointer-result.ll"""
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,8,observation,text,scalar.args:
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,10,observation,text,"br i1 %0, label %scalar.args.missing, label %scalar.args.read"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,12,observation,text,scalar.args.missing:                              ; preds = %scalar.args
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,13,observation,text,ret ptr null
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,15,observation,text,scalar.args.read:                                 ; preds = %scalar.args
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,20,observation,text,br label %5
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,22,observation,text,5:                                                ; preds = %scalar.args.read
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,23,observation,text,"store volatile i64 %4, ptr %b, align 8, !dbg !20"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,24,observation,text,"store volatile i64 %4, ptr %c, align 8, !dbg !20"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,25,observation,text,"store volatile i64 %4, ptr %d, align 8, !dbg !20"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,26,observation,text,"store volatile i64 %4, ptr %e, align 8, !dbg !20"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,27,observation,text,"ret ptr null, !dbg !20"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,28,observation,text,}
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,30,observation,text,"attributes #0 = { memory(readwrite) ""ebpfos.scalar-tail""=""r1,2,3,4,;0:i64;5:i64;"" }"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,32,observation,text,!llvm.dbg.cu = !{!0}
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,33,observation,text,!llvm.module.flags = !{!2}
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,35,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C, file: !1, producer: ""control"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug)"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,36,observation,text,"!1 = !DIFile(filename: ""control"", directory: ""."")"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,37,observation,text,"!2 = !{i32 2, !""Debug Info Version"", i32 3}"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,38,observation,text,"!3 = distinct !DISubprogram(name: ""root"", scope: !1, file: !1, line: 1, type: !4, spFlags: DISPFlagDefinition, unit: !0, retainedNodes: !14)"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,39,observation,text,!4 = !DISubroutineType(types: !5)
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,40,observation,text,"!5 = !{!6, !6, !6, !6, !6, !8}"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,41,observation,text,"!6 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !7, size: 64)"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,42,observation,text,"!7 = !DIBasicType(name: ""word"", size: 64, encoding: DW_ATE_unsigned)"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,43,observation,text,"!8 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !9, size: 64)"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,44,observation,text,"!9 = !DICompositeType(tag: DW_TAG_structure_type, name: ""__ebpfos_scalar_tail_2"", scope: !1, file: !1, size: 128, align: 64, elements: !10)"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,45,observation,text,"!10 = !{!11, !13}"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,46,observation,text,"!11 = !DIDerivedType(tag: DW_TAG_member, name: ""slot0"", scope: !1, file: !1, baseType: !12, size: 64, align: 64)"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,47,observation,text,"!12 = !DIBasicType(name: ""__ebpfos_unused_argument"", size: 64, encoding: DW_ATE_unsigned)"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,48,observation,text,"!13 = !DIDerivedType(tag: DW_TAG_member, name: ""slot1"", scope: !1, file: !1, baseType: !7, size: 64, align: 64, offset: 64)"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,49,observation,text,"!14 = !{!15, !16}"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,50,observation,text,"!15 = !DILocalVariable(name: ""address_bits0"", scope: !3, file: !1, line: 1, type: !12)"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,51,observation,text,"!16 = !DILocalVariable(name: ""scalar_tail"", arg: 5, scope: !3, file: !1, line: 1, type: !8)"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,52,observation,text,!17 = !{!18}
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,53,observation,text,!18 = !DISubroutineType(types: !19)
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,54,observation,text,"!19 = !{!6, !6, !6, !6, !6, !6, !7}"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-ir.log,55,observation,text,"!20 = !DILocation(line: 1, column: 1, scope: !3)"
+v-read-view-contracts-20261009/tests-baseline/pointer-result-lower.log,1,observation,text,ADDRESS_VALUE_ARGUMENTS root arguments=1 unused=1 read=0
+v-read-view-contracts-20261009/tests-baseline/pointer-result-lower.log,1,field,arguments,1
+v-read-view-contracts-20261009/tests-baseline/pointer-result-lower.log,1,field,unused,1
+v-read-view-contracts-20261009/tests-baseline/pointer-result-lower.log,1,field,read,0
+v-read-view-contracts-20261009/tests-baseline/pointer-result-lower.log,2,observation,text,SCALAR_ARG_PACKETS functions=1 calls=0 parameter_projections=0 address_values=1
+v-read-view-contracts-20261009/tests-baseline/pointer-result-lower.log,2,field,functions,1
+v-read-view-contracts-20261009/tests-baseline/pointer-result-lower.log,2,field,calls,0
+v-read-view-contracts-20261009/tests-baseline/pointer-result-lower.log,2,field,parameter_projections,0
+v-read-view-contracts-20261009/tests-baseline/pointer-result-lower.log,2,field,address_values,1
+v-read-view-contracts-20261009/tests-baseline/read-bad-link.log,1,observation,text,component unit source type mismatch: root
+v-read-view-contracts-20261009/tests-baseline/read-bad-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-read-view-contracts-20261009/tests-baseline/read-bad-prepare.log,4,field,functions,0
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,rows,2
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,columns.length,2
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,columns[0],function
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,columns[1],unit
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,small_rows.length,2
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,small_rows[0].length,2
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,small_rows[0][0],caller
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,small_rows[0][1],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/read-good-caller-lowered.bc
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,small_rows[1].length,2
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,small_rows[1][0],root
+v-read-view-contracts-20261009/tests-baseline/read-bad-table.tsv,0,json,small_rows[1][1],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/read-bad-root-lowered.bc
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,rows,2
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,columns.length,5
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,columns[0],id
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,columns[1],function
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,columns[2],callees
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,columns[3],indirect
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,columns[4],assembly
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,small_rows.length,2
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,small_rows[0].length,5
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,small_rows[0][0],0
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,small_rows[0][1],root
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,small_rows[0][2],
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,small_rows[0][3],0
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,small_rows[0][4],0
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,small_rows[1].length,5
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,small_rows[1][0],1
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,small_rows[1][1],caller
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,small_rows[1][2],root
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,small_rows[1][3],0
+v-read-view-contracts-20261009/tests-baseline/read-bad-units/functions-0.tsv,0,json,small_rows[1][4],0
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,rows,2
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,columns.length,3
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,columns[0],caller
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,columns[1],callee
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,columns[2],kind
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,counts.kind.compiled_direct,1
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,counts.kind.import_boundary,1
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,small_rows.length,2
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,small_rows[0].length,3
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,small_rows[0][0],caller
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,small_rows[0][1],root
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,small_rows[0][2],compiled_direct
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,small_rows[1].length,3
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,small_rows[1][0],root
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,small_rows[1][1],__ebpfos_read_64_a8
+v-read-view-contracts-20261009/tests-baseline/read-good-graph.tsv,0,json,small_rows[1][2],import_boundary
+v-read-view-contracts-20261009/tests-baseline/read-good-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-read-view-contracts-20261009/tests-baseline/read-good-prepare.log,4,field,functions,0
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,rows,2
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,columns.length,2
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,columns[0],function
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,columns[1],unit
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,small_rows.length,2
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,small_rows[0].length,2
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,small_rows[0][0],caller
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,small_rows[0][1],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/read-good-caller-lowered.bc
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,small_rows[1].length,2
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,small_rows[1][0],root
+v-read-view-contracts-20261009/tests-baseline/read-good-table.tsv,0,json,small_rows[1][1],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/read-good-root-lowered.bc
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,rows,2
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,columns.length,5
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,columns[0],id
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,columns[1],function
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,columns[2],callees
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,columns[3],indirect
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,columns[4],assembly
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,small_rows.length,2
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,small_rows[0].length,5
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,small_rows[0][0],0
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,small_rows[0][1],root
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,small_rows[0][2],
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,small_rows[0][3],0
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,small_rows[0][4],0
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,small_rows[1].length,5
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,small_rows[1][0],1
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,small_rows[1][1],caller
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,small_rows[1][2],root
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,small_rows[1][3],0
+v-read-view-contracts-20261009/tests-baseline/read-good-units/functions-0.tsv,0,json,small_rows[1][4],0
+v-read-view-contracts-20261009/tests-baseline/returned-described.log,233,observation,text,"store ptr %3, ptr @saved_result, align 8, !dbg !179, !tbaa !180"
+v-read-view-contracts-20261009/tests-baseline/returned-described.log,311,observation,text,"store ptr %0, ptr @saved_result, align 8, !dbg !241, !tbaa !180"
+v-read-view-contracts-20261009/tests-baseline/returned-described.log,408,observation,text,"!1 = distinct !DIGlobalVariable(name: ""saved_result"", scope: !2, file: !3, line: 5, type: !4, isLocal: false, isDefinition: true)"
+v-read-view-contracts-20261009/tests-baseline/returned-described.log,409,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-read-view-contracts-20261009/tests-baseline/returned-described.log,426,observation,text,"!19 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-read-view-contracts-20261009/tests-baseline/returned-described.log,599,observation,text,"!192 = !DISubprogram(name: ""unknown_result"", scope: !3, file: !3, line: 4, type: !21, flags: DIFlagPrototyped, spFlags: DISPFlagOptimized, retainedNodes: !193)"
+v-read-view-contracts-20261009/tests-baseline/returned-described.log,656,observation,text,"!249 = distinct !DISubprogram(name: ""tagged_result"", scope: !3, file: !3, line: 54, type: !250, scopeLine: 54, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !255)"
+v-read-view-contracts-20261009/tests-baseline/returned-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-read-view-contracts-20261009/tests-baseline/returned-prepare.log,4,field,functions,0
+v-read-view-contracts-20261009/tests-baseline/unused-bad-link.log,1,observation,text,component unit source type mismatch: root
+v-read-view-contracts-20261009/tests-baseline/unused-bad-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-read-view-contracts-20261009/tests-baseline/unused-bad-prepare.log,4,field,functions,0
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,rows,2
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,columns.length,2
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,columns[0],function
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,columns[1],unit
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,small_rows.length,2
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,small_rows[0].length,2
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,small_rows[0][0],caller
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,small_rows[0][1],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/unused-good-caller-lowered.bc
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,small_rows[1].length,2
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,small_rows[1][0],root
+v-read-view-contracts-20261009/tests-baseline/unused-bad-table.tsv,0,json,small_rows[1][1],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/unused-bad-root-lowered.bc
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,rows,2
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,columns.length,5
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,columns[0],id
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,columns[1],function
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,columns[2],callees
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,columns[3],indirect
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,columns[4],assembly
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,small_rows.length,2
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,small_rows[0].length,5
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,small_rows[0][0],0
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,small_rows[0][1],root
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,small_rows[0][2],
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,small_rows[0][3],0
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,small_rows[0][4],0
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,small_rows[1].length,5
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,small_rows[1][0],1
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,small_rows[1][1],caller
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,small_rows[1][2],root
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,small_rows[1][3],0
+v-read-view-contracts-20261009/tests-baseline/unused-bad-units/functions-0.tsv,0,json,small_rows[1][4],0
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,rows,1
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,columns.length,3
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,columns[0],caller
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,columns[1],callee
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,columns[2],kind
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,counts.kind.compiled_direct,1
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,small_rows.length,1
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,small_rows[0].length,3
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,small_rows[0][0],caller
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,small_rows[0][1],root
+v-read-view-contracts-20261009/tests-baseline/unused-good-graph.tsv,0,json,small_rows[0][2],compiled_direct
+v-read-view-contracts-20261009/tests-baseline/unused-good-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-read-view-contracts-20261009/tests-baseline/unused-good-prepare.log,4,field,functions,0
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,rows,2
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,columns.length,2
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,columns[0],function
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,columns[1],unit
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,small_rows.length,2
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,small_rows[0].length,2
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,small_rows[0][0],caller
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,small_rows[0][1],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/unused-good-caller-lowered.bc
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,small_rows[1].length,2
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,small_rows[1][0],root
+v-read-view-contracts-20261009/tests-baseline/unused-good-table.tsv,0,json,small_rows[1][1],/workspaces/repository/results/v-read-view-contracts-20261009/tests-baseline/unused-good-root-lowered.bc
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,rows,2
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,columns.length,5
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,columns[0],id
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,columns[1],function
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,columns[2],callees
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,columns[3],indirect
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,columns[4],assembly
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,small_rows.length,2
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,small_rows[0].length,5
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,small_rows[0][0],0
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,small_rows[0][1],root
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,small_rows[0][2],
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,small_rows[0][3],0
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,small_rows[0][4],0
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,small_rows[1].length,5
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,small_rows[1][0],1
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,small_rows[1][1],caller
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,small_rows[1][2],root
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,small_rows[1][3],0
+v-read-view-contracts-20261009/tests-baseline/unused-good-units/functions-0.tsv,0,json,small_rows[1][4],0
+v-read-view-contracts-20261009/tests-baseline.log,5,observation,text,"assert ('""ebpfos.address.value""=""read-result""' in prototype)==(name in returning),name"
+v-read-view-contracts-20261009/tests-baseline.log,7,observation,text,AssertionError: view_consumer
+v-read-view-contracts-20261009/tests-read-graphs/changed-ir.log,157,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-read-view-contracts-20261009/tests-read-graphs/changed-ir.log,166,observation,text,"!9 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-read-view-contracts-20261009/tests-read-graphs/changed-ir.log,261,observation,text,"!104 = distinct !DISubprogram(name: ""incoming_result"", scope: !1, file: !1, line: 12, type: !105, scopeLine: 12, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !107)"
+v-read-view-contracts-20261009/tests-read-graphs/changed-ir.log,273,observation,text,"!116 = distinct !DISubprogram(name: ""loaded_result"", scope: !1, file: !1, line: 13, type: !117, scopeLine: 13, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !120)"
+v-read-view-contracts-20261009/tests-read-graphs/changed-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-read-view-contracts-20261009/tests-read-graphs/changed-prepare.log,4,field,functions,0
+v-read-view-contracts-20261009/tests-read-graphs/changed-prepared-ir.log,148,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-read-view-contracts-20261009/tests-read-graphs/changed-prepared-ir.log,155,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-read-view-contracts-20261009/tests-read-graphs/changed-prepared-ir.log,247,observation,text,"!99 = distinct !DISubprogram(name: ""incoming_result"", scope: !1, file: !1, line: 12, type: !100, scopeLine: 12, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !102)"
+v-read-view-contracts-20261009/tests-read-graphs/changed-prepared-ir.log,259,observation,text,"!111 = distinct !DISubprogram(name: ""loaded_result"", scope: !1, file: !1, line: 13, type: !100, scopeLine: 13, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !112)"
+v-read-view-contracts-20261009/tests-read-graphs/changed-types.log,1,observation,text,"{""call_parameters"":2,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,.length,21
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[0].argv.length,11
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[0].argv[0],clang-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[0].argv[1],-target
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[0].argv[2],bpf
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[0].argv[3],-mcpu=v3
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[0].argv[4],-O1
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[0].argv[5],-g
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[0].argv[6],-emit-llvm
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[0].argv[7],-c
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[0].argv[8],results/v-read-view-contracts-20261009/tests-read-graphs/source.c
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[0].argv[9],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[0].argv[10],results/v-read-view-contracts-20261009/tests-read-graphs/source.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[0].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[1].argv.length,10
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[1].argv[0],clang-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[1].argv[1],-target
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[1].argv[2],bpf
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[1].argv[3],-mcpu=v3
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[1].argv[4],-O1
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[1].argv[5],-g
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[1].argv[6],-c
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[1].argv[7],results/v-read-view-contracts-20261009/tests-read-graphs/unrelated.c
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[1].argv[8],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[1].argv[9],results/v-read-view-contracts-20261009/tests-read-graphs/image.o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[1].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[2].argv.length,6
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[2].argv[0],.build/v-read-view-contracts-20261009/units
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[2].argv[1],--prepare
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[2].argv[2],--input
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[2].argv[3],results/v-read-view-contracts-20261009/tests-read-graphs/source.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[2].argv[4],--out
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[2].argv[5],results/v-read-view-contracts-20261009/tests-read-graphs/prepared
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[2].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[3].argv.length,4
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[3].argv[0],llvm-dis-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[3].argv[1],results/v-read-view-contracts-20261009/tests-read-graphs/prepared/linked.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[3].argv[2],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[3].argv[3],-
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[3].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[4].argv.length,4
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[4].argv[1],results/v-read-view-contracts-20261009/tests-read-graphs/source.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[4].argv[2],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[4].argv[3],-
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[4].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[5].argv.length,6
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[5].argv[0],.build/v-read-view-contracts-20261009/units
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[5].argv[1],--inventory
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[5].argv[2],--input
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[5].argv[3],results/v-read-view-contracts-20261009/tests-read-graphs/prepared/linked.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[5].argv[4],--out
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[5].argv[5],results/v-read-view-contracts-20261009/tests-read-graphs/inventory
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[5].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[6].argv.length,9
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[6].argv[0],.build/v-read-view-contracts-20261009/units
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[6].argv[1],--input
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[6].argv[2],results/v-read-view-contracts-20261009/tests-read-graphs/prepared/linked.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[6].argv[3],--start
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[6].argv[4],1
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[6].argv[5],--count
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[6].argv[6],1
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[6].argv[7],--out
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[6].argv[8],results/v-read-view-contracts-20261009/tests-read-graphs/unit
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[6].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[7].argv.length,4
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[7].argv[0],llvm-dis-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[7].argv[1],results/v-read-view-contracts-20261009/tests-read-graphs/unit/1.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[7].argv[2],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[7].argv[3],-
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[7].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[8].argv.length,6
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[8].argv[0],opt-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[8].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-read-view-contracts-20261009/types.so
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[8].argv[2],"-passes=ebpfos-btf-types,verify"
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[8].argv[3],results/v-read-view-contracts-20261009/tests-read-graphs/unit/1.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[8].argv[4],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[8].argv[5],results/v-read-view-contracts-20261009/tests-read-graphs/typed.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[8].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[9].argv.length,4
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[9].argv[0],llvm-dis-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[9].argv[1],results/v-read-view-contracts-20261009/tests-read-graphs/typed.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[9].argv[2],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[9].argv[3],-
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[9].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[10].argv.length,7
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[10].argv[0],llc-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[10].argv[1],-mtriple=bpf
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[10].argv[2],-mcpu=v3
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[10].argv[3],-filetype=obj
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[10].argv[4],results/v-read-view-contracts-20261009/tests-read-graphs/typed.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[10].argv[5],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[10].argv[6],results/v-read-view-contracts-20261009/tests-read-graphs/typed.o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[10].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[11].argv.length,9
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[11].argv[0],.build/v-read-view-contracts-20261009/units
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[11].argv[1],--input
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[11].argv[2],results/v-read-view-contracts-20261009/tests-read-graphs/prepared/linked.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[11].argv[3],--start
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[11].argv[4],2
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[11].argv[5],--count
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[11].argv[6],1
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[11].argv[7],--out
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[11].argv[8],results/v-read-view-contracts-20261009/tests-read-graphs/scalar-unit
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[11].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[12].argv.length,6
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[12].argv[0],opt-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[12].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-read-view-contracts-20261009/types.so
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[12].argv[2],"-passes=ebpfos-btf-types,verify"
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[12].argv[3],results/v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/2.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[12].argv[4],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[12].argv[5],results/v-read-view-contracts-20261009/tests-read-graphs/scalar.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[12].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[13].argv.length,4
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[13].argv[0],llvm-dis-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[13].argv[1],results/v-read-view-contracts-20261009/tests-read-graphs/scalar.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[13].argv[2],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[13].argv[3],-
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[13].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[14].argv.length,6
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[14].argv[0],opt-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[14].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-read-view-contracts-20261009/types.so
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[14].argv[2],"-passes=ebpfos-btf-types,verify"
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[14].argv[3],results/v-read-view-contracts-20261009/tests-read-graphs/changed.ll
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[14].argv[4],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[14].argv[5],results/v-read-view-contracts-20261009/tests-read-graphs/changed.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[14].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[15].argv.length,4
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[15].argv[0],llvm-dis-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[15].argv[1],results/v-read-view-contracts-20261009/tests-read-graphs/changed.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[15].argv[2],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[15].argv[3],-
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[15].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[16].argv.length,6
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[16].argv[0],.build/v-read-view-contracts-20261009/units
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[16].argv[1],--prepare
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[16].argv[2],--input
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[16].argv[3],results/v-read-view-contracts-20261009/tests-read-graphs/changed.ll
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[16].argv[4],--out
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[16].argv[5],results/v-read-view-contracts-20261009/tests-read-graphs/changed-prepared
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[16].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[17].argv.length,4
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[17].argv[0],llvm-dis-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[17].argv[1],results/v-read-view-contracts-20261009/tests-read-graphs/changed-prepared/linked.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[17].argv[2],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[17].argv[3],-
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[17].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[18].argv.length,9
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[18].argv[0],.build/v-read-view-contracts-20261009/units
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[18].argv[1],--input
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[18].argv[2],results/v-read-view-contracts-20261009/tests-read-graphs/prepared/linked.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[18].argv[3],--start
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[18].argv[4],5
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[18].argv[5],--count
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[18].argv[6],1
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[18].argv[7],--out
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[18].argv[8],results/v-read-view-contracts-20261009/tests-read-graphs/unknown-unit
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[18].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[19].argv.length,6
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[19].argv[0],opt-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[19].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-read-view-contracts-20261009/types.so
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[19].argv[2],"-passes=ebpfos-btf-types,verify"
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[19].argv[3],results/v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/5.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[19].argv[4],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[19].argv[5],results/v-read-view-contracts-20261009/tests-read-graphs/unknown.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[19].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[20].argv.length,4
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[20].argv[0],llvm-dis-18
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[20].argv[1],results/v-read-view-contracts-20261009/tests-read-graphs/unknown.bc
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[20].argv[2],-o
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[20].argv[3],-
+v-read-view-contracts-20261009/tests-read-graphs/commands.json,0,json,[20].returncode,0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,rows,11
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,columns.length,5
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,columns[0],id
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,columns[1],function
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,columns[2],callees
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,columns[3],indirect
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,columns[4],assembly
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows.length,11
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[0].length,5
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[0][0],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[0][1],leaf
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[0][2],
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[0][3],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[0][4],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[1].length,5
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[1][0],1
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[1][1],forwarded
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[1][2],leaf
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[1][3],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[1][4],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[2].length,5
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[2][0],2
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[2][1],scalar_forwarded
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[2][2],leaf
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[2][3],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[2][4],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[3].length,5
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[3][0],3
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[3][1],writer
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[3][2],
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[3][3],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[3][4],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[4].length,5
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[4][0],4
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[4][1],write_forward
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[4][2],
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[4][3],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[4][4],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[5].length,5
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[5][0],5
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[5][1],unknown_forward
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[5][2],unknown
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[5][3],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[5][4],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[6].length,5
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[6][0],6
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[6][1],atomic_forward
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[6][2],
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[6][3],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[6][4],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[7].length,5
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[7][0],7
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[7][1],incoming_result
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[7][2],
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[7][3],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[7][4],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[8].length,5
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[8][0],8
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[8][1],loaded_result
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[8][2],
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[8][3],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[8][4],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[9].length,5
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[9][0],9
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[9][1],tagged
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[9][2],
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[9][3],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[9][4],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[10].length,5
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[10][0],10
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[10][1],declared
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[10][2],
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[10][3],0
+v-read-view-contracts-20261009/tests-read-graphs/inventory/functions-0.tsv,0,json,small_rows[10][4],0
+v-read-view-contracts-20261009/tests-read-graphs/prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-read-view-contracts-20261009/tests-read-graphs/prepare.log,4,field,functions,0
+v-read-view-contracts-20261009/tests-read-graphs/prepare.log,5,observation,text,ADDRESS_READ_ABI incoming_result arguments=1
+v-read-view-contracts-20261009/tests-read-graphs/prepare.log,5,field,arguments,1
+v-read-view-contracts-20261009/tests-read-graphs/prepared-ir.log,147,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-read-view-contracts-20261009/tests-read-graphs/prepared-ir.log,154,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-read-view-contracts-20261009/tests-read-graphs/prepared-ir.log,246,observation,text,"!99 = distinct !DISubprogram(name: ""incoming_result"", scope: !1, file: !1, line: 12, type: !100, scopeLine: 12, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !102)"
+v-read-view-contracts-20261009/tests-read-graphs/prepared-ir.log,258,observation,text,"!111 = distinct !DISubprogram(name: ""loaded_result"", scope: !1, file: !1, line: 13, type: !100, scopeLine: 13, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !112)"
+v-read-view-contracts-20261009/tests-read-graphs/scalar-ir.log,44,observation,text,"!5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-read-view-contracts-20261009/tests-read-graphs/scalar-types.log,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,rows,1
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,columns.length,5
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,columns[0],id
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,columns[1],function
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,columns[2],callees
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,columns[3],indirect
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,columns[4],assembly
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,small_rows.length,1
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,small_rows[0].length,5
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,small_rows[0][0],2
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,small_rows[0][1],scalar_forwarded
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,small_rows[0][2],leaf
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,small_rows[0][3],0
+v-read-view-contracts-20261009/tests-read-graphs/scalar-unit/functions-0.tsv,0,json,small_rows[0][4],0
+v-read-view-contracts-20261009/tests-read-graphs/source-ir.log,147,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-read-view-contracts-20261009/tests-read-graphs/source-ir.log,160,observation,text,"!13 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-read-view-contracts-20261009/tests-read-graphs/source-ir.log,250,observation,text,"!103 = distinct !DISubprogram(name: ""incoming_result"", scope: !1, file: !1, line: 12, type: !104, scopeLine: 12, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !106)"
+v-read-view-contracts-20261009/tests-read-graphs/source-ir.log,261,observation,text,"!114 = distinct !DISubprogram(name: ""loaded_result"", scope: !1, file: !1, line: 13, type: !104, scopeLine: 13, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !115)"
+v-read-view-contracts-20261009/tests-read-graphs/summary.json,0,json,retained_profiles,4
+v-read-view-contracts-20261009/tests-read-graphs/summary.json,0,json,scalar_forward_input_recovered,true
+v-read-view-contracts-20261009/tests-read-graphs/summary.json,0,json,excluded_profiles,7
+v-read-view-contracts-20261009/tests-read-graphs/summary.json,0,json,extracted_reads,2
+v-read-view-contracts-20261009/tests-read-graphs/summary.json,0,json,changed_body_rechecked,true
+v-read-view-contracts-20261009/tests-read-graphs/summary.json,0,json,stale_profiles_removed,true
+v-read-view-contracts-20261009/tests-read-graphs/summary.json,0,json,unknown_declaration_excluded,true
+v-read-view-contracts-20261009/tests-read-graphs/summary.json,0,json,source_instructions_preserved,true
+v-read-view-contracts-20261009/tests-read-graphs/summary.json,0,json,atomic_exclusion,LLVM only
+v-read-view-contracts-20261009/tests-read-graphs/summary.json,0,json,stock_admission_claim,false
+v-read-view-contracts-20261009/tests-read-graphs/summary.json,0,json,kvm_execution_claim,false
+v-read-view-contracts-20261009/tests-read-graphs/typed-ir.log,66,observation,text,"!5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-read-view-contracts-20261009/tests-read-graphs/types.log,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,rows,1
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,columns.length,5
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,columns[0],id
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,columns[1],function
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,columns[2],callees
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,columns[3],indirect
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,columns[4],assembly
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,small_rows.length,1
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,small_rows[0].length,5
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,small_rows[0][0],1
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,small_rows[0][1],forwarded
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,small_rows[0][2],leaf
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,small_rows[0][3],0
+v-read-view-contracts-20261009/tests-read-graphs/unit/functions-0.tsv,0,json,small_rows[0][4],0
+v-read-view-contracts-20261009/tests-read-graphs/unit-ir.log,50,observation,text,"!5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-read-view-contracts-20261009/tests-read-graphs/unknown-ir.log,32,observation,text,"!5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-read-view-contracts-20261009/tests-read-graphs/unknown-types.log,1,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,rows,1
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,columns.length,5
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,columns[0],id
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,columns[1],function
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,columns[2],callees
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,columns[3],indirect
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,columns[4],assembly
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,malformed_rows,0
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,header_recognized,true
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,schema_known,true
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,schema_source,named header
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,outcomes.length,0
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,small_rows.length,1
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,small_rows[0].length,5
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,small_rows[0][0],5
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,small_rows[0][1],unknown_forward
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,small_rows[0][2],unknown
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,small_rows[0][3],0
+v-read-view-contracts-20261009/tests-read-graphs/unknown-unit/functions-0.tsv,0,json,small_rows[0][4],0
+v-read-view-contracts-20261009/whole-image-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-read-view-contracts-20261009/whole-image-prepare.log,4,field,functions,0
+v-read-view-contracts-20261009/wk-identity.json,0,json,source_key,4f5cccba5a6db88cf4ee42b131bf8cf7b0e45f91f8eea30fa33dcc825f656b0c
+v-read-view-contracts-20261009/wk-identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-read-view-contracts-20261009/wk-identity.json,0,json,input.vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-read-view-contracts-20261009/wk-identity.json,0,json,input.image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-read-view-contracts-20261009/wk-identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-read-view-contracts-20261009/wk-identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.types.so,779df0a97a8f5d977fd0a4ff4ab1b0aa8f4c82c80865aac9cfe6d98d5b681109
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.kop-bindings.so,e72b31b2d521ccfd2cff9959be82c2aa90a63b7b2bb1f293bdf9474bb091f0fd
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.linker,e8540f4e75c88e846168a868e313ccba0434d70e9b75d03cf1ab0d1de645d898
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.asm-files.so,b6b6f45f6d9c91a801e58a8bad518360b2b2d5ea2835782be2e36556280d1092
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.loop-counts.so,e79f5ef1a95ba64c45f82095db1ef1e1d6559cdb837b98838714b6952880c056
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.bindings.so,0fe9d7a47b41b77fdbabc0b811538fa2e116faebbdaddbe5bb9cd7e9539b03fb
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.arg-packets.so,9897afa4589f6f3cd0b85d519d998dfe588f22bcc5f4a74781403f819bf5866e
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.subprograms.so,bc542882ee7f6fb8e908b3ff97b2e7ac536267a97ad8c8eba5f62769eeef96a9
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.abi.so,2776ef61518f0195294dc54b6bcbb3dce9e38e43ce08e5276229e5e9011dd351
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.units,b858bfb12f849ea28a0e53bbdc6e6e9f3dd3daecc9fbcd98ae85584127d613c7
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.driver,b8fb1967f7809541d15d948cdd324e40c43b959c7cb5c285c5247072a3cdb0b5
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.assembly.so,a5b21236c949cbbdda25163f0a261155ea0d4f90082fe01967c997523dd6a855
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-read-view-contracts-20261009/wk-identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-read-view-contracts-20261009/wk-identity.json,0,json,kernel_build,null
+v-read-view-contracts-20261009/wk-identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-read-view-contracts-20261009/wk-identity.json,0,json,git,3bab68bc7d1924b80a5a11c73289ec4bfe7fb41d
+v-read-view-contracts-20261009/wk-identity.json,0,json,measurement_protocol.verifier_log_level,2
+v-read-view-contracts-20261009/wk-identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages.length,5
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[0].length,3
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[0][0],idioms
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[0][1].length,3
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[0][1][0],sections
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[0][1][1],clamp
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[0][1][2],fences
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[1].length,3
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[1][0],assembly
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[1][1].length,2
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[1][1][1],assembly
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2].length,3
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][0],optimize
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1].length,13
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1][0],assembly
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1][1],memory
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1][2],bounds
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1][3],cttz
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1][4],returns
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1][5],induction
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1][6],loop-counts
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1][7],offsets
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1][8],scaled
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1][9],rounded
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1][10],identities
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1][11],roundtrips
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][1][12],tables
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[3].length,3
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[3][0],types
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[3][1].length,6
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[3][1][0],types
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[3][1][1],abi
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[3][1][2],arg-packets
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[3][1][3],subprograms
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[3][1][4],fences
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[3][1][5],wide-integers
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[4].length,3
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[4][0],assembly-requirements
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[4][1].length,1
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[4][1][0],assembly
+v-read-view-contracts-20261009/wk-identity.json,0,json,lowering_stages[4][2],"p-x86-require-lowered,verify"

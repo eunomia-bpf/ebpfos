@@ -1,0 +1,80 @@
+member,line_in_preview,record,key,value
+v-pointer-joins-20261009/compiler-source/tools/componentizer/static_calls/README.md,63,observation,text,Exact object addresses pass through private actual arguments and defined
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,4,observation,text,`p-x86-koperation-data` module pass emits the existing L1 data headers and
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,8,observation,text,clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,12,observation,text,opt -load-pass-plugin=results/p.so -passes=p-x86-koperation-data \
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,12,field,load-pass-plugin,results/p.so
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,12,field,passes,p-x86-koperation-data
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,25,observation,text,rejected: the latter reach a separate MC callback whose default implementation
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,29,observation,text,"and symbolic data expressions, require source lifting and are rejected here."
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,50,observation,text,P can also pass an existing parsed `MCInst` directly to
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,54,observation,text,the reviewed ABI. The `Expected<const OpcodeRecipe *>` result is an error for
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,57,observation,text,the shared encoder behind this API and the data pass's streamer. Neither API
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,67,observation,text,"The result is an error for unresolved fixups, null for an unreviewed encoding,"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,141,observation,text,discovered optional operations. The C++ pass continues to emit the same
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,146,observation,text,"pass, discover matching-image IDs from its manifest, then run the C++"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,158,observation,text,"Unified builds with `lowering.lifter` also invoke the C++ data pass once,"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,161,observation,text,that directory. A failed data pass stops preparation with its raw diagnostic.
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,178,observation,text,execution unmeasured in its host summary.
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,3,observation,text,`inventory_pass.cpp` runs in Kbuild beside E2's `ir_pass.cpp`. It emits typed
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,23,observation,text,pass in the build. This is an inventory of statically discoverable table-backed
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,39,observation,text,bounded type result and provider. Per-call rows are in raw
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,44,observation,text,to constant-offset struct stores. Pass that report as `--table-flow-report`
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,53,observation,text,`caller_result_uses`; a store into caller memory stops the trace.
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,68,observation,text,sh tools/ownership/build-ir-pass.sh results/p-planner-20261001/ownership-current.so
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,91,observation,text,pass the exact `vmlinux` used for the in-Kbuild records:
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,105,observation,text,were tried in KVM. None reached the verifier or a takeover: 23 fail external
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,110,observation,text,Round 4 reuses M2's `ebpfos-arena-abi` LLVM pass after retargeting and links
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,114,observation,text,`p-x86-aggregate-imports` pass also converts by-value aggregate arguments
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,120,observation,text,"one at missing program type, and one at no program. The full M2 pass alone"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,136,observation,text,the Linux error code. The pass removes the paired x86 `rsp` read/write
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,146,observation,text,result slot to zero for the fault path and removes only the paired x86 `rsp`
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,161,observation,text,"pass was removed. Of the 30 current call-ABI stops, a diagnostic grouping"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,167,observation,text,Round 9 applies U's committed `u-bound-imports` pass after M2's arena ABI
+v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/README.md,168,observation,text,"pass, using U's generated `pairs.tsv`. The pass renames only bound `fget`"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,rows,6
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,columns.length,1
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows.length,6
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[0].length,1
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[0][0],"# Owned array cardinality is a semantic ownership fact, not encoded in BTF."
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[1].length,1
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[1][0],# owner_type pointer_field scalar_count_field
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[2].length,1
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[2][0],pipe_inode_info bufs ring_size
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[3].length,1
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[3][0],"# BTF calls private an integer, but pipe_buf_operations can use it as an"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[4].length,1
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[4][0],# opaque pointer. Only the zero-valued anonymous-buffer case is portable.
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[5].length,1
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[5][0],zero pipe_buffer private
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/README.md,3,observation,text,`version_pass.cpp` reads old/new BTF through libbpf and emits
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/README.md,6,observation,text,reorders need no added field; unchanged layouts and unsupported field changes
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/README.md,58,observation,text,"restrictions on undeclared deletion, unsupported types and bitfields remain"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/README.md,61,observation,text,Build with `build-version-pass.sh OUTPUT`. Test with
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/README.md,62,observation,text,`python3 test_version_pass.py OUTPUT`. Native execution in this test is a
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/README.md,64,observation,text,compiled to eBPF and admitted with its complete runtime closure.
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/README.md,78,observation,text,The M2 [migration prerequisite](../../../docs/idioms/component-switching.md#admitted-migration-prerequisite-2026-10-07)
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/README.md,108,observation,text,"retained values (160 valid, 224 invalid). The report independently checks all"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/README.md,117,observation,text,callers pass canonical stock admission; separate four-vCPU native/eBPF guests
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/README.md,118,observation,text,"match 768 cases per caller, including complete post-states and invalid requests."
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/README.md,142,observation,text,"reverse projections,224 invalid extent/null/overlap requests and80"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/README.md,158,observation,text,invalid requests with unchanged target. The report independently reconstructs
+v-pointer-joins-20261009/core-observations.json,0,json,.length,2
+v-pointer-joins-20261009/core-observations.json,0,json,[0].label,baseline
+v-pointer-joins-20261009/core-observations.json,0,json,[0].checked_reads,0
+v-pointer-joins-20261009/core-observations.json,0,json,[0].local_allocations,1
+v-pointer-joins-20261009/core-observations.json,0,json,[0].real_calls.mas_walk,1
+v-pointer-joins-20261009/core-observations.json,0,json,[0].real_calls.mas_prev,2
+v-pointer-joins-20261009/core-observations.json,0,json,[0].real_calls.reusable_anon_vma,2
+v-pointer-joins-20261009/core-observations.json,0,json,[1].label,repaired
+v-pointer-joins-20261009/core-observations.json,0,json,[1].checked_reads,2
+v-pointer-joins-20261009/core-observations.json,0,json,[1].local_allocations,1
+v-pointer-joins-20261009/core-observations.json,0,json,[1].real_calls.mas_walk,1
+v-pointer-joins-20261009/core-observations.json,0,json,[1].real_calls.mas_prev,2
+v-pointer-joins-20261009/core-observations.json,0,json,[1].real_calls.reusable_anon_vma,2

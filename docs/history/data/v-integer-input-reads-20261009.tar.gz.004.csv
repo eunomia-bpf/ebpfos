@@ -1,0 +1,1274 @@
+member,line_in_preview,record,key,value
+v-integer-input-reads-20261009/after-pack.log,2068,observation,text,pointer_result_abi __ebpfos_null_args_perf_event_alloc_5_6
+v-integer-input-reads-20261009/after-pack.log,2069,observation,text,pointer_result_abi __ebpfos_null_args_perf_event_alloc_2_4_5_6
+v-integer-input-reads-20261009/after-pack.log,2070,observation,text,pointer_result_abi __ebpfos_null_args_perf_event_alloc_4_5_6
+v-integer-input-reads-20261009/after-pack.log,2071,observation,text,pointer_result_abi __ebpfos_null_args_perf_event_alloc_3_4
+v-integer-input-reads-20261009/after-pack.log,2072,observation,text,pointer_result_abi __ebpfos_null_args___btf_resolve_size_3_4_5_6
+v-integer-input-reads-20261009/after-pack.log,2073,observation,text,pointer_result_abi __ebpfos_null_args_call_usermodehelper_setup_4_5_6
+v-integer-input-reads-20261009/after-pack.log,2074,observation,text,pointer_result_abi __ebpfos_null_args_parse_args_6
+v-integer-input-reads-20261009/after-pack.log,2075,observation,text,pointer_result_abi __ebpfos_null_args_parse_args_2_6
+v-integer-input-reads-20261009/before-v_read_integer_word-type.log,1,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-integer-input-reads-20261009/regression-final/integer-inputs-original-ir.log,192,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !23, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/regression-final/integer-inputs-original-ir.log,219,observation,text,"!29 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/regression-final/integer-inputs-original-ir.log,252,observation,text,"!62 = !DILocalVariable(name: ""result"", scope: !57, file: !3, line: 8, type: !7)"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,.length,33
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[0].argv.length,9
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[0].argv[0],clang-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[0].argv[1],-target
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[0].argv[2],bpf
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[0].argv[3],-O2
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[0].argv[4],-g
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[0].argv[5],-c
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[0].argv[6],results/v-integer-input-reads-20261009/regression-final/image.c
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[0].argv[7],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[0].argv[8],results/v-integer-input-reads-20261009/regression-final/image.o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[0].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[1].argv.length,11
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[1].argv[0],clang-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[1].argv[1],-O2
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[1].argv[2],-g
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[1].argv[3],-fno-delete-null-pointer-checks
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[1].argv[4],-emit-llvm
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[1].argv[5],-c
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[1].argv[6],-target
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[1].argv[7],bpf
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[1].argv[8],results/v-integer-input-reads-20261009/regression-final/source.c
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[1].argv[9],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[1].argv[10],results/v-integer-input-reads-20261009/regression-final/source.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[1].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[2].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[2].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[2].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[2].argv[3],results/v-integer-input-reads-20261009/regression-final/source.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[2].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[2].argv[5],results/v-integer-input-reads-20261009/regression-final/chains.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[2].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[3].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[3].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[3].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[3].argv[3],results/v-integer-input-reads-20261009/regression-final/chains.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[3].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[3].argv[5],results/v-integer-input-reads-20261009/regression-final/repeat.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[3].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[4].argv.length,4
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[4].argv[1],results/v-integer-input-reads-20261009/regression-final/chains.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[4].argv[2],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[4].argv[3],-
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[4].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[5].argv.length,4
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[5].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[5].argv[1],results/v-integer-input-reads-20261009/regression-final/source.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[5].argv[2],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[5].argv[3],-
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[5].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[6].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[6].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[6].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[6].argv[3],results/v-integer-input-reads-20261009/regression-final/no-load-locations.ll
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[6].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[6].argv[5],results/v-integer-input-reads-20261009/regression-final/located.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[6].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[7].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[7].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[7].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[7].argv[3],results/v-integer-input-reads-20261009/regression-final/no-global-descriptions.ll
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[7].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[7].argv[5],results/v-integer-input-reads-20261009/regression-final/untyped.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[7].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[8].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[8].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[8].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[8].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[8].argv[3],results/v-integer-input-reads-20261009/regression-final/chains.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[8].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[8].argv[5],results/v-integer-input-reads-20261009/regression-final/typed.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[8].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[9].argv.length,4
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[9].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[9].argv[1],results/v-integer-input-reads-20261009/regression-final/typed.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[9].argv[2],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[9].argv[3],-
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[9].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[10].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[10].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[10].argv[1],"-passes=internalize,globaldce"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[10].argv[2],"-internalize-public-api-list=chain,guarded,volatile_chain,volatile_pointer_chain,barrier_chain,widths,unaligned,void_chain,volatile_void_chain,indirect_chain,array_chain,array_read,encoded,boxed_mask,boxed_trunc,volatile_box,boxed_count,numeric_choice,offset_read,subtract_read,volatile_offset,offset_merge,offset_loop,reinterpreted,integer_masked,integer_subtract,integer_choice,volatile_integer,integer_offset,boxed_selection,address_result,indirect_escape,high_mask,integer_narrow,narrowed_address,global_chain,global_volatile_chain,global_word,global_integer_chain,global_integer_mask,global_integer_offset,global_signed_integer,global_ordered_integer,array_read,__ebpfos_read_64_a8,__ebpfos_read_64_a8_volatile,__ebpfos_read_8_a8,__ebpfos_read_16_a2,__ebpfos_read_32_a4,__ebpfos_read_64_a1,__ebpfos_read_8_a1,__ebpfos_read_32_a4_volatile"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[10].argv[3],results/v-integer-input-reads-20261009/regression-final/typed.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[10].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[10].argv[5],results/v-integer-input-reads-20261009/regression-final/emitted.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[10].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[11].argv.length,7
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[11].argv[0],llc-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[11].argv[1],-mtriple=bpf
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[11].argv[2],-mcpu=v3
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[11].argv[3],-filetype=obj
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[11].argv[4],results/v-integer-input-reads-20261009/regression-final/emitted.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[11].argv[5],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[11].argv[6],results/v-integer-input-reads-20261009/regression-final/program.o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[11].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[12].argv.length,11
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[12].argv[0],clang-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[12].argv[1],-O2
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[12].argv[2],-g
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[12].argv[3],-fno-delete-null-pointer-checks
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[12].argv[4],-emit-llvm
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[12].argv[5],-c
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[12].argv[6],-target
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[12].argv[7],bpf
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[12].argv[8],results/v-integer-input-reads-20261009/regression-final/other.c
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[12].argv[9],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[12].argv[10],results/v-integer-input-reads-20261009/regression-final/other.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[12].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[13].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[13].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[13].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[13].argv[2],"-passes=ebpfos-btf-types,verify"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[13].argv[3],results/v-integer-input-reads-20261009/regression-final/other.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[13].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[13].argv[5],results/v-integer-input-reads-20261009/regression-final/other-typed.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[13].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[14].argv.length,5
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[14].argv[0],llvm-link-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[14].argv[1],results/v-integer-input-reads-20261009/regression-final/emitted.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[14].argv[2],results/v-integer-input-reads-20261009/regression-final/other-typed.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[14].argv[3],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[14].argv[4],results/v-integer-input-reads-20261009/regression-final/linked.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[14].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[15].argv.length,4
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[15].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[15].argv[1],results/v-integer-input-reads-20261009/regression-final/linked.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[15].argv[2],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[15].argv[3],-
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[15].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[16].argv.length,7
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[16].argv[0],llc-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[16].argv[1],-mtriple=bpf
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[16].argv[2],-mcpu=v3
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[16].argv[3],-filetype=obj
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[16].argv[4],results/v-integer-input-reads-20261009/regression-final/linked.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[16].argv[5],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[16].argv[6],results/v-integer-input-reads-20261009/regression-final/linked.o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[16].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[17].argv.length,9
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[17].argv[0],clang-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[17].argv[1],-O2
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[17].argv[2],-g
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[17].argv[3],-fno-delete-null-pointer-checks
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[17].argv[4],-emit-llvm
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[17].argv[5],-c
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[17].argv[6],results/v-integer-input-reads-20261009/regression-final/source.c
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[17].argv[7],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[17].argv[8],results/v-integer-input-reads-20261009/regression-final/native.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[17].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[18].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[18].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[18].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[18].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[18].argv[3],results/v-integer-input-reads-20261009/regression-final/native.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[18].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[18].argv[5],results/v-integer-input-reads-20261009/regression-final/native-after.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[18].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[19].argv.length,3
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[19].argv[0],llvm-diff-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[19].argv[1],results/v-integer-input-reads-20261009/regression-final/native.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[19].argv[2],results/v-integer-input-reads-20261009/regression-final/native-after.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[19].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[20].argv.length,11
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[20].argv[0],clang-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[20].argv[1],-O2
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[20].argv[2],-g
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[20].argv[3],-fno-delete-null-pointer-checks
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[20].argv[4],-emit-llvm
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[20].argv[5],-c
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[20].argv[6],-target
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[20].argv[7],bpf
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[20].argv[8],results/v-integer-input-reads-20261009/regression-final/indices.c
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[20].argv[9],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[20].argv[10],results/v-integer-input-reads-20261009/regression-final/indices.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[20].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[21].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[21].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[21].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[21].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[21].argv[3],results/v-integer-input-reads-20261009/regression-final/indices.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[21].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[21].argv[5],results/v-integer-input-reads-20261009/regression-final/indices-checked.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[21].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[22].argv.length,4
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[22].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[22].argv[1],results/v-integer-input-reads-20261009/regression-final/indices-checked.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[22].argv[2],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[22].argv[3],-
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[22].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[23].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[23].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[23].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[23].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[23].argv[3],results/v-integer-input-reads-20261009/regression-final/indices-checked.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[23].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[23].argv[5],results/v-integer-input-reads-20261009/regression-final/indices-repeat.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[23].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[24].argv.length,11
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[24].argv[0],clang-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[24].argv[1],-O2
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[24].argv[2],-g
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[24].argv[3],-fno-delete-null-pointer-checks
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[24].argv[4],-emit-llvm
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[24].argv[5],-c
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[24].argv[6],-target
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[24].argv[7],bpf
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[24].argv[8],results/v-integer-input-reads-20261009/regression-final/integer-inputs.c
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[24].argv[9],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[24].argv[10],results/v-integer-input-reads-20261009/regression-final/integer-inputs.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[24].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[25].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[25].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[25].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[25].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[25].argv[3],results/v-integer-input-reads-20261009/regression-final/integer-inputs.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[25].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[25].argv[5],results/v-integer-input-reads-20261009/regression-final/integer-inputs-checked.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[25].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[26].argv.length,4
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[26].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[26].argv[1],results/v-integer-input-reads-20261009/regression-final/integer-inputs-checked.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[26].argv[2],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[26].argv[3],-
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[26].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[27].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[27].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[27].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[27].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[27].argv[3],results/v-integer-input-reads-20261009/regression-final/integer-inputs-checked.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[27].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[27].argv[5],results/v-integer-input-reads-20261009/regression-final/integer-inputs-repeat.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[27].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[28].argv.length,4
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[28].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[28].argv[1],results/v-integer-input-reads-20261009/regression-final/integer-inputs.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[28].argv[2],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[28].argv[3],-
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[28].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[29].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[29].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[29].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[29].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[29].argv[3],results/v-integer-input-reads-20261009/regression-final/integer-inputs-word-abi.ll
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[29].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[29].argv[5],results/v-integer-input-reads-20261009/regression-final/integer-inputs-word-abi.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[29].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[30].argv.length,4
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[30].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[30].argv[1],results/v-integer-input-reads-20261009/regression-final/integer-inputs-word-abi.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[30].argv[2],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[30].argv[3],-
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[30].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[31].argv.length,6
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[31].argv[0],opt-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[31].argv[1],"-passes=internalize,globaldce"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[31].argv[2],"-internalize-public-api-list=integer_input,integer_offset_input,integer_register,signed_integer_input,narrow_integer_input"
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[31].argv[3],results/v-integer-input-reads-20261009/regression-final/integer-inputs-checked.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[31].argv[4],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[31].argv[5],results/v-integer-input-reads-20261009/regression-final/integer-inputs-emitted.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[31].returncode,0
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[32].argv.length,7
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[32].argv[0],llc-18
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[32].argv[1],-mtriple=bpf
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[32].argv[2],-mcpu=v3
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[32].argv[3],-filetype=obj
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[32].argv[4],results/v-integer-input-reads-20261009/regression-final/integer-inputs-emitted.bc
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[32].argv[5],-o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[32].argv[6],results/v-integer-input-reads-20261009/regression-final/integer-inputs.o
+v-integer-input-reads-20261009/regression-final/commands.json,0,json,[32].returncode,0
+v-integer-input-reads-20261009/regression-final/linked-ir.log,679,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !40, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/regression-final/linked-ir.log,757,observation,text,"!80 = distinct !DICompileUnit(language: DW_LANG_C11, file: !81, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/regression-final/linked-ir.log,760,observation,text,"!83 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/regression-final/linked-ir.log,825,observation,text,"!148 = !DILocalVariable(name: ""result"", scope: !144, file: !3, line: 16, type: !8)"
+v-integer-input-reads-20261009/regression-final/linked-ir.log,960,observation,text,"!283 = distinct !DISubprogram(name: ""address_result"", scope: !3, file: !3, line: 33, type: !272, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !284)"
+v-integer-input-reads-20261009/regression-final/chains-ir.log,998,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !40, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/regression-final/chains-ir.log,1081,observation,text,"!85 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/regression-final/chains-ir.log,1121,observation,text,"!125 = !DILocalVariable(name: ""result"", scope: !121, file: !3, line: 16, type: !8)"
+v-integer-input-reads-20261009/regression-final/chains-ir.log,1256,observation,text,"!260 = distinct !DISubprogram(name: ""address_result"", scope: !3, file: !3, line: 33, type: !261, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !263)"
+v-integer-input-reads-20261009/regression-final/chains-ir.log,1463,observation,text,"!467 = !DILocalVariable(name: ""result"", scope: !463, file: !3, line: 85, type: !8)"
+v-integer-input-reads-20261009/regression-final/indices-ir.log,181,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !17, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/regression-final/indices-ir.log,204,observation,text,"!25 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/regression-final/source-ir.log,899,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !40, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/regression-final/source-ir.log,980,observation,text,"!83 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/regression-final/source-ir.log,1031,observation,text,"!134 = !DILocalVariable(name: ""result"", scope: !130, file: !3, line: 16, type: !8)"
+v-integer-input-reads-20261009/regression-final/source-ir.log,1162,observation,text,"!265 = distinct !DISubprogram(name: ""address_result"", scope: !3, file: !3, line: 33, type: !266, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !268)"
+v-integer-input-reads-20261009/regression-final/source-ir.log,1368,observation,text,"!471 = !DILocalVariable(name: ""result"", scope: !467, file: !3, line: 85, type: !8)"
+v-integer-input-reads-20261009/regression-final/integer-inputs-ir.log,236,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !23, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/regression-final/integer-inputs-ir.log,265,observation,text,"!31 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/regression-final/integer-inputs-ir.log,292,observation,text,"!58 = !DILocalVariable(name: ""result"", scope: !53, file: !3, line: 8, type: !7)"
+v-integer-input-reads-20261009/regression-final/integer-inputs-word-abi-ir.log,229,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !23, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/regression-final/integer-inputs-word-abi-ir.log,258,observation,text,"!31 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/regression-final/integer-inputs-word-abi-ir.log,289,observation,text,"!62 = !DILocalVariable(name: ""result"", scope: !57, file: !3, line: 8, type: !7)"
+v-integer-input-reads-20261009/regression-final/typed-ir.log,998,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !40, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/regression-final/typed-ir.log,1081,observation,text,"!85 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/regression-final/typed-ir.log,1131,observation,text,"!135 = !DILocalVariable(name: ""result"", scope: !131, file: !3, line: 16, type: !8)"
+v-integer-input-reads-20261009/regression-final/typed-ir.log,1282,observation,text,"!286 = distinct !DISubprogram(name: ""address_result"", scope: !3, file: !3, line: 33, type: !275, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !287)"
+v-integer-input-reads-20261009/regression-final/typed-ir.log,1522,observation,text,"!526 = !DILocalVariable(name: ""result"", scope: !522, file: !3, line: 85, type: !8)"
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,loads_outlined,75
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,widths.length,4
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,widths[0],8
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,widths[1],16
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,widths[2],32
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,widths[3],64
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,source_integer_address_inputs,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,scalar_integer_input_abi_unchanged,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,integer_origins_exclude_pointer_conversions_loaded_words_and_annotations,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,volatile_and_alignment_preserved,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,barriers_preserved,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,no_readonly_attribute_required,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,global_untrusted_void_contracts,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,source_global_cell_loads_retained,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,global_descendant_reads_outlined,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,global_integer_address_words,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,signed_words_and_volatile_observations_preserved,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,global_integer_writes_escapes_unknowns_atomics_narrow_and_annotated_words_excluded,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,void_indirect_and_array_source_inputs,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,inner_type_tags_retained,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,numeric_pointer_field_conversions,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,integer_casts_masks_and_intrinsics,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,full_width_read_only_address_offsets_and_joins,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,low_tag_masks_and_integer_storage_decoders,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,boolean_discriminators_preserve_address_choices,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,source_full_width_masks_retained,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,actual_nonword_intermediates_excluded,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,numeric_indices_follow_same_read_graph,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,narrow_integer_indices_preserved,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,indexed_writes_atomic_reads_unknowns_escapes_and_unrelated_tagged_bases_excluded,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,stores_and_unknown_calls_excluded,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,writes_atomic_reads_escapes_and_annotations_excluded,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,source_signatures_retained,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,odr_reads_merged,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,idempotent,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,native_unchanged,true
+v-integer-input-reads-20261009/regression-final/summary.json,0,json,stock_admission_claim,false
+v-integer-input-reads-20261009/regression-final/other-lower.log,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,arch_prepare_bpf_trampoline,"define hidden i32 @arch_prepare_bpf_trampoline(ptr noundef %0, ptr noundef %1, ptr noundef ""ebpfos.address.value""=""i64"" %2, ptr nocapture noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %3, i32 noundef %4, ptr nocapture noundef readonly %5, ptr noundef %6) local_unnamed_addr #10 align 16 !dbg !2405936 !ebpfos.source.value-abi !2413698 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,proc_uint_conv,"define hidden i32 @proc_uint_conv(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %3, i1 noundef zeroext %4, ptr nocapture noundef readonly %5, ptr nocapture noundef readonly %6) local_unnamed_addr #10 align 16 !dbg !2464537 !ebpfos.source.value-abi !2465681 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,__ftrace_set_clr_event,"define internal fastcc i32 @__ftrace_set_clr_event(ptr noundef %0, ptr noundef ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %1, ptr noundef ""ebpfos.read.graph""=""read"" %2, ptr noundef ""ebpfos.read.graph""=""read"" %3, i32 noundef %4, ptr noundef ""ebpfos.read.graph""=""read"" %5) unnamed_addr #0 align 16 !dbg !2883266 !ebpfos.source.value-abi !2883277 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,__ftrace_set_clr_event_nolock,"define internal fastcc i32 @__ftrace_set_clr_event_nolock(ptr noundef readonly %0, ptr noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %1, ptr noundef readonly ""ebpfos.read.graph""=""read"" %2, ptr noundef readonly ""ebpfos.read.graph""=""read"" %3, i32 noundef %4, ptr noundef ""ebpfos.read.graph""=""read"" %5) unnamed_addr #0 align 16 !dbg !2883335 !ebpfos.source.value-abi !2883277 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,bpf_get_uprobe_info,"define hidden noundef i32 @bpf_get_uprobe_info(ptr nocapture noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %0, ptr nocapture noundef writeonly ""ebpfos.scalar.writer.extent""=""4"" %1, ptr nocapture noundef writeonly %2, ptr nocapture noundef writeonly ""ebpfos.scalar.writer.extent""=""8"" %3, ptr nocapture noundef writeonly ""ebpfos.scalar.writer.extent""=""8"" %4, i1 noundef zeroext %5) local_unnamed_addr #170 align 16 !dbg !2946929 !ebpfos.source.value-abi !2946944 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,process_kf_arg_ptr_to_btf_id,"define internal fastcc noundef i32 @process_kf_arg_ptr_to_btf_id(ptr noundef %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %2, ptr noundef %3, i32 noundef %4, ptr nocapture noundef nonnull readonly %5, i32 noundef %6) unnamed_addr #10 align 16 !dbg !3008620 !ebpfos.source.value-abi !3008640 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,sanitize_ptr_alu,"define internal fastcc i32 @sanitize_ptr_alu(ptr noundef %0, ptr nocapture noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %1, ptr noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %2, ptr nocapture noundef readonly ""ebpfos.read.graph""=""read"" %3, ptr noundef %4, ptr nocapture noundef nonnull %5, i1 noundef zeroext %6) unnamed_addr #10 align 16 !dbg !3016666 !ebpfos.source.value-abi !3016693 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,seq_print_delegate_opts,"define internal fastcc void @seq_print_delegate_opts(ptr nocapture noundef %0, ptr noundef nonnull %1, ptr noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %2, ptr noundef readonly ""ebpfos.read.graph""=""read"" %3, ptr nocapture noundef nonnull readonly ""ebpfos.read.graph""=""read"" %4, i64 noundef %5, i64 noundef %6) unnamed_addr #35 align 16 !dbg !3021811 !ebpfos.source.value-abi !3021829 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,btf_find_field_one,"define internal fastcc i32 @btf_find_field_one(ptr noundef %0, ptr noundef %1, ptr noundef ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %2, i32 noundef %3, i32 noundef %4, i32 noundef %5, i32 noundef %6, ptr nocapture noundef nonnull ""ebpfos.scalar.writer.extent""=""4"" %7, ptr nocapture noundef %8, i32 noundef %9, i32 noundef %10) unnamed_addr #10 align 16 !dbg !3142067 !ebpfos.source.value-abi !3142090 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,bpf_core_match_member,"define internal fastcc i32 @bpf_core_match_member(ptr nocapture noundef readonly ""ebpfos.read.graph""=""read"" %0, ptr nocapture noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %1, ptr nocapture noundef readonly %2, i32 noundef %3, ptr nocapture noundef %4, ptr nocapture noundef writeonly ""ebpfos.scalar.writer.extent""=""4"" %5) unnamed_addr #227 align 16 !dbg !3188765 !ebpfos.source.value-abi !3188793 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,bpf_core_calc_relo,"define internal fastcc noundef i32 @bpf_core_calc_relo(ptr noundef %0, ptr nocapture noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %1, i32 noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %5) unnamed_addr #10 align 16 !dbg !3189062 !ebpfos.source.value-abi !3189080 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,set_ps_flags,"define internal fastcc void @set_ps_flags(ptr nocapture noundef ""ebpfos.record.writer.extent""=""352"" %0, ptr noundef ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %1) unnamed_addr #37 align 16 !dbg !3397313 !ebpfos.source.value-abi !3397319 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,is_free_buddy_page,"define hidden zeroext i1 @is_free_buddy_page(ptr noundef ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %0) #57 align 16 !dbg !3578151 !ebpfos.source.value-abi !3578162 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,__next_mem_range_rev,"define hidden void @__next_mem_range_rev(ptr nocapture noundef ""ebpfos.scalar.writer.extent""=""8"" %0, i32 %1, i32 noundef %2, ptr noundef ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %3, ptr noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %4, ptr noundef writeonly %5, ptr noundef writeonly %6, ptr noundef writeonly %7) local_unnamed_addr #76 section "".init.text"" align 16 !dbg !3595476 !ebpfos.source.value-abi !3595513 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,__next_mem_range,"define hidden void @__next_mem_range(ptr nocapture noundef ""ebpfos.scalar.writer.extent""=""8"" %0, i32 %1, i32 noundef %2, ptr noundef ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %3, ptr noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %4, ptr noundef writeonly %5, ptr noundef writeonly %6, ptr noundef writeonly %7) local_unnamed_addr #41 align 16 !dbg !3595680 !ebpfos.source.value-abi !3595513 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,vfs_path_parent_lookup,"define hidden i32 @vfs_path_parent_lookup(ptr noundef %0, i32 noundef %1, ptr nocapture noundef writeonly ""ebpfos.record.writer.extent""=""16"" %2, ptr nocapture noundef writeonly %3, ptr nocapture noundef writeonly ""ebpfos.scalar.writer.extent""=""4"" %4, ptr noundef ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %5) #10 align 16 !dbg !3659093 !ebpfos.source.value-abi !3659103 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,__filename_parentat,"define internal fastcc i32 @__filename_parentat(i32 noundef %0, ptr noundef %1, i32 noundef %2, ptr nocapture noundef writeonly ""ebpfos.record.writer.extent""=""16"" %3, ptr nocapture noundef writeonly %4, ptr nocapture noundef writeonly ""ebpfos.scalar.writer.extent""=""4"" %5, ptr noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %6) unnamed_addr #10 align 16 !dbg !3659107 !ebpfos.source.value-abi !3659120 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,simple_xattr_set_limited,"define hidden i32 @simple_xattr_set_limited(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %3, ptr noundef %4, i64 noundef %5, i32 noundef %6) local_unnamed_addr #10 align 16 !dbg !3741842 !ebpfos.source.value-abi !3741860 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,find_entry,"define internal fastcc noundef ptr @find_entry(ptr nocapture noundef nonnull writeonly %0, ptr ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %.88.val, ptr nocapture noundef readonly ""ebpfos.read.graph""=""read"" %1, i32 noundef %2) unnamed_addr #41 align 16 !dbg !3885203 !ebpfos.source.value-abi !3885221 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,find_subdir,"define internal fastcc ptr @find_subdir(ptr ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %.88.val, ptr nocapture noundef readonly ""ebpfos.read.graph""=""read"" %0, i32 noundef %1) unnamed_addr #41 align 16 !dbg !3885281 !ebpfos.source.value-abi !3885292 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,sha256_finup_2x_sequential,"define internal fastcc void @sha256_finup_2x_sequential(ptr nocapture noundef nonnull readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %0, ptr noundef %1, ptr noundef %2, i64 noundef %3, ptr nocapture noundef writeonly %4, ptr nocapture noundef writeonly %5) unnamed_addr #18 align 16 !dbg !3950845 !ebpfos.source.value-abi !3950856 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,ZSTD_buildFSETable,"define hidden void @ZSTD_buildFSETable(ptr nocapture noundef %0, ptr nocapture noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %1, i32 noundef %2, ptr nocapture noundef readonly ""ebpfos.read.graph""=""read"" %3, ptr nocapture noundef readonly ""ebpfos.read.graph""=""read"" %4, i32 noundef %5, ptr nocapture noundef %6, i64 %7, i32 noundef %8) local_unnamed_addr #93 align 16 !dbg !3978221 !ebpfos.source.value-abi !3978237 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,ZSTD_buildFSETable_body_bmi2,"define internal fastcc void @ZSTD_buildFSETable_body_bmi2(ptr nocapture noundef %0, ptr nocapture noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %1, i32 noundef %2, ptr nocapture noundef readonly ""ebpfos.read.graph""=""read"" %3, ptr nocapture noundef readonly ""ebpfos.read.graph""=""read"" %4, i32 noundef %5, ptr nocapture noundef %6) unnamed_addr #266 align 16 !dbg !3978487 !ebpfos.source.value-abi !3978499 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,acpi_get_ref_args,"define internal fastcc noundef i32 @acpi_get_ref_args(ptr noundef writeonly %0, ptr noundef %1, ptr noundef ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %2, ptr nocapture noundef nonnull %3, ptr noundef nonnull readnone %4, i64 noundef %5) unnamed_addr #37 align 16 !dbg !4067520 !ebpfos.source.value-abi !4067536 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,__platform_create_bundle,"define hidden ptr @__platform_create_bundle(ptr noundef %0, ptr noundef %1, ptr noundef ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %2, i32 noundef %3, ptr noundef %4, i64 noundef %5, ptr noundef %6) #12 section "".init.text"" align 16 !dbg !4394277 !ebpfos.source.value-abi !4394293 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,trace_event_raw_event_devres,"define internal void @trace_event_raw_event_devres(ptr noundef %0, ptr nocapture noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %1, ptr noundef %2, ptr noundef %3, ptr noundef readonly %4, i64 noundef %5) #0 align 16 !dbg !4413899 !ebpfos.source.value-abi !4413912 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,perf_trace_devres,"define internal void @perf_trace_devres(ptr noundef %0, ptr nocapture noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %1, ptr noundef %2, ptr noundef %3, ptr noundef readonly %4, i64 noundef %5) #0 align 16 !dbg !4414098 !ebpfos.source.value-abi !4413912 {"
+v-integer-input-reads-20261009/before-slot-headers.json,0,json,thermal_zone_device_register_with_trips,"define hidden ptr @thermal_zone_device_register_with_trips(ptr noundef %0, ptr noundef readonly ""ebpfos.address.value""=""read"" ""ebpfos.read.graph""=""read"" %1, i32 noundef %2, ptr noundef %3, ptr noundef readonly %4, ptr noundef readonly %5, i32 noundef %6, i32 noundef %7) #10 align 16 !dbg !4488710 !ebpfos.source.value-abi !4488769 {"
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,rows,1
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,columns.length,5
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,columns[0],id
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,columns[1],function
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,columns[2],callees
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,columns[3],indirect
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,columns[4],assembly
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,malformed_rows,0
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,schema_known,true
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,schema_source,named header
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,outcomes.length,0
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,small_rows.length,1
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,small_rows[0].length,5
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,small_rows[0][0],2247
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,small_rows[0][1],native_apic_mem_read
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,small_rows[0][2],
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,small_rows[0][3],0
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,small_rows[0][4],1
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,rows,1
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,columns.length,5
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,columns[0],id
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,columns[1],function
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,columns[2],callees
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,columns[3],indirect
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,columns[4],assembly
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,malformed_rows,0
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,schema_known,true
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,schema_source,named header
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,outcomes.length,0
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,small_rows.length,1
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,small_rows[0].length,5
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,small_rows[0][0],20821
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,small_rows[0][1],ip6_compressed_string
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,small_rows[0][2],ip4_string
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,small_rows[0][3],0
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,small_rows[0][4],0
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,rows,1
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns.length,5
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[0],id
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[1],function
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[2],callees
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[3],indirect
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[4],assembly
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,malformed_rows,0
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,schema_known,true
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,schema_source,named header
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,outcomes.length,0
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows.length,1
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows[0].length,5
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows[0][0],2084
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows[0][1],apic_mem_wait_icr_idle
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows[0][2],
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows[0][3],0
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows[0][4],3
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,rows,1
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,columns.length,5
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,columns[0],id
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,columns[1],function
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,columns[2],callees
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,columns[3],indirect
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,columns[4],assembly
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,malformed_rows,0
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,schema_known,true
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,schema_source,named header
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,outcomes.length,0
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,small_rows.length,1
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,small_rows[0].length,5
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,small_rows[0][0],2247
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,small_rows[0][1],native_apic_mem_read
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,small_rows[0][2],
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,small_rows[0][3],0
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,small_rows[0][4],1
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,rows,1
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,columns.length,5
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,columns[0],id
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,columns[1],function
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,columns[2],callees
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,columns[3],indirect
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,columns[4],assembly
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,malformed_rows,0
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,schema_known,true
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,schema_source,named header
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,outcomes.length,0
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,small_rows.length,1
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,small_rows[0].length,5
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,small_rows[0][0],20821
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,small_rows[0][1],ip6_compressed_string
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,small_rows[0][2],ip4_string
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,small_rows[0][3],0
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,small_rows[0][4],0
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,rows,1
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns.length,5
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[0],id
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[1],function
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[2],callees
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[3],indirect
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[4],assembly
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,malformed_rows,0
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,schema_known,true
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,schema_source,named header
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,outcomes.length,0
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows.length,1
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows[0].length,5
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows[0][0],2084
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows[0][1],apic_mem_wait_icr_idle
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows[0][2],
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows[0][3],0
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,small_rows[0][4],3
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,.length,1
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].side,after
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv.length,31
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[0],python3
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[1],experiments/v-verifier/run-scalar-differential.py
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[2],--canonical
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[3],/workspaces/canonical/20261006-2d3e88d9f
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[4],--plugin
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[5],/workspaces/repository/.build/v-integer-input-reads-20261009/compiler/subprograms.so
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[6],--image
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[7],.build/kernel-x86_64/arch/x86/boot/bzImage
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[8],--control-source
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[9],/workspaces/repository/.build/v-integer-input-reads-20261009/control.c
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[10],--abi-plugin
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[11],/workspaces/repository/.build/v-integer-input-reads-20261009/compiler/abi.so
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[12],--export-test-helper
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[13],--entry
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[14],v_read_integer_word
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[15],--verifier-entry
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[16],__wk_btf_765f726561645f696e74656765725f776f7264
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[17],--cases
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[18],4096
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[19],--first-min
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[20],1
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[21],--first-max
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[22],64
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[23],--packet-plugin
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[24],/workspaces/repository/.build/v-integer-input-reads-20261009/pack-after.so
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[25],--bpf-control-bitcode
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[26],/workspaces/repository/.build/v-integer-input-reads-20261009/control-after/linked.bc
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[27],--build
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[28],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[29],--out
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].argv[30],/workspaces/repository/results/v-integer-input-reads-20261009/differential-after
+v-integer-input-reads-20261009/differential-final-commands.json,0,json,[0].returncode,0
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,is_valid_bugaddr.before,0
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,is_valid_bugaddr.after,1
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,is_valid_bugaddr.core,false
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,is_valid_bugaddr.WK_own_body,rejected
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,is_valid_bugaddr.WK_failure,R1 invalid mem access 'scalar'
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_task_pt_regs.before,0
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_task_pt_regs.after,1
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_task_pt_regs.core,false
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_task_pt_regs.WK_own_body,rejected
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_task_pt_regs.WK_failure,R1 invalid mem access 'scalar'
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_get_func_ip_tracing.before,0
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_get_func_ip_tracing.after,1
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_get_func_ip_tracing.core,false
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_get_func_ip_tracing.WK_own_body,rejected
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_get_func_ip_tracing.WK_failure,R1 invalid mem access 'scalar'
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_get_attach_cookie_pe.before,0
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_get_attach_cookie_pe.after,2
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_get_attach_cookie_pe.core,false
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_get_attach_cookie_pe.WK_own_body,rejected
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_get_attach_cookie_pe.WK_failure,R1 invalid mem access 'scalar'
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_arg.before,0
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_arg.after,2
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_arg.core,false
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_arg.WK_own_body,rejected
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_arg.WK_failure,R1 invalid mem access 'scalar'
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_ret.before,0
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_ret.after,2
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_ret.core,false
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_ret.WK_own_body,rejected
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_ret.WK_failure,R1 invalid mem access 'scalar'
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_arg_cnt.before,0
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_arg_cnt.after,1
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_arg_cnt.core,false
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_arg_cnt.WK_own_body,rejected
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,get_func_arg_cnt.WK_failure,R1 invalid mem access 'scalar'
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_kallsyms_lookup_name.before,0
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_kallsyms_lookup_name.after,1
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_kallsyms_lookup_name.core,false
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_kallsyms_lookup_name.WK_own_body,not_compiled
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_kallsyms_lookup_name.WK_failure,
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_dynptr_data.before,0
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_dynptr_data.after,4
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_dynptr_data.core,false
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_dynptr_data.WK_own_body,rejected
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_dynptr_data.WK_failure,R1 invalid mem access 'scalar'
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_ringbuf_query.before,0
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_ringbuf_query.after,10
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_ringbuf_query.core,false
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_ringbuf_query.WK_own_body,rejected
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_ringbuf_query.WK_failure,R1 invalid mem access 'scalar'
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_btf_find_by_name_kind.before,0
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_btf_find_by_name_kind.after,1
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_btf_find_by_name_kind.core,false
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_btf_find_by_name_kind.WK_own_body,not_checked
+v-integer-input-reads-20261009/whole-changed-readers.json,0,json,bpf_btf_find_by_name_kind.WK_failure,libbpf: failed to find BTF for extern 'bpf_find_btf_id' [46] section: -2
+v-integer-input-reads-20261009/preliminary-after-types.log,1,observation,text,"{""call_parameters"":8665,""container_relations"":74,""field_accesses"":87463,""fixed_memory_equalities"":0,""forward_enums"":4,""global_storage_roots"":7089,""import_prototypes"":0,""integer_pointer_values"":3176,""koperation_pointer_results"":0,""loop_pointer_values"":844,""pointer_exchanges"":0,""pointer_values"":120371,""prototypes"":214,""read_chain_loads"":11795,""same_object_pointer_differences"":35,""unused_pointer_operands"":365,""user_address_copies"":5}"
+v-integer-input-reads-20261009/whole-summary.json,0,json,before_reader_slot_functions,28
+v-integer-input-reads-20261009/whole-summary.json,0,json,after_reader_slot_functions,28
+v-integer-input-reads-20261009/whole-summary.json,0,json,new_reader_slot_functions.length,0
+v-integer-input-reads-20261009/whole-summary.json,0,json,lost_reader_slot_functions.length,0
+v-integer-input-reads-20261009/whole-summary.json,0,json,stock_admission_claim,false
+v-integer-input-reads-20261009/whole-commands.json,0,json,.length,6
+v-integer-input-reads-20261009/whole-commands.json,0,json,[0].argv.length,4
+v-integer-input-reads-20261009/whole-commands.json,0,json,[0].argv[0],opt-18
+v-integer-input-reads-20261009/whole-commands.json,0,json,[0].argv[1],-passes=verify
+v-integer-input-reads-20261009/whole-commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-integer-input-reads-20261009/whole-after/linked.bc
+v-integer-input-reads-20261009/whole-commands.json,0,json,[0].argv[3],-disable-output
+v-integer-input-reads-20261009/whole-commands.json,0,json,[0].returncode,0
+v-integer-input-reads-20261009/whole-commands.json,0,json,[1].argv.length,7
+v-integer-input-reads-20261009/whole-commands.json,0,json,[1].argv[0],opt-18
+v-integer-input-reads-20261009/whole-commands.json,0,json,[1].argv[1],-mtriple=bpf
+v-integer-input-reads-20261009/whole-commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/whole-commands.json,0,json,[1].argv[3],"-passes=ebpfos-btf-types,verify"
+v-integer-input-reads-20261009/whole-commands.json,0,json,[1].argv[4],/workspaces/repository/.build/v-integer-input-reads-20261009/whole-after/linked.bc
+v-integer-input-reads-20261009/whole-commands.json,0,json,[1].argv[5],-o
+v-integer-input-reads-20261009/whole-commands.json,0,json,[1].argv[6],/workspaces/repository/.build/v-integer-input-reads-20261009/whole-after/typed.bc
+v-integer-input-reads-20261009/whole-commands.json,0,json,[1].returncode,0
+v-integer-input-reads-20261009/whole-commands.json,0,json,[2].argv.length,8
+v-integer-input-reads-20261009/whole-commands.json,0,json,[2].argv[0],opt-18
+v-integer-input-reads-20261009/whole-commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-integer-input-reads-20261009/whole-commands.json,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/compiler/abi.so
+v-integer-input-reads-20261009/whole-commands.json,0,json,[2].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/pack-after.so
+v-integer-input-reads-20261009/whole-commands.json,0,json,[2].argv[4],"-passes=ebpfos-abi-debug,ebpfos-scalar-arg-packets,verify"
+v-integer-input-reads-20261009/whole-commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-integer-input-reads-20261009/whole-after/typed.bc
+v-integer-input-reads-20261009/whole-commands.json,0,json,[2].argv[6],-o
+v-integer-input-reads-20261009/whole-commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-integer-input-reads-20261009/whole-after/packed.bc
+v-integer-input-reads-20261009/whole-commands.json,0,json,[2].returncode,0
+v-integer-input-reads-20261009/whole-commands.json,0,json,[3].argv.length,9
+v-integer-input-reads-20261009/whole-commands.json,0,json,[3].argv[0],/workspaces/repository/.build/v-integer-input-reads-20261009/units-after
+v-integer-input-reads-20261009/whole-commands.json,0,json,[3].argv[1],--input
+v-integer-input-reads-20261009/whole-commands.json,0,json,[3].argv[2],/workspaces/repository/.build/v-integer-input-reads-20261009/whole-after/linked.bc
+v-integer-input-reads-20261009/whole-commands.json,0,json,[3].argv[3],--start
+v-integer-input-reads-20261009/whole-commands.json,0,json,[3].argv[4],2247
+v-integer-input-reads-20261009/whole-commands.json,0,json,[3].argv[5],--count
+v-integer-input-reads-20261009/whole-commands.json,0,json,[3].argv[6],1
+v-integer-input-reads-20261009/whole-commands.json,0,json,[3].argv[7],--out
+v-integer-input-reads-20261009/whole-commands.json,0,json,[3].argv[8],/workspaces/repository/.build/v-integer-input-reads-20261009/core/after/native_apic_mem_read
+v-integer-input-reads-20261009/whole-commands.json,0,json,[3].returncode,0
+v-integer-input-reads-20261009/whole-commands.json,0,json,[4].argv.length,9
+v-integer-input-reads-20261009/whole-commands.json,0,json,[4].argv[0],/workspaces/repository/.build/v-integer-input-reads-20261009/units-after
+v-integer-input-reads-20261009/whole-commands.json,0,json,[4].argv[1],--input
+v-integer-input-reads-20261009/whole-commands.json,0,json,[4].argv[2],/workspaces/repository/.build/v-integer-input-reads-20261009/whole-after/linked.bc
+v-integer-input-reads-20261009/whole-commands.json,0,json,[4].argv[3],--start
+v-integer-input-reads-20261009/whole-commands.json,0,json,[4].argv[4],2084
+v-integer-input-reads-20261009/whole-commands.json,0,json,[4].argv[5],--count
+v-integer-input-reads-20261009/whole-commands.json,0,json,[4].argv[6],1
+v-integer-input-reads-20261009/whole-commands.json,0,json,[4].argv[7],--out
+v-integer-input-reads-20261009/whole-commands.json,0,json,[4].argv[8],/workspaces/repository/.build/v-integer-input-reads-20261009/core/after/apic_mem_wait_icr_idle
+v-integer-input-reads-20261009/whole-commands.json,0,json,[4].returncode,0
+v-integer-input-reads-20261009/whole-commands.json,0,json,[5].argv.length,9
+v-integer-input-reads-20261009/whole-commands.json,0,json,[5].argv[0],/workspaces/repository/.build/v-integer-input-reads-20261009/units-after
+v-integer-input-reads-20261009/whole-commands.json,0,json,[5].argv[1],--input
+v-integer-input-reads-20261009/whole-commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-integer-input-reads-20261009/whole-after/linked.bc
+v-integer-input-reads-20261009/whole-commands.json,0,json,[5].argv[3],--start
+v-integer-input-reads-20261009/whole-commands.json,0,json,[5].argv[4],20821
+v-integer-input-reads-20261009/whole-commands.json,0,json,[5].argv[5],--count
+v-integer-input-reads-20261009/whole-commands.json,0,json,[5].argv[6],1
+v-integer-input-reads-20261009/whole-commands.json,0,json,[5].argv[7],--out
+v-integer-input-reads-20261009/whole-commands.json,0,json,[5].argv[8],/workspaces/repository/.build/v-integer-input-reads-20261009/core/after/ip6_compressed_string
+v-integer-input-reads-20261009/whole-commands.json,0,json,[5].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,.length,30
+v-integer-input-reads-20261009/chains/commands.json,0,json,[0].argv.length,9
+v-integer-input-reads-20261009/chains/commands.json,0,json,[0].argv[0],clang-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[0].argv[1],-target
+v-integer-input-reads-20261009/chains/commands.json,0,json,[0].argv[2],bpf
+v-integer-input-reads-20261009/chains/commands.json,0,json,[0].argv[3],-O2
+v-integer-input-reads-20261009/chains/commands.json,0,json,[0].argv[4],-g
+v-integer-input-reads-20261009/chains/commands.json,0,json,[0].argv[5],-c
+v-integer-input-reads-20261009/chains/commands.json,0,json,[0].argv[6],results/v-integer-input-reads-20261009/chains/image.c
+v-integer-input-reads-20261009/chains/commands.json,0,json,[0].argv[7],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[0].argv[8],results/v-integer-input-reads-20261009/chains/image.o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[0].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[1].argv.length,11
+v-integer-input-reads-20261009/chains/commands.json,0,json,[1].argv[0],clang-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[1].argv[1],-O2
+v-integer-input-reads-20261009/chains/commands.json,0,json,[1].argv[2],-g
+v-integer-input-reads-20261009/chains/commands.json,0,json,[1].argv[3],-fno-delete-null-pointer-checks
+v-integer-input-reads-20261009/chains/commands.json,0,json,[1].argv[4],-emit-llvm
+v-integer-input-reads-20261009/chains/commands.json,0,json,[1].argv[5],-c
+v-integer-input-reads-20261009/chains/commands.json,0,json,[1].argv[6],-target
+v-integer-input-reads-20261009/chains/commands.json,0,json,[1].argv[7],bpf
+v-integer-input-reads-20261009/chains/commands.json,0,json,[1].argv[8],results/v-integer-input-reads-20261009/chains/source.c
+v-integer-input-reads-20261009/chains/commands.json,0,json,[1].argv[9],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[1].argv[10],results/v-integer-input-reads-20261009/chains/source.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[1].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[2].argv.length,6
+v-integer-input-reads-20261009/chains/commands.json,0,json,[2].argv[0],opt-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/chains/commands.json,0,json,[2].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[2].argv[3],results/v-integer-input-reads-20261009/chains/source.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[2].argv[4],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[2].argv[5],results/v-integer-input-reads-20261009/chains/chains.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[2].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[3].argv.length,6
+v-integer-input-reads-20261009/chains/commands.json,0,json,[3].argv[0],opt-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/chains/commands.json,0,json,[3].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[3].argv[3],results/v-integer-input-reads-20261009/chains/chains.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[3].argv[4],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[3].argv[5],results/v-integer-input-reads-20261009/chains/repeat.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[3].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[4].argv.length,4
+v-integer-input-reads-20261009/chains/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[4].argv[1],results/v-integer-input-reads-20261009/chains/chains.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[4].argv[2],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[4].argv[3],-
+v-integer-input-reads-20261009/chains/commands.json,0,json,[4].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[5].argv.length,4
+v-integer-input-reads-20261009/chains/commands.json,0,json,[5].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[5].argv[1],results/v-integer-input-reads-20261009/chains/source.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[5].argv[2],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[5].argv[3],-
+v-integer-input-reads-20261009/chains/commands.json,0,json,[5].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[6].argv.length,6
+v-integer-input-reads-20261009/chains/commands.json,0,json,[6].argv[0],opt-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/chains/commands.json,0,json,[6].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[6].argv[3],results/v-integer-input-reads-20261009/chains/no-load-locations.ll
+v-integer-input-reads-20261009/chains/commands.json,0,json,[6].argv[4],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[6].argv[5],results/v-integer-input-reads-20261009/chains/located.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[6].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[7].argv.length,6
+v-integer-input-reads-20261009/chains/commands.json,0,json,[7].argv[0],opt-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/chains/commands.json,0,json,[7].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[7].argv[3],results/v-integer-input-reads-20261009/chains/no-global-descriptions.ll
+v-integer-input-reads-20261009/chains/commands.json,0,json,[7].argv[4],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[7].argv[5],results/v-integer-input-reads-20261009/chains/untyped.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[7].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[8].argv.length,6
+v-integer-input-reads-20261009/chains/commands.json,0,json,[8].argv[0],opt-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[8].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/chains/commands.json,0,json,[8].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[8].argv[3],results/v-integer-input-reads-20261009/chains/chains.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[8].argv[4],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[8].argv[5],results/v-integer-input-reads-20261009/chains/typed.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[8].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[9].argv.length,4
+v-integer-input-reads-20261009/chains/commands.json,0,json,[9].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[9].argv[1],results/v-integer-input-reads-20261009/chains/typed.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[9].argv[2],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[9].argv[3],-
+v-integer-input-reads-20261009/chains/commands.json,0,json,[9].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[10].argv.length,6
+v-integer-input-reads-20261009/chains/commands.json,0,json,[10].argv[0],opt-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[10].argv[1],"-passes=internalize,globaldce"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[10].argv[2],"-internalize-public-api-list=chain,guarded,volatile_chain,volatile_pointer_chain,barrier_chain,widths,unaligned,void_chain,volatile_void_chain,indirect_chain,array_chain,array_read,encoded,boxed_mask,boxed_trunc,volatile_box,boxed_count,numeric_choice,offset_read,subtract_read,volatile_offset,offset_merge,offset_loop,reinterpreted,integer_masked,integer_subtract,integer_choice,volatile_integer,integer_offset,boxed_selection,address_result,indirect_escape,high_mask,integer_narrow,narrowed_address,global_chain,global_volatile_chain,global_word,global_integer_chain,global_integer_mask,global_integer_offset,global_signed_integer,global_ordered_integer,array_read,__ebpfos_read_64_a8,__ebpfos_read_64_a8_volatile,__ebpfos_read_8_a8,__ebpfos_read_16_a2,__ebpfos_read_32_a4,__ebpfos_read_64_a1,__ebpfos_read_8_a1,__ebpfos_read_32_a4_volatile"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[10].argv[3],results/v-integer-input-reads-20261009/chains/typed.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[10].argv[4],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[10].argv[5],results/v-integer-input-reads-20261009/chains/emitted.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[10].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[11].argv.length,7
+v-integer-input-reads-20261009/chains/commands.json,0,json,[11].argv[0],llc-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[11].argv[1],-mtriple=bpf
+v-integer-input-reads-20261009/chains/commands.json,0,json,[11].argv[2],-mcpu=v3
+v-integer-input-reads-20261009/chains/commands.json,0,json,[11].argv[3],-filetype=obj
+v-integer-input-reads-20261009/chains/commands.json,0,json,[11].argv[4],results/v-integer-input-reads-20261009/chains/emitted.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[11].argv[5],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[11].argv[6],results/v-integer-input-reads-20261009/chains/program.o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[11].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[12].argv.length,11
+v-integer-input-reads-20261009/chains/commands.json,0,json,[12].argv[0],clang-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[12].argv[1],-O2
+v-integer-input-reads-20261009/chains/commands.json,0,json,[12].argv[2],-g
+v-integer-input-reads-20261009/chains/commands.json,0,json,[12].argv[3],-fno-delete-null-pointer-checks
+v-integer-input-reads-20261009/chains/commands.json,0,json,[12].argv[4],-emit-llvm
+v-integer-input-reads-20261009/chains/commands.json,0,json,[12].argv[5],-c
+v-integer-input-reads-20261009/chains/commands.json,0,json,[12].argv[6],-target
+v-integer-input-reads-20261009/chains/commands.json,0,json,[12].argv[7],bpf
+v-integer-input-reads-20261009/chains/commands.json,0,json,[12].argv[8],results/v-integer-input-reads-20261009/chains/other.c
+v-integer-input-reads-20261009/chains/commands.json,0,json,[12].argv[9],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[12].argv[10],results/v-integer-input-reads-20261009/chains/other.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[12].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[13].argv.length,6
+v-integer-input-reads-20261009/chains/commands.json,0,json,[13].argv[0],opt-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[13].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/chains/commands.json,0,json,[13].argv[2],"-passes=ebpfos-btf-types,verify"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[13].argv[3],results/v-integer-input-reads-20261009/chains/other.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[13].argv[4],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[13].argv[5],results/v-integer-input-reads-20261009/chains/other-typed.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[13].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[14].argv.length,5
+v-integer-input-reads-20261009/chains/commands.json,0,json,[14].argv[0],llvm-link-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[14].argv[1],results/v-integer-input-reads-20261009/chains/emitted.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[14].argv[2],results/v-integer-input-reads-20261009/chains/other-typed.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[14].argv[3],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[14].argv[4],results/v-integer-input-reads-20261009/chains/linked.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[14].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[15].argv.length,4
+v-integer-input-reads-20261009/chains/commands.json,0,json,[15].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[15].argv[1],results/v-integer-input-reads-20261009/chains/linked.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[15].argv[2],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[15].argv[3],-
+v-integer-input-reads-20261009/chains/commands.json,0,json,[15].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[16].argv.length,7
+v-integer-input-reads-20261009/chains/commands.json,0,json,[16].argv[0],llc-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[16].argv[1],-mtriple=bpf
+v-integer-input-reads-20261009/chains/commands.json,0,json,[16].argv[2],-mcpu=v3
+v-integer-input-reads-20261009/chains/commands.json,0,json,[16].argv[3],-filetype=obj
+v-integer-input-reads-20261009/chains/commands.json,0,json,[16].argv[4],results/v-integer-input-reads-20261009/chains/linked.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[16].argv[5],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[16].argv[6],results/v-integer-input-reads-20261009/chains/linked.o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[16].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[17].argv.length,9
+v-integer-input-reads-20261009/chains/commands.json,0,json,[17].argv[0],clang-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[17].argv[1],-O2
+v-integer-input-reads-20261009/chains/commands.json,0,json,[17].argv[2],-g
+v-integer-input-reads-20261009/chains/commands.json,0,json,[17].argv[3],-fno-delete-null-pointer-checks
+v-integer-input-reads-20261009/chains/commands.json,0,json,[17].argv[4],-emit-llvm
+v-integer-input-reads-20261009/chains/commands.json,0,json,[17].argv[5],-c
+v-integer-input-reads-20261009/chains/commands.json,0,json,[17].argv[6],results/v-integer-input-reads-20261009/chains/source.c
+v-integer-input-reads-20261009/chains/commands.json,0,json,[17].argv[7],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[17].argv[8],results/v-integer-input-reads-20261009/chains/native.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[17].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[18].argv.length,6
+v-integer-input-reads-20261009/chains/commands.json,0,json,[18].argv[0],opt-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[18].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/chains/commands.json,0,json,[18].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[18].argv[3],results/v-integer-input-reads-20261009/chains/native.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[18].argv[4],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[18].argv[5],results/v-integer-input-reads-20261009/chains/native-after.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[18].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[19].argv.length,3
+v-integer-input-reads-20261009/chains/commands.json,0,json,[19].argv[0],llvm-diff-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[19].argv[1],results/v-integer-input-reads-20261009/chains/native.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[19].argv[2],results/v-integer-input-reads-20261009/chains/native-after.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[19].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[20].argv.length,11
+v-integer-input-reads-20261009/chains/commands.json,0,json,[20].argv[0],clang-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[20].argv[1],-O2
+v-integer-input-reads-20261009/chains/commands.json,0,json,[20].argv[2],-g
+v-integer-input-reads-20261009/chains/commands.json,0,json,[20].argv[3],-fno-delete-null-pointer-checks
+v-integer-input-reads-20261009/chains/commands.json,0,json,[20].argv[4],-emit-llvm
+v-integer-input-reads-20261009/chains/commands.json,0,json,[20].argv[5],-c
+v-integer-input-reads-20261009/chains/commands.json,0,json,[20].argv[6],-target
+v-integer-input-reads-20261009/chains/commands.json,0,json,[20].argv[7],bpf
+v-integer-input-reads-20261009/chains/commands.json,0,json,[20].argv[8],results/v-integer-input-reads-20261009/chains/indices.c
+v-integer-input-reads-20261009/chains/commands.json,0,json,[20].argv[9],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[20].argv[10],results/v-integer-input-reads-20261009/chains/indices.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[20].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[21].argv.length,6
+v-integer-input-reads-20261009/chains/commands.json,0,json,[21].argv[0],opt-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[21].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/chains/commands.json,0,json,[21].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[21].argv[3],results/v-integer-input-reads-20261009/chains/indices.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[21].argv[4],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[21].argv[5],results/v-integer-input-reads-20261009/chains/indices-checked.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[21].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[22].argv.length,4
+v-integer-input-reads-20261009/chains/commands.json,0,json,[22].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[22].argv[1],results/v-integer-input-reads-20261009/chains/indices-checked.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[22].argv[2],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[22].argv[3],-
+v-integer-input-reads-20261009/chains/commands.json,0,json,[22].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[23].argv.length,6
+v-integer-input-reads-20261009/chains/commands.json,0,json,[23].argv[0],opt-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[23].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/chains/commands.json,0,json,[23].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[23].argv[3],results/v-integer-input-reads-20261009/chains/indices-checked.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[23].argv[4],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[23].argv[5],results/v-integer-input-reads-20261009/chains/indices-repeat.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[23].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[24].argv.length,11
+v-integer-input-reads-20261009/chains/commands.json,0,json,[24].argv[0],clang-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[24].argv[1],-O2
+v-integer-input-reads-20261009/chains/commands.json,0,json,[24].argv[2],-g
+v-integer-input-reads-20261009/chains/commands.json,0,json,[24].argv[3],-fno-delete-null-pointer-checks
+v-integer-input-reads-20261009/chains/commands.json,0,json,[24].argv[4],-emit-llvm
+v-integer-input-reads-20261009/chains/commands.json,0,json,[24].argv[5],-c
+v-integer-input-reads-20261009/chains/commands.json,0,json,[24].argv[6],-target
+v-integer-input-reads-20261009/chains/commands.json,0,json,[24].argv[7],bpf
+v-integer-input-reads-20261009/chains/commands.json,0,json,[24].argv[8],results/v-integer-input-reads-20261009/chains/integer-inputs.c
+v-integer-input-reads-20261009/chains/commands.json,0,json,[24].argv[9],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[24].argv[10],results/v-integer-input-reads-20261009/chains/integer-inputs.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[24].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[25].argv.length,6
+v-integer-input-reads-20261009/chains/commands.json,0,json,[25].argv[0],opt-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[25].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/chains/commands.json,0,json,[25].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[25].argv[3],results/v-integer-input-reads-20261009/chains/integer-inputs.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[25].argv[4],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[25].argv[5],results/v-integer-input-reads-20261009/chains/integer-inputs-checked.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[25].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[26].argv.length,4
+v-integer-input-reads-20261009/chains/commands.json,0,json,[26].argv[0],llvm-dis-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[26].argv[1],results/v-integer-input-reads-20261009/chains/integer-inputs-checked.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[26].argv[2],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[26].argv[3],-
+v-integer-input-reads-20261009/chains/commands.json,0,json,[26].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[27].argv.length,6
+v-integer-input-reads-20261009/chains/commands.json,0,json,[27].argv[0],opt-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[27].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/chains/commands.json,0,json,[27].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[27].argv[3],results/v-integer-input-reads-20261009/chains/integer-inputs-checked.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[27].argv[4],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[27].argv[5],results/v-integer-input-reads-20261009/chains/integer-inputs-repeat.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[27].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[28].argv.length,6
+v-integer-input-reads-20261009/chains/commands.json,0,json,[28].argv[0],opt-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[28].argv[1],"-passes=internalize,globaldce"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[28].argv[2],"-internalize-public-api-list=integer_input,integer_offset_input,integer_register,signed_integer_input,narrow_integer_input"
+v-integer-input-reads-20261009/chains/commands.json,0,json,[28].argv[3],results/v-integer-input-reads-20261009/chains/integer-inputs-checked.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[28].argv[4],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[28].argv[5],results/v-integer-input-reads-20261009/chains/integer-inputs-emitted.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[28].returncode,0
+v-integer-input-reads-20261009/chains/commands.json,0,json,[29].argv.length,7
+v-integer-input-reads-20261009/chains/commands.json,0,json,[29].argv[0],llc-18
+v-integer-input-reads-20261009/chains/commands.json,0,json,[29].argv[1],-mtriple=bpf
+v-integer-input-reads-20261009/chains/commands.json,0,json,[29].argv[2],-mcpu=v3
+v-integer-input-reads-20261009/chains/commands.json,0,json,[29].argv[3],-filetype=obj
+v-integer-input-reads-20261009/chains/commands.json,0,json,[29].argv[4],results/v-integer-input-reads-20261009/chains/integer-inputs-emitted.bc
+v-integer-input-reads-20261009/chains/commands.json,0,json,[29].argv[5],-o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[29].argv[6],results/v-integer-input-reads-20261009/chains/integer-inputs.o
+v-integer-input-reads-20261009/chains/commands.json,0,json,[29].returncode,0
+v-integer-input-reads-20261009/chains/linked-ir.log,679,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !40, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/chains/linked-ir.log,757,observation,text,"!80 = distinct !DICompileUnit(language: DW_LANG_C11, file: !81, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/chains/linked-ir.log,760,observation,text,"!83 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/chains/linked-ir.log,825,observation,text,"!148 = !DILocalVariable(name: ""result"", scope: !144, file: !3, line: 16, type: !8)"
+v-integer-input-reads-20261009/chains/linked-ir.log,960,observation,text,"!283 = distinct !DISubprogram(name: ""address_result"", scope: !3, file: !3, line: 33, type: !272, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !284)"
+v-integer-input-reads-20261009/chains/chains-ir.log,998,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !40, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/chains/chains-ir.log,1081,observation,text,"!85 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/chains/chains-ir.log,1121,observation,text,"!125 = !DILocalVariable(name: ""result"", scope: !121, file: !3, line: 16, type: !8)"
+v-integer-input-reads-20261009/chains/chains-ir.log,1256,observation,text,"!260 = distinct !DISubprogram(name: ""address_result"", scope: !3, file: !3, line: 33, type: !261, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !263)"
+v-integer-input-reads-20261009/chains/chains-ir.log,1463,observation,text,"!467 = !DILocalVariable(name: ""result"", scope: !463, file: !3, line: 85, type: !8)"
+v-integer-input-reads-20261009/chains/indices-ir.log,181,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !17, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/chains/indices-ir.log,204,observation,text,"!25 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/chains/source-ir.log,899,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !40, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/chains/source-ir.log,980,observation,text,"!83 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/chains/source-ir.log,1031,observation,text,"!134 = !DILocalVariable(name: ""result"", scope: !130, file: !3, line: 16, type: !8)"
+v-integer-input-reads-20261009/chains/source-ir.log,1162,observation,text,"!265 = distinct !DISubprogram(name: ""address_result"", scope: !3, file: !3, line: 33, type: !266, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !268)"
+v-integer-input-reads-20261009/chains/source-ir.log,1368,observation,text,"!471 = !DILocalVariable(name: ""result"", scope: !467, file: !3, line: 85, type: !8)"
+v-integer-input-reads-20261009/chains/integer-inputs-ir.log,222,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !23, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/chains/integer-inputs-ir.log,251,observation,text,"!31 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/chains/integer-inputs-ir.log,278,observation,text,"!58 = !DILocalVariable(name: ""result"", scope: !53, file: !3, line: 8, type: !7)"
+v-integer-input-reads-20261009/chains/typed-ir.log,998,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !40, splitDebugInlining: false, nameTableKind: None)"
+v-integer-input-reads-20261009/chains/typed-ir.log,1081,observation,text,"!85 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-integer-input-reads-20261009/chains/typed-ir.log,1131,observation,text,"!135 = !DILocalVariable(name: ""result"", scope: !131, file: !3, line: 16, type: !8)"
+v-integer-input-reads-20261009/chains/typed-ir.log,1282,observation,text,"!286 = distinct !DISubprogram(name: ""address_result"", scope: !3, file: !3, line: 33, type: !275, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !287)"
+v-integer-input-reads-20261009/chains/typed-ir.log,1522,observation,text,"!526 = !DILocalVariable(name: ""result"", scope: !522, file: !3, line: 85, type: !8)"
+v-integer-input-reads-20261009/chains/other-lower.log,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-integer-input-reads-20261009/differential-after.log,1,observation,text,"{""entry"": ""v_read_integer_word"", ""paired_cases"": 4096, ""differences"": 0, ""distinct_results"": 8}"
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before.length,25
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[0],clang++-18
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[1],-I/usr/lib/llvm-18/include
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[2],-std=c++17
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[3],-fno-exceptions
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[4],-funwind-tables
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[5],-D_GNU_SOURCE
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[6],-D__STDC_CONSTANT_MACROS
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[7],-D__STDC_FORMAT_MACROS
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[8],-D__STDC_LIMIT_MACROS
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[9],-L/usr/lib/llvm-18/lib
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[10],-lLLVM-18
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[11],-std=c++17
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[12],-O2
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[13],-Ikernel/tools/lib
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[14],-Ikernel/tools/include
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[15],-shared
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[16],-fPIC
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[17],"-Wl,-z,defs"
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[18],/workspaces/repository/.build/v-integer-input-reads-20261009/tools/componentizer/btf_type_pass.cpp
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[19],-l:libbpf.so.1
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[20],-lelf
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[21],-lz
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[22],-lzstd
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[23],-o
+v-integer-input-reads-20261009/build-commands.json,0,json,types-before[24],/workspaces/repository/.build/v-integer-input-reads-20261009/types-before.so
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before.length,22
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[0],clang++-18
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[1],-I/usr/lib/llvm-18/include
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[2],-std=c++17
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[3],-fno-exceptions
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[4],-funwind-tables
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[5],-D_GNU_SOURCE
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[6],-D__STDC_CONSTANT_MACROS
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[7],-D__STDC_FORMAT_MACROS
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[8],-D__STDC_LIMIT_MACROS
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[9],-L/usr/lib/llvm-18/lib
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[10],-lLLVM-18
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[11],-std=c++17
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[12],-O2
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[13],-Ikernel/tools/lib
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[14],-Ikernel/tools/include
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[15],/workspaces/repository/.build/v-integer-input-reads-20261009/tools/componentizer/whole_kernel/batch_units.cpp
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[16],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[17],-lelf
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[18],-lz
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[19],-lzstd
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[20],-o
+v-integer-input-reads-20261009/build-commands.json,0,json,units-before[21],/workspaces/repository/.build/v-integer-input-reads-20261009/units-before
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before.length,21
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[0],clang++-18
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[1],-I/usr/lib/llvm-18/include
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[2],-std=c++17
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[3],-fno-exceptions
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[4],-funwind-tables
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[5],-D_GNU_SOURCE
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[6],-D__STDC_CONSTANT_MACROS
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[7],-D__STDC_FORMAT_MACROS
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[8],-D__STDC_LIMIT_MACROS
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[9],-L/usr/lib/llvm-18/lib
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[10],-lLLVM-18
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[11],-std=c++17
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[12],-O2
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[13],-Ikernel/tools/lib
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[14],-Ikernel/tools/include
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[15],-shared
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[16],-fPIC
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[17],"-Wl,-z,defs"
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[18],/workspaces/repository/.build/v-integer-input-reads-20261009/tools/componentizer/idioms/scalar_arg_packets.cpp
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[19],-o
+v-integer-input-reads-20261009/build-commands.json,0,json,pack-before[20],/workspaces/repository/.build/v-integer-input-reads-20261009/pack-before.so
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after.length,25
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[0],clang++-18
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[1],-I/usr/lib/llvm-18/include
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[2],-std=c++17
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[3],-fno-exceptions
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[4],-funwind-tables
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[5],-D_GNU_SOURCE
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[6],-D__STDC_CONSTANT_MACROS
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[7],-D__STDC_FORMAT_MACROS
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[8],-D__STDC_LIMIT_MACROS
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[9],-L/usr/lib/llvm-18/lib
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[10],-lLLVM-18
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[11],-std=c++17
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[12],-O2
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[13],-Ikernel/tools/lib
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[14],-Ikernel/tools/include
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[15],-shared
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[16],-fPIC
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[17],"-Wl,-z,defs"
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[18],/workspaces/repository/.build/v-integer-input-reads-20261009/tools/componentizer/btf_type_pass.cpp
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[19],-l:libbpf.so.1
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[20],-lelf
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[21],-lz
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[22],-lzstd
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[23],-o
+v-integer-input-reads-20261009/build-commands.json,0,json,types-after[24],/workspaces/repository/.build/v-integer-input-reads-20261009/types-after.so
+v-integer-input-reads-20261009/initial-differential-after/bpf-kvm.log,11,observation,text,ADMITTED btf=13 functions=7 globals=7 instructions=155
+v-integer-input-reads-20261009/initial-differential-after/bpf-kvm.log,11,field,btf,13
+v-integer-input-reads-20261009/initial-differential-after/bpf-kvm.log,11,field,functions,7
+v-integer-input-reads-20261009/initial-differential-after/bpf-kvm.log,11,field,globals,7
+v-integer-input-reads-20261009/initial-differential-after/bpf-kvm.log,11,field,instructions,155
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,.length,12
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[0].label,native-source
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[0].argv.length,8
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[0].argv[0],clang-18
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[0].argv[1],-O2
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[0].argv[2],-g
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[0].argv[3],-emit-llvm
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[0].argv[4],-c
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[0].argv[5],/workspaces/repository/.build/v-integer-input-reads-20261009/control.c
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[0].argv[6],-o
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/native.bc
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[0].returncode,0
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[1].label,bpf-source
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[1].argv.length,4
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[1].argv[0],opt-18
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[1].argv[1],-passes=verify
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/bpf.bc
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[1].argv[3],-disable-output
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[1].returncode,0
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].label,build-export-driver
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv.length,15
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[0],clang++-18
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[1],-I/usr/lib/llvm-18/include
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[2],-std=c++17
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[3],-fno-exceptions
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[4],-funwind-tables
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[5],-D_GNU_SOURCE
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[6],-D__STDC_CONSTANT_MACROS
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[7],-D__STDC_FORMAT_MACROS
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[8],-D__STDC_LIMIT_MACROS
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[9],-O2
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[11],-L/usr/lib/llvm-18/lib
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[12],-lLLVM-18
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[13],-o
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].argv[14],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/driver
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[2].returncode,0
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[3].label,bpf-export-test-helper
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[3].argv.length,8
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[3].argv[0],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/driver
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[3].argv[1],--export-only
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[3].argv[2],--input
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/bpf.bc
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[3].argv[4],--entry
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[3].argv[5],v_read_integer_word
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[3].argv[6],--out
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/export.bc
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[3].returncode,0
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[4].label,bpf-register-abi
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[4].argv.length,8
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[4].argv[0],opt-18
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-integer-input-reads-20261009/compiler/abi.so
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[4].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/export.bc
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[4].argv[6],-o
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/register-abi.bc
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[4].returncode,0
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[5].label,bpf-scalar-packets
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[5].argv.length,7
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[5].argv[0],opt-18
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[5].argv[1],-load-pass-plugin
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-integer-input-reads-20261009/pack-after.so
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[5].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/register-abi.bc
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[5].argv[5],-o
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/packets.bc
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[5].returncode,0
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[6].label,bpf-export-linkage
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[6].argv.length,8
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[6].argv[0],opt-18
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/v-integer-input-reads-20261009/compiler/subprograms.so
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[6].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/packets.bc
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[6].argv[6],-o
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/fixed.bc
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[6].returncode,0
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[7].label,bpf-object
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[7].argv.length,7
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[7].argv[0],llc-18
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[7].argv[2],-mcpu=v3
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[7].argv[3],-filetype=obj
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/fixed.bc
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[7].argv[5],-o
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/program.o
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[7].returncode,0
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[8].label,native-runner
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[8].argv.length,8
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[8].argv[0],clang-18
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[8].argv[1],-O2
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[8].argv[2],-static
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[8].argv[3],-DNATIVE_ORACLE
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[8].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/native.bc
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[8].argv[6],-o
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/native
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[8].returncode,0
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].label,bpf-runner
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv.length,14
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[0],clang-18
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[1],-O2
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[2],-static
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[4],-I
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[5],/workspaces/repository/kernel/tools/lib
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[6],-I
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[7],/workspaces/repository/kernel/tools/include
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[9],-lelf
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[10],-lz
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[11],-lzstd
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[12],-o
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].argv[13],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/bpf
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[9].returncode,0
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].label,native-kvm
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv.length,16
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[0],qemu-system-x86_64
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[1],-enable-kvm
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[2],-cpu
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[3],host
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[4],-smp
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[5],4
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[6],-m
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[7],1024
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[8],-kernel
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[10],-initrd
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[11],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/native-initramfs.gz
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[12],-append
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[14],-nographic
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].argv[15],-no-reboot
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].returncode,0
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[10].stopped_after_marker,true
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].label,bpf-kvm
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv.length,16
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[0],qemu-system-x86_64
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[1],-enable-kvm
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[2],-cpu
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[3],host
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[4],-smp
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[5],4
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[6],-m
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[7],1024
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[8],-kernel
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[10],-initrd
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[11],/workspaces/repository/.build/v-integer-input-reads-20261009/execution-after/bpf-initramfs.gz
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[12],-append
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[14],-nographic
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].argv[15],-no-reboot
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].returncode,0
+v-integer-input-reads-20261009/initial-differential-after/commands.json,0,json,[11].stopped_after_marker,true
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,entry,v_read_integer_word
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,paired_cases,4096
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,differences,0
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,scalar_input_limit,null
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,observation_start,null
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,observation_selector,false
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,writer_view,null
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,pinned_guest_cpu,null
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,verifier_entry,__wk_btf_765f726561645f696e74656765725f776f7264
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,distinct_results.length,8
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,distinct_results[0],0000000000000000
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,distinct_results[1],0000000000000001
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,distinct_results[2],0000000000000002
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,distinct_results[3],0000000000000003
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,distinct_results[4],0000000000000004
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,distinct_results[5],0000000000000005
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,distinct_results[6],0000000000000006
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,distinct_results[7],0000000000000007
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,first_argument_range.length,2
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,first_argument_range[0],1
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,first_argument_range[1],64
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,vcpus,4
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,native_source,/workspaces/repository/.build/v-integer-input-reads-20261009/control.c
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,bpf_unit,null
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-integer-input-reads-20261009/control-after/linked.bc
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,native_image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,native_image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-integer-input-reads-20261009/initial-differential-after/comparison.json,0,json,plugin_sha256,836a42a9d38dd4cb8982e9f8f90a0d877a65140c0f3a5bb08be2e867f03bb37b
+v-integer-input-reads-20261009/initial-differential-after/stock-verifier.log,1823,observation,text,processed 342 insns (limit 1000000) max_states_per_insn 1 total_states 19 peak_states 19 mark_read 0

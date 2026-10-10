@@ -1,0 +1,1385 @@
+member,line_in_preview,record,key,value
+v-indexed-global-cells-20261009/focused-matched/twice-ir.log,476,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+v-indexed-global-cells-20261009/focused-matched/twice-ir.log,547,observation,text,"!73 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-indexed-global-cells-20261009/focused-matched/twice-ir.log,727,observation,text,"!253 = distinct !DISubprogram(name: ""unbounded"", scope: !3, file: !3, line: 33, type: !148, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !254)"
+v-indexed-global-cells-20261009/focused-matched/twice-ir.log,757,observation,text,"!283 = distinct !DISubprogram(name: ""misaligned"", scope: !3, file: !3, line: 36, type: !148, scopeLine: 36, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !284)"
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,.length,9
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[0].label,source
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[0].argv.length,8
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[0].argv[0],clang-18
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[0].argv[1],-O1
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[0].argv[2],-g
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[0].argv[3],-emit-llvm
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[0].argv[4],-c
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[0].argv[5],results/v-indexed-global-cells-20261009/focused-matched/source.c
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[0].argv[6],-o
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[0].argv[7],results/v-indexed-global-cells-20261009/focused-matched/native.bc
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[0].returncode,0
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[1].label,retarget
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[1].argv.length,6
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[1].argv[0],opt-18
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[1].argv[1],-mtriple=bpf
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[1].argv[2],-passes=verify
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[1].argv[3],results/v-indexed-global-cells-20261009/focused-matched/native.bc
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[1].argv[4],-o
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[1].argv[5],results/v-indexed-global-cells-20261009/focused-matched/source.bc
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[1].returncode,0
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[2].label,source-ir
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[2].argv.length,4
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[2].argv[0],llvm-dis-18
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[2].argv[1],results/v-indexed-global-cells-20261009/focused-matched/source.bc
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[2].argv[2],-o
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[2].argv[3],-
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[2].returncode,0
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[3].label,baseline
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[3].argv.length,6
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[3].argv[0],opt-18
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-types.so
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[3].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[3].argv[3],results/v-indexed-global-cells-20261009/focused-matched/source.bc
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[3].argv[4],-o
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[3].argv[5],results/v-indexed-global-cells-20261009/focused-matched/baseline.bc
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[3].returncode,0
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[4].label,baseline-ir
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[4].argv.length,4
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[4].argv[1],results/v-indexed-global-cells-20261009/focused-matched/baseline.bc
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[4].argv[2],-o
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[4].argv[3],-
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[4].returncode,0
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[5].label,repaired
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[5].argv.length,6
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[5].argv[0],opt-18
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-indexed-global-cells-20261009/types.so
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[5].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[5].argv[3],results/v-indexed-global-cells-20261009/focused-matched/source.bc
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[5].argv[4],-o
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[5].argv[5],results/v-indexed-global-cells-20261009/focused-matched/repaired.bc
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[5].returncode,0
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[6].label,repaired-ir
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[6].argv.length,4
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[6].argv[0],llvm-dis-18
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[6].argv[1],results/v-indexed-global-cells-20261009/focused-matched/repaired.bc
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[6].argv[2],-o
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[6].argv[3],-
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[6].returncode,0
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[7].label,repeat
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[7].argv.length,6
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[7].argv[0],opt-18
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-indexed-global-cells-20261009/types.so
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[7].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[7].argv[3],results/v-indexed-global-cells-20261009/focused-matched/repaired.bc
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[7].argv[4],-o
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[7].argv[5],results/v-indexed-global-cells-20261009/focused-matched/twice.bc
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[7].returncode,0
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[8].label,twice-ir
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[8].argv.length,4
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[8].argv[0],llvm-dis-18
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[8].argv[1],results/v-indexed-global-cells-20261009/focused-matched/twice.bc
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[8].argv[2],-o
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[8].argv[3],-
+v-indexed-global-cells-20261009/focused-matched/commands.json,0,json,[8].returncode,0
+v-indexed-global-cells-20261009/focused-matched/baseline-ir.log,476,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+v-indexed-global-cells-20261009/focused-matched/baseline-ir.log,547,observation,text,"!73 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-indexed-global-cells-20261009/focused-matched/baseline-ir.log,727,observation,text,"!253 = distinct !DISubprogram(name: ""unbounded"", scope: !3, file: !3, line: 33, type: !148, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !254)"
+v-indexed-global-cells-20261009/focused-matched/baseline-ir.log,757,observation,text,"!283 = distinct !DISubprogram(name: ""misaligned"", scope: !3, file: !3, line: 36, type: !148, scopeLine: 36, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !284)"
+v-indexed-global-cells-20261009/focused-matched/source-ir.log,468,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+v-indexed-global-cells-20261009/focused-matched/source-ir.log,537,observation,text,"!71 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-indexed-global-cells-20261009/focused-matched/source-ir.log,717,observation,text,"!251 = distinct !DISubprogram(name: ""unbounded"", scope: !3, file: !3, line: 33, type: !146, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !252)"
+v-indexed-global-cells-20261009/focused-matched/source-ir.log,747,observation,text,"!281 = distinct !DISubprogram(name: ""misaligned"", scope: !3, file: !3, line: 36, type: !146, scopeLine: 36, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !282)"
+v-indexed-global-cells-20261009/focused-matched/repaired-ir.log,476,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+v-indexed-global-cells-20261009/focused-matched/repaired-ir.log,547,observation,text,"!73 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-indexed-global-cells-20261009/focused-matched/repaired-ir.log,727,observation,text,"!253 = distinct !DISubprogram(name: ""unbounded"", scope: !3, file: !3, line: 33, type: !148, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !254)"
+v-indexed-global-cells-20261009/focused-matched/repaired-ir.log,757,observation,text,"!283 = distinct !DISubprogram(name: ""misaligned"", scope: !3, file: !3, line: 36, type: !148, scopeLine: 36, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !284)"
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,positive_cells.length,9
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,positive_cells[0],nested
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,positive_cells[1],encoded
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,positive_cells[2],array
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,positive_cells[3],constant
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,positive_cells[4],dynamic
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,positive_cells[5],indexed_record
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,positive_cells[6],indexed_bits
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,positive_cells[7],guarded
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,positive_cells[8],signed_guarded
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells.length,15
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[0],owned_type
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[1],owned_member
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[2],atomic
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[3],writer
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[4],opaque
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[5],union_read
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[6],external
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[7],partial
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[8],unbounded
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[9],outside
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[10],mixed_cells
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[11],misaligned
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[12],indexed_atomic
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[13],indexed_tagged
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,excluded_cells[14],indexed_write
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,cell_loads_and_ordering_preserved,true
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,complete_graphs_rechecked,true
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,repeat_does_not_rewrite_cells,true
+v-indexed-global-cells-20261009/focused-matched/summary.json,0,json,stock_admission_claim,false
+v-indexed-global-cells-20261009/wk-identity.json,0,json,source_key,2073c3374113b54eee8b5efb53a202b2d856ef02cba6919f208f7464f07540f0
+v-indexed-global-cells-20261009/wk-identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-indexed-global-cells-20261009/wk-identity.json,0,json,input.vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-indexed-global-cells-20261009/wk-identity.json,0,json,input.image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-indexed-global-cells-20261009/wk-identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-indexed-global-cells-20261009/wk-identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.types.so,590c98820d01b8fd9474a8c74f96351251ca9b9f9f21768b199a110b913a63c6
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.kop-bindings.so,83cc7b815769ba5e8943e03135d2ae925ee2d3ffee86a8e634e25335431832c4
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.linker,e8540f4e75c88e846168a868e313ccba0434d70e9b75d03cf1ab0d1de645d898
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.asm-files.so,ec19ebf387c22f5d81fe86dfb9e10def4facaf380e911fa2a20d7c0d13e48574
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.loop-counts.so,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.bindings.so,842053cda38b6a301b915d33f9eedb31cb5ec268b24bd67358df6baff71dbdc2
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.arg-packets.so,a2dcf8b5a6cfd4d0f76f6d4e063d539252bd188813aba6dd3ba1fa06a84a1075
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.subprograms.so,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.abi.so,b6194dccdcf31f14c6b6bf8fa9e6211eb774450384c8091839e569bb26b93672
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.units,69a4e723719da4fdca97d58f13f1fe60bcc11dd734ad3ae51259f9c2fde57fc1
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.driver,54bdccc39d15054ee3857adbd1d722e35d35491a11b56d7c4ed0e60a6726d435
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.assembly.so,0fa38def04c24cfa31230007d4cea4ee027658bb103b8d2b4ce7e4a1fddba2be
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-indexed-global-cells-20261009/wk-identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-indexed-global-cells-20261009/wk-identity.json,0,json,kernel_build,null
+v-indexed-global-cells-20261009/wk-identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-indexed-global-cells-20261009/wk-identity.json,0,json,git,0c4d4d1cc37a8c322d59ed3df23ccaef00ee0810
+v-indexed-global-cells-20261009/wk-identity.json,0,json,measurement_protocol.verifier_log_level,2
+v-indexed-global-cells-20261009/wk-identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages.length,5
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[0].length,3
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[0][0],idioms
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[0][1].length,3
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[0][1][0],sections
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[0][1][1],clamp
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[0][1][2],fences
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[1].length,3
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[1][0],assembly
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[1][1].length,2
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[1][1][1],assembly
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2].length,3
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][0],optimize
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1].length,13
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1][0],assembly
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1][1],memory
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1][2],bounds
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1][3],cttz
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1][4],returns
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1][5],induction
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1][6],loop-counts
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1][7],offsets
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1][8],scaled
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1][9],rounded
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1][10],identities
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1][11],roundtrips
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][1][12],tables
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[3].length,3
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[3][0],types
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[3][1].length,6
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[3][1][0],types
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[3][1][1],abi
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[3][1][2],arg-packets
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[3][1][3],subprograms
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[3][1][4],fences
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[3][1][5],wide-integers
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[4].length,3
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[4][0],assembly-requirements
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[4][1].length,1
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[4][1][0],assembly
+v-indexed-global-cells-20261009/wk-identity.json,0,json,lowering_stages[4][2],"p-x86-require-lowered,verify"
+v-indexed-global-cells-20261009/differential/bpf-argument-types.log,1,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":9,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-indexed-global-cells-20261009/differential/bpf-kvm.log,11,observation,text,ADMITTED btf=13 functions=4 globals=6 instructions=151
+v-indexed-global-cells-20261009/differential/bpf-kvm.log,11,field,btf,13
+v-indexed-global-cells-20261009/differential/bpf-kvm.log,11,field,functions,4
+v-indexed-global-cells-20261009/differential/bpf-kvm.log,11,field,globals,6
+v-indexed-global-cells-20261009/differential/bpf-kvm.log,11,field,instructions,151
+v-indexed-global-cells-20261009/differential/commands.json,0,json,.length,14
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[0].label,native-source
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[0].argv.length,9
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[0].argv[0],clang-18
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[0].argv[1],-fno-delete-null-pointer-checks
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[0].argv[2],-O2
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[0].argv[3],-g
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[0].argv[4],-emit-llvm
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[0].argv[5],-c
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[0].argv[6],/workspaces/repository/results/v-indexed-global-cells-20261009/control.c
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[0].argv[7],-o
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/native.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[0].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].label,bpf-source
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].argv.length,11
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].argv[0],clang-18
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].argv[1],-target
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].argv[2],bpf
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].argv[3],-fno-delete-null-pointer-checks
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].argv[4],-O2
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].argv[5],-g
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].argv[6],-emit-llvm
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].argv[7],-c
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].argv[8],/workspaces/repository/results/v-indexed-global-cells-20261009/control.c
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].argv[9],-o
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].argv[10],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/bpf.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[1].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].label,build-export-driver
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv.length,15
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[0],clang++-18
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[1],-I/usr/lib/llvm-18/include
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[2],-std=c++17
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[3],-fno-exceptions
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[4],-funwind-tables
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[5],-D_GNU_SOURCE
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[6],-D__STDC_CONSTANT_MACROS
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[7],-D__STDC_FORMAT_MACROS
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[8],-D__STDC_LIMIT_MACROS
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[9],-O2
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[11],-L/usr/lib/llvm-18/lib
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[12],-lLLVM-18
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[13],-o
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].argv[14],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/driver
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[2].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[3].label,bpf-export-test-helper
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[3].argv.length,8
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[3].argv[0],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/driver
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[3].argv[1],--export-only
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[3].argv[2],--input
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/bpf.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[3].argv[4],--entry
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[3].argv[5],v_global_indexed_chain
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[3].argv[6],--out
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/export.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[3].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[4].label,bpf-full-fences
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[4].argv.length,7
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[4].argv[0],opt-18
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[4].argv[1],-load-pass-plugin
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[4].argv[2],.build/wk-whole-kernel/20261009T181325Z/fences.so
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[4].argv[3],"-passes=ebpfos-bpf-fences,verify"
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/export.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[4].argv[5],-o
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/fences.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[4].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[5].label,bpf-argument-types
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[5].argv.length,7
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[5].argv[0],opt-18
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[5].argv[1],-load-pass-plugin
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-indexed-global-cells-20261009/types.so
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[5].argv[3],"-passes=ebpfos-btf-types,verify"
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/fences.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[5].argv[5],-o
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/argument-types.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[5].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[6].label,bpf-register-abi
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[6].argv.length,8
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[6].argv[0],opt-18
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261009T181325Z/abi.so
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[6].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/argument-types.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[6].argv[6],-o
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/register-abi.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[6].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[7].label,bpf-scalar-packets
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[7].argv.length,7
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[7].argv[0],opt-18
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[7].argv[1],-load-pass-plugin
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[7].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261009T181325Z/arg-packets.so
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[7].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/register-abi.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[7].argv[5],-o
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/packets.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[7].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[8].label,bpf-export-linkage
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[8].argv.length,8
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[8].argv[0],opt-18
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[8].argv[1],-mtriple=bpf
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[8].argv[2],-load-pass-plugin
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[8].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261009T181325Z/subprograms.so
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[8].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/packets.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[8].argv[6],-o
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/fixed.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[8].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[9].label,bpf-object
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[9].argv.length,7
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[9].argv[0],llc-18
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[9].argv[1],-mtriple=bpf
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[9].argv[2],-mcpu=v3
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[9].argv[3],-filetype=obj
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[9].argv[4],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/fixed.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[9].argv[5],-o
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[9].argv[6],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/program.o
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[9].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[10].label,native-runner
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[10].argv.length,8
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[10].argv[0],clang-18
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[10].argv[1],-O2
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[10].argv[2],-static
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[10].argv[3],-DNATIVE_ORACLE
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[10].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[10].argv[5],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/native.bc
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[10].argv[6],-o
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[10].argv[7],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/native
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[10].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].label,bpf-runner
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv.length,14
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[0],clang-18
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[1],-O2
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[2],-static
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[4],-I
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[5],/workspaces/repository/kernel/tools/lib
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[6],-I
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[7],/workspaces/repository/kernel/tools/include
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[9],-lelf
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[10],-lz
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[11],-lzstd
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[12],-o
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].argv[13],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/bpf
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[11].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].label,native-kvm
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv.length,16
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[0],qemu-system-x86_64
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[1],-enable-kvm
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[2],-cpu
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[3],host
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[4],-smp
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[5],4
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[6],-m
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[7],1024
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[8],-kernel
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[10],-initrd
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[11],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/native-initramfs.gz
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[12],-append
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[14],-nographic
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].argv[15],-no-reboot
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[12].stopped_after_marker,true
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].label,bpf-kvm
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv.length,16
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[0],qemu-system-x86_64
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[1],-enable-kvm
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[2],-cpu
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[3],host
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[4],-smp
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[5],4
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[6],-m
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[7],1024
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[8],-kernel
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[10],-initrd
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[11],/workspaces/repository/.build/v-indexed-global-cells-20261009/differential/bpf-initramfs.gz
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[12],-append
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[14],-nographic
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].argv[15],-no-reboot
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].returncode,0
+v-indexed-global-cells-20261009/differential/commands.json,0,json,[13].stopped_after_marker,true
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,entry,v_global_indexed_chain
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,paired_cases,4096
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,differences,0
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,scalar_input_limit,null
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,observation_start,null
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,observation_selector,false
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,writer_view,null
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,verifier_entry,__wk_btf_765f676c6f62616c5f696e64657865645f636861696e
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results.length,121
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[0],0000000000000000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[1],0000000000000001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[2],0000000000000002
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[3],0000000000000003
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[4],0000000000000004
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[5],0000000000000005
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[6],0000000000000006
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[7],0000000000000007
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[8],0000000000000008
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[9],0000000000000009
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[10],000000000000000a
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[11],000000000000000b
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[12],000000000000000c
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[13],000000000000000d
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[14],000000000000000e
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[15],000000000000000f
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[16],0000000000000010
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[17],0000000000000011
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[18],0000000000000012
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[19],0000000000000013
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[20],0000000000000014
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[21],0000000000000015
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[22],0000000000000016
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[23],0000000000000017
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[24],0000000000000018
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[25],0000000000000019
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[26],000000000000001a
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[27],000000000000001b
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[28],000000000000001c
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[29],000000000000001d
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[30],000000000000001e
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[31],000000000000001f
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[32],0000000000000020
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[33],000000000000003f
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[34],0000000000000040
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[35],0000000000000041
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[36],000000000000007e
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[37],000000000000007f
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[38],0000000000000080
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[39],0000000000000081
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[40],00000000000000ff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[41],0000000000000100
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[42],0000000000000101
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[43],0000000000000200
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[44],00000000000003ff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[45],0000000000000400
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[46],0000000000000401
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[47],00000000000007ff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[48],0000000000000800
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[49],0000000000000801
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[50],0000000000000fff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[51],0000000000001000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[52],0000000000001001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[53],0000000000001fff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[54],0000000000002000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[55],0000000000002001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[56],0000000000003fff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[57],0000000000004000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[58],0000000000004001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[59],0000000000007fff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[60],0000000000008000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[61],0000000000008001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[62],000000000000ffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[63],0000000000010000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[64],0000000000010001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[65],000000000001ffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[66],0000000000020000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[67],0000000000020001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[68],000000000003ffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[69],0000000000040000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[70],0000000000040001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[71],000000000007ffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[72],0000000000080000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[73],0000000000080001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[74],00000000000fffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[75],0000000000100000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[76],0000000000100001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[77],00000000001fffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[78],0000000000200000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[79],0000000000200001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[80],00000000003fffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[81],0000000000400000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[82],0000000000400001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[83],00000000007fffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[84],0000000000800000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[85],0000000000800001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[86],0000000000ffffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[87],0000000001000000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[88],0000000001000001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[89],0000000001ffffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[90],0000000002000000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[91],0000000002000001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[92],0000000003ffffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[93],0000000004000000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[94],0000000004000001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[95],0000000007ffffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[96],0000000008000000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[97],0000000008000001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[98],000000000fffffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[99],0000000010000000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[100],0000000010000001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[101],000000001fffffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[102],0000000020000000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[103],0000000020000001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[104],000000003fffffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[105],0000000040000000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[106],0000000040000001
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[107],000000007fffffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[108],0000000080000000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[109],00000000fffffff8
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[110],00000000fffffff9
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[111],00000000fffffffa
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[112],00000000fffffffb
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[113],00000000fffffffc
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[114],00000000fffffffd
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[115],00000000fffffffe
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[116],00000000ffffffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[117],0000000100000000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[118],7fffffffffffffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[119],8000000000000000
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,distinct_results[120],ffffffffffffffff
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,first_argument_range.length,2
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,first_argument_range[0],1
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,first_argument_range[1],256
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,vcpus,4
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,native_source,/workspaces/repository/results/v-indexed-global-cells-20261009/control.c
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,bpf_unit,null
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,bpf_control_bitcode,null
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,native_image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,native_image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-indexed-global-cells-20261009/differential/comparison.json,0,json,plugin_sha256,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-indexed-global-cells-20261009/differential/stock-verifier.log,2610,observation,text,processed 433 insns (limit 1000000) max_states_per_insn 2 total_states 14 peak_states 14 mark_read 0
+v-indexed-global-cells-20261009/differential-run.log,1,observation,text,"{""entry"": ""v_global_indexed_chain"", ""paired_cases"": 4096, ""differences"": 0, ""distinct_results"": 121}"
+v-indexed-global-cells-20261009/focused/commands.json,0,json,.length,6
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].label,source
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].argv.length,11
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].argv[0],clang-18
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].argv[1],-target
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].argv[2],bpf
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].argv[3],-mcpu=v3
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].argv[4],-O1
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].argv[5],-g
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].argv[6],-emit-llvm
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].argv[7],-c
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].argv[8],results/v-indexed-global-cells-20261009/focused/source.c
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].argv[9],-o
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].argv[10],results/v-indexed-global-cells-20261009/focused/source.bc
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[0].returncode,0
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[1].label,source-ir
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[1].argv.length,4
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[1].argv[0],llvm-dis-18
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[1].argv[1],results/v-indexed-global-cells-20261009/focused/source.bc
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[1].argv[2],-o
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[1].argv[3],-
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[1].returncode,0
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[2].label,baseline
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[2].argv.length,6
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[2].argv[0],opt-18
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-core-read-20261009/types.so
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[2].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[2].argv[3],results/v-indexed-global-cells-20261009/focused/source.bc
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[2].argv[4],-o
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[2].argv[5],results/v-indexed-global-cells-20261009/focused/baseline.bc
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[2].returncode,0
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[3].label,baseline-ir
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[3].argv.length,4
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[3].argv[0],llvm-dis-18
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[3].argv[1],results/v-indexed-global-cells-20261009/focused/baseline.bc
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[3].argv[2],-o
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[3].argv[3],-
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[3].returncode,0
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[4].label,repaired
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[4].argv.length,6
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[4].argv[0],opt-18
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-indexed-global-cells-20261009/types.so
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[4].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[4].argv[3],results/v-indexed-global-cells-20261009/focused/source.bc
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[4].argv[4],-o
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[4].argv[5],results/v-indexed-global-cells-20261009/focused/repaired.bc
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[4].returncode,0
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[5].label,repaired-ir
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[5].argv.length,4
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[5].argv[0],llvm-dis-18
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[5].argv[1],results/v-indexed-global-cells-20261009/focused/repaired.bc
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[5].argv[2],-o
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[5].argv[3],-
+v-indexed-global-cells-20261009/focused/commands.json,0,json,[5].returncode,0
+v-indexed-global-cells-20261009/focused/baseline-ir.log,484,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+v-indexed-global-cells-20261009/focused/baseline-ir.log,555,observation,text,"!73 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-indexed-global-cells-20261009/focused/baseline-ir.log,738,observation,text,"!256 = distinct !DISubprogram(name: ""unbounded"", scope: !3, file: !3, line: 33, type: !148, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !257)"
+v-indexed-global-cells-20261009/focused/baseline-ir.log,768,observation,text,"!286 = distinct !DISubprogram(name: ""misaligned"", scope: !3, file: !3, line: 36, type: !148, scopeLine: 36, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !287)"
+v-indexed-global-cells-20261009/focused/source-ir.log,476,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+v-indexed-global-cells-20261009/focused/source-ir.log,545,observation,text,"!71 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-indexed-global-cells-20261009/focused/source-ir.log,728,observation,text,"!254 = distinct !DISubprogram(name: ""unbounded"", scope: !3, file: !3, line: 33, type: !146, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !255)"
+v-indexed-global-cells-20261009/focused/source-ir.log,758,observation,text,"!284 = distinct !DISubprogram(name: ""misaligned"", scope: !3, file: !3, line: 36, type: !146, scopeLine: 36, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !285)"
+v-indexed-global-cells-20261009/focused/repaired-ir.log,484,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+v-indexed-global-cells-20261009/focused/repaired-ir.log,555,observation,text,"!73 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-indexed-global-cells-20261009/focused/repaired-ir.log,738,observation,text,"!256 = distinct !DISubprogram(name: ""unbounded"", scope: !3, file: !3, line: 33, type: !148, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !257)"
+v-indexed-global-cells-20261009/focused/repaired-ir.log,768,observation,text,"!286 = distinct !DISubprogram(name: ""misaligned"", scope: !3, file: !3, line: 36, type: !148, scopeLine: 36, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !287)"
+v-indexed-global-cells-20261009/core-baseline/summary.json,0,json,function,bpf_ksym_find
+v-indexed-global-cells-20261009/core-baseline/summary.json,0,json,stage,compiled
+v-indexed-global-cells-20261009/core-baseline/summary.json,0,json,message,
+v-indexed-global-cells-20261009/core-baseline/summary.json,0,json,object,/workspaces/repository/.build/v-indexed-global-cells-20261009/core-baseline/program.o
+v-indexed-global-cells-20261009/core-baseline/summary.json,0,json,stock_admission_claim,false
+v-indexed-global-cells-20261009/core-baseline/summary.json,0,json,checked_reads,0
+v-indexed-global-cells-20261009/core-baseline/summary.json,0,json,volatile_global_sequence_reads,2
+v-indexed-global-cells-20261009/core-baseline/summary.json,0,json,global_address_cell_load_preserved,true
+v-indexed-global-cells-20261009/core-baseline/summary.json,0,json,retry_barrier_preserved,true
+v-indexed-global-cells-20261009/focused-native/twice-ir.log,476,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+v-indexed-global-cells-20261009/focused-native/twice-ir.log,547,observation,text,"!73 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-indexed-global-cells-20261009/focused-native/twice-ir.log,727,observation,text,"!253 = distinct !DISubprogram(name: ""unbounded"", scope: !3, file: !3, line: 33, type: !148, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !254)"
+v-indexed-global-cells-20261009/focused-native/twice-ir.log,757,observation,text,"!283 = distinct !DISubprogram(name: ""misaligned"", scope: !3, file: !3, line: 36, type: !148, scopeLine: 36, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !284)"
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,.length,9
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[0].label,source
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[0].argv.length,8
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[0].argv[0],clang-18
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[0].argv[1],-O1
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[0].argv[2],-g
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[0].argv[3],-emit-llvm
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[0].argv[4],-c
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[0].argv[5],results/v-indexed-global-cells-20261009/focused-native/source.c
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[0].argv[6],-o
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[0].argv[7],results/v-indexed-global-cells-20261009/focused-native/native.bc
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[0].returncode,0
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[1].label,retarget
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[1].argv.length,6
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[1].argv[0],opt-18
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[1].argv[1],-mtriple=bpf
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[1].argv[2],-passes=verify
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[1].argv[3],results/v-indexed-global-cells-20261009/focused-native/native.bc
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[1].argv[4],-o
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[1].argv[5],results/v-indexed-global-cells-20261009/focused-native/source.bc
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[1].returncode,0
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[2].label,source-ir
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[2].argv.length,4
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[2].argv[0],llvm-dis-18
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[2].argv[1],results/v-indexed-global-cells-20261009/focused-native/source.bc
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[2].argv[2],-o
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[2].argv[3],-
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[2].returncode,0
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[3].label,baseline
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[3].argv.length,6
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[3].argv[0],opt-18
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-core-read-20261009/types.so
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[3].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[3].argv[3],results/v-indexed-global-cells-20261009/focused-native/source.bc
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[3].argv[4],-o
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[3].argv[5],results/v-indexed-global-cells-20261009/focused-native/baseline.bc
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[3].returncode,0
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[4].label,baseline-ir
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[4].argv.length,4
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[4].argv[1],results/v-indexed-global-cells-20261009/focused-native/baseline.bc
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[4].argv[2],-o
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[4].argv[3],-
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[4].returncode,0
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[5].label,repaired
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[5].argv.length,6
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[5].argv[0],opt-18
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-indexed-global-cells-20261009/types.so
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[5].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[5].argv[3],results/v-indexed-global-cells-20261009/focused-native/source.bc
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[5].argv[4],-o
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[5].argv[5],results/v-indexed-global-cells-20261009/focused-native/repaired.bc
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[5].returncode,0
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[6].label,repaired-ir
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[6].argv.length,4
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[6].argv[0],llvm-dis-18
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[6].argv[1],results/v-indexed-global-cells-20261009/focused-native/repaired.bc
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[6].argv[2],-o
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[6].argv[3],-
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[6].returncode,0
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[7].label,repeat
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[7].argv.length,6
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[7].argv[0],opt-18
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-indexed-global-cells-20261009/types.so
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[7].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[7].argv[3],results/v-indexed-global-cells-20261009/focused-native/repaired.bc
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[7].argv[4],-o
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[7].argv[5],results/v-indexed-global-cells-20261009/focused-native/twice.bc
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[7].returncode,0
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[8].label,twice-ir
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[8].argv.length,4
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[8].argv[0],llvm-dis-18
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[8].argv[1],results/v-indexed-global-cells-20261009/focused-native/twice.bc
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[8].argv[2],-o
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[8].argv[3],-
+v-indexed-global-cells-20261009/focused-native/commands.json,0,json,[8].returncode,0
+v-indexed-global-cells-20261009/focused-native/baseline-ir.log,476,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+v-indexed-global-cells-20261009/focused-native/baseline-ir.log,547,observation,text,"!73 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-indexed-global-cells-20261009/focused-native/baseline-ir.log,727,observation,text,"!253 = distinct !DISubprogram(name: ""unbounded"", scope: !3, file: !3, line: 33, type: !148, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !254)"
+v-indexed-global-cells-20261009/focused-native/baseline-ir.log,757,observation,text,"!283 = distinct !DISubprogram(name: ""misaligned"", scope: !3, file: !3, line: 36, type: !148, scopeLine: 36, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !284)"
+v-indexed-global-cells-20261009/focused-native/source-ir.log,468,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+v-indexed-global-cells-20261009/focused-native/source-ir.log,537,observation,text,"!71 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-indexed-global-cells-20261009/focused-native/source-ir.log,717,observation,text,"!251 = distinct !DISubprogram(name: ""unbounded"", scope: !3, file: !3, line: 33, type: !146, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !252)"
+v-indexed-global-cells-20261009/focused-native/source-ir.log,747,observation,text,"!281 = distinct !DISubprogram(name: ""misaligned"", scope: !3, file: !3, line: 36, type: !146, scopeLine: 36, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !282)"
+v-indexed-global-cells-20261009/focused-native/repaired-ir.log,476,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !15, splitDebugInlining: false, nameTableKind: None)"
+v-indexed-global-cells-20261009/focused-native/repaired-ir.log,547,observation,text,"!73 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-indexed-global-cells-20261009/focused-native/repaired-ir.log,727,observation,text,"!253 = distinct !DISubprogram(name: ""unbounded"", scope: !3, file: !3, line: 33, type: !148, scopeLine: 33, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !254)"
+v-indexed-global-cells-20261009/focused-native/repaired-ir.log,757,observation,text,"!283 = distinct !DISubprogram(name: ""misaligned"", scope: !3, file: !3, line: 36, type: !148, scopeLine: 36, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !284)"
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,positive_cells.length,9
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,positive_cells[0],nested
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,positive_cells[1],encoded
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,positive_cells[2],array
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,positive_cells[3],constant
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,positive_cells[4],dynamic
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,positive_cells[5],indexed_record
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,positive_cells[6],indexed_bits
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,positive_cells[7],guarded
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,positive_cells[8],signed_guarded
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells.length,15
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[0],owned_type
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[1],owned_member
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[2],atomic
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[3],writer
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[4],opaque
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[5],union_read
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[6],external
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[7],partial
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[8],unbounded
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[9],outside
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[10],mixed_cells
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[11],misaligned
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[12],indexed_atomic
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[13],indexed_tagged
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,excluded_cells[14],indexed_write
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,cell_loads_and_ordering_preserved,true
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,complete_graphs_rechecked,true
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,repeat_does_not_rewrite_cells,true
+v-indexed-global-cells-20261009/focused-native/summary.json,0,json,stock_admission_claim,false
+v-indexed-global-cells-20261009/core-repaired/summary.json,0,json,function,bpf_ksym_find
+v-indexed-global-cells-20261009/core-repaired/summary.json,0,json,stage,compiled
+v-indexed-global-cells-20261009/core-repaired/summary.json,0,json,message,
+v-indexed-global-cells-20261009/core-repaired/summary.json,0,json,object,/workspaces/repository/.build/v-indexed-global-cells-20261009/core-repaired/program.o
+v-indexed-global-cells-20261009/core-repaired/summary.json,0,json,stock_admission_claim,false
+v-indexed-global-cells-20261009/core-repaired/summary.json,0,json,checked_reads,3
+v-indexed-global-cells-20261009/core-repaired/summary.json,0,json,volatile_global_sequence_reads,2
+v-indexed-global-cells-20261009/core-repaired/summary.json,0,json,global_address_cell_load_preserved,true
+v-indexed-global-cells-20261009/core-repaired/summary.json,0,json,retry_barrier_preserved,true
+v-indexed-global-cells-20261009/build-command.json,0,json,.length,24
+v-indexed-global-cells-20261009/build-command.json,0,json,[0],clang++-18
+v-indexed-global-cells-20261009/build-command.json,0,json,[1],-O2
+v-indexed-global-cells-20261009/build-command.json,0,json,[2],-shared
+v-indexed-global-cells-20261009/build-command.json,0,json,[3],-fPIC
+v-indexed-global-cells-20261009/build-command.json,0,json,[4],.build/v-indexed-global-cells-20261009/compiler-source/tools/componentizer/btf_type_pass.cpp
+v-indexed-global-cells-20261009/build-command.json,0,json,[5],-I/workspaces/repository/kernel/tools/lib
+v-indexed-global-cells-20261009/build-command.json,0,json,[6],-l:libbpf.so.1
+v-indexed-global-cells-20261009/build-command.json,0,json,[7],-I/usr/lib/llvm-18/include
+v-indexed-global-cells-20261009/build-command.json,0,json,[8],-std=c++17
+v-indexed-global-cells-20261009/build-command.json,0,json,[9],-fno-exceptions
+v-indexed-global-cells-20261009/build-command.json,0,json,[10],-funwind-tables
+v-indexed-global-cells-20261009/build-command.json,0,json,[11],-D_GNU_SOURCE
+v-indexed-global-cells-20261009/build-command.json,0,json,[12],-D__STDC_CONSTANT_MACROS
+v-indexed-global-cells-20261009/build-command.json,0,json,[13],-D__STDC_FORMAT_MACROS
+v-indexed-global-cells-20261009/build-command.json,0,json,[14],-D__STDC_LIMIT_MACROS
+v-indexed-global-cells-20261009/build-command.json,0,json,[15],-L/usr/lib/llvm-18/lib
+v-indexed-global-cells-20261009/build-command.json,0,json,[16],-lLLVM-18
+v-indexed-global-cells-20261009/build-command.json,0,json,[17],-o
+v-indexed-global-cells-20261009/build-command.json,0,json,[18],.build/v-indexed-global-cells-20261009/types.so
+v-indexed-global-cells-20261009/build-command.json,0,json,[19],-I/workspaces/repository/kernel/tools/include
+v-indexed-global-cells-20261009/build-command.json,0,json,[20],-lelf
+v-indexed-global-cells-20261009/build-command.json,0,json,[21],-lz
+v-indexed-global-cells-20261009/build-command.json,0,json,[22],-lzstd
+v-indexed-global-cells-20261009/build-command.json,0,json,[23],"-Wl,-z,defs"
+v-indexed-global-cells-20261009/baseline-differential/bpf-argument-types.log,1,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":5,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-indexed-global-cells-20261009/baseline-differential/bpf-kvm.log,11,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-indexed-global-cells-20261009/baseline-differential/bpf-kvm.log,12,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-indexed-global-cells-20261009/baseline-differential/bpf-kvm.log,13,observation,text,libbpf: failed to load object '/program.o'
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,.length,14
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[0].label,native-source
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[0].argv.length,9
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[0].argv[0],clang-18
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[0].argv[1],-fno-delete-null-pointer-checks
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[0].argv[2],-O2
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[0].argv[3],-g
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[0].argv[4],-emit-llvm
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[0].argv[5],-c
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[0].argv[6],/workspaces/repository/results/v-indexed-global-cells-20261009/control.c
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[0].argv[7],-o
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/native.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[0].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].label,bpf-source
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].argv.length,11
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].argv[0],clang-18
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].argv[1],-target
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].argv[2],bpf
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].argv[3],-fno-delete-null-pointer-checks
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].argv[4],-O2
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].argv[5],-g
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].argv[6],-emit-llvm
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].argv[7],-c
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].argv[8],/workspaces/repository/results/v-indexed-global-cells-20261009/control.c
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].argv[9],-o
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].argv[10],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/bpf.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[1].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].label,build-export-driver
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv.length,15
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[0],clang++-18
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[1],-I/usr/lib/llvm-18/include
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[2],-std=c++17
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[3],-fno-exceptions
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[4],-funwind-tables
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[5],-D_GNU_SOURCE
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[6],-D__STDC_CONSTANT_MACROS
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[7],-D__STDC_FORMAT_MACROS
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[8],-D__STDC_LIMIT_MACROS
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[9],-O2
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[11],-L/usr/lib/llvm-18/lib
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[12],-lLLVM-18
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[13],-o
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].argv[14],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/driver
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[2].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[3].label,bpf-export-test-helper
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[3].argv.length,8
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[3].argv[0],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/driver
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[3].argv[1],--export-only
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[3].argv[2],--input
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/bpf.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[3].argv[4],--entry
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[3].argv[5],v_global_indexed_chain
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[3].argv[6],--out
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/export.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[3].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[4].label,bpf-full-fences
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[4].argv.length,7
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[4].argv[0],opt-18
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[4].argv[1],-load-pass-plugin
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[4].argv[2],.build/wk-whole-kernel/20261009T181325Z/fences.so
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[4].argv[3],"-passes=ebpfos-bpf-fences,verify"
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/export.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[4].argv[5],-o
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/fences.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[4].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[5].label,bpf-argument-types
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[5].argv.length,7
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[5].argv[0],opt-18
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[5].argv[1],-load-pass-plugin
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-types.so
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[5].argv[3],"-passes=ebpfos-btf-types,verify"
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/fences.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[5].argv[5],-o
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/argument-types.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[5].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[6].label,bpf-register-abi
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[6].argv.length,8
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[6].argv[0],opt-18
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261009T181325Z/abi.so
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[6].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/argument-types.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[6].argv[6],-o
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/register-abi.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[6].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[7].label,bpf-scalar-packets
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[7].argv.length,7
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[7].argv[0],opt-18
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[7].argv[1],-load-pass-plugin
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[7].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261009T181325Z/arg-packets.so
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[7].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/register-abi.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[7].argv[5],-o
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/packets.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[7].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[8].label,bpf-export-linkage
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[8].argv.length,8
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[8].argv[0],opt-18
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[8].argv[1],-mtriple=bpf
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[8].argv[2],-load-pass-plugin
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[8].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261009T181325Z/subprograms.so
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[8].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/packets.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[8].argv[6],-o
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/fixed.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[8].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[9].label,bpf-object
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[9].argv.length,7
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[9].argv[0],llc-18
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[9].argv[1],-mtriple=bpf
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[9].argv[2],-mcpu=v3
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[9].argv[3],-filetype=obj
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[9].argv[4],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/fixed.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[9].argv[5],-o
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[9].argv[6],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/program.o
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[9].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[10].label,native-runner
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[10].argv.length,8
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[10].argv[0],clang-18
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[10].argv[1],-O2
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[10].argv[2],-static
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[10].argv[3],-DNATIVE_ORACLE
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[10].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[10].argv[5],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/native.bc
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[10].argv[6],-o
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[10].argv[7],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/native
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[10].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].label,bpf-runner
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv.length,14
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[0],clang-18
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[1],-O2
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[2],-static
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[4],-I
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[5],/workspaces/repository/kernel/tools/lib
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[6],-I
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[7],/workspaces/repository/kernel/tools/include
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[9],-lelf
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[10],-lz
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[11],-lzstd
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[12],-o
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].argv[13],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/bpf
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[11].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].label,native-kvm
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv.length,16
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[0],qemu-system-x86_64
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[1],-enable-kvm
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[2],-cpu
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[3],host
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[4],-smp
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[5],4
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[6],-m
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[7],1024
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[8],-kernel
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[10],-initrd
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[11],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/native-initramfs.gz
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[12],-append
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[14],-nographic
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].argv[15],-no-reboot
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[12].stopped_after_marker,true
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].label,bpf-kvm
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv.length,16
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[0],qemu-system-x86_64
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[1],-enable-kvm
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[2],-cpu
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[3],host
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[4],-smp
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[5],4
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[6],-m
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[7],1024
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[8],-kernel
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[10],-initrd
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[11],/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-differential/bpf-initramfs.gz
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[12],-append
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[14],-nographic
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].argv[15],-no-reboot
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].returncode,0
+v-indexed-global-cells-20261009/baseline-differential/commands.json,0,json,[13].stopped_after_marker,true
+v-indexed-global-cells-20261009/baseline-differential/stock-verifier.log,2516,observation,text,R1 invalid mem access 'scalar'
+v-indexed-global-cells-20261009/baseline-differential/stock-verifier.log,2517,observation,text,processed 412 insns (limit 1000000) max_states_per_insn 2 total_states 11 peak_states 11 mark_read 0
+v-indexed-global-cells-20261009/baseline-differential-run.log,9,observation,text,RuntimeError: bpf KVM did not complete; see raw serial
+v-indexed-global-cells-20261009/evidence.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+v-indexed-global-cells-20261009/evidence.json,0,json,wk_prepared_input,/workspaces/repository/.build/wk-whole-kernel/20261009T181325Z/prepared/linked.bc
+v-indexed-global-cells-20261009/evidence.json,0,json,whole_image_admission,pending WK
+v-indexed-global-cells-20261009/evidence.json,0,json,whole_image_load_loop_run,false
+v-indexed-global-cells-20261009/evidence.json,0,json,rule_source_sha256,993988316aaf5ce08cbcb669ebbaa33b9f6bd1cef045381b3be4157d0993d599
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.types.so,590c98820d01b8fd9474a8c74f96351251ca9b9f9f21768b199a110b913a63c6
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.kop-bindings.so,83cc7b815769ba5e8943e03135d2ae925ee2d3ffee86a8e634e25335431832c4
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.asm-files.so,ec19ebf387c22f5d81fe86dfb9e10def4facaf380e911fa2a20d7c0d13e48574
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.loop-counts.so,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.bindings.so,842053cda38b6a301b915d33f9eedb31cb5ec268b24bd67358df6baff71dbdc2
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.arg-packets.so,a2dcf8b5a6cfd4d0f76f6d4e063d539252bd188813aba6dd3ba1fa06a84a1075
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.subprograms.so,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.abi.so,b6194dccdcf31f14c6b6bf8fa9e6211eb774450384c8091839e569bb26b93672
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.assembly.so,0fa38def04c24cfa31230007d4cea4ee027658bb103b8d2b4ce7e4a1fddba2be
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-indexed-global-cells-20261009/evidence.json,0,json,frozen_stage_binaries.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-indexed-global-cells-20261009/whole-summary.json,0,json,before,12520
+v-indexed-global-cells-20261009/whole-summary.json,0,json,after,12715
+v-indexed-global-cells-20261009/whole-summary.json,0,json,functions_changed,94
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.populate_cache_leaves.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.populate_cache_leaves.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.native_smp_cpus_done.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.native_smp_cpus_done.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.cpu_disable_common.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.cpu_disable_common.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.default_send_IPI_mask_sequence_phys.before,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.default_send_IPI_mask_sequence_phys.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.flush_tlb_mm_range.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.flush_tlb_mm_range.after,5
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.emit_align.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.emit_align.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.do_jit.before,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.do_jit.after,5
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.bpf_jit_free.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.bpf_jit_free.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.nr_running.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.nr_running.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.nr_context_switches.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.nr_context_switches.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.nr_iowait.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.nr_iowait.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.update_group_capacity.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.update_group_capacity.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.sched_dl_overflow.before,4
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.sched_dl_overflow.after,5
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.dl_server_apply_params.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.dl_server_apply_params.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.dl_clear_root_domain.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.dl_clear_root_domain.after,4
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.dl_cpuset_cpumask_can_shrink.before,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.dl_cpuset_cpumask_can_shrink.after,3
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.dl_bw_manage.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.dl_bw_manage.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.asym_cpu_capacity_scan.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.asym_cpu_capacity_scan.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.build_sched_domains.before,3
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.build_sched_domains.after,7
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.percpu_down_write.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.percpu_down_write.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.show_interrupts.before,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.show_interrupts.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.show_rcu_tasks_generic_gp_kthread.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.show_rcu_tasks_generic_gp_kthread.after,3
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.try_check_zero.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.try_check_zero.after,3
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.show_rcu_gp_kthreads.before,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.show_rcu_gp_kthreads.after,3
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.print_cpu_stall.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.print_cpu_stall.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.print_other_cpu_stall.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.print_other_cpu_stall.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.ktime_get_mono_fast_ns.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.ktime_get_mono_fast_ns.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.ktime_get_real_fast_ns.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.ktime_get_real_fast_ns.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.ktime_get_raw_fast_ns.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.ktime_get_raw_fast_ns.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.smp_call_function_many_cond.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.smp_call_function_many_cond.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.tracing_entries_read.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.tracing_entries_read.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.register_ftrace_graph.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.register_ftrace_graph.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.probes_profile_seq_show.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.probes_profile_seq_show.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.bpf_ksym_find.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.bpf_ksym_find.after,3
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.free_mem_alloc_no_barrier.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.free_mem_alloc_no_barrier.after,14
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.ebpfos_function_route_ioctl.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.ebpfos_function_route_ioctl.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.ebpfos_kprog_component_filter.before,5
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.ebpfos_kprog_component_filter.after,8
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.hw_breakpoint_is_used.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.hw_breakpoint_is_used.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.allow_direct_reclaim.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.allow_direct_reclaim.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.reclaim_throttle.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.reclaim_throttle.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__show_mem.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__show_mem.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__alloc_pages_slowpath.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__alloc_pages_slowpath.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__drain_all_pages.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__drain_all_pages.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.uptime_proc_show.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.uptime_proc_show.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.show_softirqs.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.show_softirqs.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.uni2char.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.uni2char.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.percpu_ref_switch_to_atomic_rcu.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.percpu_ref_switch_to_atomic_rcu.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__percpu_counter_sum.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__percpu_counter_sum.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__percpu_counter_limited_add.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__percpu_counter_limited_add.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.acpi_sysfs_init.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.acpi_sysfs_init.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.acpi_ev_get_gpe_event_info.before,4
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.acpi_ev_get_gpe_event_info.after,7
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.acpi_processor_throttling_init.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.acpi_processor_throttling_init.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__acpi_processor_set_throttling.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__acpi_processor_set_throttling.after,6
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.acpi_processor_preregister_performance.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.acpi_processor_preregister_performance.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.cppc_allow_fast_switch.before,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.cppc_allow_fast_switch.after,21
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.vt_ioctl.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.vt_ioctl.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.vt_disallocate_all.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.vt_disallocate_all.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.vt_do_kdsk_ioctl.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.vt_do_kdsk_ioctl.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.intel_pstate_no_acpi_pss.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.intel_pstate_no_acpi_pss.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.intel_pstate_has_acpi_ppc.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.intel_pstate_has_acpi_ppc.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.kobject_synth_uevent.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.kobject_synth_uevent.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.flags_string.before,4
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.flags_string.after,5
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.inat_get_escape_attribute.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.inat_get_escape_attribute.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.inat_get_group_attribute.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.inat_get_group_attribute.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.inat_get_avx_attribute.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.inat_get_avx_attribute.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.inat_get_xop_attribute.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.inat_get_xop_attribute.after,1
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_200.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_200.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_201.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_201.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_202.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_202.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_203.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_203.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_204.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_204.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_205.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_205.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_206.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_206.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_207.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_207.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_208.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_208.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_209.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_209.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_210.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_210.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_211.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_211.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_212.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_212.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_213.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_213.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_214.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_214.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_215.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_215.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_218.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_218.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_219.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_219.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_220.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_220.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_221.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_221.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_222.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_222.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_223.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_223.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_224.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_224.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_226.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_226.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_229.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_229.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_230.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_230.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_231.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_231.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_260.before,0
+v-indexed-global-cells-20261009/whole-summary.json,0,json,changes.__ebpfos_callback_260.after,2
+v-indexed-global-cells-20261009/whole-summary.json,0,json,stock_admission_claim,false
+v-indexed-global-cells-20261009/whole-commands.json,0,json,.length,2
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[0].length,7
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[0][0],opt-18
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[0][1],-mtriple=bpf
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[0][2],-load-pass-plugin=/workspaces/repository/.build/v-indexed-global-cells-20261009/baseline-types.so
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[0][3],"-passes=ebpfos-btf-read-chains,verify"
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[0][4],/workspaces/repository/.build/wk-whole-kernel/20261009T181325Z/prepared/linked.bc
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[0][5],-o
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[0][6],/workspaces/repository/.build/v-indexed-global-cells-20261009/whole-baseline.bc
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[1].length,7
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[1][0],opt-18
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[1][1],-mtriple=bpf
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[1][2],-load-pass-plugin=/workspaces/repository/.build/v-indexed-global-cells-20261009/types.so
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[1][3],"-passes=ebpfos-btf-read-chains,verify"
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[1][4],/workspaces/repository/.build/wk-whole-kernel/20261009T181325Z/prepared/linked.bc
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[1][5],-o
+v-indexed-global-cells-20261009/whole-commands.json,0,json,[1][6],/workspaces/repository/.build/v-indexed-global-cells-20261009/whole-repaired.bc
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,admitted,false
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,blocking_callees.length,0
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,blocking_dependencies.length,0
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,closure_complete,false
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,compiled,true
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,compiler_message,
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,compiler_stage,compiled
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,errno,13
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,failed_subprogram,bpf_ksym_find
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,function,bpf_ksym_find
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,global_functions,0
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,global_root_verified,false
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,id,8346
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,idiom_candidates.length,4
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,idiom_candidates[0],container_of_candidate
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,idiom_candidates[1],list_or_tree
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,idiom_candidates[2],loop_no_static_bound
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,idiom_candidates[3],pointer_traversal_candidate
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,instructions,34
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,load_instructions,39
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,load_verification,verifier_failure
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,load_verifier_class,pointer_provenance
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,load_verifier_instruction,21
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,load_verifier_message,R6 invalid mem access 'scalar'
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,own_body_admitted,false
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,own_body_evidence.function,bpf_ksym_find
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,own_body_evidence.instruction,21
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,own_body_evidence.load_id,8346
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,own_body_evidence.message,R6 invalid mem access 'scalar'
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,own_body_evidence.raw_function,__wk_btf_6270665f6b73796d5f66696e64
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,own_body_evidence.subprogram,1
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,own_body_evidence.verdict,rejected
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,own_body_verdict,rejected
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,rc,-13
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,shared_state_external,true
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,stage,load
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,stock_verifier_attempted,true
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,subprogram_verdicts.length,1
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,subprogram_verdicts[0].function,bpf_ksym_find
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,subprogram_verdicts[0].instruction,21
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,subprogram_verdicts[0].message,R6 invalid mem access 'scalar'
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,subprogram_verdicts[0].raw_function,__wk_btf_6270665f6b73796d5f66696e64
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,subprogram_verdicts[0].subprogram,1
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,subprogram_verdicts[0].verdict,rejected
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,unresolved_compiled_callees.length,0
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,unresolved_load_symbols.length,0
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,verification,verifier_failure
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,verifier_class,pointer_provenance
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,verifier_instruction,21
+v-indexed-global-cells-20261009/wk-prior-row.json,0,json,verifier_message,R6 invalid mem access 'scalar'
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,.length,24
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[0],clang++-18
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[1],-O2
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[2],-shared
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[3],-fPIC
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[4],.build/v-indexed-global-cells-20261009/compiler-source/tools/componentizer/btf_type_pass.cpp
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[5],-I/workspaces/repository/kernel/tools/lib
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[6],-l:libbpf.so.1
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[7],-I/usr/lib/llvm-18/include
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[8],-std=c++17
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[9],-fno-exceptions
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[10],-funwind-tables
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[11],-D_GNU_SOURCE
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[12],-D__STDC_CONSTANT_MACROS
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[13],-D__STDC_FORMAT_MACROS
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[14],-D__STDC_LIMIT_MACROS
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[15],-L/usr/lib/llvm-18/lib
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[16],-lLLVM-18
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[17],-o
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[18],.build/v-indexed-global-cells-20261009/baseline-types.so
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[19],-I/workspaces/repository/kernel/tools/include
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[20],-lelf
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[21],-lz
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[22],-lzstd
+v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[23],"-Wl,-z,defs"

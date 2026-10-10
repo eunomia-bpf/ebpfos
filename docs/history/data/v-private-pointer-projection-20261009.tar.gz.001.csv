@@ -1,0 +1,1847 @@
+member,line_in_preview,record,key,value
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,source_key,8f132fd83069a87a4bf14a3784ad0291e81d175986c85765b33065a79440a0ee
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,input.vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,input.image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.types.so,5ea8f04f687907727bd237676cb8b2b20fdb42ddf4eecf4fcbd3b2aa76430599
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.kop-bindings.so,b84378b5c6292951a09dd3eda227d0b8e60893da0336e256f4263ca10f12d168
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.linker,e8540f4e75c88e846168a868e313ccba0434d70e9b75d03cf1ab0d1de645d898
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.asm-files.so,830dc7af260efa56d628c9948d49a8a0089fd5fb43c660fb3f5baa82386ce097
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.loop-counts.so,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.bindings.so,d6c00c83b0b987fa292337841f48e8d74a9df48bc532ef9b157c647c1ea28e38
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.arg-packets.so,6d645097855b3f0583b23e126c9b0ea67dad9cb81efb4f021d0998ef3bcd2691
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.subprograms.so,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.abi.so,b6194dccdcf31f14c6b6bf8fa9e6211eb774450384c8091839e569bb26b93672
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.units,5afbb99fae1d92043cc779b08a61e06d379ebdc79436d7a267a11e51f303f2f2
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.driver,11298e877c6cd4bc09d5a6336c7fee900cdcba8a7f177bc15e294b5356b5bc9a
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.assembly.so,0f32b5676989cf3d05115bc86cf1400b751d88f12b370e18643aafd671ae4686
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,kernel_build,null
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,git,47654b5b8bc1eb421f306c1265ee8ca867e7bc05
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,measurement_protocol.verifier_log_level,2
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages.length,5
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[0].length,3
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[0][0],idioms
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[0][1].length,3
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[0][1][0],sections
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[0][1][1],clamp
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[0][1][2],fences
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[1].length,3
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[1][0],assembly
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[1][1].length,2
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[1][1][1],assembly
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2].length,3
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][0],optimize
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1].length,13
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][0],assembly
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][1],memory
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][2],bounds
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][3],cttz
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][4],returns
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][5],induction
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][6],loop-counts
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][7],offsets
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][8],scaled
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][9],rounded
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][10],identities
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][11],roundtrips
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][12],tables
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[3].length,3
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[3][0],types
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1].length,6
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1][0],types
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1][1],abi
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1][2],arg-packets
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1][3],subprograms
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1][4],fences
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1][5],wide-integers
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[4].length,3
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[4][0],assembly-requirements
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[4][1].length,1
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[4][1][0],assembly
+v-type-followup-20261009/compiler/wk-identity.json.gz,0,json,lowering_stages[4][2],"p-x86-require-lowered,verify"
+v-type-followup-20261009/control-baseline-prepare.log,5,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-type-followup-20261009/control-baseline-prepare.log,5,field,functions,0
+v-type-followup-20261009/control-baseline-projection.json,0,json,changed_debug_controls,0
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions.length,6
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[0].actual_arguments,2
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[0].debug_arguments,2
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[0].formals.length,2
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[0].formals[0].index,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[0].formals[0].name,g
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[0].formals[1].index,2
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[0].formals[1].name,salt
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[0].function,v_projected_entry
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[0].local,false
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[1].actual_arguments,2
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[1].debug_arguments,2
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[1].formals.length,2
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[1].formals[0].index,2
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[1].formals[0].name,salt
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[1].formals[1].index,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[1].formals[1].name,arg0
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[1].function,v_projected_forward
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[1].local,true
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[2].actual_arguments,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[2].debug_arguments,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[2].formals.length,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[2].formals[0].index,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[2].formals[0].name,p
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[2].function,v_read_volatile_chain
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[2].local,false
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[3].actual_arguments,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[3].debug_arguments,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[3].formals.length,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[3].formals[0].index,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[3].formals[0].name,p
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[3].function,v_read_ordered_chain
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[3].local,false
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[4].actual_arguments,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[4].debug_arguments,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[4].formals.length,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[4].formals[0].index,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[4].formals[0].name,input
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[4].function,__v_scalar_driver
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[4].local,false
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[5].actual_arguments,2
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[5].debug_arguments,3
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[5].formals.length,3
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[5].formals[0].index,1
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[5].formals[0].name,g
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[5].formals[1].index,2
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[5].formals[1].name,salt
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[5].formals[2].index,3
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[5].formals[2].name,unused
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[5].function,v_projected_leaf
+v-type-followup-20261009/control-baseline-projection.json,0,json,functions[5].local,true
+v-type-followup-20261009/control-prepare.log,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-type-followup-20261009/control-prepare.log,6,field,functions,0
+v-type-followup-20261009/control-projection.json,0,json,changed_debug_controls,0
+v-type-followup-20261009/control-projection.json,0,json,functions.length,6
+v-type-followup-20261009/control-projection.json,0,json,functions[0].actual_arguments,2
+v-type-followup-20261009/control-projection.json,0,json,functions[0].debug_arguments,2
+v-type-followup-20261009/control-projection.json,0,json,functions[0].formals.length,2
+v-type-followup-20261009/control-projection.json,0,json,functions[0].formals[0].index,1
+v-type-followup-20261009/control-projection.json,0,json,functions[0].formals[0].name,g
+v-type-followup-20261009/control-projection.json,0,json,functions[0].formals[1].index,2
+v-type-followup-20261009/control-projection.json,0,json,functions[0].formals[1].name,salt
+v-type-followup-20261009/control-projection.json,0,json,functions[0].function,v_projected_entry
+v-type-followup-20261009/control-projection.json,0,json,functions[0].local,false
+v-type-followup-20261009/control-projection.json,0,json,functions[1].actual_arguments,2
+v-type-followup-20261009/control-projection.json,0,json,functions[1].debug_arguments,2
+v-type-followup-20261009/control-projection.json,0,json,functions[1].formals.length,2
+v-type-followup-20261009/control-projection.json,0,json,functions[1].formals[0].index,2
+v-type-followup-20261009/control-projection.json,0,json,functions[1].formals[0].name,salt
+v-type-followup-20261009/control-projection.json,0,json,functions[1].formals[1].index,1
+v-type-followup-20261009/control-projection.json,0,json,functions[1].formals[1].name,arg0
+v-type-followup-20261009/control-projection.json,0,json,functions[1].function,v_projected_forward
+v-type-followup-20261009/control-projection.json,0,json,functions[1].local,true
+v-type-followup-20261009/control-projection.json,0,json,functions[2].actual_arguments,1
+v-type-followup-20261009/control-projection.json,0,json,functions[2].debug_arguments,1
+v-type-followup-20261009/control-projection.json,0,json,functions[2].formals.length,1
+v-type-followup-20261009/control-projection.json,0,json,functions[2].formals[0].index,1
+v-type-followup-20261009/control-projection.json,0,json,functions[2].formals[0].name,p
+v-type-followup-20261009/control-projection.json,0,json,functions[2].function,v_read_volatile_chain
+v-type-followup-20261009/control-projection.json,0,json,functions[2].local,false
+v-type-followup-20261009/control-projection.json,0,json,functions[3].actual_arguments,1
+v-type-followup-20261009/control-projection.json,0,json,functions[3].debug_arguments,1
+v-type-followup-20261009/control-projection.json,0,json,functions[3].formals.length,1
+v-type-followup-20261009/control-projection.json,0,json,functions[3].formals[0].index,1
+v-type-followup-20261009/control-projection.json,0,json,functions[3].formals[0].name,p
+v-type-followup-20261009/control-projection.json,0,json,functions[3].function,v_read_ordered_chain
+v-type-followup-20261009/control-projection.json,0,json,functions[3].local,false
+v-type-followup-20261009/control-projection.json,0,json,functions[4].actual_arguments,1
+v-type-followup-20261009/control-projection.json,0,json,functions[4].debug_arguments,1
+v-type-followup-20261009/control-projection.json,0,json,functions[4].formals.length,1
+v-type-followup-20261009/control-projection.json,0,json,functions[4].formals[0].index,1
+v-type-followup-20261009/control-projection.json,0,json,functions[4].formals[0].name,input
+v-type-followup-20261009/control-projection.json,0,json,functions[4].function,__v_scalar_driver
+v-type-followup-20261009/control-projection.json,0,json,functions[4].local,false
+v-type-followup-20261009/control-projection.json,0,json,functions[5].actual_arguments,2
+v-type-followup-20261009/control-projection.json,0,json,functions[5].debug_arguments,2
+v-type-followup-20261009/control-projection.json,0,json,functions[5].formals.length,2
+v-type-followup-20261009/control-projection.json,0,json,functions[5].formals[0].index,2
+v-type-followup-20261009/control-projection.json,0,json,functions[5].formals[0].name,salt
+v-type-followup-20261009/control-projection.json,0,json,functions[5].formals[1].index,1
+v-type-followup-20261009/control-projection.json,0,json,functions[5].formals[1].name,arg0
+v-type-followup-20261009/control-projection.json,0,json,functions[5].function,v_projected_leaf
+v-type-followup-20261009/control-projection.json,0,json,functions[5].local,true
+v-type-followup-20261009/core-baseline/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-type-followup-20261009/core-baseline/types.log,4,observation,text,pointer_result_abi perf_event_groups_first
+v-type-followup-20261009/core-baseline.json,0,json,changed_debug_controls,0
+v-type-followup-20261009/core-baseline.json,0,json,functions.length,5
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].actual_arguments,8
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].debug_arguments,8
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals.length,8
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[0].index,1
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[0].name,event_type
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[1].index,2
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[1].name,count
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[2].index,3
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[2].name,record
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[3].index,4
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[3].name,entry_size
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[4].index,5
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[4].name,regs
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[5].index,6
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[5].name,head
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[6].index,7
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[6].name,rctx
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[7].index,8
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].formals[7].name,task
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].function,perf_tp_event
+v-type-followup-20261009/core-baseline.json,0,json,functions[0].local,false
+v-type-followup-20261009/core-baseline.json,0,json,functions[1].actual_arguments,3
+v-type-followup-20261009/core-baseline.json,0,json,functions[1].debug_arguments,4
+v-type-followup-20261009/core-baseline.json,0,json,functions[1].formals.length,4
+v-type-followup-20261009/core-baseline.json,0,json,functions[1].formals[0].index,1
+v-type-followup-20261009/core-baseline.json,0,json,functions[1].formals[0].name,groups
+v-type-followup-20261009/core-baseline.json,0,json,functions[1].formals[1].index,2
+v-type-followup-20261009/core-baseline.json,0,json,functions[1].formals[1].name,cpu
+v-type-followup-20261009/core-baseline.json,0,json,functions[1].formals[2].index,3
+v-type-followup-20261009/core-baseline.json,0,json,functions[1].formals[2].name,pmu
+v-type-followup-20261009/core-baseline.json,0,json,functions[1].formals[3].index,4
+v-type-followup-20261009/core-baseline.json,0,json,functions[1].formals[3].name,cgrp
+v-type-followup-20261009/core-baseline.json,0,json,functions[1].function,perf_event_groups_first
+v-type-followup-20261009/core-baseline.json,0,json,functions[1].local,false
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].actual_arguments,5
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].debug_arguments,5
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].formals.length,5
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].formals[0].index,1
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].formals[0].name,ctx
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].formals[1].index,2
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].formals[1].name,groups
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].formals[2].index,3
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].formals[2].name,cpu
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].formals[3].index,4
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].formals[3].name,pmu
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].formals[4].index,5
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].formals[4].name,data
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].function,visit_groups_merge
+v-type-followup-20261009/core-baseline.json,0,json,functions[2].local,false
+v-type-followup-20261009/core-baseline.json,0,json,functions[3].actual_arguments,3
+v-type-followup-20261009/core-baseline.json,0,json,functions[3].debug_arguments,3
+v-type-followup-20261009/core-baseline.json,0,json,functions[3].formals.length,3
+v-type-followup-20261009/core-baseline.json,0,json,functions[3].formals[0].index,1
+v-type-followup-20261009/core-baseline.json,0,json,functions[3].formals[0].name,pmu
+v-type-followup-20261009/core-baseline.json,0,json,functions[3].formals[1].index,2
+v-type-followup-20261009/core-baseline.json,0,json,functions[3].formals[1].name,src_cpu
+v-type-followup-20261009/core-baseline.json,0,json,functions[3].formals[2].index,3
+v-type-followup-20261009/core-baseline.json,0,json,functions[3].formals[2].name,dst_cpu
+v-type-followup-20261009/core-baseline.json,0,json,functions[3].function,perf_pmu_migrate_context
+v-type-followup-20261009/core-baseline.json,0,json,functions[3].local,false
+v-type-followup-20261009/core-baseline.json,0,json,functions[4].actual_arguments,4
+v-type-followup-20261009/core-baseline.json,0,json,functions[4].debug_arguments,4
+v-type-followup-20261009/core-baseline.json,0,json,functions[4].formals.length,4
+v-type-followup-20261009/core-baseline.json,0,json,functions[4].formals[0].index,1
+v-type-followup-20261009/core-baseline.json,0,json,functions[4].formals[0].name,cpu
+v-type-followup-20261009/core-baseline.json,0,json,functions[4].formals[1].index,2
+v-type-followup-20261009/core-baseline.json,0,json,functions[4].formals[1].name,pmu
+v-type-followup-20261009/core-baseline.json,0,json,functions[4].formals[2].index,4
+v-type-followup-20261009/core-baseline.json,0,json,functions[4].formals[2].name,events
+v-type-followup-20261009/core-baseline.json,0,json,functions[4].formals[3].index,3
+v-type-followup-20261009/core-baseline.json,0,json,functions[4].formals[3].name,arg2
+v-type-followup-20261009/core-baseline.json,0,json,functions[4].function,__perf_pmu_remove
+v-type-followup-20261009/core-baseline.json,0,json,functions[4].local,false
+v-type-followup-20261009/core-commands.json,0,json,.length,14
+v-type-followup-20261009/core-commands.json,0,json,[0].argv.length,9
+v-type-followup-20261009/core-commands.json,0,json,[0].argv[0],opt-18
+v-type-followup-20261009/core-commands.json,0,json,[0].argv[1],-mtriple=bpf
+v-type-followup-20261009/core-commands.json,0,json,[0].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/sections.so
+v-type-followup-20261009/core-commands.json,0,json,[0].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/clamp.so
+v-type-followup-20261009/core-commands.json,0,json,[0].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-type-followup-20261009/core-commands.json,0,json,[0].argv[5],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-type-followup-20261009/core-commands.json,0,json,[0].argv[6],/workspaces/repository/.build/v-type-followup-20261009/perf/10403.bc
+v-type-followup-20261009/core-commands.json,0,json,[0].argv[7],-o
+v-type-followup-20261009/core-commands.json,0,json,[0].argv[8],/workspaces/repository/results/v-type-followup-20261009/core-baseline/idioms.bc
+v-type-followup-20261009/core-commands.json,0,json,[0].rc,0
+v-type-followup-20261009/core-commands.json,0,json,[1].argv.length,8
+v-type-followup-20261009/core-commands.json,0,json,[1].argv[0],opt-18
+v-type-followup-20261009/core-commands.json,0,json,[1].argv[1],-mtriple=bpf
+v-type-followup-20261009/core-commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/kop-bindings.so
+v-type-followup-20261009/core-commands.json,0,json,[1].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so
+v-type-followup-20261009/core-commands.json,0,json,[1].argv[4],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-type-followup-20261009/core-commands.json,0,json,[1].argv[5],/workspaces/repository/results/v-type-followup-20261009/core-baseline/idioms.bc
+v-type-followup-20261009/core-commands.json,0,json,[1].argv[6],-o
+v-type-followup-20261009/core-commands.json,0,json,[1].argv[7],/workspaces/repository/results/v-type-followup-20261009/core-baseline/assembly.bc
+v-type-followup-20261009/core-commands.json,0,json,[1].rc,0
+v-type-followup-20261009/core-commands.json,0,json,[2].argv.length,19
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[0],opt-18
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/memory.so
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/bounds.so
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/cttz.so
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/returns.so
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/induction.so
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[8],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/loop-counts.so
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[9],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/offsets.so
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[10],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/scaled.so
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[11],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/rounded.so
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[12],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/identities.so
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[13],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/roundtrips.so
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[14],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/tables.so
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[15],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[16],/workspaces/repository/results/v-type-followup-20261009/core-baseline/assembly.bc
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[17],-o
+v-type-followup-20261009/core-commands.json,0,json,[2].argv[18],/workspaces/repository/results/v-type-followup-20261009/core-baseline/optimize.bc
+v-type-followup-20261009/core-commands.json,0,json,[2].rc,0
+v-type-followup-20261009/core-commands.json,0,json,[3].argv.length,12
+v-type-followup-20261009/core-commands.json,0,json,[3].argv[0],opt-18
+v-type-followup-20261009/core-commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-type-followup-20261009/core-commands.json,0,json,[3].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/plugins/types.so
+v-type-followup-20261009/core-commands.json,0,json,[3].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/plugins/abi.so
+v-type-followup-20261009/core-commands.json,0,json,[3].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/packets.so
+v-type-followup-20261009/core-commands.json,0,json,[3].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-type-followup-20261009/core-commands.json,0,json,[3].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-type-followup-20261009/core-commands.json,0,json,[3].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/wide-integers.so
+v-type-followup-20261009/core-commands.json,0,json,[3].argv[8],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-type-followup-20261009/core-commands.json,0,json,[3].argv[9],/workspaces/repository/results/v-type-followup-20261009/core-baseline/optimize.bc
+v-type-followup-20261009/core-commands.json,0,json,[3].argv[10],-o
+v-type-followup-20261009/core-commands.json,0,json,[3].argv[11],/workspaces/repository/results/v-type-followup-20261009/core-baseline/types.bc
+v-type-followup-20261009/core-commands.json,0,json,[3].rc,0
+v-type-followup-20261009/core-commands.json,0,json,[4].argv.length,7
+v-type-followup-20261009/core-commands.json,0,json,[4].argv[0],opt-18
+v-type-followup-20261009/core-commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-type-followup-20261009/core-commands.json,0,json,[4].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so
+v-type-followup-20261009/core-commands.json,0,json,[4].argv[3],"-passes=p-x86-require-lowered,verify"
+v-type-followup-20261009/core-commands.json,0,json,[4].argv[4],/workspaces/repository/results/v-type-followup-20261009/core-baseline/types.bc
+v-type-followup-20261009/core-commands.json,0,json,[4].argv[5],-o
+v-type-followup-20261009/core-commands.json,0,json,[4].argv[6],/workspaces/repository/results/v-type-followup-20261009/core-baseline/assembly-requirements.bc
+v-type-followup-20261009/core-commands.json,0,json,[4].rc,0
+v-type-followup-20261009/core-commands.json,0,json,[5].argv.length,4
+v-type-followup-20261009/core-commands.json,0,json,[5].argv[0],llvm-dis-18
+v-type-followup-20261009/core-commands.json,0,json,[5].argv[1],/workspaces/repository/results/v-type-followup-20261009/core-baseline/assembly-requirements.bc
+v-type-followup-20261009/core-commands.json,0,json,[5].argv[2],-o
+v-type-followup-20261009/core-commands.json,0,json,[5].argv[3],/workspaces/repository/results/v-type-followup-20261009/core-baseline/final.ll
+v-type-followup-20261009/core-commands.json,0,json,[5].rc,0
+v-type-followup-20261009/core-commands.json,0,json,[6].argv.length,7
+v-type-followup-20261009/core-commands.json,0,json,[6].argv[0],llc-18
+v-type-followup-20261009/core-commands.json,0,json,[6].argv[1],/workspaces/repository/results/v-type-followup-20261009/core-baseline/assembly-requirements.bc
+v-type-followup-20261009/core-commands.json,0,json,[6].argv[2],-mtriple=bpf
+v-type-followup-20261009/core-commands.json,0,json,[6].argv[3],-mcpu=v3
+v-type-followup-20261009/core-commands.json,0,json,[6].argv[4],-filetype=obj
+v-type-followup-20261009/core-commands.json,0,json,[6].argv[5],-o
+v-type-followup-20261009/core-commands.json,0,json,[6].argv[6],/workspaces/repository/results/v-type-followup-20261009/core-baseline/final.o
+v-type-followup-20261009/core-commands.json,0,json,[6].rc,0
+v-type-followup-20261009/core-commands.json,0,json,[7].argv.length,9
+v-type-followup-20261009/core-commands.json,0,json,[7].argv[0],opt-18
+v-type-followup-20261009/core-commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-type-followup-20261009/core-commands.json,0,json,[7].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/sections.so
+v-type-followup-20261009/core-commands.json,0,json,[7].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/clamp.so
+v-type-followup-20261009/core-commands.json,0,json,[7].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-type-followup-20261009/core-commands.json,0,json,[7].argv[5],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-type-followup-20261009/core-commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-type-followup-20261009/core-root/1.bc
+v-type-followup-20261009/core-commands.json,0,json,[7].argv[7],-o
+v-type-followup-20261009/core-commands.json,0,json,[7].argv[8],/workspaces/repository/results/v-type-followup-20261009/core-repaired/idioms.bc
+v-type-followup-20261009/core-commands.json,0,json,[7].rc,0
+v-type-followup-20261009/core-commands.json,0,json,[8].argv.length,8
+v-type-followup-20261009/core-commands.json,0,json,[8].argv[0],opt-18
+v-type-followup-20261009/core-commands.json,0,json,[8].argv[1],-mtriple=bpf
+v-type-followup-20261009/core-commands.json,0,json,[8].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/kop-bindings.so
+v-type-followup-20261009/core-commands.json,0,json,[8].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so
+v-type-followup-20261009/core-commands.json,0,json,[8].argv[4],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-type-followup-20261009/core-commands.json,0,json,[8].argv[5],/workspaces/repository/results/v-type-followup-20261009/core-repaired/idioms.bc
+v-type-followup-20261009/core-commands.json,0,json,[8].argv[6],-o
+v-type-followup-20261009/core-commands.json,0,json,[8].argv[7],/workspaces/repository/results/v-type-followup-20261009/core-repaired/assembly.bc
+v-type-followup-20261009/core-commands.json,0,json,[8].rc,0
+v-type-followup-20261009/core-commands.json,0,json,[9].argv.length,19
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[0],opt-18
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[1],-mtriple=bpf
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/memory.so
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/bounds.so
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/cttz.so
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/returns.so
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/induction.so
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[8],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/loop-counts.so
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[9],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/offsets.so
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[10],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/scaled.so
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[11],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/rounded.so
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[12],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/identities.so
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[13],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/roundtrips.so
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[14],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/tables.so
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[15],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[16],/workspaces/repository/results/v-type-followup-20261009/core-repaired/assembly.bc
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[17],-o
+v-type-followup-20261009/core-commands.json,0,json,[9].argv[18],/workspaces/repository/results/v-type-followup-20261009/core-repaired/optimize.bc
+v-type-followup-20261009/core-commands.json,0,json,[9].rc,0
+v-type-followup-20261009/core-commands.json,0,json,[10].argv.length,12
+v-type-followup-20261009/core-commands.json,0,json,[10].argv[0],opt-18
+v-type-followup-20261009/core-commands.json,0,json,[10].argv[1],-mtriple=bpf
+v-type-followup-20261009/core-commands.json,0,json,[10].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/plugins/types.so
+v-type-followup-20261009/core-commands.json,0,json,[10].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/plugins/abi.so
+v-type-followup-20261009/core-commands.json,0,json,[10].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/packets.so
+v-type-followup-20261009/core-commands.json,0,json,[10].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-type-followup-20261009/core-commands.json,0,json,[10].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-type-followup-20261009/core-commands.json,0,json,[10].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/wide-integers.so
+v-type-followup-20261009/core-commands.json,0,json,[10].argv[8],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-type-followup-20261009/core-commands.json,0,json,[10].argv[9],/workspaces/repository/results/v-type-followup-20261009/core-repaired/optimize.bc
+v-type-followup-20261009/core-commands.json,0,json,[10].argv[10],-o
+v-type-followup-20261009/core-commands.json,0,json,[10].argv[11],/workspaces/repository/results/v-type-followup-20261009/core-repaired/types.bc
+v-type-followup-20261009/core-commands.json,0,json,[10].rc,0
+v-type-followup-20261009/core-commands.json,0,json,[11].argv.length,7
+v-type-followup-20261009/core-commands.json,0,json,[11].argv[0],opt-18
+v-type-followup-20261009/core-commands.json,0,json,[11].argv[1],-mtriple=bpf
+v-type-followup-20261009/core-commands.json,0,json,[11].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so
+v-type-followup-20261009/core-commands.json,0,json,[11].argv[3],"-passes=p-x86-require-lowered,verify"
+v-type-followup-20261009/core-commands.json,0,json,[11].argv[4],/workspaces/repository/results/v-type-followup-20261009/core-repaired/types.bc
+v-type-followup-20261009/core-commands.json,0,json,[11].argv[5],-o
+v-type-followup-20261009/core-commands.json,0,json,[11].argv[6],/workspaces/repository/results/v-type-followup-20261009/core-repaired/assembly-requirements.bc
+v-type-followup-20261009/core-commands.json,0,json,[11].rc,0
+v-type-followup-20261009/core-commands.json,0,json,[12].argv.length,4
+v-type-followup-20261009/core-commands.json,0,json,[12].argv[0],llvm-dis-18
+v-type-followup-20261009/core-commands.json,0,json,[12].argv[1],/workspaces/repository/results/v-type-followup-20261009/core-repaired/assembly-requirements.bc
+v-type-followup-20261009/core-commands.json,0,json,[12].argv[2],-o
+v-type-followup-20261009/core-commands.json,0,json,[12].argv[3],/workspaces/repository/results/v-type-followup-20261009/core-repaired/final.ll
+v-type-followup-20261009/core-commands.json,0,json,[12].rc,0
+v-type-followup-20261009/core-commands.json,0,json,[13].argv.length,7
+v-type-followup-20261009/core-commands.json,0,json,[13].argv[0],llc-18
+v-type-followup-20261009/core-commands.json,0,json,[13].argv[1],/workspaces/repository/results/v-type-followup-20261009/core-repaired/assembly-requirements.bc
+v-type-followup-20261009/core-commands.json,0,json,[13].argv[2],-mtriple=bpf
+v-type-followup-20261009/core-commands.json,0,json,[13].argv[3],-mcpu=v3
+v-type-followup-20261009/core-commands.json,0,json,[13].argv[4],-filetype=obj
+v-type-followup-20261009/core-commands.json,0,json,[13].argv[5],-o
+v-type-followup-20261009/core-commands.json,0,json,[13].argv[6],/workspaces/repository/results/v-type-followup-20261009/core-repaired/final.o
+v-type-followup-20261009/core-commands.json,0,json,[13].rc,0
+v-type-followup-20261009/core-prepare.log,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-type-followup-20261009/core-prepare.log,6,field,functions,0
+v-type-followup-20261009/core-projection.json,0,json,changed_debug_controls,0
+v-type-followup-20261009/core-projection.json,0,json,functions.length,5
+v-type-followup-20261009/core-projection.json,0,json,functions[0].actual_arguments,8
+v-type-followup-20261009/core-projection.json,0,json,functions[0].debug_arguments,8
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals.length,8
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[0].index,1
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[0].name,event_type
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[1].index,2
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[1].name,count
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[2].index,3
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[2].name,record
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[3].index,4
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[3].name,entry_size
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[4].index,5
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[4].name,regs
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[5].index,6
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[5].name,head
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[6].index,7
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[6].name,rctx
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[7].index,8
+v-type-followup-20261009/core-projection.json,0,json,functions[0].formals[7].name,task
+v-type-followup-20261009/core-projection.json,0,json,functions[0].function,perf_tp_event
+v-type-followup-20261009/core-projection.json,0,json,functions[0].local,false
+v-type-followup-20261009/core-projection.json,0,json,functions[1].actual_arguments,3
+v-type-followup-20261009/core-projection.json,0,json,functions[1].debug_arguments,3
+v-type-followup-20261009/core-projection.json,0,json,functions[1].formals.length,3
+v-type-followup-20261009/core-projection.json,0,json,functions[1].formals[0].index,2
+v-type-followup-20261009/core-projection.json,0,json,functions[1].formals[0].name,cpu
+v-type-followup-20261009/core-projection.json,0,json,functions[1].formals[1].index,3
+v-type-followup-20261009/core-projection.json,0,json,functions[1].formals[1].name,pmu
+v-type-followup-20261009/core-projection.json,0,json,functions[1].formals[2].index,1
+v-type-followup-20261009/core-projection.json,0,json,functions[1].formals[2].name,arg0
+v-type-followup-20261009/core-projection.json,0,json,functions[1].function,perf_event_groups_first
+v-type-followup-20261009/core-projection.json,0,json,functions[1].local,false
+v-type-followup-20261009/core-projection.json,0,json,functions[2].actual_arguments,5
+v-type-followup-20261009/core-projection.json,0,json,functions[2].debug_arguments,5
+v-type-followup-20261009/core-projection.json,0,json,functions[2].formals.length,5
+v-type-followup-20261009/core-projection.json,0,json,functions[2].formals[0].index,1
+v-type-followup-20261009/core-projection.json,0,json,functions[2].formals[0].name,ctx
+v-type-followup-20261009/core-projection.json,0,json,functions[2].formals[1].index,2
+v-type-followup-20261009/core-projection.json,0,json,functions[2].formals[1].name,groups
+v-type-followup-20261009/core-projection.json,0,json,functions[2].formals[2].index,3
+v-type-followup-20261009/core-projection.json,0,json,functions[2].formals[2].name,cpu
+v-type-followup-20261009/core-projection.json,0,json,functions[2].formals[3].index,4
+v-type-followup-20261009/core-projection.json,0,json,functions[2].formals[3].name,pmu
+v-type-followup-20261009/core-projection.json,0,json,functions[2].formals[4].index,5
+v-type-followup-20261009/core-projection.json,0,json,functions[2].formals[4].name,data
+v-type-followup-20261009/core-projection.json,0,json,functions[2].function,visit_groups_merge
+v-type-followup-20261009/core-projection.json,0,json,functions[2].local,false
+v-type-followup-20261009/core-projection.json,0,json,functions[3].actual_arguments,3
+v-type-followup-20261009/core-projection.json,0,json,functions[3].debug_arguments,3
+v-type-followup-20261009/core-projection.json,0,json,functions[3].formals.length,3
+v-type-followup-20261009/core-projection.json,0,json,functions[3].formals[0].index,1
+v-type-followup-20261009/core-projection.json,0,json,functions[3].formals[0].name,pmu
+v-type-followup-20261009/core-projection.json,0,json,functions[3].formals[1].index,2
+v-type-followup-20261009/core-projection.json,0,json,functions[3].formals[1].name,src_cpu
+v-type-followup-20261009/core-projection.json,0,json,functions[3].formals[2].index,3
+v-type-followup-20261009/core-projection.json,0,json,functions[3].formals[2].name,dst_cpu
+v-type-followup-20261009/core-projection.json,0,json,functions[3].function,perf_pmu_migrate_context
+v-type-followup-20261009/core-projection.json,0,json,functions[3].local,false
+v-type-followup-20261009/core-projection.json,0,json,functions[4].actual_arguments,4
+v-type-followup-20261009/core-projection.json,0,json,functions[4].debug_arguments,4
+v-type-followup-20261009/core-projection.json,0,json,functions[4].formals.length,4
+v-type-followup-20261009/core-projection.json,0,json,functions[4].formals[0].index,1
+v-type-followup-20261009/core-projection.json,0,json,functions[4].formals[0].name,cpu
+v-type-followup-20261009/core-projection.json,0,json,functions[4].formals[1].index,2
+v-type-followup-20261009/core-projection.json,0,json,functions[4].formals[1].name,pmu
+v-type-followup-20261009/core-projection.json,0,json,functions[4].formals[2].index,4
+v-type-followup-20261009/core-projection.json,0,json,functions[4].formals[2].name,events
+v-type-followup-20261009/core-projection.json,0,json,functions[4].formals[3].index,3
+v-type-followup-20261009/core-projection.json,0,json,functions[4].formals[3].name,arg2
+v-type-followup-20261009/core-projection.json,0,json,functions[4].function,__perf_pmu_remove
+v-type-followup-20261009/core-projection.json,0,json,functions[4].local,false
+v-type-followup-20261009/core-repaired/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-type-followup-20261009/core-repaired/types.log,4,observation,text,pointer_result_abi perf_event_groups_first
+v-type-followup-20261009/host-final-verified/annotated_cell-ir.log,2,observation,text,"source_filename = ""results/v-type-followup-20261009/host-final-verified/source.c"""
+v-type-followup-20261009/host-final-verified/annotated_cell-ir.log,203,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+v-type-followup-20261009/host-final-verified/annotated_cell-ir.log,204,observation,text,"!3 = !DIFile(filename: ""results/v-type-followup-20261009/host-final-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""37df22ea073579c78e9249b20c01896b"")"
+v-type-followup-20261009/host-final-verified/annotated_cell-ir.log,237,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-type-followup-20261009/host-final-verified/baseline-ir.log,2,observation,text,"source_filename = ""results/v-type-followup-20261009/host-final-verified/source.c"""
+v-type-followup-20261009/host-final-verified/baseline-ir.log,203,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+v-type-followup-20261009/host-final-verified/baseline-ir.log,204,observation,text,"!3 = !DIFile(filename: ""results/v-type-followup-20261009/host-final-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""37df22ea073579c78e9249b20c01896b"")"
+v-type-followup-20261009/host-final-verified/baseline-ir.log,235,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-type-followup-20261009/host-final-verified/before-ir.log,2,observation,text,"source_filename = ""results/v-type-followup-20261009/host-final-verified/source.c"""
+v-type-followup-20261009/host-final-verified/before-ir.log,203,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+v-type-followup-20261009/host-final-verified/before-ir.log,204,observation,text,"!3 = !DIFile(filename: ""results/v-type-followup-20261009/host-final-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""37df22ea073579c78e9249b20c01896b"")"
+v-type-followup-20261009/host-final-verified/before-ir.log,235,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-type-followup-20261009/host-final-verified/commands.json,0,json,.length,29
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[0].label,source
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[0].argv.length,9
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[0].argv[0],clang-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[0].argv[1],-O2
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[0].argv[2],-g
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[0].argv[3],-fno-delete-null-pointer-checks
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[0].argv[4],-emit-llvm
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[0].argv[5],-c
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[0].argv[6],results/v-type-followup-20261009/host-final-verified/source.c
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[0].argv[7],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[0].argv[8],results/v-type-followup-20261009/host-final-verified/source.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[0].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[1].label,promote
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[1].argv.length,5
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[1].argv[0],opt-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[1].argv[1],"-passes=deadargelim,cgscc(argpromotion),verify"
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[1].argv[2],results/v-type-followup-20261009/host-final-verified/source.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[1].argv[3],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[1].argv[4],results/v-type-followup-20261009/host-final-verified/promoted.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[1].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[2].label,before-ir
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[2].argv.length,4
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[2].argv[0],llvm-dis-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[2].argv[1],results/v-type-followup-20261009/host-final-verified/promoted.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[2].argv[2],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[2].argv[3],-
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[2].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[3].label,baseline
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[3].argv.length,6
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[3].argv[0],/workspaces/repository/.build/v-type-followup-20261009/parameters-baseline
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[3].argv[1],--input
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[3].argv[2],results/v-type-followup-20261009/host-final-verified/promoted.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[3].argv[3],--project
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[3].argv[4],--out
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[3].argv[5],results/v-type-followup-20261009/host-final-verified/baseline.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[3].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[4].label,baseline-ir
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[4].argv.length,4
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[4].argv[1],results/v-type-followup-20261009/host-final-verified/baseline.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[4].argv[2],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[4].argv[3],-
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[4].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[5].label,repaired
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[5].argv.length,6
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[5].argv[0],/workspaces/repository/.build/v-type-followup-20261009/parameters
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[5].argv[1],--input
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[5].argv[2],results/v-type-followup-20261009/host-final-verified/promoted.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[5].argv[3],--project
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[5].argv[4],--out
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[5].argv[5],results/v-type-followup-20261009/host-final-verified/repaired.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[5].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[6].label,repaired-ir
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[6].argv.length,4
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[6].argv[0],llvm-dis-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[6].argv[1],results/v-type-followup-20261009/host-final-verified/repaired.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[6].argv[2],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[6].argv[3],-
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[6].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[7].label,repeat
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[7].argv.length,6
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[7].argv[0],/workspaces/repository/.build/v-type-followup-20261009/parameters
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[7].argv[1],--input
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[7].argv[2],results/v-type-followup-20261009/host-final-verified/repaired.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[7].argv[3],--project
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[7].argv[4],--out
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[7].argv[5],results/v-type-followup-20261009/host-final-verified/repeat.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[7].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[8].label,repeat-ir
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[8].argv.length,4
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[8].argv[0],llvm-dis-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[8].argv[1],results/v-type-followup-20261009/host-final-verified/repeat.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[8].argv[2],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[8].argv[3],-
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[8].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[9].label,records
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[9].argv.length,7
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[9].argv[0],/workspaces/repository/.build/v-type-followup-20261009/parameters
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[9].argv[1],--input
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[9].argv[2],results/v-type-followup-20261009/host-final-verified/promoted.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[9].argv[3],--project
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[9].argv[4],--records
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[9].argv[5],--out
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[9].argv[6],results/v-type-followup-20261009/host-final-verified/records.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[9].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[10].label,records-ir
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[10].argv.length,4
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[10].argv[0],llvm-dis-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[10].argv[1],results/v-type-followup-20261009/host-final-verified/records.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[10].argv[2],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[10].argv[3],-
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[10].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[11].label,missing_binding
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[11].argv.length,6
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[11].argv[0],/workspaces/repository/.build/v-type-followup-20261009/parameters
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[11].argv[1],--input
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[11].argv[2],results/v-type-followup-20261009/host-final-verified/missing_binding.ll
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[11].argv[3],--project
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[11].argv[4],--out
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[11].argv[5],results/v-type-followup-20261009/host-final-verified/missing_binding.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[11].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[12].label,missing_binding-ir
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[12].argv.length,4
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[12].argv[0],llvm-dis-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[12].argv[1],results/v-type-followup-20261009/host-final-verified/missing_binding.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[12].argv[2],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[12].argv[3],-
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[12].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[13].label,public_caller
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[13].argv.length,6
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[13].argv[0],/workspaces/repository/.build/v-type-followup-20261009/parameters
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[13].argv[1],--input
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[13].argv[2],results/v-type-followup-20261009/host-final-verified/public_caller.ll
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[13].argv[3],--project
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[13].argv[4],--out
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[13].argv[5],results/v-type-followup-20261009/host-final-verified/public_caller.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[13].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[14].label,public_caller-ir
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[14].argv.length,4
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[14].argv[0],llvm-dis-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[14].argv[1],results/v-type-followup-20261009/host-final-verified/public_caller.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[14].argv[2],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[14].argv[3],-
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[14].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[15].label,escaping_caller
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[15].argv.length,6
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[15].argv[0],/workspaces/repository/.build/v-type-followup-20261009/parameters
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[15].argv[1],--input
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[15].argv[2],results/v-type-followup-20261009/host-final-verified/escaping_caller.ll
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[15].argv[3],--project
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[15].argv[4],--out
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[15].argv[5],results/v-type-followup-20261009/host-final-verified/escaping_caller.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[15].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[16].label,escaping_caller-ir
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[16].argv.length,4
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[16].argv[0],llvm-dis-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[16].argv[1],results/v-type-followup-20261009/host-final-verified/escaping_caller.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[16].argv[2],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[16].argv[3],-
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[16].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[17].label,cycle
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[17].argv.length,6
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[17].argv[0],/workspaces/repository/.build/v-type-followup-20261009/parameters
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[17].argv[1],--input
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[17].argv[2],results/v-type-followup-20261009/host-final-verified/cycle.ll
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[17].argv[3],--project
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[17].argv[4],--out
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[17].argv[5],results/v-type-followup-20261009/host-final-verified/cycle.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[17].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[18].label,cycle-ir
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[18].argv.length,4
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[18].argv[0],llvm-dis-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[18].argv[1],results/v-type-followup-20261009/host-final-verified/cycle.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[18].argv[2],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[18].argv[3],-
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[18].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[19].label,union
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[19].argv.length,6
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[19].argv[0],/workspaces/repository/.build/v-type-followup-20261009/parameters
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[19].argv[1],--input
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[19].argv[2],results/v-type-followup-20261009/host-final-verified/union.ll
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[19].argv[3],--project
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[19].argv[4],--out
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[19].argv[5],results/v-type-followup-20261009/host-final-verified/union.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[19].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[20].label,union-ir
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[20].argv.length,4
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[20].argv[0],llvm-dis-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[20].argv[1],results/v-type-followup-20261009/host-final-verified/union.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[20].argv[2],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[20].argv[3],-
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[20].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[21].label,partial_cell
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[21].argv.length,6
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[21].argv[0],/workspaces/repository/.build/v-type-followup-20261009/parameters
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[21].argv[1],--input
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[21].argv[2],results/v-type-followup-20261009/host-final-verified/partial_cell.ll
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[21].argv[3],--project
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[21].argv[4],--out
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[21].argv[5],results/v-type-followup-20261009/host-final-verified/partial_cell.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[21].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[22].label,partial_cell-ir
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[22].argv.length,4
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[22].argv[0],llvm-dis-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[22].argv[1],results/v-type-followup-20261009/host-final-verified/partial_cell.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[22].argv[2],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[22].argv[3],-
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[22].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[23].label,annotated_cell
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[23].argv.length,6
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[23].argv[0],/workspaces/repository/.build/v-type-followup-20261009/parameters
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[23].argv[1],--input
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[23].argv[2],results/v-type-followup-20261009/host-final-verified/annotated_cell.ll
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[23].argv[3],--project
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[23].argv[4],--out
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[23].argv[5],results/v-type-followup-20261009/host-final-verified/annotated_cell.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[23].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[24].label,annotated_cell-ir
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[24].argv.length,4
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[24].argv[0],llvm-dis-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[24].argv[1],results/v-type-followup-20261009/host-final-verified/annotated_cell.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[24].argv[2],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[24].argv[3],-
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[24].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[25].label,conflict-source
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[25].argv.length,9
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[25].argv[0],clang-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[25].argv[1],-O2
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[25].argv[2],-g
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[25].argv[3],-fno-delete-null-pointer-checks
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[25].argv[4],-emit-llvm
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[25].argv[5],-c
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[25].argv[6],results/v-type-followup-20261009/host-final-verified/source.c
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[25].argv[7],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[25].argv[8],results/v-type-followup-20261009/host-final-verified/conflict-source.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[25].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[26].label,conflict-promote
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[26].argv.length,5
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[26].argv[0],opt-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[26].argv[1],"-passes=deadargelim,cgscc(argpromotion),verify"
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[26].argv[2],results/v-type-followup-20261009/host-final-verified/conflict-source.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[26].argv[3],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[26].argv[4],results/v-type-followup-20261009/host-final-verified/conflict-promoted.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[26].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[27].label,conflicting_callers
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[27].argv.length,6
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[27].argv[0],/workspaces/repository/.build/v-type-followup-20261009/parameters
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[27].argv[1],--input
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[27].argv[2],results/v-type-followup-20261009/host-final-verified/conflict-promoted.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[27].argv[3],--project
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[27].argv[4],--out
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[27].argv[5],results/v-type-followup-20261009/host-final-verified/conflicting_callers.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[27].rc,0
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[28].label,conflicting_callers-ir
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[28].argv.length,4
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[28].argv[0],llvm-dis-18
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[28].argv[1],results/v-type-followup-20261009/host-final-verified/conflicting_callers.bc
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[28].argv[2],-o
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[28].argv[3],-
+v-type-followup-20261009/host-final-verified/commands.json,0,json,[28].rc,0
+v-type-followup-20261009/host-final-verified/conflicting_callers-ir.log,2,observation,text,"source_filename = ""results/v-type-followup-20261009/host-final-verified/source.c"""
+v-type-followup-20261009/host-final-verified/conflicting_callers-ir.log,213,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !24, splitDebugInlining: false, nameTableKind: None)"
+v-type-followup-20261009/host-final-verified/conflicting_callers-ir.log,214,observation,text,"!3 = !DIFile(filename: ""results/v-type-followup-20261009/host-final-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""380f4ce0735cf54a8a7f8bd7a51912ea"")"
+v-type-followup-20261009/host-final-verified/conflicting_callers-ir.log,247,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-type-followup-20261009/host-final-verified/cycle-ir.log,2,observation,text,"source_filename = ""results/v-type-followup-20261009/host-final-verified/source.c"""
+v-type-followup-20261009/host-final-verified/cycle-ir.log,204,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+v-type-followup-20261009/host-final-verified/cycle-ir.log,205,observation,text,"!3 = !DIFile(filename: ""results/v-type-followup-20261009/host-final-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""37df22ea073579c78e9249b20c01896b"")"
+v-type-followup-20261009/host-final-verified/cycle-ir.log,236,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-type-followup-20261009/host-final-verified/escaping_caller-ir.log,2,observation,text,"source_filename = ""results/v-type-followup-20261009/host-final-verified/source.c"""
+v-type-followup-20261009/host-final-verified/escaping_caller-ir.log,204,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+v-type-followup-20261009/host-final-verified/escaping_caller-ir.log,205,observation,text,"!3 = !DIFile(filename: ""results/v-type-followup-20261009/host-final-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""37df22ea073579c78e9249b20c01896b"")"
+v-type-followup-20261009/host-final-verified/escaping_caller-ir.log,236,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-type-followup-20261009/host-final-verified/missing_binding-ir.log,2,observation,text,"source_filename = ""results/v-type-followup-20261009/host-final-verified/source.c"""
+v-type-followup-20261009/host-final-verified/missing_binding-ir.log,203,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+v-type-followup-20261009/host-final-verified/missing_binding-ir.log,204,observation,text,"!3 = !DIFile(filename: ""results/v-type-followup-20261009/host-final-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""37df22ea073579c78e9249b20c01896b"")"
+v-type-followup-20261009/host-final-verified/missing_binding-ir.log,235,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-type-followup-20261009/host-final-verified/partial_cell-ir.log,2,observation,text,"source_filename = ""results/v-type-followup-20261009/host-final-verified/source.c"""
+v-type-followup-20261009/host-final-verified/partial_cell-ir.log,203,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+v-type-followup-20261009/host-final-verified/partial_cell-ir.log,204,observation,text,"!3 = !DIFile(filename: ""results/v-type-followup-20261009/host-final-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""37df22ea073579c78e9249b20c01896b"")"
+v-type-followup-20261009/host-final-verified/partial_cell-ir.log,235,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-type-followup-20261009/host-final-verified/public_caller-ir.log,2,observation,text,"source_filename = ""results/v-type-followup-20261009/host-final-verified/source.c"""
+v-type-followup-20261009/host-final-verified/public_caller-ir.log,203,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+v-type-followup-20261009/host-final-verified/public_caller-ir.log,204,observation,text,"!3 = !DIFile(filename: ""results/v-type-followup-20261009/host-final-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""37df22ea073579c78e9249b20c01896b"")"
+v-type-followup-20261009/host-final-verified/public_caller-ir.log,235,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-type-followup-20261009/host-final-verified/records-ir.log,2,observation,text,"source_filename = ""results/v-type-followup-20261009/host-final-verified/source.c"""
+v-type-followup-20261009/host-final-verified/records-ir.log,203,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+v-type-followup-20261009/host-final-verified/records-ir.log,204,observation,text,"!3 = !DIFile(filename: ""results/v-type-followup-20261009/host-final-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""37df22ea073579c78e9249b20c01896b"")"
+v-type-followup-20261009/host-final-verified/records-ir.log,235,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-type-followup-20261009/host-final-verified/repaired-ir.log,2,observation,text,"source_filename = ""results/v-type-followup-20261009/host-final-verified/source.c"""
+v-type-followup-20261009/host-final-verified/repaired-ir.log,203,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+v-type-followup-20261009/host-final-verified/repaired-ir.log,204,observation,text,"!3 = !DIFile(filename: ""results/v-type-followup-20261009/host-final-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""37df22ea073579c78e9249b20c01896b"")"
+v-type-followup-20261009/host-final-verified/repaired-ir.log,235,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-type-followup-20261009/host-final-verified/repeat-ir.log,2,observation,text,"source_filename = ""results/v-type-followup-20261009/host-final-verified/source.c"""
+v-type-followup-20261009/host-final-verified/repeat-ir.log,203,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+v-type-followup-20261009/host-final-verified/repeat-ir.log,204,observation,text,"!3 = !DIFile(filename: ""results/v-type-followup-20261009/host-final-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""37df22ea073579c78e9249b20c01896b"")"
+v-type-followup-20261009/host-final-verified/repeat-ir.log,235,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-type-followup-20261009/host-final-verified/summary.json,0,json,projected.length,2
+v-type-followup-20261009/host-final-verified/summary.json,0,json,projected[0],v_projected_forward
+v-type-followup-20261009/host-final-verified/summary.json,0,json,projected[1],v_projected_leaf
+v-type-followup-20261009/host-final-verified/summary.json,0,json,excluded.length,8
+v-type-followup-20261009/host-final-verified/summary.json,0,json,excluded[0],missing_binding
+v-type-followup-20261009/host-final-verified/summary.json,0,json,excluded[1],public_caller
+v-type-followup-20261009/host-final-verified/summary.json,0,json,excluded[2],escaping_caller
+v-type-followup-20261009/host-final-verified/summary.json,0,json,excluded[3],cycle
+v-type-followup-20261009/host-final-verified/summary.json,0,json,excluded[4],union
+v-type-followup-20261009/host-final-verified/summary.json,0,json,excluded[5],partial_cell
+v-type-followup-20261009/host-final-verified/summary.json,0,json,excluded[6],annotated_cell
+v-type-followup-20261009/host-final-verified/summary.json,0,json,excluded[7],conflicting_callers
+v-type-followup-20261009/host-final-verified/summary.json,0,json,instructions_preserved,true
+v-type-followup-20261009/host-final-verified/summary.json,0,json,idempotent,true
+v-type-followup-20261009/host-final-verified/summary.json,0,json,debug_records,true
+v-type-followup-20261009/host-final-verified/summary.json,0,json,admission_claim,false
+v-type-followup-20261009/host-final-verified/union-ir.log,2,observation,text,"source_filename = ""results/v-type-followup-20261009/host-final-verified/source.c"""
+v-type-followup-20261009/host-final-verified/union-ir.log,203,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+v-type-followup-20261009/host-final-verified/union-ir.log,204,observation,text,"!3 = !DIFile(filename: ""results/v-type-followup-20261009/host-final-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""37df22ea073579c78e9249b20c01896b"")"
+v-type-followup-20261009/host-final-verified/union-ir.log,235,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-type-followup-20261009/kvm/bpf-argument-types.log,1,observation,text,"{""call_parameters"":3,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":11,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-type-followup-20261009/kvm/bpf-kvm.log,12,observation,text,ADMITTED btf=13 functions=6 globals=6 instructions=109
+v-type-followup-20261009/kvm/bpf-kvm.log,12,field,btf,13
+v-type-followup-20261009/kvm/bpf-kvm.log,12,field,functions,6
+v-type-followup-20261009/kvm/bpf-kvm.log,12,field,globals,6
+v-type-followup-20261009/kvm/bpf-kvm.log,12,field,instructions,109
+v-type-followup-20261009/kvm/commands.json,0,json,.length,12
+v-type-followup-20261009/kvm/commands.json,0,json,[0].label,native-source
+v-type-followup-20261009/kvm/commands.json,0,json,[0].argv.length,9
+v-type-followup-20261009/kvm/commands.json,0,json,[0].argv[0],clang-18
+v-type-followup-20261009/kvm/commands.json,0,json,[0].argv[1],-fno-delete-null-pointer-checks
+v-type-followup-20261009/kvm/commands.json,0,json,[0].argv[2],-O2
+v-type-followup-20261009/kvm/commands.json,0,json,[0].argv[3],-g
+v-type-followup-20261009/kvm/commands.json,0,json,[0].argv[4],-emit-llvm
+v-type-followup-20261009/kvm/commands.json,0,json,[0].argv[5],-c
+v-type-followup-20261009/kvm/commands.json,0,json,[0].argv[6],/workspaces/repository/.build/v-type-followup-20261009/control.c
+v-type-followup-20261009/kvm/commands.json,0,json,[0].argv[7],-o
+v-type-followup-20261009/kvm/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-type-followup-20261009/kvm/native.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[0].returncode,0
+v-type-followup-20261009/kvm/commands.json,0,json,[1].label,bpf-source
+v-type-followup-20261009/kvm/commands.json,0,json,[1].argv.length,4
+v-type-followup-20261009/kvm/commands.json,0,json,[1].argv[0],opt-18
+v-type-followup-20261009/kvm/commands.json,0,json,[1].argv[1],-passes=verify
+v-type-followup-20261009/kvm/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-type-followup-20261009/kvm/bpf.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[1].argv[3],-disable-output
+v-type-followup-20261009/kvm/commands.json,0,json,[1].returncode,0
+v-type-followup-20261009/kvm/commands.json,0,json,[2].label,bpf-full-fences
+v-type-followup-20261009/kvm/commands.json,0,json,[2].argv.length,7
+v-type-followup-20261009/kvm/commands.json,0,json,[2].argv[0],opt-18
+v-type-followup-20261009/kvm/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-type-followup-20261009/kvm/commands.json,0,json,[2].argv[2],.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-type-followup-20261009/kvm/commands.json,0,json,[2].argv[3],"-passes=ebpfos-bpf-fences,verify"
+v-type-followup-20261009/kvm/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-type-followup-20261009/kvm/bpf.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[2].argv[5],-o
+v-type-followup-20261009/kvm/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-type-followup-20261009/kvm/fences.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[2].returncode,0
+v-type-followup-20261009/kvm/commands.json,0,json,[3].label,bpf-argument-types
+v-type-followup-20261009/kvm/commands.json,0,json,[3].argv.length,7
+v-type-followup-20261009/kvm/commands.json,0,json,[3].argv[0],opt-18
+v-type-followup-20261009/kvm/commands.json,0,json,[3].argv[1],-load-pass-plugin
+v-type-followup-20261009/kvm/commands.json,0,json,[3].argv[2],/workspaces/repository/.build/v-type-followup-20261009/plugins/types.so
+v-type-followup-20261009/kvm/commands.json,0,json,[3].argv[3],"-passes=ebpfos-btf-types,verify"
+v-type-followup-20261009/kvm/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-type-followup-20261009/kvm/fences.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[3].argv[5],-o
+v-type-followup-20261009/kvm/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-type-followup-20261009/kvm/argument-types.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[3].returncode,0
+v-type-followup-20261009/kvm/commands.json,0,json,[4].label,bpf-register-abi
+v-type-followup-20261009/kvm/commands.json,0,json,[4].argv.length,8
+v-type-followup-20261009/kvm/commands.json,0,json,[4].argv[0],opt-18
+v-type-followup-20261009/kvm/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-type-followup-20261009/kvm/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-type-followup-20261009/kvm/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-type-followup-20261009/plugins/abi.so
+v-type-followup-20261009/kvm/commands.json,0,json,[4].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-type-followup-20261009/kvm/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-type-followup-20261009/kvm/argument-types.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[4].argv[6],-o
+v-type-followup-20261009/kvm/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-type-followup-20261009/kvm/register-abi.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[4].returncode,0
+v-type-followup-20261009/kvm/commands.json,0,json,[5].label,bpf-scalar-packets
+v-type-followup-20261009/kvm/commands.json,0,json,[5].argv.length,7
+v-type-followup-20261009/kvm/commands.json,0,json,[5].argv[0],opt-18
+v-type-followup-20261009/kvm/commands.json,0,json,[5].argv[1],-load-pass-plugin
+v-type-followup-20261009/kvm/commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-type-followup-20261009/packets.so
+v-type-followup-20261009/kvm/commands.json,0,json,[5].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-type-followup-20261009/kvm/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-type-followup-20261009/kvm/register-abi.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[5].argv[5],-o
+v-type-followup-20261009/kvm/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-type-followup-20261009/kvm/packets.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[5].returncode,0
+v-type-followup-20261009/kvm/commands.json,0,json,[6].label,bpf-export-linkage
+v-type-followup-20261009/kvm/commands.json,0,json,[6].argv.length,8
+v-type-followup-20261009/kvm/commands.json,0,json,[6].argv[0],opt-18
+v-type-followup-20261009/kvm/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-type-followup-20261009/kvm/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-type-followup-20261009/kvm/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-type-followup-20261009/kvm/commands.json,0,json,[6].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-type-followup-20261009/kvm/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-type-followup-20261009/kvm/packets.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[6].argv[6],-o
+v-type-followup-20261009/kvm/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-type-followup-20261009/kvm/fixed.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[6].returncode,0
+v-type-followup-20261009/kvm/commands.json,0,json,[7].label,bpf-object
+v-type-followup-20261009/kvm/commands.json,0,json,[7].argv.length,7
+v-type-followup-20261009/kvm/commands.json,0,json,[7].argv[0],llc-18
+v-type-followup-20261009/kvm/commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-type-followup-20261009/kvm/commands.json,0,json,[7].argv[2],-mcpu=v3
+v-type-followup-20261009/kvm/commands.json,0,json,[7].argv[3],-filetype=obj
+v-type-followup-20261009/kvm/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-type-followup-20261009/kvm/fixed.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[7].argv[5],-o
+v-type-followup-20261009/kvm/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-type-followup-20261009/kvm/program.o
+v-type-followup-20261009/kvm/commands.json,0,json,[7].returncode,0
+v-type-followup-20261009/kvm/commands.json,0,json,[8].label,native-runner
+v-type-followup-20261009/kvm/commands.json,0,json,[8].argv.length,8
+v-type-followup-20261009/kvm/commands.json,0,json,[8].argv[0],clang-18
+v-type-followup-20261009/kvm/commands.json,0,json,[8].argv[1],-O2
+v-type-followup-20261009/kvm/commands.json,0,json,[8].argv[2],-static
+v-type-followup-20261009/kvm/commands.json,0,json,[8].argv[3],-DNATIVE_ORACLE
+v-type-followup-20261009/kvm/commands.json,0,json,[8].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-type-followup-20261009/kvm/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-type-followup-20261009/kvm/native.bc
+v-type-followup-20261009/kvm/commands.json,0,json,[8].argv[6],-o
+v-type-followup-20261009/kvm/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-type-followup-20261009/kvm/native
+v-type-followup-20261009/kvm/commands.json,0,json,[8].returncode,0
+v-type-followup-20261009/kvm/commands.json,0,json,[9].label,bpf-runner
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv.length,14
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[0],clang-18
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[1],-O2
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[2],-static
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[4],-I
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[5],/workspaces/repository/kernel/tools/lib
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[6],-I
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[7],/workspaces/repository/kernel/tools/include
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[9],-lelf
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[10],-lz
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[11],-lzstd
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[12],-o
+v-type-followup-20261009/kvm/commands.json,0,json,[9].argv[13],/workspaces/repository/.build/v-type-followup-20261009/kvm/bpf
+v-type-followup-20261009/kvm/commands.json,0,json,[9].returncode,0
+v-type-followup-20261009/kvm/commands.json,0,json,[10].label,native-kvm
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv.length,16
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[0],qemu-system-x86_64
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[1],-enable-kvm
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[2],-cpu
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[3],host
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[4],-smp
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[5],4
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[6],-m
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[7],1024
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[8],-kernel
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[10],-initrd
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[11],/workspaces/repository/.build/v-type-followup-20261009/kvm/native-initramfs.gz
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[12],-append
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[14],-nographic
+v-type-followup-20261009/kvm/commands.json,0,json,[10].argv[15],-no-reboot
+v-type-followup-20261009/kvm/commands.json,0,json,[10].returncode,0
+v-type-followup-20261009/kvm/commands.json,0,json,[10].stopped_after_marker,true
+v-type-followup-20261009/kvm/commands.json,0,json,[11].label,bpf-kvm
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv.length,16
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[0],qemu-system-x86_64
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[1],-enable-kvm
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[2],-cpu
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[3],host
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[4],-smp
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[5],4
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[6],-m
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[7],1024
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[8],-kernel
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[10],-initrd
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[11],/workspaces/repository/.build/v-type-followup-20261009/kvm/bpf-initramfs.gz
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[12],-append
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[14],-nographic
+v-type-followup-20261009/kvm/commands.json,0,json,[11].argv[15],-no-reboot
+v-type-followup-20261009/kvm/commands.json,0,json,[11].returncode,0
+v-type-followup-20261009/kvm/commands.json,0,json,[11].stopped_after_marker,true
+v-type-followup-20261009/kvm/stock-verifier.log,588,observation,text,processed 148 insns (limit 1000000) max_states_per_insn 1 total_states 10 peak_states 10 mark_read 0
+v-type-followup-20261009/kvm/verifier.log,588,observation,text,processed 148 insns (limit 1000000) max_states_per_insn 1 total_states 10 peak_states 10 mark_read 0
+v-type-followup-20261009/kvm-baseline/bpf-argument-types.log,1,observation,text,"{""call_parameters"":3,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":8,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-type-followup-20261009/kvm-baseline/bpf-kvm.log,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EINVAL
+v-type-followup-20261009/kvm-baseline/bpf-kvm.log,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EINVAL
+v-type-followup-20261009/kvm-baseline/bpf-kvm.log,15,observation,text,libbpf: failed to load object '/program.o'
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,.length,14
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[0].label,native-source
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[0].argv.length,9
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[0].argv[0],clang-18
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[0].argv[1],-fno-delete-null-pointer-checks
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[0].argv[2],-O2
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[0].argv[3],-g
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[0].argv[4],-emit-llvm
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[0].argv[5],-c
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[0].argv[6],/workspaces/repository/.build/v-type-followup-20261009/control.c
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[0].argv[7],-o
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/native.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[0].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[1].label,bpf-source
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[1].argv.length,4
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[1].argv[0],opt-18
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[1].argv[1],-passes=verify
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/bpf.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[1].argv[3],-disable-output
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[1].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].label,build-export-driver
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv.length,15
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[0],clang++-18
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[1],-I/usr/lib/llvm-18/include
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[2],-std=c++17
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[3],-fno-exceptions
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[4],-funwind-tables
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[5],-D_GNU_SOURCE
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[6],-D__STDC_CONSTANT_MACROS
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[7],-D__STDC_FORMAT_MACROS
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[8],-D__STDC_LIMIT_MACROS
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[9],-O2
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[11],-L/usr/lib/llvm-18/lib
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[12],-lLLVM-18
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[13],-o
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].argv[14],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/driver
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[2].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[3].label,bpf-export-test-helper
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[3].argv.length,8
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[3].argv[0],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/driver
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[3].argv[1],--export-only
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[3].argv[2],--input
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/bpf.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[3].argv[4],--entry
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[3].argv[5],v_projected_leaf
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[3].argv[6],--out
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/export.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[3].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[4].label,bpf-full-fences
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[4].argv.length,7
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[4].argv[0],opt-18
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[4].argv[1],-load-pass-plugin
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[4].argv[2],.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[4].argv[3],"-passes=ebpfos-bpf-fences,verify"
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/export.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[4].argv[5],-o
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/fences.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[4].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[5].label,bpf-argument-types
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[5].argv.length,7
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[5].argv[0],opt-18
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[5].argv[1],-load-pass-plugin
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-type-followup-20261009/plugins/types.so
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[5].argv[3],"-passes=ebpfos-btf-types,verify"
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/fences.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[5].argv[5],-o
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/argument-types.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[5].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[6].label,bpf-register-abi
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[6].argv.length,8
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[6].argv[0],opt-18
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/v-type-followup-20261009/plugins/abi.so
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[6].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/argument-types.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[6].argv[6],-o
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/register-abi.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[6].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[7].label,bpf-scalar-packets
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[7].argv.length,7
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[7].argv[0],opt-18
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[7].argv[1],-load-pass-plugin
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[7].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/arg-packets.so
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[7].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/register-abi.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[7].argv[5],-o
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/packets.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[7].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[8].label,bpf-export-linkage
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[8].argv.length,8
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[8].argv[0],opt-18
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[8].argv[1],-mtriple=bpf
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[8].argv[2],-load-pass-plugin
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[8].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[8].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/packets.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[8].argv[6],-o
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/fixed.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[8].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[9].label,bpf-object
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[9].argv.length,7
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[9].argv[0],llc-18
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[9].argv[1],-mtriple=bpf
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[9].argv[2],-mcpu=v3
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[9].argv[3],-filetype=obj
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[9].argv[4],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/fixed.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[9].argv[5],-o
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[9].argv[6],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/program.o
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[9].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[10].label,native-runner
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[10].argv.length,8
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[10].argv[0],clang-18
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[10].argv[1],-O2
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[10].argv[2],-static
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[10].argv[3],-DNATIVE_ORACLE
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[10].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[10].argv[5],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/native.bc
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[10].argv[6],-o
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[10].argv[7],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/native
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[10].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].label,bpf-runner
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv.length,14
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[0],clang-18
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[1],-O2
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[2],-static
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[4],-I
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[5],/workspaces/repository/kernel/tools/lib
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[6],-I
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[7],/workspaces/repository/kernel/tools/include
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[9],-lelf
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[10],-lz
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[11],-lzstd
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[12],-o
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].argv[13],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/bpf
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[11].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].label,native-kvm
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv.length,16
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[0],qemu-system-x86_64
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[1],-enable-kvm
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[2],-cpu
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[3],host
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[4],-smp
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[5],4
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[6],-m
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[7],1024
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[8],-kernel
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[10],-initrd
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[11],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/native-initramfs.gz
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[12],-append
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[14],-nographic
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].argv[15],-no-reboot
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[12].stopped_after_marker,true
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].label,bpf-kvm
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv.length,16
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[0],qemu-system-x86_64
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[1],-enable-kvm
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[2],-cpu
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[3],host
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[4],-smp
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[5],4
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[6],-m
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[7],1024
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[8],-kernel
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[10],-initrd
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[11],/workspaces/repository/.build/v-type-followup-20261009/kvm-baseline/bpf-initramfs.gz
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[12],-append
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[14],-nographic
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].argv[15],-no-reboot
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].returncode,0
+v-type-followup-20261009/kvm-baseline/commands.json,0,json,[13].stopped_after_marker,true
+v-type-followup-20261009/kvm-baseline/stock-verifier.log,431,observation,text,Caller passes invalid args into func#4 ('__wk_btf_765f70726f6a65637465645f6c656166')
+v-type-followup-20261009/kvm-baseline/stock-verifier.log,432,observation,text,processed 107 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+v-type-followup-20261009/kvm-baseline/verifier.log,431,observation,text,Caller passes invalid args into func#4 ('__wk_btf_765f70726f6a65637465645f6c656166')
+v-type-followup-20261009/kvm-baseline/verifier.log,432,observation,text,processed 107 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+v-type-followup-20261009/kvm-final/bpf-argument-types.log,1,observation,text,"{""call_parameters"":4,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":11,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-type-followup-20261009/kvm-final/bpf-kvm.log,12,observation,text,ADMITTED btf=13 functions=6 globals=7 instructions=109
+v-type-followup-20261009/kvm-final/bpf-kvm.log,12,field,btf,13
+v-type-followup-20261009/kvm-final/bpf-kvm.log,12,field,functions,6
+v-type-followup-20261009/kvm-final/bpf-kvm.log,12,field,globals,7
+v-type-followup-20261009/kvm-final/bpf-kvm.log,12,field,instructions,109
+v-type-followup-20261009/kvm-final/commands.json,0,json,.length,14
+v-type-followup-20261009/kvm-final/commands.json,0,json,[0].label,native-source
+v-type-followup-20261009/kvm-final/commands.json,0,json,[0].argv.length,9
+v-type-followup-20261009/kvm-final/commands.json,0,json,[0].argv[0],clang-18
+v-type-followup-20261009/kvm-final/commands.json,0,json,[0].argv[1],-fno-delete-null-pointer-checks
+v-type-followup-20261009/kvm-final/commands.json,0,json,[0].argv[2],-O2
+v-type-followup-20261009/kvm-final/commands.json,0,json,[0].argv[3],-g
+v-type-followup-20261009/kvm-final/commands.json,0,json,[0].argv[4],-emit-llvm
+v-type-followup-20261009/kvm-final/commands.json,0,json,[0].argv[5],-c
+v-type-followup-20261009/kvm-final/commands.json,0,json,[0].argv[6],/workspaces/repository/.build/v-type-followup-20261009/control.c
+v-type-followup-20261009/kvm-final/commands.json,0,json,[0].argv[7],-o
+v-type-followup-20261009/kvm-final/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/native.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[0].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[1].label,bpf-source
+v-type-followup-20261009/kvm-final/commands.json,0,json,[1].argv.length,4
+v-type-followup-20261009/kvm-final/commands.json,0,json,[1].argv[0],opt-18
+v-type-followup-20261009/kvm-final/commands.json,0,json,[1].argv[1],-passes=verify
+v-type-followup-20261009/kvm-final/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/bpf.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[1].argv[3],-disable-output
+v-type-followup-20261009/kvm-final/commands.json,0,json,[1].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].label,build-export-driver
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv.length,15
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[0],clang++-18
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[1],-I/usr/lib/llvm-18/include
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[2],-std=c++17
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[3],-fno-exceptions
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[4],-funwind-tables
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[5],-D_GNU_SOURCE
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[6],-D__STDC_CONSTANT_MACROS
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[7],-D__STDC_FORMAT_MACROS
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[8],-D__STDC_LIMIT_MACROS
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[9],-O2
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[11],-L/usr/lib/llvm-18/lib
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[12],-lLLVM-18
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[13],-o
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].argv[14],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/driver
+v-type-followup-20261009/kvm-final/commands.json,0,json,[2].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[3].label,bpf-export-test-helper
+v-type-followup-20261009/kvm-final/commands.json,0,json,[3].argv.length,8
+v-type-followup-20261009/kvm-final/commands.json,0,json,[3].argv[0],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/driver
+v-type-followup-20261009/kvm-final/commands.json,0,json,[3].argv[1],--export-only
+v-type-followup-20261009/kvm-final/commands.json,0,json,[3].argv[2],--input
+v-type-followup-20261009/kvm-final/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/bpf.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[3].argv[4],--entry
+v-type-followup-20261009/kvm-final/commands.json,0,json,[3].argv[5],v_projected_leaf
+v-type-followup-20261009/kvm-final/commands.json,0,json,[3].argv[6],--out
+v-type-followup-20261009/kvm-final/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/export.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[3].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[4].label,bpf-full-fences
+v-type-followup-20261009/kvm-final/commands.json,0,json,[4].argv.length,7
+v-type-followup-20261009/kvm-final/commands.json,0,json,[4].argv[0],opt-18
+v-type-followup-20261009/kvm-final/commands.json,0,json,[4].argv[1],-load-pass-plugin
+v-type-followup-20261009/kvm-final/commands.json,0,json,[4].argv[2],.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-type-followup-20261009/kvm-final/commands.json,0,json,[4].argv[3],"-passes=ebpfos-bpf-fences,verify"
+v-type-followup-20261009/kvm-final/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/export.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[4].argv[5],-o
+v-type-followup-20261009/kvm-final/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/fences.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[4].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[5].label,bpf-argument-types
+v-type-followup-20261009/kvm-final/commands.json,0,json,[5].argv.length,7
+v-type-followup-20261009/kvm-final/commands.json,0,json,[5].argv[0],opt-18
+v-type-followup-20261009/kvm-final/commands.json,0,json,[5].argv[1],-load-pass-plugin
+v-type-followup-20261009/kvm-final/commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-type-followup-20261009/plugins/types.so
+v-type-followup-20261009/kvm-final/commands.json,0,json,[5].argv[3],"-passes=ebpfos-btf-types,verify"
+v-type-followup-20261009/kvm-final/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/fences.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[5].argv[5],-o
+v-type-followup-20261009/kvm-final/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/argument-types.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[5].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[6].label,bpf-register-abi
+v-type-followup-20261009/kvm-final/commands.json,0,json,[6].argv.length,8
+v-type-followup-20261009/kvm-final/commands.json,0,json,[6].argv[0],opt-18
+v-type-followup-20261009/kvm-final/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-type-followup-20261009/kvm-final/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-type-followup-20261009/kvm-final/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/v-type-followup-20261009/plugins/abi.so
+v-type-followup-20261009/kvm-final/commands.json,0,json,[6].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-type-followup-20261009/kvm-final/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/argument-types.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[6].argv[6],-o
+v-type-followup-20261009/kvm-final/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/register-abi.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[6].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[7].label,bpf-scalar-packets
+v-type-followup-20261009/kvm-final/commands.json,0,json,[7].argv.length,7
+v-type-followup-20261009/kvm-final/commands.json,0,json,[7].argv[0],opt-18
+v-type-followup-20261009/kvm-final/commands.json,0,json,[7].argv[1],-load-pass-plugin
+v-type-followup-20261009/kvm-final/commands.json,0,json,[7].argv[2],/workspaces/repository/.build/v-type-followup-20261009/packets.so
+v-type-followup-20261009/kvm-final/commands.json,0,json,[7].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-type-followup-20261009/kvm-final/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/register-abi.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[7].argv[5],-o
+v-type-followup-20261009/kvm-final/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/packets.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[7].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[8].label,bpf-export-linkage
+v-type-followup-20261009/kvm-final/commands.json,0,json,[8].argv.length,8
+v-type-followup-20261009/kvm-final/commands.json,0,json,[8].argv[0],opt-18
+v-type-followup-20261009/kvm-final/commands.json,0,json,[8].argv[1],-mtriple=bpf
+v-type-followup-20261009/kvm-final/commands.json,0,json,[8].argv[2],-load-pass-plugin
+v-type-followup-20261009/kvm-final/commands.json,0,json,[8].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-type-followup-20261009/kvm-final/commands.json,0,json,[8].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-type-followup-20261009/kvm-final/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/packets.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[8].argv[6],-o
+v-type-followup-20261009/kvm-final/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/fixed.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[8].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[9].label,bpf-object
+v-type-followup-20261009/kvm-final/commands.json,0,json,[9].argv.length,7
+v-type-followup-20261009/kvm-final/commands.json,0,json,[9].argv[0],llc-18
+v-type-followup-20261009/kvm-final/commands.json,0,json,[9].argv[1],-mtriple=bpf
+v-type-followup-20261009/kvm-final/commands.json,0,json,[9].argv[2],-mcpu=v3
+v-type-followup-20261009/kvm-final/commands.json,0,json,[9].argv[3],-filetype=obj
+v-type-followup-20261009/kvm-final/commands.json,0,json,[9].argv[4],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/fixed.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[9].argv[5],-o
+v-type-followup-20261009/kvm-final/commands.json,0,json,[9].argv[6],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/program.o
+v-type-followup-20261009/kvm-final/commands.json,0,json,[9].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[10].label,native-runner
+v-type-followup-20261009/kvm-final/commands.json,0,json,[10].argv.length,8
+v-type-followup-20261009/kvm-final/commands.json,0,json,[10].argv[0],clang-18
+v-type-followup-20261009/kvm-final/commands.json,0,json,[10].argv[1],-O2
+v-type-followup-20261009/kvm-final/commands.json,0,json,[10].argv[2],-static
+v-type-followup-20261009/kvm-final/commands.json,0,json,[10].argv[3],-DNATIVE_ORACLE
+v-type-followup-20261009/kvm-final/commands.json,0,json,[10].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-type-followup-20261009/kvm-final/commands.json,0,json,[10].argv[5],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/native.bc
+v-type-followup-20261009/kvm-final/commands.json,0,json,[10].argv[6],-o
+v-type-followup-20261009/kvm-final/commands.json,0,json,[10].argv[7],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/native
+v-type-followup-20261009/kvm-final/commands.json,0,json,[10].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].label,bpf-runner
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv.length,14
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[0],clang-18
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[1],-O2
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[2],-static
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[4],-I
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[5],/workspaces/repository/kernel/tools/lib
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[6],-I
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[7],/workspaces/repository/kernel/tools/include
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[9],-lelf
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[10],-lz
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[11],-lzstd
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[12],-o
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].argv[13],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/bpf
+v-type-followup-20261009/kvm-final/commands.json,0,json,[11].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].label,native-kvm
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv.length,16
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[0],qemu-system-x86_64
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[1],-enable-kvm
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[2],-cpu
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[3],host
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[4],-smp
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[5],4
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[6],-m
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[7],1024
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[8],-kernel
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[10],-initrd
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[11],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/native-initramfs.gz
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[12],-append
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[14],-nographic
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].argv[15],-no-reboot
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[12].stopped_after_marker,true
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].label,bpf-kvm
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv.length,16
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[0],qemu-system-x86_64
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[1],-enable-kvm
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[2],-cpu
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[3],host
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[4],-smp
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[5],4
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[6],-m
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[7],1024
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[8],-kernel
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[10],-initrd
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[11],/workspaces/repository/.build/v-type-followup-20261009/kvm-final/bpf-initramfs.gz
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[12],-append
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[14],-nographic
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].argv[15],-no-reboot
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].returncode,0
+v-type-followup-20261009/kvm-final/commands.json,0,json,[13].stopped_after_marker,true
+v-type-followup-20261009/kvm-final/comparison.json,0,json,entry,v_projected_leaf
+v-type-followup-20261009/kvm-final/comparison.json,0,json,paired_cases,4096
+v-type-followup-20261009/kvm-final/comparison.json,0,json,differences,0
+v-type-followup-20261009/kvm-final/comparison.json,0,json,writer_address_input_mask,null
+v-type-followup-20261009/kvm-final/comparison.json,0,json,scalar_input_limit,null
+v-type-followup-20261009/kvm-final/comparison.json,0,json,percpu_scalar_storage,false
+v-type-followup-20261009/kvm-final/comparison.json,0,json,observation_start,null
+v-type-followup-20261009/kvm-final/comparison.json,0,json,observation_selector,false
+v-type-followup-20261009/kvm-final/comparison.json,0,json,writer_view,null
+v-type-followup-20261009/kvm-final/comparison.json,0,json,pinned_guest_cpu,null
+v-type-followup-20261009/kvm-final/comparison.json,0,json,verifier_entry,__wk_btf_765f70726f6a65637465645f6c656166
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results.length,64
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[0],0000000000000000
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[1],0000000000000001
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[2],0000000000000002
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[3],0000000000000003
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[4],0000000000000004
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[5],0000000000000005
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[6],0000000000000006
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[7],0000000000000007
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[8],0000000000000008
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[9],0000000000000009
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[10],000000000000000a
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[11],000000000000000b
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[12],000000000000000c
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[13],000000000000000d
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[14],000000000000000e
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[15],000000000000000f
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[16],0000000000000010
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[17],0000000000000011
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[18],0000000000000012
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[19],0000000000000013
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[20],0000000000000014
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[21],0000000000000015
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[22],0000000000000016
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[23],0000000000000017
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[24],0000000000000018
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[25],0000000000000019
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[26],000000000000001a
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[27],000000000000001b
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[28],000000000000001c
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[29],000000000000001d
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[30],000000000000001e
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[31],000000000000001f
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[32],0000000000000020
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[33],000000000000003f
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[34],0000000000000040
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[35],0000000000000041
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[36],000000000000007e
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[37],000000000000007f
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[38],0000000000000080
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[39],0000000000000081
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[40],00000000000000ff
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[41],0000000000000100
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[42],0000000000000101
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[43],0000000000000200
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[44],00000000000003ff
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[45],0000000000007fff
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[46],0000000000008000
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[47],000000000000ffff
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[48],0000000000010000
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[49],0000000000010001
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[50],000000007fffffff
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[51],0000000080000000
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[52],00000000fffffff8
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[53],00000000fffffff9
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[54],00000000fffffffa
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[55],00000000fffffffb
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[56],00000000fffffffc
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[57],00000000fffffffd
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[58],00000000fffffffe
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[59],00000000ffffffff
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[60],0000000100000000
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[61],7fffffffffffffff
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[62],8000000000000000
+v-type-followup-20261009/kvm-final/comparison.json,0,json,distinct_results[63],ffffffffffffffff
+v-type-followup-20261009/kvm-final/comparison.json,0,json,first_argument_range.length,2
+v-type-followup-20261009/kvm-final/comparison.json,0,json,first_argument_range[0],1
+v-type-followup-20261009/kvm-final/comparison.json,0,json,first_argument_range[1],64
+v-type-followup-20261009/kvm-final/comparison.json,0,json,vcpus,4
+v-type-followup-20261009/kvm-final/comparison.json,0,json,native_source,/workspaces/repository/.build/v-type-followup-20261009/control.c
+v-type-followup-20261009/kvm-final/comparison.json,0,json,native_control_bitcode,null
+v-type-followup-20261009/kvm-final/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-type-followup-20261009/kvm-final/comparison.json,0,json,bpf_unit,null
+v-type-followup-20261009/kvm-final/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-type-followup-20261009/control-bpf.bc
+v-type-followup-20261009/kvm-final/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-type-followup-20261009/kvm-final/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-type-followup-20261009/kvm-final/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-type-followup-20261009/kvm-final/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-type-followup-20261009/kvm-final/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-type-followup-20261009/kvm-final/comparison.json,0,json,plugin_sha256,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-type-followup-20261009/kvm-final/stock-verifier.log,586,observation,text,processed 150 insns (limit 1000000) max_states_per_insn 1 total_states 11 peak_states 11 mark_read 0
+v-type-followup-20261009/kvm-final/verifier.log,586,observation,text,processed 150 insns (limit 1000000) max_states_per_insn 1 total_states 11 peak_states 11 mark_read 0
+v-type-followup-20261009/regressions/commands.json,0,json,.length,8
+v-type-followup-20261009/regressions/commands.json,0,json,[0].function,rcu_normal_store
+v-type-followup-20261009/regressions/commands.json,0,json,[0].label,lower
+v-type-followup-20261009/regressions/commands.json,0,json,[0].argv.length,12
+v-type-followup-20261009/regressions/commands.json,0,json,[0].argv[0],opt-18
+v-type-followup-20261009/regressions/commands.json,0,json,[0].argv[1],-mtriple=bpf
+v-type-followup-20261009/regressions/commands.json,0,json,[0].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/plugins/types.so
+v-type-followup-20261009/regressions/commands.json,0,json,[0].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/plugins/abi.so
+v-type-followup-20261009/regressions/commands.json,0,json,[0].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/packets.so
+v-type-followup-20261009/regressions/commands.json,0,json,[0].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-type-followup-20261009/regressions/commands.json,0,json,[0].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-type-followup-20261009/regressions/commands.json,0,json,[0].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/wide-integers.so
+v-type-followup-20261009/regressions/commands.json,0,json,[0].argv[8],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-type-followup-20261009/regressions/commands.json,0,json,[0].argv[9],/workspaces/repository/results/v-type-followup-20261009/regressions/rcu_normal_store/optimize.bc
+v-type-followup-20261009/regressions/commands.json,0,json,[0].argv[10],-o
+v-type-followup-20261009/regressions/commands.json,0,json,[0].argv[11],/workspaces/repository/results/v-type-followup-20261009/regressions/rcu_normal_store/types.bc
+v-type-followup-20261009/regressions/commands.json,0,json,[0].rc,0
+v-type-followup-20261009/regressions/commands.json,0,json,[1].function,rcu_normal_store
+v-type-followup-20261009/regressions/commands.json,0,json,[1].label,object
+v-type-followup-20261009/regressions/commands.json,0,json,[1].argv.length,7
+v-type-followup-20261009/regressions/commands.json,0,json,[1].argv[0],llc-18
+v-type-followup-20261009/regressions/commands.json,0,json,[1].argv[1],-mtriple=bpf
+v-type-followup-20261009/regressions/commands.json,0,json,[1].argv[2],-mcpu=v3
+v-type-followup-20261009/regressions/commands.json,0,json,[1].argv[3],-filetype=obj
+v-type-followup-20261009/regressions/commands.json,0,json,[1].argv[4],/workspaces/repository/results/v-type-followup-20261009/regressions/rcu_normal_store/types.bc
+v-type-followup-20261009/regressions/commands.json,0,json,[1].argv[5],-o
+v-type-followup-20261009/regressions/commands.json,0,json,[1].argv[6],/workspaces/repository/results/v-type-followup-20261009/regressions/rcu_normal_store/final.o
+v-type-followup-20261009/regressions/commands.json,0,json,[1].rc,0
+v-type-followup-20261009/regressions/commands.json,0,json,[2].function,rcu_expedited_store
+v-type-followup-20261009/regressions/commands.json,0,json,[2].label,lower
+v-type-followup-20261009/regressions/commands.json,0,json,[2].argv.length,12
+v-type-followup-20261009/regressions/commands.json,0,json,[2].argv[0],opt-18
+v-type-followup-20261009/regressions/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-type-followup-20261009/regressions/commands.json,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/plugins/types.so
+v-type-followup-20261009/regressions/commands.json,0,json,[2].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/plugins/abi.so
+v-type-followup-20261009/regressions/commands.json,0,json,[2].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/packets.so
+v-type-followup-20261009/regressions/commands.json,0,json,[2].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-type-followup-20261009/regressions/commands.json,0,json,[2].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-type-followup-20261009/regressions/commands.json,0,json,[2].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/wide-integers.so
+v-type-followup-20261009/regressions/commands.json,0,json,[2].argv[8],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-type-followup-20261009/regressions/commands.json,0,json,[2].argv[9],/workspaces/repository/results/v-type-followup-20261009/regressions/rcu_expedited_store/optimize.bc
+v-type-followup-20261009/regressions/commands.json,0,json,[2].argv[10],-o
+v-type-followup-20261009/regressions/commands.json,0,json,[2].argv[11],/workspaces/repository/results/v-type-followup-20261009/regressions/rcu_expedited_store/types.bc
+v-type-followup-20261009/regressions/commands.json,0,json,[2].rc,0
+v-type-followup-20261009/regressions/commands.json,0,json,[3].function,rcu_expedited_store
+v-type-followup-20261009/regressions/commands.json,0,json,[3].label,object
+v-type-followup-20261009/regressions/commands.json,0,json,[3].argv.length,7
+v-type-followup-20261009/regressions/commands.json,0,json,[3].argv[0],llc-18
+v-type-followup-20261009/regressions/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-type-followup-20261009/regressions/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-type-followup-20261009/regressions/commands.json,0,json,[3].argv[3],-filetype=obj
+v-type-followup-20261009/regressions/commands.json,0,json,[3].argv[4],/workspaces/repository/results/v-type-followup-20261009/regressions/rcu_expedited_store/types.bc
+v-type-followup-20261009/regressions/commands.json,0,json,[3].argv[5],-o
+v-type-followup-20261009/regressions/commands.json,0,json,[3].argv[6],/workspaces/repository/results/v-type-followup-20261009/regressions/rcu_expedited_store/final.o
+v-type-followup-20261009/regressions/commands.json,0,json,[3].rc,0
+v-type-followup-20261009/regressions/commands.json,0,json,[4].function,deferred_probe_timeout_setup
+v-type-followup-20261009/regressions/commands.json,0,json,[4].label,lower
+v-type-followup-20261009/regressions/commands.json,0,json,[4].argv.length,12
+v-type-followup-20261009/regressions/commands.json,0,json,[4].argv[0],opt-18
+v-type-followup-20261009/regressions/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-type-followup-20261009/regressions/commands.json,0,json,[4].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/plugins/types.so
+v-type-followup-20261009/regressions/commands.json,0,json,[4].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/plugins/abi.so
+v-type-followup-20261009/regressions/commands.json,0,json,[4].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/packets.so
+v-type-followup-20261009/regressions/commands.json,0,json,[4].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-type-followup-20261009/regressions/commands.json,0,json,[4].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-type-followup-20261009/regressions/commands.json,0,json,[4].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/wide-integers.so
+v-type-followup-20261009/regressions/commands.json,0,json,[4].argv[8],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-type-followup-20261009/regressions/commands.json,0,json,[4].argv[9],/workspaces/repository/results/v-type-followup-20261009/regressions/deferred_probe_timeout_setup/optimize.bc
+v-type-followup-20261009/regressions/commands.json,0,json,[4].argv[10],-o
+v-type-followup-20261009/regressions/commands.json,0,json,[4].argv[11],/workspaces/repository/results/v-type-followup-20261009/regressions/deferred_probe_timeout_setup/types.bc
+v-type-followup-20261009/regressions/commands.json,0,json,[4].rc,0
+v-type-followup-20261009/regressions/commands.json,0,json,[5].function,deferred_probe_timeout_setup
+v-type-followup-20261009/regressions/commands.json,0,json,[5].label,object
+v-type-followup-20261009/regressions/commands.json,0,json,[5].argv.length,7
+v-type-followup-20261009/regressions/commands.json,0,json,[5].argv[0],llc-18
+v-type-followup-20261009/regressions/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-type-followup-20261009/regressions/commands.json,0,json,[5].argv[2],-mcpu=v3
+v-type-followup-20261009/regressions/commands.json,0,json,[5].argv[3],-filetype=obj
+v-type-followup-20261009/regressions/commands.json,0,json,[5].argv[4],/workspaces/repository/results/v-type-followup-20261009/regressions/deferred_probe_timeout_setup/types.bc
+v-type-followup-20261009/regressions/commands.json,0,json,[5].argv[5],-o
+v-type-followup-20261009/regressions/commands.json,0,json,[5].argv[6],/workspaces/repository/results/v-type-followup-20261009/regressions/deferred_probe_timeout_setup/final.o
+v-type-followup-20261009/regressions/commands.json,0,json,[5].rc,0
+v-type-followup-20261009/regressions/commands.json,0,json,[6].function,mount_param
+v-type-followup-20261009/regressions/commands.json,0,json,[6].label,lower
+v-type-followup-20261009/regressions/commands.json,0,json,[6].argv.length,12
+v-type-followup-20261009/regressions/commands.json,0,json,[6].argv[0],opt-18
+v-type-followup-20261009/regressions/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-type-followup-20261009/regressions/commands.json,0,json,[6].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/plugins/types.so
+v-type-followup-20261009/regressions/commands.json,0,json,[6].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/plugins/abi.so
+v-type-followup-20261009/regressions/commands.json,0,json,[6].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-type-followup-20261009/packets.so
+v-type-followup-20261009/regressions/commands.json,0,json,[6].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-type-followup-20261009/regressions/commands.json,0,json,[6].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-type-followup-20261009/regressions/commands.json,0,json,[6].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/wide-integers.so
+v-type-followup-20261009/regressions/commands.json,0,json,[6].argv[8],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-type-followup-20261009/regressions/commands.json,0,json,[6].argv[9],/workspaces/repository/results/v-type-followup-20261009/regressions/mount_param/optimize.bc
+v-type-followup-20261009/regressions/commands.json,0,json,[6].argv[10],-o
+v-type-followup-20261009/regressions/commands.json,0,json,[6].argv[11],/workspaces/repository/results/v-type-followup-20261009/regressions/mount_param/types.bc
+v-type-followup-20261009/regressions/commands.json,0,json,[6].rc,0
+v-type-followup-20261009/regressions/commands.json,0,json,[7].function,mount_param
+v-type-followup-20261009/regressions/commands.json,0,json,[7].label,object
+v-type-followup-20261009/regressions/commands.json,0,json,[7].argv.length,7
+v-type-followup-20261009/regressions/commands.json,0,json,[7].argv[0],llc-18
+v-type-followup-20261009/regressions/commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-type-followup-20261009/regressions/commands.json,0,json,[7].argv[2],-mcpu=v3
+v-type-followup-20261009/regressions/commands.json,0,json,[7].argv[3],-filetype=obj
+v-type-followup-20261009/regressions/commands.json,0,json,[7].argv[4],/workspaces/repository/results/v-type-followup-20261009/regressions/mount_param/types.bc
+v-type-followup-20261009/regressions/commands.json,0,json,[7].argv[5],-o
+v-type-followup-20261009/regressions/commands.json,0,json,[7].argv[6],/workspaces/repository/results/v-type-followup-20261009/regressions/mount_param/final.o
+v-type-followup-20261009/regressions/commands.json,0,json,[7].rc,0
+v-type-followup-20261009/regressions/deferred_probe_timeout_setup/lower.log,4,observation,text,pointer_result_abi _parse_integer_fixup_radix
+v-type-followup-20261009/regressions/deferred_probe_timeout_setup/lower.log,13,observation,text,"{""call_parameters"":10,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-type-followup-20261009/regressions/mount_param/lower.log,4,observation,text,pointer_result_abi _parse_integer_fixup_radix
+v-type-followup-20261009/regressions/mount_param/lower.log,13,observation,text,"{""call_parameters"":10,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-type-followup-20261009/regressions/rcu_expedited_store/lower.log,4,observation,text,pointer_result_abi _parse_integer_fixup_radix
+v-type-followup-20261009/regressions/rcu_expedited_store/lower.log,13,observation,text,"{""call_parameters"":12,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":2,""user_address_copies"":0}"
+v-type-followup-20261009/regressions/rcu_normal_store/lower.log,4,observation,text,pointer_result_abi _parse_integer_fixup_radix
+v-type-followup-20261009/regressions/rcu_normal_store/lower.log,13,observation,text,"{""call_parameters"":12,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":2,""user_address_copies"":0}"
+v-type-followup-20261009/summary.json,0,json,rule,Recover promoted pointer source identities across every private caller
+v-type-followup-20261009/summary.json,0,json,compiler_source_base,a6bd9913
+v-type-followup-20261009/summary.json,0,json,core_function,perf_event_groups_first
+v-type-followup-20261009/summary.json,0,json,core.baseline.signature,"define dso_local fastcc ptr @perf_event_groups_first(ptr readonly %.0.val, i32 noundef ""ebpfos.numeric.graph""=""numeric"" %0, ptr noundef readnone %1) unnamed_addr #0 align 16 !dbg !38 !ebpfos.source.value-abi !10350 {"
+v-type-followup-20261009/summary.json,0,json,core.baseline.btf_debug_type_array,"!{!42, !43, !65, !66, !4013}"
+v-type-followup-20261009/summary.json,0,json,core.baseline.debug_arguments,4
+v-type-followup-20261009/summary.json,0,json,core.baseline.reference_to_cgroup,false
+v-type-followup-20261009/summary.json,0,json,core.repaired.signature,"define dso_local fastcc ptr @perf_event_groups_first(ptr readonly %.0.val, i32 noundef ""ebpfos.numeric.graph""=""numeric"" %0, ptr nocapture readonly %scalar_tail) unnamed_addr #1 align 16 !dbg !38 !ebpfos.source.value-abi !10358 {"
+v-type-followup-20261009/summary.json,0,json,core.repaired.btf_debug_type_array,"!{!42, !43, !51, !52}"
+v-type-followup-20261009/summary.json,0,json,core.repaired.debug_arguments,3
+v-type-followup-20261009/summary.json,0,json,core.repaired.reference_to_cgroup,false
+v-type-followup-20261009/summary.json,0,json,core_executable_instructions_unchanged_during_projection,true
+v-type-followup-20261009/summary.json,0,json,remaining_core_read_graph,pointer freeze remains excluded; original field reads are not yet outlined
+v-type-followup-20261009/summary.json,0,json,wk_last_completed,wk-20261009T181325Z
+v-type-followup-20261009/summary.json,0,json,wk_admission_pending,true
+v-type-followup-20261009/summary.json,0,json,differential.entry,v_projected_leaf
+v-type-followup-20261009/summary.json,0,json,differential.paired_cases,4096
+v-type-followup-20261009/summary.json,0,json,differential.differences,0
+v-type-followup-20261009/summary.json,0,json,differential.writer_address_input_mask,null
+v-type-followup-20261009/summary.json,0,json,differential.scalar_input_limit,null
+v-type-followup-20261009/summary.json,0,json,differential.percpu_scalar_storage,false
+v-type-followup-20261009/summary.json,0,json,differential.observation_start,null
+v-type-followup-20261009/summary.json,0,json,differential.observation_selector,false
+v-type-followup-20261009/summary.json,0,json,differential.writer_view,null
+v-type-followup-20261009/summary.json,0,json,differential.pinned_guest_cpu,null
+v-type-followup-20261009/summary.json,0,json,differential.verifier_entry,__wk_btf_765f70726f6a65637465645f6c656166
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results.length,64
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[0],0000000000000000
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[1],0000000000000001
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[2],0000000000000002
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[3],0000000000000003
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[4],0000000000000004
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[5],0000000000000005
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[6],0000000000000006
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[7],0000000000000007
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[8],0000000000000008
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[9],0000000000000009
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[10],000000000000000a
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[11],000000000000000b
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[12],000000000000000c
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[13],000000000000000d
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[14],000000000000000e
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[15],000000000000000f
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[16],0000000000000010
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[17],0000000000000011
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[18],0000000000000012
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[19],0000000000000013
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[20],0000000000000014
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[21],0000000000000015
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[22],0000000000000016
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[23],0000000000000017
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[24],0000000000000018
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[25],0000000000000019
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[26],000000000000001a
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[27],000000000000001b
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[28],000000000000001c
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[29],000000000000001d
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[30],000000000000001e
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[31],000000000000001f
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[32],0000000000000020
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[33],000000000000003f
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[34],0000000000000040
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[35],0000000000000041
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[36],000000000000007e
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[37],000000000000007f
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[38],0000000000000080
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[39],0000000000000081
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[40],00000000000000ff
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[41],0000000000000100
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[42],0000000000000101
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[43],0000000000000200
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[44],00000000000003ff
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[45],0000000000007fff
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[46],0000000000008000
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[47],000000000000ffff
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[48],0000000000010000
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[49],0000000000010001
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[50],000000007fffffff
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[51],0000000080000000
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[52],00000000fffffff8
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[53],00000000fffffff9
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[54],00000000fffffffa
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[55],00000000fffffffb
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[56],00000000fffffffc
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[57],00000000fffffffd
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[58],00000000fffffffe
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[59],00000000ffffffff
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[60],0000000100000000
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[61],7fffffffffffffff
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[62],8000000000000000
+v-type-followup-20261009/summary.json,0,json,differential.distinct_results[63],ffffffffffffffff
+v-type-followup-20261009/summary.json,0,json,differential.first_argument_range.length,2
+v-type-followup-20261009/summary.json,0,json,differential.first_argument_range[0],1
+v-type-followup-20261009/summary.json,0,json,differential.first_argument_range[1],64
+v-type-followup-20261009/summary.json,0,json,differential.vcpus,4
+v-type-followup-20261009/summary.json,0,json,differential.native_source,/workspaces/repository/.build/v-type-followup-20261009/control.c
+v-type-followup-20261009/summary.json,0,json,differential.native_control_bitcode,null
+v-type-followup-20261009/summary.json,0,json,differential.native_scalar_global_inputs.length,0
+v-type-followup-20261009/summary.json,0,json,differential.bpf_unit,null
+v-type-followup-20261009/summary.json,0,json,differential.bpf_control_bitcode,/workspaces/repository/.build/v-type-followup-20261009/control-bpf.bc
+v-type-followup-20261009/summary.json,0,json,differential.image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-type-followup-20261009/summary.json,0,json,differential.image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-type-followup-20261009/summary.json,0,json,differential.native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-type-followup-20261009/summary.json,0,json,differential.native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-type-followup-20261009/summary.json,0,json,differential.compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-type-followup-20261009/summary.json,0,json,differential.plugin_sha256,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-type-followup-20261009/summary.json,0,json,distinct_returned_pairs,3893
+v-type-followup-20261009/summary.json,0,json,verified_global,__wk_btf_765f70726f6a65637465645f6c656166
+v-type-followup-20261009/summary.json,0,json,stock_instruction_limit,1000000
+v-type-followup-20261009/summary.json,0,json,processed_instructions,150
+v-type-followup-20261009/summary.json,0,json,focused_regression_drivers,4
+v-type-followup-20261009/summary.json,0,json,host.projected.length,2
+v-type-followup-20261009/summary.json,0,json,host.projected[0],v_projected_forward
+v-type-followup-20261009/summary.json,0,json,host.projected[1],v_projected_leaf
+v-type-followup-20261009/summary.json,0,json,host.excluded.length,8
+v-type-followup-20261009/summary.json,0,json,host.excluded[0],missing_binding
+v-type-followup-20261009/summary.json,0,json,host.excluded[1],public_caller
+v-type-followup-20261009/summary.json,0,json,host.excluded[2],escaping_caller
+v-type-followup-20261009/summary.json,0,json,host.excluded[3],cycle
+v-type-followup-20261009/summary.json,0,json,host.excluded[4],union
+v-type-followup-20261009/summary.json,0,json,host.excluded[5],partial_cell
+v-type-followup-20261009/summary.json,0,json,host.excluded[6],annotated_cell
+v-type-followup-20261009/summary.json,0,json,host.excluded[7],conflicting_callers
+v-type-followup-20261009/summary.json,0,json,host.instructions_preserved,true
+v-type-followup-20261009/summary.json,0,json,host.idempotent,true
+v-type-followup-20261009/summary.json,0,json,host.debug_records,true
+v-type-followup-20261009/summary.json,0,json,host.admission_claim,false
+v-type-followup-20261009/verdicts.json,0,json,kvm-final.length,9
+v-type-followup-20261009/verdicts.json,0,json,kvm-final[0],Validating __wk_btf_765f70726f6a65637465645f656e747279() func#1...
+v-type-followup-20261009/verdicts.json,0,json,kvm-final[1],Func#1 ('__wk_btf_765f70726f6a65637465645f656e747279') is safe for any args that match its prototype
+v-type-followup-20261009/verdicts.json,0,json,kvm-final[2],Validating __wk_btf_5f5f656270666f735f726561645f36345f6138() func#2...
+v-type-followup-20261009/verdicts.json,0,json,kvm-final[3],Func#2 ('__wk_btf_5f5f656270666f735f726561645f36345f6138') is safe for any args that match its prototype
+v-type-followup-20261009/verdicts.json,0,json,kvm-final[4],Validating __wk_btf_765f70726f6a65637465645f6c656166() func#4...
+v-type-followup-20261009/verdicts.json,0,json,kvm-final[5],Func#4 ('__wk_btf_765f70726f6a65637465645f6c656166') is safe for any args that match its prototype
+v-type-followup-20261009/verdicts.json,0,json,kvm-final[6],Validating __wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65() func#5...
+v-type-followup-20261009/verdicts.json,0,json,kvm-final[7],Func#5 ('__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65') is safe for any args that match its prototype
+v-type-followup-20261009/verdicts.json,0,json,kvm-final[8],processed 150 insns (limit 1000000) max_states_per_insn 1 total_states 11 peak_states 11 mark_read 0
+v-type-followup-20261009/verdicts.json,0,json,kvm-baseline.length,3
+v-type-followup-20261009/verdicts.json,0,json,kvm-baseline[0],Validating __wk_btf_765f70726f6a65637465645f656e747279() func#1...
+v-type-followup-20261009/verdicts.json,0,json,kvm-baseline[1],arg#2 reference type('FWD hidden_key') size cannot be determined: -22
+v-type-followup-20261009/verdicts.json,0,json,kvm-baseline[2],processed 107 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0

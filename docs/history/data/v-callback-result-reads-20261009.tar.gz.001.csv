@@ -1,0 +1,1386 @@
+member,line_in_preview,record,key,value
+v-callback-result-reads-20261009/callback-baseline-kvm/bpf-argument-types.log,1,observation,text,"{""call_parameters"":2,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":7,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-callback-result-reads-20261009/callback-baseline-kvm/bpf-kvm.log,11,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-callback-result-reads-20261009/callback-baseline-kvm/bpf-kvm.log,12,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-callback-result-reads-20261009/callback-baseline-kvm/bpf-kvm.log,13,observation,text,libbpf: failed to load object '/program.o'
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,.length,12
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[0].label,native-source
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[0].argv.length,8
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[0].argv[0],clang-18
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[0].argv[1],-O2
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[0].argv[2],-g
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[0].argv[3],-emit-llvm
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[0].argv[4],-c
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[0].argv[5],/workspaces/repository/results/v-type-next-20261009/callback-control.c
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[0].argv[6],-o
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/native.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[0].returncode,0
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[1].label,bpf-source
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[1].argv.length,10
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[1].argv[0],clang-18
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[1].argv[1],-target
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[1].argv[2],bpf
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[1].argv[3],-O2
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[1].argv[4],-g
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[1].argv[5],-emit-llvm
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[1].argv[6],-c
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[1].argv[7],/workspaces/repository/results/v-type-next-20261009/callback-control.c
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[1].argv[8],-o
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[1].argv[9],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/bpf.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[1].returncode,0
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[2].label,bpf-full-fences
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[2].argv.length,7
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[2].argv[0],opt-18
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[2].argv[2],.build/v-type-next-20261009/frozen/fences.so
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[2].argv[3],"-passes=ebpfos-bpf-fences,verify"
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/bpf.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[2].argv[5],-o
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/fences.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[2].returncode,0
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[3].label,bpf-argument-types
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[3].argv.length,7
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[3].argv[0],opt-18
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[3].argv[1],-load-pass-plugin
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[3].argv[2],/workspaces/repository/.build/v-type-next-20261009/frozen/types.so
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[3].argv[3],"-passes=ebpfos-btf-types,verify"
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/fences.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[3].argv[5],-o
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/argument-types.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[3].returncode,0
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[4].label,bpf-register-abi
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[4].argv.length,8
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[4].argv[0],opt-18
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-type-next-20261009/frozen/abi.so
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[4].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/argument-types.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[4].argv[6],-o
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/register-abi.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[4].returncode,0
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[5].label,bpf-scalar-packets
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[5].argv.length,7
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[5].argv[0],opt-18
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[5].argv[1],-load-pass-plugin
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-type-next-20261009/frozen/arg-packets.so
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[5].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/register-abi.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[5].argv[5],-o
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/packets.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[5].returncode,0
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[6].label,bpf-export-linkage
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[6].argv.length,8
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[6].argv[0],opt-18
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/v-type-next-20261009/frozen/subprograms.so
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[6].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/packets.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[6].argv[6],-o
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/fixed.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[6].returncode,0
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[7].label,bpf-object
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[7].argv.length,7
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[7].argv[0],llc-18
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[7].argv[2],-mcpu=v3
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[7].argv[3],-filetype=obj
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/fixed.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[7].argv[5],-o
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/program.o
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[7].returncode,0
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[8].label,native-runner
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[8].argv.length,8
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[8].argv[0],clang-18
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[8].argv[1],-O2
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[8].argv[2],-static
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[8].argv[3],-DNATIVE_ORACLE
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[8].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/native.bc
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[8].argv[6],-o
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/native
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[8].returncode,0
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].label,bpf-runner
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv.length,14
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[0],clang-18
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[1],-O2
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[2],-static
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[4],-I
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[5],/workspaces/repository/kernel/tools/lib
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[6],-I
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[7],/workspaces/repository/kernel/tools/include
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[9],-lelf
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[10],-lz
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[11],-lzstd
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[12],-o
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].argv[13],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/bpf
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[9].returncode,0
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].label,native-kvm
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv.length,16
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[0],qemu-system-x86_64
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[1],-enable-kvm
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[2],-cpu
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[3],host
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[4],-smp
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[5],4
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[6],-m
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[7],1024
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[8],-kernel
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[10],-initrd
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[11],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/native-initramfs.gz
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[12],-append
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[14],-nographic
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].argv[15],-no-reboot
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].returncode,0
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[10].stopped_after_marker,true
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].label,bpf-kvm
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv.length,16
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[0],qemu-system-x86_64
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[1],-enable-kvm
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[2],-cpu
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[3],host
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[4],-smp
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[5],4
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[6],-m
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[7],1024
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[8],-kernel
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[10],-initrd
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[11],/workspaces/repository/.build/v-type-next-20261009/callback-baseline-kvm/bpf-initramfs.gz
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[12],-append
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[14],-nographic
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].argv[15],-no-reboot
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].returncode,0
+v-callback-result-reads-20261009/callback-baseline-kvm/commands.json,0,json,[11].stopped_after_marker,true
+v-callback-result-reads-20261009/callback-baseline-kvm/bpf-register-abi.log,1,observation,text,pointer_result_abi v_return_callback
+v-callback-result-reads-20261009/callback-baseline-kvm/bpf-register-abi.log,2,observation,text,pointer_result_abi v_return_callback_leaf
+v-callback-result-reads-20261009/callback-baseline-kvm/stock-verifier.log,442,observation,text,R1 invalid mem access 'scalar'
+v-callback-result-reads-20261009/callback-baseline-kvm/stock-verifier.log,443,observation,text,processed 128 insns (limit 1000000) max_states_per_insn 1 total_states 8 peak_states 8 mark_read 0
+v-callback-result-reads-20261009/callback-repaired-run.log,1,observation,text,"{""entry"": ""v_return_callback"", ""paired_cases"": 4096, ""differences"": 0, ""distinct_results"": 8}"
+v-callback-result-reads-20261009/core-commands.json,0,json,.length,2
+v-callback-result-reads-20261009/core-commands.json,0,json,[0].argv.length,6
+v-callback-result-reads-20261009/core-commands.json,0,json,[0].argv[0],opt-18
+v-callback-result-reads-20261009/core-commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/types.so
+v-callback-result-reads-20261009/core-commands.json,0,json,[0].argv[2],"-passes=ebpfos-btf-types,verify"
+v-callback-result-reads-20261009/core-commands.json,0,json,[0].argv[3],.build/v-type-next-20261009/wq_worker_last_func.bc
+v-callback-result-reads-20261009/core-commands.json,0,json,[0].argv[4],-o
+v-callback-result-reads-20261009/core-commands.json,0,json,[0].argv[5],.build/v-type-next-20261009/baseline-wq.bc
+v-callback-result-reads-20261009/core-commands.json,0,json,[0].rc,0
+v-callback-result-reads-20261009/core-commands.json,0,json,[1].argv.length,6
+v-callback-result-reads-20261009/core-commands.json,0,json,[1].argv[0],opt-18
+v-callback-result-reads-20261009/core-commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/types.so
+v-callback-result-reads-20261009/core-commands.json,0,json,[1].argv[2],"-passes=ebpfos-btf-types,verify"
+v-callback-result-reads-20261009/core-commands.json,0,json,[1].argv[3],.build/v-type-next-20261009/wq_worker_last_func.bc
+v-callback-result-reads-20261009/core-commands.json,0,json,[1].argv[4],-o
+v-callback-result-reads-20261009/core-commands.json,0,json,[1].argv[5],.build/v-type-next-20261009/callback-wq.bc
+v-callback-result-reads-20261009/core-commands.json,0,json,[1].rc,0
+v-callback-result-reads-20261009/callback-repaired-kvm/bpf-argument-types.log,1,observation,text,"{""call_parameters"":4,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":10,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-callback-result-reads-20261009/callback-repaired-kvm/bpf-kvm.log,11,observation,text,ADMITTED btf=13 functions=8 globals=10 instructions=139
+v-callback-result-reads-20261009/callback-repaired-kvm/bpf-kvm.log,11,field,btf,13
+v-callback-result-reads-20261009/callback-repaired-kvm/bpf-kvm.log,11,field,functions,8
+v-callback-result-reads-20261009/callback-repaired-kvm/bpf-kvm.log,11,field,globals,10
+v-callback-result-reads-20261009/callback-repaired-kvm/bpf-kvm.log,11,field,instructions,139
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,.length,12
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[0].label,native-source
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[0].argv.length,8
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[0].argv[0],clang-18
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[0].argv[1],-O2
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[0].argv[2],-g
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[0].argv[3],-emit-llvm
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[0].argv[4],-c
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[0].argv[5],/workspaces/repository/results/v-type-next-20261009/callback-control.c
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[0].argv[6],-o
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/native.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[0].returncode,0
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[1].label,bpf-source
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[1].argv.length,10
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[1].argv[0],clang-18
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[1].argv[1],-target
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[1].argv[2],bpf
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[1].argv[3],-O2
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[1].argv[4],-g
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[1].argv[5],-emit-llvm
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[1].argv[6],-c
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[1].argv[7],/workspaces/repository/results/v-type-next-20261009/callback-control.c
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[1].argv[8],-o
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[1].argv[9],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/bpf.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[1].returncode,0
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[2].label,bpf-full-fences
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[2].argv.length,7
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[2].argv[0],opt-18
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[2].argv[2],.build/v-type-next-20261009/frozen/fences.so
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[2].argv[3],"-passes=ebpfos-bpf-fences,verify"
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/bpf.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[2].argv[5],-o
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/fences.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[2].returncode,0
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[3].label,bpf-argument-types
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[3].argv.length,7
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[3].argv[0],opt-18
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[3].argv[1],-load-pass-plugin
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[3].argv[2],/workspaces/repository/.build/v-type-next-20261009/types-registers.so
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[3].argv[3],"-passes=ebpfos-btf-types,verify"
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/fences.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[3].argv[5],-o
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/argument-types.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[3].returncode,0
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[4].label,bpf-register-abi
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[4].argv.length,8
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[4].argv[0],opt-18
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-type-next-20261009/frozen/abi.so
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[4].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/argument-types.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[4].argv[6],-o
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/register-abi.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[4].returncode,0
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[5].label,bpf-scalar-packets
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[5].argv.length,7
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[5].argv[0],opt-18
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[5].argv[1],-load-pass-plugin
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-type-next-20261009/arg-packets.so
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[5].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/register-abi.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[5].argv[5],-o
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/packets.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[5].returncode,0
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[6].label,bpf-export-linkage
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[6].argv.length,8
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[6].argv[0],opt-18
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/v-type-next-20261009/frozen/subprograms.so
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[6].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/packets.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[6].argv[6],-o
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/fixed.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[6].returncode,0
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[7].label,bpf-object
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[7].argv.length,7
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[7].argv[0],llc-18
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[7].argv[2],-mcpu=v3
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[7].argv[3],-filetype=obj
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/fixed.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[7].argv[5],-o
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/program.o
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[7].returncode,0
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[8].label,native-runner
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[8].argv.length,8
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[8].argv[0],clang-18
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[8].argv[1],-O2
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[8].argv[2],-static
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[8].argv[3],-DNATIVE_ORACLE
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[8].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/native.bc
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[8].argv[6],-o
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/native
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[8].returncode,0
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].label,bpf-runner
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv.length,14
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[0],clang-18
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[1],-O2
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[2],-static
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[4],-I
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[5],/workspaces/repository/kernel/tools/lib
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[6],-I
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[7],/workspaces/repository/kernel/tools/include
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[9],-lelf
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[10],-lz
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[11],-lzstd
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[12],-o
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].argv[13],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/bpf
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[9].returncode,0
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].label,native-kvm
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv.length,16
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[0],qemu-system-x86_64
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[1],-enable-kvm
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[2],-cpu
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[3],host
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[4],-smp
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[5],4
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[6],-m
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[7],1024
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[8],-kernel
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[10],-initrd
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[11],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/native-initramfs.gz
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[12],-append
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[14],-nographic
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].argv[15],-no-reboot
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].returncode,0
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[10].stopped_after_marker,true
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].label,bpf-kvm
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv.length,16
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[0],qemu-system-x86_64
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[1],-enable-kvm
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[2],-cpu
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[3],host
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[4],-smp
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[5],4
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[6],-m
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[7],1024
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[8],-kernel
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[10],-initrd
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[11],/workspaces/repository/.build/v-type-next-20261009/callback-repaired-kvm/bpf-initramfs.gz
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[12],-append
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[14],-nographic
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].argv[15],-no-reboot
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].returncode,0
+v-callback-result-reads-20261009/callback-repaired-kvm/commands.json,0,json,[11].stopped_after_marker,true
+v-callback-result-reads-20261009/callback-repaired-kvm/bpf-register-abi.log,1,observation,text,pointer_result_abi v_return_callback
+v-callback-result-reads-20261009/callback-repaired-kvm/bpf-register-abi.log,2,observation,text,pointer_result_abi v_return_callback_leaf
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,entry,v_return_callback
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,paired_cases,4096
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,differences,0
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,scalar_input_limit,null
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,percpu_scalar_storage,false
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,observation_start,null
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,observation_selector,false
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,writer_view,null
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,pinned_guest_cpu,null
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,verifier_entry,__wk_btf_765f72657475726e5f63616c6c6261636b
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,distinct_results.length,8
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,distinct_results[0],0000000000000000
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,distinct_results[1],0000000000000001
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,distinct_results[2],0000000000000002
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,distinct_results[3],0000000000000003
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,distinct_results[4],0000000000000004
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,distinct_results[5],0000000000000005
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,distinct_results[6],0000000000000006
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,distinct_results[7],0000000000000007
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,first_argument_range.length,2
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,first_argument_range[0],0
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,first_argument_range[1],7
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,vcpus,4
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,native_source,/workspaces/repository/results/v-type-next-20261009/callback-control.c
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,native_control_bitcode,null
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,bpf_unit,null
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,bpf_control_bitcode,null
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-callback-result-reads-20261009/callback-repaired-kvm/comparison.json,0,json,plugin_sha256,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-callback-result-reads-20261009/callback-repaired-kvm/stock-verifier.log,880,observation,text,processed 217 insns (limit 1000000) max_states_per_insn 1 total_states 14 peak_states 14 mark_read 0
+v-callback-result-reads-20261009/baseline-wq-summary.json,0,json,function,wq_worker_last_func
+v-callback-result-reads-20261009/baseline-wq-summary.json,0,json,checked_reads,0
+v-callback-result-reads-20261009/baseline-wq-summary.json,0,json,raw_pointer_loads,3
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,.length,7
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[0].argv.length,5
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[0].argv[0],.build/v-type-next-20261009/frozen/driver
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[0].argv[1],--input=.build/v-type-next-20261009/wq_worker_last_func.bc
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[0].argv[2],--entry=wq_worker_last_func
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[0].argv[3],--btf=/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[0].argv[4],--out=.build/v-type-next-20261009/wq-final/driver.bc
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[0].rc,0
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[0].output,
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[1].argv.length,8
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[1].argv[0],opt-18
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/sections.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/clamp.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[1].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/fences.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[1].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[1].argv[5],.build/v-type-next-20261009/wq-final/driver.bc
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[1].argv[6],-o
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[1].argv[7],.build/v-type-next-20261009/wq-final/idioms.bc
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[1].rc,0
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[1].output,
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[2].argv.length,7
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[2].argv[0],opt-18
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/kop-bindings.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/assembly.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[2].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[2].argv[4],.build/v-type-next-20261009/wq-final/idioms.bc
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[2].argv[5],-o
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[2].argv[6],.build/v-type-next-20261009/wq-final/assembly.bc
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[2].rc,0
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[2].output,"KOperation bindings: 25 matching image descriptors
+U_GS_LOCAL_ARITHMETIC sites=0
+U_LOCAL_BITS sites=0
+U_FRAME_ADDRESSES sites=0
+P_X86_LOWER changed=0 unmapped=0
+"
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv.length,18
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[0],opt-18
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/assembly.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/memory.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/bounds.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/cttz.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[5],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/returns.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[6],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/induction.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[7],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/loop-counts.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[8],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/offsets.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[9],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/scaled.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[10],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/rounded.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[11],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/identities.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[12],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/roundtrips.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[13],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/tables.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[15],.build/v-type-next-20261009/wq-final/assembly.bc
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[16],-o
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].argv[17],.build/v-type-next-20261009/wq-final/optimize.bc
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].rc,0
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[3].output,"{""functions"":0,""integer_table_loads"":0,""pointer_table_loads"":0}
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+P_X86_MEMORY_LOWER changed=0
+"
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].argv.length,11
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].argv[0],opt-18
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/types-registers.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/abi.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].argv[3],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/arg-packets.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/subprograms.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].argv[5],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/fences.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].argv[6],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/wide-integers.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].argv[8],.build/v-type-next-20261009/wq-final/optimize.bc
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].argv[9],-o
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].argv[10],.build/v-type-next-20261009/wq-final/types.bc
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].rc,0
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[4].output,"{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":2,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":4,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+ADDRESS_VALUE_ARGUMENTS wq_worker_last_func arguments=1 unused=0 read=1
+SCALAR_ARG_PACKETS functions=1 calls=1 parameter_projections=0 address_values=1
+"
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[5].argv.length,6
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[5].argv[0],opt-18
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/frozen/assembly.so
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[5].argv[2],"-passes=p-x86-require-lowered,verify"
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[5].argv[3],.build/v-type-next-20261009/wq-final/types.bc
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[5].argv[4],-o
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[5].argv[5],.build/v-type-next-20261009/wq-final/assembly-requirements.bc
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[5].rc,0
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[5].output,
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[6].argv.length,7
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[6].argv[0],llc-18
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[6].argv[2],-mcpu=v3
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[6].argv[3],-filetype=obj
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[6].argv[4],.build/v-type-next-20261009/wq-final/assembly-requirements.bc
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[6].argv[5],-o
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[6].argv[6],.build/v-type-next-20261009/wq-final/program.o
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[6].rc,0
+v-callback-result-reads-20261009/wq-final-commands.json,0,json,[6].output,
+v-callback-result-reads-20261009/callback-summary.json,0,json,cases,4096
+v-callback-result-reads-20261009/callback-summary.json,0,json,selectors.length,8
+v-callback-result-reads-20261009/callback-summary.json,0,json,selectors[0],0
+v-callback-result-reads-20261009/callback-summary.json,0,json,selectors[1],1
+v-callback-result-reads-20261009/callback-summary.json,0,json,selectors[2],2
+v-callback-result-reads-20261009/callback-summary.json,0,json,selectors[3],3
+v-callback-result-reads-20261009/callback-summary.json,0,json,selectors[4],4
+v-callback-result-reads-20261009/callback-summary.json,0,json,selectors[5],5
+v-callback-result-reads-20261009/callback-summary.json,0,json,selectors[6],6
+v-callback-result-reads-20261009/callback-summary.json,0,json,selectors[7],7
+v-callback-result-reads-20261009/callback-summary.json,0,json,null_results,2060
+v-callback-result-reads-20261009/callback-summary.json,0,json,differences,0
+v-callback-result-reads-20261009/callback-summary.json,0,json,independent_global_verdicts,7
+v-callback-result-reads-20261009/callback-summary.json,0,json,stock_instruction_summary,processed 217 insns (limit 1000000) max_states_per_insn 1 total_states 14 peak_states 14 mark_read 0
+v-callback-result-reads-20261009/callback-summary.json,0,json,core_stock_admission,left to WK
+v-callback-result-reads-20261009/callback-baseline-run.log,9,observation,text,RuntimeError: bpf KVM did not complete; see raw serial
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,.length,35
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[0],python3
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[1],experiments/v-verifier/run-scalar-differential.py
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[2],--canonical
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[3],/workspaces/canonical/20261006-2d3e88d9f
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[4],--plugin
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[5],.build/v-type-next-20261009/frozen/subprograms.so
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[6],--image
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[7],.build/kernel-x86_64/arch/x86/boot/bzImage
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[8],--native-image
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[10],--build
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[11],.build/v-type-next-20261009/callback-repaired-kvm
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[12],--out
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[13],results/v-type-next-20261009/callback-repaired-kvm
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[14],--entry
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[15],v_return_callback
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[16],--verifier-entry
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[17],__wk_btf_765f72657475726e5f63616c6c6261636b
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[18],--control-source
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[19],results/v-type-next-20261009/callback-control.c
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[20],--type-plugin
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[21],.build/v-type-next-20261009/types-registers.so
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[22],--recover-source-types
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[23],--abi-plugin
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[24],.build/v-type-next-20261009/frozen/abi.so
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[25],--packet-plugin
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[26],.build/v-type-next-20261009/arg-packets.so
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[27],--fence-plugin
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[28],.build/v-type-next-20261009/frozen/fences.so
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[29],--cases
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[30],4096
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[31],--first-min
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[32],0
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[33],--first-max
+v-callback-result-reads-20261009/callback-repaired-launch.json,0,json,[34],7
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,.length,29
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[0].argv.length,11
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[0].argv[0],clang-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[0].argv[1],-target
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[0].argv[2],bpf
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[0].argv[3],-mcpu=v3
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[0].argv[4],-O1
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[0].argv[5],-g
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[0].argv[6],-emit-llvm
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[0].argv[7],-c
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[0].argv[8],results/v-type-next-20261009/callback-committed-register-tests/source.c
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[0].argv[9],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[0].argv[10],results/v-type-next-20261009/callback-committed-register-tests/source.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[0].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[1].argv.length,10
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[1].argv[0],clang-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[1].argv[1],-target
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[1].argv[2],bpf
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[1].argv[3],-mcpu=v3
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[1].argv[4],-O1
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[1].argv[5],-g
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[1].argv[6],-c
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[1].argv[7],results/v-type-next-20261009/callback-committed-register-tests/unrelated.c
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[1].argv[8],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[1].argv[9],results/v-type-next-20261009/callback-committed-register-tests/image.o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[1].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[2].argv.length,6
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[2].argv[0],.build/v-type-next-20261009/units
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[2].argv[1],--prepare
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[2].argv[2],--input
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[2].argv[3],results/v-type-next-20261009/callback-committed-register-tests/source.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[2].argv[4],--out
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[2].argv[5],results/v-type-next-20261009/callback-committed-register-tests/prepared
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[2].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[3].argv.length,4
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[3].argv[0],llvm-dis-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[3].argv[1],results/v-type-next-20261009/callback-committed-register-tests/prepared/linked.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[3].argv[2],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[3].argv[3],-
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[3].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[4].argv.length,4
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[4].argv[1],results/v-type-next-20261009/callback-committed-register-tests/source.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[4].argv[2],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[4].argv[3],-
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[4].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[5].argv.length,6
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[5].argv[0],.build/v-type-next-20261009/units
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[5].argv[1],--inventory
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[5].argv[2],--input
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[5].argv[3],results/v-type-next-20261009/callback-committed-register-tests/prepared/linked.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[5].argv[4],--out
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[5].argv[5],results/v-type-next-20261009/callback-committed-register-tests/inventory
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[5].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[6].argv.length,9
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[6].argv[0],.build/v-type-next-20261009/units
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[6].argv[1],--input
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[6].argv[2],results/v-type-next-20261009/callback-committed-register-tests/prepared/linked.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[6].argv[3],--start
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[6].argv[4],1
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[6].argv[5],--count
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[6].argv[6],1
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[6].argv[7],--out
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[6].argv[8],results/v-type-next-20261009/callback-committed-register-tests/unit
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[6].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[7].argv.length,4
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[7].argv[0],llvm-dis-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[7].argv[1],results/v-type-next-20261009/callback-committed-register-tests/unit/1.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[7].argv[2],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[7].argv[3],-
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[7].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[8].argv.length,6
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[8].argv[0],opt-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[8].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/types-registers.so
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[8].argv[2],"-passes=ebpfos-btf-types,verify"
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[8].argv[3],results/v-type-next-20261009/callback-committed-register-tests/unit/1.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[8].argv[4],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[8].argv[5],results/v-type-next-20261009/callback-committed-register-tests/typed.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[8].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[9].argv.length,4
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[9].argv[0],llvm-dis-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[9].argv[1],results/v-type-next-20261009/callback-committed-register-tests/typed.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[9].argv[2],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[9].argv[3],-
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[9].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[10].argv.length,7
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[10].argv[0],llc-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[10].argv[1],-mtriple=bpf
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[10].argv[2],-mcpu=v3
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[10].argv[3],-filetype=obj
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[10].argv[4],results/v-type-next-20261009/callback-committed-register-tests/typed.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[10].argv[5],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[10].argv[6],results/v-type-next-20261009/callback-committed-register-tests/typed.o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[10].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[11].argv.length,9
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[11].argv[0],.build/v-type-next-20261009/units
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[11].argv[1],--input
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[11].argv[2],results/v-type-next-20261009/callback-committed-register-tests/prepared/linked.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[11].argv[3],--start
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[11].argv[4],11
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[11].argv[5],--count
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[11].argv[6],1
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[11].argv[7],--out
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[11].argv[8],results/v-type-next-20261009/callback-committed-register-tests/callback_result
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[11].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[12].argv.length,6
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[12].argv[0],opt-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[12].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/types-registers.so
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[12].argv[2],"-passes=ebpfos-btf-types,verify"
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[12].argv[3],results/v-type-next-20261009/callback-committed-register-tests/callback_result/11.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[12].argv[4],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[12].argv[5],results/v-type-next-20261009/callback-committed-register-tests/callback_result.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[12].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[13].argv.length,4
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[13].argv[0],llvm-dis-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[13].argv[1],results/v-type-next-20261009/callback-committed-register-tests/callback_result.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[13].argv[2],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[13].argv[3],-
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[13].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[14].argv.length,7
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[14].argv[0],llc-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[14].argv[1],-mtriple=bpf
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[14].argv[2],-mcpu=v3
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[14].argv[3],-filetype=obj
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[14].argv[4],results/v-type-next-20261009/callback-committed-register-tests/callback_result.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[14].argv[5],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[14].argv[6],results/v-type-next-20261009/callback-committed-register-tests/callback_result.o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[14].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[15].argv.length,9
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[15].argv[0],.build/v-type-next-20261009/units
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[15].argv[1],--input
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[15].argv[2],results/v-type-next-20261009/callback-committed-register-tests/prepared/linked.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[15].argv[3],--start
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[15].argv[4],12
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[15].argv[5],--count
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[15].argv[6],1
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[15].argv[7],--out
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[15].argv[8],results/v-type-next-20261009/callback-committed-register-tests/callback_choice
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[15].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[16].argv.length,6
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[16].argv[0],opt-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[16].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/types-registers.so
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[16].argv[2],"-passes=ebpfos-btf-types,verify"
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[16].argv[3],results/v-type-next-20261009/callback-committed-register-tests/callback_choice/12.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[16].argv[4],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[16].argv[5],results/v-type-next-20261009/callback-committed-register-tests/callback_choice.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[16].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[17].argv.length,4
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[17].argv[0],llvm-dis-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[17].argv[1],results/v-type-next-20261009/callback-committed-register-tests/callback_choice.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[17].argv[2],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[17].argv[3],-
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[17].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[18].argv.length,7
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[18].argv[0],llc-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[18].argv[1],-mtriple=bpf
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[18].argv[2],-mcpu=v3
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[18].argv[3],-filetype=obj
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[18].argv[4],results/v-type-next-20261009/callback-committed-register-tests/callback_choice.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[18].argv[5],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[18].argv[6],results/v-type-next-20261009/callback-committed-register-tests/callback_choice.o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[18].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[19].argv.length,9
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[19].argv[0],.build/v-type-next-20261009/units
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[19].argv[1],--input
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[19].argv[2],results/v-type-next-20261009/callback-committed-register-tests/prepared/linked.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[19].argv[3],--start
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[19].argv[4],2
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[19].argv[5],--count
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[19].argv[6],1
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[19].argv[7],--out
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[19].argv[8],results/v-type-next-20261009/callback-committed-register-tests/scalar-unit
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[19].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[20].argv.length,6
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[20].argv[0],opt-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[20].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/types-registers.so
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[20].argv[2],"-passes=ebpfos-btf-types,verify"
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[20].argv[3],results/v-type-next-20261009/callback-committed-register-tests/scalar-unit/2.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[20].argv[4],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[20].argv[5],results/v-type-next-20261009/callback-committed-register-tests/scalar.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[20].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[21].argv.length,4
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[21].argv[0],llvm-dis-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[21].argv[1],results/v-type-next-20261009/callback-committed-register-tests/scalar.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[21].argv[2],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[21].argv[3],-
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[21].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[22].argv.length,6
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[22].argv[0],opt-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[22].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/types-registers.so
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[22].argv[2],"-passes=ebpfos-btf-types,verify"
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[22].argv[3],results/v-type-next-20261009/callback-committed-register-tests/changed.ll
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[22].argv[4],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[22].argv[5],results/v-type-next-20261009/callback-committed-register-tests/changed.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[22].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[23].argv.length,4
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[23].argv[0],llvm-dis-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[23].argv[1],results/v-type-next-20261009/callback-committed-register-tests/changed.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[23].argv[2],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[23].argv[3],-
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[23].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[24].argv.length,6
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[24].argv[0],.build/v-type-next-20261009/units
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[24].argv[1],--prepare
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[24].argv[2],--input
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[24].argv[3],results/v-type-next-20261009/callback-committed-register-tests/changed.ll
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[24].argv[4],--out
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[24].argv[5],results/v-type-next-20261009/callback-committed-register-tests/changed-prepared
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[24].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[25].argv.length,4
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[25].argv[0],llvm-dis-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[25].argv[1],results/v-type-next-20261009/callback-committed-register-tests/changed-prepared/linked.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[25].argv[2],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[25].argv[3],-
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[25].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[26].argv.length,9
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[26].argv[0],.build/v-type-next-20261009/units
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[26].argv[1],--input
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[26].argv[2],results/v-type-next-20261009/callback-committed-register-tests/prepared/linked.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[26].argv[3],--start
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[26].argv[4],5
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[26].argv[5],--count
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[26].argv[6],1
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[26].argv[7],--out
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[26].argv[8],results/v-type-next-20261009/callback-committed-register-tests/unknown-unit
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[26].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[27].argv.length,6
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[27].argv[0],opt-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[27].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-next-20261009/types-registers.so
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[27].argv[2],"-passes=ebpfos-btf-types,verify"
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[27].argv[3],results/v-type-next-20261009/callback-committed-register-tests/unknown-unit/5.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[27].argv[4],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[27].argv[5],results/v-type-next-20261009/callback-committed-register-tests/unknown.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[27].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[28].argv.length,4
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[28].argv[0],llvm-dis-18
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[28].argv[1],results/v-type-next-20261009/callback-committed-register-tests/unknown.bc
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[28].argv[2],-o
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[28].argv[3],-
+v-callback-result-reads-20261009/callback-committed-register-tests/commands.json,0,json,[28].returncode,0
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,rows,1
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,columns.length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,columns[0],id
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,columns[1],function
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,columns[2],callees
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,columns[3],indirect
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,columns[4],assembly
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,malformed_rows,0
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,header_recognized,true
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,schema_known,true
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,schema_source,named header
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,outcomes.length,0
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,small_rows.length,1
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,small_rows[0].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,small_rows[0][0],2
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,small_rows[0][1],scalar_forwarded
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,small_rows[0][2],leaf
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,small_rows[0][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-unit/functions-0.tsv,0,json,small_rows[0][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,5,repeated_observation,occurrences,8
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,5,repeated_observation,last_source_line,42
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,17,repeated_observation,occurrences,3
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,17,repeated_observation,last_source_line,34
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,24,repeated_observation,occurrences,2
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,24,repeated_observation,last_source_line,31
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,2,observation,text,"source_filename = ""results/v-type-next-20261009/callback-committed-register-tests/source.c"""
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,10,observation,text,"tail call void @llvm.dbg.value(metadata ptr %0, metadata !21, metadata !DIExpression()), !dbg !44"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,16,observation,text,"ret ptr %6, !dbg !47"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,17,observation,text,}
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,24,observation,text,entry:
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,26,observation,text,"ret i64 %5, !dbg !57"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,33,observation,text,"ret i64 %5, !dbg !65"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,36,observation,text,"attributes #0 = { mustprogress nofree noinline norecurse nounwind willreturn memory(read, argmem: readwrite, inaccessiblemem: readwrite) ""frame-pointer""=""all"" ""no-trapping-math""=""true"" ""stack-protector-buffer-size""=""8"" ""target-cpu""=""v3"" }"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,37,observation,text,attributes #1 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,38,observation,text,"attributes #2 = { noinline nounwind null_pointer_is_valid ""ebpfos.checked.read"" }"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,40,observation,text,"!llvm.module.flags = !{!0, !1, !2, !3, !4}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,41,observation,text,"!llvm.dbg.cu = !{!5, !7}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,43,observation,text,"!0 = !{i32 7, !""Dwarf Version"", i32 5}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,44,observation,text,"!1 = !{i32 2, !""Debug Info Version"", i32 3}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,45,observation,text,"!2 = !{i32 1, !""wchar_size"", i32 4}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,46,observation,text,"!3 = !{i32 7, !""frame-pointer"", i32 2}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,47,observation,text,"!4 = !{i32 7, !""debug-info-assignment-tracking"", i1 true}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,48,observation,text,"!5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,49,observation,text,"!6 = !DIFile(filename: ""results/v-type-next-20261009/callback-committed-register-tests/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""44849f8a7074e78c8e4b0dd20f897ae6"")"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,50,observation,text,"!7 = distinct !DICompileUnit(language: DW_LANG_C, file: !8, producer: ""eBPFOS read lowering"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,51,observation,text,"!8 = !DIFile(filename: ""readonly-chain-loads"", directory: ""."")"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,52,observation,text,"!9 = distinct !DISubprogram(name: ""callback_result"", scope: !6, file: !6, line: 19, type: !10, scopeLine: 19, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !5, retainedNodes: !20)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,53,observation,text,!10 = !DISubroutineType(types: !11)
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,54,observation,text,"!11 = !{!12, !19}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,55,observation,text,"!12 = !DIDerivedType(tag: DW_TAG_typedef, name: ""callback"", file: !6, line: 17, baseType: !13)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,56,observation,text,"!13 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !14, size: 64)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,57,observation,text,"!14 = !DIDerivedType(tag: DW_TAG_typedef, name: ""callback_function"", file: !6, line: 16, baseType: !15)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,58,observation,text,!15 = !DISubroutineType(types: !16)
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,59,observation,text,"!16 = !{null, !17}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,60,observation,text,"!17 = !DIDerivedType(tag: DW_TAG_typedef, name: ""word"", file: !6, line: 2, baseType: !18)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,61,observation,text,"!18 = !DIBasicType(name: ""unsigned long"", size: 64, encoding: DW_ATE_unsigned)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,62,observation,text,"!19 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: null, size: 64)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,63,observation,text,"!20 = !{!21, !30}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,64,observation,text,"!21 = !DILocalVariable(name: ""p"", scope: !9, file: !6, line: 19, type: !22)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,65,observation,text,"!22 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !23, size: 64)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,66,observation,text,"!23 = !DIDerivedType(tag: DW_TAG_const_type, baseType: !24)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,67,observation,text,"!24 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""callback_node"", file: !6, line: 18, size: 128, elements: !25)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,68,observation,text,"!25 = !{!26, !29}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,69,observation,text,"!26 = !DIDerivedType(tag: DW_TAG_member, name: ""next"", scope: !24, file: !6, line: 18, baseType: !27, size: 64)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,70,observation,text,"!27 = !DIDerivedType(tag: DW_TAG_volatile_type, baseType: !28)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,71,observation,text,"!28 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !24, size: 64)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,72,observation,text,"!29 = !DIDerivedType(tag: DW_TAG_member, name: ""value"", scope: !24, file: !6, line: 18, baseType: !12, size: 64, offset: 64)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,73,observation,text,"!30 = !DILocalVariable(name: ""ebpfos_memory_arg1"", arg: 1, scope: !9, file: !6, line: 19, type: !19, flags: DIFlagArtificial, annotations: !31)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,74,observation,text,!31 = !{!32}
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,75,observation,text,"!32 = !{!""btf_decl_tag"", !""arg:untrusted""}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,76,observation,text,!33 = !{!34}
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,77,observation,text,!34 = !DISubroutineType(types: !35)
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,78,observation,text,"!35 = !{!12, !36}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,79,observation,text,"!36 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !37, size: 64)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,80,observation,text,"!37 = !DIDerivedType(tag: DW_TAG_const_type, baseType: !38)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,81,observation,text,"!38 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""callback_node"", file: !6, line: 18, size: 128, elements: !39)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,82,observation,text,"!39 = !{!40, !43}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,83,observation,text,"!40 = !DIDerivedType(tag: DW_TAG_member, name: ""next"", scope: !38, file: !6, line: 18, baseType: !41, size: 64)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,84,observation,text,"!41 = !DIDerivedType(tag: DW_TAG_volatile_type, baseType: !42)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,85,observation,text,"!42 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !38, size: 64)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,86,observation,text,"!43 = !DIDerivedType(tag: DW_TAG_member, name: ""value"", scope: !38, file: !6, line: 18, baseType: !12, size: 64, offset: 64)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,87,observation,text,"!44 = !DILocation(line: 0, scope: !9)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,88,observation,text,"!45 = !DILocation(line: 19, column: 69, scope: !9)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,89,observation,text,"!46 = !DILocation(line: 19, column: 75, scope: !9)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,90,observation,text,"!47 = !DILocation(line: 19, column: 59, scope: !9)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,91,observation,text,"!48 = distinct !DISubprogram(name: ""__ebpfos_read_64_a8_volatile"", linkageName: ""__ebpfos_read_64_a8_volatile"", scope: !8, file: !8, line: 1, type: !49, scopeLine: 1, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !7, retainedNodes: !51)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,92,observation,text,!49 = !DISubroutineType(types: !50)
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,93,observation,text,"!50 = !{!18, !19, !18, !18, !18, !18}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,94,observation,text,"!51 = !{!52, !53, !54, !55, !56}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,95,observation,text,"!52 = !DILocalVariable(name: ""address"", arg: 1, scope: !48, file: !8, line: 1, type: !19, flags: DIFlagArtificial, annotations: !31)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,96,observation,text,"!53 = !DILocalVariable(name: ""unused1"", arg: 2, scope: !48, file: !8, line: 1, type: !18, flags: DIFlagArtificial)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,97,observation,text,"!54 = !DILocalVariable(name: ""unused2"", arg: 3, scope: !48, file: !8, line: 1, type: !18, flags: DIFlagArtificial)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,98,observation,text,"!55 = !DILocalVariable(name: ""unused3"", arg: 4, scope: !48, file: !8, line: 1, type: !18, flags: DIFlagArtificial)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,99,observation,text,"!56 = !DILocalVariable(name: ""unused4"", arg: 5, scope: !48, file: !8, line: 1, type: !18, flags: DIFlagArtificial)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,100,observation,text,"!57 = !DILocation(line: 1, scope: !48)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,101,observation,text,"!58 = distinct !DISubprogram(name: ""__ebpfos_read_64_a8"", linkageName: ""__ebpfos_read_64_a8"", scope: !8, file: !8, line: 1, type: !49, scopeLine: 1, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !7, retainedNodes: !59)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,102,observation,text,"!59 = !{!60, !61, !62, !63, !64}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,103,observation,text,"!60 = !DILocalVariable(name: ""address"", arg: 1, scope: !58, file: !8, line: 1, type: !19, flags: DIFlagArtificial, annotations: !31)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,104,observation,text,"!61 = !DILocalVariable(name: ""unused1"", arg: 2, scope: !58, file: !8, line: 1, type: !18, flags: DIFlagArtificial)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,105,observation,text,"!62 = !DILocalVariable(name: ""unused2"", arg: 3, scope: !58, file: !8, line: 1, type: !18, flags: DIFlagArtificial)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,106,observation,text,"!63 = !DILocalVariable(name: ""unused3"", arg: 4, scope: !58, file: !8, line: 1, type: !18, flags: DIFlagArtificial)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,107,observation,text,"!64 = !DILocalVariable(name: ""unused4"", arg: 5, scope: !58, file: !8, line: 1, type: !18, flags: DIFlagArtificial)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-ir.log,108,observation,text,"!65 = !DILocation(line: 1, scope: !58)"
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,rows,15
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,columns.length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,columns[0],id
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,columns[1],function
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,columns[2],callees
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,columns[3],indirect
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,columns[4],assembly
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,malformed_rows,0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,header_recognized,true
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,schema_known,true
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,schema_source,named header
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,outcomes.length,0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows.length,15
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[0].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[0][0],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[0][1],leaf
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[0][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[0][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[0][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[1].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[1][0],1
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[1][1],forwarded
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[1][2],leaf
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[1][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[1][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[2].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[2][0],2
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[2][1],scalar_forwarded
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[2][2],leaf
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[2][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[2][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[3].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[3][0],3
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[3][1],writer
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[3][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[3][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[3][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[4].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[4][0],4
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[4][1],write_forward
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[4][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[4][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[4][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[5].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[5][0],5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[5][1],unknown_forward
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[5][2],unknown
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[5][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[5][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[6].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[6][0],6
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[6][1],atomic_forward
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[6][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[6][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[6][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[7].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[7][0],7
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[7][1],incoming_result
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[7][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[7][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[7][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[8].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[8][0],8
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[8][1],loaded_result
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[8][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[8][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[8][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[9].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[9][0],9
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[9][1],tagged
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[9][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[9][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[9][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[10].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[10][0],10
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[10][1],declared
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[10][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[10][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[10][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[11].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[11][0],11
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[11][1],callback_result
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[11][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[11][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[11][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[12].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[12][0],12
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[12][1],callback_choice
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[12][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[12][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[12][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[13].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[13][0],13
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[13][1],callback_invoked
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[13][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[13][3],1
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[13][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[14].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[14][0],14
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[14][1],callback_declared
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[14][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[14][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/inventory/functions-0.tsv,0,json,small_rows[14][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/changed-prepared-ir.log,195,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-callback-result-reads-20261009/callback-committed-register-tests/changed-prepared-ir.log,202,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-callback-result-reads-20261009/callback-committed-register-tests/changed-prepared-ir.log,294,observation,text,"!99 = distinct !DISubprogram(name: ""incoming_result"", scope: !1, file: !1, line: 12, type: !100, scopeLine: 12, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !102)"
+v-callback-result-reads-20261009/callback-committed-register-tests/changed-prepared-ir.log,306,observation,text,"!111 = distinct !DISubprogram(name: ""loaded_result"", scope: !1, file: !1, line: 13, type: !100, scopeLine: 13, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !112)"
+v-callback-result-reads-20261009/callback-committed-register-tests/changed-prepared-ir.log,333,observation,text,"!138 = distinct !DISubprogram(name: ""callback_result"", scope: !1, file: !1, line: 19, type: !139, scopeLine: 19, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !154)"
+v-callback-result-reads-20261009/callback-committed-register-tests/source-ir.log,194,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-callback-result-reads-20261009/callback-committed-register-tests/source-ir.log,207,observation,text,"!13 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-callback-result-reads-20261009/callback-committed-register-tests/source-ir.log,297,observation,text,"!103 = distinct !DISubprogram(name: ""incoming_result"", scope: !1, file: !1, line: 12, type: !104, scopeLine: 12, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !106)"
+v-callback-result-reads-20261009/callback-committed-register-tests/source-ir.log,308,observation,text,"!114 = distinct !DISubprogram(name: ""loaded_result"", scope: !1, file: !1, line: 13, type: !104, scopeLine: 13, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !115)"
+v-callback-result-reads-20261009/callback-committed-register-tests/source-ir.log,335,observation,text,"!141 = distinct !DISubprogram(name: ""callback_result"", scope: !1, file: !1, line: 19, type: !142, scopeLine: 19, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !157)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-extract.log,1,observation,text,11
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-extract.log,2,observation,text,WK_EXTRACT_PEAK_KIB 48128
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,rows,1
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,columns.length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,columns[0],id
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,columns[1],function
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,columns[2],callees
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,columns[3],indirect
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,columns[4],assembly
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,malformed_rows,0
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,header_recognized,true
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,schema_known,true
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,schema_source,named header
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,outcomes.length,0
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,small_rows.length,1
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,small_rows[0].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,small_rows[0][0],12
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,small_rows[0][1],callback_choice
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,small_rows[0][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,small_rows[0][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice/functions-0.tsv,0,json,small_rows[0][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/changed-ir.log,215,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-callback-result-reads-20261009/callback-committed-register-tests/changed-ir.log,224,observation,text,"!9 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-callback-result-reads-20261009/callback-committed-register-tests/changed-ir.log,319,observation,text,"!104 = distinct !DISubprogram(name: ""incoming_result"", scope: !1, file: !1, line: 12, type: !105, scopeLine: 12, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !107)"
+v-callback-result-reads-20261009/callback-committed-register-tests/changed-ir.log,331,observation,text,"!116 = distinct !DISubprogram(name: ""loaded_result"", scope: !1, file: !1, line: 13, type: !117, scopeLine: 13, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !120)"
+v-callback-result-reads-20261009/callback-committed-register-tests/changed-ir.log,364,observation,text,"!149 = distinct !DISubprogram(name: ""callback_result"", scope: !1, file: !1, line: 19, type: !150, scopeLine: 19, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !157)"
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-types.log,1,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-ir.log,44,observation,text,"!5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-callback-result-reads-20261009/callback-committed-register-tests/unit-ir.log,50,observation,text,"!5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-ir.log,32,observation,text,"!5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,rows,1
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,columns.length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,columns[0],id
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,columns[1],function
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,columns[2],callees
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,columns[3],indirect
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,columns[4],assembly
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,malformed_rows,0
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,header_recognized,true
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,schema_known,true
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,schema_source,named header
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,outcomes.length,0
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,small_rows.length,1
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,small_rows[0].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,small_rows[0][0],5
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,small_rows[0][1],unknown_forward
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,small_rows[0][2],unknown
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,small_rows[0][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/unknown-unit/functions-0.tsv,0,json,small_rows[0][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/scalar-types.log,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-callback-result-reads-20261009/callback-committed-register-tests/changed-types.log,1,observation,text,"{""call_parameters"":4,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":5,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice-ir.log,57,observation,text,"!5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-callback-result-reads-20261009/callback-committed-register-tests/types.log,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-callback-result-reads-20261009/callback-committed-register-tests/prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-callback-result-reads-20261009/callback-committed-register-tests/prepare.log,4,field,functions,0
+v-callback-result-reads-20261009/callback-committed-register-tests/prepare.log,6,observation,text,ADDRESS_READ_ABI incoming_result arguments=1
+v-callback-result-reads-20261009/callback-committed-register-tests/prepare.log,6,field,arguments,1
+v-callback-result-reads-20261009/callback-committed-register-tests/typed-ir.log,66,observation,text,"!5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-callback-result-reads-20261009/callback-committed-register-tests/changed-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-callback-result-reads-20261009/callback-committed-register-tests/changed-prepare.log,4,field,functions,0
+v-callback-result-reads-20261009/callback-committed-register-tests/summary.json,0,json,retained_profiles,6
+v-callback-result-reads-20261009/callback-committed-register-tests/summary.json,0,json,scalar_forward_input_recovered,true
+v-callback-result-reads-20261009/callback-committed-register-tests/summary.json,0,json,excluded_profiles,9
+v-callback-result-reads-20261009/callback-committed-register-tests/summary.json,0,json,extracted_reads,2
+v-callback-result-reads-20261009/callback-committed-register-tests/summary.json,0,json,callback_result_reads,4
+v-callback-result-reads-20261009/callback-committed-register-tests/summary.json,0,json,callback_invocation_excluded,true
+v-callback-result-reads-20261009/callback-committed-register-tests/summary.json,0,json,changed_body_rechecked,true
+v-callback-result-reads-20261009/callback-committed-register-tests/summary.json,0,json,stale_profiles_removed,true
+v-callback-result-reads-20261009/callback-committed-register-tests/summary.json,0,json,unknown_declaration_excluded,true
+v-callback-result-reads-20261009/callback-committed-register-tests/summary.json,0,json,source_instructions_preserved,true
+v-callback-result-reads-20261009/callback-committed-register-tests/summary.json,0,json,atomic_exclusion,LLVM only
+v-callback-result-reads-20261009/callback-committed-register-tests/summary.json,0,json,stock_admission_claim,false
+v-callback-result-reads-20261009/callback-committed-register-tests/summary.json,0,json,kvm_execution_claim,false
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_choice-types.log,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-callback-result-reads-20261009/callback-committed-register-tests/prepared-ir.log,194,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-callback-result-reads-20261009/callback-committed-register-tests/prepared-ir.log,201,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-callback-result-reads-20261009/callback-committed-register-tests/prepared-ir.log,293,observation,text,"!99 = distinct !DISubprogram(name: ""incoming_result"", scope: !1, file: !1, line: 12, type: !100, scopeLine: 12, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !102)"
+v-callback-result-reads-20261009/callback-committed-register-tests/prepared-ir.log,305,observation,text,"!111 = distinct !DISubprogram(name: ""loaded_result"", scope: !1, file: !1, line: 13, type: !100, scopeLine: 13, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !112)"
+v-callback-result-reads-20261009/callback-committed-register-tests/prepared-ir.log,332,observation,text,"!138 = distinct !DISubprogram(name: ""callback_result"", scope: !1, file: !1, line: 19, type: !139, scopeLine: 19, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !154)"
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,rows,1
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,columns.length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,columns[0],id
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,columns[1],function
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,columns[2],callees
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,columns[3],indirect
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,columns[4],assembly
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,malformed_rows,0
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,header_recognized,true
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,schema_known,true
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,schema_source,named header
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,outcomes.length,0
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,small_rows.length,1
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,small_rows[0].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,small_rows[0][0],11
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,small_rows[0][1],callback_result
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,small_rows[0][2],
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,small_rows[0][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result/functions-0.tsv,0,json,small_rows[0][4],0
+v-callback-result-reads-20261009/callback-committed-register-tests/callback_result-types.log,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,rows,1
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,columns.length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,columns[0],id
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,columns[1],function
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,columns[2],callees
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,columns[3],indirect
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,columns[4],assembly
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,malformed_rows,0
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,header_recognized,true
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,schema_known,true
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,schema_source,named header
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,outcomes.length,0
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,small_rows.length,1
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,small_rows[0].length,5
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,small_rows[0][0],1
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,small_rows[0][1],forwarded
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,small_rows[0][2],leaf
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,small_rows[0][3],0
+v-callback-result-reads-20261009/callback-committed-register-tests/unit/functions-0.tsv,0,json,small_rows[0][4],0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,.length,5
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].admitted,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].blocking_callees.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].blocking_dependencies.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].closure_complete,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].compiled,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].compiler_message,
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].compiler_stage,compiled
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].errno,13
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].failed_subprogram,wq_worker_last_func
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].function,wq_worker_last_func
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].global_functions,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].global_root_verified,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].id,3507
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].idiom_candidates.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].instructions,4
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].load_instructions,8
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].load_verification,verifier_failure
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].load_verifier_class,pointer_provenance
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].load_verifier_instruction,4
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].load_verifier_message,R1 invalid mem access 'mem_or_null'
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].own_body_admitted,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].own_body_evidence.function,wq_worker_last_func
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].own_body_evidence.instruction,4
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].own_body_evidence.load_id,3507
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].own_body_evidence.message,R1 invalid mem access 'mem_or_null'
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].own_body_evidence.raw_function,__wk_btf_77715f776f726b65725f6c6173745f66756e63
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].own_body_evidence.subprogram,1
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].own_body_evidence.verdict,rejected
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].own_body_verdict,rejected
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].rc,-13
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].shared_state_external,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].stage,load
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].stock_verifier_attempted,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].subprogram_verdicts.length,1
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].subprogram_verdicts[0].function,wq_worker_last_func
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].subprogram_verdicts[0].instruction,4
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].subprogram_verdicts[0].message,R1 invalid mem access 'mem_or_null'
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].subprogram_verdicts[0].raw_function,__wk_btf_77715f776f726b65725f6c6173745f66756e63
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].subprogram_verdicts[0].subprogram,1
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].subprogram_verdicts[0].verdict,rejected
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].unresolved_compiled_callees.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].unresolved_load_symbols.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].verification,verifier_failure
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].verifier_class,pointer_provenance
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].verifier_instruction,4
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[0].verifier_message,R1 invalid mem access 'mem_or_null'
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].admitted,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].blocking_callees.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].blocking_dependencies.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].closure_complete,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].compiled,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].compiler_message,
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].compiler_stage,compiled
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].errno,22
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].failed_subprogram,null
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].function,rcu_normal_store
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].global_functions,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].global_root_verified,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].id,3977
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].idiom_candidates.length,1
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].idiom_candidates[0],native_effect:may_write
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].instructions,16
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].load_instructions,263
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].load_verification,verifier_failure
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].load_verifier_class,no_diagnostic
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].load_verifier_instruction,240
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].load_verifier_message,
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].load_verifier_note,no terminating verifier diagnostic (last instruction: instruction)
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].own_body_admitted,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].own_body_verdict,not_checked
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].rc,-22
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].shared_state_external,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].stage,load
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].stock_verifier_attempted,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].subprogram_verdicts.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].unresolved_compiled_callees.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].unresolved_load_symbols.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].verification,not_checked
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].verifier_class,load_entry
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].verifier_instruction,null
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[1].verifier_message,
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].admitted,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].blocking_callees.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].blocking_dependencies.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].closure_complete,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].compiled,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].compiler_message,
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].compiler_stage,compiled
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].errno,22
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].failed_subprogram,null
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].function,rcu_expedited_store
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].global_functions,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].global_root_verified,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].id,3979
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].idiom_candidates.length,1
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].idiom_candidates[0],native_effect:may_write
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].instructions,16
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].load_instructions,263
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].load_verification,verifier_failure
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].load_verifier_class,no_diagnostic
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].load_verifier_instruction,240
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].load_verifier_message,
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].load_verifier_note,no terminating verifier diagnostic (last instruction: instruction)
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].own_body_admitted,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].own_body_verdict,not_checked
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].rc,-22
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].shared_state_external,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].stage,load
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].stock_verifier_attempted,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].subprogram_verdicts.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].unresolved_compiled_callees.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].unresolved_load_symbols.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].verification,not_checked
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].verifier_class,load_entry
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].verifier_instruction,null
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[2].verifier_message,
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].admitted,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].blocking_callees.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].blocking_dependencies.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].closure_complete,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].compiled,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].compiler_message,
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].compiler_stage,compiled
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].errno,22
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].failed_subprogram,null
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].function,deferred_probe_timeout_setup
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].global_functions,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].global_root_verified,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].id,18712
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].idiom_candidates.length,2
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].idiom_candidates[0],kernel_global_write
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].idiom_candidates[1],native_effect:may_write
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].instructions,20
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].load_instructions,263
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].load_verification,verifier_failure
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].load_verifier_class,no_diagnostic
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].load_verifier_instruction,240
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].load_verifier_message,
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].load_verifier_note,no terminating verifier diagnostic (last instruction: instruction)
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].own_body_admitted,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].own_body_verdict,not_checked
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].rc,-22
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].shared_state_external,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].stage,load
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].stock_verifier_attempted,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].subprogram_verdicts.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].unresolved_compiled_callees.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].unresolved_load_symbols.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].verification,not_checked
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].verifier_class,load_entry
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].verifier_instruction,null
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[3].verifier_message,
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].admitted,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].blocking_callees.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].blocking_dependencies.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].closure_complete,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].compiled,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].compiler_message,
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].compiler_stage,compiled
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].errno,22
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].failed_subprogram,null
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].function,mount_param
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].global_functions,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].global_root_verified,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].id,19139
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].idiom_candidates.length,1
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].idiom_candidates[0],native_effect:may_write
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].instructions,16
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].load_instructions,258
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].load_verification,verifier_failure
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].load_verifier_class,no_diagnostic
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].load_verifier_instruction,235
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].load_verifier_message,
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].load_verifier_note,no terminating verifier diagnostic (last instruction: instruction)
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].own_body_admitted,false
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].own_body_verdict,not_checked
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].rc,-22
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].shared_state_external,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].stage,load
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].stock_verifier_attempted,true
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].subprogram_verdicts.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].unresolved_compiled_callees.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].unresolved_load_symbols.length,0
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].verification,not_checked
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].verifier_class,load_entry
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].verifier_instruction,null
+v-callback-result-reads-20261009/latest-target-rows.json,0,json,[4].verifier_message,
+v-callback-result-reads-20261009/callback-wq-summary.json,0,json,function,wq_worker_last_func
+v-callback-result-reads-20261009/callback-wq-summary.json,0,json,checked_reads,3
+v-callback-result-reads-20261009/callback-wq-summary.json,0,json,raw_pointer_loads,0
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,.length,35
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[0],python3
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[1],experiments/v-verifier/run-scalar-differential.py
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[2],--canonical
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[3],/workspaces/canonical/20261006-2d3e88d9f
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[4],--plugin
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[5],.build/v-type-next-20261009/frozen/subprograms.so
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[6],--image
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[7],.build/kernel-x86_64/arch/x86/boot/bzImage
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[8],--native-image
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[10],--build
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[11],.build/v-type-next-20261009/callback-baseline-kvm
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[12],--out
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[13],results/v-type-next-20261009/callback-baseline-kvm
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[14],--entry
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[15],v_return_callback
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[16],--verifier-entry
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[17],__wk_btf_765f72657475726e5f63616c6c6261636b
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[18],--control-source
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[19],results/v-type-next-20261009/callback-control.c
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[20],--type-plugin
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[21],.build/v-type-next-20261009/frozen/types.so
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[22],--recover-source-types
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[23],--abi-plugin
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[24],.build/v-type-next-20261009/frozen/abi.so
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[25],--packet-plugin
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[26],.build/v-type-next-20261009/frozen/arg-packets.so
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[27],--fence-plugin
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[28],.build/v-type-next-20261009/frozen/fences.so
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[29],--cases
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[30],4096
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[31],--first-min
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[32],0
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[33],--first-max
+v-callback-result-reads-20261009/callback-baseline-launch.json,0,json,[34],7
