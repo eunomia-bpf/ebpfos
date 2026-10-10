@@ -541,6 +541,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Components and switching
 
+- [Primary page permissions did not cover direct-map aliases](lessons/primary-page-permissions-versus-direct-map-aliases.md) — Alternate views need the same backing and permissions; August checks cover selected aliases, not every possible mapping.
 - [Component identity was mistaken for entry-method identity](lessons/component-identity-collapsed-entry-methods.md) — Historical set/edge reader permits distinct methods in one component; duplicate methods still refuse; compiled typed-entry linking remains open.
 - [Checking a call table once depended on unchanged bindings](lessons/cached-call-target-checks-versus-immutable-bindings.md) — Reverted private-executor cache tested renewed admission, while unchanged-epoch binding lifetime and the withdrawal diagnostic were unestablished.
 - [Losing the last external descriptor need not schedule cycle collection](lessons/px1-scm-rights-cycle-collection.md) — Unreachable socket cycles retained queued readers until collection was requested and actual file releases completed.
@@ -1002,6 +1003,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [Claiming an I/O resource did not reserve boot RAM](lessons/io-resource-claim-versus-boot-ram-reservation.md) — Early allocator reservation and later staging ownership are separate; old memmap control already excluded the RAM.
 - [Build-wiring text extraction omitted repeated Make declarations](lessons/make-target-text-extraction.md) — Historical parser repaired for adjacent declarations; active commands and execution were not established.
 - [A final index check crossed the review's publication snapshot](lessons/index-check-crossed-publication-snapshot.md) — Later pending entries enlarged a fixed review's link scope; explicit publication membership preserved both the evidence boundary and concurrent lines.
 
