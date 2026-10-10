@@ -1,0 +1,11 @@
+function,compiled,admitted,closure_complete,own_body_verdict,cause,owner,compiler_message,verifier_message
+read_tsc,True,True,True,admitted,admitted,,,
+noop_apic_read,True,True,True,admitted,admitted,,,
+native_apic_mem_read,True,True,True,admitted,admitted,,,
+read_hpet,False,False,False,not_compiled,assembly: typed CPU/context storage binding required,U,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in read_hpet at line 2149748494,
+ktime_get_with_offset,False,False,False,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation,
+dummy_clock_read,True,False,False,not_checked,dependency not compiled,V,,libbpf: failed to find BTF for extern 'local_clock' [11] section: -2
+jiffies_read,True,False,False,not_checked,elf_section: function or data section cannot be linked by libbpf,V,,libbpf: unrecognized extern section '.data..cacheline_aligned'
+rcu_free_old_probes,True,False,False,not_checked,dependency not compiled,V,,libbpf: failed to find BTF for extern 'kfree' [11] section: -2
+tracepoint_add_func,False,False,False,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation,
+acpi_pm_read,False,False,False,not_compiled,assembly: opcode=IN32rr; instruction or operand lowering required,P,error: unlowered x86 assembly: opcode=IN32rr; instruction or operand lowering required in acpi_pm_read at line 2152601856,

@@ -1,0 +1,11 @@
+function,instruction,target,before_field,after_field,before_scoped,after_scoped,btf_compatible,native_before,native_after,changed
+tracepoint_add_func,124,null,,,False,False,,0,0,False
+tracepoint_add_func,194,null,,,False,False,,0,0,False
+tracepoint_add_func,235,tracepoint_add_func:instruction:116,,,True,True,,56702,56702,False
+tracepoint_add_func,257,1,,,True,True,,56702,56702,False
+tracepoint_add_func,265,tracepoint_add_func:instruction:116,,,True,True,,56702,56702,False
+tracepoint_add_func,282,tracepoint_add_func:instruction:279,,,True,True,,5963,5963,False
+tracepoint_add_func,285,tracepoint_add_func:instruction:284,,,True,True,,5963,5963,False
+tracepoint_add_func,286,1,,,True,True,,5963,5963,False
+tracepoint_add_func,312,@rcu_free_old_probes,,struct callback_head.func,False,True,True,56706,56706,True
+tracepoint_add_func,323,@rcu_free_old_probes,,struct callback_head.func,False,True,True,56706,56706,True

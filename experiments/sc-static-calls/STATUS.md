@@ -34,3 +34,8 @@ Ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
 Target verdicts: `results/sc-hub-verdicts-20261010.tar.gz`.
 WK replay: `results/sc-wk-hubs-20261010.tar.gz` (summary, 53 named losses,
 observed target verdicts, source references and report-join check).
+
+Committed extracts: [source stores](source-effects-20261010.csv),
+[WK counts](wk-001808-summary.csv), [named losses](wk-001808-losses.csv),
+[target verdicts](wk-001808-targets.csv). These summarize the two raw archives
+above; they do not attribute WK gains to the new rule.

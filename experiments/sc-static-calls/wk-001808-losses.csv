@@ -1,0 +1,54 @@
+function,compiled,cause,owner,own_body_verdict,message
+init_rootfs,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+arch_irq_stat_cpu,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,rejected,math between map_value pointer and register with unbounded min value is not allowed
+local_touch_nmi,False,assembly: typed CPU/context storage binding required,U,not_compiled,assembly: typed CPU/context storage binding required
+irq_fpu_usable,False,assembly: typed CPU/context storage binding required,U,not_compiled,assembly: typed CPU/context storage binding required
+get_xsave_addr,True,loop_bound: infinite loop detected at insn #,U,not_checked,infinite loop detected at insn 191
+__raw_xsave_addr,True,loop_bound: infinite loop detected at insn #,U,not_checked,infinite loop detected at insn 153
+spec_ctrl_current,False,assembly: typed CPU/context storage binding required,U,not_compiled,assembly: typed CPU/context storage binding required
+copy_irq_alloc_info,True,no_diagnostic_store,U,rejected,
+arch_asym_cpu_priority,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,rejected,math between map_value pointer and register with unbounded min value is not allowed
+sched_set_itmt_core_prio,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,rejected,math between map_value pointer and register with unbounded min value is not allowed
+get_cpu_entry_area,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,rejected,math between map_value pointer and register with unbounded min value is not allowed
+init_cea_offsets,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,rejected,math between map_value pointer and register with unbounded min value is not allowed
+nr_processes,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,rejected,math between map_value pointer and register with unbounded min value is not allowed
+set_max_threads,True,verifier_limit: The sequence of # jumps is too complex.,U,not_checked,The sequence of 8193 jumps is too complex.
+ktimerd_should_run,False,assembly: typed CPU/context storage binding required,U,not_compiled,assembly: typed CPU/context storage binding required
+ksoftirqd_should_run,False,assembly: typed CPU/context storage binding required,U,not_compiled,assembly: typed CPU/context storage binding required
+strict_iomem,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+cpufreq_remove_update_util_hook,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,rejected,math between map_value pointer and register with unbounded min value is not allowed
+rcu_is_cpu_rrupt_from_idle,False,assembly: typed CPU/context storage binding required,U,not_compiled,assembly: typed CPU/context storage binding required
+rcu_watching_zero_in_eqs,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,rejected,math between map_value pointer and register with unbounded min value is not allowed
+cpus_peek_for_pending_ipi,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,rejected,math between map_value pointer and register with unbounded min value is not allowed
+err_pos,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+get_call_len,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+filter_assign_type,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+regex_match_glob,True,verifier_limit: The sequence of # jumps is too complex.,U,not_checked,The sequence of 8193 jumps is too complex.
+regex_match_middle,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+reg_btf_record,True,verifier_limit: The sequence of # jumps is too complex.,U,not_checked,The sequence of 8193 jumps is too complex.
+regsafe,True,pointer_provenance: # invalid mem access 'scalar',V,rejected,R0 invalid mem access 'scalar'
+regs_exact,True,pointer_provenance: # invalid mem access 'scalar',V,rejected,R7 invalid mem access 'scalar'
+btf_kfunc_flags,True,verifier_limit: The sequence of # jumps is too complex.,U,not_checked,The sequence of 8193 jumps is too complex.
+ct_kernel_enter_state,False,assembly: typed CPU/context storage binding required,U,not_compiled,assembly: typed CPU/context storage binding required
+ct_kernel_exit_state,False,assembly: typed CPU/context storage binding required,U,not_compiled,assembly: typed CPU/context storage binding required
+early_memblock,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+memblock_estimated_nr_free_pages,True,verifier_limit: The sequence of # jumps is too complex.,U,not_checked,The sequence of 8193 jumps is too complex.
+get_nr_inodes,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,rejected,math between map_value pointer and register with unbounded min value is not allowed
+get_nr_dirty_inodes,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,rejected,math between map_value pointer and register with unbounded min value is not allowed
+xattr_full_name,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+simple_xattr_space,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+simple_xattr_hashfn,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+sx_hashfn,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+simple_xattr_obj_hashfn,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+sg_miter_get_next_page,True,verifier_limit: The sequence of # jumps is too complex.,U,not_checked,The sequence of 8193 jumps is too complex.
+glob_match_len,True,verifier_limit: The sequence of # jumps is too complex.,U,not_checked,The sequence of 8193 jumps is too complex.
+glob_match,True,verifier_limit: The sequence of # jumps is too complex.,U,not_checked,The sequence of 8193 jumps is too complex.
+map_lsapic_id,True,no_diagnostic,V,rejected,
+acpi_pnp_match,True,pointer_provenance: # invalid mem access 'scalar',V,rejected,R8 invalid mem access 'scalar'
+acpi_ut_safe_strcpy,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+acpi_ut_safe_strcat,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+acpi_ut_safe_strncat,True,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,BPF program is too large. Processed 1000001 insn
+acpi_cpc_valid,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,rejected,math between map_value pointer and register with unbounded min value is not allowed
+pnp_bus_match,True,verifier_limit: The sequence of # jumps is too complex.,U,not_checked,The sequence of 8193 jumps is too complex.
+topology_set_cpu_scale,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,rejected,math between map_value pointer and register with unbounded min value is not allowed
+auxiliary_match,True,verifier_limit: The sequence of # jumps is too complex.,U,not_checked,The sequence of 8193 jumps is too complex.
