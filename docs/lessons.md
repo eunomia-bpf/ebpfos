@@ -40,6 +40,7 @@ The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entere
 
 ## Compilation and lifting
 
+- [Aligned copy bases did not align a backward word access](lessons/backward-copy-end-alignment.md) — The reverse cursor also depended on length; false align-8 promises were removed with the old word path.
 - [A traversal matcher required the loaded value to reuse its address register](lessons/traversal-matcher-required-one-register.md) — A nonzero next-field load can use distinct address and result registers; matching grants no traversal proof.
 - [Repairing reachability invented a scalar in a live pointer register](lessons/cfg-repair-fabricated-pointer-register.md) — New paths need actual values and pointer/spill facts, not invented numeric initialization.
 - [Instruction order missed cycles with multiple entries](lessons/instruction-order-missed-irreducible-cycles.md) — A complete CFG describes cycles; graph recognition alone does not prove source termination.
