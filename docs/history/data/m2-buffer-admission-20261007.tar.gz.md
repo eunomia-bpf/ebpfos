@@ -25,5 +25,5 @@ Inspection streamed 9 regular members; 6 selected text observations. Images, IR/
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. Current raw remains available; deletion, if eligible, is recorded separately in the index.
+DA removed the raw after the analysis and CSV were pushed (recorded publication `e29c0cba`); the shared inventory records 2,457,600 allocated bytes freed. The historical raw path above identifies the original run; the committed key extract remains available.
 

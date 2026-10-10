@@ -1,6 +1,6 @@
 # Read-only indirect-call target census
 
-Source: `20261006-2d3e88d9f`, LLVM18.1.3 original linked IR. Raw: `results/m2-call-targets-20261007.tar.gz`.
+Source: `20261006-2d3e88d9f`, LLVM18.1.3 original linked IR. [Archived-run analysis and CSV](../../docs/history/data/m2-call-targets-20261007.tar.gz.md); raw removed after publication.
 
 **4 formerly indirect sites in 4 functions have complete statically known target sets.** 3464 sites in 2192 functions remain unresolved. 0 configured-image roots gain a structurally closed graph (all known target alternatives, no unavailable body, unresolved target or inline assembly); none are inferred compiled or admitted.
 
