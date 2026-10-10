@@ -196,6 +196,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [Exported loop labels changed the native branch encodings](lessons/px2-exported-loop-branch-encoding.md).
 
+- [Moving a futex queue did not move the sleeping call's pointer](lessons/px1-futex-key-saved-pointer.md).
+
 ## Measurement
 
 - [An oracle required initial values after the protocol had advanced](lessons/protocol-oracle-phase-state.md) — A valid staged or retained protocol state can be mistaken for corruption when a test assumes every auxiliary field is still zero or every local operation starts the global sequence.

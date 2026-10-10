@@ -41,6 +41,7 @@ Current results stay under `experiments/`. Complete technical content and round 
 | Message publication prototype | [Record](2026-10-10-proto-message-publication-rounds.md) |
 | Epoll oneshot state prototype | [Record](2026-10-10-proto-epoll-oneshot-state-rounds.md) |
 | Native loop placement prototype | [Record](2026-10-10-proto-native-loop-placement-rounds.md) |
+| Futex word migration prototype | [Record](2026-10-10-proto-futex-word-migration-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
