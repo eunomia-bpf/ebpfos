@@ -4,6 +4,12 @@ Fresh image readers bound retained LLVMContext metadata, but a range bound appli
 
 ## What happened
 
+On 2026-10-10 [439f16f4](https://github.com/eunomia-bpf/ebpfos/commit/439f16f410a4bfacbbcccaa6517dda4b5a8d11cb)
+published the measured launcher/control change below. The later
+[7baeb0bd publication repair](https://github.com/eunomia-bpf/ebpfos/commit/7baeb0bd6307ea5b3de2f55c503fd82008453409)
+changes CSV line endings only, preserving parsed fields and the failed check;
+the existing [CSV-writer lesson](csv-writer-git-whitespace.md) owns that recurrence.
+
 The October 10 [current-source compiler checkpoint and CSV](../history/wk-runs/wk-20261010T162136Z-compiler-checkpoint.md) checked all 21,320 terminal outcomes and recorded 13,964 compiled originals (+32, no losses), with admission/closure pending. Its 1,737.819-second cache clock includes image setup, extraction and compilation. The launcher actually ran 672 extraction processes: each 512-entry global window was read by sixteen shards, selecting about 32 bodies per reader.
 
 The [range comparison and CSV](../history/wk-runs/wk-20261010T162136Z-extraction-window.md) use the same generated prepared input and frozen extractor, with 305 real unit-reader calls and zero lowering/codegen/KVM calls. For 4,096 functions, 512-entry windows use 128 readers and 2,048-entry windows use 32. Host phase clocks, including unit hashing/compression, are 177.175728 and 101.778108 seconds; child user CPU sums are 1,633.783585 and 831.834098 seconds. Peak single-reader RSS rises from 812,968 to 1,020,100 KiB. One sequential pair amid other lanes' work limits causal speed attribution.
@@ -21,6 +27,12 @@ Raw `results/wk-20261010T162136Z/extraction-window-control/` retains the sources
 Keeping the old range minimizes retained per-reader IR but repeats parsing. One unbounded reader per shard saves setup while allowing LLVMContext growth to accumulate. The chosen bounded larger ranges retain fresh readers and exact content keys, trading a measured increase in single-reader RSS for fewer parses. A global window of `min(2048, max(512, 128 * shards))` preserves the previous range below four workers, allows up to 128 bodies per reader from four workers onward, and caps the global window at 2,048. Sixteen-worker full-inventory byte/graph equality supports this scheduling choice; it does not prove future toolchain behavior or total-host peak memory.
 
 ## Decision and rule location
+
+This is a bounded host scheduling choice under [Design P9 and Compilation](../design.md),
+not a C++ lowering or runtime storage change. Exact emitted-unit/graph equality
+supports unchanged Linux compiler inputs, while stock admission remains a
+separate phase. Neither a smaller reader count nor the extraction-only clock
+establishes complete changed-rule time or compiled runtime performance.
 
 The range calculation lives in the existing extraction launcher. Compiler passes, loaded bodies/prototypes, guest configuration and verifier limits are unchanged. Existing extraction records remain reusable because the complete measured outputs match. [AGENTS.md](../../AGENTS.md) owns evidence, honest scope and publication-before-cleanup; no new gate or verifier rule is added.
 

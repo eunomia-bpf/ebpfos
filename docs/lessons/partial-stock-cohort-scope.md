@@ -162,6 +162,20 @@ Waiting for every verdict gives the complete metric but delays useful blocker fe
 
 ## Decision and rule location
 
+The 2026-10-10 [4bf720e9 checkpoint](https://github.com/eunomia-bpf/ebpfos/commit/4bf720e986c84ceb18320db3563f541269fc900d)
+and [early-gain analysis/CSV](../history/wk-runs/wk-20261010T162136Z-early-gains.md)
+measure seven ready objects from the current frozen controller: four dependency
+stops, two actual named rejections and one unchecked body after an entry jump
+limit, with zero named successes. `fill_from_stack` fails while checking its
+real call to `arg_join_imprecise`; the diagnostic's callee name does not replace
+the active named-check attribution. The 12.605516-second cache/read/guest/report
+phase excludes initial selection, independent audit, publication and the full
+image. Twenty-five compilation gains were unprepared at selection. Reusing
+these exact observations saves later load effort without replacing complete
+admission/closure counts; the full single-plugin clock remains 25.34 minutes.
+The initial headerless-reader failure precedes any KVM call and stays separate
+from the successful diagnostic guest. No loader entry was executed.
+
 The checkpoint remains explicitly diagnostic and selected; WK owns the complete batch and M2 retains completed coverage until replaced by complete results. [Design Measurement](../design.md) and [Implementation Headline](../implementation.md) own the two full-image metrics.
 
 ## Notice it early
