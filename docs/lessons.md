@@ -590,6 +590,7 @@ The [register and cycle review](history/2026-10-10-lessons-register-and-cycle-fo
 - [Public BPF call dumps used a different operand layout](lessons/px2-public-call-dump.md) — Reading a dump's subprogram ID as a relative call offset invented targets after successful KVM execution.
 - [Repeated compiler diagnostics made a key-data extract larger than the raw](lessons/repeated-diagnostic-extract-growth.md) — Per-member exact-text counts retained repeated failure evidence without hundreds of megabytes of duplicate CSV rows.
 - [An empty extract missed a completed host-test summary](lessons/host-test-summary-extraction.md) — Rereading retained raw recovered unittest and bounded-model summaries while preserving their host-only scope.
+- [Target-named preparation logs were skipped as binary artifacts](lessons/target-named-build-log-selection.md) — Gzip payloads named for build targets contain saved commands and a real host compiler failure.
 - [The public translated dump represents map loads with map IDs](lessons/px2-map-load-dump.md) — Full byte inequality at real map relocations remained explicit while nonrelocated bytes matched.
 - [Historical workload reproduction and oracle limits](lessons/historical-workload-oracles.md) — External workload setup, adapters, subsets and expected-state observations summarized with their original evidence.
 - [Historical evaluation harnesses and measurement limits](lessons/historical-evaluation-harnesses.md) — Old timing, accounting and reporting problems summarized without reviving their evaluation harnesses.
