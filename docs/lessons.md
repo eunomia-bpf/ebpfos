@@ -61,6 +61,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Sequential scalar call packets exhausted the BPF stack](lessons/scalar-argument-packet-lifetimes.md) — Missing call-scoped lifetimes retained 33 compiler-owned packets after exact-trip unrolling.
 - [Sequential ABI temporaries accumulated past the BPF stack limit](lessons/abi-temporary-call-lifetimes.md) — Compiler-owned argument and result slots needed exact nonescaping call lifetimes.
 - [More loop coverage exceeded the BPF stack limit](lessons/iterator-scope-stack-growth.md) — Disjoint source leaves could reuse iterator storage after balanced cleanup.
+- [A map progress counter did not establish loop termination](lessons/loop-progress-in-external-storage.md) — A bounded local ordinal admitted the fixture while arbitrary live drains remained outside compiled code.
 - [Equivalent loop counts lost verifier index bounds](lessons/loop-scalar-range.md) — Pointer-loop normalization could break a scalar countdown that already carried useful bounds.
 - [A valid FIFO occupancy check did not establish the copy index bound](lessons/kfifo-variable-copy-bounds.md) — Specialized local copies passed while persistent variable-length copies still rejected.
 - [Re-entering a loop could reload a value the source captured once](lessons/checkpoint-scalar-snapshots.md) — Mutable pre-loop loads and calls needed retained scalar snapshots.
@@ -316,6 +317,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Lifecycle probe hold window](lessons/lifecycle-probe-hold-window.md) — Observe closure and retirement before explicitly releasing the held call.
 - [Stale BTF IDs could bind the wrong KOperation](lessons/descriptor-id-drift.md) — Raw load success with an old numeric descriptor was not semantic admission.
 - [An adapter or fixture failure was not an application result](lessons/workload-oracle-boundaries.md) — Earlier workload repairs showed why complete semantic observations matter.
+- [A request exceeded the driver's rate-limited budget](lessons/io-size-versus-rate-limit.md) — Smaller requests tested queue wake without truncating source I/O.
+- [QEMU hot removal failed before driver teardown](lessons/device-hot-remove-platform-support.md) — Sysfs remove/probe tested lifecycle with explicitly narrower platform coverage.
 - [An unknown workload generated an empty passing comparison](lessons/empty-workload-oracle.md) — Warning with status zero let a misspelled kind compare two empty traces.
 - [Background packets contaminated a deterministic network oracle](lessons/network-background-counters.md) — Device counters included ARP and IPv6 frames outside the submitted trace.
 - [Call-shape and noisy timings did not establish product speed](lessons/performance-attribution.md) — Clock selection, baseline compilation and workload windows affected comparisons.
