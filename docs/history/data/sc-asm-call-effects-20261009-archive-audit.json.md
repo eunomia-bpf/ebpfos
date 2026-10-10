@@ -10,4 +10,4 @@ These are the original lane's archive-audit statements, not an independent reval
 
 ## Retention
 
-The complete saved fields are published. Raw can be retired after this condensed analysis is pushed; historical paths identify the original artifact.
+Raw removed after this analysis and its CSV were pushed (commit `114dcb80`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

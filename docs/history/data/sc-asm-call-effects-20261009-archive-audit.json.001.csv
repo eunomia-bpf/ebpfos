@@ -12,3 +12,5 @@ sc-asm-call-effects-20261009-archive-audit.json,0,json,owned_paths_match,true
 sc-asm-call-effects-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
 sc-asm-call-effects-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,360
 sc-asm-call-effects-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1
+sc-asm-call-effects-20261009-archive-audit.json,0,retention,freed_allocated_bytes,4096
+sc-asm-call-effects-20261009-archive-audit.json,0,retention,deleted_after_pushed_commit,114dcb80e23df0d078256efd861e9ec99f6de482
