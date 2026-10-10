@@ -1,0 +1,472 @@
+member,line_in_preview,record,key,value
+p-sha-inline-20261010/candidates/overlay.json,0,json,version,0
+p-sha-inline-20261010/candidates/overlay.json,0,json,roots.length,1
+p-sha-inline-20261010/candidates/overlay.json,0,json,roots[0].type,file
+p-sha-inline-20261010/candidates/overlay.json,0,json,roots[0].name,/workspaces/repository/tools/componentizer/plan/asm_private_frames.h
+p-sha-inline-20261010/candidates/overlay.json,0,json,roots[0].external-contents,/workspaces/repository/.build/p-sha-inline-20261010/asm_private_frames.h
+p-sha-inline-20261010/cells-compilation.json,0,json,function,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/cells-compilation.json,0,json,compiled,false
+p-sha-inline-20261010/cells-compilation.json,0,json,stage,codegen
+p-sha-inline-20261010/cells-compilation.json,0,json,message,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-ni-asm.S:280:0: in function __ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001 void (ptr, ptr, ptr, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-sha-inline-20261010/cells-compilation.json,0,json,instructions,null
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,rows,2
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,columns.length,5
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,columns[0],id
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,columns[1],function
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,columns[2],callees
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,columns[3],indirect
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,columns[4],assembly
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,malformed_rows,0
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,header_recognized,true
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,preface.length,0
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,schema_known,true
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,schema_source,named header
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,outcomes.length,0
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,small_rows.length,2
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,small_rows[0].length,5
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,small_rows[0][0],0
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,small_rows[0][1],__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,small_rows[0][2],__ebpfos_mc_sha256rnds2
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,small_rows[0][3],0
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,small_rows[0][4],0
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,small_rows[1].length,5
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,small_rows[1][0],1
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,small_rows[1][1],__ebpfos_mc_sha256rnds2
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,small_rows[1][2],
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,small_rows[1][3],0
+p-sha-inline-20261010/cells-inventory-functions-0.tsv,0,json,small_rows[1][4],0
+p-sha-inline-20261010/cells-report.json,0,json,admission_measured,false
+p-sha-inline-20261010/cells-report.json,0,json,assembly_aliases,0
+p-sha-inline-20261010/cells-report.json,0,json,auxiliary_definitions.length,1
+p-sha-inline-20261010/cells-report.json,0,json,auxiliary_definitions[0],__ebpfos_mc_sha256rnds2
+p-sha-inline-20261010/cells-report.json,0,json,caller_variants,1
+p-sha-inline-20261010/cells-report.json,0,json,definitions.length,1
+p-sha-inline-20261010/cells-report.json,0,json,definitions[0],__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/cells-report.json,0,json,existing_ir_bodies,0
+p-sha-inline-20261010/cells-report.json,0,json,failure_clusters.indexed local memory access lacks a proved frame bound at pc.2042,1
+p-sha-inline-20261010/cells-report.json,0,json,functions.length,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].abi_failure,
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].caller_variants.length,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].caller_variants[0].argument_ranges.length,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].caller_variants[0].argument_ranges[0].argument,3
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].caller_variants[0].argument_ranges[0].range,"[64,65537)"
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].caller_variants[0].function,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].caller_variants[0].rebound_c_calls,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].caller_variants[0].zero_high_inputs.length,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].caller_variants[0].zero_high_inputs[0],3
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].closures_blocked,0
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].decode_failure,
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].decoded_instructions,488
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].direction_flag_clear_on_entry,true
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].failure,indexed local memory access lacks a proved frame bound at pc.2042
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].function,sha256_ni_finup2x
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].lifted,false
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].object,/workspaces/repository/results/p-sha-inline-20261010/sha256-ni-asm.o
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.ADD32ri8,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.ADD32rr,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.ADD64ri8,2
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.AND32ri8,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.AND64ri8,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.BSWAP64r,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.CMP32ri8,2
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.JCC_1,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.JCC_4,5
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.JMP_1,3
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.JMP_4,2
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.LEA64r,2
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.MOV32ri,6
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.MOV32rr,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.MOV64mr,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.MOV64rm,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.MOV64rr,2
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.MOV64toPQIrr,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.MOVDI2PDIrr,2
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.MOVDQAmr,20
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.MOVDQArm,25
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.MOVDQArr,81
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.MOVDQUmr,12
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.MOVDQUrm,38
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.PADDDrm,4
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.PADDDrr,56
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.PALIGNRrri,24
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.POP64r,2
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.PSHUFBrr,12
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.PSHUFDri,38
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.PSLLDQri,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.PUNPCKHQDQrr,3
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.PUNPCKLQDQrr,3
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.PUSH64r,2
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.PXORrr,6
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.RET64,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.ROR64ri,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.SHA256MSG1rr,24
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.SHA256MSG2rr,24
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.SHA256RNDS2rr,64
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.SHL64ri,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.SUB32ri8,2
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.SUB32rr,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.SUB64ri32,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.SUB64ri8,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.SUB64rr,4
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].opcodes.XOR32rr,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].rebound_c_call_sites,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].rebound_single_call_sites,0
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].size,1
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].status,unavailable
+p-sha-inline-20261010/cells-report.json,0,json,functions[0].unresolved_inline_call_sites,0
+p-sha-inline-20261010/cells-report.json,0,json,lifted,0
+p-sha-inline-20261010/cells-report.json,0,json,native_inline_register_sites,0
+p-sha-inline-20261010/cells-report.json,0,json,rebound_callers.length,1
+p-sha-inline-20261010/cells-report.json,0,json,rebound_callers[0],sha256_finup_2x
+p-sha-inline-20261010/cells-report.json,0,json,schema,1
+p-sha-inline-20261010/cells-report.json,0,json,selected,1
+p-sha-inline-20261010/cells-report.json,0,json,unavailable,1
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,rows,1
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,columns.length,5
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,columns[0],id
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,columns[1],function
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,columns[2],callees
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,columns[3],indirect
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,columns[4],assembly
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,malformed_rows,0
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,header_recognized,true
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,preface.length,0
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,schema_known,true
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,schema_source,named header
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,outcomes.length,0
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,small_rows.length,1
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,small_rows[0].length,5
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,small_rows[0][0],0
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,small_rows[0][1],__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,small_rows[0][2],__ebpfos_mc_sha256rnds2
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,small_rows[0][3],0
+p-sha-inline-20261010/cells-selected-functions-0.tsv,0,json,small_rows[0][4],0
+p-sha-inline-20261010/commands.json,0,json,helper_attributes.length,3
+p-sha-inline-20261010/commands.json,0,json,helper_attributes[0],trial
+p-sha-inline-20261010/commands.json,0,json,helper_attributes[1],bound-source-scope.bc
+p-sha-inline-20261010/commands.json,0,json,helper_attributes[2],inlined-attributes.bc
+p-sha-inline-20261010/commands.json,0,json,inline.length,5
+p-sha-inline-20261010/commands.json,0,json,inline[0],opt-18
+p-sha-inline-20261010/commands.json,0,json,inline[1],"-passes=always-inline,verify"
+p-sha-inline-20261010/commands.json,0,json,inline[2],inlined-attributes.bc
+p-sha-inline-20261010/commands.json,0,json,inline[3],-o
+p-sha-inline-20261010/commands.json,0,json,inline[4],inlined-scope.bc
+p-sha-inline-20261010/commands.json,0,json,cells_build,clang++-18 compiler-source/asm_file_batch.cpp $(llvm-config-18 --cxxflags --ldflags --libs all --system-libs) -std=c++17 -O2 -ivfsoverlay candidates/overlay.json -o cells-batch
+p-sha-inline-20261010/commands.json,0,json,cells_lift.length,7
+p-sha-inline-20261010/commands.json,0,json,cells_lift[0],cells-batch
+p-sha-inline-20261010/commands.json,0,json,cells_lift[1],source-scope.bc
+p-sha-inline-20261010/commands.json,0,json,cells_lift[2],scope-catalog.json
+p-sha-inline-20261010/commands.json,0,json,cells_lift[3],/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+p-sha-inline-20261010/commands.json,0,json,cells_lift[4],-
+p-sha-inline-20261010/commands.json,0,json,cells_lift[5],cells-overlay.bc
+p-sha-inline-20261010/commands.json,0,json,cells_lift[6],cells-report.json
+p-sha-inline-20261010/commands.json,0,json,cells_stdin,"results/p-asm-files-20261007.tar.gz:p-asm-files-20261007/image.elf, streamed without extracting"
+p-sha-inline-20261010/commands.json,0,json,extract,wk/units --input SOURCE --out SELECTED --select ID; ID from inventory of that exact derived input
+p-sha-inline-20261010/commands.json,0,json,lower,"experiments/wk-whole-kernel/run.py:lower(wk, selected.bc, work, compile/arm), FROZEN_STAGES=wk-stages.json"
+p-sha-inline-20261010/commands.json,0,json,mir,llc-18 -mtriple=bpf -mcpu=v3 -stop-before=prologepilog intermediates/ARM-assembly-requirements.bc -o ARM.mir
+p-sha-inline-20261010/commands.json,0,json,measure,"count type: spill-slot across full MIR; no increased stack limit, load, or execution"
+p-sha-inline-20261010/core-checkpoint.json,0,json,.length,3
+p-sha-inline-20261010/core-checkpoint.json,0,json,[0].id,20778
+p-sha-inline-20261010/core-checkpoint.json,0,json,[0].function,sized_strscpy
+p-sha-inline-20261010/core-checkpoint.json,0,json,[0].compiled,false
+p-sha-inline-20261010/core-checkpoint.json,0,json,[0].compiler_stage,assembly-requirements
+p-sha-inline-20261010/core-checkpoint.json,0,json,[0].compiler_message,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962
+p-sha-inline-20261010/core-checkpoint.json,0,json,[0].instructions,null
+p-sha-inline-20261010/core-checkpoint.json,0,json,[0].admitted,false
+p-sha-inline-20261010/core-checkpoint.json,0,json,[0].verification,pending
+p-sha-inline-20261010/core-checkpoint.json,0,json,[0].shared_state_external,true
+p-sha-inline-20261010/core-checkpoint.json,0,json,[0].input_ir_hash,d3d1b6ac17b190196b12c1bf85070fe8d462d61d75ee4e13535e1b4e3e5bc18e
+p-sha-inline-20261010/core-checkpoint.json,0,json,[1].id,11060
+p-sha-inline-20261010/core-checkpoint.json,0,json,[1].function,copy_from_kernel_nofault
+p-sha-inline-20261010/core-checkpoint.json,0,json,[1].compiled,false
+p-sha-inline-20261010/core-checkpoint.json,0,json,[1].compiler_stage,assembly-requirements
+p-sha-inline-20261010/core-checkpoint.json,0,json,[1].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault
+p-sha-inline-20261010/core-checkpoint.json,0,json,[1].instructions,null
+p-sha-inline-20261010/core-checkpoint.json,0,json,[1].admitted,false
+p-sha-inline-20261010/core-checkpoint.json,0,json,[1].verification,pending
+p-sha-inline-20261010/core-checkpoint.json,0,json,[1].shared_state_external,true
+p-sha-inline-20261010/core-checkpoint.json,0,json,[1].input_ir_hash,78ca96efcc503d31617a6f18fae9086520f0cecc31f999bd1130f40732b2da94
+p-sha-inline-20261010/core-checkpoint.json,0,json,[2].id,5306
+p-sha-inline-20261010/core-checkpoint.json,0,json,[2].function,_prb_read_valid
+p-sha-inline-20261010/core-checkpoint.json,0,json,[2].compiled,false
+p-sha-inline-20261010/core-checkpoint.json,0,json,[2].compiler_stage,assembly-requirements
+p-sha-inline-20261010/core-checkpoint.json,0,json,[2].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+p-sha-inline-20261010/core-checkpoint.json,0,json,[2].instructions,null
+p-sha-inline-20261010/core-checkpoint.json,0,json,[2].admitted,false
+p-sha-inline-20261010/core-checkpoint.json,0,json,[2].verification,pending
+p-sha-inline-20261010/core-checkpoint.json,0,json,[2].shared_state_external,true
+p-sha-inline-20261010/core-checkpoint.json,0,json,[2].input_ir_hash,fa97d51483ac9e705c22d6b0f74a94515261ba937c9b9ab5d22647447d9ca9e2
+p-sha-inline-20261010/failed-setup.json,0,json,.length,1
+p-sha-inline-20261010/failed-setup.json,0,json,[0].stage,CSV extraction
+p-sha-inline-20261010/failed-setup.json,0,json,[0].failure,Outlined compiler result omitted a redundant function field; initial table script raised KeyError before writing CSV
+p-sha-inline-20261010/failed-setup.json,0,json,[0].repair,Use the exact selected function name from retained derived-unit inventory; no compiler verdict changed
+p-sha-inline-20261010/identity.json,0,json,source_snapshot,4528505ebab60e4e5b0c8dfea87f425639da525b
+p-sha-inline-20261010/identity.json,0,json,llvm,Ubuntu LLVM version 18.1.3
+p-sha-inline-20261010/identity.json,0,json,pipeline,WK132432 frozen stages with coherent P assembly/binding plugins from f6fcd666d
+p-sha-inline-20261010/identity.json,0,json,canonical_inputs,read in place; original ELF streamed from results/p-asm-files-20261007.tar.gz
+p-sha-inline-20261010/identity.json,0,json,selected_source,actual sha256_finup_2x partial source and SHA-NI object; only caller-qualified SHA-NI compiled in trials
+p-sha-inline-20261010/identity.json,0,json,trials,inline local opcode helpers before extraction; scalarize bounded initialized indexed private regions into i64 cells
+p-sha-inline-20261010/identity.json,0,json,load_executed,false
+p-sha-inline-20261010/identity.json,0,json,kvm_executed,false
+p-sha-inline-20261010/identity.json,0,json,product_change,false
+p-sha-inline-20261010/inline-compilation.json,0,json,function,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/inline-compilation.json,0,json,compiled,false
+p-sha-inline-20261010/inline-compilation.json,0,json,stage,codegen
+p-sha-inline-20261010/inline-compilation.json,0,json,message,"error: <unknown>:0:0: in function __ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001 void (ptr, ptr, ptr, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-sha-inline-20261010/inline-compilation.json,0,json,instructions,null
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,rows,1
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,columns.length,5
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,columns[0],id
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,columns[1],function
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,columns[2],callees
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,columns[3],indirect
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,columns[4],assembly
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,malformed_rows,0
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,header_recognized,true
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,preface.length,0
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,schema_known,true
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,schema_source,named header
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,outcomes.length,0
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,small_rows.length,1
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,small_rows[0].length,5
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,small_rows[0][0],2
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,small_rows[0][1],__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,small_rows[0][2],
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,small_rows[0][3],0
+p-sha-inline-20261010/inlined-selected-functions-0.tsv,0,json,small_rows[0][4],0
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,rows,3
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,columns.length,5
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,columns[0],id
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,columns[1],function
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,columns[2],callees
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,columns[3],indirect
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,columns[4],assembly
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,malformed_rows,0
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,header_recognized,true
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,preface.length,0
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,schema_known,true
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,schema_source,named header
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,outcomes.length,0
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows.length,3
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[0].length,5
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[0][0],0
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[0][1],is_endbr
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[0][2],
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[0][3],0
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[0][4],2
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[1].length,5
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[1][0],1
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[1][1],sha256_finup_2x
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[1][2],"__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001,irq_fpu_usable,kernel_fpu_begin_mask,kernel_fpu_end,sha256_finup_2x_sequential"
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[1][3],0
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[1][4],0
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[2].length,5
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[2][0],2
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[2][1],__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[2][2],
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[2][3],0
+p-sha-inline-20261010/inventory-functions-0.tsv,0,json,small_rows[2][4],0
+p-sha-inline-20261010/key-data.csv,0,json,rows,6
+p-sha-inline-20261010/key-data.csv,0,json,columns.length,8
+p-sha-inline-20261010/key-data.csv,0,json,columns[0],kind
+p-sha-inline-20261010/key-data.csv,0,json,columns[1],rule
+p-sha-inline-20261010/key-data.csv,0,json,columns[2],function
+p-sha-inline-20261010/key-data.csv,0,json,columns[3],compiled
+p-sha-inline-20261010/key-data.csv,0,json,columns[4],spills
+p-sha-inline-20261010/key-data.csv,0,json,columns[5],verdict
+p-sha-inline-20261010/key-data.csv,0,json,columns[6],execution
+p-sha-inline-20261010/key-data.csv,0,json,columns[7],evidence
+p-sha-inline-20261010/key-data.csv,0,json,malformed_rows,0
+p-sha-inline-20261010/key-data.csv,0,json,header_recognized,true
+p-sha-inline-20261010/key-data.csv,0,json,preface.length,0
+p-sha-inline-20261010/key-data.csv,0,json,schema_known,true
+p-sha-inline-20261010/key-data.csv,0,json,schema_source,named header
+p-sha-inline-20261010/key-data.csv,0,json,counts.kind.scoped_compiler,3
+p-sha-inline-20261010/key-data.csv,0,json,counts.kind.WK162136_compiler_checkpoint,3
+p-sha-inline-20261010/key-data.csv,0,json,counts.verdict.codegen: unchanged 512-byte stack limit,3
+p-sha-inline-20261010/key-data.csv,0,json,counts.verdict.error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962,1
+p-sha-inline-20261010/key-data.csv,0,json,counts.verdict.error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault,1
+p-sha-inline-20261010/key-data.csv,0,json,counts.verdict.error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681,1
+p-sha-inline-20261010/key-data.csv,0,json,outcomes.length,6
+p-sha-inline-20261010/key-data.csv,0,json,outcomes[0].function,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/key-data.csv,0,json,outcomes[0].verdict,codegen: unchanged 512-byte stack limit
+p-sha-inline-20261010/key-data.csv,0,json,outcomes[1].function,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/key-data.csv,0,json,outcomes[1].verdict,codegen: unchanged 512-byte stack limit
+p-sha-inline-20261010/key-data.csv,0,json,outcomes[2].function,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/key-data.csv,0,json,outcomes[2].verdict,codegen: unchanged 512-byte stack limit
+p-sha-inline-20261010/key-data.csv,0,json,outcomes[3].function,sized_strscpy
+p-sha-inline-20261010/key-data.csv,0,json,outcomes[3].verdict,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962
+p-sha-inline-20261010/key-data.csv,0,json,outcomes[4].function,copy_from_kernel_nofault
+p-sha-inline-20261010/key-data.csv,0,json,outcomes[4].verdict,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault
+p-sha-inline-20261010/key-data.csv,0,json,outcomes[5].function,_prb_read_valid
+p-sha-inline-20261010/key-data.csv,0,json,outcomes[5].verdict,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+p-sha-inline-20261010/key-data.csv,0,json,small_rows.length,6
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[0].length,8
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[0][0],scoped_compiler
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[0][1],outlined
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[0][2],__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[0][3],false
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[0][4],59
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[0][5],codegen: unchanged 512-byte stack limit
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[0][6],not run
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[0][7],outlined-compilation.json; outlined.mir
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[1].length,8
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[1][0],scoped_compiler
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[1][1],inline
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[1][2],__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[1][3],false
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[1][4],150
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[1][5],codegen: unchanged 512-byte stack limit
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[1][6],not run
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[1][7],inline-compilation.json; inline.mir
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[2].length,8
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[2][0],scoped_compiler
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[2][1],cells
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[2][2],__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[2][3],false
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[2][4],428
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[2][5],codegen: unchanged 512-byte stack limit
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[2][6],not run
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[2][7],cells-compilation.json; cells.mir
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[3].length,8
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[3][0],WK162136_compiler_checkpoint
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[3][1],existing lowering
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[3][2],sized_strscpy
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[3][3],false
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[3][4],
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[3][5],error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[3][6],not run
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[3][7],core-checkpoint.json; results/wk-20261010T162136Z/rows/20778.json.gz
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[4].length,8
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[4][0],WK162136_compiler_checkpoint
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[4][1],existing lowering
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[4][2],copy_from_kernel_nofault
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[4][3],false
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[4][4],
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[4][5],error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[4][6],not run
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[4][7],core-checkpoint.json; results/wk-20261010T162136Z/rows/11060.json.gz
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[5].length,8
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[5][0],WK162136_compiler_checkpoint
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[5][1],existing lowering
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[5][2],_prb_read_valid
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[5][3],false
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[5][4],
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[5][5],error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[5][6],not run
+p-sha-inline-20261010/key-data.csv,0,json,small_rows[5][7],core-checkpoint.json; results/wk-20261010T162136Z/rows/5306.json.gz
+p-sha-inline-20261010/mir-commands.json,0,json,.length,7
+p-sha-inline-20261010/mir-commands.json,0,json,[0],llc-18
+p-sha-inline-20261010/mir-commands.json,0,json,[1],-mtriple=bpf
+p-sha-inline-20261010/mir-commands.json,0,json,[2],-mcpu=v3
+p-sha-inline-20261010/mir-commands.json,0,json,[3],-stop-before=prologepilog
+p-sha-inline-20261010/mir-commands.json,0,json,[4],/workspaces/repository/.build/p-sha-inline-20261010/wk/inlined-compile/assembly-requirements.bc
+p-sha-inline-20261010/mir-commands.json,0,json,[5],-o
+p-sha-inline-20261010/mir-commands.json,0,json,[6],results/p-sha-inline-20261010/inline.mir
+p-sha-inline-20261010/outlined-compilation.json,0,json,compiled,false
+p-sha-inline-20261010/outlined-compilation.json,0,json,stage,codegen
+p-sha-inline-20261010/outlined-compilation.json,0,json,message,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-ni-asm.S:280:0: in function __ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001 void (ptr, ptr, ptr, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-sha-inline-20261010/scope-catalog.json,0,json,functions.length,1
+p-sha-inline-20261010/scope-catalog.json,0,json,functions[0].function,sha256_ni_finup2x
+p-sha-inline-20261010/scope-catalog.json,0,json,functions[0].size,1
+p-sha-inline-20261010/scope-catalog.json,0,json,functions[0].source_candidates.length,1
+p-sha-inline-20261010/scope-catalog.json,0,json,functions[0].source_candidates[0].object,/workspaces/repository/results/p-sha-inline-20261010/sha256-ni-asm.o
+p-sha-inline-20261010/scope-catalog.json,0,json,functions[0].source_candidates[0].nonrelocated_bytes_match,true
+p-sha-inline-20261010/scope-catalog.json,0,json,linker_map,/workspaces/canonical/20261006-2d3e88d9f/linker.map
+p-sha-inline-20261010/scoped-compilation.json,0,json,.length,2
+p-sha-inline-20261010/scoped-compilation.json,0,json,[0].id,1
+p-sha-inline-20261010/scoped-compilation.json,0,json,[0].function,sha256_finup_2x
+p-sha-inline-20261010/scoped-compilation.json,0,json,[0].compiled,false
+p-sha-inline-20261010/scoped-compilation.json,0,json,[0].stage,codegen
+p-sha-inline-20261010/scoped-compilation.json,0,json,[0].message,"error: <unknown>:0:0: in function sha256_finup_2x void (ptr, ptr, ptr, i64, ptr, ptr): stack arguments are not supported"
+p-sha-inline-20261010/scoped-compilation.json,0,json,[0].instructions,null
+p-sha-inline-20261010/scoped-compilation.json,0,json,[1].id,3
+p-sha-inline-20261010/scoped-compilation.json,0,json,[1].function,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/scoped-compilation.json,0,json,[1].compiled,false
+p-sha-inline-20261010/scoped-compilation.json,0,json,[1].stage,codegen
+p-sha-inline-20261010/scoped-compilation.json,0,json,[1].message,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-ni-asm.S:280:0: in function __ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001 void (ptr, ptr, ptr, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-sha-inline-20261010/scoped-compilation.json,0,json,[1].instructions,null
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,rows,1
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,columns.length,5
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,columns[0],id
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,columns[1],function
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,columns[2],callees
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,columns[3],indirect
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,columns[4],assembly
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,malformed_rows,0
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,header_recognized,true
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,preface.length,0
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,schema_known,true
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,schema_source,named header
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,outcomes.length,0
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,small_rows.length,1
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,small_rows[0].length,5
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,small_rows[0][0],3
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,small_rows[0][1],__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,small_rows[0][2],__ebpfos_mc_sha256rnds2
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,small_rows[0][3],0
+p-sha-inline-20261010/selected-functions-0.tsv,0,json,small_rows[0][4],0
+p-sha-inline-20261010/wk-stages.json,0,json,.length,5
+p-sha-inline-20261010/wk-stages.json,0,json,[0].length,3
+p-sha-inline-20261010/wk-stages.json,0,json,[0][0],idioms
+p-sha-inline-20261010/wk-stages.json,0,json,[0][1].length,3
+p-sha-inline-20261010/wk-stages.json,0,json,[0][1][0],sections
+p-sha-inline-20261010/wk-stages.json,0,json,[0][1][1],clamp
+p-sha-inline-20261010/wk-stages.json,0,json,[0][1][2],fences
+p-sha-inline-20261010/wk-stages.json,0,json,[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-sha-inline-20261010/wk-stages.json,0,json,[1].length,3
+p-sha-inline-20261010/wk-stages.json,0,json,[1][0],assembly
+p-sha-inline-20261010/wk-stages.json,0,json,[1][1].length,2
+p-sha-inline-20261010/wk-stages.json,0,json,[1][1][0],kop-bindings
+p-sha-inline-20261010/wk-stages.json,0,json,[1][1][1],assembly
+p-sha-inline-20261010/wk-stages.json,0,json,[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+p-sha-inline-20261010/wk-stages.json,0,json,[2].length,3
+p-sha-inline-20261010/wk-stages.json,0,json,[2][0],optimize
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1].length,14
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][0],assembly
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][1],memory
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][2],bounds
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][3],cttz
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][4],returns
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][5],induction
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][6],loop-counts
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][7],offsets
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][8],scaled
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][9],rounded
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][10],identities
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][11],roundtrips
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][12],tables
+p-sha-inline-20261010/wk-stages.json,0,json,[2][1][13],scalar-switches
+p-sha-inline-20261010/wk-stages.json,0,json,[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+p-sha-inline-20261010/wk-stages.json,0,json,[3].length,3
+p-sha-inline-20261010/wk-stages.json,0,json,[3][0],types
+p-sha-inline-20261010/wk-stages.json,0,json,[3][1].length,6
+p-sha-inline-20261010/wk-stages.json,0,json,[3][1][0],types
+p-sha-inline-20261010/wk-stages.json,0,json,[3][1][1],abi
+p-sha-inline-20261010/wk-stages.json,0,json,[3][1][2],arg-packets
+p-sha-inline-20261010/wk-stages.json,0,json,[3][1][3],subprograms
+p-sha-inline-20261010/wk-stages.json,0,json,[3][1][4],fences
+p-sha-inline-20261010/wk-stages.json,0,json,[3][1][5],wide-integers
+p-sha-inline-20261010/wk-stages.json,0,json,[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-sha-inline-20261010/wk-stages.json,0,json,[4].length,3
+p-sha-inline-20261010/wk-stages.json,0,json,[4][0],assembly-requirements
+p-sha-inline-20261010/wk-stages.json,0,json,[4][1].length,1
+p-sha-inline-20261010/wk-stages.json,0,json,[4][1][0],assembly
+p-sha-inline-20261010/wk-stages.json,0,json,[4][2],"p-x86-require-lowered,verify"
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,regular_files,138
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,member_bytes,29365626
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,extensions..so,28
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],9
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,extensions..bc,21
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,extensions..log,10
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,extensions..h,23
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,extensions..json,13
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,extensions..patch,1
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,5
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,extensions..mir,3
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,extensions..gz,18
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,5
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,extensions..o,1
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,28
+p-sha-inline-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,1
