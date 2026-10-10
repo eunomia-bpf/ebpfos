@@ -96,6 +96,15 @@ full gzip checksum validation. Its README and 119-row CSV retain every
 entry/case and the exact notice. No original decoded archive existed and
 no guest was rerun; this recurrence adds no broader filtering rule.
 
+The [EDU acknowledgment-register control](../../experiments/proto/device-irq-ack-bitfields/README.md)
+completed 160 cases and exited zero before the exact
+`[    1.917971] reboot: Power down` insertion broke base64 decoding.
+Raw `results/px3-device-irq-ack-bitfields-20261010-01/` retains the unchanged
+console/error and separate recovered archive with its full gzip checksum
+passing. The README and 167-row CSV retain every case, expected negative
+outcome and exact notice. No original decoded archive existed, no guest
+was rerun and this recurrence adds no broader filtering rule.
+
 ## Related lessons
 
 [Guest output attribution](guest-output-attribution.md), [report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).
