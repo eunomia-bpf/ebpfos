@@ -1276,7 +1276,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Citations remained undefined without a bibliography command](lessons/missing-bibliography-command.md) — A bibliography database does not make citations render by itself.
 - [Fixing the Dockerfile path would have broken its build context](lessons/dockerfile-path-versus-build-context.md) — A Docker build’s Dockerfile location and input context are separate.
 - [An available tool environment lacked its build dependencies](lessons/guest-image-without-build-tools.md) — Guest build dependencies, LLVM development headers and explicit bpftool selection are preparation facts; missing historical tool/build outcomes remain scoped.
-- [A Make dry-run executed recursive recipes](lessons/recursive-make-dry-run.md) — GNU Make’s dry-run mode can execute recipe lines containing recursive Make invocations.
+- [A Make dry-run executed recursive recipes](lessons/recursive-make-dry-run.md) — Recursive recipe lines can run surrounding commands under `-n`; the historical `help` database check was scoped to its selected target.
 - [A source wildcard compiled generated module files](lessons/generated-module-source-wildcard.md) — External kernel-module builds leave C files beside sources.
 - [A booted guest was not ready to run the workload](lessons/guest-boot-versus-service-readiness.md) — Cloud-init completion and a login prompt do not establish that the host can execute commands or access the shared filesystem inside a guest.
 - [The selected QEMU binary lacked the network backend](lessons/qemu-build-missing-network-backend.md) — System QEMU cleared startup; guest readiness and later compat preparation remained separate outcomes.
