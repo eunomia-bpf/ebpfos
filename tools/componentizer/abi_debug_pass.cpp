@@ -2,6 +2,7 @@
 // Describe generated ABI parameters so LLVM emits valid defined-function BTF.
 #include "debug_linkage.h"
 #include "component_link/value_debug.h"
+#include "component_link/global_fragment_debug.h"
 #include "component_link/overflow_results.h"
 #include "idioms/byval_arguments.h"
 #include "idioms/finite_global_loads.h"
@@ -56,6 +57,7 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
       changed |= component_link::normalizePointerResultABI(function);
     }
     changed |= ebpfos::lowerIntegerResultABI(module) != 0;
+    changed |= component_link::normalizeGlobalFragments(module, debug) != 0;
     for (Function &function : module) {
       DISubprogram *scope = function.getSubprogram();
       if (function.isDeclaration() || !scope || !scope->getType()) continue;

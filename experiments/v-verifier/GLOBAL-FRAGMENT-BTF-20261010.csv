@@ -1,0 +1,28 @@
+scope,measurement,before,after,evidence_relative_to_results/v-result-projections-20261010
+wk,110731 own-body losses,0,0,results/wk-20261010T110731Z/summary.json.gz
+wk,whole-image gain after this rule,pending,pending,WK next containing full run
+linux,copy_cpu_funcs global_functions,0,2,stock/20161-current.json;stock-fixed/20161-current.json
+linux,copy_cpu_funcs independent named success,0,1,stock-fixed/20161-current.verifier
+linux,copy_cpu_funcs BTF fd,-22,3,stock/btf-load.log;stock-fixed/btf-load.log
+linux,copy_cpu_funcs translated instructions,38,38,stock/20161-current.json;stock-fixed/20161-current.json
+linux,copy_cpu_funcs executable sections equal,true,true,copy-cpu-code-comparison.json
+linux,inode_set_ctime_to_ts compilation,aggregate result failure,emitted,13461-wk-codegen.log;13461-fragments-codegen.log
+linux,simple_inode_init_ts compilation,callee result failure,emitted,13924-fragments-codegen.log;current-commands.json
+generic,canonical stock load rc,not measured,0,generic-stock/generic-current.json
+generic,canonical global functions,not measured,3,generic-stock/generic-current.json
+generic,canonical named global exports,not measured,2,generic-stock/generic-current.verifier
+differential,paired_cases,not measured,4096,differential-final/comparison.json
+differential,differences,not measured,0,differential-final/comparison.json
+differential,distinct results,not measured,4023,differential-final/comparison.json
+identity,image_sha256,,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,differential-final/comparison.json
+identity,native_image_sha256,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-final/comparison.json
+identity,abi plugin SHA256,,53e84161d72e07731f12692fbf8ac6ff6910761fab8f4a0da08b6ce813ee0185,build-abi.json
+host,exact globals,0,6,host-global-fragments-rebuilt.log
+host,excluded global bindings,0,5,host-global-fragments-rebuilt.log
+host,existing integer result pairs,0,1031,host-integer-results.log
+host,existing integer result differences,0,0,host-integer-results.log
+host,existing parameter fragment exclusions,0,7,host-value-debug.log
+archive,path,,results/v-result-projections-20261010.tar.gz,archive audit (all manifested files checked)
+archive,sha256,,91ee9e1965e5302f416a3ff3d83e14800a60402b18255e42e4973c65978b8730,archive audit (all manifested files checked)
+archive,bytes,,59491890,archive audit (all manifested files checked)
+archive,verified_files,,510,archive audit (all manifested files checked)

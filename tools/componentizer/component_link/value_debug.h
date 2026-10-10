@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "parameter_debug.h"
+#include "source_fragment_type.h"
 #include "../debug_linkage.h"
 #include "../idioms/scalar_source_bits.h"
 #include "../idioms/integer_result_abi.h"
@@ -199,43 +200,6 @@ inline bool fragmentParameterBindings(llvm::Function &function,
       conflict = true;
     previous = next;
   };
-  auto field = [&](auto &&self, DIType *type, uint64_t offset, uint64_t size,
-                   SmallPtrSetImpl<DIType *> &seen) -> DIType * {
-    if (!type || !seen.insert(type).second) return nullptr;
-    if (auto *derived = dyn_cast<DIDerivedType>(type)) {
-      if (!derived->getAnnotations().empty()) return nullptr;
-      unsigned tag = derived->getTag();
-      if (tag == dwarf::DW_TAG_typedef || tag == dwarf::DW_TAG_const_type ||
-          tag == dwarf::DW_TAG_volatile_type || tag == dwarf::DW_TAG_restrict_type)
-        return self(self, derived->getBaseType(), offset, size, seen);
-    }
-    auto *record = dyn_cast<DICompositeType>(type);
-    if (!record) {
-      bool scalar = type->getTag() == dwarf::DW_TAG_pointer_type;
-      if (auto *basic = dyn_cast<DIBasicType>(type))
-        scalar |= basic->getEncoding() == dwarf::DW_ATE_boolean ||
-            basic->getEncoding() == dwarf::DW_ATE_signed || basic->getEncoding() == dwarf::DW_ATE_unsigned ||
-            basic->getEncoding() == dwarf::DW_ATE_signed_char || basic->getEncoding() == dwarf::DW_ATE_unsigned_char;
-      return scalar && !offset && type->getSizeInBits() == size ? type : nullptr;
-    }
-    if (record->getTag() != dwarf::DW_TAG_structure_type &&
-        record->getTag() != dwarf::DW_TAG_class_type) return nullptr;
-    if (record->isForwardDecl() || record->isTypePassByReference() ||
-        !record->getAnnotations().empty() || offset > record->getSizeInBits() ||
-        size > record->getSizeInBits() - offset) return nullptr;
-    DIDerivedType *selected = nullptr;
-    for (DINode *node : record->getElements()) {
-      auto *member = dyn_cast<DIDerivedType>(node);
-      if (!member || member->getTag() != dwarf::DW_TAG_member || member->isBitField() ||
-          !member->getAnnotations().empty()) return nullptr;
-      uint64_t start = member->getOffsetInBits(), length = member->getSizeInBits();
-      if (offset >= start && offset - start <= length && size <= length - (offset - start)) {
-        if (selected) return nullptr;
-        selected = member;
-      }
-    }
-    return selected ? self(self, selected->getBaseType(), offset - selected->getOffsetInBits(), size, seen) : nullptr;
-  };
   auto observe = [&](DILocalVariable *variable, DIExpression *expression, Value *value) {
     auto *argument = dyn_cast_or_null<Argument>(value);
     if (argument && argument->getParent() == &function &&
@@ -318,7 +282,7 @@ inline bool fragmentParameterBindings(llvm::Function &function,
       }
       next.fragment = true; next.offset = elements[1]; next.size = elements[2];
       SmallPtrSet<DIType *, 8> seen;
-      next.type = field(field, next.type, next.offset, next.size, seen);
+      next.type = sourceFragmentField(next.type, next.offset, next.size, seen);
       if (!next.type) {
         // A register can span several integer members or a numeric union.
         // Preserve those existing bits; the complete logical record remains
