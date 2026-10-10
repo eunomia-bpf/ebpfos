@@ -28,6 +28,17 @@ failure. An 8-MiB diagnostic buffer admitted unchanged bytecode and retained
 capacity changed; no instruction/state budget was raised. The earlier failure
 is not classified as a deterministic program rejection.
 
+The [global-loop-bounds prototype](../../experiments/proto/global-loop-bounds/README.md)
+showed that level 1 can also saturate a 32-MiB buffer while tracing a rejection.
+Two eight-slot global loops reached 1,000,001 processed instructions but
+returned ENOSPC. Re-loading only these objects with stock `BPF_LOG_STATS`
+(level 4) and a 1-MiB buffer returned E2BIG, with the same instruction/state
+counts and explicit budget diagnostic. Both KVM rounds are retained under
+`results/proto-global-loop-bounds-20261010/`. Statistics-only output clarifies
+this budget failure; it does not recover missing earlier named-function
+checks or change WK's attribution requirements. Programs and budgets stayed
+unchanged.
+
 ## Root cause
 
 The output buffer filled during verbose verification, independently of the instruction/state budgets.
