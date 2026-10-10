@@ -39,4 +39,4 @@ exposed both setup and attribution risks.
 
 ## Related lessons
 
-[Offline cache validity](offline-cache-validity.md), [guest output attribution](guest-output-attribution.md), [performance attribution](performance-attribution.md).
+[Offline cache validity](offline-cache-validity.md), [guest output attribution](interleaved-serial-records.md), [performance attribution](performance-attribution.md).

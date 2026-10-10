@@ -53,7 +53,7 @@ BTF migration and eBPF execution remain untested.
 [measurements.csv](measurements.csv): 36 cases, 3,224 bytes, integer nanoseconds.
 The extractor removed three exact printk strings only in its parsing view;
 all records/terminal counts checked, raw unchanged.
-[Serial lesson](../../../docs/lessons/guest-output-attribution.md).
+[Serial lesson](../../../docs/lessons/interleaved-serial-records.md).
 LF export changed no CSV values; failed CRLF check retained as
 `csv-crlf-check.log.gz`. [Export lesson](../../../docs/lessons/csv-writer-git-whitespace.md).
 

@@ -32,4 +32,4 @@ Check that each side executed the intended body and all observations are present
 
 ## Related lessons
 
-[multivariate input sampling](multivariate-input-sampling.md), [guest output attribution](guest-output-attribution.md), [source less admissions](source-less-admissions.md), [performance attribution](performance-attribution.md).
+[multivariate input sampling](multivariate-input-sampling.md), [guest output attribution](interleaved-serial-records.md), [source less admissions](source-less-admissions.md), [performance attribution](performance-attribution.md).

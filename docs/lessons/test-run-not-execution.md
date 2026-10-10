@@ -58,4 +58,4 @@ Require completed body observations, not only LOAD_RESULT. Keep admission, invoc
 
 ## Related lessons
 
-[global verification attribution](global-verification-attribution.md), [measurement identity drift](measurement-identity-drift.md), [guest output attribution](guest-output-attribution.md).
+[global verification attribution](global-verification-attribution.md), [measurement identity drift](measurement-identity-drift.md), [guest output attribution](interleaved-serial-records.md).

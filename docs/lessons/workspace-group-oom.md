@@ -24,4 +24,4 @@ Inspect cgroup memory events and kill scope after failure. Distinguish compiler 
 
 ## Related lessons
 
-[duplicate image batches](duplicate-image-batches.md), [workspace dev image](workspace-dev-image.md), [guest output attribution](guest-output-attribution.md).
+[duplicate image batches](duplicate-image-batches.md), [workspace dev image](workspace-dev-image.md), [guest output attribution](interleaved-serial-records.md).
