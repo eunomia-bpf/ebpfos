@@ -8,6 +8,13 @@ The 2026-10-05 a7184ead import-recovery report retains an initial annotation ite
 
 ## Root cause
 
+The unused-argument ABI extension reproduced this assertion in LLVM 18.1.3
+on an actual tagged tracepoint prototype. Its tag filter now traverses
+`getAnnotations().get()->operands()`, validating the raw two-string tuple.
+The [analysis/CSV](../../experiments/v-verifier/UNUSED-PROTOTYPES-20261010.md)
+cites `results/v-unused-prototype-20261010.tar.gz`, including
+`annotation-iterator-failure.log` and the final tagged/exclusion/repeat tests.
+
 The report identifies a typed-array iterator assertion and the raw-operand repair. It does not establish a general LLVM iterator defect; attributing it to upstream would exceed that evidence. Inference: the pass assumed an operand contract its input did not satisfy. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
 
 ## Options and trade-offs

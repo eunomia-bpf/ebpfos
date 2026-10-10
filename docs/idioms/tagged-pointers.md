@@ -337,9 +337,15 @@ component linking. Pointer memory uses, forwarding, special ABI slots and tagged
 types are excluded. The integer supplies no pointer authority; the stock verifier
 still checks every consumer and the existing scalar argument array.
 
-A wholly unused excess pointer input instead becomes a constant zero word.
+A wholly unused pointer input, at any arity, instead becomes a constant zero word.
 The compiler checks every executable use, retains the source prototype across
 extraction and linking, and preserves evaluation of caller operands. No address
 bits or pointer capability enter the scalar array. An unused `nonnull` promise
-can be dropped; special ABI slots, escaped callable interfaces and unknown
-annotations remain excluded.
+can be dropped. BTF type tags remain in the logical source signature and source
+locals while the physical scalar needs no pointee size. No tagged address is
+resolved or accessed. Parameter declaration contracts, special ABI slots,
+escaped callable interfaces and unrecognized annotation kinds remain excluded.
+The available body is rechecked even when preparation marked its input unused.
+The [unused-argument record](../../experiments/v-verifier/UNUSED-PROTOTYPES-20261010.md)
+contains focused stock checks and separate native/eBPF effect comparisons;
+WK alone measures the whole-image admission change.

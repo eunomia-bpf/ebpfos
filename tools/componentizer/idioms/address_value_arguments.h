@@ -326,6 +326,11 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     unsigned pointers = 0;
     for (Argument &argument : old->args()) pointers += argument.getType()->isPointerTy();
     bool wide = old->arg_size() > 5 && pointers > 4;
+    // An unobserved pointer needs no pointee in the physical prototype, even
+    // when the register ABI fits. In particular, void* on an empty tracepoint
+    // stub has no reference size for the stock verifier. Reuse the existing
+    // zero-word ABI; retain evaluation of every actual argument and the logical
+    // source signature. Declarations require the prepared unused descriptor.
     // Closed exchange inputs and user-address copies need caller-owned
     // words even when the original register ABI fits. A scalar-return caller
     // can consume a callee's returned input view too; close both the formal
@@ -337,7 +342,9 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           argument.getType()->isPointerTy() &&
           readAddressArgument(argument,reads,nullptr,nullptr,&returned) && returned;
       return argument.getType()->isPointerTy() &&
-          (numericAddressArgument(argument) || (descriptor.isStringAttribute() &&
+          ((!old->isDeclaration() && unusedAddressArgument(argument)) ||
+           (descriptor.isStringAttribute() && descriptor.getValueAsString()=="unused") ||
+           numericAddressArgument(argument) || (descriptor.isStringAttribute() &&
            descriptor.getValueAsString()=="i64" && unusedAddressArgument(argument)) ||
            returnedRead || copiedReaders.contains(&argument) || indexedReaders.contains(&argument) || exchangeAddressArgument(argument) || userAddressArgument(argument) || (old->isDeclaration() &&
            descriptor.isStringAttribute() && (descriptor.getValueAsString()=="exchange" || descriptor.getValueAsString()=="user" ||
@@ -402,7 +409,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           descriptor.isStringAttribute() && descriptor.getValueAsString()=="exchange";
       bool userAddress = !old->isDeclaration() ? userAddressArgument(argument) :
           descriptor.isStringAttribute() && descriptor.getValueAsString()=="user";
-      if (!wide && !numeric && !exchange && !userAddress && !returnedRead && !indexedRead && !copiedRead && !readDescriptor) continue;
+      if (!wide && !unused && !numeric && !exchange && !userAddress && !returnedRead && !indexedRead && !copiedRead && !readDescriptor) continue;
       if (old->isDeclaration()) { unused = discard; read = readDescriptor;returnedRead=returnedDescriptor; }
       // Extraction and later optimization must use the prepared slot choice.
       // If its reads disappear, retain the same physical address-word ABI.
@@ -446,10 +453,26 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       for (CallInst *call : callers)
         eligible &= ordinary(call->getAttributes().getParamAttrs(argument.getArgNo()));
       auto *source = dyn_cast_or_null<DIType>(signature[argument.getArgNo() + 1]);
+      // A BTF type tag describes the logical pointer kind. A completely
+      // unobserved value can keep that kind solely in source.value-abi: the
+      // physical zero word transports no address or memory capability. This
+      // does not erase parameter declaration contracts or tagged pointer uses.
+      auto unusedTypeTags = [&](DIDerivedType *type) {
+        if (!unused) return false;
+        auto *annotations = type->getAnnotations().get();
+        return !annotations || llvm::all_of(annotations->operands(), [](const MDOperand &metadata) {
+          auto *annotation = dyn_cast_or_null<MDNode>(metadata.get());
+          return annotation && annotation->getNumOperands() == 2 &&
+              isa_and_nonnull<MDString>(annotation->getOperand(0)) &&
+              cast<MDString>(annotation->getOperand(0))->getString() == "btf_type_tag" &&
+              isa_and_nonnull<MDString>(annotation->getOperand(1));
+        });
+      };
       SmallPtrSet<DIType *, 8> seen;
       while (auto *derived = dyn_cast_or_null<DIDerivedType>(source)) {
         if (!seen.insert(source).second || (!derived->getAnnotations().empty() &&
-            !(userAddress && derived==userAddressType(source)))) { eligible = false; break; }
+            !(userAddress && derived==userAddressType(source)) &&
+            !unusedTypeTags(derived))) { eligible = false; break; }
         auto tag = derived->getTag();
         if (tag != dwarf::DW_TAG_typedef && tag != dwarf::DW_TAG_const_type &&
             tag != dwarf::DW_TAG_volatile_type && tag != dwarf::DW_TAG_restrict_type) break;
@@ -459,7 +482,8 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       eligible &= pointer && pointer->getTag() == dwarf::DW_TAG_pointer_type &&
           pointer->getSizeInBits() == 64 &&
           (!numeric || !pointer->getDWARFAddressSpace()) &&
-          (pointer->getAnnotations().empty() || (userAddress && userAddressType(pointer)));
+          (pointer->getAnnotations().empty() || unusedTypeTags(pointer) ||
+           (userAddress && userAddressType(pointer)));
       auto inspect = [&](DILocalVariable *variable) {
         if (variable->getScope() != scope || variable->getArg() != argument.getArgNo() + 1) return;
         eligible &= variable->getType() == signature[argument.getArgNo() + 1];

@@ -2,7 +2,35 @@
 // Argument-ABI control: mixed scalar widths, with every tail value observable.
 typedef unsigned long long u64;
 struct input { u64 argument[5], result; };
-#ifdef INTEGER_RECORD_CONTROL
+#ifdef UNUSED_POINTER_CONTROL
+static volatile u64 unused_effect;
+__attribute__((noinline))
+u64 v_unused_produce(u64 seed) {
+  unused_effect = (unused_effect + seed) ^ 0x923713;
+  return seed | 1;
+}
+__attribute__((noinline))
+u64 v_unused_consume(const void __attribute__((btf_type_tag("unused_kind"))) *ignored,
+                     u64 seed) {
+  unused_effect = unused_effect * 17 + seed;
+  return seed ^ 0x752139;
+}
+__attribute__((noinline))
+u64 v_unused_forward(const void __attribute__((btf_type_tag("unused_kind"))) *ignored,
+                     u64 seed) {
+  return v_unused_consume(ignored, seed + 23);
+}
+__attribute__((section("syscall"), noinline))
+int __v_scalar_driver(struct input *p) {
+  unused_effect = p->argument[2];
+  p->argument[4] = v_unused_consume((void *)v_unused_produce(p->argument[0]),
+                                  p->argument[1]);
+  p->result = v_unused_forward((void *)v_unused_produce(p->argument[1]),
+                               p->argument[0]);
+  p->argument[3] = unused_effect;
+  return 0;
+}
+#elif defined(INTEGER_RECORD_CONTROL)
 struct format_value { unsigned char flags, base; short precision; int width; };
 struct halves { unsigned short first, second; };
 struct grouped_value { struct halves halves; int bias; };

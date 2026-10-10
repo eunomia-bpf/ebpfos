@@ -23,6 +23,13 @@ WK caught the same trap in an unpublished ready-object checkpoint: an `id < 2096
 
 The numeric inventory described an older prepared module, so extraction selected another body.
 
+V reproduced the mismatch when selecting two tracepoint stubs from canonical
+IR with prepared WK IDs: the second output was `pcpu_find_block_fit`.
+Neither mistaken selection was compiled or loaded. Extraction by the two
+actual function names supplied the final checks. The
+[analysis/CSV](../../experiments/v-verifier/UNUSED-PROTOTYPES-20261010.md)
+retains the excluded selection in `results/v-unused-prototype-20261010.tar.gz`.
+
 ## Options and trade-offs
 
 Numeric ranges reduce parsing/memory effort but are meaningful only with the matching module. Checking the extracted source name catches the observed bug cheaply without a runtime provenance system. Wrong-root results must be excluded; actual stock verdicts and timings remain tied to the real body. This supports P4/P9.

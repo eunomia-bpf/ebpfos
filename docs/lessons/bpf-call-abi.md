@@ -23,6 +23,14 @@ On October 1 [the E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3
 
 ## Root cause
 
+The [unused-pointer record](../../experiments/v-verifier/UNUSED-PROTOTYPES-20261010.md)
+adds a smaller-arity case: an unused tagged `void *` still makes stock global
+prototype checking request an unknowable reference size. Applying the existing
+zero-word ABI at every arity, with BTF type tags retained in the logical source
+signature, admits two focused tracepoint bodies. The separate native/eBPF
+control preserves both argument-producing calls and shared-state effects in
+4,096 pairs; WK's full-run gain remains pending.
+
 BPF calls pass at most five register arguments on the studied backend; Linux’s native calling convention can use more and return aggregates. Inference: representing the IR prototype as if native ABI support transferred directly to BPF created the mismatch.
 
 ## Options and trade-offs
