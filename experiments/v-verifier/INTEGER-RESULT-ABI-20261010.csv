@@ -1,7 +1,7 @@
 kind,function,metric,before,after,status,raw
 wk,whole image,own-body admitted,2856,2866,completed; no per-rule attribution,results/wk-20261010T110731Z/per-function.jsonl.gz
 wk,whole image,admission losses,,0,completed,results/wk-20261010T110731Z/function-delta.json.gz
-wk,integer-result rule,containing-run admitted delta,,,pending next WK run,experiments/wk-whole-kernel/STATUS.md
+wk,integer-result rule,containing-run admitted delta,0,25,completed named cohort; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz
 cluster,argument ABI,largest eligible ABI cluster,,79,WK baseline; pointer/type-size work held,experiments/wk-whole-kernel/STATUS.md
 cluster,aggregate returns,first diagnostic members,,37,WK baseline,results/wk-20261010T110731Z/per-function.jsonl.gz
 cluster,core time + tnum,integer-result candidates,,25,"expected applicability, not measured gain",results/wk-20261010T110731Z/per-function.jsonl.gz
@@ -106,3 +106,28 @@ archive,integer-result ABI,archive bytes,,47304851,full member audit,results/v-i
 archive,integer-result ABI,archive SHA256,,c1a575ab5254446a19d3e1e9b5a30842e74b3394dc0e896839f7167584323b01,full member audit,results/v-integer-results-20261010.tar.gz
 archive,integer-result ABI,manifest entries,,727,full member audit,results/v-integer-results-20261010.tar.gz
 archive,integer-result ABI,all payloads audited,,True,full member audit,results/v-integer-results-20261010.tar.gz
+wk-completed,timespec64_add_safe,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#6203
+wk-completed,ns_to_timespec64,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#6211
+wk-completed,ns_to_kernel_old_timeval,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#6212
+wk-completed,tnum_const,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9029
+wk-completed,tnum_range,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9030
+wk-completed,tnum_lshift,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9031
+wk-completed,tnum_rshift,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9032
+wk-completed,tnum_arshift,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9033
+wk-completed,tnum_add,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9034
+wk-completed,tnum_sub,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9035
+wk-completed,tnum_neg,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9036
+wk-completed,tnum_and,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9037
+wk-completed,tnum_or,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9038
+wk-completed,tnum_xor,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9039
+wk-completed,tnum_mul,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9040
+wk-completed,tnum_union,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9041
+wk-completed,tnum_intersect,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9043
+wk-completed,tnum_cast,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9044
+wk-completed,tnum_subreg,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9048
+wk-completed,tnum_clear_subreg,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9049
+wk-completed,tnum_with_subreg,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9050
+wk-completed,tnum_const_subreg,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9051
+wk-completed,tnum_bswap16,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9052
+wk-completed,tnum_bswap32,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9053
+wk-completed,tnum_bswap64,own-body admitted,False,True,independent global and complete closure,results/wk-20261010T132432Z/per-function.jsonl.gz#9054

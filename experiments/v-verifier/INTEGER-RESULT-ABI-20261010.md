@@ -2,15 +2,22 @@
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
-| Preserve integer aggregate results in an exact compiler-owned caller temporary; retain source and physical result layouts across extraction/linking | Scoped canonical stock KVM: `ns_to_timespec64`, `tnum_const` independently safe; both previously failed LLVM aggregate-return code generation. **Containing WK delta pending.** | 4,096 separate native/eBPF KVM pairs; zero differences across six words, including both result words and callee state changes; four exports independently safe. |
+| Preserve integer aggregate results in an exact compiler-owned caller temporary; retain source and physical result layouts across extraction/linking | Completed WK `132432`: all **25** previously listed candidates newly admitted (three time helpers, 22 `tnum_*`); no exclusive attribution. Scoped stock confirms `ns_to_timespec64`, `tnum_const`. | 4,096 separate native/eBPF KVM pairs; zero differences across six words, including both result words and callee state changes; four exports independently safe. |
 
 WK's completed `110731` has 2,866 own admissions (+10, no losses) and
 2,659 closure-complete (+9), with no per-rule attribution. Its CPUID
 regression is restored. The largest eligible V ABI cluster has 79 members;
 37 first diagnostics are aggregate returns. Three core time helpers and
-22 `tnum_*` functions are integer-result candidates, **not admission gains**.
+22 `tnum_*` functions were integer-result candidates at the source cut.
 Only the two tabled Linux bodies were compiled/loaded here. WK remains the
 only whole-image run. Pointer-provenance and kernel-object write work stay held.
+
+The [completed WK delta/CSV](../../docs/history/wk-runs/wk-20261010T132432Z-delta.md)
+reports 2,904 admissions (+38, zero losses). The adjacent CSV joins the 25
+original candidates by name to its actual per-function verdicts: all compile,
+independently admit and are closure-complete. This is the containing-run
+count check; the overlapping partial controls are not added to it. The
+remaining gains and later compiler rules are not attributed to this rule.
 
 The C++ rule keeps the existing aggregate values and arithmetic, adds a
 void/output-buffer ABI, initializes private padding and scopes each temporary
