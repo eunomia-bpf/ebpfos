@@ -797,7 +797,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Dropping malformed records turned missing calls into a success claim](lessons/malformed-records-erased-obligations.md) — Classifier repaired; era-end producer still filtered invalid coordinates before that check, an inferred remaining gap.
 - [Instruction numbers belonged to different transformed artifacts](lessons/instruction-coordinate-domains.md) — Log, packed, canonical and LLVM coordinates differed; repairing their mapping did not repair an independent byte/trip or argument inference.
 - [A failed state read was replaced with plausible zeros](lessons/unreadable-state-zero-fill.md) — A failed diagnostic read must remain unknown.
-- [Publication success was reported as workload success](lessons/publication-workload-oracle.md) — Honest workload/engine scope replaced proxy success; placed-entry availability still supplied no execution witness.
+- [Publication success was reported as workload success](lessons/publication-workload-oracle.md) — August stage success already carried a business PASS; September mode/token repairs narrowed reporting without supplying workload execution.
 - [A successful callee was mistaken for the named root](lessons/global-verification-attribution.md) — Own-body admission needs the stock verifier’s success for that function.
 - [An early stock checkpoint was not a whole-image delta](lessons/partial-stock-cohort-scope.md) — Prioritized subset verdicts provided feedback while complete admission and closure metrics remained pending.
 - [A compiled callee was absent from its open load group](lessons/missing-load-group-bodies.md) — Inventory emission and loaded body availability differed, leaving the named caller unmeasured.
