@@ -1,6 +1,6 @@
 # p-xchg-proof-kvm-20261009.tar.gz
 
-Recorded 2026-10-10 from `results/p-xchg-proof-kvm-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 372,736 bytes.
+Recorded 2026-10-10 from `results/p-xchg-proof-kvm-20261009.tar.gz`. Run date 2026-10-09 (name); lane P.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p xchg proof kvm 20261009. The commands, tables and diagnostics below define the recoverable scope.
 
@@ -12,10 +12,9 @@ Observed results (source statements, including failed attempts):
 - `p-xchg-proof-kvm-20261009/bpf-verifier.log`: processed 246 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0
 - `p-xchg-proof-kvm-l1-20261009/admission-verifier.log`: processed 246 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0
 - `p-xchg-proof-kvm-20261009.tar.gz:artifact-counts`: regular_files=50
-- `p-xchg-proof-kvm-20261009.tar.gz:artifact-counts`: member_bytes=709247
 - `p-xchg-proof-kvm-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=2
 
-The extract contains 376 observation/field/table rows from 7 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
