@@ -897,7 +897,8 @@ static bool liftWideDivide(CallBase *call, InlineAsm *assembly,
 }
 
 static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
-                        std::string *liftedOpcode = nullptr) {
+                        std::string *liftedOpcode = nullptr,
+                        std::string *requirement = nullptr) {
   if (!isa<CallInst>(call) || call->getNumOperandBundles() ||
       assembly->canThrow() || assembly->getDialect() != InlineAsm::AD_ATT)
     return false;
@@ -1032,17 +1033,26 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
       sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
   // Scalar descriptors return scalar words. They cannot convey a pointer
   // slot's authority; typed pointer exchanges still require source alignment.
-  if (nativeLocked && pointerValue) return false;
+  if (nativeLocked && pointerValue) {
+    if (requirement) *requirement = "pointer exchange requires source alignment and typed pointer storage";
+    return false;
+  }
+  std::string descriptor = local ? "local_cmpxchg" + std::to_string(bits) :
+      nativeLocked ? "atomic" + std::to_string(bits) : "";
   unsigned lockedDescriptor = nativeLocked ?
       koperation_data::descriptorId(*call->getModule(),
           bits == 32 ? "atomic32" : "atomic64") : 0;
-  if (nativeLocked && !lockedDescriptor) return false;
+  unsigned localDescriptor = local ?
+      koperation_data::descriptorId(*call->getModule(), descriptor) : 0;
+  if ((nativeLocked && !lockedDescriptor) || (local && !localDescriptor)) {
+    if (requirement) *requirement = "KOperation binding missing: " + descriptor;
+    return false;
+  }
   // The unlocked instruction permits unaligned words. Its descriptor checks
   // the actual read/write span without claiming alignment on this pointer.
-  if (local && (!koperation_data::descriptorId(*call->getModule(),
-          bits == 32 ? "local_cmpxchg32" : "local_cmpxchg64") ||
-      memory->getType()->getPointerAddressSpace()))
-    return false;
+  // Querying requirements must not construct IR, insert barriers, or erase
+  // the source call. Use the same decoded operands as actual lowering.
+  if (requirement) return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
   IRBuilder<> builder(call);
@@ -1090,7 +1100,8 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
 }
 
 static bool liftXadd(CallBase *call, InlineAsm *assembly,
-                     std::string *liftedOpcode = nullptr) {
+                     std::string *liftedOpcode = nullptr,
+                     std::string *requirement = nullptr) {
   if (!isa<CallInst>(call) || !call->getType()->isIntegerTy() ||
       call->getNumOperandBundles() || assembly->canThrow() ||
       assembly->getDialect() != InlineAsm::AD_ATT) return false;
@@ -1204,13 +1215,17 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
   unsigned lockedDescriptor = nativeLocked ?
       koperation_data::descriptorId(*call->getModule(),
           bits == 64 ? "xadd64" : "atomic32") : 0;
-  if (nativeLocked && !lockedDescriptor) return false;
+  std::string descriptor = local ? "local_add" + std::to_string(bits) :
+      nativeLocked ? (bits == 64 ? "xadd64" : "atomic32") : "";
+  unsigned localDescriptor = local ?
+      koperation_data::descriptorId(*call->getModule(), descriptor) : 0;
+  if ((nativeLocked && !lockedDescriptor) || (local && !localDescriptor)) {
+    if (requirement) *requirement = "KOperation binding missing: " + descriptor;
+    return false;
+  }
+  if (requirement) return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
-  if (local && (!koperation_data::descriptorId(*call->getModule(),
-          bits == 32 ? "local_add32" : "local_add64") ||
-      memory->getType()->getPointerAddressSpace()))
-    return false;
   IRBuilder<> builder(call);
   if (gs) {
     memory = gsCurrentCpuPointer(builder, memory, bits,
@@ -1246,7 +1261,8 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
 }
 
 static bool liftXchg(CallBase *call, InlineAsm *assembly,
-                     std::string *liftedOpcode = nullptr) {
+                     std::string *liftedOpcode = nullptr,
+                     std::string *requirement = nullptr) {
   if (!isa<CallInst>(call) || call->getNumOperandBundles() ||
       assembly->canThrow() || assembly->getDialect() != InlineAsm::AD_ATT)
     return false;
@@ -1359,11 +1375,18 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
   bool nativeLocked =
       sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8;
   // Scalar descriptors cannot return the authority of a pointer-valued slot.
-  if (nativeLocked && type->isPointerTy()) return false;
+  if (nativeLocked && type->isPointerTy()) {
+    if (requirement) *requirement = "pointer exchange requires source alignment and typed pointer storage";
+    return false;
+  }
   unsigned descriptor = nativeLocked ?
       koperation_data::descriptorId(*call->getModule(),
           bits == 32 ? "atomic32" : "atomic64") : 0;
-  if (nativeLocked && !descriptor) return false;
+  if (nativeLocked && !descriptor) {
+    if (requirement) *requirement = "KOperation binding missing: atomic" + std::to_string(bits);
+    return false;
+  }
+  if (requirement) return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
   IRBuilder<> builder(call);
@@ -1389,7 +1412,8 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
 }
 
 static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
-                          std::string *liftedOpcode = nullptr) {
+                          std::string *liftedOpcode = nullptr,
+                          std::string *requirement = nullptr) {
   if (!isa<CallInst>(call) ||
       (!call->getType()->isVoidTy() && !call->getType()->isIntegerTy(8)))
     return false;
@@ -1547,15 +1571,12 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   unsigned arithmeticDescriptor = nativeArithmetic ?
       koperation_data::descriptorId(*call->getModule(),
           bits == 32 ? "atomic32" : "atomic64") : 0;
-  if (nativeArithmetic && !arithmeticDescriptor) return false;
   if (locked && (memory->getType()->getPointerAddressSpace() != 0 ||
       (logical && !memoryClobber) ||
       (!nativeArithmetic &&
        sourceMemoryAlignment(memory, call, bits / 8).value() < bits / 8)))
     return false;
-  if (!locked && (logical || !koperation_data::descriptorId(*call->getModule(),
-          bits == 32 ? "local_add32" : "local_add64") ||
-      memory->getType()->getPointerAddressSpace()))
+  if (!locked && (logical || memory->getType()->getPointerAddressSpace()))
     return false;
   if (locked)
     for (unsigned index : memoryArguments)
@@ -1578,6 +1599,14 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
       return false;
     }
   }
+  std::string descriptor = nativeArithmetic ? "atomic" + std::to_string(bits) :
+      !locked ? "local_add" + std::to_string(bits) : "";
+  if ((nativeArithmetic && !arithmeticDescriptor) ||
+      (!locked && !koperation_data::descriptorId(*call->getModule(), descriptor))) {
+    if (requirement) *requirement = "KOperation binding missing: " + descriptor;
+    return false;
+  }
+  if (requirement) return false;
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
   if (gs) {

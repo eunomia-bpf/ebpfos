@@ -13,6 +13,46 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_memory_requirements_distinguish_missing_bindings_and_pointer_contracts(self):
+        cases = [
+            ('void', 'incq $0', '=*m,*m', 'ptr elementtype(i64) %p,ptr elementtype(i64) %p', 'local_add64'),
+            ('void', 'addq $1,$0', '=*m,ir,*m', 'ptr elementtype(i64) %p,i64 %value,ptr elementtype(i64) %p', 'local_add64'),
+            ('i64', 'xaddq $0,$1', '=r,=*m,0,*m', 'ptr elementtype(i64) %p,i64 %value,ptr elementtype(i64) %p', 'local_add64'),
+            ('i64', 'cmpxchgq $2,$1', '={ax},=*m,r,0,*m', 'ptr elementtype(i64) %p,i64 %value,i64 0,ptr elementtype(i64) %p', 'local_cmpxchg64'),
+            ('i64', 'lock; cmpxchgq $2,$1', '={ax},=*m,r,0,*m', 'ptr elementtype(i64) %p,i64 %value,i64 0,ptr elementtype(i64) %p', 'atomic64'),
+            ('i64', 'xchgq $0,$1', '=r,=*m,0,*m', 'ptr elementtype(i64) %p,i64 %value,ptr elementtype(i64) %p', 'atomic64'),
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary)/'source.ll'
+            for result, instruction, constraints, arguments, descriptor in cases:
+                body = (f'define {result} @body(ptr %p,i64 %value) {{\n' +
+                    ('' if result=='void' else '%r=') +
+                    f'call {result} asm sideeffect "{instruction}", "{constraints},~{{memory}},~{{flags}}"({arguments})\n' +
+                    ('ret void' if result=='void' else 'ret i64 %r')+'\n}\n')
+                source.write_text(body)
+                diagnostic = subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
+                    '-passes=p-x86-require-lowered','-disable-output',source],capture_output=True,text=True)
+                self.assertNotEqual(diagnostic.returncode,0)
+                self.assertIn('KOperation binding missing: '+descriptor,diagnostic.stderr)
+                bound = body + f'!ebpfos.koperation.bindings=!{{!0}}\n!0=!{{!"{descriptor}",i32 101}}\n'
+                lifted,_=self.lower(bound)
+                self.assertIn('!ebpfos.koperation.func',lifted)
+                # A different duplicate memory operand is not a binding gap.
+                source.write_text(body.replace('ptr %p,i64 %value','ptr %p,ptr %other,i64 %value').replace(
+                    'ptr elementtype(i64) %p)', 'ptr elementtype(i64) %other)'))
+                control = subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
+                    '-passes=p-x86-require-lowered','-disable-output',source],capture_output=True,text=True)
+                self.assertNotIn('KOperation binding missing:',control.stderr)
+            source.write_text('''define ptr @body(ptr %p,ptr %value) {
+%r=call ptr asm sideeffect "lock; cmpxchgq $2,$1", "={ax},=*m,r,0,*m,~{memory},~{flags}"(ptr elementtype(i64) %p,ptr %value,ptr null,ptr elementtype(i64) %p)
+ret ptr %r
+}
+''')
+            pointer = subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
+                '-passes=p-x86-require-lowered','-disable-output',source],capture_output=True,text=True)
+            self.assertIn('pointer exchange requires source alignment and typed pointer storage',pointer.stderr)
+            self.assertNotIn('KOperation binding missing:',pointer.stderr)
+
     def test_shared_bit64_carry_requires_its_own_descriptor(self):
         for opcode,recipe in (('bts',7),('btr',6)):
             for index in ('$3','$$255'):

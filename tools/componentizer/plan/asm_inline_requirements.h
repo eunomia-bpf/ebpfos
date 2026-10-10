@@ -54,8 +54,19 @@ inline std::string inlineAssemblyRequirement(CallBase &call, InlineAsm &assembly
           return "segmented opcode=" + opcodes->getName(instruction.getOpcode()).str() +
               "; typed CPU/context storage binding required";
       }
-  return "opcode=" + opcodes->getName(instructions.front().getOpcode()).str() +
-      "; instruction or operand lowering required";
+  std::string requirement;
+  // These queries share the lowering's constraint and MC operand checks.
+  // No emitted IR is needed to distinguish missing instruction bindings
+  // from a source pointer contract or an unsupported instruction pattern.
+  StringRef opcode = opcodes->getName(instructions.front().getOpcode());
+  if (opcode.starts_with("CMPXCHG")) liftCmpxchg(&call, &assembly, nullptr, &requirement);
+  else if (opcode.starts_with("XCHG")) liftXchg(&call, &assembly, nullptr, &requirement);
+  else if (opcode.starts_with("XADD")) liftXadd(&call, &assembly, nullptr, &requirement);
+  else if (opcode.starts_with("INC") || opcode.starts_with("DEC") ||
+           opcode.starts_with("ADD") || opcode.starts_with("SUB"))
+    liftMemoryRmw(&call, &assembly, nullptr, &requirement);
+  return "opcode=" + opcode.str() +
+      "; " + (requirement.empty() ? "instruction or operand lowering required" : requirement);
 }
 
 struct RequireLoweredInlineAssembly : PassInfoMixin<RequireLoweredInlineAssembly> {

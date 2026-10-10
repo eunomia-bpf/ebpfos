@@ -157,6 +157,7 @@ def owner(cause, candidates):
     # original per-CPU area's typed producer, owned by U, not instruction
     # decoding. Keep other assembly and exception recovery failures with P.
     if 'typed CPU/context storage' in cause: return 'U'
+    if 'pointer exchange requires source alignment and typed pointer storage' in cause: return 'V'
     if re.search(r'CTTZ|CTLZ|CTPOP', cause, re.I): return 'U'
     if 'abi' in cause.lower(): return 'V'
     if any(s in cause for s in ['assembly', 'inline asm', 'inline assembly', 'Cannot select', 'instruction']): return 'P'
@@ -171,15 +172,18 @@ def owner(cause, candidates):
 
 def compiler_cause(row, text):
     stage = row['compiler_stage']
-    exception = re.search(r'unlowered x86 assembly: exception opcode=(\w+) type=(\d+)',text)
-    if exception:
-        reason = 'assembly: Linux exception recovery ('+exception[1]+', type '+exception[2]+')'
-        return reason, reason
-    if 'unlowered x86 assembly: segmented opcode=' in text:
-        reason = 'assembly: typed CPU/context storage binding required'
-        return reason, reason
     if 'unlowered x86 assembly:' in text:
-        detail = text.split('unlowered x86 assembly:',1)[1].split(' in ',1)[0].strip()
+        # RequireLowered emits source sites in order. A later exception
+        # record must not replace an earlier missing CPU/storage contract
+        # when ranking the function's first compiler failure.
+        detail = text.split('unlowered x86 assembly:',1)[1].splitlines()[0].split(' in ',1)[0].strip()
+        exception = re.match(r'exception opcode=(\w+) type=(\d+)',detail)
+        if exception:
+            reason = 'assembly: Linux exception recovery ('+exception[1]+', type '+exception[2]+')'
+            return reason, reason
+        if detail.startswith('segmented opcode='):
+            reason = 'assembly: typed CPU/context storage binding required'
+            return reason, reason
         return 'assembly: '+detail, detail
     if 'unimplemented opcode' in text:
         return stage+': unimplemented opcode', 'unimplemented opcode'

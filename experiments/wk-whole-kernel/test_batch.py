@@ -377,8 +377,24 @@ processed 12 insns (limit 1000000)
         self.assertEqual(owner('blocked_subprogram: '+normalized,[]),'U')
         combined=text+'\nunlowered x86 assembly: exception opcode=MOV64rm type=3 data=3 in caller'
         normalized,_=compiler_cause(row,combined)
+        self.assertEqual(normalized,'assembly: typed CPU/context storage binding required')
+        self.assertEqual(owner(normalized,[]),'U')
+        reverse='\n'.join(reversed(combined.splitlines()))
+        normalized,_=compiler_cause(row,reverse)
         self.assertEqual(normalized,'assembly: Linux exception recovery (MOV64rm, type 3)')
         self.assertEqual(owner(normalized,[]),'P')
+
+    def test_mc_memory_requirements_route_actual_missing_contract(self):
+        row=dict(compiled=False,compiler_stage='assembly-requirements')
+        for opcode,binding in [('INC64m','local_add64'),('CMPXCHG64rm','local_cmpxchg64')]:
+            text=f'error: unlowered x86 assembly: opcode={opcode}; KOperation binding missing: {binding} in caller'
+            normalized,_=compiler_cause(row,text)
+            self.assertIn(binding,normalized)
+            self.assertEqual(owner(normalized,[]),'P')
+        text='error: unlowered x86 assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage in caller'
+        normalized,_=compiler_cause(row,text)
+        self.assertEqual(owner(normalized,[]),'V')
+        self.assertEqual(owner('blocked_subprogram: '+normalized,[]),'V')
 
     def test_function_error_suffix_is_context_not_a_compiler_diagnostic(self):
         row = dict(compiled=False, compiler_stage='types')
