@@ -9662,3 +9662,5 @@ p-byte-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[544],
 p-byte-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[545],irq_enter
 p-byte-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[546],irq_enter_rcu
 p-byte-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[547],irq_matrix_assign
+p-byte-clobber-20261009.tar.gz,0,retention,freed_allocated_bytes,2682880
+p-byte-clobber-20261009.tar.gz,0,retention,deleted_after_pushed_commit,aac6397bb3a5c27e8172be5858c499734d5f68cf
