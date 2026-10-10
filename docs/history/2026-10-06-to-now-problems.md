@@ -2,6 +2,8 @@
 
 This is LS's end-state-era review, through
 [d3f05b5f898a6dd308a0f7dd39a1e250f93e0f74](https://github.com/eunomia-bpf/ebpfos/commit/d3f05b5f898a6dd308a0f7dd39a1e250f93e0f74).
+The [current-era follow-up](2026-10-10-lessons-current-era-followup.md)
+extends this collection through `e9c50b04` without changing this earlier scope.
 H1 owns [the pre-October collection](before-2026-10-problems.md); H2 owns
 [October 1–6](2026-10-01-to-06-problems.md). October 6 overlaps deliberately:
 H2 records the abandoned routes, while this review follows the end-state
