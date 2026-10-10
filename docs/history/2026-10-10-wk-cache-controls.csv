@@ -1,0 +1,37 @@
+raw_run,scope,metric,value,unit,raw_source
+wk-cache-faults-20261010,host diagnostic,driver_executed,True,boolean,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,restored_mode,0o755,octal,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,putname_compiled,True,boolean,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,putname_elapsed,1.9577151983976364,seconds,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,completed_compile_rows,21322,functions,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,build/driver_reused,1,operations,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,extraction_reused,1,operations,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,lower/idioms_reused,1,operations,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,lower/assembly_reused,1,operations,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,lower/optimize_reused,1,operations,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,invalid_cached_output,1,operations,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,lower/types_executed,1,operations,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,lower/assembly-requirements_reused,1,operations,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,lower/codegen_reused,1,operations,repair-result.json.gz
+wk-cache-faults-20261010,host diagnostic,tests_passed,81,tests,replay-failure-tests.txt.gz
+wk-20261010T033216Z,incomplete frozen trial,compile_checkpoint_rows,21322,functions,compile-checkpoint.jsonl.gz
+wk-20261010T033216Z,incomplete frozen trial,compiled,14077,bodies,compile-checkpoint.jsonl.gz
+wk-20261010T033216Z,interrupted before load preparation,cache_elapsed,728.401386459358,seconds,single-pass-interrupted.json.gz
+wk-20261010T033216Z,no completed admission timing,complete,False,boolean,single-pass-interrupted.json.gz
+wk-cache-hash-lock-20261010,host concurrency control,retained_global_lock_success,False,boolean,result.json.gz
+wk-cache-hash-lock-20261010,host concurrency control,independent_reads_success,True,boolean,result.json.gz
+wk-uart-transport-20261010,KVM UART only baudbase 115200,payload_bytes,262144,bytes,result.json.gz
+wk-uart-transport-20261010,KVM UART only baudbase 115200,elapsed_seconds,26.621714064851403,seconds,result.json.gz
+wk-uart-transport-20261010,KVM UART only baudbase 115200,transport_seconds,25.401754311285913,seconds,result.json.gz
+wk-uart-transport-20261010,KVM UART only baudbase 115200,exact_bytes,True,boolean,result.json.gz
+wk-uart-transport-20261010,KVM UART only baudbase 1843200,payload_bytes,262144,bytes,result.json.gz
+wk-uart-transport-20261010,KVM UART only baudbase 1843200,elapsed_seconds,53.278129022568464,seconds,result.json.gz
+wk-uart-transport-20261010,KVM UART only baudbase 1843200,transport_seconds,36.80788129940629,seconds,result.json.gz
+wk-uart-transport-20261010,KVM UART only baudbase 1843200,exact_bytes,True,boolean,result.json.gz
+wk-20261010T034428Z,warm tool restoration failure,completed,False,boolean,compressed build logs and watcher excerpt
+wk-20261010T034830Z,warm tool restoration failure,completed,False,boolean,compressed build logs and watcher excerpt
+wk-20261010T034940Z,warm tool restoration failure,completed,False,boolean,compressed build logs and watcher excerpt
+wk-20261010T035055Z,warm tool restoration failure,completed,False,boolean,compressed build logs and watcher excerpt
+wk-20261010T035138Z,warm tool restoration failure,completed,False,boolean,compressed build logs and watcher excerpt
+wk-20261010T035245Z,warm tool restoration failure,completed,False,boolean,compressed build logs and watcher excerpt
+wk-20261010T035406Z,warm tool restoration failure,completed,False,boolean,compressed build logs and watcher excerpt
