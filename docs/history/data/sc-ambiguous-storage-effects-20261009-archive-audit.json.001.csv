@@ -71,3 +71,5 @@ docs/history/data/sc-ambiguous-storage-effects-20261009-archive-audit.json.md,29
 docs/history/data/sc-ambiguous-storage-effects-20261009-archive-audit.json.md,30,prior_analysis,text,"This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here."
 docs/history/data/sc-ambiguous-storage-effects-20261009-archive-audit.json.md,31,prior_analysis,text,
 docs/history/data/sc-ambiguous-storage-effects-20261009-archive-audit.json.md,32,prior_analysis,text,CSV extracts: [sc-ambiguous-storage-effects-20261009-archive-audit.json.001.csv](sc-ambiguous-storage-effects-20261009-archive-audit.json.001.csv).
+sc-ambiguous-storage-effects-20261009-archive-audit.json,0,retention,freed_allocated_bytes,4096
+sc-ambiguous-storage-effects-20261009-archive-audit.json,0,retention,deleted_after_pushed_commit,bf10d9595d97d3c7ea78448e06e64bd1f69a6e57
