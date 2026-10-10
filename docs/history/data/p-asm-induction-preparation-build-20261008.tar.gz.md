@@ -21,4 +21,4 @@ The earlier extract said no observations were recovered because target-named gzi
 
 ## Retention
 
-The extraction limitation is resolved. Raw can be retired after this analysis and its CSV are pushed.
+Raw removed after this analysis and its CSV were pushed (commit `6cba30ea`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
