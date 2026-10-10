@@ -1,23 +1,34 @@
 # Whole-image type rules
 
-Last completed WK `212020`: **2,829 own-body / 2,602 closure-complete**; +20 admissions (21 gained/one lost), without per-rule attribution. The loss is unmeasured (U jump limit). Seven V repairs cover four original losses; four later drivers compile, admission pending.
+Last completed WK `212020`: **2,829 own-body / 2,602 closure-complete**;
++20 (21 gained/one lost), no per-rule attribution. Loss unmeasured (U jump
+limit). Seven repairs cover four original losses; four later drivers compile,
+admission pending.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
-| Inline bound public aggregate-result calls; retain exported definitions/prototypes and source-write attribution | Pending WK; from 36 recorded call-result compiler failures. Focused `bpf_mkobj_ops` / `make_bad_inode` now emit 174 slots each; `adjust_scalar_min_max_vals` still fails on wide multiply/aggregate intrinsics | 4,096 separate native/eBPF KVM pairs, zero differences across six words, nested public returns and volatile writes; scalar containing global admitted, 38 processed instructions. 18 host eligibility/effect cases and 1,024 native pairs pass |
-| Fold chained addresses and dense homogeneous integer record tables using the complete modular byte offset | Pending WK; two recorded offset failures. `base64_encode` / `HUF_selectDecoder` lose nine/four loads; bodies grow 132→1,068 / 27→458 slots. Targeted stock admission confirms the decoder body; base64 execution remains untested | Original `HUF_selectDecoder`: 4,096 separate native/eBPF KVM pairs, zero differences, all 16 rows and both returns; independent global success, 7,330 processed instructions. Generic control: 4,096 matching pairs, three globals admitted. 1,290 new host cases/eight exclusions pass |
-| Immutable nested-array modular offsets; original addresses/NULL; adjacent-cell coalescing | Pending WK: `inat_get_escape_attribute` / `inat_get_group_attribute`, four reads removed; 38→103 / 43→432 slots | 4,096 separate native/eBPF KVM pairs, zero differences across six words; three globals admitted, 297 processed; 181 host pairs, nine exclusions |
-| Remove native extension promises from independent integer formals; preserve widths/caller extensions | Pending WK: `inat_get_opcode_attribute` / `inat_get_last_prefix_id`, byte masks; unchanged 7/11 slots | 4,096 separate KVM pairs, zero differences across six words; three globals admitted, 46 processed; byte baseline rejects; signed-offset rejection retained |
-| Pack narrow immutable cells into ≤32 scalar words | Pending WK: `put_dec_trunc8` / `put_dec_full8`, eight reads removed; 60→451 / 45→457 slots | 8,192 separate KVM pairs, zero differences across six words; three globals admitted, 21,013 processed; 867 host cases/exclusions |
-| Inline private aggregate returns before extraction; preserve calls/scopes/write declarations | Pending WK: `vsnprintf`, `bstr_printf` emit BPF; standalone aggregate exports unsupported; four repaired drivers compile | 4,096 separate KVM pairs, zero differences across six words; two globals admitted, 40 processed; 1,024 host pairs/eligibility checks |
-| Packed-reader candidate, deferred to U's memory model | 0 claimed | LLVM diagnostic only; differential test unrun |
+| Inline bound public aggregate results; retain exports/prototypes/write attribution | Pending WK: 36 recorded failures; `bpf_mkobj_ops` / `make_bad_inode` emit 174 slots each; `adjust_scalar_min_max_vals` still fails wide multiply/aggregate intrinsics | 4,096 separate native/BPF KVM pairs, zero differences/six words, nested returns/volatile writes; containing global admitted, 38 processed; 18 host cases/1,024 native pairs |
+| Chained addresses/dense homogeneous integer tables; complete modular byte offset | Pending WK: `base64_encode` / `HUF_selectDecoder` remove nine/four loads; 132→1,068 / 27→458 slots. Decoder admitted; base64 execution untested | Original decoder: 4,096 separate native/BPF KVM pairs, zero differences, 16 rows/both returns; global admitted, 7,330 processed. Generic: 4,096 matching pairs/three globals admitted; 1,290 host cases/eight exclusions |
+| Nested-array modular offsets; original addresses/NULL; adjacent-cell coalescing | Pending WK: `inat_get_escape_attribute` / `inat_get_group_attribute`, four reads removed; 38→103 / 43→432 slots | 4,096 separate KVM pairs, zero differences/six words; three globals admitted, 297 processed; 181 host pairs/nine exclusions |
+| Remove native extension promises from independent integer formals; retain widths/caller extensions | Pending WK: `inat_get_opcode_attribute` / `inat_get_last_prefix_id` byte masks; unchanged 7/11 slots | 4,096 separate KVM pairs, zero differences/six words; three globals admitted, 46 processed; byte baseline rejects; separate signed-offset failure retained |
+| Pack narrow immutable cells into ≤32 scalar words | Pending WK: `put_dec_trunc8` / `put_dec_full8`, eight reads removed; 60→451 / 45→457 slots | 8,192 separate KVM pairs, zero differences/six words; three globals admitted, 21,013 processed; 867 host cases/exclusions |
+| Inline private aggregate returns; preserve calls/scopes/writes | Pending WK: `vsnprintf`, `bstr_printf` emit BPF; standalone aggregate exports unsupported; four repaired drivers compile | 4,096 separate KVM pairs, zero differences/six words; two globals admitted, 40 processed; 1,024 host pairs/eligibility checks |
+| Packed-reader candidate deferred to U's memory model | 0 claimed | LLVM only; differential unrun |
 | Frozen pointer/address words through closed read graphs | Pending WK: `perf_event_groups_first`, four checked reads | Existing 4,096 separate KVM pairs, zero differences; globals/readers admitted |
-| Promoted pointers through real private callers | Pending WK: `perf_event_groups_first`, actual register/prototype retained | Existing 4,096 KVM pairs, zero differences |
+| Promoted pointers through real private callers | Pending WK: `perf_event_groups_first` register/prototype retained | Existing 4,096 KVM pairs, zero differences |
 | Dynamically indexed complete scalar cells | Pending WK: `inactive_is_low`, two checked reads | Existing 4,096 KVM pairs, zero differences |
 
-Stock limits unchanged. **Open:** whole-image gains, driver regressions, U's typed-memory result. Focused controls establish neither whole-image admission nor boot. Memory-read rules retain their writer, escape, atomic, unknown-call and annotation exclusions; result inlining preserves source effects.
+Stock limits unchanged. **Open:** full-image gains, driver regressions, typed-memory result.
+Focused controls establish neither image admission nor boot. Read rules retain
+writer/escape/atomic/unknown-call/annotation exclusions; result inlining preserves effects.
 
-Raw: [bound public results](../../results/v-pure-results-20261010.tar.gz) (three affected core units, frozen compilers, host checks, separate KVM logs and missing-global failure), [results/v-type-next-20261010.tar.gz](../../results/v-type-next-20261010.tar.gz) (two affected WK units/stages, frozen compilers, host checks, separate KVM logs, target-order failure and restricted input samples), [nested tables](../../results/v-nested-tables-20261010.tar.gz), [scalar ABI](../../results/v-table-fields-20261010.tar.gz), [packed tables](../../results/v-packed-tables-20261010.tar.gz), [aggregate returns](../../results/v-register-results-20261010.tar.gz), [packed-read diagnostic](../../results/v-packed-read-checkpoint-20261010.tar.gz), [frozen reads](../../results/v-frozen-pointer-reads-20261010.tar.gz).
-
-[Full table, exclusions, failures and evidence descriptions](../../docs/history/2026-10-10-v-verifier-rounds.md#nested-table-report-before-condensation).
-[Preservation audit](../../results/docs-cleanup-v-nested-report-20261010.tar.gz).
+Raw: [public results](../../results/v-pure-results-20261010.tar.gz),
+[chained tables](../../results/v-type-next-20261010.tar.gz),
+[nested tables](../../results/v-nested-tables-20261010.tar.gz),
+[scalar ABI](../../results/v-table-fields-20261010.tar.gz),
+[packed tables](../../results/v-packed-tables-20261010.tar.gz),
+[private returns](../../results/v-register-results-20261010.tar.gz),
+[packed diagnostic](../../results/v-packed-read-checkpoint-20261010.tar.gz),
+[frozen reads](../../results/v-frozen-pointer-reads-20261010.tar.gz).
+[Full table/failures/exclusions/evidence descriptions](../../docs/history/2026-10-10-v-verifier-rounds.md#public-results-and-chained-tables-report-before-condensation).
+[Preservation audit](../../results/docs-cleanup-v-public-report-20261010.tar.gz).
