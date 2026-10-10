@@ -51,6 +51,19 @@ global control does not claim that arbitrary stack-array indexing admits.
 
 Preserving the original pointer addition could retain both Linux address semantics and the operations stock checks understand, but needs a generic backend/compiler treatment and independent negative controls. Raising verifier permissions for pointer OR would change the proof model. Moving the fixture array to a global required little effort and isolated the intended atomic question, but changes storage and supplies no kernel stack-index repair. This control measures no runtime improvement.
 
+The later constant-address dispatch preserves the original allocation and
+executes only the source-selected integer load, retaining its metadata and
+avoiding reads of uninitialized neighboring cells. It costs branch/code
+growth and late-pass analysis; the existing 32-row threshold limits that
+expansion. A backend treatment that retains pointer addition could avoid
+dispatch, but was not implemented or compared here. Blanket scalar masking,
+moving Linux's array or speculating every cell would need different source
+proofs. The repaired scoped object has 419 translated instructions versus
+508 before, including the test entry; those sizes and admission do not
+establish runtime speed. These trade-offs follow the
+[implemented repair and controls](../../experiments/v-verifier/STACK-ARRAY-REGRESSION-20261010.md)
+under [design P2–P4/P6](../design.md).
+
 ## Decision and rule location
 
 [Design Compilation and Verification](../design.md) require generic faithful lowering into stock-supported operations. The [prototype report](../../experiments/proto/stack-barrier-entry/README.md) retains this rejected baseline and labels its replacement as a diagnostic. The initial prototype implemented no product repair; the later compiler repair and its measured subset are recorded above.
@@ -58,6 +71,12 @@ Preserving the original pointer addition could retain both Linux address semanti
 ## Notice it early
 
 Load the no-change baseline first and inspect its emitted pointer operations. Establish which operation first rejects before attributing the failure to an atomic or a range change.
+
+After optimization, inspect selected stack addresses in the actual BPF
+object. Compare the old and repaired real global load verdicts, exercise
+out-of-range source returns in host controls, and keep volatile, atomic and
+pointer-valued exclusions visible. A focused recovery must await its
+containing WK run before replacing the published whole-image loss.
 
 ## Related lessons
 

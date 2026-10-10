@@ -11,24 +11,14 @@ The representative producer/store/equality control matches 4,096 separate native
 Completed WK `073245` gains admission for eight former FUNC_PROTO cases
 listed in the [relay analysis/CSV](../../experiments/v-verifier/CODE-FORWARDING-20261010.md).
 This is the observed cohort delta among mixed compiler artifacts, not exclusive
-per-rule attribution. The next ABI obstruction is forwarding to a known
-code-only formal. An initial extension still failed the leaf-first relay test:
-rewriting the storing leaf inserted packet uses before its caller was analyzed.
-Computing the complete graph before any callable rewrite removes that order
-dependence. Reversed-order, extracted-declaration and changed-body tests pass;
-unknown invocation, memory access, constrained calls and stale descriptors
-remain excluded. Each available reached body is rechecked.
-
-The scoped `irq_domain_set_info` baseline still rejects stack arguments when
-using its own preparation. Candidate preparation permits compilation through
-the original handler formals; supplying that candidate preparation to both
-versions misleadingly made both emit. Retaining each version's actual
-preparation exposes the difference. Six generic exports match 4,096 separate
-native/eBPF KVM pairs, including producer/relay effects and equality; next WK
-admission remains pending. Raw `results/v-code-forwarding-20261010.tar.gz`
-retains the pass-order failure, both preparation comparisons and successful
-controls. No target identity, data-pointer provenance or write authority was
-added.
+per-rule attribution. Known code-only relays now use the same transport;
+available reached bodies are rechecked and unsupported uses remain excluded.
+The distinct [callee-rewrite ordering trap](callee-rewrite-invalidated-caller-use-analysis.md)
+and [candidate-preparation comparison trap](candidate-preparation-changed-baseline.md)
+have their own evidence and trade-offs. Their scoped Linux result is emission
+only; separate representative KVM executions and pending WK credit retain
+their own scope. No target identity, data-pointer provenance or write authority
+was added.
 
 ## Root cause
 
