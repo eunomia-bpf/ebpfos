@@ -1,5 +1,7 @@
 # m2-busybox-percpu-dec-20261002.tar.gz
 
+Header audit, 2026-10-10: 2 table(s) have a data record where the original reader assumed a header. Their counts in the primary CSV are corrected to include that record; `first_data_record` preserves its cells. `later_rows_with_inferred_keys` retains the earlier positional interpretation and must not be read as named source columns. Duplicate inferred keys can have lost later cells; this is an extraction limit, not a source verdict. The raw archive was already removed before this defect was found; no fresh reread is claimed. See [m2-busybox-percpu-dec-20261002.tar.gz.header-audit.csv](m2-busybox-percpu-dec-20261002.tar.gz.header-audit.csv) and [the lesson](../../lessons/headerless-result-tables.md).
+
 Recorded 2026-10-10 from `results/m2-busybox-percpu-dec-20261002.tar.gz`. Run date 2026-10-02 (name); lane M2; stored allocation 33,058,816 bytes.
 
 The existing committed analysis describes the experiment and its inputs:

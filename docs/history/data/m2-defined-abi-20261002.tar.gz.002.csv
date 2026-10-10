@@ -83,18 +83,18 @@ m2-defined-abi-20261002/all-packed/work/49485/p_lower.log,1,field,unmapped,0
 m2-defined-abi-20261002/all-packed/work/49485/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
 m2-defined-abi-20261002/all-packed/work/49485/p_lower.log,2,field,changed,0
 m2-defined-abi-20261002/all-packed/work/22043/codegen.log,1,observation,text,"error: kernel-src/include/linux/fs.h:3588:9: in function nfs_do_filldir void (ptr, ptr): 0x59fdebc1d9e0: i64,ch = load<(load (s64) from %ir.<badref>)> 0x59fde9d97590, 0x59fdebc1d510, undef:i64, kernel-src/include/linux/fs.h:3588:14 @[ kernel-src/fs/nfs/dir.c:1108:8 ] too many arguments"
-m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,rows,0
-m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,columns.length,7
-m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,columns[0],asm
-m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,columns[1],bW92cSAlZ3M6JHsxOmF9LCAkMA==
-m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,columns[2],PXIsaSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=
-m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,columns[3],aTY0IChwdHIp
-m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,columns[4],nfs_do_filldir
-m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,columns[5],0
-m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,columns[6],call
+m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,rows,1
+m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,first_data_record.length,7
+m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,first_data_record[0],asm
+m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,first_data_record[1],bW92cSAlZ3M6JHsxOmF9LCAkMA==
+m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,first_data_record[2],PXIsaSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=
+m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,first_data_record[3],aTY0IChwdHIp
+m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,first_data_record[4],nfs_do_filldir
+m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,first_data_record[5],0
+m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,first_data_record[6],call
 m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,malformed_rows,0
 m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,outcomes.length,0
-m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,small_rows.length,0
+m2-defined-abi-20261002/all-packed/work/22043/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 m2-defined-abi-20261002/all-packed/work/22043/p_lower.log,1,observation,text,P_X86_LOWER changed=1 unmapped=0
 m2-defined-abi-20261002/all-packed/work/22043/p_lower.log,1,field,changed,1
 m2-defined-abi-20261002/all-packed/work/22043/p_lower.log,1,field,unmapped,0

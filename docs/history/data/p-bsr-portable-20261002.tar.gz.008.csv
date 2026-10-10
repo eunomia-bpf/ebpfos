@@ -5664,18 +5664,18 @@ p-bsr-portable-20261002/released-vmlinux-codegen/work/7851/p_lower.log,2,observa
 p-bsr-portable-20261002/released-vmlinux-codegen/work/7851/p_lower.log,2,field,changed,0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/codegen.log,1,observation,text,"error: <unknown>:0:0: in function tcp_select_initial_window void (ptr, i32, i32, ptr, ptr, i32, ptr, i32): stack arguments are not supported"
 p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/codegen.log,3,observation,text,"error: kernel-src/net/ipv4/tcp_output.c:229:1: in function f_probe_entry i32 (ptr): 0x5b4b30451160: i64 = GlobalAddress<ptr @tcp_select_initial_window> 0, kernel-src/net/ipv4/tcp_output.c:229:1 too many arguments"
-p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,columns[1],YnNybCAkMSwkMA==
-p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,columns[3],aTMyIChpMzIsIGkzMik=
-p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,columns[4],tcp_select_initial_window
-p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,first_data_record[1],YnNybCAkMSwkMA==
+p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,first_data_record[3],aTMyIChpMzIsIGkzMik=
+p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,first_data_record[4],tcp_select_initial_window
+p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/p_lower.log,1,observation,text,P_X86_LOWER changed=1 unmapped=0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/p_lower.log,1,field,changed,1
 p-bsr-portable-20261002/released-vmlinux-codegen/work/45925/p_lower.log,1,field,unmapped,0
@@ -5733,18 +5733,18 @@ p-bsr-portable-20261002/released-vmlinux-codegen/work/2006/p_lower.log,2,observa
 p-bsr-portable-20261002/released-vmlinux-codegen/work/2006/p_lower.log,2,field,changed,0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/codegen.log,1,observation,text,"error: kernel-src/kernel/bpf/tnum.c:36:1: in function tnum_range { i64, i64 } (i64, i64): aggregate returns are not supported"
 p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/codegen.log,3,observation,text,error: kernel-src/kernel/bpf/tnum.c:22:1: in function f_probe_entry i32 (ptr): only small returns supported
-p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,columns[1],YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,columns[3],aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,columns[4],tnum_range
-p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,first_data_record[1],YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,first_data_record[3],aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,first_data_record[4],tnum_range
+p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/p_lower.log,1,observation,text,P_X86_LOWER changed=1 unmapped=0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/p_lower.log,1,field,changed,1
 p-bsr-portable-20261002/released-vmlinux-codegen/work/12002/p_lower.log,1,field,unmapped,0
@@ -5807,50 +5807,50 @@ p-bsr-portable-20261002/released-vmlinux-codegen/work/16970/p_lower.log,2,observ
 p-bsr-portable-20261002/released-vmlinux-codegen/work/16970/p_lower.log,2,field,changed,0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/codegen.log,1,observation,text,"error: <unknown>:0:0: in function gen_pool_first_fit_order_align i64 (ptr, i64, i64, i32, ptr, ptr, i64): stack arguments are not supported"
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/codegen.log,3,observation,text,"error: kernel-src/lib/genalloc.c:729:1: in function f_probe_entry i32 (ptr): 0x652a817ae330: i64 = GlobalAddress<ptr @gen_pool_first_fit_order_align> 0, kernel-src/lib/genalloc.c:729:1 too many arguments"
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,rows,2
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,columns[1],YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,columns[3],aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,columns[4],gen_pool_first_fit_order_align
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,rows,3
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,first_data_record[1],YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,first_data_record[3],aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,first_data_record[4],gen_pool_first_fit_order_align
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows.length,2
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[0].asm,asm
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[0].YnNycSAkMSwkezA6cX0=,dHpjbnQgJDEsJDA=
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[0].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIscix+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[0].aTMyIChpNjQsIGkzMik=,aTY0IChpNjQp
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[0].gen_pool_first_fit_order_align,gen_pool_first_fit_order_align
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[0].0,0
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[0].call,call
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[1].asm,asm
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[1].YnNycSAkMSwkezA6cX0=,dHpjbnQgJDEsJDA=
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[1].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIscix+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[1].aTMyIChpNjQsIGkzMik=,aTY0IChpNjQp
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[1].gen_pool_first_fit_order_align,gen_pool_first_fit_order_align
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[1].0,0
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,small_rows[1].call,call
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys.length,2
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[0].asm,asm
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[0].YnNycSAkMSwkezA6cX0=,dHpjbnQgJDEsJDA=
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[0].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIscix+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[0].aTMyIChpNjQsIGkzMik=,aTY0IChpNjQp
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[0].gen_pool_first_fit_order_align,gen_pool_first_fit_order_align
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[0].0,0
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[0].call,call
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[1].asm,asm
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[1].YnNycSAkMSwkezA6cX0=,dHpjbnQgJDEsJDA=
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[1].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIscix+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[1].aTMyIChpNjQsIGkzMik=,aTY0IChpNjQp
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[1].gen_pool_first_fit_order_align,gen_pool_first_fit_order_align
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[1].0,0
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/forms.tsv,0,json,later_rows_with_inferred_keys[1].call,call
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/p_lower.log,1,observation,text,P_X86_LOWER changed=3 unmapped=0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/p_lower.log,1,field,changed,3
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/p_lower.log,1,field,unmapped,0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29136/p_lower.log,2,field,changed,0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/codegen.log,1,observation,text,"error: kernel-src/lib/crypto/mpi/mpicoder.c:184:3: in function mpi_read_buffer i32 (ptr, ptr, i32, ptr, ptr): A call to built-in function 'memcpy' is not supported."
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,columns[1],YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,columns[3],aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,columns[4],mpi_read_buffer
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,first_data_record[1],YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,first_data_record[3],aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,first_data_record[4],mpi_read_buffer
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/p_lower.log,1,observation,text,P_X86_LOWER changed=4 unmapped=0
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/p_lower.log,1,field,changed,4
 p-bsr-portable-20261002/released-vmlinux-codegen/work/29010/p_lower.log,1,field,unmapped,0
@@ -6991,18 +6991,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/split.log,68,field,seconds,
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/codegen.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 1873685"
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/codegen.log,5,observation,text,note: !srcloc = 1873685
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,columns[1],YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,columns[3],aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,columns[4],round_pipe_size
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,first_data_record[1],YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,first_data_record[3],aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,first_data_record[4],round_pipe_size
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/p_lower.log,1,field,unmapped,1
@@ -7010,18 +7010,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/p_lower.log,2,ob
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/17001/p_lower.log,2,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/codegen.log,4,observation,text,note: !srcloc = 464954
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,columns[1],YnNybCAkMSwkMA==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,columns[3],aTMyIChpMzIsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,columns[4],reciprocal_value
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,first_data_record[1],YnNybCAkMSwkMA==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,first_data_record[3],aTMyIChpMzIsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,first_data_record[4],reciprocal_value
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/p_lower.log,1,field,unmapped,1
@@ -7029,18 +7029,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/p_lower.log,2,ob
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28907/p_lower.log,2,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/codegen.log,4,observation,text,note: !srcloc = 1531764
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,columns[1],YnNybCAkMSwkMA==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,columns[3],aTMyIChpMzIsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,columns[4],sched_init_granularity
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,first_data_record[1],YnNybCAkMSwkMA==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,first_data_record[3],aTMyIChpMzIsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,first_data_record[4],sched_init_granularity
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/p_lower.log,1,field,unmapped,1
@@ -7049,18 +7049,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5890/p_lower.log,2,fie
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/codegen.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 481126"
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/codegen.log,5,observation,text,note: !srcloc = 481126
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,columns[1],YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,columns[3],aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,columns[4],tnum_step
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,first_data_record[1],YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,first_data_record[3],aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,first_data_record[4],tnum_step
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/p_lower.log,1,field,unmapped,1
@@ -7068,18 +7068,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/p_lower.log,2,ob
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/12027/p_lower.log,2,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/codegen.log,4,observation,text,note: !srcloc = 653367
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,columns[1],YnNybCAkMSwkMA==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,columns[3],aTMyIChpMzIsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,columns[4],ata_xfer_mask2mode
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,first_data_record[1],YnNybCAkMSwkMA==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,first_data_record[3],aTMyIChpMzIsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,first_data_record[4],ata_xfer_mask2mode
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/p_lower.log,1,field,unmapped,1
@@ -7087,18 +7087,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/p_lower.log,2,ob
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37928/p_lower.log,2,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/codegen.log,4,observation,text,note: !srcloc = 1531764
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,columns[1],YnNybCAkMSwkMA==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,columns[3],aTMyIChpMzIsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,columns[4],sched_update_scaling
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,first_data_record[1],YnNybCAkMSwkMA==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,first_data_record[3],aTMyIChpMzIsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,first_data_record[4],sched_update_scaling
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/p_lower.log,1,field,unmapped,1
@@ -7106,18 +7106,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/p_lower.log,2,obs
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5896/p_lower.log,2,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/codegen.log,4,observation,text,note: !srcloc = 466246
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,columns[1],YnNybCAkMSwkMA==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,columns[3],aTMyIChpMzIsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,columns[4],__clzsi2
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,first_data_record[1],YnNybCAkMSwkMA==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,first_data_record[3],aTMyIChpMzIsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,first_data_record[4],__clzsi2
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/p_lower.log,1,field,unmapped,1
@@ -7126,18 +7126,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28725/p_lower.log,2,fi
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/codegen.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 467313"
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/codegen.log,5,observation,text,note: !srcloc = 467313
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,columns[1],YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,columns[3],aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,columns[4],__clzdi2
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,first_data_record[1],YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,first_data_record[3],aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,first_data_record[4],__clzdi2
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/p_lower.log,1,field,unmapped,1
@@ -7146,18 +7146,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/28726/p_lower.log,2,fi
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/codegen.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 1052883"
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/codegen.log,5,observation,text,note: !srcloc = 1052883
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,columns[1],YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,columns[3],aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,columns[4],mpihelp_divmod_1
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,first_data_record[1],YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,first_data_record[3],aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,first_data_record[4],mpihelp_divmod_1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29033/p_lower.log,1,field,unmapped,1
@@ -7169,25 +7169,25 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/codegen.log,5,ob
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/codegen.log,6,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 506306"
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/codegen.log,7,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/codegen.log,10,observation,text,note: !srcloc = 506306
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,rows,1
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,columns[1],YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,columns[3],aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,columns[4],pci_rebar_bytes_to_size
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,rows,2
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,first_data_record[1],YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,first_data_record[3],aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,first_data_record[4],pci_rebar_bytes_to_size
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,small_rows.length,1
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,small_rows[0].asm,asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,small_rows[0].YnNycSAkMSwkezA6cX0=,YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,small_rows[0].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,small_rows[0].aTMyIChpNjQsIGkzMik=,aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,small_rows[0].pci_rebar_bytes_to_size,pci_rebar_bytes_to_size
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,small_rows[0].0,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,small_rows[0].call,call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,later_rows_with_inferred_keys.length,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,later_rows_with_inferred_keys[0].asm,asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,later_rows_with_inferred_keys[0].YnNycSAkMSwkezA6cX0=,YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,later_rows_with_inferred_keys[0].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,later_rows_with_inferred_keys[0].aTMyIChpNjQsIGkzMik=,aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,later_rows_with_inferred_keys[0].pci_rebar_bytes_to_size,pci_rebar_bytes_to_size
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,later_rows_with_inferred_keys[0].0,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/forms.tsv,0,json,later_rows_with_inferred_keys[0].call,call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=2
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/p_lower.log,1,field,unmapped,2
@@ -7195,18 +7195,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/p_lower.log,2,ob
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29996/p_lower.log,2,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/codegen.log,4,observation,text,note: !srcloc = 1531764
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,columns[1],YnNybCAkMSwkMA==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,columns[3],aTMyIChpMzIsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,columns[4],rq_online_fair
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,first_data_record[1],YnNybCAkMSwkMA==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,first_data_record[3],aTMyIChpMzIsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,first_data_record[4],rq_online_fair
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/p_lower.log,1,field,unmapped,1
@@ -7214,18 +7214,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/p_lower.log,2,obs
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/5911/p_lower.log,2,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/codegen.log,4,observation,text,note: !srcloc = 904315
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,columns[1],YnNybCAkMSwkMA==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,columns[3],aTMyIChpMzIsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,columns[4],param_set_hashtbl_sz
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,first_data_record[1],YnNybCAkMSwkMA==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,first_data_record[3],aTMyIChpMzIsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,first_data_record[4],param_set_hashtbl_sz
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/p_lower.log,1,field,unmapped,1
@@ -7234,18 +7234,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/48247/p_lower.log,2,fi
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/codegen.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 521252"
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/codegen.log,5,observation,text,note: !srcloc = 521252
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,columns[1],YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,columns[3],aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,columns[4],cpu_has_xfeatures
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,first_data_record[1],YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,first_data_record[3],aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,first_data_record[4],cpu_has_xfeatures
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/p_lower.log,1,field,unmapped,1
@@ -7254,18 +7254,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/2006/p_lower.log,2,fie
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/codegen.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 1052883"
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/codegen.log,5,observation,text,note: !srcloc = 1052883
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,columns[1],YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,columns[3],aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,columns[4],mpihelp_mod_1
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,first_data_record[1],YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,first_data_record[3],aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,first_data_record[4],mpihelp_mod_1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/p_lower.log,1,field,unmapped,1
@@ -7273,18 +7273,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/p_lower.log,2,ob
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/29031/p_lower.log,2,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/codegen.log,4,observation,text,note: !srcloc = 653367
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,columns[1],YnNybCAkMSwkMA==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,columns[3],aTMyIChpMzIsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,columns[4],ata_mode_string
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,first_data_record[1],YnNybCAkMSwkMA==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,first_data_record[3],aTMyIChpMzIsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,first_data_record[4],ata_mode_string
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/37978/p_lower.log,1,field,unmapped,1
@@ -7295,25 +7295,25 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/codegen.log,2,ob
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/codegen.log,5,observation,text,note: !srcloc = 1776496
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/codegen.log,6,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/codegen.log,9,observation,text,note: !srcloc = 1775429
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,rows,1
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,columns[1],YnNybCAkMSwkMA==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,columns[3],aTMyIChpMzIsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,columns[4],kmalloc_size_roundup
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,rows,2
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,first_data_record[1],YnNybCAkMSwkMA==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,first_data_record[3],aTMyIChpMzIsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,first_data_record[4],kmalloc_size_roundup
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,small_rows.length,1
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,small_rows[0].asm,asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,small_rows[0].YnNybCAkMSwkMA==,YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,small_rows[0].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,small_rows[0].aTMyIChpMzIsIGkzMik=,aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,small_rows[0].kmalloc_size_roundup,kmalloc_size_roundup
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,small_rows[0].0,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,small_rows[0].call,call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,later_rows_with_inferred_keys.length,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,later_rows_with_inferred_keys[0].asm,asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,later_rows_with_inferred_keys[0].YnNybCAkMSwkMA==,YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,later_rows_with_inferred_keys[0].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,later_rows_with_inferred_keys[0].aTMyIChpMzIsIGkzMik=,aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,later_rows_with_inferred_keys[0].kmalloc_size_roundup,kmalloc_size_roundup
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,later_rows_with_inferred_keys[0].0,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/forms.tsv,0,json,later_rows_with_inferred_keys[0].call,call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=2
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/14824/p_lower.log,1,field,unmapped,2
@@ -7334,46 +7334,46 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/codegen.log,20,o
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/codegen.log,21,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 481126"
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/codegen.log,22,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/codegen.log,25,observation,text,note: !srcloc = 481126
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,rows,4
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,columns[1],YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,columns[3],aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,columns[4],reg_bounds_sync
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,rows,5
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,first_data_record[1],YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,first_data_record[3],aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,first_data_record[4],reg_bounds_sync
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows.length,4
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[0].asm,asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[0].YnNycSAkMSwkezA6cX0=,YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[0].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[0].aTMyIChpNjQsIGkzMik=,aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[0].reg_bounds_sync,reg_bounds_sync
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[0].0,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[0].call,call
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[1].asm,asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[1].YnNycSAkMSwkezA6cX0=,YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[1].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[1].aTMyIChpNjQsIGkzMik=,aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[1].reg_bounds_sync,__reg_deduce_bounds
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[1].0,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[1].call,call
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[2].asm,asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[2].YnNycSAkMSwkezA6cX0=,YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[2].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[2].aTMyIChpNjQsIGkzMik=,aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[2].reg_bounds_sync,__update_reg_bounds
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[2].0,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[2].call,call
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[3].asm,asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[3].YnNycSAkMSwkezA6cX0=,YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[3].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[3].aTMyIChpNjQsIGkzMik=,aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[3].reg_bounds_sync,__update_reg_bounds
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[3].0,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,small_rows[3].call,call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys.length,4
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[0].asm,asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[0].YnNycSAkMSwkezA6cX0=,YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[0].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[0].aTMyIChpNjQsIGkzMik=,aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[0].reg_bounds_sync,reg_bounds_sync
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[0].0,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[0].call,call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[1].asm,asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[1].YnNycSAkMSwkezA6cX0=,YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[1].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[1].aTMyIChpNjQsIGkzMik=,aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[1].reg_bounds_sync,__reg_deduce_bounds
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[1].0,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[1].call,call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[2].asm,asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[2].YnNycSAkMSwkezA6cX0=,YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[2].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[2].aTMyIChpNjQsIGkzMik=,aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[2].reg_bounds_sync,__update_reg_bounds
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[2].0,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[2].call,call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[3].asm,asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[3].YnNycSAkMSwkezA6cX0=,YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[3].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[3].aTMyIChpNjQsIGkzMik=,aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[3].reg_bounds_sync,__update_reg_bounds
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[3].0,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/forms.tsv,0,json,later_rows_with_inferred_keys[3].call,call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=5
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/p_lower.log,1,field,unmapped,5
@@ -7382,18 +7382,18 @@ p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/11770/p_lower.log,2,fi
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/codegen.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 1476787"
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/codegen.log,5,observation,text,note: !srcloc = 1476787
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,rows,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,columns[1],YnNycSAkMSwkezA6cX0=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,columns[3],aTMyIChpNjQsIGkzMik=
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,columns[4],fault_around_bytes_set
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,rows,1
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,first_data_record[1],YnNycSAkMSwkezA6cX0=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,first_data_record[3],aTMyIChpNjQsIGkzMik=
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,first_data_record[4],fault_around_bytes_set
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,small_rows.length,0
+p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=1
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/p_lower.log,1,field,changed,0
 p-bsr-portable-20261002/old-verified-vmlinux-codegen/work/15134/p_lower.log,1,field,unmapped,1
@@ -7884,25 +7884,25 @@ p-bsr-portable-20261002/old-brd-codegen/split.log,2,observation,text,unit 0 seco
 p-bsr-portable-20261002/old-brd-codegen/split.log,2,field,seconds,1.492067e-02
 p-bsr-portable-20261002/old-brd-codegen/work/0/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
 p-bsr-portable-20261002/old-brd-codegen/work/0/codegen.log,4,observation,text,note: !srcloc = 1042291
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,rows,1
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,columns.length,7
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,columns[0],asm
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,columns[1],YnNybCAkMSwkMA==
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,columns[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,columns[3],aTMyIChpMzIsIGkzMik=
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,columns[4],init_module
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,columns[5],0
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,columns[6],call
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,rows,2
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,first_data_record.length,7
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,first_data_record[0],asm
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,first_data_record[1],YnNybCAkMSwkMA==
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,first_data_record[2],PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,first_data_record[3],aTMyIChpMzIsIGkzMik=
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,first_data_record[4],init_module
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,first_data_record[5],0
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,first_data_record[6],call
 p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,malformed_rows,0
 p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,outcomes.length,0
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,small_rows.length,1
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,small_rows[0].asm,asm
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,small_rows[0].YnNybCAkMSwkMA==,LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrIGRlY2wgJDA=
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,small_rows[0].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PSptLD17QGNjZX0sKm0sfnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,small_rows[0].aTMyIChpMzIsIGkzMik=,aTggKHB0ciwgcHRyKQ==
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,small_rows[0].init_module,brd_cleanup
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,small_rows[0].0,1
-p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,small_rows[0].call,call
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,later_rows_with_inferred_keys.length,1
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,later_rows_with_inferred_keys[0].asm,asm
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,later_rows_with_inferred_keys[0].YnNybCAkMSwkMA==,LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrIGRlY2wgJDA=
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,later_rows_with_inferred_keys[0].PXIsciwwLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PSptLD17QGNjZX0sKm0sfnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,later_rows_with_inferred_keys[0].aTMyIChpMzIsIGkzMik=,aTggKHB0ciwgcHRyKQ==
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,later_rows_with_inferred_keys[0].init_module,brd_cleanup
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,later_rows_with_inferred_keys[0].0,1
+p-bsr-portable-20261002/old-brd-codegen/work/0/forms.tsv,0,json,later_rows_with_inferred_keys[0].call,call
 p-bsr-portable-20261002/old-brd-codegen/work/0/p_lower.log,1,observation,text,P_X86_LOWER changed=1 unmapped=1
 p-bsr-portable-20261002/old-brd-codegen/work/0/p_lower.log,1,field,changed,1
 p-bsr-portable-20261002/old-brd-codegen/work/0/p_lower.log,1,field,unmapped,1

@@ -1,0 +1,3 @@
+member,old_count_excluding_first,corrected_records,first_data_record,duplicate_inferred_keys,recovery_limit,raw_status
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/forms.tsv,24,25,"[""module_asm"", ""LnNlY3Rpb24JIi5pbml0Y2FsbDYuaW5pdCIsICJhIgkJ"", """", """", ""<module>"", ""1"", ""module""]",1,some later cells may have been overwritten by duplicate inferred keys,raw already removed; no fresh reread
+m3-vblk-drain-20261002/provider/route.tsv,0,1,"[""virtblk_done"", ""init_vq"", ""virtblk_remove,virtblk_freeze,virtblk_reset_prepare"", ""virtio_blk_vq"", ""24"", ""0"", ""8""]",0,first record restored; later cells retain inferred-key coordinates,raw already removed; no fresh reread

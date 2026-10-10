@@ -5237,18 +5237,18 @@ m2-defined-abi-20261002/module-control/split.log,5,field,seconds,2.812038e-02
 m2-defined-abi-20261002/module-control/work/19/codegen.log,1,observation,text,"error: kernel-src/fs/efivarfs/super.c:304:9: in function efivarfs_callback i32 (ptr, i64, i64, i64, ptr): 0x57be4bbbef70: i64 = GlobalAddress<ptr @efivarfs_create_dentry> 0, kernel-src/fs/efivarfs/super.c:304:9 too many arguments"
 m2-defined-abi-20261002/module-control/work/19/codegen.log,3,observation,text,"error: <unknown>:0:0: in function efivarfs_create_dentry i32 (ptr, ptr, i64, i64, i64, ptr): stack arguments are not supported"
 m2-defined-abi-20261002/module-control/work/19/codegen.log,5,observation,text,"error: kernel-src/fs/efivarfs/super.c:260:2: in function efivarfs_create_dentry i32 (ptr, ptr, i64, i64, i64, ptr): A call to built-in function 'memcpy' is not supported."
-m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,rows,0
-m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,columns.length,7
-m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,columns[0],asm
-m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,columns[1],
-m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,columns[2],fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,columns[3],dm9pZCAoKQ==
-m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,columns[4],efivarfs_create_dentry
-m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,columns[5],1
-m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,columns[6],call
+m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,rows,1
+m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,first_data_record.length,7
+m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,first_data_record[0],asm
+m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,first_data_record[1],
+m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,first_data_record[2],fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,first_data_record[3],dm9pZCAoKQ==
+m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,first_data_record[4],efivarfs_create_dentry
+m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,first_data_record[5],1
+m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,first_data_record[6],call
 m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,malformed_rows,0
 m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,outcomes.length,0
-m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,small_rows.length,0
+m2-defined-abi-20261002/module-control/work/19/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 m2-defined-abi-20261002/module-control/work/19/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
 m2-defined-abi-20261002/module-control/work/19/p_lower.log,1,field,changed,0
 m2-defined-abi-20261002/module-control/work/19/p_lower.log,1,field,unmapped,0
@@ -5257,18 +5257,18 @@ m2-defined-abi-20261002/module-control/work/19/p_lower.log,2,field,changed,1
 m2-defined-abi-20261002/module-control/work/20/codegen.log,1,observation,text,"error: <unknown>:0:0: in function efivarfs_create_dentry i32 (ptr, ptr, i64, i64, i64, ptr): stack arguments are not supported"
 m2-defined-abi-20261002/module-control/work/20/codegen.log,3,observation,text,"error: kernel-src/fs/efivarfs/super.c:260:2: in function efivarfs_create_dentry i32 (ptr, ptr, i64, i64, i64, ptr): A call to built-in function 'memcpy' is not supported."
 m2-defined-abi-20261002/module-control/work/20/codegen.log,5,observation,text,"error: kernel-src/fs/efivarfs/super.c:235:1: in function f_probe_entry i32 (ptr): 0x5572508c9f00: i64 = GlobalAddress<ptr @efivarfs_create_dentry> 0, kernel-src/fs/efivarfs/super.c:235:1 too many arguments"
-m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,rows,0
-m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,columns.length,7
-m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,columns[0],asm
-m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,columns[1],
-m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,columns[2],fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,columns[3],dm9pZCAoKQ==
-m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,columns[4],efivarfs_create_dentry
-m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,columns[5],1
-m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,columns[6],call
+m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,rows,1
+m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,first_data_record.length,7
+m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,first_data_record[0],asm
+m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,first_data_record[1],
+m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,first_data_record[2],fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,first_data_record[3],dm9pZCAoKQ==
+m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,first_data_record[4],efivarfs_create_dentry
+m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,first_data_record[5],1
+m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,first_data_record[6],call
 m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,malformed_rows,0
 m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,outcomes.length,0
-m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,small_rows.length,0
+m2-defined-abi-20261002/module-control/work/20/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 m2-defined-abi-20261002/module-control/work/20/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
 m2-defined-abi-20261002/module-control/work/20/p_lower.log,1,field,changed,0
 m2-defined-abi-20261002/module-control/work/20/p_lower.log,1,field,unmapped,0
@@ -5277,18 +5277,18 @@ m2-defined-abi-20261002/module-control/work/20/p_lower.log,2,field,changed,1
 m2-defined-abi-20261002/module-control/work/29/codegen.log,1,observation,text,"error: <unknown>:0:0: in function efivarfs_create_dentry i32 (ptr, ptr, i64, i64, i64, ptr): stack arguments are not supported"
 m2-defined-abi-20261002/module-control/work/29/codegen.log,3,observation,text,"error: kernel-src/fs/efivarfs/super.c:260:2: in function efivarfs_create_dentry i32 (ptr, ptr, i64, i64, i64, ptr): A call to built-in function 'memcpy' is not supported."
 m2-defined-abi-20261002/module-control/work/29/codegen.log,5,observation,text,"error: kernel-src/fs/efivarfs/super.c:431:10: in function efivarfs_check_missing i32 (ptr, i64, i64, i64, ptr): 0x57f73523c890: i64 = GlobalAddress<ptr @efivarfs_create_dentry> 0, kernel-src/fs/efivarfs/super.c:431:10 too many arguments"
-m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,rows,0
-m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,columns.length,7
-m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,columns[0],asm
-m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,columns[1],
-m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,columns[2],fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,columns[3],dm9pZCAoKQ==
-m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,columns[4],efivarfs_create_dentry
-m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,columns[5],1
-m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,columns[6],call
+m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,rows,1
+m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,first_data_record.length,7
+m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,first_data_record[0],asm
+m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,first_data_record[1],
+m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,first_data_record[2],fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,first_data_record[3],dm9pZCAoKQ==
+m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,first_data_record[4],efivarfs_create_dentry
+m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,first_data_record[5],1
+m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,first_data_record[6],call
 m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,malformed_rows,0
 m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,outcomes.length,0
-m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,small_rows.length,0
+m2-defined-abi-20261002/module-control/work/29/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 m2-defined-abi-20261002/module-control/work/29/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
 m2-defined-abi-20261002/module-control/work/29/p_lower.log,1,field,changed,0
 m2-defined-abi-20261002/module-control/work/29/p_lower.log,1,field,unmapped,0

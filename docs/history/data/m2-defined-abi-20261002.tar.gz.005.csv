@@ -6564,54 +6564,54 @@ m2-defined-abi-20261002/module-packed/split.log,4,field,seconds,3.349507e-02
 m2-defined-abi-20261002/module-packed/split.log,5,observation,text,unit 29 seconds=3.759632e-02
 m2-defined-abi-20261002/module-packed/split.log,5,field,seconds,3.759632e-02
 m2-defined-abi-20261002/module-packed/work/19/codegen.log,1,observation,text,error: kernel-src/fs/efivarfs/super.c:260:2: in function efivarfs_create_dentry i32 (ptr): A call to built-in function 'memcpy' is not supported.
-m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,rows,0
-m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,columns.length,7
-m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,columns[0],asm
-m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,columns[1],
-m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,columns[2],fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,columns[3],dm9pZCAoKQ==
-m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,columns[4],efivarfs_create_dentry
-m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,columns[5],1
-m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,columns[6],call
+m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,rows,1
+m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,first_data_record.length,7
+m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,first_data_record[0],asm
+m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,first_data_record[1],
+m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,first_data_record[2],fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,first_data_record[3],dm9pZCAoKQ==
+m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,first_data_record[4],efivarfs_create_dentry
+m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,first_data_record[5],1
+m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,first_data_record[6],call
 m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,malformed_rows,0
 m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,outcomes.length,0
-m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,small_rows.length,0
+m2-defined-abi-20261002/module-packed/work/19/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 m2-defined-abi-20261002/module-packed/work/19/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
 m2-defined-abi-20261002/module-packed/work/19/p_lower.log,1,field,changed,0
 m2-defined-abi-20261002/module-packed/work/19/p_lower.log,1,field,unmapped,0
 m2-defined-abi-20261002/module-packed/work/19/p_lower.log,2,observation,text,P_X86_BYVAL changed=1
 m2-defined-abi-20261002/module-packed/work/19/p_lower.log,2,field,changed,1
 m2-defined-abi-20261002/module-packed/work/20/codegen.log,1,observation,text,error: kernel-src/fs/efivarfs/super.c:260:2: in function efivarfs_create_dentry i32 (ptr): A call to built-in function 'memcpy' is not supported.
-m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,rows,0
-m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,columns.length,7
-m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,columns[0],asm
-m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,columns[1],
-m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,columns[2],fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,columns[3],dm9pZCAoKQ==
-m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,columns[4],efivarfs_create_dentry
-m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,columns[5],1
-m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,columns[6],call
+m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,rows,1
+m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,first_data_record.length,7
+m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,first_data_record[0],asm
+m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,first_data_record[1],
+m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,first_data_record[2],fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,first_data_record[3],dm9pZCAoKQ==
+m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,first_data_record[4],efivarfs_create_dentry
+m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,first_data_record[5],1
+m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,first_data_record[6],call
 m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,malformed_rows,0
 m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,outcomes.length,0
-m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,small_rows.length,0
+m2-defined-abi-20261002/module-packed/work/20/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 m2-defined-abi-20261002/module-packed/work/20/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
 m2-defined-abi-20261002/module-packed/work/20/p_lower.log,1,field,changed,0
 m2-defined-abi-20261002/module-packed/work/20/p_lower.log,1,field,unmapped,0
 m2-defined-abi-20261002/module-packed/work/20/p_lower.log,2,observation,text,P_X86_BYVAL changed=1
 m2-defined-abi-20261002/module-packed/work/20/p_lower.log,2,field,changed,1
 m2-defined-abi-20261002/module-packed/work/29/codegen.log,1,observation,text,error: kernel-src/fs/efivarfs/super.c:260:2: in function efivarfs_create_dentry i32 (ptr): A call to built-in function 'memcpy' is not supported.
-m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,rows,0
-m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,columns.length,7
-m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,columns[0],asm
-m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,columns[1],
-m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,columns[2],fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,columns[3],dm9pZCAoKQ==
-m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,columns[4],efivarfs_create_dentry
-m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,columns[5],1
-m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,columns[6],call
+m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,rows,1
+m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,first_data_record.length,7
+m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,first_data_record[0],asm
+m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,first_data_record[1],
+m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,first_data_record[2],fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,first_data_record[3],dm9pZCAoKQ==
+m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,first_data_record[4],efivarfs_create_dentry
+m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,first_data_record[5],1
+m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,first_data_record[6],call
 m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,malformed_rows,0
 m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,outcomes.length,0
-m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,small_rows.length,0
+m2-defined-abi-20261002/module-packed/work/29/forms.tsv,0,json,later_rows_with_inferred_keys.length,0
 m2-defined-abi-20261002/module-packed/work/29/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
 m2-defined-abi-20261002/module-packed/work/29/p_lower.log,1,field,changed,0
 m2-defined-abi-20261002/module-packed/work/29/p_lower.log,1,field,unmapped,0

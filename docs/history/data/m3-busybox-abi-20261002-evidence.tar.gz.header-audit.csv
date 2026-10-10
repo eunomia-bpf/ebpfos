@@ -1,0 +1,2 @@
+member,old_count_excluding_first,corrected_records,first_data_record,duplicate_inferred_keys,recovery_limit,raw_status
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,8,9,"[""xadd64"", ""28065""]",0,first record restored; later cells retain inferred-key coordinates,raw already removed; no fresh reread
