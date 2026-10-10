@@ -323,6 +323,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [The conformance harness expected a different FUSE mount source](lessons/fuse-mount-source-name-mismatch.md) — A filesystem may mount correctly while a harness rejects it because the configured source name differs from the source recorded in the mount table.
+- [A BTF forward declaration did not provide the needed kernel feature](lessons/btf-forward-declaration-without-kernel-feature.md) — A type name can appear in kernel BTF without a complete definition or the runtime interface a program needs.
+- [A default package cache was not writable by the experiment user](lessons/default-cache-permissions.md) — A dependency runner can fail before testing because its default user cache belongs to a different user or is not writable.
 - [An SDK credential requirement did not establish endpoint access](lessons/sdk-authentication-versus-public-endpoint.md) — A client library can require credentials before making a request even when the specific public endpoint can be read without them.
 - [Large native benchmark arrays exhausted the process stack](lessons/native-benchmark-stack-exhaustion.md) — A benchmark can crash before its first observation because large automatic arrays exceed the native process stack.
 - [A long retained mount path overflowed an old filesystem buffer](lessons/fixed-mount-path-buffer.md) — An artifact directory can be a valid Linux path while exceeding a third-party program’s fixed internal buffer.

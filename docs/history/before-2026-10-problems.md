@@ -31,6 +31,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-30:** [A volume fork used the checkpoint rather than the dirty live state](../lessons/checkpoint-fork-versus-live-state.md) — Checkpoint frontier corrected the fork oracle; no faulty fork claimed.
 - **06-30:** [A long retained mount path overflowed an old filesystem buffer](../lessons/fixed-mount-path-buffer.md) — Short-path workaround passed; original long-path defect unresolved in the retired workload.
 - **06-30:** [The observer opened a database still owned by the mounted writer](../lessons/sqlite-mounted-writer-observation.md) — Post-unmount database inspection repaired the final-state smoke.
+- **06-30:** [A default package cache was not writable by the experiment user](../lessons/default-cache-permissions.md) — Repaired with task-local cache; no workload verdict from setup failure.
+- **07-01:** [A BTF forward declaration did not provide the needed kernel feature](../lessons/btf-forward-declaration-without-kernel-feature.md) — External memcg target unavailable on recorded kernel; not a current product dependency.
+- **07-01:** [The conformance harness expected a different FUSE mount source](../lessons/fuse-mount-source-name-mismatch.md) — Adapter reached tests; adapted filesystem conformance remained negative.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.
