@@ -298,6 +298,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Export checks missed a stale compiled caller’s import ABI](lessons/actual-import-contracts.md) — Actual caller BTF disagreed with the matching manifest and exporter.
 - [Generated accessors exhausted the stock kfunc registration table](lessons/generated-kfunc-registration-capacity.md) — Exact type/slot sharing reduced a retired native interface’s registrations without weakening the checker.
 - [The manifest graph was mistaken for the compiled collection’s calls](lessons/compiled-import-graph.md) — Absent imports and local definitions invented dependencies while a real refused import escaped standalone checks.
+- [An indirect target was absent from the import decision table](lessons/indirect-import-authority-omission.md) — Record an indirect declaration’s actual import decision even when no source fallback body is available.
 - [Native entries and argument slots solved the wrong ABI](lessons/native-caller-bridges.md) — Native marshalling machinery did not establish compiled component callers.
 - [Publication selected the root instead of the implementation](lessons/program-root-versus-typed-export.md) — Successful load and interface checks did not prove the runtime called its typed export.
 - [Tracing and ops-table hooks were not a general replacement runtime](lessons/substitution-hooks.md) — ftrace, fentry, freplace and struct_ops had distinct context and lifetime limits.
@@ -317,6 +318,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Equal storage layouts concealed different pointer tags](lessons/btf-pointer-tag-versions.md) — Dropped user/RCU tags collided in type versions and migration contracts.
 - [A misplaced pointer-tag attribute made the recovery fixture test no tag](lessons/btf-type-tag-fixture-placement.md) — Verify that the native fixture actually emitted the tag being tested.
 - [A registration marker was mistaken for a pointer contract](lessons/registration-tags-versus-pointer-contracts.md) — BTF completion needed precise annotation handling after dispatch reconstruction.
+- [A typed export lost its native pointer kind at the original global body](lessons/source-global-pointer-contract-loss.md) — Retain the actual pointer contract at each independently checked original global, not only its wrapper.
 - [BTF type zero was classified as an unsupported return before checking effects](lessons/btf-void-return-classification.md) — A valid void result still requires actual argument and effect analysis.
 - [An exclusive component lease prevented shared arena methods](lessons/arena-map-lease-sharing.md) — Ordinary arena sharing worked while a project lease rejected the second method.
 - [Path selection was not implementation ownership](lessons/namei-ownership-boundary.md) — The original VFS hook solved a narrower problem than replaceable OS components.
