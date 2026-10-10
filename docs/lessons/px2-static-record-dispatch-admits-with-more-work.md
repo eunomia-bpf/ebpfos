@@ -4,6 +4,9 @@ Factoring dispatch and independently verifying it answer different questions.
 
 ## What happened
 
+On 2026-10-10, [f301a95e](https://github.com/eunomia-bpf/ebpfos/commit/f301a95ea6e883e626e43b8d44eb049233621b7e)
+published this linkage comparison.
+
 The [static-dispatch prototype](../../experiments/proto/bpf-loop-four-static-dispatch/README.md)
 compares static/global noinline eight-target dispatch in the same bound-40
 remainder-last four-visit walk. One real KVM guest runs stock Linux 7.1.8 #10
@@ -25,7 +28,7 @@ global control also cites preceding outline-dispatch raw. Linked analyses and
 adjacent CSV retain key data; compressed complete compiler/KVM output, stock
 logs and public dumps remain.
 
-## Cause and limits of the evidence
+## Root cause
 
 [Compiler text](../../experiments/proto/bpf-loop-four-static-dispatch/linkage-code.csv)
 is byte-identical for the two entries and the two dispatchers. Dispatcher
@@ -45,6 +48,16 @@ or per-function work. The preceding inline form's bound-40 rejection is not
 re-run here; its published evidence remains in the preceding report.
 
 ## Options and trade-offs
+
+Static functions retain caller facts and avoid requiring an independent
+contract, at the price of repeated caller-context checking here. Global
+functions share verification work but must be safe without those caller-only
+facts. Equal compiler bytes and frame sizes make this a stronger linkage
+control than the preceding inline/global comparison; neither option has
+measured runtime timing. A generic transformation needs source/use analysis
+and a callee argument contract rather than merely changing a BTF flag.
+These ordinary compiler boundaries fit [Design Components/Verification](../design.md)
+and change no verifier budgets. [Actual comparison](../../experiments/proto/bpf-loop-four-static-dispatch/README.md).
 
 Both entries have 123 slots, 13 branches, seven call sites and a 48-byte frame;
 both dispatchers have 32 slots, seven branches, eight call sites and zero-byte
@@ -73,3 +86,9 @@ work-sharing distinction for multiple calls to one simpler loop.
 Match entry and callee compiler bytes, retain relocation and linkage differences,
 and measure both completed verification counts. Code factoring may cross a work
 boundary without providing the headroom of an independent global contract.
+
+## Related lessons
+
+[Outlining and caller stack](px2-global-record-dispatch-admits-with-more-stack.md),
+[the eleventh group](px2-static-dispatch-hits-work-limit-at-eleventh-group.md),
+[repeated loop checking](px2-repeated-loop-proof-work.md).

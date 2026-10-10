@@ -5,6 +5,9 @@ while adding calls and increasing the caller's compiler frame.
 
 ## What happened
 
+On 2026-10-10, [abe20a99](https://github.com/eunomia-bpf/ebpfos/commit/abe20a990e7f99683548161e9a14c9bccdf6d76f)
+published this source-factoring control.
+
 The [outlining prototype](../../experiments/proto/bpf-loop-four-outline-dispatch/README.md)
 compares inline and global-noinline eight-target record selection in the same
 bound-40 remainder-last four-visit walk. Shared recurrence bodies, source visit
@@ -26,7 +29,7 @@ also cite the preceding tenth-group raw. The linked analyses and adjacent CSV
 retain key data; compressed complete compiler/KVM output and stock logs remain.
 No timing, re-entry cost or WK gain.
 
-## Cause and limits of the evidence
+## Root cause
 
 The outlined callee receives a 32-bit scalar, masks its index internally, reads
 the record and calls one of eight global recurrence bodies. [Fixture BTF](../../experiments/proto/bpf-loop-four-outline-dispatch/btf-functions.csv)
@@ -44,6 +47,16 @@ changes both factoring and the verification boundary, so it cannot isolate
 one contribution. A static noinline control is the next question.
 
 ## Options and trade-offs
+
+Keeping inline selection avoids an extra dynamic call but exhausts the
+measured stock work budget. A real global callee provides independent
+verification only if its own arguments suffice for safety; this fixture
+bounds its index inside that callee. Outlining costs an additional call-depth
+edge and caller frame space, while reducing repeated text and measured work.
+The compiler effort for a Linux rule includes preserving every visit, exit
+and effect and establishing the callee contract; the fixture supplies no
+automatic rule. Raising budgets or adding arbitrary source bounds would
+conflict with [Design P2/P3/P4](../design.md). [Measured choices](../../experiments/proto/bpf-loop-four-outline-dispatch/README.md).
 
 The admitted program loads 747 slots and JIT 4,296 bytes. Entry and dispatch
 JIT sizes are 596/156 bytes; the eight recurrence bodies remain 443 each.
@@ -66,3 +79,9 @@ records the original observed work boundary.
 Measure actual linkage and stock work alongside code, caller frame and emitted
 call structure. Separate admission from performance, and use a static outlined
 control before attributing all savings to independent global verification.
+
+## Related lessons
+
+[Static/global linkage](px2-static-record-dispatch-admits-with-more-work.md),
+[the inline work boundary](px2-four-last-hits-work-limit-at-40.md),
+[global argument obligations](px2-global-loop-caller-bounds.md).

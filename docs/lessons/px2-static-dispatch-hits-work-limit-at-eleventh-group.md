@@ -5,6 +5,9 @@ callees use caller-context versus independent global verification.
 
 ## What happened
 
+On 2026-10-10, [ad0fb6e5](https://github.com/eunomia-bpf/ebpfos/commit/ad0fb6e5d90636df39ddabf297b998aa59fe84f5)
+published these adjacent-bound controls.
+
 The [eleventh-group prototype](../../experiments/proto/bpf-loop-four-eleventh-group/README.md)
 tests static/global noinline dispatch at adjacent bounds 43 and 44. Only guard
 bounds and private dispatcher names change from the preceding bound-40 setup.
@@ -28,7 +31,7 @@ Raw: `results/proto-bpf-loop-four-eleventh-group-20261010/`; series/comparisons
 also cite preceding static-dispatch raw. Linked analyses and adjacent CSV retain
 key data; compressed complete compiler/KVM output, stock logs and dumps remain.
 
-## Cause and limits of the evidence
+## Root cause
 
 Bound 43 permits ten full groups; 44 permits eleven. The failed static trace
 retains count 1–44, quotient 1–11, decrement 0–10 and continuation 1–10. Its
@@ -46,6 +49,16 @@ dispatchers 32 slots and zero-byte frames. Lower peak states than an admitted
 control do not predict whether completed work fits.
 
 ## Options and trade-offs
+
+Stopping at the admitted static bound saves experiment effort but cannot
+locate its next work boundary. Testing the adjacent next full group exposes
+that boundary without modifying Linux or the verifier. Independent globals
+retain much more measured headroom at the cost of an argument contract;
+static callees can retain caller facts. Both have identical compiler frames
+and the same emitted call structure here. Moving pointer facts across such
+a boundary requires further compiler analysis; no generic pointer rule or
+runtime cost is established. [Measured alternatives](../../experiments/proto/bpf-loop-four-eleventh-group/README.md),
+[Design Compilation/Verification](../design.md).
 
 Global 44 adds only 642 completed work instructions, 22 total states and eight
 peak states versus 43. Static adds 80,297 work and 3,671 total states before
@@ -71,3 +84,9 @@ records the completed-work gap at 40. No generic lowering or WK fix follows.
 Test the next full group, retain both real stopping causes and finite loop facts,
 and separate completed work from capped failures. Short text, small stack and
 lower peak states are insufficient to locate a verification work boundary.
+
+## Related lessons
+
+[Completed linkage work at 40](px2-static-record-dispatch-admits-with-more-work.md),
+[initial global outlining](px2-global-record-dispatch-admits-with-more-stack.md),
+[inline rejection at 40](px2-four-last-hits-work-limit-at-40.md).
