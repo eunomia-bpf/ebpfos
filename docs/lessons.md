@@ -31,6 +31,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Checked multiplication acquired a wide libcall after IR lowering](lessons/backend-overflow-libcalls.md) — LLVM BPF expanded scalar overflow intrinsics after the pass for explicit wide operations had run.
 - [Bound public aggregate calls still needed ABI lowering](lessons/public-aggregate-call-binding.md) — Public visibility had excluded fixed definitions from faithful result inlining while their standalone export ABI remained unsupported.
 - [Unlifted x86 constraints reached LLVM BPF](lessons/assembly-backend-residue.md) — Register and condition-code errors were lifting failures, not verifier rejections.
+- [Separate architecture source layouts](lessons/arch-port-source-layout.md) — Avoid changing the configured Linux type/effect environment to bypass assembly.
 - [LLVM 18 BPF did not emit a plain fence](lessons/llvm-fence.md) — A memory-ordering operation cannot be discarded to get code generation.
 - [Clang 18 BPF v3 could not select acquire/release loads and stores](lessons/llvm18-acquire-release-selection.md) — Retained source ordering still failed backend selection; stronger locked scratch operations were only a diagnostic substitute.
 - [Making shared globals private let O2 erase their behavior](lessons/shared-state-extraction.md) — Extraction changed visibility before verification ever saw the source accesses.
