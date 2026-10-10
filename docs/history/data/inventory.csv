@@ -1832,7 +1832,7 @@ wk-20261008T190326Z.tar.gz,81157328,81162240,2026-10-08T19:03:26Z,name,WK,,,reta
 p-mc-configured-20261008T233556Z-execution.log,12844,16384,2026-10-08T23:35:56Z,name,P,docs/history/data/p-mc-configured-20261008T233556Z-execution.log.md,docs/history/data/p-mc-configured-20261008T233556Z-execution.log.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T03:22:25.162003+00:00,0,2026-10-09T03:22:25+00:00
 p-mc-configured-20261008T233556Z-retry.log,7808,8192,2026-10-08T23:35:56Z,name,P,docs/history/data/p-mc-configured-20261008T233556Z-retry.log.md,docs/history/data/p-mc-configured-20261008T233556Z-retry.log.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T03:56:55.294373+00:00,0,2026-10-09T03:56:55+00:00
 p-mc-configured-20261008T233556Z.tar.gz,201481256,201486336,2026-10-08T23:35:56Z,name,P,docs/history/data/p-mc-configured-20261008T233556Z.tar.gz.md,docs/history/data/p-mc-configured-20261008T233556Z.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T03:56:44.383133+00:00,0,2026-10-09T03:56:32+00:00
-m2-core-wk-004617-20261009.tar.gz,238691,241664,2026-10-09,name,M2,,,retained archive,,2026-10-09T04:30:29.826241+00:00,0,
+m2-core-wk-004617-20261009.tar.gz,238691,241664,2026-10-09,name,M2,docs/history/data/m2-core-wk-004617-20261009.tar.gz.md,docs/history/data/m2-core-wk-004617-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:30:29.826241+00:00,0,2026-10-09T04:30:29+00:00
 m2-core-wk-035116-20261009.tar.gz,238159,241664,2026-10-09,name,M2,,,retained archive,,2026-10-09T07:00:49.965909+00:00,0,
 m2-core-wk-061904-20261009.tar.gz,238883,241664,2026-10-09,name,M2,,,retained archive,,2026-10-09T09:14:08.488547+00:00,0,
 m2-core-wk-091650-20261009.tar.gz,238789,241664,2026-10-09,name,M2,,,retained archive,,2026-10-09T12:14:50.241185+00:00,0,
@@ -1840,7 +1840,7 @@ m2-core-wk-121314-20261009.tar.gz,238695,241664,2026-10-09,name,M2,,,retained ar
 m2-core-wk-151459-20261009.tar.gz,238787,241664,2026-10-09,name,M2,,,retained archive,docs/history/2026-10-10-m2-busybox-set-rounds.md,2026-10-09T18:15:27.772118+00:00,0,
 m2-core-wk-181325-20261009.tar.gz,245109,245760,2026-10-09,name,M2,,,retained archive,docs/history/2026-10-10-m2-busybox-set-rounds.md,2026-10-09T21:23:44.626954+00:00,0,
 m2-wk-archive-recheck-20261009.tar.gz,37095,40960,2026-10-09,name,M2,,,retained archive,,2026-10-09T20:50:40.634751+00:00,0,
-m2-wk-full-004617-20261009.tar.gz,37253,40960,2026-10-09,name,M2,,,retained archive,,2026-10-09T04:32:14.428438+00:00,0,
+m2-wk-full-004617-20261009.tar.gz,37253,40960,2026-10-09,name,M2,docs/history/data/m2-wk-full-004617-20261009.tar.gz.md,docs/history/data/m2-wk-full-004617-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:32:14.428438+00:00,0,2026-10-09T04:32:14+00:00
 m2-wk-full-035116-20261009.tar.gz,37477,40960,2026-10-09,name,M2,,,retained archive,,2026-10-09T07:02:26.722136+00:00,0,
 m2-wk-full-061904-20261009.tar.gz,35383,36864,2026-10-09,name,M2,,,retained archive,,2026-10-09T09:16:15.000880+00:00,0,
 m2-wk-full-091650-20261009.tar.gz,37414,40960,2026-10-09,name,M2,,,retained archive,,2026-10-09T12:16:21.123040+00:00,0,
@@ -1896,11 +1896,11 @@ p-late-private-bits-kvm-20261009.tar.gz,168046,172032,2026-10-09,name,P,,,retain
 p-local-bits-kop-20261009.tar.gz,3002798,3010560,2026-10-09,name,P,,,retained archive,,2026-10-09T13:10:18.338806+00:00,0,
 p-local-bits-kop-kvm-20261009.tar.gz,190884,192512,2026-10-09,name,P,,,retained archive,,2026-10-09T13:06:37.856989+00:00,0,
 p-lock-prefix-kvm-20261009.tar.gz,116139,118784,2026-10-09,name,P,docs/history/data/p-lock-prefix-kvm-20261009.tar.gz.md,docs/history/data/p-lock-prefix-kvm-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T02:54:16.360948+00:00,0,2026-10-09T02:54:16+00:00
-p-locked-bits-align-20261009.tar.gz,2458426,2461696,2026-10-09,name,P,,,retained archive,,2026-10-09T04:35:33.901640+00:00,0,
-p-locked-bits-align-kvm-20261009-execution.log,545,4096,2026-10-09,name,P,,,retained file,,2026-10-09T04:30:35.695364+00:00,0,
-p-locked-bits-align-kvm-20261009.tar.gz,56935,57344,2026-10-09,name,P,,,retained archive,,2026-10-09T04:35:34.060644+00:00,0,
-p-locked-bits-global-kvm-20261009-execution.log,0,0,2026-10-09,name,P,,,retained file,,2026-10-09T04:33:37.531188+00:00,0,
-p-locked-bits-global-kvm-20261009.tar.gz,131811,135168,2026-10-09,name,P,,,retained archive,,2026-10-09T04:35:34.045644+00:00,0,
+p-locked-bits-align-20261009.tar.gz,2458426,2461696,2026-10-09,name,P,docs/history/data/p-locked-bits-align-20261009.tar.gz.md,docs/history/data/p-locked-bits-align-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:35:33.901640+00:00,0,2026-10-09T04:35:33+00:00
+p-locked-bits-align-kvm-20261009-execution.log,545,4096,2026-10-09,name,P,docs/history/data/p-locked-bits-align-kvm-20261009-execution.log.md,docs/history/data/p-locked-bits-align-kvm-20261009-execution.log.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:30:35.695364+00:00,0,2026-10-09T04:30:35+00:00
+p-locked-bits-align-kvm-20261009.tar.gz,56935,57344,2026-10-09,name,P,docs/history/data/p-locked-bits-align-kvm-20261009.tar.gz.md,docs/history/data/p-locked-bits-align-kvm-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:35:34.060644+00:00,0,2026-10-09T04:35:32+00:00
+p-locked-bits-global-kvm-20261009-execution.log,0,0,2026-10-09,name,P,docs/history/data/p-locked-bits-global-kvm-20261009-execution.log.md,docs/history/data/p-locked-bits-global-kvm-20261009-execution.log.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:33:37.531188+00:00,0,2026-10-09T04:33:37+00:00
+p-locked-bits-global-kvm-20261009.tar.gz,131811,135168,2026-10-09,name,P,docs/history/data/p-locked-bits-global-kvm-20261009.tar.gz.md,docs/history/data/p-locked-bits-global-kvm-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:35:34.045644+00:00,0,2026-10-09T04:35:32+00:00
 p-locked-bits-kop-20261009.tar.gz,3280028,3284992,2026-10-09,name,P,,,retained archive,,2026-10-09T12:56:49.741091+00:00,0,
 p-locked-bits-kop-kvm-20261009.tar.gz,153281,155648,2026-10-09,name,P,,,retained archive,,2026-10-09T12:51:24.195885+00:00,0,
 p-locked-logical-20261009.tar.gz,2497087,2498560,2026-10-09,name,P,docs/history/data/p-locked-logical-20261009.tar.gz.md,docs/history/data/p-locked-logical-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:21:35.981137+00:00,0,2026-10-09T04:21:35+00:00
@@ -1909,9 +1909,9 @@ p-locked-logical-kvm-20261009.tar.gz,180242,184320,2026-10-09,name,P,docs/histor
 p-memory-logical-20261009.tar.gz,2182248,2183168,2026-10-09,name,P,,,retained archive,,2026-10-09T22:34:24.956884+00:00,0,
 p-merged-align-20261009.tar.gz,3311674,3317760,2026-10-09,name,P,,,retained archive,,2026-10-09T09:03:07.874440+00:00,0,
 p-merged-align-kvm-20261009.tar.gz,160187,163840,2026-10-09,name,P,,,retained archive,,2026-10-09T09:03:07.505432+00:00,0,
-p-module-source-20261009.tar.gz,2138422,2142208,2026-10-09,name,P,,,retained archive,,2026-10-09T04:52:29.463022+00:00,0,
-p-module-writes-kvm-20261009-execution.log,0,0,2026-10-09,name,P,,,retained file,,2026-10-09T04:51:14.458384+00:00,0,
-p-module-writes-kvm-20261009.tar.gz,78265,81920,2026-10-09,name,P,,,retained archive,,2026-10-09T04:52:29.591025+00:00,0,
+p-module-source-20261009.tar.gz,2138422,2142208,2026-10-09,name,P,docs/history/data/p-module-source-20261009.tar.gz.md,docs/history/data/p-module-source-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:52:29.463022+00:00,0,2026-10-09T04:52:28+00:00
+p-module-writes-kvm-20261009-execution.log,0,0,2026-10-09,name,P,docs/history/data/p-module-writes-kvm-20261009-execution.log.md,docs/history/data/p-module-writes-kvm-20261009-execution.log.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:51:14.458384+00:00,0,2026-10-09T04:51:14+00:00
+p-module-writes-kvm-20261009.tar.gz,78265,81920,2026-10-09,name,P,docs/history/data/p-module-writes-kvm-20261009.tar.gz.md,docs/history/data/p-module-writes-kvm-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:52:29.591025+00:00,0,2026-10-09T04:51:20+00:00
 p-mov-cfg-20261009.tar.gz,5271460,5271552,2026-10-09,name,P,,,retained archive,docs/history/2026-10-10-p-asm-files-rounds.md,2026-10-09T19:20:08.949706+00:00,0,
 p-movzx-20261009.tar.gz,4878613,4882432,2026-10-09,name,P,,,retained archive,,2026-10-09T21:06:24.343707+00:00,0,
 p-movzx-kvm-20261009.tar.gz,170021,172032,2026-10-09,name,P,,,retained archive,,2026-10-09T21:06:24.556711+00:00,0,
@@ -1988,8 +1988,8 @@ sc-core-load-producers-20261009.tar.gz,1275917,1277952,2026-10-09,name,SC,,,reta
 sc-core-write-provenance-20261009.commit.json,711,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T17:33:05.247820+00:00,0,
 sc-core-write-provenance-20261009.tar.audit.json,410,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T17:30:10.921147+00:00,0,
 sc-core-write-provenance-20261009.tar.gz,35805699,35811328,2026-10-09,name,SC,,,retained archive,,2026-10-09T17:30:08.410094+00:00,0,
-sc-enclosing-source-effects-20261009.tar.audit.json,378,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T04:30:54.238753+00:00,0,
-sc-enclosing-source-effects-20261009.tar.gz,19482993,19488768,2026-10-09,name,SC,,,retained archive,,2026-10-09T04:30:53.364735+00:00,0,
+sc-enclosing-source-effects-20261009.tar.audit.json,378,4096,2026-10-09,name,SC,docs/history/data/sc-enclosing-source-effects-20261009.tar.audit.json.md,docs/history/data/sc-enclosing-source-effects-20261009.tar.audit.json.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:30:54.238753+00:00,0,2026-10-09T04:30:54+00:00
+sc-enclosing-source-effects-20261009.tar.gz,19482993,19488768,2026-10-09,name,SC,docs/history/data/sc-enclosing-source-effects-20261009.tar.gz.md,docs/history/data/sc-enclosing-source-effects-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:30:53.364735+00:00,0,2026-10-09T04:30:33+00:00
 sc-guarded-pointer-effects-20261009-archive-audit.json,2790,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T11:21:26.416134+00:00,0,
 sc-guarded-pointer-effects-20261009-commit.json,953,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T11:22:06.462977+00:00,0,
 sc-guarded-pointer-effects-20261009.tar.gz,32378135,32382976,2026-10-09,name,SC,,,retained archive,,2026-10-09T11:21:24.571095+00:00,0,
@@ -2007,8 +2007,8 @@ sc-integer-source-effects-20261009.tar.gz,20370914,20377600,2026-10-09,name,SC,,
 sc-merge-flow-effects-20261009-archive-audit.json,2803,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T11:48:24.654184+00:00,0,
 sc-merge-flow-effects-20261009-commit.json,852,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T11:51:52.050788+00:00,0,
 sc-merge-flow-effects-20261009.tar.gz,22375698,22380544,2026-10-09,name,SC,,,retained archive,,2026-10-09T11:48:23.418157+00:00,0,
-sc-merged-storage-effects-20261009.tar.audit.json,327,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T05:05:31.409940+00:00,0,
-sc-merged-storage-effects-20261009.tar.gz,22816185,22822912,2026-10-09,name,SC,,,retained archive,,2026-10-09T05:05:30.396918+00:00,0,
+sc-merged-storage-effects-20261009.tar.audit.json,327,4096,2026-10-09,name,SC,docs/history/data/sc-merged-storage-effects-20261009.tar.audit.json.md,docs/history/data/sc-merged-storage-effects-20261009.tar.audit.json.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T05:05:31.409940+00:00,0,2026-10-09T05:05:31+00:00
+sc-merged-storage-effects-20261009.tar.gz,22816185,22822912,2026-10-09,name,SC,docs/history/data/sc-merged-storage-effects-20261009.tar.gz.md,docs/history/data/sc-merged-storage-effects-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T05:05:30.396918+00:00,0,2026-10-09T05:05:26+00:00
 sc-native-source-contracts-20261009.tar.audit.json,308,4096,2026-10-09,name,SC,docs/history/data/sc-native-source-contracts-20261009.tar.audit.json.md,docs/history/data/sc-native-source-contracts-20261009.tar.audit.json.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:11:08.744674+00:00,0,2026-10-09T04:11:08+00:00
 sc-native-source-contracts-20261009.tar.gz,19432106,19439616,2026-10-09,name,SC,docs/history/data/sc-native-source-contracts-20261009.tar.gz.md,docs/history/data/sc-native-source-contracts-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:11:07.608653+00:00,0,2026-10-09T04:10:32+00:00
 sc-native-view-effects-20261009-archive-audit.json,3369,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T08:56:08.577186+00:00,0,
@@ -2147,7 +2147,7 @@ v-scalar-address-output-20261009.tar.gz,22488474,22495232,2026-10-09,name,V,,,re
 v-scalar-read-20261009.tar.gz,16155517,16162816,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T10:33:37.070146+00:00,0,
 v-seq-cursor-regression-20261009.tar.gz,25273354,25280512,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T16:54:27.982146+00:00,0,
 v-small-copy-reads-20261009.tar.gz,14185047,14192640,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T22:17:12.684399+00:00,0,
-v-type-abi-20261009.tar.gz,15472432,15474688,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T05:06:19.560977+00:00,0,
+v-type-abi-20261009.tar.gz,15472432,15474688,2026-10-09,name,V,docs/history/data/v-type-abi-20261009.tar.gz.md,docs/history/data/v-type-abi-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T05:06:19.560977+00:00,0,2026-10-09T05:06:01+00:00
 v-type-forward-20261009.tar.gz,20638426,20643840,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T06:36:05.067012+00:00,0,
 v-type-views-20261009.tar.gz,21778487,21786624,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T11:08:45.574275+00:00,0,
 v-wk-delta-151459-20261009.tar.gz,15825,16384,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T18:20:03.224045+00:00,0,

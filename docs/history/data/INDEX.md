@@ -1841,7 +1841,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-mc-configured-20261008T233556Z-execution.log | 16,384 | 2026-10-08T23:35:56Z | P: p-mc-configured-20261008T233556Z-execution.log | [analysis](p-mc-configured-20261008T233556Z-execution.log.md) | [CSV](p-mc-configured-20261008T233556Z-execution.log.key.csv) | retained; M2 reviewed; removal review |
 | p-mc-configured-20261008T233556Z-retry.log | 8,192 | 2026-10-08T23:35:56Z | P: p-mc-configured-20261008T233556Z-retry.log | [analysis](p-mc-configured-20261008T233556Z-retry.log.md) | [CSV](p-mc-configured-20261008T233556Z-retry.log.key.csv) | retained; M2 reviewed; removal review |
 | p-mc-configured-20261008T233556Z.tar.gz | 201,486,336 | 2026-10-08T23:35:56Z | P: p-mc-configured-20261008T233556Z | [analysis](p-mc-configured-20261008T233556Z.tar.gz.md) | [CSV](p-mc-configured-20261008T233556Z.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
-| m2-core-wk-004617-20261009.tar.gz | 241,664 | 2026-10-09 | M2: m2-core-wk-004617-20261009 |  |  | retained archive |
+| m2-core-wk-004617-20261009.tar.gz | 241,664 | 2026-10-09 | M2: m2-core-wk-004617-20261009 | [analysis](m2-core-wk-004617-20261009.tar.gz.md) | [CSV](m2-core-wk-004617-20261009.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | m2-core-wk-035116-20261009.tar.gz | 241,664 | 2026-10-09 | M2: m2-core-wk-035116-20261009 |  |  | retained archive |
 | m2-core-wk-061904-20261009.tar.gz | 241,664 | 2026-10-09 | M2: m2-core-wk-061904-20261009 |  |  | retained archive |
 | m2-core-wk-091650-20261009.tar.gz | 241,664 | 2026-10-09 | M2: m2-core-wk-091650-20261009 |  |  | retained archive |
@@ -1849,7 +1849,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | m2-core-wk-151459-20261009.tar.gz | 241,664 | 2026-10-09 | M2: m2-core-wk-151459-20261009 |  |  | retained archive |
 | m2-core-wk-181325-20261009.tar.gz | 245,760 | 2026-10-09 | M2: m2-core-wk-181325-20261009 |  |  | retained archive |
 | m2-wk-archive-recheck-20261009.tar.gz | 40,960 | 2026-10-09 | M2: m2-wk-archive-recheck-20261009 |  |  | retained archive |
-| m2-wk-full-004617-20261009.tar.gz | 40,960 | 2026-10-09 | M2: m2-wk-full-004617-20261009 |  |  | retained archive |
+| m2-wk-full-004617-20261009.tar.gz | 40,960 | 2026-10-09 | M2: m2-wk-full-004617-20261009 | [analysis](m2-wk-full-004617-20261009.tar.gz.md) | [CSV](m2-wk-full-004617-20261009.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | m2-wk-full-035116-20261009.tar.gz | 40,960 | 2026-10-09 | M2: m2-wk-full-035116-20261009 |  |  | retained archive |
 | m2-wk-full-061904-20261009.tar.gz | 36,864 | 2026-10-09 | M2: m2-wk-full-061904-20261009 |  |  | retained archive |
 | m2-wk-full-091650-20261009.tar.gz | 40,960 | 2026-10-09 | M2: m2-wk-full-091650-20261009 |  |  | retained archive |
@@ -1905,11 +1905,11 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-local-bits-kop-20261009.tar.gz | 3,010,560 | 2026-10-09 | P: p-local-bits-kop-20261009 |  |  | retained archive |
 | p-local-bits-kop-kvm-20261009.tar.gz | 192,512 | 2026-10-09 | P: p-local-bits-kop-kvm-20261009 |  |  | retained archive |
 | p-lock-prefix-kvm-20261009.tar.gz | 118,784 | 2026-10-09 | P: p-lock-prefix-kvm-20261009 | [analysis](p-lock-prefix-kvm-20261009.tar.gz.md) | [CSV](p-lock-prefix-kvm-20261009.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| p-locked-bits-align-20261009.tar.gz | 2,461,696 | 2026-10-09 | P: p-locked-bits-align-20261009 |  |  | retained archive |
-| p-locked-bits-align-kvm-20261009-execution.log | 4,096 | 2026-10-09 | P: p-locked-bits-align-kvm-20261009-execution.log |  |  | retained file |
-| p-locked-bits-align-kvm-20261009.tar.gz | 57,344 | 2026-10-09 | P: p-locked-bits-align-kvm-20261009 |  |  | retained archive |
-| p-locked-bits-global-kvm-20261009-execution.log | 0 | 2026-10-09 | P: p-locked-bits-global-kvm-20261009-execution.log |  |  | retained file |
-| p-locked-bits-global-kvm-20261009.tar.gz | 135,168 | 2026-10-09 | P: p-locked-bits-global-kvm-20261009 |  |  | retained archive |
+| p-locked-bits-align-20261009.tar.gz | 2,461,696 | 2026-10-09 | P: p-locked-bits-align-20261009 | [analysis](p-locked-bits-align-20261009.tar.gz.md) | [CSV](p-locked-bits-align-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-locked-bits-align-kvm-20261009-execution.log | 4,096 | 2026-10-09 | P: p-locked-bits-align-kvm-20261009-execution.log | [analysis](p-locked-bits-align-kvm-20261009-execution.log.md) | [CSV](p-locked-bits-align-kvm-20261009-execution.log.key.csv) | retained; M2 reviewed; removal review |
+| p-locked-bits-align-kvm-20261009.tar.gz | 57,344 | 2026-10-09 | P: p-locked-bits-align-kvm-20261009 | [analysis](p-locked-bits-align-kvm-20261009.tar.gz.md) | [CSV](p-locked-bits-align-kvm-20261009.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-locked-bits-global-kvm-20261009-execution.log | 0 | 2026-10-09 | P: p-locked-bits-global-kvm-20261009-execution.log | [analysis](p-locked-bits-global-kvm-20261009-execution.log.md) | [CSV](p-locked-bits-global-kvm-20261009-execution.log.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-locked-bits-global-kvm-20261009.tar.gz | 135,168 | 2026-10-09 | P: p-locked-bits-global-kvm-20261009 | [analysis](p-locked-bits-global-kvm-20261009.tar.gz.md) | [CSV](p-locked-bits-global-kvm-20261009.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-locked-bits-kop-20261009.tar.gz | 3,284,992 | 2026-10-09 | P: p-locked-bits-kop-20261009 |  |  | retained archive |
 | p-locked-bits-kop-kvm-20261009.tar.gz | 155,648 | 2026-10-09 | P: p-locked-bits-kop-kvm-20261009 |  |  | retained archive |
 | p-locked-logical-20261009.tar.gz | 2,498,560 | 2026-10-09 | P: p-locked-logical-20261009 | [analysis](p-locked-logical-20261009.tar.gz.md) | [CSV](p-locked-logical-20261009.tar.gz.key.csv) | retained; M2 reviewed; removal review |
@@ -1918,9 +1918,9 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-memory-logical-20261009.tar.gz | 2,183,168 | 2026-10-09 | P: p-memory-logical-20261009 |  |  | retained archive |
 | p-merged-align-20261009.tar.gz | 3,317,760 | 2026-10-09 | P: p-merged-align-20261009 |  |  | retained archive |
 | p-merged-align-kvm-20261009.tar.gz | 163,840 | 2026-10-09 | P: p-merged-align-kvm-20261009 |  |  | retained archive |
-| p-module-source-20261009.tar.gz | 2,142,208 | 2026-10-09 | P: p-module-source-20261009 |  |  | retained archive |
-| p-module-writes-kvm-20261009-execution.log | 0 | 2026-10-09 | P: p-module-writes-kvm-20261009-execution.log |  |  | retained file |
-| p-module-writes-kvm-20261009.tar.gz | 81,920 | 2026-10-09 | P: p-module-writes-kvm-20261009 |  |  | retained archive |
+| p-module-source-20261009.tar.gz | 2,142,208 | 2026-10-09 | P: p-module-source-20261009 | [analysis](p-module-source-20261009.tar.gz.md) | [CSV](p-module-source-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-module-writes-kvm-20261009-execution.log | 0 | 2026-10-09 | P: p-module-writes-kvm-20261009-execution.log | [analysis](p-module-writes-kvm-20261009-execution.log.md) | [CSV](p-module-writes-kvm-20261009-execution.log.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-module-writes-kvm-20261009.tar.gz | 81,920 | 2026-10-09 | P: p-module-writes-kvm-20261009 | [analysis](p-module-writes-kvm-20261009.tar.gz.md) | [CSV](p-module-writes-kvm-20261009.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-mov-cfg-20261009.tar.gz | 5,271,552 | 2026-10-09 | P: p-mov-cfg-20261009 |  |  | retained archive |
 | p-movzx-20261009.tar.gz | 4,882,432 | 2026-10-09 | P: p-movzx-20261009 |  |  | retained archive |
 | p-movzx-kvm-20261009.tar.gz | 172,032 | 2026-10-09 | P: p-movzx-kvm-20261009 |  |  | retained archive |
@@ -1997,8 +1997,8 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | sc-core-write-provenance-20261009.commit.json | 4,096 | 2026-10-09 | SC: sc-core-write-provenance-20261009.commit.json |  |  | retained file |
 | sc-core-write-provenance-20261009.tar.audit.json | 4,096 | 2026-10-09 | SC: sc-core-write-provenance-20261009 |  |  | retained file |
 | sc-core-write-provenance-20261009.tar.gz | 35,811,328 | 2026-10-09 | SC: sc-core-write-provenance-20261009 |  |  | retained archive |
-| sc-enclosing-source-effects-20261009.tar.audit.json | 4,096 | 2026-10-09 | SC: sc-enclosing-source-effects-20261009 |  |  | retained file |
-| sc-enclosing-source-effects-20261009.tar.gz | 19,488,768 | 2026-10-09 | SC: sc-enclosing-source-effects-20261009 |  |  | retained archive |
+| sc-enclosing-source-effects-20261009.tar.audit.json | 4,096 | 2026-10-09 | SC: sc-enclosing-source-effects-20261009 | [analysis](sc-enclosing-source-effects-20261009.tar.audit.json.md) | [CSV](sc-enclosing-source-effects-20261009.tar.audit.json.key.csv) | retained; M2 reviewed; removal review |
+| sc-enclosing-source-effects-20261009.tar.gz | 19,488,768 | 2026-10-09 | SC: sc-enclosing-source-effects-20261009 | [analysis](sc-enclosing-source-effects-20261009.tar.gz.md) | [CSV](sc-enclosing-source-effects-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | sc-guarded-pointer-effects-20261009-archive-audit.json | 4,096 | 2026-10-09 | SC: sc-guarded-pointer-effects-20261009-archive-audit.json |  |  | retained file |
 | sc-guarded-pointer-effects-20261009-commit.json | 4,096 | 2026-10-09 | SC: sc-guarded-pointer-effects-20261009-commit.json |  |  | retained file |
 | sc-guarded-pointer-effects-20261009.tar.gz | 32,382,976 | 2026-10-09 | SC: sc-guarded-pointer-effects-20261009 |  |  | retained archive |
@@ -2016,8 +2016,8 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | sc-merge-flow-effects-20261009-archive-audit.json | 4,096 | 2026-10-09 | SC: sc-merge-flow-effects-20261009-archive-audit.json |  |  | retained file |
 | sc-merge-flow-effects-20261009-commit.json | 4,096 | 2026-10-09 | SC: sc-merge-flow-effects-20261009-commit.json |  |  | retained file |
 | sc-merge-flow-effects-20261009.tar.gz | 22,380,544 | 2026-10-09 | SC: sc-merge-flow-effects-20261009 |  |  | retained archive |
-| sc-merged-storage-effects-20261009.tar.audit.json | 4,096 | 2026-10-09 | SC: sc-merged-storage-effects-20261009 |  |  | retained file |
-| sc-merged-storage-effects-20261009.tar.gz | 22,822,912 | 2026-10-09 | SC: sc-merged-storage-effects-20261009 |  |  | retained archive |
+| sc-merged-storage-effects-20261009.tar.audit.json | 4,096 | 2026-10-09 | SC: sc-merged-storage-effects-20261009 | [analysis](sc-merged-storage-effects-20261009.tar.audit.json.md) | [CSV](sc-merged-storage-effects-20261009.tar.audit.json.key.csv) | retained; M2 reviewed; removal review |
+| sc-merged-storage-effects-20261009.tar.gz | 22,822,912 | 2026-10-09 | SC: sc-merged-storage-effects-20261009 | [analysis](sc-merged-storage-effects-20261009.tar.gz.md) | [CSV](sc-merged-storage-effects-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | sc-native-source-contracts-20261009.tar.audit.json | 4,096 | 2026-10-09 | SC: sc-native-source-contracts-20261009 | [analysis](sc-native-source-contracts-20261009.tar.audit.json.md) | [CSV](sc-native-source-contracts-20261009.tar.audit.json.key.csv) | retained; M2 reviewed; removal review |
 | sc-native-source-contracts-20261009.tar.gz | 19,439,616 | 2026-10-09 | SC: sc-native-source-contracts-20261009 | [analysis](sc-native-source-contracts-20261009.tar.gz.md) | [CSV](sc-native-source-contracts-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | sc-native-view-effects-20261009-archive-audit.json | 4,096 | 2026-10-09 | SC: sc-native-view-effects-20261009-archive-audit.json |  |  | retained file |
@@ -2156,7 +2156,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-scalar-read-20261009.tar.gz | 16,162,816 | 2026-10-09 | V: v-scalar-read-20261009 |  |  | retained archive |
 | v-seq-cursor-regression-20261009.tar.gz | 25,280,512 | 2026-10-09 | V: v-seq-cursor-regression-20261009 |  |  | retained archive |
 | v-small-copy-reads-20261009.tar.gz | 14,192,640 | 2026-10-09 | V: v-small-copy-reads-20261009 |  |  | retained archive |
-| v-type-abi-20261009.tar.gz | 15,474,688 | 2026-10-09 | V: v-type-abi-20261009 |  |  | retained archive |
+| v-type-abi-20261009.tar.gz | 15,474,688 | 2026-10-09 | V: v-type-abi-20261009 | [analysis](v-type-abi-20261009.tar.gz.md) | [CSV](v-type-abi-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | v-type-forward-20261009.tar.gz | 20,643,840 | 2026-10-09 | V: v-type-forward-20261009 |  |  | retained archive |
 | v-type-views-20261009.tar.gz | 21,786,624 | 2026-10-09 | V: v-type-views-20261009 |  |  | retained archive |
 | v-wk-delta-151459-20261009.tar.gz | 16,384 | 2026-10-09 | V: v-wk-delta-151459-20261009 |  |  | retained archive |
