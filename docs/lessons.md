@@ -1059,7 +1059,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Generated dependency files retained the old workspace path](lessons/dependency-files-old-workspace.md) — A relocatable source checkout can reuse nonrelocatable generated dependency files.
 - [An earlier root build left generated files unwritable](lessons/generated-build-file-ownership.md) — Reusing generated products across users can stop an otherwise valid experiment before compilation or guest execution.
 - [New test definitions appeared after the test runner started](lessons/tests-after-runner-entry.md) — A source file can contain the intended tests while its normal execution never collects them.
-- [Host builds concealed unavailable freestanding library calls](lessons/freestanding-link-dependencies.md) — A loader compiled against host libc can pass while the actual static boot-stage link fails.
+- [Host builds concealed unavailable freestanding library calls](lessons/freestanding-link-dependencies.md) — Forced nolibc headers hid a missing ioctl include; host libc hid later stage-library omissions. Actual build recipes distinguish compile and link failures.
 - [A libbpf C initializer failed the strict C++ build](lessons/libbpf-options-cxx-initialization.md) — Partial options initialization stopped the host harness before KVM, while explicit zero initialization preserved the API defaults.
 - [A prototype's C++ global collided with POSIX link](lessons/prototype-posix-link-name-collision.md) — An included function declaration conflicted with the controller handle name and stopped the host build before KVM.
 - [The first map was not the arena map](lessons/map-role-versus-position.md) — Multi-map requests exposed a positional loader assumption.

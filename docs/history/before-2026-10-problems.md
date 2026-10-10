@@ -311,6 +311,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-20:** [Returning from initramfs unpack did not finish file release](../lessons/initramfs-writers-outlived-unpack.md) — September 20 removed file-release calls; September 23 restored them in source, with no recorded exec witness.
 - **09-20:** [The synthetic request used a stale subprogram size](../lessons/generated-call-stride-lagged-body-size.md) — Subprogram stride repaired; fixed synthetic KVM runs supply placement evidence, not Linux workload execution.
 - **09-20:** [The idle probe was required to have the state-load ABI](../lessons/probe-role-versus-operation-abi.md) — Wrong idle ABI expectation repaired and dispatch claim withdrawn; no actual compiled workload gain follows.
+- **09-20:** [Build environments concealed different library and declaration gaps](../lessons/freestanding-link-dependencies.md) — Explicit ioctl include repaired; later stage-library failures used the real build script, with no KVM result from either source repair.
 - **09-21:** [The CPU handoff replaced its real failure status with -1](../lessons/cpu-failure-status-collapsed.md) — Actual signed error retained; old executor retired; full compiled CPU bootstrap remains **open**.
 - **09-21:** [Rollback did not retain which package admission stage failed](../lessons/rollback-lost-admission-stage.md) — Stage/error retained after candidate cleanup; real compiled switching failure paths remain **open**.
 - **09-21:** [Opaque pointers hid incompatible source layouts](../lessons/stale-pointee-layouts.md) — Equal-sized conflicting argument views refused in the old analysis; full typed-layout and pointer-authority proof remains **open**.
@@ -322,7 +323,6 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-21:** [ELF section names were used as relocation identities](../lessons/elf-section-name-versus-index.md) — Parser retained actual indices; duplicate-section execution control remains unrecorded.
 - **09-21:** [Static-call trampolines are mutable bindings](../lessons/static-call-bindings.md) — Initial-target projection removed; complete compiled target/update closure remains **open**.
 - **09-22:** [A loop cut did not establish transport of its live resources](../lessons/continuation-live-resource-transport.md) — Origin attribution repaired; September 24 arena transport withdrawn; extent, admission and complete resource transport remain **open**.
-- **09-22:** [Host builds concealed unavailable freestanding library calls](../lessons/freestanding-link-dependencies.md) — Historical link repairs recorded; complete compiled bootstrap closure remains **open**.
 - **09-22:** [Image-wide roles were checked against a different request’s bound](../lessons/resource-bound-scope.md) — Fixed in the recorded scope.
 - **09-22:** [New test definitions appeared after the test runner started](../lessons/tests-after-runner-entry.md) — Fixed in the recorded scope.
 - **09-22:** [A failed state read was replaced with plausible zeros](../lessons/unreadable-state-zero-fill.md) — Fabricated-state fallback rejected; real read failure retained.
