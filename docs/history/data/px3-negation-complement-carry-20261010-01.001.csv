@@ -1,0 +1,59 @@
+member,line_in_preview,record,key,value
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,.length,2
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[0].length,10
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[0][0],git
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[0][1],-C
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[0][2],/workspaces/repository/kernel
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[0][3],archive
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[0][4],b809cfaaf37b
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[0][5],Makefile
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[0][6],Kbuild
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[0][7],include
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[0][8],arch/x86
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[0][9],scripts
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[1].length,8
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[1][0],make
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[1][1],-s
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[1][2],-C
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[1][3],/workspaces/repository/results/px3-negation-complement-carry-20261010-01/build-0195bvin/source
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[1][4],O=/workspaces/repository/results/px3-negation-complement-carry-20261010-01/build-0195bvin/prepared
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[1][5],M=/workspaces/repository/results/px3-negation-complement-carry-20261010-01/build-0195bvin/module
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[1][6],-j2
+px3-negation-complement-carry-20261010-01/commands.json.gz,0,json,[1][7],modules
+px3-negation-complement-carry-20261010-01/audit-summary.json.gz,0,json,run,px3-negation-complement-carry-20261010-01
+px3-negation-complement-carry-20261010-01/audit-summary.json.gz,0,json,diagnostic_only,true
+px3-negation-complement-carry-20261010-01/audit-summary.json.gz,0,json,guest_executed,false
+px3-negation-complement-carry-20261010-01/audit-summary.json.gz,0,json,rows,19
+px3-negation-complement-carry-20261010-01/audit-summary.json.gz,0,json,build_notices,18
+px3-negation-complement-carry-20261010-01/audit-summary.json.gz,0,json,gzip_files_checked,7
+px3-negation-complement-carry-20261010-01/audit-summary.json.gz,0,json,cause,Source edit retained an obsolete macro body; compilation failed before KVM
+px3-negation-complement-carry-20261010-01/build.log.gz,23,repeated_observation,occurrences,2
+px3-negation-complement-carry-20261010-01/build.log.gz,23,repeated_observation,last_source_line,26
+px3-negation-complement-carry-20261010-01/build.log.gz,2,observation,text,probe.c:58:9: error: ‘kind’ undeclared (first use in this function)
+px3-negation-complement-carry-20261010-01/build.log.gz,6,observation,text,probe.c:58:15: error: implicit declaration of function ‘UPDATE’ [-Werror=implicit-function-declaration]
+px3-negation-complement-carry-20261010-01/build.log.gz,6,field,Werror,implicit-function-declaration]
+px3-negation-complement-carry-20261010-01/build.log.gz,9,observation,text,probe.c:58:29: error: ‘suffix’ undeclared (first use in this function)
+px3-negation-complement-carry-20261010-01/build.log.gz,12,observation,text,probe.c:58:45: error: ‘dr’ undeclared (first use in this function); did you mean ‘idr’?
+px3-negation-complement-carry-20261010-01/build.log.gz,16,observation,text,probe.c:66:11: error: implicit declaration of function ‘SELECT’ [-Werror=implicit-function-declaration]
+px3-negation-complement-carry-20261010-01/build.log.gz,16,field,Werror,implicit-function-declaration]
+px3-negation-complement-carry-20261010-01/build.log.gz,19,observation,text,probe.c:74:47: error: ‘begin’ undeclared (first use in this function)
+px3-negation-complement-carry-20261010-01/build.log.gz,22,observation,text,probe.c:75:26: error: ‘result’ undeclared (first use in this function)
+px3-negation-complement-carry-20261010-01/build.log.gz,23,observation,text,75 |    obs.ordinary_output = result; obs.ordinary_receiver_output = receiver;
+px3-negation-complement-carry-20261010-01/build.log.gz,25,observation,text,probe.c:75:65: error: ‘receiver’ undeclared (first use in this function)
+px3-negation-complement-carry-20261010-01/build.log.gz,28,observation,text,probe.c:76:25: error: ‘armed’ undeclared (first use in this function)
+px3-negation-complement-carry-20261010-01/build.log.gz,31,observation,text,probe.c:76:71: error: ‘returned’ undeclared (first use in this function)
+px3-negation-complement-carry-20261010-01/build.log.gz,35,observation,text,"probe.c:83:5: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘.’ token"
+px3-negation-complement-carry-20261010-01/build.log.gz,49,observation,text,/workspaces/repository/results/px3-negation-complement-carry-20261010-01/build-0195bvin/source/include/linux/percpu-defs.h:333:2: error: expected identifier or ‘(’ before ‘)’ token
+px3-negation-complement-carry-20261010-01/build.log.gz,61,observation,text,"probe.c:83:45: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘.’ token"
+px3-negation-complement-carry-20261010-01/build.log.gz,64,observation,text,"probe.c:84:5: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘.’ token"
+px3-negation-complement-carry-20261010-01/build.log.gz,67,observation,text,"probe.c:84:36: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘.’ token"
+px3-negation-complement-carry-20261010-01/build.log.gz,72,observation,text,/workspaces/repository/results/px3-negation-complement-carry-20261010-01/build-0195bvin/source/include/linux/irqflags.h:258:10: error: expected identifier or ‘(’ before ‘)’ token
+px3-negation-complement-carry-20261010-01/build.log.gz,78,observation,text,"probe.c:84:69: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘.’ token"
+px3-negation-complement-carry-20261010-01/build.log.gz,81,observation,text,probe.c:85:1: error: expected identifier or ‘(’ before ‘}’ token
+px3-negation-complement-carry-20261010-01/build.log.gz,85,observation,text,make[3]: *** [/workspaces/repository/results/px3-negation-complement-carry-20261010-01/build-0195bvin/source/scripts/Makefile.build:289: probe.o] Error 1
+px3-negation-complement-carry-20261010-01/build.log.gz,86,observation,text,make[2]: *** [/workspaces/repository/results/px3-negation-complement-carry-20261010-01/build-0195bvin/source/Makefile:2165: .] Error 2
+px3-negation-complement-carry-20261010-01/build.log.gz,87,observation,text,make[1]: *** [/workspaces/repository/results/px3-negation-complement-carry-20261010-01/build-0195bvin/source/Makefile:248: __sub-make] Error 2
+px3-negation-complement-carry-20261010-01/build.log.gz,88,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+px3-negation-complement-carry-20261010-01:artifact-counts,0,json,regular_files,7
+px3-negation-complement-carry-20261010-01:artifact-counts,0,json,member_bytes,15120555
+px3-negation-complement-carry-20261010-01:artifact-counts,0,json,extensions..gz,7
